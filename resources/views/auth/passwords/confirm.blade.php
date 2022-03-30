@@ -1,49 +1,104 @@
 @extends('layouts.app')
 
+@section('body')
+    bg-white npc-general pg-auth
+@endsection
+
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Confirm Password') }}</div>
-
-                <div class="card-body">
-                    {{ __('Please confirm your password before continuing.') }}
-
-                    <form method="POST" action="{{ route('password.confirm') }}">
-                        @csrf
-
-                        <div class="row mb-3">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
-
-                            <div class="col-md-6">
-                                <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
-
-                                @error('password')
-                                    <span class="invalid-feedback" role="alert">
-                                        <strong>{{ $message }}</strong>
-                                    </span>
-                                @enderror
-                            </div>
-                        </div>
-
-                        <div class="row mb-0">
-                            <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">
-                                    {{ __('Confirm Password') }}
-                                </button>
-
-                                @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">
-                                        {{ __('Forgot Your Password?') }}
-                                    </a>
-                                @endif
-                            </div>
-                        </div>
-                    </form>
+    {{-- content @s --}}
+    <div class="nk-content ">
+        <div class="nk-split nk-split-page nk-split-md">
+            <div class="nk-split-content nk-block-area nk-block-area-column nk-auth-container bg-white w-lg-45">
+                <div class="absolute-top-right d-lg-none p-5">
+                    <a href="#" class="toggle btn btn-white btn-icon btn-light" data-target="athPromo"><em
+                            class="icon ni ni-info"></em></a>
                 </div>
-            </div>
-        </div>
+                <div class="nk-block nk-block-middle nk-auth-body">
+                    <div class="brand-logo pb-5">
+                        <a href="html/index.html" class="logo-link">
+                            <img class="logo-light logo-img logo-img-lg" src="./images/logo.png"
+                                srcset="./images/logo2x.png 2x" alt="logo">
+                            <img class="logo-dark logo-img logo-img-lg" src="./images/logo-dark.png"
+                                srcset="./images/logo-dark2x.png 2x" alt="logo-dark">
+                        </a>
+                    </div>
+                    <div class="nk-block-head">
+                        <div class="nk-block-head-content">
+                            <h5 class="nk-block-title">Thank you for submitting form</h5>
+                            <div class="nk-block-des text-success">
+                                <p>You can now sign in with your new password</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>{{-- .nk-block --}}
+                <div class="nk-block nk-auth-footer">
+                    <div class="nk-block-between">
+                        <ul class="nav nav-sm">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Terms & Condition</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Privacy Policy</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Help</a>
+                            </li>
+                            <li class="nav-item dropup">
+                                <a class="dropdown-toggle dropdown-indicator has-indicator nav-link" data-toggle="dropdown"
+                                    data-offset="0,10"><small>English</small></a>
+                                <div class="dropdown-menu dropdown-menu-sm dropdown-menu-right">
+                                    <ul class="language-list">
+                                        <li>
+                                            <a href="#" class="language-item">
+                                                <img src="./images/flags/english.png" alt="" class="language-flag">
+                                                <span class="language-name">English</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="language-item">
+                                                <img src="./images/flags/spanish.png" alt="" class="language-flag">
+                                                <span class="language-name">Español</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="language-item">
+                                                <img src="./images/flags/french.png" alt="" class="language-flag">
+                                                <span class="language-name">Français</span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a href="#" class="language-item">
+                                                <img src="./images/flags/turkey.png" alt="" class="language-flag">
+                                                <span class="language-name">Türkçe</span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>{{-- .nav --}}
+                    </div>
+                    <div class="mt-3">
+                        <p>&copy; 2019 DashLite. All Rights Reserved.</p>
+                    </div>
+                </div>{{-- .nk-block --}}
+            </div>{{-- .nk-split-content --}}
+            <div class="nk-split-content nk-split-stretch bg-lighter d-flex toggle-break-lg toggle-slide toggle-slide-right"
+                data-content="athPromo" data-toggle-screen="lg" data-toggle-overlay="true">
+                <div class="slider-wrap w-100 w-max-550px  p-3 p-sm-5 m-auto">
+                    <div class="nk-feature nk-feature-center">
+                        <div class="nk-feature-img">
+                            <img class="round" src="./images/slides/promo-a.png"
+                                srcset="./images/slides/promo-a2x.png 2x" alt="">
+                        </div>
+                        <div class="nk-feature-content  py-4 p-sm-5">
+                            <h4>Dashlite</h4>
+                            <p>You can start to create your products easily with its user-friendly design & most completed
+                                responsive layout.</p>
+                        </div>
+                    </div>{{-- .nk-feature --}}
+                </div>{{-- .slider-wrap --}}
+            </div>{{-- .nk-split-content --}}
+        </div>{{-- .nk-split --}}
     </div>
-</div>
+    {{-- wrap @e --}}
 @endsection
