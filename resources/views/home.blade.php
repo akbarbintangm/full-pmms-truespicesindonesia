@@ -69,7 +69,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Today Orders</h6>
+                                                            <h6 class="title">Today Label Print</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -94,7 +94,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Today Revenue</h6>
+                                                            <h6 class="title">Today Bahan Baku</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -120,7 +120,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Today Customers</h6>
+                                                            <h6 class="title">Today Produksi</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -145,7 +145,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Today Visitors</h6>
+                                                            <h6 class="title">Today Pegawai</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -194,7 +194,7 @@
                                                     <ul class="nk-ecwg8-legends">
                                                         <li>
                                                             <div class="title">
-                                                                <span class="dot dot-lg sq" data-bg="#0fac81"></span>
+                                                                <span class="dot dot-lg sq" data-bg="#e67e22"></span>
                                                                 <span>Total Order</span>
                                                             </div>
                                                         </li>
@@ -233,7 +233,7 @@
                                                     <ul class="nk-ecwg7-legends">
                                                         <li>
                                                             <div class="title">
-                                                                <span class="dot dot-lg sq" data-bg="#0fac81"></span>
+                                                                <span class="dot dot-lg sq" data-bg="#e67e22"></span>
                                                                 <span>Completed</span>
                                                             </div>
                                                         </li>

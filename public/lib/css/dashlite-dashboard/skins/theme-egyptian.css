@@ -151,13 +151,13 @@ a.bg-primary:hover, a.bg-primary:focus, button.bg-primary:hover, button.bg-prima
 
 .code-tag { color: blue; }
 
-.alert-pro { background: #ffffff; color: #526484; }
+.alert-pro { background: #ffffff; color: #2F2B65; }
 
 .nk-menu-badge { color: #6492ca; background-color: #e9eff7; }
 
 .is-theme .nk-menu-footer .nk-menu-link, .is-theme .sub-text, .is-theme .lead-text span { color: #b2c9e4; }
 
-.nav-switch-s2 .nav-link:hover, .nav-switch-s2 .nav-link:focus { color: #526484; }
+.nav-switch-s2 .nav-link:hover, .nav-switch-s2 .nav-link:focus { color: #2F2B65; }
 
 .nav-switch-s2 .nav-link.active { color: #364a63; }
 

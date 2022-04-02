@@ -7,8 +7,8 @@
         lineTension : .3,
         datasets : [{
             label : "Sales",
-            color : "#0fac81",
-            background : NioApp.hexRGB('#0fac81',.25),
+            color : "#e67e22",
+            background : NioApp.hexRGB('#e67e22',.25),
             data: [130, 105, 125, 115, 110, 95, 131, 110, 115, 120, 111, 97, 113, 107, 122, 100, 85, 110, 130, 107, 90, 105, 123, 115, 100, 117, 125, 95, 137, 101]
         }]
     };
@@ -19,8 +19,8 @@
         lineTension : .3,
         datasets : [{
             label : "Orders",
-            color : "#3fbd9a",
-            background : NioApp.hexRGB('#3fbd9a',.25),
+            color : "#2F2B65",
+            background : NioApp.hexRGB('#2F2B65',.25),
             data: [85, 125, 105, 115, 130, 106, 141, 110, 95, 120, 111, 105,113, 107, 122, 100, 95, 110, 120, 107, 100, 105, 123, 115,110, 117, 125, 75, 95, 101]
         }]
     };
@@ -113,9 +113,9 @@
                                 padding: 0
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                         }],
                         xAxes: [{
@@ -130,7 +130,7 @@
                             gridLines: {
                                 color: "transparent",
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                                 offsetGridLines: true,
                             }
                         }]
@@ -148,7 +148,7 @@
         lineTension : .1,
         datasets : [{
             label : "Current Month",
-            color : "#0fac81",
+            color : "#e67e22",
             dash : 0,
             background : "transparent",
             data: [4110, 4220, 4810, 5480, 4600, 5670, 6660, 4830, 5590, 5730, 4790, 4950, 5100, 5800, 5950, 5850, 5950, 4450, 4900, 8000, 7200, 7250, 7900, 8950,6300, 7200, 7250, 7650, 6950, 4750]
@@ -234,9 +234,9 @@
                                 display: false
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                             },
                         }],
                         xAxes: [{
@@ -269,7 +269,7 @@
         lineTension : .3,
         datasets : [{
             label : "Orders",
-            color : "#0fac81",
+            color : "#e67e22",
             background : "transparent",
             data: [92, 105, 125, 85, 110, 106, 131, 105, 110, 131, 105, 110]
         }]
@@ -387,9 +387,9 @@
                                 padding: 0
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                         }],
                         xAxes: [{
@@ -404,7 +404,7 @@
                             gridLines: {
                                 color: "transparent",
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                                 offsetGridLines: true,
                             }
                         }]
@@ -422,9 +422,9 @@
         lineTension : .4,
         datasets : [{
             label : "Total orders",
-            color : "#0fac81",
+            color : "#e67e22",
             dash : 0,
-            background : NioApp.hexRGB('#0fac81',.15),
+            background : NioApp.hexRGB('#e67e22',.15),
             data: [3710, 4820, 4810, 5480, 5300, 5670, 6660, 4830, 5590, 5730, 4790, 4950, 5100, 5800, 5950, 5850, 5950, 4450, 4900, 8000, 7200, 7250, 7900, 8950,6300, 7200, 7250, 7650, 6950, 4750]
         },{
             label : "Canceled orders",
@@ -519,9 +519,9 @@
                                 stepSize:3000
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                             
                         }],
@@ -556,8 +556,8 @@
         lineTension : .1,
         datasets : [{
             label : "Active Users",
-            color : "#0fac81",
-            background : "#0fac81",
+            color : "#e67e22",
+            background : "#e67e22",
             data: [1110, 1220, 1310, 980, 900, 770, 1060, 830, 690, 730, 790, 950, 1100, 800, 1250, 850, 950, 450, 900, 1000, 1200, 1250, 900, 950,1300, 1200, 1250, 650, 950, 750]
         }]
     };
@@ -634,9 +634,9 @@
                                 stepSize:100
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                             },
                         }],
                         xAxes: [{
@@ -670,7 +670,7 @@
         legend: false,
         datasets : [{
             borderColor : "#fff",
-            background : ["#0fac81","#e85347","#ffa9ce","#f9db7b"],
+            background : ["#e67e22","#e85347","#ffa9ce","#f9db7b"],
             data: [4305, 859, 482, 138]
         }]
     };
@@ -680,7 +680,7 @@
         legend: false,
         datasets : [{
             borderColor : "#fff",
-            background : ["#0fac81","#e85347","#816bff"],
+            background : ["#e67e22","#e85347","#816bff"],
             data: [4305, 259, 682]
         }]
     };

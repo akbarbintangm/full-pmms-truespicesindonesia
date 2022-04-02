@@ -189,9 +189,9 @@
                                 stepSize:1200
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                             
                         }],
@@ -403,9 +403,9 @@
                                 padding:0,
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                             
                         }],
@@ -645,9 +645,9 @@
                                 stepSize:3000
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                             
                         }],
@@ -763,7 +763,7 @@
                             ticks: {
                                 beginAtZero:true,
                                 padding:16,
-                                fontColor: "#8094ae"
+                                fontColor: "#2F2B65"
                             },
                             gridLines: { 
                                 color: "transparent",

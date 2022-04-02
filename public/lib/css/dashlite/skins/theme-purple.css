@@ -31,7 +31,7 @@
 
 .is-dark .nk-news-icon .icon { color: #854fff; }
 
-.is-dark .nk-news-text .icon { color: #8094ae; }
+.is-dark .nk-news-text .icon { color: #2F2B65; }
 
 .is-dark .nk-news-text p span { color: rgba(128, 148, 174, 0.9); }
 
@@ -151,7 +151,7 @@ a:hover { color: #6926ff; }
 
 .code-tag { color: blue; }
 
-.alert-pro { background: #ffffff; color: #526484; }
+.alert-pro { background: #ffffff; color: #2F2B65; }
 
 .nk-menu-badge { color: #aa84ff; background-color: #f3edff; }
 
@@ -159,7 +159,7 @@ a:hover { color: #6926ff; }
 
 .is-theme .nk-menu-footer .nk-menu-link, .is-theme .sub-text, .is-theme .lead-text span { color: #d4c2ff; }
 
-.nav-switch-s2 .nav-link:hover, .nav-switch-s2 .nav-link:focus { color: #526484; }
+.nav-switch-s2 .nav-link:hover, .nav-switch-s2 .nav-link:focus { color: #2F2B65; }
 
 .nav-switch-s2 .nav-link.active { color: #364a63; }
 

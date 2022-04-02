@@ -7,7 +7,7 @@
         lineTension : .3,
         datasets : [{
             label : "USD",
-            color : "#0fac81",
+            color : "#e67e22",
             background : "transparent",
             data: [920, 1005, 1250, 850, 1100, 1006, 1310, 1050, 1100, 1310, 1050, 1100]
         }]
@@ -125,9 +125,9 @@
                                 padding: 0
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                         }],
                         xAxes: [{
@@ -142,7 +142,7 @@
                             gridLines: {
                                 color: "transparent",
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                                 offsetGridLines: true,
                             }
                         }]
@@ -166,9 +166,9 @@
             data: [3910, 4420, 4110, 5180, 4400, 5170, 6460, 8830, 5290, 5430, 4690, 4350, 4600, 5200, 5650, 6850, 6950, 4150, 4300, 6000, 6800, 2250, 6900, 7950,6900, 4200, 6250, 7650, 8950, 9750]
         },{
             label : "Current Month",
-            color : "#3fbd9a",
+            color : "#2F2B65",
             dash : 0,
-            background : NioApp.hexRGB('#3fbd9a',.15),
+            background : NioApp.hexRGB('#2F2B65',.15),
             data: [4110, 4220, 4810, 5480, 4600, 5670, 6660, 4830, 5590, 5730, 4790, 4950, 5100, 5800, 5950, 5850, 5950, 4450, 4900, 8000, 7200, 7250, 7900, 8950,6300, 7200, 7250, 7650, 6950, 4750]
         }]
     };
@@ -254,9 +254,9 @@
                                 stepSize:2400
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                             },
                         }],
                         xAxes: [{
@@ -367,9 +367,9 @@
                                 stepSize:300
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                             },
                         }],
                         xAxes: [{

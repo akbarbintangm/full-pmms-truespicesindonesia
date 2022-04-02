@@ -7,7 +7,7 @@
         lineTension : .3,
         datasets : [{
             label : "USD",
-            color : "#0fac81",
+            color : "#e67e22",
             background : "transparent",
             data: [920, 1005, 1250, 850, 1100, 1006, 1310, 1050, 1100, 1310, 1050, 1100]
         }]
@@ -173,9 +173,9 @@
                                 padding: 0
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                         }],
                         xAxes: [{
@@ -190,7 +190,7 @@
                             gridLines: {
                                 color: "transparent",
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                                 offsetGridLines: true,
                             }
                         }]

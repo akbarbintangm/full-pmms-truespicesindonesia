@@ -125,9 +125,9 @@
                                 padding:5,
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                             
                         }],
@@ -279,9 +279,9 @@
                                 padding: 10
                             },
                             gridLines: { 
-                                color: NioApp.hexRGB("#526484",.2),
+                                color: NioApp.hexRGB("#2F2B65",.2),
                                 tickMarkLength:0,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2)
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2)
                             },
                         }],
                         xAxes: [{
@@ -296,7 +296,7 @@
                             gridLines: {
                                 color: "transparent",
                                 tickMarkLength:10,
-                                zeroLineColor: NioApp.hexRGB("#526484",.2),
+                                zeroLineColor: NioApp.hexRGB("#2F2B65",.2),
                                 offsetGridLines: true,
                             }
                         }]
