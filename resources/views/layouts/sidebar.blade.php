@@ -2,10 +2,10 @@
     <div class="nk-sidebar-bar">
         <div class="nk-apps-brand">
             <a href="html/index.html" class="logo-link">
-                <img class="logo-light logo-img" src="{{ asset('lib/images/logo-small.png') }}" srcset="{{ asset('lib/images/logo-small2x.png') }} 2x"
+                <img class="logo-light logo-img" src="{{ asset('lib/images/logo-full.png') }}" srcset="{{ asset('lib/images/logo-full.png') }} 2x"
                     alt="logo">
-                <img class="logo-dark logo-img" src="{{ asset('lib/images/logo-dark-small.png') }}"
-                    srcset="{{ asset('lib/images/logo-dark-small2x.png') }} 2x" alt="logo-dark">
+                <img class="logo-dark logo-img" src="{{ asset('lib/images/logo-full.png') }}"
+                    srcset="{{ asset('lib/images/logo-full.png') }} 2x" alt="logo-dark">
             </a>
         </div>
         <div class="nk-sidebar-element">
@@ -84,10 +84,10 @@
                             <ul class="link-list">
                                 <li><a href="html/user-profile-regular.html"><em
                                             class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
-                                <li><a href="html/user-profile-setting.html"><em
-                                            class="icon ni ni-setting-alt"></em><span>Account Setting</span></a></li>
+                                {{-- <li><a href="html/user-profile-setting.html"><em
+                                            class="icon ni ni-setting-alt"></em><span>Account Setting</span></a></li> --}}
                                 <li><a href="html/user-profile-activity.html"><em
-                                            class="icon ni ni-activity-alt"></em><span>Login Activity</span></a></li>
+                                            class="icon ni ni-activity-alt"></em><span>Log Activity</span></a></li>
                             </ul>
                         </div>
                         <div class="dropdown-inner">
