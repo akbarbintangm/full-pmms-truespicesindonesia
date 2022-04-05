@@ -20,6 +20,7 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/auth-login', [App\Http\Controllers\AuthController::class, 'index'])->name('auth-login');
-Route::get('/auth-register', [App\Http\Controllers\AuthController::class, 'register'])->name('auth-register');
+Route::get('/auth-login', [App\Http\Controllers\LoginController::class, 'index'])->name('auth-login');
+Route::get('/auth-register', [App\Http\Controllers\RegisterController::class, 'index'])->name('auth-register');
 Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/label-print', [App\Http\Controllers\LabelController::class, 'index'])->name('label-print');

@@ -1,0 +1,248 @@
+@extends('layouts.app')
+
+@section('body')
+    ui-rounder npc-default has-sidebar
+@endsection
+
+@section('content')
+    {{-- sidebar @s --}}
+    @include('layouts.sidebar')
+    {{-- sidebar @e --}}
+    {{-- main @s --}}
+    <div class="nk-main">
+        {{-- wrap @s --}}
+        <div class="nk-wrap">
+            {{-- main header @s --}}
+            @include('layouts.header')
+            {{-- main header @e --}}
+            {{-- content @s --}}
+            <div class="nk-content ">
+                <div class="container-fluid">
+                    <div class="nk-content-inner">
+                        <div class="nk-content-body">
+                            <div class="nk-block-head nk-block-head-sm">
+                                <div class="nk-block-between">
+                                    <div class="nk-block-head-content">
+                                        <h3 class="nk-block-title page-title">Data Label Print</h3>
+                                        <div class="nk-block-des text-soft">
+                                            {{-- <p>Welcome to TruSpices</p> --}}
+                                        </div>
+                                    </div>{{-- .nk-block-head-content --}}
+                                    <div class="nk-block-head-content">
+                                        <div class="toggle-wrap nk-block-tools-toggle">
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <div class="toggle-expand-content" data-content="pageMenu">
+                                                <ul class="nk-block-tools g-3">
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            {{-- <div class="dropdown-menu dropdown-menu-right">
+                                                                <ul class="link-list-opt no-bdr">
+                                                                    <li><a href="#"><span>Last 30 Days</span></a></li>
+                                                                    <li><a href="#"><span>Last 6 Months</span></a></li>
+                                                                    <li><a href="#"><span>Last 1 Years</span></a></li>
+                                                                </ul>
+                                                            </div> --}}
+                                                        </div>
+                                                    </li>
+                                                    <li class="nk-block-tools-opt">
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-reports"></em><span>Add Data</span>
+                                                        </button>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>{{-- .nk-block-head-content --}}
+                                </div>{{-- .nk-block-between --}}
+                            </div>{{-- .nk-block-head --}}
+                            <div class="nk-block">
+                                <div class="row g-gs">
+                                    <div class="col-xxl-12 col-sm-12">
+                                        <div class="card ">
+                                            <div class="nk-ecwg nk-ecwg6">
+                                                <div class="card-inner">
+                                                    <div class="card-title-group">
+                                                        <div class="card-title">
+                                                            <h6 class="title">Total Label Print</h6>
+                                                        </div>
+                                                    </div>
+                                                    <div class="data">
+                                                        <div class="data-group">
+                                                            <div class="amount">100</div>
+                                                            <div class="nk-ecwg6-ck">
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
+                                                            </div>
+                                                        </div>
+                                                        <div class="info"><span class="change up text-danger"><em
+                                                                    class="icon ni ni-arrow-long-up"></em>4.63%</span><span>
+                                                                Today</span></div>
+                                                    </div>
+                                                </div>{{-- .card-inner --}}
+                                            </div>{{-- .nk-ecwg --}}
+                                        </div>{{-- .card --}}
+                                    </div>{{-- .col --}}
+                                    <div class="col-xxl-12">
+                                        {{-- <div class="nk-block nk-block-lg"> --}}
+                                        <div class="card card-preview">
+                                            <div class="card-inner">
+                                                <table class="datatable-init table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>No. Batch Bahan Baku</th>
+                                                            <th>Release Date</th>
+                                                            <th>Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>X.NMSATFRD0084</td>
+                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>X.NMSATFRD0084</td>
+                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>X.NMSATFRD0084</td>
+                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div><!-- .card-preview -->
+                                        {{-- </div> --}}
+                                        <!-- nk-block -->
+                                    </div>
+
+                                </div>{{-- .row --}}
+                            </div>{{-- .nk-block --}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- content @e --}}
+            {{-- footer @s --}}
+            @include('layouts.footer')
+
+            {{-- footer @e --}}
+        </div>
+        {{-- wrap @s --}}
+    </div>
+    {{-- main @e --}}
+
+    <div class="modal fade" tabindex="-1" id="modal-add">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Bahan Baku</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group row">
+                            <div class="col-xl-6 col-sm-6">
+
+                                <label class="form-label" for="default-06">Status</label>
+                                <div class="form-control-wrap ">
+                                    <div class="form-control-select">
+                                        <select class="form-control" id="default-06">
+                                            <option value="default_option" disabled>- Pilih Status -</option>
+                                            <option value="x">X</option>
+                                            <option value="y">Y</option>
+                                            <option value="z">Z</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-sm-6">
+
+                                <label class="form-label" for="default-06">Total Bag</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required placeholder="Cth: 10">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email-address">Bahan Baku</label>
+                            <div class="form-control-select">
+                                <select class="form-control" id="default-06">
+                                    <option value="default_option" disabled>- Pilih Bahan Baku -</option>
+                                    <option value="x">Kelapa Sawit</option>
+                                    <option value="y">Merica</option>
+                                    <option value="z">Jahe</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Supplier</label>
+                            <div class="form-control-wrap">
+                                <select class="form-select form-control form-control-lg" data-search="on">
+                                    <option value="default_option" disabled>- Pilih Supplier -</option>
+                                    <option value="option_select_name">Enrico</option>
+                                    <option value="option_select_name">Elfath</option>
+                                    <option value="option_select_name">Alfin</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Communication</label>
+                            <ul class="custom-control-group g-3 align-center">
+                                <li>
+                                    <div class="custom-control custom-control-sm custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="com-email">
+                                        <label class="custom-control-label" for="com-email">Email</label>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="custom-control custom-control-sm custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="com-sms">
+                                        <label class="custom-control-label" for="com-sms">SMS</label>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="custom-control custom-control-sm custom-checkbox">
+                                        <input type="checkbox" class="custom-control-input" id="com-phone">
+                                        <label class="custom-control-label" for="com-phone">Phone</label>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="pay-amount">Amount</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="form-control" id="pay-amount">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-lg btn-primary">Save Informations</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <span class="sub-text">Modal Footer Text</span>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+
+
+
+@section('script')
+    <script src="{{ asset('lib/js/dashlite/bundle.js?ver=2.9.1') }}"></script>
+    <script src="{{ asset('lib/js/dashlite/scripts.js?ver=2.9.1') }}"></script>
+@endsection

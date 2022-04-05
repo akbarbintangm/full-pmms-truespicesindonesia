@@ -40,8 +40,7 @@
                                                                 class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span><em
-                                                                    class="dd-indc icon ni ni-chevron-right"></em></a>
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                             {{-- <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li><a href="#"><span>Last 30 Days</span></a></li>
@@ -332,7 +331,4 @@
 @section('script')
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>
-    <script>
-
-    </script>
 @endsection
