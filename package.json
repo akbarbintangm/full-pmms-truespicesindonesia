@@ -10,7 +10,7 @@
         "production": "mix --production"
     },
     "devDependencies": {
-        "@popperjs/core": "^2.10.2",
+        "@popperjs/core": "^2.11.5",
         "@vue/cli": "^5.0.4",
         "@vue/cli-init": "^5.0.4",
         "@vue/cli-service-global": "^4.5.17",
