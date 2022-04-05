@@ -14,13 +14,26 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', function () {
-    return view('/auth-login');
+    return view('auth/login');
 });
 
 Auth::routes();
 
+// Dashboard
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Authentication
 Route::get('/auth-login', [App\Http\Controllers\LoginController::class, 'index'])->name('auth-login');
 Route::get('/auth-register', [App\Http\Controllers\RegisterController::class, 'index'])->name('auth-register');
-Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Label Print
 Route::get('/label-print', [App\Http\Controllers\LabelController::class, 'index'])->name('label-print');
+
+
+// Supplier
+
+
+// Bahan Baku
+
+
+// Produksi
