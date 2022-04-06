@@ -116,13 +116,13 @@
                                                             <td>Brandon</td>
                                                             <td><span
                                                                     class="badge badge-md bg-info text-white border-white round-lg">Shift
-                                                                    1 (08.00 - 16.00 WIB)</span></td>
+                                                                    1</span></td>
                                                             <td>Karjo</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span>
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
                                                             <td><a href="/detail-produksi"
                                                                     class="btn btn-primary">Detail</a></td>
@@ -136,13 +136,13 @@
                                                             <td>Charlie</td>
                                                             <td><span
                                                                     class="badge badge-md bg-warning text-white border-white round-lg">Shift
-                                                                    2 (16.00 - 22.00 WIB)</span></td>
+                                                                    2</span></td>
                                                             <td>Suratno</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span>
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
                                                             <td><a href="/detail-produksi"
                                                                     class="btn btn-primary">Detail</a></td>
@@ -296,6 +296,4 @@
 @section('script')
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>
-    <script src="{{ asset('lib/js/bundle.js') }}"></script>
-    <script src="{{ asset('lib/js/scripts.js') }}"></script>
 @endsection
