@@ -37,3 +37,5 @@ Route::get('/label-print', [App\Http\Controllers\LabelController::class, 'index'
 
 
 // Produksi
+Route::get('/harian-produksi', [ App\Http\Controllers\ProduksiController::class, 'day_production'])->name('harian-produksi');
+Route::get('/detail-produksi', [App\Http\Controllers\ProduksiController::class, 'detail_production'])->name('detail-produksi');
