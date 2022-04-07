@@ -24,4 +24,10 @@ class ProduksiController extends Controller
     {
         return view('produksi/transfer-produksi');
     }
+    public function next_step2()
+    {
+        return view('produksi/step-2');
+    }
+    
+
 }

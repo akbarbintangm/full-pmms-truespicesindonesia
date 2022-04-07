@@ -109,13 +109,13 @@
                 <h5 class="title">Bahan Baku</h5>
                 <ul class="nk-menu @yield('bahan-baku-menu')">
                     <li class="nk-menu-item has-sub @yield('bahan-baku-summary-menu-item')">
-                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link nk-menu-toggle">
+                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
                             <span class="nk-menu-text">Buat Summary</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
                     <li class="nk-menu-item has-sub @yield('bahan-baku-reputasi-menu-item')">
-                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link nk-menu-toggle">
+                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
                             <span class="nk-menu-text">Buat Rekapitulasi</span>
                         </a>

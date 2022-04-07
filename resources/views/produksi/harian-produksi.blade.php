@@ -141,7 +141,7 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. PO</th>
+                                                            <th>Label</th>
                                                             <th>Bahan Baku</th>
                                                             <th>Supplier</th>
                                                             <th>Line</th>
@@ -238,25 +238,15 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on">
-                                            <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. PO</label>
-                                    <input type="text" class="form-control" id="pay-amount" disabled>
-                                </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email-address">Label</label>
+                            <div class="form-control-wrap">
+                                <select class="form-select form-control form-control-lg" data-search="on">
+                                    <option value="default_option" disabled>- Cari -</option>
+                                    <option value="x">X.CLFRD0084</option>
+                                    <option value="y">X.CLFRD0085</option>
+                                    <option value="z">X.CLFRD0086</option>
+                                </select>
                             </div>
                         </div>
                         <div class="form-group mt-3">

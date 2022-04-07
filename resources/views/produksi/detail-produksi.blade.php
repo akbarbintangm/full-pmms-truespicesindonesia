@@ -208,6 +208,13 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
+                                                <div class="text-right">
+                                                    <a href="/harian-produksi/detail-produksi/step-2"
+                                                        class="btn btn-primary mb-3 text-right"><em
+                                                            class="icon ni ni-printer-fill"></em><span>Next Step 2</span>
+                                                    </a>
+
+                                                </div>
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
@@ -215,17 +222,76 @@
                                                             <th>Berat (Kg)</th>
                                                             <th>Susut (Kg)</th>
                                                             <th>Waktu</th>
+                                                            <th>Status</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>X.NMSATFRD0085</td>
+                                                            <td>001</td>
                                                             <td>20 Kg</td>
                                                             <td>0.10 Kg</td>
                                                             <td><em class="icon ni ni-calendar mr-2"></em>09.00 AM &mdash;
                                                                 <em class="icon ni ni-calendar mr-2"></em>03.00 PM
+                                                            </td>
+                                                            <td><button
+                                                                    class="btn btn-sm btn-outline-secondary">Draft</button>
+                                                            </td>
+                                                            <td>
+                                                                Elfath <br>
+                                                                <em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                            </td>
+                                                            <td>
+                                                                <li>
+                                                                    <div class="drodown">
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
+                                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <ul class="link-list-opt no-bdr">
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#next-step1"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-swap-alt-fill mr-2"></em>Next
+                                                                                            Step 1
+                                                                                        </span></a>
+                                                                                    </button>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit
+                                                                                            & Details</span>
+                                                                                        </button></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="#" class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>002</td>
+                                                            <td>20 Kg</td>
+                                                            <td>0.10 Kg</td>
+                                                            <td><em class="icon ni ni-calendar mr-2"></em>09.00 AM &mdash;
+                                                                <em class="icon ni ni-calendar mr-2"></em>03.00 PM
+                                                            </td>
+                                                            <td><button class="btn btn-sm btn-outline-info">Step 1</button>
                                                             </td>
                                                             <td>
                                                                 Elfath <br>
@@ -247,7 +313,7 @@
                                                                                         data-target="#next-step2"
                                                                                         class="justify">
                                                                                         <span><em
-                                                                                                class="icon ni ni-swap-alt-fill mr-2"></em>Lanjut
+                                                                                                class="icon ni ni-swap-alt-fill mr-2"></em>Next
                                                                                             Step 2
                                                                                         </span></a>
                                                                                     </button>
@@ -313,7 +379,8 @@
                         {{-- Input Bahan Baku --}}
                         <div class="nk-block-head">
                             <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku</h6>
+                                <h6 class="title nk-block-title">Input Bahan Baku </h6><span><em
+                                        class="icon ni ni-scan mr-2 text-primary"></em>X.NMSATFRD0084</span>
                             </div>
                         </div>
                         <div class="card card-bordered">
@@ -321,14 +388,14 @@
                                 <div class="row">
                                     <div class="col-xl-6">
                                         <div class="form-group">
-                                            <label class="form-label" for="email-address">Bahan Baku</label>
+                                            <label class="form-label" for="email-address">Kode Bag</label>
                                             <div class="form-control-wrap">
                                                 <select class="form-select form-control form-control-lg selectpicker"
                                                     data-search="on">
-                                                    <option value="" disabled>- Pilih Bahan Baku -</option>
-                                                    <option value="x">CL - Cloves</option>
-                                                    <option value="y">CLS - Cloves Stems</option>
-                                                    <option value="z">CLHPS - Cloves HPS</option>
+                                                    <option value="" disabled>- Cari Kode Bag -</option>
+                                                    <option value="x">001</option>
+                                                    <option value="y">002</option>
+                                                    <option value="z">003</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -368,104 +435,7 @@
                             </div>
                         </div>
 
-                        {{-- Step 1 --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Proses Step 1</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <h6>Hasil Proses 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
 
-                                <h6 class="mt-5">Reject 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Susut</h6>
-                                <hr>
-
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group mt-3">
-                                    <label class="form-label">Jam Selesai</label>
-                                    <input type="time" class="form-control" id="pay-amount"
-                                        placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                </div>
-
-                            </div>
-                        </div>
                         <div class="form-group text-right mt-3">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
@@ -479,7 +449,10 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="edit-modal">
+
+
+    {{-- Next Step 1 Modal --}}
+    <div class="modal fade" tabindex="-1" id="next-step1">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -491,247 +464,7 @@
                 <div class="modal-body">
 
                     <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label" for="email-address">Bahan Baku</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Pilih Bahan Baku -</option>
-                                                    <option value="x">CL - Cloves</option>
-                                                    <option value="y">CLS - Cloves Stems</option>
-                                                    <option value="z">CLHPS - Cloves HPS</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                        </div>
-                                    </div>
-                                </div>
 
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 1 --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Proses Step 1</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <h6>Hasil Proses 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Reject 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Susut</h6>
-                                <hr>
-
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group mt-3">
-                                    <label class="form-label">Jam Selesai</label>
-                                    <input type="time" class="form-control" id="pay-amount"
-                                        placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Next Step 2 Modal --}}
-    <div class="modal fade" tabindex="-1" id="next-step2">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Item</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-
-                    <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label" for="email-address">Bahan Baku</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Pilih Bahan Baku -</option>
-                                                    <option value="x">CL - Cloves</option>
-                                                    <option value="y">CLS - Cloves Stems</option>
-                                                    <option value="z">CLHPS - Cloves HPS</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 1 --}}
                         <div class="nk-block-head">
                             <div class="nk-block-head-content">
                                 <h6 class="title nk-block-title">Proses Step 1</h6>

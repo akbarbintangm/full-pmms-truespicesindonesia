@@ -130,7 +130,7 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. Batch Bahan Baku</th>
+                                                            <th>Label</th>
                                                             {{-- <th>Release Date</th> --}}
                                                             <th>Keterangan</th>
                                                             <th>Action</th>

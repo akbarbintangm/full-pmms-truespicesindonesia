@@ -71,9 +71,10 @@ Route::get('/label-print/detail-label-print/print-label', [App\Http\Controllers\
 
 
 // Bahan Baku
-
+Route::get('/bahan-baku', [App\Http\Controllers\BahanBakuController::class, 'index'])->name('bahan-baku');
 
 // Produksi
 Route::get('/harian-produksi', [ App\Http\Controllers\ProduksiController::class, 'day_production'])->name('harian-produksi');
 Route::get('/harian-produksi/detail-produksi', [App\Http\Controllers\ProduksiController::class, 'detail_production'])-> name('detail-produksi');
+Route::get('/harian-produksi/detail-produksi/step-2', [App\Http\Controllers\ProduksiController::class, 'next_step2'])-> name('step-2');
 Route::get('/transfer-produksi', [App\Http\Controllers\ProduksiController::class, 'trf_production'])->name('transfer-produksi');
