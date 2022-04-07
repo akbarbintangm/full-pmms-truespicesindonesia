@@ -14,23 +14,25 @@
                     <div class="nk-sidebar-menu">
                         {{-- Menu --}}
                         <ul class="nk-menu apps-menu">
-                            <li class="nk-menu-item active">
-                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navDashboards">
+                            <li class="nk-menu-item @yield('dashboard-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navDashboards"
+                                    title="Main Dashboard">
                                     <span class="nk-menu-icon"><em class="icon ni ni-dashboard"></em></span>
                                 </a>
                             </li>
-                            <li class="nk-menu-item">
-                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navApps">
+                            <li class="nk-menu-item @yield('label-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navApps" title="Label">
                                     <span class="nk-menu-icon"><em class="icon ni ni-menu-circled"></em></span>
                                 </a>
                             </li>
-                            <li class="nk-menu-item">
-                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navPages">
+                            <li class="nk-menu-item @yield('bahan-baku-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch " data-target="navPages"
+                                    title="Bahan Baku">
                                     <span class="nk-menu-icon"><em class="icon ni ni-files"></em></span>
                                 </a>
                             </li>
-                            <li class="nk-menu-item">
-                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMisc">
+                            <li class="nk-menu-item @yield('produksi-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMisc" title="Produksi">
                                     <span class="nk-menu-icon"><em class="icon ni ni-server"></em></span>
                                 </a>
                             </li>
@@ -80,12 +82,11 @@
     </div>
     <div class="nk-sidebar-main is-light">
         <div class="nk-sidebar-inner" data-simplebar>
-
-            <div class="nk-menu-content menu-active" data-content="navDashboards">
+            <div class="nk-menu-content @yield('dashboard-menu-content')" data-content="navDashboards">
                 <h5 class="title">Overviews</h5>
-                <ul class="nk-menu">
-                    <li class="nk-menu-item">
-                        <a href="/home" class="nk-menu-link">
+                <ul class="nk-menu @yield('dashboard-menu')">
+                    <li class="nk-menu-item @yield('dashboard-menu-item')">
+                        <a href="{{ route('dashboard') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-dashboard-fill"></em></span>
                             <span class="nk-menu-text">Dashboard</span>
                         </a>
@@ -93,71 +94,66 @@
 
                 </ul>{{-- .nk-menu --}}
             </div>
-            <div class="nk-menu-content" data-content="navApps">
+            <div class="nk-menu-content @yield('label-menu-content')" data-content="navApps">
                 <h5 class="title">Label Print</h5>
-                <ul class="nk-menu">
-                    <li class="nk-menu-item">
-                        <a href="/label-print" class="nk-menu-link">
+                <ul class="nk-menu @yield('label-menu')">
+                    <li class="nk-menu-item @yield('label-menu-item')">
+                        <a href="{{ route('label-print') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">Data Label Print</span>
                         </a>
                     </li>
-
                 </ul>{{-- .nk-menu --}}
             </div>
-            <div class="nk-menu-content" data-content="navPages">
+            <div class="nk-menu-content @yield('bahan-baku-menu-content')" data-content="navPages">
                 <h5 class="title">Bahan Baku</h5>
-                <ul class="nk-menu">
-                    <li class="nk-menu-item has-sub">
-                        <a href="/bahan-baku" class="nk-menu-link nk-menu-toggle">
+                <ul class="nk-menu @yield('bahan-baku-menu')">
+                    <li class="nk-menu-item has-sub @yield('bahan-baku-summary-menu-item')">
+                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
                             <span class="nk-menu-text">Buat Summary</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
-                    <li class="nk-menu-item has-sub">
-                        <a href="/bahan-baku" class="nk-menu-link nk-menu-toggle">
+                    <li class="nk-menu-item has-sub @yield('bahan-baku-reputasi-menu-item')">
+                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
                             <span class="nk-menu-text">Buat Rekapitulasi</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
-
-
                 </ul>{{-- .nk-menu --}}
             </div>
-            <div class="nk-menu-content" data-content="navMisc">
+            <div class="nk-menu-content @yield('produksi-menu-content')" data-content="navMisc">
                 <h5 class="title">Produksi</h5>
-                <ul class="nk-menu">
-                    <li class="nk-menu-item">
-                        <a href="html/pages/auths/auth-login.html" class="nk-menu-link">
+                <ul class="nk-menu @yield('produksi-menu')">
+                    <li class="nk-menu-item @yield('produksi-transfer-menu-item')">
+                        <a href="#" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">Transfer Produksi</span></a>
                     </li>
-                    <li class="nk-menu-item">
+                    <li class="nk-menu-item @yield('produksi-harian-menu-item')">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">Harian Produksi</span>
                         </a>
-
                         <ul class="nk-menu-sub">
-                            <li class="nk-menu-item">
-                                <a href="/harian-produksi" class="nk-menu-link"><span class="nk-menu-text">Data Harian Produksi</span></a>
+                            <li class="nk-menu-item @yield('produksi-harian-data-menu-item')">
+                                <a href="{{ route('harian-produksi') }}" class="nk-menu-link"><span
+                                        class="nk-menu-text">Data
+                                        Harian Produksi</span></a>
                             </li>
-                            <li class="nk-menu-item">
-                                <a href="html/products.html" class="nk-menu-link"><span class="nk-menu-text">Buruh Produksi</span></a>
+                            <li class="nk-menu-item @yield('produksi-harian-buruh-menu-item')">
+                                <a href="#" class="nk-menu-link"><span class="nk-menu-text">Buruh
+                                        Produksi</span></a>
                             </li>
-                            
                         </ul><!-- .nk-menu-sub -->
                     </li>
-                    <li class="nk-menu-item">
-                        <a href="html/pages/auths/auth-success.html" class="nk-menu-link">
+                    <li class="nk-menu-item @yield('produksi-wip-menu-item')">
+                        <a href="#" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">WIP Produksi</span></a>
                     </li>
-
                 </ul>{{-- .nk-menu --}}
             </div>
-
-
         </div>
     </div>
 </div>

@@ -4,6 +4,49 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
+@section('dashboard-menu-content')
+    menu-active
+@endsection
+@section('dashboard-menu')
+    active
+@endsection
+@section('dashboard-menu-item')
+    active current-page
+@endsection
+
+@section('label-menu-content')
+@endsection
+@section('label-menu')
+@endsection
+@section('label-menu-item')
+@endsection
+
+@section('bahan-baku-menu-content')
+@endsection
+@section('bahan-baku-menu')
+@endsection
+@section('bahan-baku-summary-menu-item')
+@endsection
+@section('bahan-baku-reputasi-menu-item')
+@endsection
+
+@section('produksi-menu-content')
+@endsection
+@section('produksi-menu')
+@endsection
+@section('produksi-menu-item')
+@endsection
+@section('produksi-transfer-menu-item')
+@endsection
+@section('produksi-harian-menu-item')
+@endsection
+@section('produksi-harian-data-menu-item')
+@endsection
+@section('produksi-harian-buruh-menu-item')
+@endsection
+@section('produksi-wip-menu-item')
+@endsection
+
 @section('content')
     {{-- sidebar @s --}}
     @include('layouts.sidebar')
@@ -163,8 +206,8 @@
                                             </div>{{-- .nk-ecwg --}}
                                         </div>{{-- .card --}}
                                     </div>{{-- .col --}}
-                                    
-                                    
+
+
                                     <div class="col-xxl-12">
                                         <div class="card card-full">
                                             <div class="card-inner">
@@ -311,7 +354,7 @@
                                             </div>
                                         </div>{{-- .card --}}
                                     </div>
-                                    
+
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>

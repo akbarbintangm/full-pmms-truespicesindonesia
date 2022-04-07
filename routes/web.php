@@ -15,11 +15,10 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes();
 
-
-// Route configurations:
+/* // Route configurations:
 Route::get('/config-route', function() {
     $status = Artisan::call('route:clear');
-    return '<h1>Configurations cleared</h1>';
+    return '<h1>Route cleared</h1>';
 });
 
 // Clear configurations:
@@ -44,11 +43,19 @@ Route::get('/cache-view', function() {
 Route::get('/config-cache', function() {
     $status = Artisan::call('config:Cache');
     return '<h1>Configurations cache cleared</h1>';
-});
+}); */
 
 // Dashboard
+Route::get('/', function() {
+    $status1 = Artisan::call('route:clear');
+    $status2 = Artisan::call('config:clear');
+    $status3 = Artisan::call('cache:clear');
+    $status4 = Artisan::call('view:clear');
+    return view('home');
+});
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/dashboard', [App\Http\Controllers\HomeController::class, 'index'])->name('dashboard');
 
 // Authentication
 Route::get('/auth-login', [App\Http\Controllers\LoginController::class, 'index'])->name('auth-login');
@@ -66,4 +73,4 @@ Route::get('/label-print', [App\Http\Controllers\LabelController::class, 'index'
 
 // Produksi
 Route::get('/harian-produksi', [ App\Http\Controllers\ProduksiController::class, 'day_production'])->name('harian-produksi');
-Route::get('/detail-produksi', [App\Http\Controllers\ProduksiController::class, 'detail_production'])->name('detail-produksi');
+Route::get('/harian-produksi/detail-produksi', [App\Http\Controllers\ProduksiController::class, 'detail_production'])->name('detail-produksi');

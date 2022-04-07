@@ -4,6 +4,51 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
+@section('dashboard-menu-content')
+@endsection
+@section('dashboard-menu')
+@endsection
+@section('dashboard-menu-item')
+@endsection
+
+@section('label-menu-content')
+@endsection
+@section('label-menu')
+@endsection
+@section('label-menu-item')
+@endsection
+
+@section('bahan-baku-menu-content')
+@endsection
+@section('bahan-baku-menu')
+@endsection
+@section('bahan-baku-summary-menu-item')
+@endsection
+@section('bahan-baku-reputasi-menu-item')
+@endsection
+
+@section('produksi-menu-content')
+    menu-active
+@endsection
+@section('produksi-menu')
+    active
+@endsection
+@section('produksi-menu-item')
+    active current-page
+@endsection
+@section('produksi-transfer-menu-item')
+@endsection
+@section('produksi-harian-menu-item')
+    has-sub active current-page
+@endsection
+@section('produksi-harian-data-menu-item')
+    active current-page
+@endsection
+@section('produksi-harian-buruh-menu-item')
+@endsection
+@section('produksi-wip-menu-item')
+@endsection
+
 @section('content')
     {{-- sidebar @s --}}
     @include('layouts.sidebar')
@@ -124,7 +169,7 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><a href="/detail-produksi"
+                                                            <td><a href="{{ route('detail-produksi') }}"
                                                                     class="btn btn-primary">Detail</a></td>
                                                         </tr>
 
@@ -144,7 +189,7 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><a href="/detail-produksi"
+                                                            <td><a href="{{ route('detail-produksi') }}"
                                                                     class="btn btn-primary">Detail</a></td>
                                                         </tr>
                                                     </tbody>

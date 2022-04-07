@@ -91,13 +91,12 @@
         fileName = _currentURL.substring(0, (_currentURL.indexOf("#") == -1) ? _currentURL.length : _currentURL.indexOf("#")),
         fileName = fileName.substring(0, (fileName.indexOf("?") == -1) ? fileName.length : fileName.indexOf("?"));
 
-        $(_link).each(function() {
+        /* $(_link).each(function() {
             var self = $(this), _self_link = self.attr('href');
             if (fileName.match(_self_link)) {
                 self.closest("li").addClass('active current-page').parents().closest("li").addClass("active current-page");
                 self.closest("li").children('.nk-menu-sub').css('display','block');
                 self.parents().closest("li").children('.nk-menu-sub').css('display','block');
-
                 $('.nk-menu-switch').parent().removeClass('active');
                 $('.'+_menu_content).removeClass(_menu_active);
                 var _closest_content = self.closest('.'+_menu_content).data('content');
@@ -106,8 +105,7 @@
             } else {
                 self.closest("li").removeClass('active current-page').parents().closest("li:not(.current-page)").removeClass("active");
             }
-        });
-
+        }); */
     };
 
     // PasswordSwitch @v1.0
