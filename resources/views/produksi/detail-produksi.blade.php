@@ -69,7 +69,8 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="/harian-produksi"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('harian-produksi') }}"><em
+                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Produksi
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
