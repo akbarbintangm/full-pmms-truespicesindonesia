@@ -20,4 +20,8 @@ class ProduksiController extends Controller
     {
         return view('produksi/detail-produksi');
     }
+    public function trf_production()
+    {
+        return view('produksi/transfer-produksi');
+    }
 }

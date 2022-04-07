@@ -64,6 +64,7 @@ Route::get('/auth-register', [App\Http\Controllers\RegisterController::class, 'i
 // Label Print
 Route::get('/label-print', [App\Http\Controllers\LabelController::class, 'index'])->name('label-print');
 Route::get('/label-print/detail-label-print', [App\Http\Controllers\LabelController::class, 'detail'])->name('detail-label-print');
+Route::get('/label-print/detail-label-print/print-label', [App\Http\Controllers\LabelController::class, 'print_label'])->name('print-label');
 
 
 // Supplier
@@ -74,4 +75,5 @@ Route::get('/label-print/detail-label-print', [App\Http\Controllers\LabelControl
 
 // Produksi
 Route::get('/harian-produksi', [ App\Http\Controllers\ProduksiController::class, 'day_production'])->name('harian-produksi');
-Route::get('/harian-produksi/detail-produksi', [App\Http\Controllers\ProduksiController::class, 'detail_production'])->name('detail-produksi');
+Route::get('/harian-produksi/detail-produksi', [App\Http\Controllers\ProduksiController::class, 'detail_production'])-> name('detail-produksi');
+Route::get('/transfer-produksi', [App\Http\Controllers\ProduksiController::class, 'trf_production'])->name('transfer-produksi');

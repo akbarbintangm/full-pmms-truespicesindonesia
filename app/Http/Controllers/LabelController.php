@@ -15,4 +15,9 @@ class LabelController extends Controller
     {
         return view('label/detail-label-print');
     }
+
+    public function print_label()
+    {
+        return view('label/print-label');
+    }
 }

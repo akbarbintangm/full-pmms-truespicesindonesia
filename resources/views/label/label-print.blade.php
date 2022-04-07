@@ -146,7 +146,35 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><a href="/label-print/detail-label-print" class="btn btn-primary">Detail</a></td>
+                                                            <td><li>
+                                                                    <div class="drodown">
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
+                                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <ul class="link-list-opt no-bdr">
+                                                                                <li>
+                                                                                    <a href="/label-print/detail-label-print" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="#" class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                                </td>
                                                         </tr>
                                                         {{-- <tr>
                                                             <td>X.CLFRD0002</td>

@@ -216,7 +216,7 @@
                                                 <form action="">
 
                                                     <div class="text-right">
-                                                        <a href="#" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em><span>Cetak Label</span>
+                                                        <a href="/label-print/detail-label-print/print-label" target="_blank" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em><span>Cetak Label</span>
                                                         </a>
                                                         <a href="#" class="btn btn-success mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Kirim</span>
                                                         </a>
