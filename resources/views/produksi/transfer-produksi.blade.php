@@ -95,12 +95,7 @@
                                                             </div> --}}
                                                         </div>
                                                     </li>
-                                                    <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Buat Laporan</span>
-                                                        </button>
-                                                    </li>
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -112,25 +107,51 @@
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <div class="card-inner">
-                                                    <div class="card-title-group">
-                                                        <div class="card-title">
-                                                            <h6 class="title">Total Produksi</h6>
-                                                        </div>
+                                                <!-- With Footer Header -->
+                                                <div class="card card-bordered">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                        <em class="icon ni ni-scan mr-2"></em>X.NMSATFRD0084
                                                     </div>
-                                                    <div class="data">
-                                                        <div class="data-group">
-                                                            <div class="amount">100</div>
-                                                            <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                    <div class="card-body">
+                                                        <div class="row">
+                                                            <div class="col-xl-6">
+                                                                <h5 class="card-title">CL - Cloves</h5>
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
+                                                                </p>
+
+                                                            </div>
+                                                            <div class="col-xl-6 text-right">
+                                                                <h5 class="card-title">Total : 1 Karung</h5>
+
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span class="change up text-danger"><em
-                                                                    class="icon ni ni-arrow-long-up"></em>4.63%</span><span>
-                                                                Today</span></div>
                                                     </div>
-                                                </div>{{-- .card-inner --}}
+                                                    <div class="card-footer border-top text-muted ">
+                                                        <div class="row">
+
+                                                            <div class="col-xl-6">
+                                                                <p class="card-text ">
+                                                                    <em class="icon ni ni-alert-circle mr-2"></em>Berat Sak = 0.2 Kg
+                                                                </p>
+    
+                                                            </div>
+                                                            <div class="col-xl-6">
+                                                                <p class="card-text text-right">
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>Enrico<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+
+
+
+
+                                                    </div>
+                                                </div>
+
+
                                             </div>{{-- .nk-ecwg --}}
                                         </div>{{-- .card --}}
                                     </div>{{-- .col --}}
@@ -141,57 +162,54 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. PO</th>
-                                                            <th>Bahan Baku</th>
-                                                            <th>Supplier</th>
-                                                            <th>Line</th>
-                                                            <th>Team Leader</th>
-                                                            <th>Shift</th>
-                                                            <th>Supervisor</th>
-                                                            <th>Keterangan</th>
-                                                            <th>Aksi</th>
+                                                            <th>No. Karung</th>
+                                                            <th>Berat Bruto (Kg)</th>
+                                                            <th>Berat Bersih (Kg)</th>
+                                                            <th>Berat Netto Bahan Baku (Kg)</th>
+                                                            <th>Susut (Kg)</th>
+                                                            <th>Foto</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>X.NMSATFRD0084</td>
-                                                            <td>CL - Cloves</td>
-                                                            <td>KDK - Kadek</td>
-                                                            <td>A</td>
-                                                            <td>Brandon</td>
-                                                            <td><span
-                                                                    class="badge badge-md bg-info text-white border-white round-lg">Shift
-                                                                    1</span></td>
-                                                            <td>Karjo</td>
+
+                                                            <td>001</td>
                                                             <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+
+                                                                <div class="form-group">
+                                                                    <input type="text" class="form-control"
+                                                                        placeholder="Berat Bruto (Kg)">
+                                                                </div>
+
                                                             </td>
-                                                            <td><a href="{{ route('detail-produksi') }}"
-                                                                    class="btn btn-primary">Detail</a></td>
+                                                            <td>
+                                                                <div class="form-group">
+                                                                    <input type="text" class="form-control"
+                                                                        placeholder="Berat Bersih (Kg)" disabled>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <div class="form-group">
+                                                                    <input type="text" class="form-control"
+                                                                        placeholder="Berat Lama (Kg)" value="25.0" disabled>
+                                                                </div>
+
+                                                            </td>
+                                                            <td>
+                                                                <div class="form-group">
+                                                                    <input type="text" class="form-control"
+                                                                        placeholder="Susut (Kg)" disabled>
+                                                                </div>
+                                                            </td>
+                                                            <td>
+                                                                <button class="btn btn-primary" data-toggle="modal"
+                                                                    data-target="#modal-add">
+                                                                    <em class="icon ni ni-camera mr-3"></em>Upload Foto
+                                                                </button>
+
+                                                            </td>
                                                         </tr>
 
-                                                        <tr>
-                                                            <td>X.NMSATFRD0085</td>
-                                                            <td>CLHPS - Cloves HPS</td>
-                                                            <td>ANT - Anton</td>
-                                                            <td>B</td>
-                                                            <td>Charlie</td>
-                                                            <td><span
-                                                                    class="badge badge-md bg-warning text-white border-white round-lg">Shift
-                                                                    2</span></td>
-                                                            <td>Suratno</td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td><a href="{{ route('detail-produksi') }}"
-                                                                    class="btn btn-primary">Detail</a></td>
-                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -220,7 +238,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Buat Laporan</h5>
+                    <h5 class="modal-title">Tambahkan Foto</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -228,107 +246,33 @@
                 <div class="modal-body">
                     <form action="#" class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label" for="email-address">Supplier</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Supplier -</option>
-                                    <option value="x">KDK - Kadek</option>
-                                    <option value="y">ANT - Anton / Poppy</option>
-                                    <option value="z">CRS - Cristian</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on">
-                                            <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. PO</label>
-                                    <input type="text" class="form-control" id="pay-amount" disabled>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group mt-3">
-                            <label class="form-label" for="email-address">Line</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Team Lead -</option>
-                                    <option value="a">A</option>
-                                    <option value="b">B</option>
-                                    <option value="c">C</option>
-                                    <option value="d">D</option>
-                                    <option value="e">E</option>
-                                    <option value="f">F</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-xl-6 col-sm-6">
-                                <div class="form-group">
-                                    <label class="form-label" for="default-07">Anggota Line</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on" multiple>
-                                            <option value="option_select0" disabled>- Pilih Anggota -</option>
-                                            <option value="option_select1">Brandon</option>
-                                            <option value="option_select2">Charlie</option>
-                                            <option value="option_select2">Sugestian</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-sm-6">
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Leader</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on">
-                                            <option value="default_option" disabled>- Pilih Team Lead -</option>
-                                            <option value="x">Enrico</option>
-                                            <option value="y">Alfin</option>
-                                            <option value="z">Elfath</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group mt-2">
-                            <label class="form-label" for="email-address">Shift</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Shift -</option>
-                                    <option value="x">Shift 1 (08.00 - 16.00 WIB)</option>
-                                    <option value="x">Shift 2 (15.00 - 20.00 WIB)</option>
-                                </select>
-                            </div>
+                            <input type="file" class="dropify" data-height="250">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="email-address">Supervisor</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Supervisor -</option>
-                                    <option value="x">Reky</option>
-                                    <option value="x">Elmasalafi</option>
-                                    <option value="x">Maulana</option>
+                            <video autoplay></video>
+                            <canvas class="d-none"></canvas>
+
+                            <div class="video-options">
+                                <select name="" id="" class="custom-select">
+                                    <option value="">Select camera</option>
                                 </select>
                             </div>
+
+                            <img class="screenshot-image d-none" alt="">
+
+                            <div class="controls">
+                                <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
+                                <button class="btn btn-info pause d-none" title="Pause"><i
+                                        data-feather="pause"></i></button>
+                                <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
+                                        data-feather="image"></i></button>
+                            </div>
                         </div>
-                        <div class="form-group text-right">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
+
                     </form>
                 </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                 </div>
             </div>
         </div>
@@ -336,9 +280,108 @@
 @endsection
 
 
-
-
 @section('script')
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>
+    <script>
+        $('.dropify').dropify();
+    </script>
+    <script>
+        feather.replace();
+
+        const controls = document.querySelector('.controls');
+        const cameraOptions = document.querySelector('.video-options>select');
+        const video = document.querySelector('video');
+        const canvas = document.querySelector('canvas');
+        const screenshotImage = document.querySelector('img');
+        const buttons = [...controls.querySelectorAll('button')];
+        let streamStarted = false;
+
+        const [play, pause, screenshot] = buttons;
+
+        const constraints = {
+            video: {
+                width: {
+                    min: 1280,
+                    ideal: 1920,
+                    max: 2560,
+                },
+                height: {
+                    min: 720,
+                    ideal: 1080,
+                    max: 1440
+                },
+            }
+        };
+
+        cameraOptions.onchange = () => {
+            const updatedConstraints = {
+                ...constraints,
+                deviceId: {
+                    exact: cameraOptions.value
+                }
+            };
+
+            startStream(updatedConstraints);
+        };
+
+        play.onclick = () => {
+            if (streamStarted) {
+                video.play();
+                play.classList.add('d-none');
+                pause.classList.remove('d-none');
+                return;
+            }
+            if ('mediaDevices' in navigator && navigator.mediaDevices.getUserMedia) {
+                const updatedConstraints = {
+                    ...constraints,
+                    deviceId: {
+                        exact: cameraOptions.value
+                    }
+                };
+                startStream(updatedConstraints);
+            }
+        };
+
+        const pauseStream = () => {
+            video.pause();
+            play.classList.remove('d-none');
+            pause.classList.add('d-none');
+        };
+
+        const doScreenshot = () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            screenshotImage.src = canvas.toDataURL('image/webp');
+            screenshotImage.classList.remove('d-none');
+        };
+
+        pause.onclick = pauseStream;
+        screenshot.onclick = doScreenshot;
+
+        const startStream = async (constraints) => {
+            const stream = await navigator.mediaDevices.getUserMedia(constraints);
+            handleStream(stream);
+        };
+
+
+        const handleStream = (stream) => {
+            video.srcObject = stream;
+            play.classList.add('d-none');
+            pause.classList.remove('d-none');
+            screenshot.classList.remove('d-none');
+
+        };
+
+
+        const getCameraSelection = async () => {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            const videoDevices = devices.filter(device => device.kind === 'videoinput');
+            const options = videoDevices.map(videoDevice => {
+                return `<option value="${videoDevice.deviceId}">${videoDevice.label}</option>`;
+            });
+            cameraOptions.innerHTML = options.join('');
+        };
+
+        getCameraSelection();
+    </script>
 @endsection

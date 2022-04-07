@@ -216,11 +216,16 @@
                                                 <form action="">
 
                                                     <div class="text-right">
-                                                        <a href="/label-print/detail-label-print/print-label" target="_blank" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em><span>Cetak Label</span>
+                                                        <a href="/label-print/detail-label-print/print-label"
+                                                            target="_blank" class="btn btn-primary mb-3 text-right"><em
+                                                                class="icon ni ni-printer-fill"></em><span>Cetak
+                                                                Label</span>
                                                         </a>
-                                                        <a href="#" class="btn btn-success mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Kirim</span>
+                                                        <a href="/transfer-produksi"
+                                                            class="btn btn-success mb-3 text-right"><em
+                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Kirim</span>
                                                         </a>
-                                                        
+
                                                     </div>
                                                     <table class="datatable-init table">
                                                         <thead>
@@ -399,7 +404,8 @@
                         <img class="screenshot-image d-none" alt="">
 
                         <div class="controls">
-                            <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
+                            <button class="btn btn-danger play" title="Play"><i
+                                    data-feather="play-circle"></i></button>
                             <button class="btn btn-info pause d-none" title="Pause"><i
                                     data-feather="pause"></i></button>
                             <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i

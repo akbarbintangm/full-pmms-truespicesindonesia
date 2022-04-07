@@ -126,7 +126,7 @@
                 <h5 class="title">Produksi</h5>
                 <ul class="nk-menu @yield('produksi-menu')">
                     <li class="nk-menu-item @yield('produksi-transfer-menu-item')">
-                        <a href="#" class="nk-menu-link">
+                        <a href="/transfer-produksi" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">Transfer Produksi</span></a>
                     </li>
