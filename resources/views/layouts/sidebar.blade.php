@@ -2,8 +2,8 @@
     <div class="nk-sidebar-bar">
         <div class="nk-apps-brand">
             <a href="html/index.html" class="logo-link">
-                <img class="logo-light logo-img" src="{{ asset('lib/images/logo-full.png') }}" srcset="{{ asset('lib/images/logo-full.png') }} 2x"
-                    alt="logo">
+                <img class="logo-light logo-img" src="{{ asset('lib/images/logo-full.png') }}"
+                    srcset="{{ asset('lib/images/logo-full.png') }} 2x" alt="logo">
                 <img class="logo-dark logo-img" src="{{ asset('lib/images/logo-full.png') }}"
                     srcset="{{ asset('lib/images/logo-full.png') }} 2x" alt="logo-dark">
             </a>
@@ -35,10 +35,10 @@
                                 </a>
                             </li>
                             {{-- <li class="nk-menu-hr"></li> --}}
-                            
+
                         </ul>
                     </div>
-                    
+
                 </div>
                 <div class="nk-sidebar-profile nk-sidebar-profile-fixed dropdown">
                     <a href="#" data-toggle="dropdown" data-offset="50,-50">
@@ -80,7 +80,7 @@
     </div>
     <div class="nk-sidebar-main is-light">
         <div class="nk-sidebar-inner" data-simplebar>
-           
+
             <div class="nk-menu-content menu-active" data-content="navDashboards">
                 <h5 class="title">Overviews</h5>
                 <ul class="nk-menu">
@@ -90,7 +90,7 @@
                             <span class="nk-menu-text">Dashboard</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
-                    
+
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content" data-content="navApps">
@@ -102,7 +102,7 @@
                             <span class="nk-menu-text">Data Label Print</span>
                         </a>
                     </li>
-                    
+
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content" data-content="navPages">
@@ -120,33 +120,44 @@
                             <span class="nk-menu-text">Buat Rekapitulasi</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
-                    
-                    
+
+
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content" data-content="navMisc">
                 <h5 class="title">Produksi</h5>
                 <ul class="nk-menu">
                     <li class="nk-menu-item">
-                        <a href="html/pages/auths/auth-login.html" class="nk-menu-link" target="_blank">
+                        <a href="html/pages/auths/auth-login.html" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">Transfer Produksi</span></a>
                     </li>
                     <li class="nk-menu-item">
-                        <a href="html/pages/auths/auth-register.html" class="nk-menu-link" target="_blank">
+                        <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
-                            <span class="nk-menu-text">Harian Produksi</span></a>
+                            <span class="nk-menu-text">Harian Produksi</span>
+                        </a>
+
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item">
+                                <a href="/harian-produksi" class="nk-menu-link"><span class="nk-menu-text">Data Harian Produksi</span></a>
+                            </li>
+                            <li class="nk-menu-item">
+                                <a href="html/products.html" class="nk-menu-link"><span class="nk-menu-text">Buruh Produksi</span></a>
+                            </li>
+                            
+                        </ul><!-- .nk-menu-sub -->
                     </li>
                     <li class="nk-menu-item">
-                        <a href="html/pages/auths/auth-success.html" class="nk-menu-link" target="_blank">
+                        <a href="html/pages/auths/auth-success.html" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
                             <span class="nk-menu-text">WIP Produksi</span></a>
                     </li>
-                    
+
                 </ul>{{-- .nk-menu --}}
             </div>
-            
-            
+
+
         </div>
     </div>
 </div>

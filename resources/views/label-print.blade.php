@@ -243,6 +243,6 @@
 
 
 @section('script')
-    <script src="{{ asset('lib/js/dashlite/bundle.js?ver=2.9.1') }}"></script>
-    <script src="{{ asset('lib/js/dashlite/scripts.js?ver=2.9.1') }}"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>
 @endsection

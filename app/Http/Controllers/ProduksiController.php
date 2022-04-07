@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class ProduksiController extends Controller
+{
+    public function index()
+    {
+        return view('home');
+    }
+
+    public function day_production()
+    {
+        return view('produksi/harian-produksi');
+    }
+
+    public function detail_production()
+    {
+        return view('produksi/detail-produksi');
+    }
+}
