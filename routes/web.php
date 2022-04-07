@@ -13,13 +13,41 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('auth/login');
-});
-
 Auth::routes();
 
+
+// Route configurations:
+Route::get('/config-route', function() {
+    $status = Artisan::call('route:clear');
+    return '<h1>Configurations cleared</h1>';
+});
+
+// Clear configurations:
+Route::get('/config-clear', function() {
+    $status = Artisan::call('config:clear');
+    return '<h1>Configurations cleared</h1>';
+});
+
+// Clear cache:
+Route::get('/cache-clear', function() {
+    $status = Artisan::call('cache:clear');
+    return '<h1>Cache cleared</h1>';
+});
+
+// Clear view:
+Route::get('/cache-view', function() {
+    $status = Artisan::call('view:clear');
+    return '<h1>Cache cleared</h1>';
+});
+
+// Clear configuration cache:
+Route::get('/config-cache', function() {
+    $status = Artisan::call('config:Cache');
+    return '<h1>Configurations cache cleared</h1>';
+});
+
 // Dashboard
+Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 // Authentication
