@@ -63,6 +63,7 @@ Route::get('/auth-register', [App\Http\Controllers\RegisterController::class, 'i
 
 // Label Print
 Route::get('/label-print', [App\Http\Controllers\LabelController::class, 'index'])->name('label-print');
+Route::get('/label-print/detail-label-print', [App\Http\Controllers\LabelController::class, 'detail'])->name('detail-label-print');
 
 
 // Supplier

@@ -131,26 +131,33 @@
                                                     <thead>
                                                         <tr>
                                                             <th>No. Batch Bahan Baku</th>
-                                                            <th>Release Date</th>
+                                                            {{-- <th>Release Date</th> --}}
+                                                            <th>Keterangan</th>
                                                             <th>Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>X.NMSATFRD0084</td>
+                                                            <td>X.CLFRD0001</td>
+                                                            {{-- <td>{{ date('l, d F Y - g:i A') }}</td> --}}
+                                                            <td>
+                                                                Elfath <br>
+                                                                <em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                            </td>
+                                                            <td><a href="/label-print/detail-label-print" class="btn btn-primary">Detail</a></td>
+                                                        </tr>
+                                                        {{-- <tr>
+                                                            <td>X.CLFRD0002</td>
                                                             <td>{{ date('l, d F Y - g:i A') }}</td>
                                                             <td><a href="" class="btn btn-primary">Detail</a></td>
                                                         </tr>
                                                         <tr>
-                                                            <td>X.NMSATFRD0084</td>
+                                                            <td>X.CLFRD0003</td>
                                                             <td>{{ date('l, d F Y - g:i A') }}</td>
                                                             <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>X.NMSATFRD0084</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
+                                                        </tr> --}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -179,13 +186,14 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Bahan Baku</h5>
+                    <h5 class="modal-title">Cetak Label</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
                     <form action="#" class="form-validate is-alter">
+
                         <div class="form-group row">
                             <div class="col-xl-6 col-sm-6">
 
@@ -232,41 +240,20 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Communication</label>
-                            <ul class="custom-control-group g-3 align-center">
-                                <li>
-                                    <div class="custom-control custom-control-sm custom-checkbox">
-                                        <input type="checkbox" class="custom-control-input" id="com-email">
-                                        <label class="custom-control-label" for="com-email">Email</label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-control-sm custom-checkbox">
-                                        <input type="checkbox" class="custom-control-input" id="com-sms">
-                                        <label class="custom-control-label" for="com-sms">SMS</label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-control-sm custom-checkbox">
-                                        <input type="checkbox" class="custom-control-input" id="com-phone">
-                                        <label class="custom-control-label" for="com-phone">Phone</label>
-                                    </div>
-                                </li>
-                            </ul>
+                            <label class="form-label">No. PO</label>
+                            <input type="number" class="form-control" id="pay-amount" placeholder="0001" disabled>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="pay-amount">Amount</label>
-                            <div class="form-control-wrap">
-                                <input type="text" class="form-control" id="pay-amount">
-                            </div>
+                            <label class="form-label">Label</label>
+                            <input type="number" class="form-control" id="pay-amount" placeholder="X.CLFRD0001" disabled>
                         </div>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-lg btn-primary">Save Informations</button>
+                        <div class="form-group text-right">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer bg-light">
-                    <span class="sub-text">Modal Footer Text</span>
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                 </div>
             </div>
         </div>

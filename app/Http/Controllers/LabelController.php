@@ -8,6 +8,11 @@ class LabelController extends Controller
 {
     public function index()
     {
-        return view('label-print');
+        return view('label/label-print');
+    }
+
+    public function detail()
+    {
+        return view('label/detail-label-print');
     }
 }
