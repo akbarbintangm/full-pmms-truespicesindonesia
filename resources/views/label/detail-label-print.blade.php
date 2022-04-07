@@ -1,3 +1,120 @@
+<style>
+    .screenshot-image {
+        width: 150px;
+        height: 90px;
+        border-radius: 4px;
+        border: 2px solid whitesmoke;
+        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+        position: absolute;
+        bottom: 5px;
+        left: 10px;
+        background: white;
+    }
+
+    .display-cover {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 70%;
+        margin: 5% auto;
+        position: relative;
+    }
+
+    video {
+        //margin: 5% auto;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.2);
+    }
+
+    .video-options {
+        position: absolute;
+        left: 20px;
+        top: 30px;
+    }
+
+    .controls {
+        position: absolute;
+        right: 20px;
+        top: 20px;
+        display: flex;
+
+    }
+
+    .controls>button {
+        width: 45px;
+        height: 45px;
+        text-align: center;
+        border-radius: 100%;
+        margin: 0 6px;
+        background: transparent;
+
+        &:hover {
+            svg {
+                color: white !important;
+            }
+        }
+    }
+
+
+    @media (min-width: 300px) and (max-width: 400px) {
+        .controls {
+            flex-direction: column;
+
+            button {
+                margin: 5px 0 !important;
+            }
+        }
+    }
+
+    .controls>button>svg {
+        height: 20px;
+        width: 18px;
+        text-align: center;
+        margin: 0 auto;
+        padding: 0;
+    }
+
+    .controls button:nth-child(1) {
+        border: 2px solid #D2002E;
+
+        svg {
+            color: #D2002E;
+
+        }
+    }
+
+    .controls button:nth-child(2) {
+        border: 2px solid #008496;
+
+        svg {
+            color: #008496;
+        }
+    }
+
+    .controls button:nth-child(3) {
+        border: 2px solid #00B541;
+
+        svg {
+            color: #00B541;
+        }
+    }
+
+    .controls>button {
+        width: 45px;
+        height: 45px;
+        text-align: center;
+        border-radius: 100%;
+        margin: 0 6px;
+        background: transparent;
+
+        &:hover {
+            svg {
+                color: white;
+            }
+        }
+    }
+
+</style>
 @extends('layouts.app')
 
 @section('body')
@@ -43,12 +160,7 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Tambah Item</span>
-                                                        </button>
-                                                    </li>
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -76,7 +188,7 @@
 
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total : 10 Karung</h5>
+                                                                <h5 class="card-title">Total : 3 Karung</h5>
 
                                                             </div>
                                                         </div>
@@ -97,49 +209,146 @@
                                         </div>{{-- .card --}}
                                     </div>{{-- .col --}}
                                     <div class="col-xxl-12">
+
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <table class="datatable-init table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>No. Karung</th>
-                                                            <th>Berat Bruto (Kg)</th>
-                                                            <th>Berat Sak (Kg)</th>
-                                                            <th>Berat Netto (Kg)</th>
-                                                            <th>Foto</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>001</td>
-                                                            <td>
-                                                                <div class="form-group">
-                                                                    <input type="text" class="form-control"
-                                                                        placeholder="Berat Bruto (Kg)">
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="form-group">
-                                                                    <input type="text" class="form-control"
-                                                                        placeholder="0.2" value="0.2" disabled>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="form-group">
-                                                                    <input type="text" class="form-control"
-                                                                        placeholder="0" disabled>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="form-group">
-                                                                    <input type="file" class="form-control" placeholder="Berat Bruto (Kg)">
-                                                                </div>
-                                                            </td>
-                                                            
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+                                                <form action="">
+
+                                                    <div class="text-right">
+                                                        <a href="#" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em><span>Cetak Label</span>
+                                                        </a>
+                                                        <a href="#" class="btn btn-success mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Kirim</span>
+                                                        </a>
+                                                        
+                                                    </div>
+                                                    <table class="datatable-init table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>#</th>
+                                                                <th>No. Karung</th>
+                                                                <th>Berat Bruto (Kg)</th>
+                                                                <th>Berat Sak (Kg)</th>
+                                                                <th>Berat Netto (Kg)</th>
+                                                                <th>Foto</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td style="width: 5px;">
+                                                                    <div
+                                                                        class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input type="checkbox" class="custom-control-input"
+                                                                            id="check1">
+                                                                        <label class="custom-control-label"
+                                                                            for="check1"></label>
+                                                                    </div>
+                                                                </td>
+                                                                <td>001</td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="Berat Bruto (Kg)">
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <button class="btn btn-primary" data-toggle="modal"
+                                                                        data-target="#modal-add">
+                                                                        <em class="icon ni ni-camera mr-3"></em>Upload Foto
+                                                                    </button>
+
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 5px;">
+                                                                    <div
+                                                                        class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input type="checkbox" class="custom-control-input"
+                                                                            id="check2">
+                                                                        <label class="custom-control-label"
+                                                                            for="check2"></label>
+                                                                    </div>
+                                                                </td>
+                                                                <td>002</td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="Berat Bruto (Kg)">
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <button class="btn btn-primary" data-toggle="modal"
+                                                                        data-target="#modal-add">
+                                                                        <em class="icon ni ni-camera mr-3"></em>Upload Foto
+                                                                    </button>
+
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td style="width: 5px;">
+                                                                    <div
+                                                                        class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input type="checkbox" class="custom-control-input"
+                                                                            id="check3">
+                                                                        <label class="custom-control-label"
+                                                                            for="check3"></label>
+                                                                    </div>
+                                                                </td>
+                                                                <td>003</td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="Berat Bruto (Kg)">
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <button class="btn btn-primary" data-toggle="modal"
+                                                                        data-target="#modal-add">
+                                                                        <em class="icon ni ni-camera mr-3"></em>Upload Foto
+                                                                    </button>
+
+                                                                </td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+
+                                                </form>
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -161,552 +370,154 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
-    {{-- Add Modal --}}
-    <div class="modal fade" tabindex="-1" id="modal-add">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Item</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-
-                    <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label" for="email-address">Bahan Baku</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Pilih Bahan Baku -</option>
-                                                    <option value="x">CL - Cloves</option>
-                                                    <option value="y">CLS - Cloves Stems</option>
-                                                    <option value="z">CLHPS - Cloves HPS</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 1 --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Proses Step 1</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <h6>Hasil Proses 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Reject 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Susut</h6>
-                                <hr>
-
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group mt-3">
-                                    <label class="form-label">Jam Selesai</label>
-                                    <input type="time" class="form-control" id="pay-amount"
-                                        placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="edit-modal">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Item</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-
-                    <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label" for="email-address">Bahan Baku</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Pilih Bahan Baku -</option>
-                                                    <option value="x">CL - Cloves</option>
-                                                    <option value="y">CLS - Cloves Stems</option>
-                                                    <option value="z">CLHPS - Cloves HPS</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 1 --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Proses Step 1</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <h6>Hasil Proses 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Reject 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Susut</h6>
-                                <hr>
-
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group mt-3">
-                                    <label class="form-label">Jam Selesai</label>
-                                    <input type="time" class="form-control" id="pay-amount"
-                                        placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    {{-- Next Step 2 Modal --}}
-    <div class="modal fade" tabindex="-1" id="next-step2">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Item</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-
-                    <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label" for="email-address">Bahan Baku</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Pilih Bahan Baku -</option>
-                                                    <option value="x">CL - Cloves</option>
-                                                    <option value="y">CLS - Cloves Stems</option>
-                                                    <option value="z">CLHPS - Cloves HPS</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Step 1 --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Proses Step 1</h6>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <h6>Hasil Proses 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Reject 1</h6>
-                                <hr>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="x">CL - Cloves</option>
-                                            <option value="y">CLS - Cloves Stems</option>
-                                            <option value="z">CLHPS - Cloves HPS</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <h6 class="mt-5">Susut</h6>
-                                <hr>
-
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Presentase (%)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 50%" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group mt-3">
-                                    <label class="form-label">Jam Selesai</label>
-                                    <input type="time" class="form-control" id="pay-amount"
-                                        placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                </div>
-
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
+<div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tambahkan Foto</h5>
+                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <em class="icon ni ni-cross"></em>
+                </a>
+            </div>
+            <div class="modal-body">
+                <form action="#" class="form-validate is-alter">
+                    <div class="form-group">
+                        <input type="file" class="dropify" data-height="250">
+                    </div>
+                    <div class="form-group">
+                        <video autoplay></video>
+                        <canvas class="d-none"></canvas>
+
+                        <div class="video-options">
+                            <select name="" id="" class="custom-select">
+                                <option value="">Select camera</option>
+                            </select>
+                        </div>
+
+                        <img class="screenshot-image d-none" alt="">
+
+                        <div class="controls">
+                            <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
+                            <button class="btn btn-info pause d-none" title="Pause"><i
+                                    data-feather="pause"></i></button>
+                            <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
+                                    data-feather="image"></i></button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section('script')
+    <script>
+        $('.dropify').dropify();
+    </script>
+    <script>
+        feather.replace();
+
+        const controls = document.querySelector('.controls');
+        const cameraOptions = document.querySelector('.video-options>select');
+        const video = document.querySelector('video');
+        const canvas = document.querySelector('canvas');
+        const screenshotImage = document.querySelector('img');
+        const buttons = [...controls.querySelectorAll('button')];
+        let streamStarted = false;
+
+        const [play, pause, screenshot] = buttons;
+
+        const constraints = {
+            video: {
+                width: {
+                    min: 1280,
+                    ideal: 1920,
+                    max: 2560,
+                },
+                height: {
+                    min: 720,
+                    ideal: 1080,
+                    max: 1440
+                },
+            }
+        };
+
+        cameraOptions.onchange = () => {
+            const updatedConstraints = {
+                ...constraints,
+                deviceId: {
+                    exact: cameraOptions.value
+                }
+            };
+
+            startStream(updatedConstraints);
+        };
+
+        play.onclick = () => {
+            if (streamStarted) {
+                video.play();
+                play.classList.add('d-none');
+                pause.classList.remove('d-none');
+                return;
+            }
+            if ('mediaDevices' in navigator && navigator.mediaDevices.getUserMedia) {
+                const updatedConstraints = {
+                    ...constraints,
+                    deviceId: {
+                        exact: cameraOptions.value
+                    }
+                };
+                startStream(updatedConstraints);
+            }
+        };
+
+        const pauseStream = () => {
+            video.pause();
+            play.classList.remove('d-none');
+            pause.classList.add('d-none');
+        };
+
+        const doScreenshot = () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            screenshotImage.src = canvas.toDataURL('image/webp');
+            screenshotImage.classList.remove('d-none');
+        };
+
+        pause.onclick = pauseStream;
+        screenshot.onclick = doScreenshot;
+
+        const startStream = async (constraints) => {
+            const stream = await navigator.mediaDevices.getUserMedia(constraints);
+            handleStream(stream);
+        };
+
+
+        const handleStream = (stream) => {
+            video.srcObject = stream;
+            play.classList.add('d-none');
+            pause.classList.remove('d-none');
+            screenshot.classList.remove('d-none');
+
+        };
+
+
+        const getCameraSelection = async () => {
+            const devices = await navigator.mediaDevices.enumerateDevices();
+            const videoDevices = devices.filter(device => device.kind === 'videoinput');
+            const options = videoDevices.map(videoDevice => {
+                return `<option value="${videoDevice.deviceId}">${videoDevice.label}</option>`;
+            });
+            cameraOptions.innerHTML = options.join('');
+        };
+
+        getCameraSelection();
+    </script>
 @endsection
