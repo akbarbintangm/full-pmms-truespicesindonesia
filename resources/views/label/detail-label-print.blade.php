@@ -121,6 +121,40 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
+@section('dashboard-menu-content')
+@endsection
+@section('dashboard-menu')
+@endsection
+@section('dashboard-menu-item')
+@endsection
+
+@section('label-menu-content')
+    menu-active
+@endsection
+@section('label-menu')
+    active
+@endsection
+@section('label-menu-item')
+    active current-page
+@endsection
+
+@section('produksi-menu-content')
+@endsection
+@section('produksi-menu')
+@endsection
+@section('produksi-menu-item')
+@endsection
+@section('produksi-transfer-menu-item')
+@endsection
+@section('produksi-harian-menu-item')
+@endsection
+@section('produksi-harian-data-menu-item')
+@endsection
+@section('produksi-harian-buruh-menu-item')
+@endsection
+@section('produksi-wip-menu-item')
+@endsection
+
 @section('content')
     {{-- sidebar @s --}}
     @include('layouts.sidebar')

@@ -37,12 +37,11 @@
     active current-page
 @endsection
 @section('produksi-transfer-menu-item')
+    active current-page
 @endsection
 @section('produksi-harian-menu-item')
-    has-sub active current-page
 @endsection
 @section('produksi-harian-data-menu-item')
-    active current-page
 @endsection
 @section('produksi-harian-buruh-menu-item')
 @endsection
@@ -133,9 +132,10 @@
 
                                                             <div class="col-xl-6">
                                                                 <p class="card-text ">
-                                                                    <em class="icon ni ni-alert-circle mr-2"></em>Berat Sak = 0.2 Kg
+                                                                    <em class="icon ni ni-alert-circle mr-2"></em>Berat Sak
+                                                                    = 0.2 Kg
                                                                 </p>
-    
+
                                                             </div>
                                                             <div class="col-xl-6">
                                                                 <p class="card-text text-right">
