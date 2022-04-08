@@ -327,11 +327,11 @@
                                 <div class="row">
                                     <div class="col-xl-6">
                                         <div class="form-group">
-                                            <label class="form-label" for="email-address">Kode Bag</label>
+                                            <label class="form-label" for="email-address">No. Urut Sak</label>
                                             <div class="form-control-wrap">
                                                 <select class="form-select form-control form-control-lg selectpicker"
                                                     data-search="on">
-                                                    <option value="" disabled>- Cari Kode Bag -</option>
+                                                    <option value="" disabled>- Cari No. Urut Sak -</option>
                                                     <option value="x">001</option>
                                                     <option value="y">002</option>
                                                     <option value="z">003</option>
