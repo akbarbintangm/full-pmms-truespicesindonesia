@@ -31,7 +31,7 @@
                                 <div class="nk-block-head-content">
                                     <h5 class="nk-block-title">Sign-In</h5>
                                     <div class="nk-block-des">
-                                        <p>Access the DashLite panel using your email and passcode.</p>
+                                        <p>Access this website using your email and password.</p>
                                     </div>
                                 </div>
                             </div>{{-- .nk-block-head --}}
@@ -48,9 +48,9 @@
                                 </div>{{-- .form-group --}}
                                 <div class="form-group">
                                     <div class="form-label-group">
-                                        <label class="form-label" for="password">Passcode</label>
+                                        <label class="form-label" for="password">Password</label>
                                         <a class="link link-primary link-sm" tabindex="-1"
-                                            href="html/pages/auths/auth-reset.html">Forgot Code?</a>
+                                            href="html/pages/auths/auth-reset.html">Forgot Password?</a>
                                     </div>
                                     <div class="form-control-wrap">
                                         <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg"
@@ -60,80 +60,35 @@
                                         </a>
                                         <input autocomplete="new-password" type="password"
                                             class="form-control form-control-lg" required id="password"
-                                            placeholder="Enter your passcode">
+                                            placeholder="Enter your password">
                                     </div>
                                 </div>{{-- .form-group --}}
                                 <div class="form-group">
                                     <button class="btn btn-lg btn-primary btn-block">Sign in</button>
                                 </div>
                             </form>{{-- form --}}
-                            <div class="form-note-s2 pt-4"> New on our platform? <a
-                                    href="html/pages/auths/auth-register.html">Create an account</a>
+                            <div class="form-note-s2 pt-4"> Don't have a account? <a
+                                    href="/register">Create an account</a>
                             </div>
-                            <div class="text-center pt-4 pb-3">
-                                <h6 class="overline-title overline-title-sap"><span>OR</span></h6>
-                            </div>
-                            <ul class="nav justify-center gx-4">
-                                <li class="nav-item"><a class="nav-link" href="#">Facebook</a></li>
-                                <li class="nav-item"><a class="nav-link" href="#">Google</a></li>
-                            </ul>
-                            <div class="text-center mt-5">
-                                <span class="fw-500">I don't have an account? <a href="#">Try 15 days
-                                        free</a></span>
-                            </div>
+                            
                         </div>{{-- .nk-block --}}
                         <div class="nk-block nk-auth-footer">
                             <div class="nk-block-between">
                                 <ul class="nav nav-sm">
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#">Terms & Condition</a>
+                                        <a class="nav-link" target="_blank" href="https://truspices.com/terms-and-conditions">Terms & Conditions</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#">Privacy Policy</a>
+                                        <a class="nav-link" target="_blank" href="https://truspices.com/contact">Contact</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="#">Help</a>
+                                        <a class="nav-link" target="_blank" href="#">Help</a>
                                     </li>
-                                    <li class="nav-item dropup">
-                                        <a class="dropdown-toggle dropdown-indicator has-indicator nav-link"
-                                            data-toggle="dropdown" data-offset="0,10"><small>English</small></a>
-                                        <div class="dropdown-menu dropdown-menu-sm dropdown-menu-right">
-                                            <ul class="language-list">
-                                                <li>
-                                                    <a href="#" class="language-item">
-                                                        <img src="{{ asset('lib/images/flags/english.png') }}" alt=""
-                                                            class="language-flag">
-                                                        <span class="language-name">English</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#" class="language-item">
-                                                        <img src="{{ asset('lib/images/flags/spanish.png') }}" alt=""
-                                                            class="language-flag">
-                                                        <span class="language-name">Español</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#" class="language-item">
-                                                        <img src="{{ asset('lib/images/flags/french.png') }}" alt=""
-                                                            class="language-flag">
-                                                        <span class="language-name">Français</span>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a href="#" class="language-item">
-                                                        <img src="{{ asset('lib/images/flags/turkey.png') }}" alt=""
-                                                            class="language-flag">
-                                                        <span class="language-name">Türkçe</span>
-                                                    </a>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </li>
+                                    
                                 </ul>{{-- .nav --}}
                             </div>
                             <div class="mt-3">
-                                <p>&copy; 2022 Dashlite. All Rights Reserved.</p>
+                                <p>&copy; 2020 PT. TruSpices Indonesia. All Rights Reserved.</p>
                             </div>
                         </div>{{-- .nk-block --}}
                     </div>{{-- .nk-split-content --}}
@@ -144,41 +99,36 @@
                                 <div class="slider-item">
                                     <div class="nk-feature nk-feature-center">
                                         <div class="nk-feature-img">
-                                            <img class="round" src="{{ asset('lib/images/slides/promo-a.png') }}"
-                                                srcset="{{ asset('lib/images/slides/promo-a2x.png') }} 2x" alt="">
+                                            <img class="round" src="{{ asset('lib/images/slides/Saly-2.png') }}"
+                                                srcset="{{ asset('lib/images/slides/Saly-2.png') }} 2x" alt="">
                                         </div>
                                         <div class="nk-feature-content py-4 p-sm-5">
-                                            <h4>Dashlite</h4>
-                                            <p>You can start to create your products easily with its user-friendly design &
-                                                most completed responsive layout.</p>
+                                            <h4>Trusted</h4>
+                                            <p>Honest, sincere and direct. A Company that customers can trust. Trust is built through actions that reflect unquestionable integrity and business ethics.</p>
                                         </div>
                                     </div>
                                 </div>{{-- .slider-item --}}
                                 <div class="slider-item">
                                     <div class="nk-feature nk-feature-center">
                                         <div class="nk-feature-img">
-                                            <img class="round"
-                                                src="{{ asset('lib/images/slides/promo-b.png') }}"
-                                                srcset="{{ asset('lib/images/slides/promo-b2x.png') }} 2x" alt="">
+                                            <img class="round" src="{{ asset('lib/images/slides/Saly-3.png') }}"
+                                                srcset="{{ asset('lib/images/slides/Saly-3.png') }} 2x" alt="">
                                         </div>
                                         <div class="nk-feature-content py-4 p-sm-5">
-                                            <h4>Dashlite</h4>
-                                            <p>You can start to create your products easily with its user-friendly design &
-                                                most completed responsive layout.</p>
+                                            <h4>Realible</h4>
+                                            <p>No compromises are made in ensuring that our customers only receive the best. We take pride in answering our customers’ needs through our quality spices.</p>
                                         </div>
                                     </div>
                                 </div>{{-- .slider-item --}}
                                 <div class="slider-item">
                                     <div class="nk-feature nk-feature-center">
                                         <div class="nk-feature-img">
-                                            <img class="round"
-                                                src="{{ asset('lib/images/slides/promo-c.png') }}"
-                                                srcset="{{ asset('lib/images/slides/promo-c2x.png') }} 2x" alt="">
+                                            <img class="round" src="{{ asset('lib/images/slides/Saly-31.png') }}"
+                                                srcset="{{ asset('lib/images/slides/Saly-31.png') }} 2x" alt="">
                                         </div>
                                         <div class="nk-feature-content py-4 p-sm-5">
-                                            <h4>Dashlite</h4>
-                                            <p>You can start to create your products easily with its user-friendly design &
-                                                most completed responsive layout.</p>
+                                            <h4>Ultimate Partner in Spices</h4>
+                                            <p>Working as a solid & fun team, based on deep understanding toward others and oneself, to achieve organization purposes and sustainable improvement.</p>
                                         </div>
                                     </div>
                                 </div>{{-- .slider-item --}}
@@ -186,7 +136,7 @@
                             <div class="slider-dots"></div>
                             <div class="slider-arrows"></div>
                         </div>{{-- .slider-wrap --}}
-                    </div>{{-- .nk-split-content --}}
+                    </div>{{-- nk-split-content --}}
                 </div>{{-- .nk-split --}}
             </div>
             {{-- wrap @e --}}
