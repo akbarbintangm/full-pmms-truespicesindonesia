@@ -22,7 +22,7 @@ use App\Http\Controllers\ProduksiController;
 Auth::routes();
 
 /* Clear Cache */
-Route::get('/reset', function() {
+Route::get('/reset', function () {
     $status1 = Artisan::call('route:clear');
     $status2 = Artisan::call('config:clear');
     $status3 = Artisan::call('cache:clear');
@@ -31,43 +31,44 @@ Route::get('/reset', function() {
 });
 
 /* Login & Logout */
-Route::controller(LoginController::class)->group(function() {
+Route::controller(LoginController::class)->group(function () {
     Route::get('/auth-login', 'index')->name('auth-login');
 });
 
 /* Register */
-Route::controller(RegisterController::class)->group(function() {
+Route::controller(RegisterController::class)->group(function () {
     Route::get('/auth-register', 'index')->name('auth-register');
 });
 
 /* Route::middleware(['auth'])->group(function () { */
-    /* Dashboard */
-    Route::controller(HomeController::class)->group(function() {
-        Route::get('/', 'index')->name('home');
-        Route::get('/home', 'index')->name('home');
-        Route::get('/dashboard', 'index')->name('dashboard');
-    });
+/* Dashboard */
+Route::controller(HomeController::class)->group(function () {
+    Route::get('/', 'index')->name('home');
+    Route::get('/home', 'index')->name('home');
+    Route::get('/dashboard', 'index')->name('dashboard');
+});
 
-    /* Label Print */
-    Route::controller(LabelController::class)->group(function() {
-        Route::get('/label-print', 'index')->name('label-print');
-        Route::get('/label-print/detail-label-print', 'detail')->name('detail-label-print');
-        Route::get('/label-print/detail-label-print/print-label', 'print_label')->name('print-label');
-    });
+/* Label Print */
+Route::controller(LabelController::class)->group(function () {
+    Route::get('/label-print', 'index')->name('label-print');
+    Route::get('/label-print/detail-label-print', 'detail')->name('detail-label-print');
+    Route::get('/label-print/detail-label-print/print-label', 'print_label')->name('print-label');
+});
 
-    /* Supplier */
+/* Supplier */
 
 
-    /* Bahan Baku */
-    Route::controller(BahanBakuController::class)->group(function() {
-        Route::get('/bahan-baku', 'index')->name('bahan-baku');
-    });
+/* Bahan Baku */
+Route::controller(BahanBakuController::class)->group(function () {
+    Route::get('/bahan-baku', 'index')->name('bahan-baku');
+});
 
-    /* Produksi */
-    Route::controller(ProduksiController::class)->group(function() {
-        Route::get('/harian-produksi', 'day_production')->name('harian-produksi');
-        Route::get('/harian-produksi/detail-produksi', 'detail_production')-> name('detail-produksi');
-        Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')-> name('step-2');
-        Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
-    });
+/* Produksi */
+Route::controller(ProduksiController::class)->group(function () {
+    Route::get('/harian-produksi', 'day_production')->name('harian-produksi');
+    Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
+    Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
+    Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
+    Route::get('/transfer-produksi/detail-trf-produksi', 'detail_trf_production')->name('detail-trf-produksi');
+});
 /* }); */

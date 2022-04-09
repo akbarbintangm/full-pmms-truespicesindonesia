@@ -169,7 +169,7 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><a href="{{ route('detail-produksi') }}"
+                                                            <td><a href="{{ route('detail-trf-produksi') }}"
                                                                     class="btn btn-primary">Detail</a></td>
                                                         </tr>
 
