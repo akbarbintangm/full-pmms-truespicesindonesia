@@ -144,9 +144,10 @@
                                                                 Elfath <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><li>
+                                                            <td>
+                                                                <li>
                                                                     <div class="drodown">
                                                                         <a href="#"
                                                                             class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
@@ -155,7 +156,10 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="/label-print/detail-label-print" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
+                                                                                    <a href="/label-print/detail-label-print"
+                                                                                        class="justify"><span><em
+                                                                                                class="icon ni ni-eye mr-2"></em>View
+                                                                                            Detail</span></a>
                                                                                 </li>
                                                                                 <li>
                                                                                     <a href="" data-toggle="modal"
@@ -174,7 +178,7 @@
                                                                         </div>
                                                                     </div>
                                                                 </li>
-                                                                </td>
+                                                            </td>
                                                         </tr>
                                                         {{-- <tr>
                                                             <td>X.CLFRD0002</td>
@@ -209,89 +213,88 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
+@endsection
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Cetak Label</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
+<div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Cetak Label</h5>
+                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <em class="icon ni ni-cross"></em>
+                </a>
+            </div>
+            <div class="modal-body">
+                <form action="#" class="form-validate is-alter">
 
-                        <div class="form-group row">
-                            <div class="col-xl-6 col-sm-6">
+                    <div class="form-group row">
+                        <div class="col-xl-6 col-sm-6">
 
-                                <label class="form-label" for="default-06">Status</label>
-                                <div class="form-control-wrap ">
-                                    <div class="form-control-select">
-                                        <select class="form-control" id="default-06">
-                                            <option value="default_option" disabled>- Pilih Status -</option>
-                                            <option value="x">X</option>
-                                            <option value="y">Y</option>
-                                            <option value="z">Z</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 col-sm-6">
-
-                                <label class="form-label" for="default-06">Total Bag</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: 10">
+                            <label class="form-label" for="default-06">Status</label>
+                            <div class="form-control-wrap ">
+                                <div class="form-control-select">
+                                    <select class="form-control" id="default-06">
+                                        <option value="default_option" disabled>- Pilih Status -</option>
+                                        <option value="x">X</option>
+                                        <option value="y">Y</option>
+                                        <option value="z">Z</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" for="email-address">Bahan Baku</label>
-                            <div class="form-control-select">
-                                <select class="form-control" id="default-06">
-                                    <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                    <option value="x">CL - Cloves</option>
-                                    <option value="x">NMAB - Nutmeg ABCD</option>
-                                    <option value="x">MCF - Mace Whole FAQ</option>
-                                    <option value="y">CHI - Chilli</option>
-                                    <option value="z">KYT - Kunyit</option>
-                                </select>
+                        <div class="col-xl-6 col-sm-6">
+
+                            <label class="form-label" for="default-06">Total Bag</label>
+                            <div class="form-control-wrap ">
+                                <input type="text" class="form-control" required placeholder="Cth: 10">
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Supplier</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Supplier -</option>
-                                    <option value="option_select_name">KDK - Kadek</option>
-                                    <option value="option_select_name">FRD - Ferdy</option>
-                                    <option value="option_select_name">ANT - Anton</option>
-                                    <option value="option_select_name">STV - Steven</option>
-                                    <option value="option_select_name">CRS - Christian</option>
-                                </select>
-                            </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email-address">Bahan Baku</label>
+                        <div class="form-control-wrap">
+                            <select class="form-select form-control form-control-lg" data-search="on">
+                                <option value="default_option" disabled>- Pilih Bahan Baku -</option>
+                                <option value="x">CL - Cloves</option>
+                                <option value="x">NMAB - Nutmeg ABCD</option>
+                                <option value="x">MCF - Mace Whole FAQ</option>
+                                <option value="y">CHI - Chilli</option>
+                                <option value="z">KYT - Kunyit</option>
+                            </select>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">No. PO</label>
-                            <input type="number" class="form-control" id="pay-amount" placeholder="001" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Supplier</label>
+                        <div class="form-control-wrap">
+                            <select class="form-select form-control form-control-lg" data-search="on">
+                                <option value="default_option" disabled>- Pilih Supplier -</option>
+                                <option value="option_select_name">KDK - Kadek</option>
+                                <option value="option_select_name">FRD - Ferdy</option>
+                                <option value="option_select_name">ANT - Anton</option>
+                                <option value="option_select_name">STV - Steven</option>
+                                <option value="option_select_name">CRS - Christian</option>
+                            </select>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Label</label>
-                            <input type="number" class="form-control" id="pay-amount" placeholder="X.CLFRD0001" disabled>
-                        </div>
-                        <div class="form-group text-right">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">No. PO</label>
+                        <input type="number" class="form-control" id="pay-amount" placeholder="001" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Label</label>
+                        <input type="number" class="form-control" id="pay-amount" placeholder="X.CLFRD0001" disabled>
+                    </div>
+                    <div class="form-group text-right">
+                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
             </div>
         </div>
     </div>
-@endsection
-
+</div>
 
 
 

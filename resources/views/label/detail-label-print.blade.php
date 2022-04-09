@@ -235,10 +235,39 @@
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
 
-                                                        <p class="card-text text-right">
-                                                            <em class="icon ni ni-user-alt mr-2"></em>Elfath<br><em
-                                                                class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
-                                                        </p>
+                                                        <div class="row">
+                                                            <div class="col-xl-4">
+                                                                <div class="row">
+                                                                    <div class="col-xl-8">
+                                                                        <div class="form-control-wrap">
+                                                                            <select
+                                                                                class="form-select form-control form-control-lg"
+                                                                                data-search="on">
+                                                                                <option value="default_option" disabled>-
+                                                                                    Berat Sak (Kg) -</option>
+                                                                                <option value="x">0.2 Kg</option>
+                                                                                <option value="x">0.5 Kg</option>
+                                                                                <option value="x">1 Kg</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-xl-4">
+                                                                        <div class="form-group">
+                                                                            <button type="submit"
+                                                                                class="btn btn-primary">Set</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                            <div class="col-xl-8">
+                                                                <p class="card-text text-right">
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>Elfath<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+
 
 
                                                     </div>
@@ -262,7 +291,7 @@
                                                                 Label</span>
                                                         </a>
                                                         <a href="/transfer-produksi"
-                                                            class="btn btn-success mb-3 text-right"><em
+                                                            class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>
 
@@ -270,7 +299,15 @@
                                                     <table class="datatable-init table">
                                                         <thead>
                                                             <tr>
-                                                                <th>#</th>
+                                                                <th>
+                                                                    <div
+                                                                        class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input type="checkbox" class="custom-control-input"
+                                                                            id="checkall">
+                                                                        <label class="custom-control-label"
+                                                                            for="checkall"></label>
+                                                                    </div>
+                                                                </th>
                                                                 <th>No. Urut Sak</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
@@ -477,15 +514,15 @@
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
+                                <input type="number" class="form-control" id="pay-amount" placeholder="0003"
+                                    disabled>
                             </div>
 
                         </div>
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <label class="form-label">Jumlah Karung</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10"
-                                    >
+                                <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
                             </div>
                         </div>
                     </div>
