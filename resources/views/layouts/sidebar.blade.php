@@ -22,22 +22,31 @@
                             </li>
                             <li class="nk-menu-item @yield('label-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch" data-target="navApps" title="Label">
-                                    <span class="nk-menu-icon"><em class="icon ni ni-menu-circled"></em></span>
+                                    <span class="nk-menu-icon"><em class="icon ni ni-label"></em></span>
                                 </a>
                             </li>
                             <li class="nk-menu-item @yield('bahan-baku-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch " data-target="navPages"
                                     title="Bahan Baku">
-                                    <span class="nk-menu-icon"><em class="icon ni ni-files"></em></span>
+                                    <span class="nk-menu-icon"><em class="icon ni ni-cmd"></em></span>
                                 </a>
                             </li>
                             <li class="nk-menu-item @yield('produksi-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMisc" title="Produksi">
-                                    <span class="nk-menu-icon"><em class="icon ni ni-server"></em></span>
+                                    <span class="nk-menu-icon"><em class="icon ni ni-package"></em></span>
                                 </a>
                             </li>
-                            {{-- <li class="nk-menu-hr"></li> --}}
-
+                            <li class="nk-menu-hr"></li>
+                            <li class="nk-menu-item @yield('users-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMisc" title="Produksi">
+                                    <span class="nk-menu-icon"><em class="icon ni ni-user"></em></span>
+                                </a>
+                            </li>
+                            <li class="nk-menu-item @yield('users-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMisc" title="Produksi">
+                                    <span class="nk-menu-icon"><em class="icon ni ni-layout-alt"></em></span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
 
@@ -83,7 +92,7 @@
     <div class="nk-sidebar-main is-light">
         <div class="nk-sidebar-inner" data-simplebar>
             <div class="nk-menu-content @yield('dashboard-menu-content')" data-content="navDashboards">
-                <h5 class="title">Overviews</h5>
+                <h5 class="title">Overview</h5>
                 <ul class="nk-menu @yield('dashboard-menu')">
                     <li class="nk-menu-item @yield('dashboard-menu-item')">
                         <a href="{{ route('dashboard') }}" class="nk-menu-link">
@@ -99,7 +108,7 @@
                 <ul class="nk-menu @yield('label-menu')">
                     <li class="nk-menu-item @yield('label-menu-item')">
                         <a href="{{ route('label-print') }}" class="nk-menu-link">
-                            <span class="nk-menu-icon"><em class="icon ni ni-inbox-fill"></em></span>
+                            <span class="nk-menu-icon"><em class="icon ni ni-label-fill"></em></span>
                             <span class="nk-menu-text">Data Label Print</span>
                         </a>
                     </li>
