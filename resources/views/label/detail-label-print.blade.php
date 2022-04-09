@@ -240,23 +240,24 @@
                                                                 <div class="row">
                                                                     <div class="col-xl-8">
                                                                         <div class="form-control-wrap">
-                                                                            <select
-                                                                                class="form-select form-control form-control-lg"
-                                                                                data-search="on">
-                                                                                <option value="default_option" disabled>-
-                                                                                    Berat Sak (Kg) -</option>
-                                                                                <option value="x">0.2 Kg</option>
-                                                                                <option value="x">0.5 Kg</option>
-                                                                                <option value="x">1 Kg</option>
-                                                                            </select>
+                                                                            <div class="form-control-select">
+                                                                                <select class="form-control"
+                                                                                    id="sakSelect">
+                                                                                    <option value="default_option" disabled>
+                                                                                        - Berat Sak (Kg) -</option>
+                                                                                    <option value="0.2">0.2 Kg</option>
+                                                                                    <option value="0.5">0.5 Kg</option>
+                                                                                    <option value="1">1 Kg</option>
+                                                                                </select>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-xl-4">
+                                                                    {{-- <div class="col-xl-4">
                                                                         <div class="form-group">
                                                                             <button type="submit"
                                                                                 class="btn btn-primary">Set</button>
                                                                         </div>
-                                                                    </div>
+                                                                    </div> --}}
                                                                 </div>
 
                                                             </div>
@@ -329,19 +330,19 @@
                                                                 <td>001</td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="Berat Bruto (Kg)">
+                                                                        <input type="text" class="form-control" name="berat_bruto"
+                                                                            placeholder="Berat Bruto (Kg)" >
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                        <input type="text" class="form-control" name="berat_sak"
+                                                                            placeholder="0" id="valSak" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
+                                                                        <input type="text" class="form-control" name="berat_netto" jAutoCalc="{berat_bruto} * {berat_sak}"
                                                                             placeholder="0" disabled>
                                                                     </div>
                                                                 </td>
@@ -373,7 +374,7 @@
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
-                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                            placeholder="0" id="valSak1" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
@@ -410,7 +411,7 @@
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
-                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                            placeholder="0" id="valSak2" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
@@ -540,6 +541,14 @@
 </div>
 
 @section('script')
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script>
+        $('#sakSelect').change(function() {
+            $('#valSak').val($(this).val());
+            $('#valSak1').val($(this).val());
+            $('#valSak2').val($(this).val());
+        });
+    </script>
     <script>
         $('.dropify').dropify();
     </script>
