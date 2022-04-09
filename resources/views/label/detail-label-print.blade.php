@@ -194,6 +194,12 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
+                                                    <li class="nk-block-tools-opt">
+                                                        <button type="button" data-toggle="modal" data-target="#add-karung"
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-reports"></em><span>Tambah Karung</span>
+                                                        </button>
+                                                    </li>
 
                                                 </ul>
                                             </div>
@@ -210,7 +216,7 @@
                                                 <div class="card card-bordered">
                                                     <div
                                                         class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.NMSATFRD0084
+                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.001
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
@@ -257,7 +263,7 @@
                                                         </a>
                                                         <a href="/transfer-produksi"
                                                             class="btn btn-success mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Kirim</span>
+                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>
 
                                                     </div>
@@ -265,7 +271,7 @@
                                                         <thead>
                                                             <tr>
                                                                 <th>#</th>
-                                                                <th>No. Karung</th>
+                                                                <th>No. Urut Sak</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
                                                                 <th>Berat Netto (Kg)</th>
@@ -447,6 +453,46 @@
                         </div>
                     </div>
 
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" id="add-karung">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tambah Karung</h5>
+                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <em class="icon ni ni-cross"></em>
+                </a>
+            </div>
+            <div class="modal-body">
+                <form action="#" class="form-validate is-alter">
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="form-group">
+                                <label class="form-label">No. Urut Sak (Terakhir)</label>
+                                <input type="number" class="form-control" id="pay-amount" placeholder="0055" disabled>
+                            </div>
+
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="form-group">
+                                <label class="form-label">Jumlah Karung</label>
+                                <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10"
+                                    >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group text-right mt-3">
+                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                    </div>
                 </form>
             </div>
             <div class="modal-footer bg-light">

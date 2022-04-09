@@ -162,7 +162,7 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. Karung</th>
+                                                            <th>No. Urut Sak</th>
                                                             <th>Berat Bruto (Kg)</th>
                                                             <th>Berat Bersih (Kg)</th>
                                                             <th>Berat Netto Bahan Baku (Kg)</th>

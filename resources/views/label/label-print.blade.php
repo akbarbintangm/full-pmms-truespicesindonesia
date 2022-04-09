@@ -138,7 +138,7 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>X.CLFRD0001</td>
+                                                            <td>X.CL.FRD.0001</td>
                                                             {{-- <td>{{ date('l, d F Y - g:i A') }}</td> --}}
                                                             <td>
                                                                 Elfath <br>
@@ -250,9 +250,11 @@
                             <div class="form-control-select">
                                 <select class="form-control" id="default-06">
                                     <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                    <option value="x">Kelapa Sawit</option>
-                                    <option value="y">Merica</option>
-                                    <option value="z">Jahe</option>
+                                    <option value="x">CL - Cloves</option>
+                                    <option value="x">NMAB - Nutmeg ABCD</option>
+                                    <option value="x">MCF - Mace Whole FAQ</option>
+                                    <option value="y">CHI - Chilli</option>
+                                    <option value="z">KYT - Kunyit</option>
                                 </select>
                             </div>
                         </div>
@@ -261,15 +263,17 @@
                             <div class="form-control-wrap">
                                 <select class="form-select form-control form-control-lg" data-search="on">
                                     <option value="default_option" disabled>- Pilih Supplier -</option>
-                                    <option value="option_select_name">Enrico</option>
-                                    <option value="option_select_name">Elfath</option>
-                                    <option value="option_select_name">Alfin</option>
+                                    <option value="option_select_name">KDK - Kadek</option>
+                                    <option value="option_select_name">FRD - Ferdy</option>
+                                    <option value="option_select_name">ANT - Anton</option>
+                                    <option value="option_select_name">STV - Steven</option>
+                                    <option value="option_select_name">CRS - Christian</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">No. PO</label>
-                            <input type="number" class="form-control" id="pay-amount" placeholder="0001" disabled>
+                            <input type="number" class="form-control" id="pay-amount" placeholder="001" disabled>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Label</label>
