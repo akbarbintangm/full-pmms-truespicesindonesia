@@ -110,7 +110,7 @@
                                                 <div class="card card-bordered">
                                                     <div
                                                         class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.NMSATFRD0084
+                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.0001
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
@@ -368,7 +368,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Item</h5>
+                    <h5 class="modal-title">Tambah Bahan Baku</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -379,8 +379,8 @@
                         {{-- Input Bahan Baku --}}
                         <div class="nk-block-head">
                             <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku </h6><span><em
-                                        class="icon ni ni-scan mr-2 text-primary"></em>X.NMSATFRD0084</span>
+                                <h6 class="title nk-block-title"><em
+                                        class="icon ni ni-scan mr-2 text-primary"></em>X.CL.FRD.0001</h6><span></span>
                             </div>
                         </div>
                         <div class="card card-bordered">
@@ -472,14 +472,21 @@
                         </div>
                         <div class="card card-bordered">
                             <div class="card-inner">
-                                <h6>Hasil Proses 1</h6>
+                                <div class="row">
+                                    <div class="col-xl-6">
+                                        <h6>Hasil Proses 1</h6>
+                                    </div>
+                                    <div class="col-xl-6 text-right">
+                                        <button class="btn btn-sm btn-outline-secondary rounded-lg"><em class="icon ni ni-plus"></em></button>
+                                    </div>
+                                </div>
                                 <hr>
                                 <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
+                                    <label class="form-label" for="email-address">Item</label>
                                     <div class="form-control-wrap">
                                         <select class="form-select form-control form-control-lg selectpicker"
                                             data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
+                                            <option value="" disabled>- Pilih Item -</option>
                                             <option value="x">CL - Cloves</option>
                                             <option value="y">CLS - Cloves Stems</option>
                                             <option value="z">CLHPS - Cloves HPS</option>
@@ -503,14 +510,21 @@
                                     </div>
                                 </div>
 
-                                <h6 class="mt-5">Reject 1</h6>
+                                <div class="row mt-5">
+                                    <div class="col-xl-6">
+                                        <h6>Reject 1</h6>
+                                    </div>
+                                    <div class="col-xl-6 text-right">
+                                        <button class="btn btn-sm btn-outline-secondary rounded-lg"><em class="icon ni ni-plus"></em></button>
+                                    </div>
+                                </div>
                                 <hr>
                                 <div class="form-group">
-                                    <label class="form-label" for="email-address">Bahan Baku</label>
+                                    <label class="form-label" for="email-address">Item</label>
                                     <div class="form-control-wrap">
                                         <select class="form-select form-control form-control-lg selectpicker"
                                             data-search="on">
-                                            <option value="" disabled>- Pilih Bahan Baku -</option>
+                                            <option value="" disabled>- Pilih Item -</option>
                                             <option value="x">CL - Cloves</option>
                                             <option value="y">CLS - Cloves Stems</option>
                                             <option value="z">CLHPS - Cloves HPS</option>
@@ -542,7 +556,7 @@
                                         <div class="form-group">
                                             <label class="form-label">Susut (Kg)</label>
                                             <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
+                                                placeholder="Cth: 10" disabled>
                                         </div>
                                     </div>
                                     <div class="col-xl-6">

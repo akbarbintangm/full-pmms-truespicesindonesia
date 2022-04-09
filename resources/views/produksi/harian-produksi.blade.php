@@ -154,35 +154,15 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>X.NMSATFRD0084</td>
+                                                            <td>X.CL.FRD.0001</td>
                                                             <td>CL - Cloves</td>
-                                                            <td>KDK - Kadek</td>
+                                                            <td>FRD - Ferdy</td>
                                                             <td>A</td>
                                                             <td>Brandon</td>
                                                             <td><span
                                                                     class="badge badge-md bg-info text-white border-white round-lg">Shift
                                                                     1</span></td>
                                                             <td>Karjo</td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td><a href="{{ route('detail-produksi') }}"
-                                                                    class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-
-                                                        <tr>
-                                                            <td>X.NMSATFRD0085</td>
-                                                            <td>CLHPS - Cloves HPS</td>
-                                                            <td>ANT - Anton</td>
-                                                            <td>B</td>
-                                                            <td>Charlie</td>
-                                                            <td><span
-                                                                    class="badge badge-md bg-warning text-white border-white round-lg">Shift
-                                                                    2</span></td>
-                                                            <td>Suratno</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
@@ -228,27 +208,43 @@
                 <div class="modal-body">
                     <form action="#" class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label" for="email-address">Supplier</label>
+                            <label class="form-label" for="email-address">Label</label>
                             <div class="form-control-wrap">
                                 <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Supplier -</option>
-                                    <option value="x">KDK - Kadek</option>
-                                    <option value="y">ANT - Anton / Poppy</option>
-                                    <option value="z">CRS - Cristian</option>
+                                    <option value="default_option" disabled>- Cari Label -</option>
+                                    <option value="x">X.CL.FRD.001</option>
+                                    <option value="x">X.NMSAT.FRD.001</option>
+                                    <option value="x">X.NMSHL.STV.001</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="email-address">Label</label>
+                            <label class="form-label">Supplier</label>
                             <div class="form-control-wrap">
                                 <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Cari -</option>
-                                    <option value="x">X.CLFRD0084</option>
-                                    <option value="y">X.CLFRD0085</option>
-                                    <option value="z">X.CLFRD0086</option>
+                                    <option value="default_option" disabled>- Pilih Supplier -</option>
+                                    <option value="option_select_name">KDK - Kadek</option>
+                                    <option value="option_select_name">FRD - Ferdy</option>
+                                    <option value="option_select_name">ANT - Anton</option>
+                                    <option value="option_select_name">STV - Steven</option>
+                                    <option value="option_select_name">CRS - Christian</option>
                                 </select>
                             </div>
                         </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email-address">Bahan Baku</label>
+                            <div class="form-control-wrap">
+                                <select class="form-select form-control form-control-lg" data-search="on">
+                                    <option value="default_option" disabled>- Pilih Bahan Baku -</option>
+                                    <option value="x">CL - Cloves</option>
+                                    <option value="x">NMAB - Nutmeg ABCD</option>
+                                    <option value="x">MCF - Mace Whole FAQ</option>
+                                    <option value="y">CHI - Chilli</option>
+                                    <option value="z">KYT - Kunyit</option>
+                                </select>
+                            </div>
+                        </div>
+                        
                         <div class="form-group mt-3">
                             <label class="form-label" for="email-address">Line</label>
                             <div class="form-control-wrap">

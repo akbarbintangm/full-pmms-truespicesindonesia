@@ -105,15 +105,14 @@
                                                 <div class="card card-bordered">
                                                     <div
                                                         class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.NMSATFRD0084
+                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.0001
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title">CL - Cloves</h5>
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>Alfin
-                                                                    Sugestian</p>
+                                                                        class="icon ni ni-user-alt mr-2"></em>Ferdy</p>
                                                                 <a href="#" class="btn btn-info">
                                                                     <p>Shift 1 ( {{ date('g:i A') }} &mdash;
                                                                         {{ date('g:i A') }} )</p>
@@ -178,20 +177,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
-                                                        <div class="row">
-                                                            <div class="col-xl-6">
-
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
-                                                                </p>
-
-
-                                                            </div>
-                                                            <div class="col-xl-6 text-right">
-
-
-                                                            </div>
-                                                        </div>
+                                                        
                                                     </div>
                                                 </div>
 
@@ -215,7 +201,6 @@
                                                         <tr>
                                                             <th colspan="3" class="text-center">Hasil Proses 2</th>
                                                             <th colspan="3" class="text-center">Reject 2</th>
-                                                            <th colspan="2" class="text-center">Susut (Kg)</th>
                                                             <th rowspan="2" class="text-center">Jam Selesai</th>
                                                         </tr>
                                                         <tr class="text-center">
@@ -223,8 +208,6 @@
                                                             <th>Berat (Kg)</th>
                                                             <th>Presentase (%)</th>
                                                             <th>Item</th>
-                                                            <th>Berat (Kg)</th>
-                                                            <th>Presentase (%)</th>
                                                             <th>Berat (Kg)</th>
                                                             <th>Presentase (%)</th>
                                                         </tr>
@@ -237,13 +220,13 @@
                                                             <td>16%</td>
                                                             <td>
                                                                 <div class="form-control-wrap">
-                                                                    <select class="form-select form-control form-control-lg"
+                                                                    <select
+                                                                        class="form-select form-control form-control-lg selectpicker"
                                                                         data-search="on">
-                                                                        <option value="default_option" disabled>- Pilih
-                                                                            Item -</option>
-                                                                        <option value="option_select_name">Enrico</option>
-                                                                        <option value="option_select_name">Elfath</option>
-                                                                        <option value="option_select_name">Alfin</option>
+                                                                        <option value="" disabled>- Pilih Item -</option>
+                                                                        <option value="x">CL - Cloves</option>
+                                                                        <option value="y">CLS - Cloves Stems</option>
+                                                                        <option value="z">CLHPS - Cloves HPS</option>
                                                                     </select>
                                                                 </div>
                                                             </td>
@@ -251,18 +234,6 @@
                                                                 <div class="form-group">
                                                                     <input type="text" class="form-control"
                                                                         placeholder="Berat Bruto (Kg)">
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="form-group">
-                                                                    <input type="text" class="form-control"
-                                                                        placeholder="Berat Bruto (Kg)" disabled>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="form-group">
-                                                                    <input type="text" class="form-control"
-                                                                        placeholder="Berat Bruto (Kg)" disabled>
                                                                 </div>
                                                             </td>
                                                             <td>
@@ -319,7 +290,7 @@
                         <div class="nk-block-head">
                             <div class="nk-block-head-content">
                                 <h6 class="title nk-block-title">Input Bahan Baku </h6><span><em
-                                        class="icon ni ni-scan mr-2 text-primary"></em>X.NMSATFRD0084</span>
+                                        class="icon ni ni-scan mr-2 text-primary"></em>X.CL.FRD.0001</span>
                             </div>
                         </div>
                         <div class="card card-bordered">
