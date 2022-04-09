@@ -226,65 +226,73 @@
             </div>
             <div class="modal-body">
                 <form action="#" class="form-validate is-alter">
-
+                    <div class="form-group">
+                        <label class="form-label" for="default-06">Status</label>
+                        <div class="form-control-wrap ">
+                            <div class="form-control-select">
+                                <select class="form-control" id="statusSelect">
+                                    <option value="default_option" disabled>- Pilih Status -</option>
+                                    <option value="X">X</option>
+                                    <option value="Y">Y</option>
+                                    <option value="Z">Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
                     <div class="form-group row">
                         <div class="col-xl-6 col-sm-6">
-
-                            <label class="form-label" for="default-06">Status</label>
-                            <div class="form-control-wrap ">
+                            <label class="form-label" for="email-address">Bahan Baku</label>
+                            <div class="form-control-wrap">
                                 <div class="form-control-select">
-                                    <select class="form-control" id="default-06">
-                                        <option value="default_option" disabled>- Pilih Status -</option>
-                                        <option value="x">X</option>
-                                        <option value="y">Y</option>
-                                        <option value="z">Z</option>
+
+                                    <select class="form-control" id="bbSelect">
+                                        <option value="default_option" disabled>- Pilih Bahan Baku -</option>
+                                        <option value="CL">CL - Cloves</option>
+                                        <option value="NMAB">NMAB - Nutmeg ABCD</option>
+                                        <option value="MCF">MCF - Mace Whole FAQ</option>
+                                        <option value="CHI">CHI - Chilli</option>
+                                        <option value="KYT">KYT - Kunyit</option>
                                     </select>
                                 </div>
                             </div>
+
                         </div>
                         <div class="col-xl-6 col-sm-6">
+                            <label class="form-label">Supplier</label>
+                            <div class="form-control-wrap">
+                                <div class="form-control-select">
 
-                            <label class="form-label" for="default-06">Total Bag</label>
-                            <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: 10">
+                                    <select class="form-control" data-search="on" id="supSelect">
+                                        <option value="default_option" disabled>- Pilih Supplier -</option>
+                                        <option value="KDK">KDK - Kadek</option>
+                                        <option value="FRD">FRD - Ferdy</option>
+                                        <option value="ANT">ANT - Anton</option>
+                                        <option value="STV">STV - Steven</option>
+                                        <option value="CRS">CRS - Christian</option>
+                                    </select>
+                                </div>
                             </div>
+
                         </div>
                     </div>
+
                     <div class="form-group">
-                        <label class="form-label" for="email-address">Bahan Baku</label>
-                        <div class="form-control-wrap">
-                            <select class="form-select form-control form-control-lg" data-search="on">
-                                <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                <option value="x">CL - Cloves</option>
-                                <option value="x">NMAB - Nutmeg ABCD</option>
-                                <option value="x">MCF - Mace Whole FAQ</option>
-                                <option value="y">CHI - Chilli</option>
-                                <option value="z">KYT - Kunyit</option>
-                            </select>
+                        <label class="form-label" for="default-06">Total Bag</label>
+                        <div class="form-control-wrap ">
+                            <input type="text" class="form-control" required placeholder="Cth: 10">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Supplier</label>
-                        <div class="form-control-wrap">
-                            <select class="form-select form-control form-control-lg" data-search="on">
-                                <option value="default_option" disabled>- Pilih Supplier -</option>
-                                <option value="option_select_name">KDK - Kadek</option>
-                                <option value="option_select_name">FRD - Ferdy</option>
-                                <option value="option_select_name">ANT - Anton</option>
-                                <option value="option_select_name">STV - Steven</option>
-                                <option value="option_select_name">CRS - Christian</option>
-                            </select>
+
+                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                    <div class="card card-preview">
+                        <div class="card-inner text-center">
+                            <h4><span class="h4" id="valStatus">X</span>.<span class="h4"
+                                    id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
+                                    class="h4">001</span></h4>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">No. PO</label>
-                        <input type="number" class="form-control" id="pay-amount" placeholder="001" disabled>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Label</label>
-                        <input type="number" class="form-control" id="pay-amount" placeholder="X.CLFRD0001" disabled>
-                    </div>
-                    <div class="form-group text-right">
+                    <div class="form-group text-right mt-3">
                         <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                     </div>
                 </form>
@@ -301,4 +309,19 @@
 @section('script')
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#statusSelect').change(function() {
+                $('#valStatus').html($(this).val());
+            }).change();
+            $('#bbSelect').change(function() {
+                $('#valBB').html($(this).val());
+            }).change();
+            $('#supSelect').change(function() {
+                $('#valSup').html($(this).val());
+            }).change();
+
+        });
+    </script>
 @endsection
