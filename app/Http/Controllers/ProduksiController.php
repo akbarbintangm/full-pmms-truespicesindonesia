@@ -32,6 +32,10 @@ class ProduksiController extends Controller
     {
         return view('produksi/step-2');
     }
+    public function proses_kemas()
+    {
+        return view('produksi/proses-kemas');
+    }
     
 
 }

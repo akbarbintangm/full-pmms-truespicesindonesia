@@ -177,7 +177,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
-                                                        
+
                                                     </div>
                                                 </div>
 
@@ -190,7 +190,7 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="text-right">
-                                                    <a href="/label-print/detail-label-print/print-label" target="_blank"
+                                                    <a href="{{ route('proses-kemas') }}"
                                                         class="btn btn-primary mb-3 text-right"><em
                                                             class="icon ni ni-printer-fill"></em><span>Proses Kemas</span>
                                                     </a>
@@ -202,6 +202,7 @@
                                                             <th colspan="3" class="text-center">Hasil Proses 2</th>
                                                             <th colspan="3" class="text-center">Reject 2</th>
                                                             <th rowspan="2" class="text-center">Jam Selesai</th>
+                                                            <th rowspan="2" class="text-center">Aksi</th>
                                                         </tr>
                                                         <tr class="text-center">
                                                             <th>Item</th>
@@ -215,8 +216,8 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr class="text-center">
-                                                            <td>AB</td>
-                                                            <td>16.36 Kg</td>
+                                                            <td>CL - Cloves</td>
+                                                            <td>75.8 Kg</td>
                                                             <td>16%</td>
                                                             <td>
                                                                 <div class="form-control-wrap">
@@ -248,6 +249,8 @@
                                                                         placeholder="Berat Bruto (Kg)">
                                                                 </div>
                                                             </td>
+                                                            <td><button class="btn btn-sm btn-secondary" data-toggle="modal"
+                                                                    data-target="#modal-pack">Kemas</button></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -274,11 +277,11 @@
     {{-- main @e --}}
 
     {{-- Add Modal --}}
-    <div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" tabindex="-1" id="modal-pack">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Item</h5>
+                    <h5 class="modal-title">Ketentuan Kemas</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -289,59 +292,42 @@
                         {{-- Input Bahan Baku --}}
                         <div class="nk-block-head">
                             <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Input Bahan Baku </h6><span><em
-                                        class="icon ni ni-scan mr-2 text-primary"></em>X.CL.FRD.0001</span>
+                                <h6 class="title nk-block-title">Berat Bahan Baku (Kg)</h6><span><em
+                                        class="icon ni ni-scan mr-2 text-primary"></em>75.8 Kg</span>
                             </div>
                         </div>
                         <div class="card card-bordered">
                             <div class="card-inner">
+                                <div class="form-group">
+                                    <label class="form-label" for="email-address">Ketentuan Berat/Karung</label>
+                                    <div class="form-control-wrap">
+                                        <select class="form-select form-control form-control-lg selectpicker"
+                                            data-search="on">
+                                            <option value="" disabled>- Pilih Berat -</option>
+                                            <option value="x">15 Kg</option>
+                                            <option value="y">25 Kg</option>
+                                            <option value="z">50 Kg</option>
+                                        </select>
+                                    </div>
+                                </div>
                                 <div class="row">
                                     <div class="col-xl-6">
                                         <div class="form-group">
-                                            <label class="form-label" for="email-address">No. Urut Sak</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Cari No. Urut Sak -</option>
-                                                    <option value="x">001</option>
-                                                    <option value="y">002</option>
-                                                    <option value="z">003</option>
-                                                </select>
-                                            </div>
+                                            <label class="form-label">Terpacking (Karung)</label>
+                                            <input type="number" class="form-control" id="pay-amount"
+                                                placeholder="5 Karung" disabled>
                                         </div>
                                     </div>
                                     <div class="col-xl-6">
                                         <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
+                                            <label class="form-label">Sisa Hasil (Kg)</label>
+                                            <input type="number" class="form-control" id="pay-amount"
+                                                placeholder="0.8 Kg" disabled>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
 

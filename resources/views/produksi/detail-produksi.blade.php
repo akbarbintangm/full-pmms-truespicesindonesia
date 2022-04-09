@@ -221,7 +221,7 @@
                                                             <th>No. Urut Sak</th>
                                                             <th>Berat (Kg)</th>
                                                             <th>Susut (Kg)</th>
-                                                            <th>Waktu</th>
+                                                            <th>Jam Masuk</th>
                                                             <th>Status</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
@@ -232,8 +232,7 @@
                                                             <td>001</td>
                                                             <td>20 Kg</td>
                                                             <td>0.10 Kg</td>
-                                                            <td><em class="icon ni ni-calendar mr-2"></em>09.00 AM &mdash;
-                                                                <em class="icon ni ni-calendar mr-2"></em>03.00 PM
+                                                            <td><em class="icon ni ni-calendar mr-2"></em>09.00 AM 
                                                             </td>
                                                             <td><button
                                                                     class="btn btn-sm btn-outline-secondary">Draft</button>
@@ -288,8 +287,7 @@
                                                             <td>002</td>
                                                             <td>20 Kg</td>
                                                             <td>0.10 Kg</td>
-                                                            <td><em class="icon ni ni-calendar mr-2"></em>09.00 AM &mdash;
-                                                                <em class="icon ni ni-calendar mr-2"></em>03.00 PM
+                                                            <td><em class="icon ni ni-calendar mr-2"></em>09.00 AM 
                                                             </td>
                                                             <td><button class="btn btn-sm btn-outline-info">Step 1</button>
                                                             </td>
