@@ -9,7 +9,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
     <title>TruSpices Indonesia</title>
-    <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}">
+    <link rel="shortcut icon" href="{{ asset('lib/images/favicon.png') }}">
     {{-- Fonts --}}
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">

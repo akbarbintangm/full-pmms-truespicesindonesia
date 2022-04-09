@@ -2,10 +2,10 @@
     <div class="nk-sidebar-bar">
         <div class="nk-apps-brand">
             <a href="{{ route('dashboard') }}" class="logo-link">
-                <img class="logo-light logo-img" src="{{ asset('lib/images/logo-full.png') }}"
-                    srcset="{{ asset('lib/images/logo-full.png') }} 2x" alt="logo">
-                <img class="logo-dark logo-img" src="{{ asset('lib/images/logo-full.png') }}"
-                    srcset="{{ asset('lib/images/logo-full.png') }} 2x" alt="logo-dark">
+                <img class="logo-light logo-img" src="{{ asset('lib/images/favicon.png') }}"
+                    srcset="{{ asset('lib/images/favicon.png') }} 2x" alt="logo">
+                <img class="logo-dark logo-img" src="{{ asset('lib/images/favicon.png') }}"
+                    srcset="{{ asset('lib/images/favicon.png') }} 2x" alt="logo-dark">
             </a>
         </div>
         <div class="nk-sidebar-element">
