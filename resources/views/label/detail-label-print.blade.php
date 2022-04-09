@@ -477,7 +477,7 @@
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="0055" disabled>
+                                <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
                             </div>
 
                         </div>
