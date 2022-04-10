@@ -16,6 +16,16 @@ class ProduksiController extends Controller
         return view('produksi/harian-produksi');
     }
 
+    public function report_production()
+    {
+        return view('produksi/report-harian-produksi');
+    }
+
+    public function report_detail_production()
+    {
+        return view('produksi/report-detail-produksi');
+    }
+
     public function detail_production()
     {
         return view('produksi/detail-produksi');

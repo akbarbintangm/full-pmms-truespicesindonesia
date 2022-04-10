@@ -169,8 +169,8 @@
                                         class="nk-menu-text">Data
                                         Harian Produksi</span></a>
                             </li>
-                            <li class="nk-menu-item @yield('produksi-harian-buruh-menu-item')">
-                                <a href="#" class="nk-menu-link"><span class="nk-menu-text">Buruh
+                            <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
+                                <a href="{{ route('report-harian-produksi') }}" class="nk-menu-link"><span class="nk-menu-text">Laporan Harian
                                         Produksi</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
