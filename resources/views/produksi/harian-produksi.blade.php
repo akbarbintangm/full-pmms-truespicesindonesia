@@ -138,8 +138,7 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Buat Laporan</span>
+                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat Laporan</span>
                                                         </button>
                                                     </li>
                                                 </ul>

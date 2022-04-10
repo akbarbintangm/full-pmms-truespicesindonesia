@@ -244,8 +244,7 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#add-karung"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Tambah Karung</span>
+                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah Karung</span>
                                                         </button>
                                                     </li>
 

@@ -137,8 +137,7 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Buat Label</span>
+                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat Label</span>
                                                         </button>
                                                     </li>
                                                 </ul>

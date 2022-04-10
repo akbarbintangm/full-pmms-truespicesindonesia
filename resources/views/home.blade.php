@@ -135,8 +135,7 @@
                                                             </div> --}}
                                                         </div>
                                                     </li>
-                                                    {{-- <li class="nk-block-tools-opt"><a href="#" class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Reports</span></a>
+                                                    {{-- <li class="nk-block-tools-opt"><a href="#" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Reports</span></a>
                                                     </li> --}}
                                                 </ul>
                                             </div>

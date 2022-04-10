@@ -292,12 +292,7 @@
                                                                             </select>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-xl-4">
-                                                                        <div class="form-group">
-                                                                            <button type="submit"
-                                                                                class="btn btn-primary">Set</button>
-                                                                        </div>
-                                                                    </div>
+                                                                    
                                                                 </div>
                                                             </div>
                                                             <div class="col-xl-8">

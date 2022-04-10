@@ -132,8 +132,7 @@
                                                     </li>
                                                     {{-- <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-reports"></em><span>Tambah Item</span>
+                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah Item</span>
                                                         </button>
                                                     </li> --}}
                                                 </ul>
