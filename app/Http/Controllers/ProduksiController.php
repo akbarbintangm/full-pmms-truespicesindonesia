@@ -25,6 +25,10 @@ class ProduksiController extends Controller
     {
         return view('produksi/report-detail-produksi');
     }
+    public function detail_line()
+    {
+        return view('produksi/detail-line');
+    }
 
     public function detail_production()
     {

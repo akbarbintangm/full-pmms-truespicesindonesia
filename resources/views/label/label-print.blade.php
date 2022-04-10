@@ -275,19 +275,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" class="form-validate is-alter">
-                    <div class="form-group">
-                        <label class="form-label" for="default-06">Status</label>
-                        <div class="form-control-wrap ">
-                            <div class="form-control-select">
-                                <select class="form-control" id="statusSelect">
-                                    <option value="default_option" disabled>- Pilih Status -</option>
-                                    <option value="X">X</option>
-                                    <option value="Y">Y</option>
-                                    <option value="Z">Z</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
+                    
                     <div class="form-group row">
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label" for="email-address">Bahan Baku</label>
@@ -336,7 +324,7 @@
                                 title="001 sebagai awal untuk penomoran PO"></em></span></label>
                     <div class="card card-preview">
                         <div class="card-inner text-center">
-                            <h4><span class="h4" id="valStatus">X</span>.<span class="h4"
+                            <h4><span class="h4">X</span>.<span class="h4"
                                     id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
                                     class="h4">001</span></h4>
                         </div>
@@ -361,9 +349,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
-            $('#statusSelect').change(function() {
-                $('#valStatus').html($(this).val());
-            }).change();
+            
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();

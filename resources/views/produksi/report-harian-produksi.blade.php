@@ -188,7 +188,6 @@
                                                             <th>No.PO</th>
                                                             <th>Shift</th>
                                                             <th>Supplier</th>
-                                                            <th>Ketentuan Kemas</th>
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
@@ -202,9 +201,6 @@
                                                                     class="badge badge-md bg-info text-white border-white round-lg">Shift
                                                                     1</span></td>
                                                             <td>FRD - Ferdy</td>
-
-                                                            <td><button class="btn btn-sm btn-secondary" data-toggle="modal"
-                                                                    data-target="#modal-pack">Kemas</button></td>
                                                             <td><a href="{{ route('report-detail-produksi') }}"
                                                                     class="btn btn-primary">Detail</a></td>
                                                         </tr>
@@ -234,73 +230,7 @@
 
    
 
-    <div class="modal fade" tabindex="-1" id="modal-pack">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Ketentuan Kemas</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-
-                    <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title">Berat Bahan Baku (Kg)</h6><span><em
-                                        class="icon ni ni-scan mr-2 text-primary"></em>75.8 Kg</span>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Ketentuan Berat/Karung</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg selectpicker"
-                                            data-search="on">
-                                            <option value="" disabled>- Pilih Berat -</option>
-                                            <option value="x">15 Kg</option>
-                                            <option value="y">25 Kg</option>
-                                            <option value="z">50 Kg</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Terpacking (Karung)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="5 Karung" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Sisa Hasil (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="0.8 Kg" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                            </div>
-                        </div>
-
-
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 @endsection
 
 

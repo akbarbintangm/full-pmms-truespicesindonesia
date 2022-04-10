@@ -70,6 +70,7 @@ Route::controller(ProduksiController::class)->group(function () {
     Route::get('/report-harian-produksi', 'report_production')->name(
     'report-harian-produksi');
     Route::get('/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
+    Route::get('/detail-line', 'detail_line')->name('detail-line');
     Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
     Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
     Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
