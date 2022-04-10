@@ -1,40 +1,58 @@
 @extends('layouts.app')
 
+@section('title-page')
+    Report Harian Produksi
+@endsection
+
 @section('body')
     ui-rounder npc-default has-sidebar
 @endsection
 
+@section('dashboard-menu-item')
+@endsection
 @section('dashboard-menu-content')
 @endsection
 @section('dashboard-menu')
 @endsection
-@section('dashboard-menu-item')
+@section('dashboard-primary-menu-item')
 @endsection
 
+@section('label-menu-item')
+@endsection
 @section('label-menu-content')
 @endsection
 @section('label-menu')
 @endsection
-@section('label-menu-item')
+@section('label-baku-menu-item')
+@endsection
+@section('label-jadi-menu-item')
+@endsection
+@section('label-reject-menu-item')
 @endsection
 
+@section('bahan-baku-menu-item')
+@endsection
 @section('bahan-baku-menu-content')
 @endsection
 @section('bahan-baku-menu')
 @endsection
+@section('bahan-baku-data-menu-item')
+@endsection
+@section('bahan-baku-report-menu-item')
+@endsection
 @section('bahan-baku-summary-menu-item')
 @endsection
-@section('bahan-baku-reputasi-menu-item')
+@section('bahan-baku-rekap-menu-item')
 @endsection
 
+@section('produksi-menu-item')
+    active current-page
+@endsection
 @section('produksi-menu-content')
     menu-active
 @endsection
 @section('produksi-menu')
     active
-@endsection
-@section('produksi-menu-item')
-    active current-page
 @endsection
 @section('produksi-transfer-menu-item')
 @endsection
@@ -42,11 +60,34 @@
     has-sub active current-page
 @endsection
 @section('produksi-harian-data-menu-item')
+@endsection
+@section('produksi-harian-report-menu-item')
     active current-page
 @endsection
-@section('produksi-harian-buruh-menu-item')
-@endsection
 @section('produksi-wip-menu-item')
+@endsection
+
+@section('users-menu-item')
+@endsection
+@section('user-menu-content')
+@endsection
+@section('user-menu')
+@endsection
+@section('user-karyawan-menu-item')
+@endsection
+@section('user-supplier-menu-item')
+@endsection
+
+@section('menu-akses-menu-item')
+@endsection
+@section('menu-akses-content')
+@endsection
+@section('menu-akses')
+@endsection
+@section('menu-akses-primary-menu-item')
+@endsection
+
+@section('meta-link')
 @endsection
 
 @section('content')
@@ -95,7 +136,7 @@
                                                             </div> --}}
                                                         </div>
                                                     </li>
-                                                   
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -232,7 +273,7 @@
     </div>
     {{-- main @e --}}
 
-   
+
 
     <div class="modal fade" tabindex="-1" id="modal-pack">
         <div class="modal-dialog modal-lg" role="document">
@@ -278,8 +319,8 @@
                                     <div class="col-xl-6">
                                         <div class="form-group">
                                             <label class="form-label">Sisa Hasil (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="0.8 Kg" disabled>
+                                            <input type="number" class="form-control" id="pay-amount" placeholder="0.8 Kg"
+                                                disabled>
                                         </div>
                                     </div>
                                 </div>

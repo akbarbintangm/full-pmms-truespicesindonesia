@@ -61,7 +61,7 @@
 @endsection
 @section('produksi-harian-data-menu-item')
 @endsection
-@section('produksi-harian-buruh-menu-item')
+@section('produksi-harian-report-menu-item')
 @endsection
 @section('produksi-wip-menu-item')
 @endsection

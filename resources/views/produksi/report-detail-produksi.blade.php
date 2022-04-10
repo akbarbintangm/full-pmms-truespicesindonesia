@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Detail Produksi
+    Detail Report Harian Produksi
 @endsection
 
 @section('body')
@@ -60,9 +60,9 @@
     has-sub active current-page
 @endsection
 @section('produksi-harian-data-menu-item')
-    active current-page
 @endsection
-@section('produksi-harian-buruh-menu-item')
+@section('produksi-harian-report-menu-item')
+    active current-page
 @endsection
 @section('produksi-wip-menu-item')
 @endsection
@@ -157,9 +157,10 @@
                                                         <div class="row">
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></h5>
-                                                                
+                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                            class="d-none d-md-inline">{{ date('l, d F Y') }}</span>
+                                                                </h5>
+
                                                                 <a href="#" class="btn btn-info">
                                                                     <p>Shift 1 ( {{ date('g:i A') }} &mdash;
                                                                         {{ date('g:i A') }} )</p>
@@ -167,16 +168,16 @@
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Berat : 170 Kg</h5>
-                                                                
+
                                                                 <p class="card-text"><em
                                                                         class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
                                                                 </p>
-                                                                
+
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
-                                                        
+
                                                     </div>
                                                 </div>
 

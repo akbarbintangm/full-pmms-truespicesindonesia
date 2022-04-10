@@ -62,7 +62,7 @@
 @section('produksi-harian-data-menu-item')
     active current-page
 @endsection
-@section('produksi-harian-buruh-menu-item')
+@section('produksi-harian-report-menu-item')
 @endsection
 @section('produksi-wip-menu-item')
 @endsection
@@ -289,7 +289,7 @@
                                                                         placeholder="Berat Bruto (Kg)">
                                                                 </div>
                                                             </td>
-                                                            
+
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -316,7 +316,7 @@
     {{-- main @e --}}
 
     {{-- Add Modal --}}
-    
+
 
 
 
