@@ -121,9 +121,7 @@
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span class="change up text-danger"><em
-                                                                    class="icon ni ni-arrow-long-up"></em>4.63%</span><span>
-                                                                Today</span></div>
+                                                        
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -146,10 +144,7 @@
                                                                     id="todayRevenue"></canvas>
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span
-                                                                class="change down text-danger"><em
-                                                                    class="icon ni ni-arrow-long-down"></em>2.34%</span><span>
-                                                                Today</span></div>
+                                                        
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -172,9 +167,7 @@
                                                                     id="todayCustomers"></canvas>
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span class="change up text-danger"><em
-                                                                    class="icon ni ni-arrow-long-up"></em>4.63%</span><span>
-                                                                Today</span></div>
+                                                        
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -197,10 +190,7 @@
                                                                     id="todayVisitors"></canvas>
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span
-                                                                class="change down text-danger"><em
-                                                                    class="icon ni ni-arrow-long-down"></em>2.34%</span><span>
-                                                                Today</span></div>
+                                                        
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}

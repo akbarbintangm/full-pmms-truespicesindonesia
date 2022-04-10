@@ -125,9 +125,7 @@
                                                                     id="todayOrder"></canvas>
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span class="change up text-danger"><em
-                                                                    class="icon ni ni-arrow-long-up"></em>4.63%</span><span>
-                                                                Today</span></div>
+                                                        
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}

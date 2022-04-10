@@ -115,9 +115,7 @@
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-                                                        <div class="info"><span class="change up text-danger"><em
-                                                                    class="icon ni ni-arrow-long-up"></em>4.63%</span><span>
-                                                                Today</span></div>
+                                                        
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -307,8 +305,8 @@
 
 
 @section('script')
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>
+    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {

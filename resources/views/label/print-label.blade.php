@@ -19,41 +19,13 @@
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
 </head>
 
-<body class="bg-white" onload="printPromot()">
-    <div class="card card-preview rounded-lg">
-        <div class="card-inner">
-                    <div class="invoice-wrap">
-                        <div class="invoice-brand text-center">
-                            <img src="./images/logo-dark.png" srcset="./images/logo-dark2x.png 2x" alt="">
-                        </div>
-                        <div class="invoice-head">
-                            <div class="invoice-contact">
-                                <span class="overline-title">Invoice To</span>
-                                <div class="invoice-contact-info">
-                                    <h4 class="title">Gregory Anderson</h4>
-                                    <ul class="list-plain">
-                                        <li><em class="icon ni ni-map-pin-fill fs-18px"></em><span>House #65, 4328
-                                                Marion Street<br>Newbury, VT 05051</span></li>
-                                        <li><em class="icon ni ni-call-fill fs-14px"></em><span>+012 8764 556</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                            <div class="invoice-desc">
-                                <h3 class="title">Invoice</h3>
-                                <ul class="list-plain">
-                                    <li class="invoice-id"><span>Invoice ID</span>:<span>66K5W3</span></li>
-                                    <li class="invoice-date"><span>Date</span>:<span>26 Jan, 2020</span></li>
-                                </ul>
-                            </div>
-                        </div><!-- .invoice-head -->
-                        <div class="invoice-bills">
-                            <div class="table-responsive">
-                                
-                            </div>
-                        </div><!-- .invoice-bills -->
-                    </div>
-        </div>
+<body class="bg-white p-5" onload="printPromot()">
+    <div class="card col-xl-4 mx-auto p-3 text-center" style="border-radius: 20px">
+            <h4 class="text-center pt-3">Nutmeg In Shell AT</h4>
+            <hr>
+            <p class="h6"><b>Lot Number :</b> X.NMSAT.FRD.008/0100</p>
+            <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeHTML('0130100089010029032201', 'CODABAR', 1.5,70) !!}</div>
+            <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">0130100089010029032201</h6>
     </div>
     <script>
         function printPromot() {
