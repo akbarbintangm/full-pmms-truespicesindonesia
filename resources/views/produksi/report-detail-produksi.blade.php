@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Detail Produksi
+    Detail Report Harian Produksi
 @endsection
 
 @section('body')
@@ -60,9 +60,9 @@
     has-sub active current-page
 @endsection
 @section('produksi-harian-data-menu-item')
-    active current-page
 @endsection
-@section('produksi-harian-buruh-menu-item')
+@section('produksi-harian-report-menu-item')
+    active current-page
 @endsection
 @section('produksi-wip-menu-item')
 @endsection

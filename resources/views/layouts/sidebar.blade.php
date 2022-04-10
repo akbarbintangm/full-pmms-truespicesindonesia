@@ -129,23 +129,23 @@
                 <h5 class="title">Bahan Baku</h5>
                 <ul class="nk-menu @yield('bahan-baku-menu')">
                     <li class="nk-menu-item has-sub @yield('bahan-baku-data-menu-item')">
-                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link ">
+                        <a href="{{ route('bahan-baku') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
                             <span class="nk-menu-text">Data Bahan Baku</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
                     <li class="nk-menu-item has-sub @yield('bahan-baku-report-menu-item')">
-                        <a href="{{-- {{ route('bahan-baku') }} --}}" class="nk-menu-link nk-menu-toggle">
+                        <a href="{{ route('bahan-baku') }}" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-file-pdf"></em></span>
                             <span class="nk-menu-text">Report</span>
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item @yield('bahan-baku-summary-menu-item')">
-                                <a href="{{ route('harian-produksi') }}" class="nk-menu-link"><span
+                                <a href="" class="nk-menu-link"><span
                                         class="nk-menu-text">Summary</span></a>
                             </li>
                             <li class="nk-menu-item @yield('bahan-baku-rekap-menu-item')">
-                                <a href="#" class="nk-menu-link"><span class="nk-menu-text">Rekapitulasi</span></a>
+                                <a href="" class="nk-menu-link"><span class="nk-menu-text">Rekapitulasi</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->
                     </li>{{-- .nk-menu-item --}}
@@ -170,7 +170,8 @@
                                         Harian Produksi</span></a>
                             </li>
                             <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
-                                <a href="{{ route('report-harian-produksi') }}" class="nk-menu-link"><span class="nk-menu-text">Laporan Harian
+                                <a href="{{ route('report-harian-produksi') }}" class="nk-menu-link"><span
+                                        class="nk-menu-text">Laporan Harian
                                         Produksi</span></a>
                             </li>
                         </ul><!-- .nk-menu-sub -->

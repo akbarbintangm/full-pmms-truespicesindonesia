@@ -66,6 +66,8 @@ Route::controller(BahanBakuController::class)->group(function () {
 
 /* Produksi */
 Route::controller(ProduksiController::class)->group(function () {
+    Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
+    Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
     Route::get('/harian-produksi', 'day_production')->name('harian-produksi');
     Route::get('/report-harian-produksi', 'report_production')->name(
     'report-harian-produksi');

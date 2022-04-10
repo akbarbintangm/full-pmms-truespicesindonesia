@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class BahanBakuControler extends Controller
+class BahanBakuController extends Controller
 {
     public function index()
     {
