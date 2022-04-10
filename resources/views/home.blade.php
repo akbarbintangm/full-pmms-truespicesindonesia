@@ -1,40 +1,59 @@
 @extends('layouts.app')
 
+@section('title-page')
+    Dashboard
+@endsection
+
 @section('body')
     ui-rounder npc-default has-sidebar
 @endsection
 
+@section('dashboard-menu-item')
+    active current-page
+@endsection
 @section('dashboard-menu-content')
     menu-active
 @endsection
 @section('dashboard-menu')
     active
 @endsection
-@section('dashboard-menu-item')
+@section('dashboard-primary-menu-item')
     active current-page
 @endsection
 
+@section('label-menu-item')
+@endsection
 @section('label-menu-content')
 @endsection
 @section('label-menu')
 @endsection
-@section('label-menu-item')
+@section('label-baku-menu-item')
+@endsection
+@section('label-jadi-menu-item')
+@endsection
+@section('label-reject-menu-item')
 @endsection
 
+@section('bahan-baku-menu-item')
+@endsection
 @section('bahan-baku-menu-content')
 @endsection
 @section('bahan-baku-menu')
 @endsection
+@section('bahan-baku-data-menu-item')
+@endsection
+@section('bahan-baku-report-menu-item')
+@endsection
 @section('bahan-baku-summary-menu-item')
 @endsection
-@section('bahan-baku-reputasi-menu-item')
+@section('bahan-baku-rekap-menu-item')
 @endsection
 
+@section('produksi-menu-item')
+@endsection
 @section('produksi-menu-content')
 @endsection
 @section('produksi-menu')
-@endsection
-@section('produksi-menu-item')
 @endsection
 @section('produksi-transfer-menu-item')
 @endsection
@@ -45,6 +64,29 @@
 @section('produksi-harian-buruh-menu-item')
 @endsection
 @section('produksi-wip-menu-item')
+@endsection
+
+@section('users-menu-item')
+@endsection
+@section('user-menu-content')
+@endsection
+@section('user-menu')
+@endsection
+@section('user-karyawan-menu-item')
+@endsection
+@section('user-supplier-menu-item')
+@endsection
+
+@section('menu-akses-menu-item')
+@endsection
+@section('menu-akses-content')
+@endsection
+@section('menu-akses')
+@endsection
+@section('menu-akses-primary-menu-item')
+@endsection
+
+@section('meta-link')
 @endsection
 
 @section('content')
@@ -121,7 +163,7 @@
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-                                                        
+
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -144,7 +186,7 @@
                                                                     id="todayRevenue"></canvas>
                                                             </div>
                                                         </div>
-                                                        
+
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -167,7 +209,7 @@
                                                                     id="todayCustomers"></canvas>
                                                             </div>
                                                         </div>
-                                                        
+
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -190,7 +232,7 @@
                                                                     id="todayVisitors"></canvas>
                                                             </div>
                                                         </div>
-                                                        
+
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}

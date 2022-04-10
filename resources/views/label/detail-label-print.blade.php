@@ -1,148 +1,59 @@
-<style>
-    .screenshot-image {
-        width: 150px;
-        height: 90px;
-        border-radius: 4px;
-        border: 2px solid whitesmoke;
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-        position: absolute;
-        bottom: 5px;
-        left: 10px;
-        background: white;
-    }
-
-    .display-cover {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        width: 70%;
-        margin: 5% auto;
-        position: relative;
-    }
-
-    video {
-        //margin: 5% auto;
-        width: 100%;
-        background: rgba(0, 0, 0, 0.2);
-    }
-
-    .video-options {
-        position: absolute;
-        left: 20px;
-        top: 30px;
-    }
-
-    .controls {
-        position: absolute;
-        right: 20px;
-        top: 20px;
-        display: flex;
-
-    }
-
-    .controls>button {
-        width: 45px;
-        height: 45px;
-        text-align: center;
-        border-radius: 100%;
-        margin: 0 6px;
-        background: transparent;
-
-        &:hover {
-            svg {
-                color: white !important;
-            }
-        }
-    }
-
-
-    @media (min-width: 300px) and (max-width: 400px) {
-        .controls {
-            flex-direction: column;
-
-            button {
-                margin: 5px 0 !important;
-            }
-        }
-    }
-
-    .controls>button>svg {
-        height: 20px;
-        width: 18px;
-        text-align: center;
-        margin: 0 auto;
-        padding: 0;
-    }
-
-    .controls button:nth-child(1) {
-        border: 2px solid #D2002E;
-
-        svg {
-            color: #D2002E;
-
-        }
-    }
-
-    .controls button:nth-child(2) {
-        border: 2px solid #008496;
-
-        svg {
-            color: #008496;
-        }
-    }
-
-    .controls button:nth-child(3) {
-        border: 2px solid #00B541;
-
-        svg {
-            color: #00B541;
-        }
-    }
-
-    .controls>button {
-        width: 45px;
-        height: 45px;
-        text-align: center;
-        border-radius: 100%;
-        margin: 0 6px;
-        background: transparent;
-
-        &:hover {
-            svg {
-                color: white;
-            }
-        }
-    }
-
-</style>
 @extends('layouts.app')
+
+@section('title-page')
+    Detail Label Print
+@endsection
 
 @section('body')
     ui-rounder npc-default has-sidebar
 @endsection
 
+@section('dashboard-menu-item')
+@endsection
 @section('dashboard-menu-content')
 @endsection
 @section('dashboard-menu')
 @endsection
-@section('dashboard-menu-item')
+@section('dashboard-primary-menu-item')
 @endsection
 
+@section('label-menu-item')
+    active current-page
+@endsection
 @section('label-menu-content')
     menu-active
 @endsection
 @section('label-menu')
     active
 @endsection
-@section('label-menu-item')
+@section('label-baku-menu-item')
     active current-page
 @endsection
+@section('label-jadi-menu-item')
+@endsection
+@section('label-reject-menu-item')
+@endsection
 
+@section('bahan-baku-menu-item')
+@endsection
+@section('bahan-baku-menu-content')
+@endsection
+@section('bahan-baku-menu')
+@endsection
+@section('bahan-baku-data-menu-item')
+@endsection
+@section('bahan-baku-report-menu-item')
+@endsection
+@section('bahan-baku-summary-menu-item')
+@endsection
+@section('bahan-baku-rekap-menu-item')
+@endsection
+
+@section('produksi-menu-item')
+@endsection
 @section('produksi-menu-content')
 @endsection
 @section('produksi-menu')
-@endsection
-@section('produksi-menu-item')
 @endsection
 @section('produksi-transfer-menu-item')
 @endsection
@@ -153,6 +64,143 @@
 @section('produksi-harian-buruh-menu-item')
 @endsection
 @section('produksi-wip-menu-item')
+@endsection
+
+@section('users-menu-item')
+@endsection
+@section('user-menu-content')
+@endsection
+@section('user-menu')
+@endsection
+@section('user-karyawan-menu-item')
+@endsection
+@section('user-supplier-menu-item')
+@endsection
+
+@section('menu-akses-menu-item')
+@endsection
+@section('menu-akses-content')
+@endsection
+@section('menu-akses')
+@endsection
+@section('menu-akses-primary-menu-item')
+@endsection
+
+@section('meta-link')
+    <style>
+        .screenshot-image {
+            width: 150px;
+            height: 90px;
+            border-radius: 4px;
+            border: 2px solid whitesmoke;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+            position: absolute;
+            bottom: 5px;
+            left: 10px;
+            background: white;
+        }
+
+        .display-cover {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 70%;
+            margin: 5% auto;
+            position: relative;
+        }
+
+        video {
+            //margin: 5% auto;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .video-options {
+            position: absolute;
+            left: 20px;
+            top: 30px;
+        }
+
+        .controls {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            display: flex;
+        }
+
+        .controls>button {
+            width: 45px;
+            height: 45px;
+            text-align: center;
+            border-radius: 100%;
+            margin: 0 6px;
+            background: transparent;
+
+            &:hover {
+                svg {
+                    color: white !important;
+                }
+            }
+        }
+
+        @media (min-width: 300px) and (max-width: 400px) {
+            .controls {
+                flex-direction: column;
+
+                button {
+                    margin: 5px 0 !important;
+                }
+            }
+        }
+
+        .controls>button>svg {
+            height: 20px;
+            width: 18px;
+            text-align: center;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .controls button:nth-child(1) {
+            border: 2px solid #D2002E;
+
+            svg {
+                color: #D2002E;
+            }
+        }
+
+        .controls button:nth-child(2) {
+            border: 2px solid #008496;
+
+            svg {
+                color: #008496;
+            }
+        }
+
+        .controls button:nth-child(3) {
+            border: 2px solid #00B541;
+
+            svg {
+                color: #00B541;
+            }
+        }
+
+        .controls>button {
+            width: 45px;
+            height: 45px;
+            text-align: center;
+            border-radius: 100%;
+            margin: 0 6px;
+            background: transparent;
+
+            &:hover {
+                svg {
+                    color: white;
+                }
+            }
+        }
+
+    </style>
 @endsection
 
 @section('content')
@@ -389,7 +437,6 @@
     {{-- main @e --}}
 @endsection
 
-
 <div class="modal fade" tabindex="-1" id="add-karung">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -407,7 +454,6 @@
                                 <label class="form-label">No. Urut Sak (Terakhir)</label>
                                 <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
                             </div>
-
                         </div>
                         <div class="col-xl-6">
                             <div class="form-group">
@@ -416,7 +462,6 @@
                             </div>
                         </div>
                     </div>
-
                     <div class="form-group text-right mt-3">
                         <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                     </div>
@@ -447,7 +492,6 @@
                         <button type="button" data-target="#live-camera" data-toggle="modal"
                             class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
                             Camera</button>
-
                         <button type="submit" class="btn btn-sm btn-secondary"><em
                                 class="icon ni ni-camera mr-2"></em>Simpan</button>
                     </div>

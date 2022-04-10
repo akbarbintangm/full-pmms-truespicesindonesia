@@ -8,7 +8,7 @@
     {{-- CSRF Token --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
     {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
-    <title>TruSpices Indonesia</title>
+    <title>@yield('title-page') - TruSpices Indonesia</title>
     <link rel="shortcut icon" href="{{ asset('lib/images/favicon.png') }}">
     {{-- Fonts --}}
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
@@ -18,6 +18,7 @@
     <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
     <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
+    @yield('meta-link')
     {{-- <script type="text/javascript">
         var scanner = new Instascan.Scanner({
             video: document.getElementById('preview'),
@@ -55,8 +56,6 @@
             alert(e);
         });
     </script> --}}
-
-
 </head>
 
 <body class="nk-body @yield('body')">
@@ -73,9 +72,6 @@
     <link rel="stylesheet" type="text/css" href="https://jeremyfagis.github.io/dropify/dist/css/dropify.min.css">
     @yield('script')
     <script src="{{ asset('lib/js/main.js') }}"></script>
-
-
-
 </body>
 
 </html>
