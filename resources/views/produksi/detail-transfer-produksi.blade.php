@@ -407,8 +407,7 @@
     </div>
     {{-- main @e --}}
 @endsection
-
-<div class="modal fade" tabindex="-1" id="modal-add">
+<div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -448,7 +447,7 @@
     </div>
 </div>
 
-<div class="modal fade" tabindex="-1" id="add-karung">
+<div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">

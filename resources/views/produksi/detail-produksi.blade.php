@@ -413,7 +413,6 @@
                     </a>
                 </div>
                 <div class="modal-body">
-
                     <form action="#" class="form-validate is-alter">
                         {{-- Input Bahan Baku --}}
                         <div class="nk-block-head">
@@ -447,7 +446,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="row mt-3">
                                     <div class="col-xl-4">
                                         <div class="form-group">
@@ -473,13 +471,10 @@
                                 </div>
                             </div>
                         </div>
-
-
                         <div class="form-group text-right mt-3">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
                     </form>
-
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -487,9 +482,6 @@
             </div>
         </div>
     </div>
-
-
-
     {{-- Next Step 1 Modal --}}
     <div class="modal fade" tabindex="-1" id="next-step1">
         <div class="modal-dialog modal-lg" role="document">
@@ -549,7 +541,6 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="row mt-5">
                                     <div class="col-xl-6">
                                         <h6>Reject 1</h6>
@@ -588,10 +579,8 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <h6 class="mt-5">Susut</h6>
                                 <hr>
-
                                 <div class="row">
                                     <div class="col-xl-6">
                                         <div class="form-group">
@@ -608,20 +597,17 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="form-group mt-3">
                                     <label class="form-label">Jam Selesai</label>
                                     <input type="time" class="form-control" id="pay-amount"
                                         placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
                                 </div>
-
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
                     </form>
-
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
