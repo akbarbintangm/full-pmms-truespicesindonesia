@@ -313,7 +313,7 @@
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
                                                                 <th>Berat Netto (Kg)</th>
-                                                                <th>Foto</th>
+                                                                <th colspan="2">Foto</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -330,104 +330,38 @@
                                                                 <td>001</td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control" name="berat_bruto"
-                                                                            placeholder="Berat Bruto (Kg)" >
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control" name="berat_sak"
-                                                                            placeholder="0" id="valSak" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control" name="berat_netto" jAutoCalc="{berat_bruto} * {berat_sak}"
-                                                                            placeholder="0" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <button class="btn btn-primary" data-toggle="modal"
-                                                                        data-target="#modal-add">
-                                                                        <em class="icon ni ni-camera mr-3"></em>Upload Foto
-                                                                    </button>
-
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td style="width: 5px;">
-                                                                    <div
-                                                                        class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input type="checkbox" class="custom-control-input"
-                                                                            id="check2">
-                                                                        <label class="custom-control-label"
-                                                                            for="check2"></label>
-                                                                    </div>
-                                                                </td>
-                                                                <td>002</td>
-                                                                <td>
-                                                                    <div class="form-group">
                                                                         <input type="text" class="form-control"
+                                                                            name="berat_bruto"
                                                                             placeholder="Berat Bruto (Kg)">
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
-                                                                            placeholder="0" id="valSak1" disabled>
+                                                                            name="berat_sak" placeholder="0" id="valSak"
+                                                                            disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
+                                                                            name="berat_netto"
+                                                                            jAutoCalc="{berat_bruto} * {berat_sak}"
                                                                             placeholder="0" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <button class="btn btn-primary" data-toggle="modal"
-                                                                        data-target="#modal-add">
-                                                                        <em class="icon ni ni-camera mr-3"></em>Upload Foto
+                                                                    <button type="button" class="btn btn-primary"
+                                                                        data-toggle="modal" data-target="#add-photo">
+                                                                        <em class="icon ni ni-camera"></em>
                                                                     </button>
-
+                                                                    <button type="button" class="btn btn-secondary"
+                                                                        data-toggle="modal" data-target="#modal-view">
+                                                                        <em class="icon ni ni-img"></em>
+                                                                    </button>
                                                                 </td>
                                                             </tr>
-                                                            <tr>
-                                                                <td style="width: 5px;">
-                                                                    <div
-                                                                        class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input type="checkbox" class="custom-control-input"
-                                                                            id="check3">
-                                                                        <label class="custom-control-label"
-                                                                            for="check3"></label>
-                                                                    </div>
-                                                                </td>
-                                                                <td>003</td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="Berat Bruto (Kg)">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0" id="valSak2" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <button class="btn btn-primary" data-toggle="modal"
-                                                                        data-target="#modal-add">
-                                                                        <em class="icon ni ni-camera mr-3"></em>Upload Foto
-                                                                    </button>
 
-                                                                </td>
-                                                            </tr>
                                                         </tbody>
                                                     </table>
 
@@ -455,50 +389,6 @@
     {{-- main @e --}}
 @endsection
 
-<div class="modal fade" tabindex="-1" id="modal-add">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambahkan Foto</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="form-group">
-                        <input type="file" class="dropify" data-height="250">
-                    </div>
-                    <div class="form-group">
-                        <video autoplay></video>
-                        <canvas class="d-none"></canvas>
-
-                        <div class="video-options">
-                            <select name="" id="" class="custom-select">
-                                <option value="">Select camera</option>
-                            </select>
-                        </div>
-
-                        <img class="screenshot-image d-none" alt="">
-
-                        <div class="controls">
-                            <button class="btn btn-danger play" title="Play"><i
-                                    data-feather="play-circle"></i></button>
-                            <button class="btn btn-info pause d-none" title="Pause"><i
-                                    data-feather="pause"></i></button>
-                            <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
-                                    data-feather="image"></i></button>
-                        </div>
-                    </div>
-
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
 
 <div class="modal fade" tabindex="-1" id="add-karung">
     <div class="modal-dialog" role="document">
@@ -515,8 +405,7 @@
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="0003"
-                                    disabled>
+                                <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
                             </div>
 
                         </div>
@@ -540,7 +429,128 @@
     </div>
 </div>
 
+<div class="modal fade" tabindex="-1" id="add-photo">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tambahkan Foto</h5>
+                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <em class="icon ni ni-cross"></em>
+                </a>
+            </div>
+            <div class="modal-body">
+                <form action="#" class="form-validate is-alter">
+                    <div class="form-group">
+                        <input type="file" class="dropify" data-height="250">
+                    </div>
+                    <div class="form-group text-center">
+                        <button type="button" data-target="#live-camera" data-toggle="modal"
+                            class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
+                            Camera</button>
+
+                        <button type="submit" class="btn btn-sm btn-secondary"><em
+                                class="icon ni ni-camera mr-2"></em>Simpan</button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" id="live-camera">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Use Camera</h5>
+                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <em class="icon ni ni-cross"></em>
+                </a>
+            </div>
+            <div class="modal-body">
+                <form action="#" class="form-validate is-alter">
+                    <div class="form-group text-center">
+                        <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
+                            <label class="btn btn-primary active">
+                                <input type="radio" name="options" value="1" autocomplete="off" checked> Front Camera
+                            </label>
+                            <label class="btn btn-secondary">
+                                <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
+                            </label>
+                        </div>
+                    </div>
+                    <video id="preview"></video>
+                    <div class="form-group text-center">
+                        <button type="submit" class="btn btn-lg btn-primary rounded-xl mt-3"><em
+                                class="icon ni ni-focus"></em></button>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-light">
+                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" tabindex="-1" id="modal-view">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Foto</h5>
+                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <em class="icon ni ni-cross"></em>
+                </a>
+            </div>
+            <div class="modal-body">
+                <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
+            </div>
+            <div class="modal-footer bg-light">
+                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
 @section('script')
+    <script>
+        $('.dropify').dropify();
+    </script>
+    <script type="text/javascript">
+        let scanner = new Instascan.Scanner({
+            video: document.getElementById('preview')
+        });
+        scanner.addListener('scan', function(content) {
+            console.log(content);
+        });
+        Instascan.Camera.getCameras().then(function(cameras) {
+            if (cameras.length > 0) {
+                scanner.start(cameras[0]);
+                $('[name="options"]').on('change', function() {
+                    if ($(this).val() == 1) {
+                        if (cameras[0] != "") {
+                            scanner.start(cameras[0]);
+                        } else {
+                            alert('No Front camera found!');
+                        }
+                    } else if ($(this).val() == 2) {
+                        if (cameras[1] != "") {
+                            scanner.start(cameras[1]);
+                        } else {
+                            alert('No Back camera found!');
+                        }
+                    }
+                });
+            } else {
+                console.error('No cameras found.');
+                alert('No cameras found.');
+            }
+        }).catch(function(e) {
+            console.error(e);
+        });
+    </script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $('#sakSelect').change(function() {
@@ -548,108 +558,5 @@
             $('#valSak1').val($(this).val());
             $('#valSak2').val($(this).val());
         });
-    </script>
-    <script>
-        $('.dropify').dropify();
-    </script>
-    <script>
-        feather.replace();
-
-        const controls = document.querySelector('.controls');
-        const cameraOptions = document.querySelector('.video-options>select');
-        const video = document.querySelector('video');
-        const canvas = document.querySelector('canvas');
-        const screenshotImage = document.querySelector('img');
-        const buttons = [...controls.querySelectorAll('button')];
-        let streamStarted = false;
-
-        const [play, pause, screenshot] = buttons;
-
-        const constraints = {
-            video: {
-                width: {
-                    min: 1280,
-                    ideal: 1920,
-                    max: 2560,
-                },
-                height: {
-                    min: 720,
-                    ideal: 1080,
-                    max: 1440
-                },
-            }
-        };
-
-        cameraOptions.onchange = () => {
-            const updatedConstraints = {
-                ...constraints,
-                deviceId: {
-                    exact: cameraOptions.value
-                }
-            };
-
-            startStream(updatedConstraints);
-        };
-
-        play.onclick = () => {
-            if (streamStarted) {
-                video.play();
-                play.classList.add('d-none');
-                pause.classList.remove('d-none');
-                return;
-            }
-            if ('mediaDevices' in navigator && navigator.mediaDevices.getUserMedia) {
-                const updatedConstraints = {
-                    ...constraints,
-                    deviceId: {
-                        exact: cameraOptions.value
-                    }
-                };
-                startStream(updatedConstraints);
-            }
-        };
-
-        const pauseStream = () => {
-            video.pause();
-            play.classList.remove('d-none');
-            pause.classList.add('d-none');
-        };
-
-        const doScreenshot = () => {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            canvas.getContext('2d').drawImage(video, 0, 0);
-            screenshotImage.src = canvas.toDataURL('image/webp');
-            screenshotImage.classList.remove('d-none');
-        };
-
-        pause.onclick = pauseStream;
-        screenshot.onclick = doScreenshot;
-
-        const startStream = async (constraints) => {
-            const stream = await navigator.mediaDevices.getUserMedia(constraints);
-            handleStream(stream);
-        };
-
-
-        const handleStream = (stream) => {
-            video.srcObject = stream;
-            play.classList.add('d-none');
-            pause.classList.remove('d-none');
-            screenshot.classList.remove('d-none');
-
-        };
-
-
-        const getCameraSelection = async () => {
-            const devices = await navigator.mediaDevices.enumerateDevices();
-            const videoDevices = devices.filter(device => device.kind === 'videoinput');
-            const options = videoDevices.map(videoDevice => {
-                return `<option value="${videoDevice.deviceId}">${videoDevice.label}</option>`;
-            });
-            cameraOptions.innerHTML = options.join('');
-        };
-
-        getCameraSelection();
     </script>
 @endsection
