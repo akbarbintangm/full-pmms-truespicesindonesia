@@ -249,51 +249,84 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane" id="tabItem2">
-                                                        <div class="text-right">
-                                                            <button type="button" data-toggle="modal"
-                                                                data-target="#print-label-bahan"
-                                                                class="btn btn-primary mb-3 text-right"><em
-                                                                    class="icon ni ni-printer-fill"></em><span>Cetak
-                                                                    Label</span>
-                                                            </button>
+                                                        <div class="row">
+                                                            <div class="col-xl-6">
+                                                                <div class="form-control-wrap">
+                                                                    <div class="form-control-select">
+                                                                        <select class="form-control" data-search="on">
+                                                                            <option value="" disabled>-
+                                                                                Pilih Item -</option>
+                                                                            <option value="x">CL - Cloves</option>
+                                                                            <option value="x">NMAB - Nutmeg ABCD</option>
+                                                                            <option value="x">MCF - Mace Whole FAQ</option>
+                                                                            <option value="y">CHI - Chilli</option>
+                                                                            <option value="z">KYT - Kunyit</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xl-6">
+                                                                <div class="text-right">
+                                                                    <button type="button" data-toggle="modal"
+                                                                        data-target="#print-label-bahan"
+                                                                        class="btn btn-primary mb-3 text-right"><em
+                                                                            class="icon ni ni-printer-fill"></em><span>Cetak
+                                                                            Label</span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
                                                         </div>
+
                                                         <table class="datatable-init table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Line</th>
                                                                     <th>Berat (Kg)</th>
+                                                                    <th>Rincian</th>
                                                                 </tr>
                                                             </thead>
                                                             <tbody>
                                                                 <tr>
                                                                     <td>A</td>
                                                                     <td>5.0 Kg</td>
-
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>B</td>
                                                                     <td>15.0 Kg</td>
-
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>C</td>
                                                                     <td>35.0 Kg</td>
-
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>D</td>
                                                                     <td>45.0 Kg</td>
-
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>E</td>
                                                                     <td>25.0 Kg</td>
-
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td>F</td>
                                                                     <td>85.0 Kg</td>
-
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
                                                                 </tr>
 
                                                             </tbody>
@@ -306,10 +339,183 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane" id="tabItem3">
-                                                        <p>contnet</p>
+                                                        <div class="row mb-3">
+                                                            <div class="col-xl-6">
+                                                                <div class="form-control-wrap">
+                                                                    <div class="form-control-select">
+                                                                        <select class="form-control" data-search="on">
+                                                                            <option value="" disabled>-
+                                                                                Pilih Item -</option>
+                                                                            <option value="x">CL - Cloves</option>
+                                                                            <option value="x">NMAB - Nutmeg ABCD</option>
+                                                                            <option value="x">MCF - Mace Whole FAQ</option>
+                                                                            <option value="y">CHI - Chilli</option>
+                                                                            <option value="z">KYT - Kunyit</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xl-6">
+                                                                
+                                                            </div>
+                                                        </div>
+
+                                                        <table class="datatable-init table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Line</th>
+                                                                    <th>Berat (Kg)</th>
+                                                                    <th>Rincian</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>A</td>
+                                                                    <td>5.0 Kg</td>
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>B</td>
+                                                                    <td>15.0 Kg</td>
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>C</td>
+                                                                    <td>35.0 Kg</td>
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>D</td>
+                                                                    <td>45.0 Kg</td>
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>E</td>
+                                                                    <td>25.0 Kg</td>
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>F</td>
+                                                                    <td>85.0 Kg</td>
+                                                                    <td><button type="button" class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+
+                                                            </tbody>
+                                                            <tfoot>
+                                                                <tr>
+                                                                    <th>GRAND TOTAL</th>
+                                                                    <th>100.0 Kg</th>
+                                                                </tr>
+                                                            </tfoot>
+                                                        </table>
                                                     </div>
                                                     <div class="tab-pane" id="tabItem4">
-                                                        <p>contnet</p>
+                                                        <div class="row">
+                                                            <div class="col-xl-6">
+                                                                <div class="form-control-wrap">
+                                                                    <div class="form-control-select">
+                                                                        <select class="form-control" data-search="on">
+                                                                            <option value="" disabled>-
+                                                                                Pilih Item -</option>
+                                                                            <option value="x">CL - Cloves</option>
+                                                                            <option value="x">NMAB - Nutmeg ABCD</option>
+                                                                            <option value="x">MCF - Mace Whole FAQ</option>
+                                                                            <option value="y">CHI - Chilli</option>
+                                                                            <option value="z">KYT - Kunyit</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-xl-6">
+                                                                <div class="text-right">
+                                                                    <button type="button" data-toggle="modal"
+                                                                        data-target="#print-label-reject"
+                                                                        class="btn btn-primary mb-3 text-right"><em
+                                                                            class="icon ni ni-printer-fill"></em><span>Cetak
+                                                                            Label</span>
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        <table class="datatable-init table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Line</th>
+                                                                    <th>Berat (Kg)</th>
+                                                                    <th>Rincian</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr>
+                                                                    <td>A</td>
+                                                                    <td>5.0 Kg</td>
+                                                                    <td><button type="button"
+                                                                            class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>B</td>
+                                                                    <td>15.0 Kg</td>
+                                                                    <td><button type="button"
+                                                                            class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>C</td>
+                                                                    <td>35.0 Kg</td>
+                                                                    <td><button type="button"
+                                                                            class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>D</td>
+                                                                    <td>45.0 Kg</td>
+                                                                    <td><button type="button"
+                                                                            class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>E</td>
+                                                                    <td>25.0 Kg</td>
+                                                                    <td><button type="button"
+                                                                            class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>F</td>
+                                                                    <td>85.0 Kg</td>
+                                                                    <td><button type="button"
+                                                                            class="btn btn-sm btn-primary"
+                                                                            data-toggle="modal"
+                                                                            data-target="#rincian">Detail Item</button></td>
+                                                                </tr>
+
+                                                            </tbody>
+                                                            <tfoot>
+                                                                <tr>
+                                                                    <th>GRAND TOTAL</th>
+                                                                    <th>100.0 Kg</th>
+                                                                </tr>
+                                                            </tfoot>
+                                                        </table>
                                                     </div>
                                                 </div>
 
@@ -334,7 +540,56 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
+    <div class="modal fade" tabindex="-1" id="rincian">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Item</h5><br>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <h6 class="text-primary mb-2"><em class="icon ni ni-sort-line mr-2"></em> Line A</h6>
+                    <div class="card card-preview">
+                        <div class="card-inner">
+                            <table class="table table-borderless w-100">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>Item</th>
+                                        <th>Berat (Kg)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Step - 1</td>
+                                        <td>CL - Cloves</td>
+                                        <td>5.0 Kg</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Step - 2</td>
+                                        <td>NMAB - Nutmeg</td>
+                                        <td>15.0 Kg</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>SUB TOTAL</th>
+                                        <th></th>
+                                        <th>20.0 Kg</th>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light text-center">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
     {{-- Next Step 1 Modal --}}
     <div class="modal fade" tabindex="-1" id="print-label-bahan">
         <div class="modal-dialog modal-lg" role="document">
@@ -346,91 +601,79 @@
                     </a>
                 </div>
                 <div class="modal-body">
-
                     <form action="#" class="form-validate is-alter">
-
-                        <div class="form-group row">
-                            <div class="col-xl-6 col-sm-6">
-                                <label class="form-label">Tgl. Produksi</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-icon form-icon-left">
-                                        <em class="icon ni ni-calendar"></em>
-                                    </div>
-                                    <input type="text" class="form-control date-picker" id="dateSelect"
-                                        placeholder="{{ date('d F Y') }}" value="" data-date-format="ddmmyy">
-                                </div>
-
-                            </div>
-                            <div class="col-xl-6 col-sm-6">
-                                <label class="form-label">Line</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-                                        <select class="form-control" data-search="on" id="lineSelect">
-                                            <option value="default_option" disabled>- Pilih Line -</option>
-                                            <option value="A">A</option>
-                                            <option value="B">B</option>
-                                            <option value="C">C</option>
-                                            <option value="D">D</option>
-                                            <option value="E">E</option>
-                                            <option value="F">F</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-xl-6 col-sm-6">
-                                <label class="form-label">Line</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-                                        <select class="form-control" data-search="on" id="lineSelect">
-                                            <option value="default_option" disabled>- Pilih Status Buruh -</option>
-                                            <option value="i">Internal</option>
-                                            <option value="o">Outsourcing</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="col-xl-6 col-sm-6">
-                                <label class="form-label">Line</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-                                        <select class="form-control" data-search="on" id="shiftSelect">
-                                            <option value="default_option" disabled>- Pilih Shift -</option>
-                                            <option value="1">Shift 1</option>
-                                            <option value="2">Shift 2</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         <div class="form-group">
                             <label class="form-label">No. Urut Sak</label>
                             <div class="form-control-wrap">
                                 <div class="form-control-select">
                                     <select class="form-control" data-search="on" id="sakSelect">
-                                        <option value="default_option" disabled>- Pilih Status Buruh -</option>
-                                        <option value="0001">Internal</option>
-                                        <option value="0002">Outsourcing</option>
+                                        <option value="default_option" disabled>- Pilih No. Urut Sak -</option>
+                                        <option value="0001">0001</option>
+                                        <option value="0002">0002</option>
+                                        <option value="0003">0003</option>
                                     </select>
                                 </div>
                             </div>
-
-
                         </div>
 
                         <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
                                     title="001 sebagai awal untuk penomoran PO"></em></span></label>
                         <div class="card card-preview">
                             <div class="card-inner text-center">
-                                <h4><span class="h4">Y</span>.<span class="h4"
+                                <h4><span class="h4">RP</span>.<span class="h4"
                                         id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
                                         class="h4">001</span>/<span class="h4"
-                                        id="valTgl">240921</span>/<span id="valLine" class="h4">B</span><span
-                                        id="valBuruh" class="h4">i</span>.<span id="valShift"
-                                        class="h4">1</span>/<span class="h4"
-                                        id="valUrutSak">0013</span></h4>
+                                        id="valUrutSak">001</span>/<span class="h4">{{ date('dmy') }}</span>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+
+                </div>
+                <div class="modal-footer bg-light text-center">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="print-label-reject">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cetak Label Bahan Reject</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">No. Urut Sak</label>
+                            <div class="form-control-wrap">
+                                <div class="form-control-select">
+                                    <select class="form-control" data-search="on" id="sakSelect2">
+                                        <option value="default_option" disabled>- Pilih No. Urut Sak -</option>
+                                        <option value="0001">0001</option>
+                                        <option value="0002">0002</option>
+                                        <option value="0003">0003</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                    title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                        <div class="card card-preview">
+                            <div class="card-inner text-center">
+                                <h4><span class="h4">Z</span>.<span class="h4"
+                                        id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
+                                        class="h4">001</span>/<span class="h4"
+                                        id="valUrutSak2">001</span>/<span class="h4">{{ date('dmy') }}</span>
+                                </h4>
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
@@ -448,16 +691,18 @@
 @endsection
 
 @section('script')
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+
     <script>
         $(document).ready(function() {
-
-            $('#dateSelect').change(function() {
-                $('#valTgl').text($(this).val());
+            $('#sakSelect').change(function() {
+                $('#valUrutSak').html($(this).val());
             }).change();
-            $('#lineSelect').change(function() {
-                $('#valLine').html($(this).val());
+        });
+        $(document).ready(function() {
+            $('#sakSelect2').change(function() {
+                $('#valUrutSak2').html($(this).val());
             }).change();
-
         });
     </script>
 @endsection

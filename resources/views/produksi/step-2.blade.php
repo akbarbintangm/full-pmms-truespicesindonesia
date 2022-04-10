@@ -110,7 +110,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('harian-produksi') }}"><em
+                                            <a href="{{ route('detail-produksi') }}"><em
                                                     class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Proses Step 2 (UV)
                                         </h3>
@@ -231,9 +231,8 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="text-right">
-                                                    <a href="{{ route('proses-kemas') }}"
-                                                        class="btn btn-primary mb-3 text-right"><em
-                                                            class="icon ni ni-printer-fill"></em><span>Selesai</span>
+                                                    <a href="{{ route('harian-produksi') }}"
+                                                        class="btn btn-primary mb-3 text-right"><em class="icon ni ni-check-c"></em><span>Selesai</span>
                                                     </a>
 
                                                 </div>
