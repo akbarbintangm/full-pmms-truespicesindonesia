@@ -137,7 +137,8 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat Label</span>
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat Label</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -274,7 +275,7 @@
             </div>
             <div class="modal-body">
                 <form action="#" class="form-validate is-alter">
-                    
+
                     <div class="form-group row">
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label" for="email-address">Bahan Baku</label>
@@ -312,12 +313,26 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label class="form-label" for="default-06">Total Bag</label>
-                        <div class="form-control-wrap ">
-                            <input type="text" class="form-control" required placeholder="Cth: 10">
+                    <div class="form-group row">
+                        <div class="col-xl-6">
+                            {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">No. PO</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                </div>
+                            {{-- </div> --}}
+                        </div>
+                        <div class="col-xl-6">
+                            {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">Total Bag</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required placeholder="Cth: 10">
+                                </div>
+                            {{-- </div> --}}
                         </div>
                     </div>
+
+
 
                     <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
                                 title="001 sebagai awal untuk penomoran PO"></em></span></label>
@@ -325,7 +340,7 @@
                         <div class="card-inner text-center">
                             <h4><span class="h4">X</span>.<span class="h4"
                                     id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
-                                    class="h4">001</span></h4>
+                                    class="h4" id="valPO">0001</span></h4>
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
@@ -348,13 +363,16 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
-            
+
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
             $('#supSelect').change(function() {
                 $('#valSup').html($(this).val());
             }).change();
+            $('#inPO').keyup(function() {
+                $('#valPO').html($('#inPO').val());
+            });
 
         });
     </script>

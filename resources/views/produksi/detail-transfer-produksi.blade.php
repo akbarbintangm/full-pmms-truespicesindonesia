@@ -278,22 +278,9 @@
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <div class="row">
-                                                                    <div class="col-xl-8">
-                                                                        <div class="form-control-wrap">
-                                                                            <select
-                                                                                class="form-select form-control form-control-lg"
-                                                                                data-search="on">
-                                                                                <option value="default_option" disabled>-
-                                                                                    Berat Sak (Kg) -</option>
-                                                                                <option value="x">0.2 Kg</option>
-                                                                                <option value="x">0.5 Kg</option>
-                                                                                <option value="x">1 Kg</option>
-                                                                            </select>
-                                                                        </div>
-                                                                    </div>
-                                                                    
-                                                                </div>
+                                                                <p class="form-label"><span><em
+                                                                            class="icon ni ni-info mr-2" data-toggle="tooltip"
+                                                                            title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
@@ -313,6 +300,10 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
+                                                        <a href="{{ route('mesin-cracking')}}"
+                                                            class="btn btn-primary mb-3 text-right"><em
+                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Lanjut Proses Cracking</span>
+                                                        </a>
                                                         <a href="/transfer-produksi"
                                                             class="btn btn-primary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
@@ -324,11 +315,11 @@
                                                                 <th>No. Urut Sak</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
-                                                                <th>Berat Bersih (Kg)</th>
                                                                 <th>Berat Netto Bahan Baku (Kg)</th>
+                                                                <th>Berat Bersih (Kg)</th>
                                                                 <th>Susut (Kg)</th>
                                                                 <th>Foto</th>
-                                                                <th colspan="2">Aksi</th>
+                                                                <th>Aksi</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -349,13 +340,13 @@
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
-                                                                            placeholder="0" value="0" disabled>
+                                                                            placeholder="25.0" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
-                                                                            placeholder="25.0" disabled>
+                                                                            placeholder="0" value="0" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
@@ -371,13 +362,38 @@
                                                                     </button>
                                                                 </td>
                                                                 <td>
-                                                                    <button class="btn btn-secondary">
-                                                                        <em class="icon ni ni-plus"></em>
-                                                                    </button>
-                                                                </td>
-                                                                <td><button class="btn btn-danger">
-                                                                        <em class="icon ni ni-cross"></em>
-                                                                    </button></td>
+                                                                <li>
+                                                                    <div class="drodown">
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
+                                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <ul class="link-list-opt no-bdr">
+                                                                                <li>
+                                                                                    <a href="/label-print/detail-label-print"
+                                                                                        class="justify"><span><em
+                                                                                                class="icon ni ni-eye mr-2"></em>View
+                                                                                            Detail</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="#" class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            </td>
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -483,105 +499,5 @@
 @section('script')
     <script>
         $('.dropify').dropify();
-    </script>
-    <script>
-        feather.replace();
-
-        const controls = document.querySelector('.controls');
-        const cameraOptions = document.querySelector('.video-options>select');
-        const video = document.querySelector('video');
-        const canvas = document.querySelector('canvas');
-        const screenshotImage = document.querySelector('img');
-        const buttons = [...controls.querySelectorAll('button')];
-        let streamStarted = false;
-
-        const [play, pause, screenshot] = buttons;
-
-        const constraints = {
-            video: {
-                width: {
-                    min: 1280,
-                    ideal: 1920,
-                    max: 2560,
-                },
-                height: {
-                    min: 720,
-                    ideal: 1080,
-                    max: 1440
-                },
-            }
-        };
-
-        cameraOptions.onchange = () => {
-            const updatedConstraints = {
-                ...constraints,
-                deviceId: {
-                    exact: cameraOptions.value
-                }
-            };
-
-            startStream(updatedConstraints);
-        };
-
-        play.onclick = () => {
-            if (streamStarted) {
-                video.play();
-                play.classList.add('d-none');
-                pause.classList.remove('d-none');
-                return;
-            }
-            if ('mediaDevices' in navigator && navigator.mediaDevices.getUserMedia) {
-                const updatedConstraints = {
-                    ...constraints,
-                    deviceId: {
-                        exact: cameraOptions.value
-                    }
-                };
-                startStream(updatedConstraints);
-            }
-        };
-
-        const pauseStream = () => {
-            video.pause();
-            play.classList.remove('d-none');
-            pause.classList.add('d-none');
-        };
-
-        const doScreenshot = () => {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            canvas.getContext('2d').drawImage(video, 0, 0);
-            screenshotImage.src = canvas.toDataURL('image/webp');
-            screenshotImage.classList.remove('d-none');
-        };
-
-        pause.onclick = pauseStream;
-        screenshot.onclick = doScreenshot;
-
-        const startStream = async (constraints) => {
-            const stream = await navigator.mediaDevices.getUserMedia(constraints);
-            handleStream(stream);
-        };
-
-
-        const handleStream = (stream) => {
-            video.srcObject = stream;
-            play.classList.add('d-none');
-            pause.classList.remove('d-none');
-            screenshot.classList.remove('d-none');
-
-        };
-
-
-        const getCameraSelection = async () => {
-            const devices = await navigator.mediaDevices.enumerateDevices();
-            const videoDevices = devices.filter(device => device.kind === 'videoinput');
-            const options = videoDevices.map(videoDevice => {
-                return `<option value="${videoDevice.deviceId}">${videoDevice.label}</option>`;
-            });
-            cameraOptions.innerHTML = options.join('');
-        };
-
-        getCameraSelection();
     </script>
 @endsection

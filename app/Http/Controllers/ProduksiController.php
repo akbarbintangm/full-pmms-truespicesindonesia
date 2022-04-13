@@ -50,6 +50,10 @@ class ProduksiController extends Controller
     {
         return view('produksi/proses-kemas');
     }
+    public function mesin_cracking()
+    {
+        return view('produksi/mesin-cracking');
+    }
     
 
 }
