@@ -172,59 +172,81 @@
                                                             srcset="{{ asset('lib/images/logodark2x.png') }}" alt="">
                                                         <h6 class="title mt-3">LAPORAN HARIAN PRODUKSI</h6>
                                                     </div>
-                                                    <div class="invoice-head">
-                                                        <div class="invoice-contact">
-                                                            <div class="invoice-contact-info">
-                                                                <ul class="list-plain">
-                                                                    <li>
-                                                                        <span>No. PO: 0001 <br>
-                                                                            Bahan Baku: CL - Cloves <br>
-                                                                            Tgl. Produksi: 20 April 2022 <br>
-                                                                            Shift: Shift 1 <br>
-                                                                            Supervisor: Enrico</span>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
+                                                    <div class="invoice-head ">
+                                                        <div class="table-responsive">
+
+                                                            <table class="table table-bordered text-left">
+                                                                <tbody>
+                                                                    <tr class="text-left">
+                                                                        <th>No. PO :</th>
+                                                                        <td>0001</td>
+                                                                        <th colspan="10"></th>
+                                                                        <th>No. PO :</th>
+                                                                        <td>0001</td>
+                                                                        <th colspan="10"></th>
+                                                                        <th>No. PO :</th>
+                                                                        <td>0001</td>
+                                                                        <th colspan="10"></th>
+                                                                        {{-- <td colspan="6">1. Enrico (Team Lead)</td> --}}
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th colspan="6">No. PO :</th>
+                                                                        <td colspan="6">0001</td>
+                                                                        <th colspan="6">Tgl. Produksi</th>
+                                                                        <td colspan="6">24/04/2022</td>
+                                                                        <th colspan="6">Anggota</th>
+                                                                        {{-- <td colspan="6">1. Enrico (Team Lead)</td> --}}
+
+                                                                    </tr>
+
+                                                                </tbody>
+
+                                                            </table>
                                                         </div>
-                                                        <div class="invoice-contact-info">
-                                                            <ul class="list-plain">
-                                                                <li>
-                                                                    <span>Line : A <br>
-                                                                        Anggota Line:
-                                                                        <ul>
-                                                                            <li>1. Elfath (Team Lead)</li>
-                                                                            <li>2. Elfath (Anggota Line)</li>
-                                                                            <li>3. Elfath (Anggota Line)</li>
-                                                                            <li>4. Elfath (Anggota Line)</li>
-                                                                            <li>5. Elfath (Anggota Line)</li>
-                                                                        </ul>
-                                                                    </span>
-                                                                </li>
-                                                            </ul>
-                                                        </div>
+
                                                     </div><!-- .invoice-head -->
                                                     <div class="invoice-bills">
-                                                        <div class="table-responsive">
-                                                            <table class="table table-bordered text-center">
+                                                        <div class="table-responsive text-dark">
+                                                            <table
+                                                                class="table table-bordered border-top text-center text-dark">
                                                                 <thead class="text-center">
                                                                     <tr>
                                                                         <th colspan="3">INPUT BAHAN BAKU</th>
-                                                                        <th colspan="9">PROSES STEP - 1</th>
-                                                                        <th colspan="7" class="text-center">PROSES STEP -
-                                                                            2</th>
+                                                                        <th colspan="9">PROSES SORTIR</th>
+                                                                        <th colspan="10" class="text-center">PROSES
+                                                                            CUTTING</th>
+                                                                        <th colspan="9" class="text-center">PROSES UV
+                                                                        </th>
+                                                                        <th colspan="5" class="text-center">PROSES KEMAS
+                                                                        </th>
                                                                     </tr>
                                                                     <tr>
                                                                         <th rowspan="2">No. Urut Sak</th>
                                                                         <th rowspan="2">Berat (Kg)</th>
                                                                         <th rowspan="2">Jam Masuk</th>
-                                                                        <th colspan="3">Hasil Proses - 1</th>
-                                                                        <th colspan="3">Reject - 1</th>
+                                                                        <th colspan="3">Hasil Proses</th>
+                                                                        <th colspan="3">Reject</th>
                                                                         <th colspan="2">Susut</th>
                                                                         <th rowspan="2">Jam Selesai</th>
-                                                                        <th colspan="3">Hasil Proses - 2</th>
-                                                                        <th colspan="3">Reject - 2</th>
+                                                                        <th colspan="4">Hasil Proses</th>
+                                                                        <th colspan="3">Reject</th>
+                                                                        <th colspan="2">Susut</th>
                                                                         <th rowspan="2" class="text-center">Jam Selesai
                                                                         </th>
+                                                                        <th colspan="3">Hasil Proses</th>
+                                                                        <th colspan="3">Reject</th>
+                                                                        <th colspan="2">Susut</th>
+                                                                        <th rowspan="2">Jam Selesai</th>
+                                                                        <th rowspan="2" class="text-center nowrap">No. Bag
+                                                                        </th>
+                                                                        <th colspan="2" class="text-center">Finished
+                                                                            Goods</th>
+                                                                        <th rowspan="2" class="text-center">Jam Selesai
+                                                                        </th>
+                                                                        <th rowspan="2" class="text-center">Keterangan
+                                                                        </th>
+
                                                                     </tr>
                                                                     <tr>
                                                                         <th>Item</th>
@@ -235,10 +257,23 @@
                                                                         <th>(%)</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
+                                                                        <th>Bahan Baku</th>
                                                                         <th>Item</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
                                                                         <th>Item</th>
+                                                                        <th>Berat (Kg)</th>
+                                                                        <th>(%)</th>
+                                                                        <th>Berat (Kg)</th>
+                                                                        <th>(%)</th>
+                                                                        <th>Item</th>
+                                                                        <th>Berat (Kg)</th>
+                                                                        <th>(%)</th>
+                                                                        <th>Item</th>
+                                                                        <th>Berat (Kg)</th>
+                                                                        <th>(%)</th>
+                                                                        <th>Berat (Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
                                                                     </tr>
@@ -264,35 +299,102 @@
                                                                         <td></td>
                                                                         <td></td>
                                                                         <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th colspan="2">TOTAL</th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
+                                                                        <th></th>
                                                                     </tr>
 
                                                                 </tbody>
-                                                                {{-- <tfoot>
-                                                                    <tr>
-                                                                        <td colspan="2"></td>
-                                                                        <td colspan="2">Subtotal</td>
-                                                                        <td>$435.00</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td colspan="2"></td>
-                                                                        <td colspan="2">Processing fee</td>
-                                                                        <td>$10.00</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td colspan="2"></td>
-                                                                        <td colspan="2">TAX</td>
-                                                                        <td>$43.50</td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td colspan="2"></td>
-                                                                        <td colspan="2">Grand Total</td>
-                                                                        <td>$478.50</td>
-                                                                    </tr>
-                                                                </tfoot> --}}
+
                                                             </table>
-                                                            <div class="nk-notes ff-italic fs-12px text-soft"> Invoice was
-                                                                created on a computer and is valid without the signature and
-                                                                seal. </div>
+
+                                                            <table class="mt-5 table table-borderless text-center">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Dibuat Oleh,</th>
+                                                                        <th>Diketahui Oleh,</th>
+                                                                        <th>Diperiksa Oleh,</th>
+                                                                        <th>Diketahui Oleh,</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Team Leader</td>
+                                                                        <td>PIC Produksi</td>
+                                                                        <td>Finance</td>
+                                                                        <td>Direktur</td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
                                                         </div>
                                                     </div><!-- .invoice-bills -->
                                                 </div><!-- .invoice-wrap -->
