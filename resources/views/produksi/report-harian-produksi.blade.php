@@ -127,13 +127,6 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-                                                            {{-- <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li><a href="#"><span>Last 30 Days</span></a></li>
-                                                                    <li><a href="#"><span>Last 6 Months</span></a></li>
-                                                                    <li><a href="#"><span>Last 1 Years</span></a></li>
-                                                                </ul>
-                                                            </div> --}}
                                                         </div>
                                                     </li>
 
@@ -148,7 +141,13 @@
                                     <div class="col-xxl-8 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <div class="card-inner">
+                                                <div class="card-inner py-4">
+                                                    <div class="card-title-group">
+                                                        <div class="card-title">
+                                                            <h6 class="title">Filter Laporan</h6>
+                                                            <hr>
+                                                        </div>
+                                                    </div>
                                                     <div class="data">
                                                         <div class="data-group">
                                                             <div class="form-group row">
@@ -159,7 +158,7 @@
                                                                             <em class="icon ni ni-calendar"></em>
                                                                         </div>
                                                                         <input type="text" class="form-control date-picker"
-                                                                            data-date-format="yyyy-mm-dd">
+                                                                            data-date-format="d M yyyy" placeholder="{{ date('d M Y') }}">
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-6">
@@ -199,15 +198,12 @@
                                                                     class="icon ni ni-calendar-check mr-2"></em>{{ date('l, d F Y') }}</small>
                                                         </div>
                                                     </div>
-                                                    <div class="data">
+                                                    <div class="data py-1">
                                                         <div class="data-group">
                                                             <div class="data">
                                                                 <div class="data-group">
                                                                     <div class="amount">100 Kg</div>
-                                                                    <div class="nk-ecwg6-ck">
-                                                                        <canvas class="ecommerce-line-chart-s3"
-                                                                            id="todayOrders"></canvas>
-                                                                    </div>
+                                                                    
                                                                 </div>
 
                                                             </div>
@@ -268,10 +264,6 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
-
-
-    
 @endsection
 
 

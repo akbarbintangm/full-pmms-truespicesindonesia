@@ -126,13 +126,7 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
                                                                     class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-                                                            {{-- <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li><a href="#"><span>Last 30 Days</span></a></li>
-                                                                    <li><a href="#"><span>Last 6 Months</span></a></li>
-                                                                    <li><a href="#"><span>Last 1 Years</span></a></li>
-                                                                </ul>
-                                                            </div> --}}
+                                                            
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
@@ -253,7 +247,7 @@
                                 <div class="form-icon form-icon-left">
                                     <em class="icon ni ni-calendar"></em>
                                 </div>
-                                <input type="text" class="form-control date-picker" data-date-format="yyyy-mm-dd">
+                                <input type="text" class="form-control date-picker" id="datepicker" data-date-format="d M yyyy" placeholder="{{ date('d M Y') }}">
                             </div>
                         </div>
                         <div class="form-group">
@@ -293,4 +287,14 @@
 
 
 @section('script')
+
+<script type="text/javascript">
+    $(document).ready(function() { 
+        $('#datepicker').datepicker({ 
+            minDate: '+1d',
+            todayHighlight: true,
+            autoClose: true
+        });
+    });
+</script>
 @endsection

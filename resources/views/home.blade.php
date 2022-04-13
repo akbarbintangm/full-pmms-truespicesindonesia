@@ -242,6 +242,7 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner">
+                                                <h5 class="mb-3">Produksi Hari Ini</h5>
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
