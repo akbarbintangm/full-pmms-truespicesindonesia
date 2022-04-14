@@ -110,7 +110,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('report-harian-produksi') }}"><em
+                                            <a href="{{ route('report-detail-produksi') }}"><em
                                                     class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Line
                                         </h3>
@@ -163,7 +163,7 @@
                                             <div class="invoice">
                                                 <div class="invoice-action">
                                                     <a class="btn btn-icon btn-lg btn-white btn-dim btn-outline-primary"
-                                                        href="html/invoice-print.html" target="_blank"><em
+                                                        href="{{ asset('html/invoice-print.html') }}" target="_blank"><em
                                                             class="icon ni ni-printer-fill"></em></a>
                                                 </div><!-- .invoice-actions -->
                                                 <div class="invoice-wrap">

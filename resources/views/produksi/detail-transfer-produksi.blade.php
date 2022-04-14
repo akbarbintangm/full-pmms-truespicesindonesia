@@ -226,7 +226,8 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="/label-print"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('transfer-produksi') }}"><em
+                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Transfer Produksi
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
@@ -279,7 +280,8 @@
                                                         <div class="row">
                                                             <div class="col-xl-4">
                                                                 <p class="form-label"><span><em
-                                                                            class="icon ni ni-info mr-2" data-toggle="tooltip"
+                                                                            class="icon ni ni-info mr-2"
+                                                                            data-toggle="tooltip"
                                                                             title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
@@ -300,11 +302,12 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-                                                        <a href="{{ route('mesin-cracking')}}"
+                                                        <a href="{{ route('mesin-cracking') }}"
                                                             class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Lanjut Proses Cracking</span>
+                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Lanjut
+                                                                Proses Cracking</span>
                                                         </a>
-                                                        <a href="/transfer-produksi"
+                                                        <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-primary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>
@@ -362,38 +365,38 @@
                                                                     </button>
                                                                 </td>
                                                                 <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a href="/label-print/detail-label-print"
-                                                                                        class="justify"><span><em
-                                                                                                class="icon ni ni-eye mr-2"></em>View
-                                                                                            Detail</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-menu-alt-r"></em></a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a href="{{ route('detail-label-print') }}"
+                                                                                            class="justify"><span><em
+                                                                                                    class="icon ni ni-eye mr-2"></em>View
+                                                                                                Detail</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="" data-toggle="modal"
+                                                                                            data-target="#edit-modal"
+                                                                                            class="justify">
+                                                                                            <span><em
+                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span><em
+                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
+                                                                    </li>
+                                                                </td>
                                                             </tr>
                                                         </tbody>
                                                     </table>

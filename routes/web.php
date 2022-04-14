@@ -69,15 +69,13 @@ Route::controller(ProduksiController::class)->group(function () {
     Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
     Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
     Route::get('/harian-produksi', 'day_production')->name('harian-produksi');
-    Route::get('/report-harian-produksi', 'report_production')->name(
-    'report-harian-produksi');
-    Route::get('/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
-    Route::get('/detail-line', 'detail_line')->name('detail-line');
+    Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
+    Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
+    Route::get('/report-harian-produksi/report-detail-produksi/detail-line', 'detail_line')->name('detail-line');
     Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
     Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
     Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
     Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
-    Route::get('/transfer-produksi/detail-trf-produksi', 'detail_trf_production')->name(
-    'detail-trf-produksi');
+    Route::get('/transfer-produksi/detail-trf-produksi', 'detail_trf_production')->name('detail-trf-produksi');
     Route::get('/transfer-produksi/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
 });

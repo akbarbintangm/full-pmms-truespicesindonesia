@@ -223,7 +223,8 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="/label-print"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('label-print') }}"><em
+                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Label Print
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
@@ -244,10 +245,10 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#add-karung"
-                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah Karung</span>
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Karung</span>
                                                         </button>
                                                     </li>
-
                                                 </ul>
                                             </div>
                                         </div>
@@ -272,16 +273,13 @@
                                                                 <p class="card-text"><em
                                                                         class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
                                                                 </p>
-
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total : 3 Karung</h5>
-
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
-
                                                         <div class="row">
                                                             <div class="col-xl-4">
                                                                 <div class="row">
@@ -306,7 +304,6 @@
                                                                         </div>
                                                                     </div> --}}
                                                                 </div>
-
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
@@ -315,34 +312,26 @@
                                                                 </p>
                                                             </div>
                                                         </div>
-
-
-
                                                     </div>
                                                 </div>
-
-
                                             </div>{{-- .nk-ecwg --}}
                                         </div>{{-- .card --}}
                                     </div>{{-- .col --}}
                                     <div class="col-xxl-12">
-
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <form action="">
-
                                                     <div class="text-right">
-                                                        <a href="/label-print/detail-label-print/print-label"
-                                                            target="_blank" class="btn btn-primary mb-3 text-right"><em
+                                                        <a href="{{ route('print-label') }}" target="_blank"
+                                                            class="btn btn-primary mb-3 text-right"><em
                                                                 class="icon ni ni-printer-fill"></em><span>Cetak
                                                                 Label</span>
                                                         </a>
-                                                        <a href="/transfer-produksi"
+                                                        <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>
-
                                                     </div>
                                                     <table class="datatable-init table">
                                                         <thead>
@@ -408,10 +397,8 @@
                                                                     </button>
                                                                 </td>
                                                             </tr>
-
                                                         </tbody>
                                                     </table>
-
                                                 </form>
                                             </div>
                                         </div><!-- .card-preview -->
@@ -428,7 +415,6 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}

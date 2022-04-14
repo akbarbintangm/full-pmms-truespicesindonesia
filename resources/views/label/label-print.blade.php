@@ -205,7 +205,7 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="/label-print/detail-label-print"
+                                                                                    <a href="{{ route('detail-label-print') }}"
                                                                                         class="justify"><span><em
                                                                                                 class="icon ni ni-eye mr-2"></em>View
                                                                                             Detail</span></a>
@@ -316,18 +316,18 @@
                     <div class="form-group row">
                         <div class="col-xl-6">
                             {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. PO</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
-                                </div>
+                            <label class="form-label" for="default-06">No. PO</label>
+                            <div class="form-control-wrap ">
+                                <input type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                            </div>
                             {{-- </div> --}}
                         </div>
                         <div class="col-xl-6">
                             {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">Total Bag</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: 10">
-                                </div>
+                            <label class="form-label" for="default-06">Total Bag</label>
+                            <div class="form-control-wrap ">
+                                <input type="text" class="form-control" required placeholder="Cth: 10">
+                            </div>
                             {{-- </div> --}}
                         </div>
                     </div>

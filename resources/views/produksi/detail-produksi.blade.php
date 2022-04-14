@@ -249,7 +249,7 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="text-right">
-                                                    <a href="/harian-produksi/detail-produksi/step-2"
+                                                    <a href="{{ route('step-2') }}"
                                                         class="btn btn-primary mb-3 text-right"><em class="icon ni ni-chevron-right-c"></em><span>Next Step 2</span>
                                                     </a>
 
