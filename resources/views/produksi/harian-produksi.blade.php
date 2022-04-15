@@ -138,7 +138,8 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat Laporan</span>
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat Laporan</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -358,10 +359,6 @@
         </div>
     </div>
 @endsection
-
-
-
-
 @section('script')
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script>

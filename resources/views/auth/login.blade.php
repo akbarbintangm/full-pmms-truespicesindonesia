@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('title-page')
+    Login
+@endsection
+
 @section('body')
     ui-rounder npc-default pg-auth
 @endsection
@@ -70,7 +74,7 @@
                             <div class="form-note-s2 pt-4"> Don't have a account? <a
                                     href="/register">Create an account</a>
                             </div>
-                            
+
                         </div>{{-- .nk-block --}}
                         <div class="nk-block nk-auth-footer">
                             <div class="nk-block-between">
@@ -84,7 +88,7 @@
                                     <li class="nav-item">
                                         <a class="nav-link" target="_blank" href="#">Help</a>
                                     </li>
-                                    
+
                                 </ul>{{-- .nav --}}
                             </div>
                             <div class="mt-3">

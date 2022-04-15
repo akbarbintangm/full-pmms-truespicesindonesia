@@ -349,7 +349,8 @@
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
                                                                 <th>Berat Netto (Kg)</th>
-                                                                <th colspan="2">Foto</th>
+                                                                <th>Upload</th>
+                                                                <th>Lihat Foto</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -387,11 +388,14 @@
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <button type="button" class="btn btn-primary"
+                                                                    <button type="button" class="btn-block btn btn-primary"
                                                                         data-toggle="modal" data-target="#add-photo">
                                                                         <em class="icon ni ni-camera"></em>
                                                                     </button>
-                                                                    <button type="button" class="btn btn-secondary"
+                                                                </td>
+                                                                <td>
+                                                                    <button type="button"
+                                                                        class="btn-block btn btn-secondary"
                                                                         data-toggle="modal" data-target="#modal-view">
                                                                         <em class="icon ni ni-img"></em>
                                                                     </button>
@@ -420,128 +424,128 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
+
+    <div class="modal fade" tabindex="-1" id="add-karung">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Karung</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">Jumlah Karung</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="add-photo">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambahkan Foto</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group">
+                            <input type="file" class="dropify" data-height="250">
+                        </div>
+                        <div class="form-group text-center">
+                            <button type="button" data-target="#live-camera" data-toggle="modal"
+                                class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
+                                Camera</button>
+                            <button type="submit" class="btn btn-sm btn-secondary"><em
+                                    class="icon ni ni-camera mr-2"></em>Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="live-camera">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Use Camera</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group text-center">
+                            <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
+                                <label class="btn btn-primary active">
+                                    <input type="radio" name="options" value="1" autocomplete="off" checked> Front Camera
+                                </label>
+                                <label class="btn btn-secondary">
+                                    <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
+                                </label>
+                            </div>
+                        </div>
+                        <video id="preview"></video>
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-lg btn-primary rounded-xl mt-3"><em
+                                    class="icon ni ni-focus"></em></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="modal-view">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Foto</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
-
-<div class="modal fade" tabindex="-1" id="add-karung">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambah Karung</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="row">
-                        <div class="col-xl-6">
-                            <div class="form-group">
-                                <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
-                            </div>
-                        </div>
-                        <div class="col-xl-6">
-                            <div class="form-group">
-                                <label class="form-label">Jumlah Karung</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" tabindex="-1" id="add-photo">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambahkan Foto</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="form-group">
-                        <input type="file" class="dropify" data-height="250">
-                    </div>
-                    <div class="form-group text-center">
-                        <button type="button" data-target="#live-camera" data-toggle="modal"
-                            class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
-                            Camera</button>
-                        <button type="submit" class="btn btn-sm btn-secondary"><em
-                                class="icon ni ni-camera mr-2"></em>Simpan</button>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" tabindex="-1" id="live-camera">
-    <div class="modal-dialog modal-xl" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Use Camera</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="form-group text-center">
-                        <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
-                            <label class="btn btn-primary active">
-                                <input type="radio" name="options" value="1" autocomplete="off" checked> Front Camera
-                            </label>
-                            <label class="btn btn-secondary">
-                                <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
-                            </label>
-                        </div>
-                    </div>
-                    <video id="preview"></video>
-                    <div class="form-group text-center">
-                        <button type="submit" class="btn btn-lg btn-primary rounded-xl mt-3"><em
-                                class="icon ni ni-focus"></em></button>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="modal fade" tabindex="-1" id="modal-view">
-    <div class="modal-dialog modal-xl" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Foto</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
 
 @section('script')
     <script>

@@ -232,10 +232,12 @@
                                             <div class="card-inner">
                                                 <div class="text-right">
                                                     <a href="{{ route('proses-kemas') }}"
-                                                        class="btn btn-primary mb-3 text-right"><em class="icon ni ni-check-c"></em><span>Proses Kemas</span>
+                                                        class="btn btn-primary mb-3 text-right"><em
+                                                            class="icon ni ni-check-c"></em><span>Proses Kemas</span>
                                                     </a>
                                                     <a href="{{ route('harian-produksi') }}"
-                                                        class="btn btn-primary mb-3 text-right"><em class="icon ni ni-check-c"></em><span>Selesai</span>
+                                                        class="btn btn-primary mb-3 text-right"><em
+                                                            class="icon ni ni-check-c"></em><span>Selesai</span>
                                                     </a>
                                                 </div>
                                                 <table class="datatable-init table">

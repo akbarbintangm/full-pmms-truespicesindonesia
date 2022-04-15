@@ -400,8 +400,6 @@
         </div>
     </div>
 
-
-
     {{-- Next Step 1 Modal --}}
     <div class="modal fade" tabindex="-1" id="next-step1">
         <div class="modal-dialog modal-lg" role="document">

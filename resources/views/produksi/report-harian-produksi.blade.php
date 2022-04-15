@@ -158,7 +158,8 @@
                                                                             <em class="icon ni ni-calendar"></em>
                                                                         </div>
                                                                         <input type="text" class="form-control date-picker"
-                                                                            data-date-format="d M yyyy" placeholder="{{ date('d M Y') }}">
+                                                                            data-date-format="d M yyyy"
+                                                                            placeholder="{{ date('d M Y') }}">
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-6">
@@ -203,7 +204,7 @@
                                                             <div class="data">
                                                                 <div class="data-group">
                                                                     <div class="amount">100 Kg</div>
-                                                                    
+
                                                                 </div>
 
                                                             </div>
@@ -265,9 +266,6 @@
     </div>
     {{-- main @e --}}
 @endsection
-
-
-
 
 @section('script')
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>

@@ -126,7 +126,6 @@
             right: 20px;
             top: 20px;
             display: flex;
-
         }
 
         .controls>button {
@@ -143,7 +142,6 @@
                 }
             }
         }
-
 
         @media (min-width: 300px) and (max-width: 400px) {
             .controls {
@@ -168,7 +166,6 @@
 
             svg {
                 color: #D2002E;
-
             }
         }
 
@@ -359,8 +356,8 @@
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <button class="btn btn-primary" data-toggle="modal"
-                                                                        data-target="#modal-add">
+                                                                    <button type="button" class="btn-block btn btn-primary"
+                                                                        data-toggle="modal" data-target="#add-photo">
                                                                         <em class="icon ni ni-camera"></em>
                                                                     </button>
                                                                 </td>
@@ -368,11 +365,18 @@
                                                                     <li>
                                                                         <div class="drodown">
                                                                             <a href="#"
-                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                class="dropdown-toggle btn-block btn btn-white btn-dim btn-outline-light"
                                                                                 data-toggle="dropdown"><em
                                                                                     class="icon ni ni-menu-alt-r"></em></a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a data-toggle="modal"
+                                                                                            data-target="#modal-view"
+                                                                                            class="justify"><span><em
+                                                                                                    class="icon ni ni-img mr-2"></em>View
+                                                                                                Photo</span></a>
+                                                                                    </li>
                                                                                     <li>
                                                                                         <a href="{{ route('detail-label-print') }}"
                                                                                             class="justify"><span><em
@@ -420,87 +424,171 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-@endsection
-<div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambahkan Foto</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="form-group">
-                        <input type="file" class="dropify" data-height="250">
-                    </div>
-                    <div class="form-group">
-                        <video autoplay></video>
-                        <canvas class="d-none"></canvas>
-                        <div class="video-options">
-                            <select name="" id="" class="custom-select">
-                                <option value="">Select camera</option>
-                            </select>
-                        </div>
-                        <img class="screenshot-image d-none" alt="">
-                        <div class="controls">
-                            <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
-                            <button class="btn btn-info pause d-none" title="Pause"><i
-                                    data-feather="pause"></i></button>
-                            <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
-                                    data-feather="image"></i></button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambah Karung</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="row">
-                        <div class="col-xl-6">
-                            <div class="form-group">
-                                <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="0003"
-                                    disabled>
+    <div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Karung</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">Jumlah Karung</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
+                                </div>
                             </div>
                         </div>
-                        <div class="col-xl-6">
-                            <div class="form-group">
-                                <label class="form-label">Jumlah Karung</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                            </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
+    <div class="modal fade" tabindex="-1" id="add-photo">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambahkan Foto</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group">
+                            <input type="file" class="dropify" data-height="250">
+                        </div>
+                        <div class="form-group text-center">
+                            <button type="button" data-target="#live-camera" data-toggle="modal"
+                                class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
+                                Camera</button>
+                            <button type="submit" class="btn btn-sm btn-secondary"><em
+                                    class="icon ni ni-camera mr-2"></em>Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="live-camera">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Use Camera</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group text-center">
+                            <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
+                                <label class="btn btn-primary active">
+                                    <input type="radio" name="options" value="1" autocomplete="off" checked> Front Camera
+                                </label>
+                                <label class="btn btn-secondary">
+                                    <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
+                                </label>
+                            </div>
+                        </div>
+                        <video id="preview"></video>
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-lg btn-primary rounded-xl mt-3"><em
+                                    class="icon ni ni-focus"></em></button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="modal-view">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Foto</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
 
 @section('script')
     <script>
         $('.dropify').dropify();
+    </script>
+    <script type="text/javascript">
+        let scanner = new Instascan.Scanner({
+            video: document.getElementById('preview')
+        });
+        scanner.addListener('scan', function(content) {
+            console.log(content);
+        });
+        Instascan.Camera.getCameras().then(function(cameras) {
+            if (cameras.length > 0) {
+                scanner.start(cameras[0]);
+                $('[name="options"]').on('change', function() {
+                    if ($(this).val() == 1) {
+                        if (cameras[0] != "") {
+                            scanner.start(cameras[0]);
+                        } else {
+                            alert('No Front camera found!');
+                        }
+                    } else if ($(this).val() == 2) {
+                        if (cameras[1] != "") {
+                            scanner.start(cameras[1]);
+                        } else {
+                            alert('No Back camera found!');
+                        }
+                    }
+                });
+            } else {
+                console.error('No cameras found.');
+                alert('No cameras found.');
+            }
+        }).catch(function(e) {
+            console.error(e);
+        });
+    </script>
+    <script>
+        $('#sakSelect').change(function() {
+            $('#valSak').val($(this).val());
+            $('#valSak1').val($(this).val());
+            $('#valSak2').val($(this).val());
+        });
     </script>
 @endsection

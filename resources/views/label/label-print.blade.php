@@ -262,9 +262,8 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-@endsection
 
-<div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" tabindex="-1" id="modal-add">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -354,8 +353,7 @@
         </div>
     </div>
 </div>
-
-
+@endsection
 
 @section('script')
     {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>

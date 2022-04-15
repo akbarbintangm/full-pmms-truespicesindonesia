@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@section('title-page')
+    Register
+@endsection
+
 @section('body')
     ui-rounder npc-default pg-auth
 @endsection
@@ -74,19 +78,21 @@
                                     <button class="btn btn-lg btn-primary btn-block">Register</button>
                                 </div>
                             </form>{{-- form --}}
-                            <div class="form-note-s2 pt-4"> Already have an account ? <a
-                                    href="/login"><strong>Sign in instead</strong></a>
+                            <div class="form-note-s2 pt-4"> Already have an account ? <a href="/login"><strong>Sign in
+                                        instead</strong></a>
                             </div>
 
                         </div>{{-- .nk-block --}}
                         <div class="nk-block nk-auth-footer">
                             <div class="nk-block-between">
                                 <ul class="nav nav-sm">
-                                     <li class="nav-item">
-                                        <a class="nav-link" target="_blank" href="https://truspices.com/terms-and-conditions">Terms & Conditions</a>
+                                    <li class="nav-item">
+                                        <a class="nav-link" target="_blank"
+                                            href="https://truspices.com/terms-and-conditions">Terms & Conditions</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" target="_blank" href="https://truspices.com/contact">Contact</a>
+                                        <a class="nav-link" target="_blank"
+                                            href="https://truspices.com/contact">Contact</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link" target="_blank" href="#">Help</a>
@@ -111,7 +117,9 @@
                                         </div>
                                         <div class="nk-feature-content py-4 p-sm-5">
                                             <h4>Trusted</h4>
-                                            <p>Honest, sincere and direct. A Company that customers can trust. Trust is built through actions that reflect unquestionable integrity and business ethics.</p>
+                                            <p>Honest, sincere and direct. A Company that customers can trust. Trust is
+                                                built through actions that reflect unquestionable integrity and business
+                                                ethics.</p>
                                         </div>
                                     </div>
                                 </div>{{-- .slider-item --}}
@@ -123,7 +131,9 @@
                                         </div>
                                         <div class="nk-feature-content py-4 p-sm-5">
                                             <h4>Realible</h4>
-                                            <p>No compromises are made in ensuring that our customers only receive the best. We take pride in answering our customers’ needs through our quality spices.</p>
+                                            <p>No compromises are made in ensuring that our customers only receive the best.
+                                                We take pride in answering our customers’ needs through our quality spices.
+                                            </p>
                                         </div>
                                     </div>
                                 </div>{{-- .slider-item --}}
@@ -135,7 +145,8 @@
                                         </div>
                                         <div class="nk-feature-content py-4 p-sm-5">
                                             <h4>Ultimate Partner in Spices</h4>
-                                            <p>Working as a solid & fun team, based on deep understanding toward others and oneself, to achieve organization purposes and sustainable improvement.</p>
+                                            <p>Working as a solid & fun team, based on deep understanding toward others and
+                                                oneself, to achieve organization purposes and sustainable improvement.</p>
                                         </div>
                                     </div>
                                 </div>{{-- .slider-item --}}

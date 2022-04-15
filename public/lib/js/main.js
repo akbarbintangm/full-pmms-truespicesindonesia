@@ -1,4 +1,5 @@
 $(window).on('load', function () {
+    var $body = $('.nk-body');
     var toggle = $('.dark-switch');
 
     if (localStorage.getItem('darkMode')===null){

@@ -132,7 +132,8 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah Item</span>
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Item</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -250,7 +251,8 @@
                                             <div class="card-inner">
                                                 <div class="text-right">
                                                     <a href="{{ route('step-2') }}"
-                                                        class="btn btn-primary mb-3 text-right"><em class="icon ni ni-chevron-right-c"></em><span>Next Step 2</span>
+                                                        class="btn btn-primary mb-3 text-right"><em
+                                                            class="icon ni ni-chevron-right-c"></em><span>Next Step 2</span>
                                                     </a>
 
                                                 </div>

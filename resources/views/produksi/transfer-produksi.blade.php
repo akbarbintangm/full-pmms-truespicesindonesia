@@ -126,12 +126,13 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
                                                                     class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-                                                            
+
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah Data</span>
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Data</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -247,7 +248,8 @@
                                 <div class="form-icon form-icon-left">
                                     <em class="icon ni ni-calendar"></em>
                                 </div>
-                                <input type="text" class="form-control date-picker" id="datepicker" data-date-format="d M yyyy" placeholder="{{ date('d M Y') }}">
+                                <input type="text" class="form-control date-picker" id="datepicker"
+                                    data-date-format="d M yyyy" placeholder="{{ date('d M Y') }}">
                             </div>
                         </div>
                         <div class="form-group">
@@ -285,16 +287,15 @@
     </div>
 @endsection
 
-
 @section('script')
-
-<script type="text/javascript">
-    $(document).ready(function() { 
-        $('#datepicker').datepicker({ 
-            minDate: '+1d',
-            todayHighlight: true,
-            autoClose: true
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#datepicker').datepicker({
+                minDate: '+1d',
+                todayHighlight: true,
+                autoClose: true
+            });
         });
-    });
-</script>
+    </script>
 @endsection

@@ -419,84 +419,85 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-@endsection
-<div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambahkan Foto</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="form-group">
-                        <input type="file" class="dropify" data-height="250">
-                    </div>
-                    <div class="form-group">
-                        <video autoplay></video>
-                        <canvas class="d-none"></canvas>
-                        <div class="video-options">
-                            <select name="" id="" class="custom-select">
-                                <option value="">Select camera</option>
-                            </select>
-                        </div>
-                        <img class="screenshot-image d-none" alt="">
-                        <div class="controls">
-                            <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
-                            <button class="btn btn-info pause d-none" title="Pause"><i
-                                    data-feather="pause"></i></button>
-                            <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
-                                    data-feather="image"></i></button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Tambah Karung</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-                    <div class="row">
-                        <div class="col-xl-6">
-                            <div class="form-group">
-                                <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="0003"
-                                    disabled>
+    <div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambahkan Foto</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group">
+                            <input type="file" class="dropify" data-height="250">
+                        </div>
+                        <div class="form-group">
+                            <video autoplay></video>
+                            <canvas class="d-none"></canvas>
+                            <div class="video-options">
+                                <select name="" id="" class="custom-select">
+                                    <option value="">Select camera</option>
+                                </select>
+                            </div>
+                            <img class="screenshot-image d-none" alt="">
+                            <div class="controls">
+                                <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
+                                <button class="btn btn-info pause d-none" title="Pause"><i
+                                        data-feather="pause"></i></button>
+                                <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
+                                        data-feather="image"></i></button>
                             </div>
                         </div>
-                        <div class="col-xl-6">
-                            <div class="form-group">
-                                <label class="form-label">Jumlah Karung</label>
-                                <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
+    <div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Karung</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
+                                        disabled>
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">Jumlah Karung</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
 
 @section('script')
     <script>

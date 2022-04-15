@@ -14,11 +14,11 @@
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
     {{-- StyleSheets --}}
-    <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
-    <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
-    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
-    <link rel="stylesheet" type="text/css" href="https://jeremyfagis.github.io/dropify/dist/css/dropify.min.css">
+    <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.min.css?ver=2.9.1') }}">
+    <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.min.css?ver=2.9.1') }}">
+    <link rel="stylesheet" href="https://jeremyfagis.github.io/dropify/dist/css/dropify.min.css">
     <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
+    <link rel="stylesheet" href="{{ asset('lib/css/main.min.css') }}">
     @yield('meta-link')
     {{-- <script type="text/javascript">
         var scanner = new Instascan.Scanner({
@@ -66,12 +66,12 @@
     @include('layouts.modal')
     {{-- app-root @e --}}
     {{-- JavaScript --}}
-    <script src="{{ asset('lib/js/dashlite-dashboard/bundle.js?ver=2.9.1') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/scripts.js?ver=2.9.1') }}"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script type="text/javascript" src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/bundle.min.js?ver=2.9.1') }}" type="text/javascript"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/scripts.min.js?ver=2.9.1') }}" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js" type="text/javascript"></script>
+    <script src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js" type="text/javascript"></script>
     @yield('script')
-    <script src="{{ asset('lib/js/main.js') }}"></script>
+    <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
 </body>
 
 </html>
