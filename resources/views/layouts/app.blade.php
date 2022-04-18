@@ -10,6 +10,8 @@
     {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
     <title>@yield('title-page') - TruSpices Indonesia</title>
     <link rel="shortcut icon" href="{{ asset('lib/images/favicon.png') }}">
+    <link rel="icon" href="{{ asset('lib/images/favicon.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('lib/images/favicon.png') }}">
     {{-- Fonts --}}
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
