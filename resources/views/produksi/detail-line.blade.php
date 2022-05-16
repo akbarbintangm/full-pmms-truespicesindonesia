@@ -214,9 +214,7 @@
                                                                     <tr>
                                                                         <th colspan="3">INPUT BAHAN BAKU</th>
                                                                         <th colspan="9">PROSES SORTIR</th>
-                                                                        <th colspan="10" class="text-center">PROSES
-                                                                            CUTTING</th>
-                                                                        <th colspan="9" class="text-center">PROSES UV
+                                                                        <th colspan="10" class="text-center">PROSES UV
                                                                         </th>
                                                                         <th colspan="5" class="text-center">PROSES KEMAS
                                                                         </th>
@@ -234,10 +232,6 @@
                                                                         <th colspan="2">Susut</th>
                                                                         <th rowspan="2" class="text-center">Jam Selesai
                                                                         </th>
-                                                                        <th colspan="3">Hasil Proses</th>
-                                                                        <th colspan="3">Reject</th>
-                                                                        <th colspan="2">Susut</th>
-                                                                        <th rowspan="2">Jam Selesai</th>
                                                                         <th rowspan="2" class="text-center nowrap">No. Bag
                                                                         </th>
                                                                         <th colspan="2" class="text-center">Finished
@@ -257,23 +251,16 @@
                                                                         <th>(%)</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
-                                                                        <th>Bahan Baku</th>
-                                                                        <th>Item</th>
-                                                                        <th>Berat (Kg)</th>
-                                                                        <th>(%)</th>
-                                                                        <th>Item</th>
-                                                                        <th>Berat (Kg)</th>
-                                                                        <th>(%)</th>
-                                                                        <th>Berat (Kg)</th>
-                                                                        <th>(%)</th>
-                                                                        <th>Item</th>
-                                                                        <th>Berat (Kg)</th>
-                                                                        <th>(%)</th>
+                                                                        
                                                                         <th>Item</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
+                                                                        <th>Item</th>
+                                                                        <th>Berat (Kg)</th>
+                                                                        <th>(%)</th>
+                                                                        <th>Item</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>(%)</th>
                                                                     </tr>
@@ -307,27 +294,9 @@
                                                                         <td></td>
                                                                         <td></td>
                                                                         <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
-                                                                        <td></td>
                                                                     </tr>
                                                                     <tr>
                                                                         <th colspan="2">TOTAL</th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
-                                                                        <th></th>
                                                                         <th></th>
                                                                         <th></th>
                                                                         <th></th>

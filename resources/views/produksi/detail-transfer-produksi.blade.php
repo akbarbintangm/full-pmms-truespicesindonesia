@@ -299,11 +299,10 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-                                                        <a href="{{ route('mesin-cracking') }}"
-                                                            class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Lanjut
-                                                                Proses Cracking</span>
-                                                        </a>
+                                                        <button type="button" data-target="#tambah-karung" data-toggle="modal"
+                                                            class="btn btn-secondary mb-3 text-right"><em
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Karung</span>
+                                                        </button>
                                                         <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-primary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
@@ -540,6 +539,86 @@
                     <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
                 </div>
                 <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="tambah-karung">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Bahan Baku</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        {{-- Input Bahan Baku --}}
+                        <div class="nk-block-head">
+                            <div class="nk-block-head-content">
+                                <h6 class="title nk-block-title"><em
+                                        class="icon ni ni-scan mr-2 text-primary"></em>X.CL.FRD.0001</h6><span></span>
+                            </div>
+                        </div>
+                        <div class="card card-bordered">
+                            <div class="card-inner">
+                                <div class="row">
+                                    <div class="col-xl-6">
+                                        <div class="form-group">
+                                            <label class="form-label" for="email-address">No. Urut Sak</label>
+                                            <div class="form-control-wrap">
+                                                <select class="form-select form-control form-control-lg selectpicker"
+                                                    data-search="on">
+                                                    <option value="" disabled>- Cari No. Urut Sak -</option>
+                                                    <option value="x">001</option>
+                                                    <option value="y">002</option>
+                                                    <option value="z">003</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Jam Masuk</label>
+                                            <input type="time" class="form-control" id="pay-amount"
+                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mt-3">
+                                    <div class="col-xl-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
+                                            <input type="number" class="form-control" id="pay-amount"
+                                                placeholder="Cth: 10" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Berat (Kg)</label>
+                                            <input type="number" class="form-control" id="pay-amount"
+                                                placeholder="Cth: 10">
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-4">
+                                        <div class="form-group">
+                                            <label class="form-label">Susut (Kg)</label>
+                                            <input type="number" class="form-control" id="pay-amount"
+                                                placeholder="Cth: 10" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                 </div>
             </div>

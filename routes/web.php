@@ -69,6 +69,7 @@ Route::controller(ProduksiController::class)->group(function () {
     Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
     Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
     Route::get('/harian-produksi', 'day_production')->name('harian-produksi');
+    Route::get('/wip-produksi', 'wip_production')->name('wip-produksi');
     Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
     Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
     Route::get('/report-harian-produksi/report-detail-produksi/detail-line', 'detail_line')->name('detail-line');

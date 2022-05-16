@@ -21,7 +21,7 @@
                                 </a>
                             </li>
                             <li class="nk-menu-item @yield('label-menu-item')">
-                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navApps" title="Label">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navApps" title="Incoming">
                                     <span class="nk-menu-icon"><em class="icon ni ni-label"></em></span>
                                 </a>
                             </li>
@@ -103,26 +103,15 @@
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content @yield('label-menu-content')" data-content="navApps">
-                <h5 class="title">Label Print</h5>
+                <h5 class="title">Incoming</h5>
                 <ul class="nk-menu @yield('label-menu')">
                     <li class="nk-menu-item @yield('label-baku-menu-item')">
                         <a href="{{ route('label-print') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-ripple"></em></span>
-                            <span class="nk-menu-text">Label Bahan Baku</span>
+                            <span class="nk-menu-text">Kedatangan Bahan Baku</span>
                         </a>
                     </li>
-                    <li class="nk-menu-item @yield('label-jadi-menu-item')">
-                        <a href="{{ route('label-print') }}" class="nk-menu-link">
-                            <span class="nk-menu-icon"><em class="icon ni ni-yoast"></em></span>
-                            <span class="nk-menu-text">Label Bahan Jadi</span>
-                        </a>
-                    </li>
-                    <li class="nk-menu-item @yield('label-reject-menu-item')">
-                        <a href="{{ route('label-print') }}" class="nk-menu-link">
-                            <span class="nk-menu-icon"><em class="icon ni ni-sign-zcash"></em></span>
-                            <span class="nk-menu-text">Label Bahan Reject</span>
-                        </a>
-                    </li>
+                    
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content @yield('bahan-baku-menu-content')" data-content="navPages">
@@ -134,21 +123,7 @@
                             <span class="nk-menu-text">Data Bahan Baku</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
-                    <li class="nk-menu-item has-sub @yield('bahan-baku-report-menu-item')">
-                        <a href="{{ route('bahan-baku') }}" class="nk-menu-link nk-menu-toggle">
-                            <span class="nk-menu-icon"><em class="icon ni ni-file-pdf"></em></span>
-                            <span class="nk-menu-text">Report</span>
-                        </a>
-                        <ul class="nk-menu-sub">
-                            <li class="nk-menu-item @yield('bahan-baku-summary-menu-item')">
-                                <a href="" class="nk-menu-link"><span
-                                        class="nk-menu-text">Summary</span></a>
-                            </li>
-                            <li class="nk-menu-item @yield('bahan-baku-rekap-menu-item')">
-                                <a href="" class="nk-menu-link"><span class="nk-menu-text">Rekapitulasi</span></a>
-                            </li>
-                        </ul><!-- .nk-menu-sub -->
-                    </li>{{-- .nk-menu-item --}}
+                    
             </div>
             <div class="nk-menu-content @yield('produksi-menu-content')" data-content="navMisc">
                 <h5 class="title">Produksi</h5>
@@ -177,7 +152,7 @@
                         </ul><!-- .nk-menu-sub -->
                     </li>
                     <li class="nk-menu-item @yield('produksi-wip-menu-item')">
-                        <a href="#" class="nk-menu-link">
+                        <a href="{{ route('wip-produksi') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>
                             <span class="nk-menu-text">WIP Produksi</span></a>
                     </li>

@@ -8,6 +8,6 @@ class BahanBakuController extends Controller
 {
     public function index()
     {
-        return view('bahan-baku/bahan-baku');
+        return view('master/bahan-baku');
     }
 }
