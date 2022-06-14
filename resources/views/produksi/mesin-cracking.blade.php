@@ -272,7 +272,7 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total : 0 Karung</h5>
+                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -307,7 +307,7 @@
                                                                 Proses Cracking</span>
                                                         </a> --}}
                                                         <a href="{{ route('detail-trf-produksi') }}"
-                                                            class="btn btn-primary mb-3 text-right"><em
+                                                            class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>
                                                     </div>
@@ -320,8 +320,7 @@
                                                                 <th>Berat Bruto (Setelah Cracking = Kg)</th>
                                                                 <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                 <th>Susut (Kg)</th>
-                                                                <th>Foto</th>
-                                                                <th>Aksi</th>
+                                                               
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -357,45 +356,7 @@
                                                                             placeholder="0" disabled>
                                                                     </div>
                                                                 </td>
-                                                                <td>
-                                                                    <button class="btn btn-primary" data-toggle="modal"
-                                                                        data-target="#modal-add">
-                                                                        <em class="icon ni ni-camera"></em>
-                                                                    </button>
-                                                                </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a href="#"
-                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-                                                                                    <li>
-                                                                                        <a href=""
-                                                                                            class="justify"><span><em
-                                                                                                    class="icon ni ni-eye mr-2"></em>View
-                                                                                                Detail</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="" data-toggle="modal"
-                                                                                            data-target="#edit-modal"
-                                                                                            class="justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                </ul>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
+                                                                
                                                             </tr>
                                                         </tbody>
                                                     </table>

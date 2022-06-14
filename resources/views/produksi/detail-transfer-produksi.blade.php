@@ -269,7 +269,7 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total : 0 Karung</h5>
+                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -299,13 +299,10 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-                                                        <button type="button" data-target="#tambah-karung" data-toggle="modal"
+                                                        
+                                                        <a href="{{ route('mesin-cracking') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Karung</span>
-                                                        </button>
-                                                        <a href="{{ route('transfer-produksi') }}"
-                                                            class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
+                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Next Cracking</span>
                                                         </a>
                                                     </div>
                                                     <table class="datatable-init table">
@@ -317,7 +314,6 @@
                                                                 <th>Berat Netto Bahan Baku (Kg)</th>
                                                                 <th>Berat Bersih (Kg)</th>
                                                                 <th>Susut (Kg)</th>
-                                                                <th>Foto</th>
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
@@ -355,51 +351,11 @@
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <button type="button" class="btn-block btn btn-primary"
-                                                                        data-toggle="modal" data-target="#add-photo">
-                                                                        <em class="icon ni ni-camera"></em>
+                                                                    <button type="button" class="btn-block btn btn-danger">
+                                                                        <em class="icon ni ni-cross"></em>
                                                                     </button>
                                                                 </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a href="#"
-                                                                                class="dropdown-toggle btn-block btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-                                                                                    <li>
-                                                                                        <a data-toggle="modal"
-                                                                                            data-target="#modal-view"
-                                                                                            class="justify"><span><em
-                                                                                                    class="icon ni ni-img mr-2"></em>View
-                                                                                                Photo</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="{{ route('detail-label-print') }}"
-                                                                                            class="justify"><span><em
-                                                                                                    class="icon ni ni-eye mr-2"></em>View
-                                                                                                Detail</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="" data-toggle="modal"
-                                                                                            data-target="#edit-modal"
-                                                                                            class="justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                </ul>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
+                                                                
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -424,250 +380,11 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Karung</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">Jumlah Karung</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
-    <div class="modal fade" tabindex="-1" id="add-photo">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambahkan Foto</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="form-group">
-                            <input type="file" class="dropify" data-height="250">
-                        </div>
-                        <div class="form-group text-center">
-                            <button type="button" data-target="#live-camera" data-toggle="modal"
-                                class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
-                                Camera</button>
-                            <button type="submit" class="btn btn-sm btn-secondary"><em
-                                    class="icon ni ni-camera mr-2"></em>Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="live-camera">
-        <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Use Camera</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="form-group text-center">
-                            <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
-                                <label class="btn btn-primary active">
-                                    <input type="radio" name="options" value="1" autocomplete="off" checked> Front Camera
-                                </label>
-                                <label class="btn btn-secondary">
-                                    <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
-                                </label>
-                            </div>
-                        </div>
-                        <video id="preview"></video>
-                        <div class="form-group text-center">
-                            <button type="submit" class="btn btn-lg btn-primary rounded-xl mt-3"><em
-                                    class="icon ni ni-focus"></em></button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="modal-view">
-        <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Foto</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="tambah-karung">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Bahan Baku</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        {{-- Input Bahan Baku --}}
-                        <div class="nk-block-head">
-                            <div class="nk-block-head-content">
-                                <h6 class="title nk-block-title"><em
-                                        class="icon ni ni-scan mr-2 text-primary"></em>X.CL.FRD.0001</h6><span></span>
-                            </div>
-                        </div>
-                        <div class="card card-bordered">
-                            <div class="card-inner">
-                                <div class="row">
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label" for="email-address">No. Urut Sak</label>
-                                            <div class="form-control-wrap">
-                                                <select class="form-select form-control form-control-lg selectpicker"
-                                                    data-search="on">
-                                                    <option value="" disabled>- Cari No. Urut Sak -</option>
-                                                    <option value="x">001</option>
-                                                    <option value="y">002</option>
-                                                    <option value="z">003</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-6">
-                                        <div class="form-group">
-                                            <label class="form-label">Jam Masuk</label>
-                                            <input type="time" class="form-control" id="pay-amount"
-                                                placeholder="{{ Carbon\Carbon::parse()->format('H:i') }}">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row mt-3">
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat Bahan Baku (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Berat (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10">
-                                        </div>
-                                    </div>
-                                    <div class="col-xl-4">
-                                        <div class="form-group">
-                                            <label class="form-label">Susut (Kg)</label>
-                                            <input type="number" class="form-control" id="pay-amount"
-                                                placeholder="Cth: 10" disabled>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    =
 @endsection
 
 @section('script')
-    <script>
-        $('.dropify').dropify();
-    </script>
-    <script type="text/javascript">
-        let scanner = new Instascan.Scanner({
-            video: document.getElementById('preview')
-        });
-        scanner.addListener('scan', function(content) {
-            console.log(content);
-        });
-        Instascan.Camera.getCameras().then(function(cameras) {
-            if (cameras.length > 0) {
-                scanner.start(cameras[0]);
-                $('[name="options"]').on('change', function() {
-                    if ($(this).val() == 1) {
-                        if (cameras[0] != "") {
-                            scanner.start(cameras[0]);
-                        } else {
-                            alert('No Front camera found!');
-                        }
-                    } else if ($(this).val() == 2) {
-                        if (cameras[1] != "") {
-                            scanner.start(cameras[1]);
-                        } else {
-                            alert('No Back camera found!');
-                        }
-                    }
-                });
-            } else {
-                console.error('No cameras found.');
-                alert('No cameras found.');
-            }
-        }).catch(function(e) {
-            console.error(e);
-        });
-    </script>
-    <script>
-        $('#sakSelect').change(function() {
-            $('#valSak').val($(this).val());
-            $('#valSak1').val($(this).val());
-            $('#valSak2').val($(this).val());
-        });
-    </script>
+    
 @endsection

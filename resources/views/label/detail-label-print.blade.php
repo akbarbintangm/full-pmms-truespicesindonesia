@@ -199,7 +199,6 @@
                 }
             }
         }
-
     </style>
 @endsection
 
@@ -243,12 +242,7 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#add-karung"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Karung</span>
-                                                        </button>
-                                                    </li>
+                                                    
                                                 </ul>
                                             </div>
                                         </div>
@@ -275,7 +269,11 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total : 3 Karung</h5>
+                                                                <h5 class="card-title">Total Karung : 3 Bag</h5>
+                                                                <p class="card-text">Total Berat Estimasi : 5.000 Kg
+                                                                </p>
+                                                                <p class="card-text">Total Berat Aktual : 4.800 Kg
+                                                                </p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -323,11 +321,7 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-                                                        <a href="{{ route('print-label') }}" target="_blank"
-                                                            class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-printer-fill"></em><span>Cetak
-                                                                Label</span>
-                                                        </a>
+                                                        
                                                         <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
@@ -336,7 +330,7 @@
                                                     <table class="datatable-init table">
                                                         <thead>
                                                             <tr>
-                                                                <th>
+                                                                {{-- <th>
                                                                     <div
                                                                         class="custom-control custom-control-sm custom-checkbox">
                                                                         <input type="checkbox" class="custom-control-input"
@@ -344,18 +338,18 @@
                                                                         <label class="custom-control-label"
                                                                             for="checkall"></label>
                                                                     </div>
-                                                                </th>
-                                                                <th>No. Urut Sak</th>
+                                                                </th> --}}
+                                                                <th>No. Bag</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
                                                                 <th>Berat Netto (Kg)</th>
-                                                                <th>Upload</th>
-                                                                <th>Lihat Foto</th>
+                                                                <th>Aksi</th>
+                                                                <th></th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
                                                             <tr>
-                                                                <td style="width: 5px;">
+                                                                {{-- <td style="width: 5px;">
                                                                     <div
                                                                         class="custom-control custom-control-sm custom-checkbox">
                                                                         <input type="checkbox" class="custom-control-input"
@@ -363,7 +357,7 @@
                                                                         <label class="custom-control-label"
                                                                             for="check1"></label>
                                                                     </div>
-                                                                </td>
+                                                                </td> --}}
                                                                 <td>001</td>
                                                                 <td>
                                                                     <div class="form-group">
@@ -388,26 +382,24 @@
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <button type="button" class="btn-block btn btn-primary"
-                                                                        data-toggle="modal" data-target="#add-photo">
-                                                                        <em class="icon ni ni-camera"></em>
-                                                                    </button>
+                                                                    <a href="{{ route('print-label') }}" target="_blank"
+                                                                        class="btn btn-primary mb-3 text-right"><em
+                                                                            class="icon ni ni-printer-fill"></em>
+                                                                    </a>
                                                                 </td>
                                                                 <td>
-                                                                    <button type="button"
-                                                                        class="btn-block btn btn-secondary"
-                                                                        data-toggle="modal" data-target="#modal-view">
-                                                                        <em class="icon ni ni-img"></em>
-                                                                    </button>
+                                                                    <a href="#" target="_blank"
+                                                                        class="btn btn-danger mb-3 text-right"><em
+                                                                            class="icon ni ni-cross"></em>
+                                                                    </a>
                                                                 </td>
+
                                                             </tr>
                                                         </tbody>
                                                     </table>
                                                 </form>
                                             </div>
                                         </div><!-- .card-preview -->
-                                        {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
 
                                 </div>{{-- .row --}}

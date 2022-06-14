@@ -111,7 +111,7 @@
                             <span class="nk-menu-text">Kedatangan Bahan Baku</span>
                         </a>
                     </li>
-                    
+
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content @yield('bahan-baku-menu-content')" data-content="navPages">
@@ -123,15 +123,29 @@
                             <span class="nk-menu-text">Data Bahan Baku</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
-                    
+
             </div>
             <div class="nk-menu-content @yield('produksi-menu-content')" data-content="navMisc">
                 <h5 class="title">Produksi</h5>
                 <ul class="nk-menu @yield('produksi-menu')">
                     <li class="nk-menu-item @yield('produksi-transfer-menu-item')">
-                        <a href="{{ route('transfer-produksi') }}" class="nk-menu-link">
+                        <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-tranx-fill"></em></span>
-                            <span class="nk-menu-text">Transfer Produksi</span></a>
+                            <span class="nk-menu-text">Transfer Produksi</span>
+                        </a>
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item @yield('produksi-trasfer-data-menu-item')">
+                                <a href="{{ route('transfer-produksi') }}" class="nk-menu-link"><span
+                                        class="nk-menu-text">Data
+                                        Transfer Produksi</span></a>
+                            </li>
+                            <li class="nk-menu-item @yield('cracking-data-menu-item')">
+                                <a href="{{ route('mesin-cracking') }}" class="nk-menu-link"><span
+                                        class="nk-menu-text">Cracking</span>
+                                </a>
+                            </li>
+
+                        </ul><!-- .nk-menu-sub -->
                     </li>
                     <li class="nk-menu-item @yield('produksi-harian-menu-item')">
                         <a href="#" class="nk-menu-link nk-menu-toggle">

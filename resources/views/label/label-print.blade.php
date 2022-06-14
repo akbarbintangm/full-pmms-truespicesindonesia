@@ -180,7 +180,7 @@
                                                     <thead>
                                                         <tr>
                                                             <th>Label</th>
-                                                            {{-- <th>Release Date</th> --}}
+                                                            <th>Berat Estimasi (Kg)</th>
                                                             <th>Keterangan</th>
                                                             <th>Action</th>
                                                         </tr>
@@ -188,7 +188,7 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>X.CL.FRD.0001</td>
-                                                            {{-- <td>{{ date('l, d F Y - g:i A') }}</td> --}}
+                                                            <td>10 Kg</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
@@ -229,16 +229,7 @@
                                                                 </li>
                                                             </td>
                                                         </tr>
-                                                        {{-- <tr>
-                                                            <td>X.CLFRD0002</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>X.CLFRD0003</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr> --}}
+                                                        
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -323,9 +314,9 @@
                         </div>
                         <div class="col-xl-6">
                             {{-- <div class="form-group"> --}}
-                            <label class="form-label" for="default-06">Total Bag</label>
+                            <label class="form-label" for="default-06">Berat Estimasi</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: 10">
+                                <input type="text" class="form-control" required placeholder="Cth: 10 Kg">
                             </div>
                             {{-- </div> --}}
                         </div>

@@ -132,7 +132,7 @@
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Data</span>
+                                                                class="icon ni ni-plus-c"></em><span>Buat Form</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -173,10 +173,10 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>Tgl. Transfer Bahan Baku</th>
-                                                            <th>Supplier</th>
-                                                            <th>No. PO</th>
+                                                            <th>Tgl. Permintaan</th>
+                                                            <th>Label</th>
                                                             <th>Shift</th>
+                                                            <th>Jml. Permintaan Karung</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
@@ -190,20 +190,51 @@
                                                                 <span
                                                                     class="d-none d-md-inline">{{ date('l, d F Y') }}</span>
                                                             </td>
-                                                            <td>KDK - Kadek</td>
-                                                            <td>001</td>
+                                                            <td>X.CL.FRD.001</td>
                                                             <td><span
-                                                                    class="badge badge-md bg-info text-white border-white round-lg">Shift
-                                                                    1</span>
+                                                                class="badge badge-md bg-info text-white border-white round-lg">Shift
+                                                                1</span>
                                                             </td>
+                                                            <td>21</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><a href="{{ route('detail-trf-produksi') }}"
-                                                                    class="btn btn-primary">Detail</a></td>
+                                                            <td>
+                                                                <li>
+                                                                    <div class="drodown">
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
+                                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <ul class="link-list-opt no-bdr">
+                                                                                <li>
+                                                                                    <a href="{{ route('detail-trf-produksi') }}"
+                                                                                        class="justify"><span><em
+                                                                                                class="icon ni ni-eye mr-2"></em>View
+                                                                                            Detail</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="#" class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            </td>
                                                         </tr>
 
                                                     </tbody>
@@ -234,7 +265,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Data Transfer Bahan Baku</h5>
+                    <h5 class="modal-title">Form Transfer Request</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -243,7 +274,7 @@
                     <form action="#" class="form-validate is-alter">
 
                         <div class="form-group">
-                            <label class="form-label">Tgl. Transfer Bahan Baku</label>
+                            <label class="form-label">Tgl. Permintaan</label>
                             <div class="form-control-wrap">
                                 <div class="form-icon form-icon-left">
                                     <em class="icon ni ni-calendar"></em>
@@ -272,6 +303,12 @@
                                     <option value="x">Shift 1 (08.00 - 16.00 WIB)</option>
                                     <option value="x">Shift 2 (15.00 - 20.00 WIB)</option>
                                 </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Jumlah Permintaan Karung</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="form-control " placeholder="Cth: 21">
                             </div>
                         </div>
                         <div class="form-group text-right">
