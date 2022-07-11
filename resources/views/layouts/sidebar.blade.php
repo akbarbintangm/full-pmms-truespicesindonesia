@@ -144,7 +144,6 @@
                                         class="nk-menu-text">Cracking</span>
                                 </a>
                             </li>
-
                         </ul><!-- .nk-menu-sub -->
                     </li>
                     <li class="nk-menu-item @yield('produksi-harian-menu-item')">
