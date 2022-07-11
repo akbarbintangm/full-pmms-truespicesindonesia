@@ -38,12 +38,6 @@
 @endsection
 @section('bahan-baku-data-menu-item')
 @endsection
-@section('bahan-baku-report-menu-item')
-@endsection
-@section('bahan-baku-summary-menu-item')
-@endsection
-@section('bahan-baku-rekap-menu-item')
-@endsection
 
 @section('produksi-menu-item')
 @endsection
@@ -53,11 +47,17 @@
 @endsection
 @section('produksi-transfer-menu-item')
 @endsection
+@section('produksi-transfer-menu-item')
+@endsection
+@section('produksi-trasfer-data-menu-item')
+@endsection
+@section('cracking-data-menu-item')
+@endsection
 @section('produksi-harian-menu-item')
 @endsection
 @section('produksi-harian-data-menu-item')
 @endsection
-@section('produksi-harian-buruh-menu-item')
+@section('produksi-harian-report-menu-item')
 @endsection
 @section('produksi-wip-menu-item')
 @endsection
