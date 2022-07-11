@@ -191,7 +191,7 @@
                 <h5 class="title">Menu Akses</h5>
                 <ul class="nk-menu @yield('menu-akses')">
                     <li class="nk-menu-item @yield('menu-akses-primary-menu-item')">
-                        <a href="#" class="nk-menu-link">
+                        <a href="{{ route('menu-access') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-layout-alt-fill"></em></span>
                             <span class="nk-menu-text">Menu Akses</span></a>
                     </li>
