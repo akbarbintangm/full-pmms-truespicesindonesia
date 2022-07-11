@@ -56,12 +56,15 @@ Route::controller(LabelController::class)->group(function () {
     Route::get('/label-print/detail-label-print/print-label', 'print_label')->name('print-label');
 });
 
-/* Supplier */
-
 
 /* Bahan Baku */
 Route::controller(BahanBakuController::class)->group(function () {
     Route::get('/bahan-baku', 'index')->name('bahan-baku');
+});
+
+/* Supplier */
+Route::controller(SupplierController::class)->group(function () {
+    Route::get('/supplier', 'index')->name('supplier');
 });
 
 /* Produksi */

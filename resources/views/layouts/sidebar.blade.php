@@ -181,7 +181,7 @@
                             <span class="nk-menu-text">Karyawan</span></a>
                     </li>
                     <li class="nk-menu-item @yield('user-supplier-menu-item')">
-                        <a href="#" class="nk-menu-link">
+                        <a href="{{ route('supplier') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-users-fill"></em></span>
                             <span class="nk-menu-text">Suplier</span>
                         </a>
