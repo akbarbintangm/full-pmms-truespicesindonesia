@@ -29,10 +29,6 @@
 @endsection
 @section('label-baku-menu-item')
 @endsection
-@section('label-jadi-menu-item')
-@endsection
-@section('label-reject-menu-item')
-@endsection
 
 @section('bahan-baku-menu-item')
 @endsection
