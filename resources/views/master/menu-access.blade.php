@@ -216,25 +216,17 @@
                                                                 Supervisor
                                                             </td>
                                                             <td>
-                                                                <div id="context-menu-tree">
-                                                                    <ul>
-                                                                        <li> Root node 1 <ul>
-                                                                                <li> Child Node </li>
-                                                                                <li data-jstree='{ "selected" : true }'>
-                                                                                    Initially selected </li>
-                                                                                <li data-jstree='{ "opened" : true }'>
-                                                                                    initially open <ul>
-                                                                                        <li
-                                                                                            data-jstree='{ "disabled" : true }'>
-                                                                                            Disabled Node </li>
-                                                                                        <li
-                                                                                            data-jstree='{ "type" : "file" }'>
-                                                                                            Another node </li>
-                                                                                    </ul>
-                                                                                </li>
-                                                                            </ul>
-                                                                        </li>
-                                                                        <li data-jstree='{ "type" : "file" }'> Root node 2
+                                                                <div class="card card-bordered">
+
+                                                                    <ul class="link-list-opt">
+                                                                        <li><a href="#"><em
+                                                                                    class="icon ni ni-setting"></em><span>Kedatangan
+                                                                                    Bahan Baku</span></a></li>
+                                                                        <li><a href="#"><em
+                                                                                    class="icon ni ni-notify"></em><span>Transfer
+                                                                                    Produksi</span></a></li>
+                                                                        <li><a href="#"><em
+                                                                                    class="icon ni ni-activity-alt"></em><span>Cracking</span></a>
                                                                         </li>
                                                                     </ul>
                                                                 </div>
@@ -311,58 +303,32 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah User</h5>
+                    <h5 class="modal-title">Buat User Role</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
                     <form action="#" class="form-validate is-alter">
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. User</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="001"
-                                        disabled>
-                                </div>
-                                {{-- </div> --}}
-                            </div>
-                            <div class="col-xl-6">
-                                <label class="form-label" for="email-address">Role</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-                                        <select class="form-control js-select2" id="bbSelect" data-search="on">
-                                            <option value="default_option" disabled>- Pilih Role -</option>
-                                            <option value="CL">Supervisor</option>
-                                            <option value="NMAB">Super Admin</option>
-                                            <option value="MCF">Finance</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="default-06">Nama User</label>
+                            <label class="form-label" for="default-06">Nama User Role</label>
                             <div class="form-control-wrap ">
                                 <input type="text" class="form-control" required placeholder="Cth: Kadek">
                             </div>
                         </div>
 
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                <label class="form-label" for="default-06">Email</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required
-                                        placeholder="Cth: enricoreky@gmail.com">
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <label class="form-label" for="default-06">No. Telpon</label>
-                                <div class="form-control-wrap ">
-                                    <input type="number" class="form-control" required placeholder="Cth: 08974879215">
-                                </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-07">Menu Akses</label>
+                            <div class="form-control-wrap">
+                                <select class="form-select form-control form-control-lg" data-search="on" multiple>
+                                    <option value="option_select0" disabled>- Pilih Menu -</option>
+                                    <optgroup>Incoming</optgroup>
+                                    <option value="option_select1">Kedatangan Bahan Baku</option>
+                                    <optgroup>Produksi</optgroup>
+                                    <option value="option_select2">Transfer Produksi</option>
+                                    <option value="option_select2">Cracking</option>
+                                </select>
                             </div>
                         </div>
 
