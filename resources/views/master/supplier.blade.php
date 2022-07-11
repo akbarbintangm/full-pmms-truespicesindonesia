@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Bahan Baku
+    Supplier
 @endsection
 
 @section('body')
@@ -33,13 +33,10 @@
 @section('bahan-baku-menu-item')
 @endsection
 @section('bahan-baku-menu-content')
-    menu-active
 @endsection
 @section('bahan-baku-menu')
-    active
 @endsection
 @section('bahan-baku-data-menu-item')
-    active current-page
 @endsection
 @section('bahan-baku-report-menu-item')
 @endsection
@@ -140,8 +137,7 @@
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Bahan
-                                                                Baku</span>
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Supplier</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
@@ -181,7 +177,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Total Bahan Baku</h6>
+                                                            <h6 class="title">Total Supplier</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -205,9 +201,9 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. Bahan Baku</th>
-                                                            <th>Kode Bahan Baku</th>
-                                                            <th>Nama Bahan Baku</th>
+                                                            <th>No. Supplier</th>
+                                                            <th>Kode Supplier</th>
+                                                            <th>Nama Supplier</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
@@ -215,8 +211,8 @@
                                                     <tbody>
                                                         <tr>
                                                             <td>001</td>
-                                                            <td>CL</td>
-                                                            <td>Cloves</td>
+                                                            <td>KDK</td>
+                                                            <td>Kadek</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
@@ -232,12 +228,6 @@
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a href="{{ route('detail-label-print') }}"
-                                                                                        class="justify"><span><em
-                                                                                                class="icon ni ni-eye mr-2"></em>View
-                                                                                            Detail</span></a>
-                                                                                </li>
                                                                                 <li>
                                                                                     <a href="" data-toggle="modal"
                                                                                         data-target="#edit-modal"
@@ -316,7 +306,7 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">Kode Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: CL">
+                                    <input type="text" class="form-control" required placeholder="Cth: KDK">
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -325,7 +315,7 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: Cloves">
+                                <input type="text" class="form-control" required placeholder="Cth: Kadek">
                             </div>
                         </div>
 
