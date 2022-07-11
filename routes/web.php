@@ -6,6 +6,7 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\BahanBakuController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ProduksiController;
 use App\Http\Controllers\WebsiteController;
 
