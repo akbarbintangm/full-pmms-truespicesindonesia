@@ -74,6 +74,7 @@
 @endsection
 
 @section('menu-akses-menu-item')
+    active current-page
 @endsection
 @section('menu-akses-content')
     menu-active
