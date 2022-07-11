@@ -272,7 +272,7 @@
                             <div class="form-control-wrap">
                                 <div class="form-control-select">
 
-                                    <select class="form-control" id="bbSelect">
+                                    <select class="form-control js-select2" id="bbSelect" data-search="on">
                                         <option value="default_option" disabled>- Pilih Bahan Baku -</option>
                                         <option value="CL">CL - Cloves</option>
                                         <option value="NMAB">NMAB - Nutmeg ABCD</option>

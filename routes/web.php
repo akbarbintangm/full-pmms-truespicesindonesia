@@ -7,6 +7,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\BahanBakuController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProduksiController;
 use App\Http\Controllers\WebsiteController;
 
@@ -66,6 +67,11 @@ Route::controller(BahanBakuController::class)->group(function () {
 /* Supplier */
 Route::controller(SupplierController::class)->group(function () {
     Route::get('/supplier', 'index')->name('supplier');
+});
+
+/* Supplier */
+Route::controller(UserController::class)->group(function () {
+    Route::get('/user', 'index')->name('user');
 });
 
 /* Produksi */

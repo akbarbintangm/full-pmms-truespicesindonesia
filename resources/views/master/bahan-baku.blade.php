@@ -231,12 +231,6 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="{{ route('detail-label-print') }}"
-                                                                                        class="justify"><span><em
-                                                                                                class="icon ni ni-eye mr-2"></em>View
-                                                                                            Detail</span></a>
-                                                                                </li>
-                                                                                <li>
                                                                                     <a href="" data-toggle="modal"
                                                                                         data-target="#edit-modal"
                                                                                         class="justify">
