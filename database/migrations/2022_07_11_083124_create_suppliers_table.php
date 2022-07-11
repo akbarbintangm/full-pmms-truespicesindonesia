@@ -14,7 +14,10 @@ return new class extends Migration
     public function up()
     {
         Schema::create('suppliers', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->string('nama_supplier');
+            $table->string('kode_supplier');
+            $table->string('no_kode_supplier');
             $table->timestamps();
         });
     }
