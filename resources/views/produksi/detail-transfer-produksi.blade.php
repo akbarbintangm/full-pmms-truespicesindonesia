@@ -25,10 +25,6 @@
 @endsection
 @section('label-baku-menu-item')
 @endsection
-@section('label-jadi-menu-item')
-@endsection
-@section('label-reject-menu-item')
-@endsection
 
 @section('bahan-baku-menu-item')
 @endsection
@@ -37,12 +33,6 @@
 @section('bahan-baku-menu')
 @endsection
 @section('bahan-baku-data-menu-item')
-@endsection
-@section('bahan-baku-report-menu-item')
-@endsection
-@section('bahan-baku-summary-menu-item')
-@endsection
-@section('bahan-baku-rekap-menu-item')
 @endsection
 
 @section('produksi-menu-item')
@@ -56,6 +46,11 @@
 @endsection
 @section('produksi-transfer-menu-item')
     active current-page
+@endsection
+@section('produksi-trasfer-data-menu-item')
+    has-sub active current-page
+@endsection
+@section('cracking-data-menu-item')
 @endsection
 @section('produksi-harian-menu-item')
 @endsection
@@ -299,7 +294,7 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-                                                        
+
                                                         <a href="{{ route('mesin-cracking') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Next Cracking</span>
@@ -355,7 +350,7 @@
                                                                         <em class="icon ni ni-cross"></em>
                                                                     </button>
                                                                 </td>
-                                                                
+
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -380,11 +375,11 @@
     </div>
     {{-- main @e --}}
 
-    
+
 
     =
 @endsection
 
 @section('script')
-    
+
 @endsection

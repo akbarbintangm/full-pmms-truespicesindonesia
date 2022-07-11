@@ -29,10 +29,6 @@
 @section('label-baku-menu-item')
     active current-page
 @endsection
-@section('label-jadi-menu-item')
-@endsection
-@section('label-reject-menu-item')
-@endsection
 
 @section('bahan-baku-menu-item')
 @endsection
@@ -42,12 +38,6 @@
 @endsection
 @section('bahan-baku-data-menu-item')
 @endsection
-@section('bahan-baku-report-menu-item')
-@endsection
-@section('bahan-baku-summary-menu-item')
-@endsection
-@section('bahan-baku-rekap-menu-item')
-@endsection
 
 @section('produksi-menu-item')
 @endsection
@@ -56,6 +46,10 @@
 @section('produksi-menu')
 @endsection
 @section('produksi-transfer-menu-item')
+@endsection
+@section('produksi-trasfer-data-menu-item')
+@endsection
+@section('cracking-data-menu-item')
 @endsection
 @section('produksi-harian-menu-item')
 @endsection
@@ -242,7 +236,7 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -321,7 +315,7 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-                                                        
+
                                                         <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>

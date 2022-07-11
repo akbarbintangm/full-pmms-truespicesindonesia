@@ -25,10 +25,6 @@
 @endsection
 @section('label-baku-menu-item')
 @endsection
-@section('label-jadi-menu-item')
-@endsection
-@section('label-reject-menu-item')
-@endsection
 
 @section('bahan-baku-menu-item')
 @endsection
@@ -37,12 +33,6 @@
 @section('bahan-baku-menu')
 @endsection
 @section('bahan-baku-data-menu-item')
-@endsection
-@section('bahan-baku-report-menu-item')
-@endsection
-@section('bahan-baku-summary-menu-item')
-@endsection
-@section('bahan-baku-rekap-menu-item')
 @endsection
 
 @section('produksi-menu-item')
@@ -55,6 +45,10 @@
     active
 @endsection
 @section('produksi-transfer-menu-item')
+@endsection
+@section('produksi-trasfer-data-menu-item')
+@endsection
+@section('cracking-data-menu-item')
 @endsection
 @section('produksi-harian-menu-item')
     has-sub active current-page
