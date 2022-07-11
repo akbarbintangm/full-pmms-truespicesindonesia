@@ -215,26 +215,18 @@
                                                                 Supervisor
                                                             </td>
                                                             <td>
-                                                                <div id="context-menu-tree">
-                                                                    <ul>
-                                                                        <li> Root node 1 <ul>
-                                                                                <li> Child Node </li>
-                                                                                <li data-jstree='{ "selected" : true }'>
-                                                                                    Initially selected </li>
-                                                                                <li data-jstree='{ "opened" : true }'>
-                                                                                    initially open <ul>
-                                                                                        <li
-                                                                                            data-jstree='{ "disabled" : true }'>
-                                                                                            Disabled Node </li>
-                                                                                        <li
-                                                                                            data-jstree='{ "type" : "file" }'>
-                                                                                            Another node </li>
-                                                                                    </ul>
-                                                                                </li>
-                                                                            </ul>
-                                                                        </li>
-                                                                        <li data-jstree='{ "type" : "file" }'> Root node 2
-                                                                        </li>
+                                                                <div class="card card-bordered">
+
+                                                                    <ul class="link-list-opt">
+                                                                        <li><a href="#"><em
+                                                                                    class="icon ni ni-setting"></em><span>List
+                                                                                    Action</span></a></li>
+                                                                        <li><a href="#"><em
+                                                                                    class="icon ni ni-notify"></em><span>Another
+                                                                                    Action</span></a></li>
+                                                                        <li><a href="#"><em
+                                                                                    class="icon ni ni-activity-alt"></em><span>More
+                                                                                    Action</span></a></li>
                                                                     </ul>
                                                                 </div>
                                                             </td>
