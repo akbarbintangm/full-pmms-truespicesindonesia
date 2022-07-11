@@ -285,7 +285,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Bahan Baku</h5>
+                    <h5 class="modal-title">Tambah Supplier</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -295,7 +295,7 @@
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. Bahan Baku</label>
+                                <label class="form-label" for="default-06">No. Supplier</label>
                                 <div class="form-control-wrap ">
                                     <input type="text" class="form-control" required id="inPO" value="001"
                                         disabled>
@@ -304,7 +304,7 @@
                             </div>
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">Kode Bahan Baku</label>
+                                <label class="form-label" for="default-06">Kode Supplier</label>
                                 <div class="form-control-wrap ">
                                     <input type="text" class="form-control" required placeholder="Cth: KDK">
                                 </div>
@@ -313,7 +313,7 @@
                         </div>
 
                         <div class="form-group">
-                            <label class="form-label" for="default-06">Nama Bahan Baku</label>
+                            <label class="form-label" for="default-06">Nama Supplier</label>
                             <div class="form-control-wrap ">
                                 <input type="text" class="form-control" required placeholder="Cth: Kadek">
                             </div>

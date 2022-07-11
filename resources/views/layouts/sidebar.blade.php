@@ -176,7 +176,7 @@
                 <h5 class="title">User</h5>
                 <ul class="nk-menu @yield('user-menu')">
                     <li class="nk-menu-item @yield('user-karyawan-menu-item')">
-                        <a href="#" class="nk-menu-link">
+                        <a href="{{ route('user') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-user-fill"></em></span>
                             <span class="nk-menu-text">Karyawan</span></a>
                     </li>
