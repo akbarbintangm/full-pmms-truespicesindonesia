@@ -138,14 +138,32 @@
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Bahan Baku</span>
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Bahan
+                                                                Baku</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-warning"><em
-                                                                class="icon ni ni-printer"></em><span>Export</span>
-                                                        </button>
+
+                                                        <div class="drodown">
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="icon ni ni-printer mr-2"></em>Export</a>
+                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                <ul class="link-list-opt no-bdr">
+                                                                    <li>
+                                                                        <a href="#"
+                                                                            class="justify"><span><em
+                                                                                    class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a href="#" class="justify">
+                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                        </a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
                                                     </li>
                                                 </ul>
                                             </div>
@@ -185,24 +203,18 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>Nama Produk</th>
-                                                            <th>Kode</th>
-                                                            <th>Tgl. Kedatangan</th>
-                                                            <th>Berat Bruto (Kg)</th>
-                                                            <th>Berat Sak (Kg)</th>
-                                                            <th>Berat Netto (Kg)</th>
+                                                            <th>No. Bahan Baku</th>
+                                                            <th>Kode Bahan Baku</th>
+                                                            <th>Nama Bahan Baku</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>Nutmeg ABCD</td>
-                                                            <td>X.NMAB.VSS.001/001</td>
-                                                            <td>{{ date("d M Y") }}</td>
-                                                            <td>25,2 Kg</td>
-                                                            <td>0,2 Kg</td>
-                                                            <td>25,0 Kg</td>
+                                                            <td>001</td>
+                                                            <td>CL</td>
+                                                            <td>Cloves</td>
                                                             <td>
                                                                 Elfath <br>
                                                                 <em
@@ -281,81 +293,41 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Cetak Label</h5>
+                    <h5 class="modal-title">Tambah Bahan Baku</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
                     <form action="#" class="form-validate is-alter">
-
-                        <div class="form-group row">
-                            <div class="col-xl-6 col-sm-6">
-                                <label class="form-label" for="email-address">Bahan Baku</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-
-                                        <select class="form-control" id="bbSelect">
-                                            <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                            <option value="CL">CL - Cloves</option>
-                                            <option value="NMAB">NMAB - Nutmeg ABCD</option>
-                                            <option value="MCF">MCF - Mace Whole FAQ</option>
-                                            <option value="CHI">CHI - Chilli</option>
-                                            <option value="KYT">KYT - Kunyit</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </div>
-                            <div class="col-xl-6 col-sm-6">
-                                <label class="form-label">Supplier</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-
-                                        <select class="form-control" data-search="on" id="supSelect">
-                                            <option value="default_option" disabled>- Pilih Supplier -</option>
-                                            <option value="KDK">KDK - Kadek</option>
-                                            <option value="FRD">FRD - Ferdy</option>
-                                            <option value="ANT">ANT - Anton</option>
-                                            <option value="STV">STV - Steven</option>
-                                            <option value="CRS">CRS - Christian</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. PO</label>
+                                <label class="form-label" for="default-06">No. Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                    <input type="text" class="form-control" required id="inPO" value="001"
+                                        disabled>
                                 </div>
                                 {{-- </div> --}}
                             </div>
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">Total Bag</label>
+                                <label class="form-label" for="default-06">Kode Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: 10">
+                                    <input type="text" class="form-control" required placeholder="Cth: CL">
                                 </div>
                                 {{-- </div> --}}
                             </div>
                         </div>
 
-
-
-                        <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
-                                    title="001 sebagai awal untuk penomoran PO"></em></span></label>
-                        <div class="card card-preview">
-                            <div class="card-inner text-center">
-                                <h4><span class="h4">X</span>.<span class="h4"
-                                        id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
-                                        class="h4" id="valPO">0001</span></h4>
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama Bahan Baku</label>
+                            <div class="form-control-wrap ">
+                                <input type="text" class="form-control" required placeholder="Cth: Cloves">
                             </div>
                         </div>
+
+
                         <div class="form-group text-right mt-3">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
