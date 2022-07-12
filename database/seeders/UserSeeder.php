@@ -20,7 +20,8 @@ class UserSeeder extends Seeder
         DB::table('users')->insert([
             'name' => 'Administrator',
             'status' => 'Aktif',
-            'role' => '1',
+            'role' => 'Super Admin',
+            'profile' => 'administrator.png',
             'email' => 'administrator@gmail.com',
             'password' => Hash::make('administrator'),
             'created_at' => Carbon::now(),
@@ -30,7 +31,8 @@ class UserSeeder extends Seeder
         DB::table('users')->insert([
             'name' => 'Developer',
             'status' => 'Aktif',
-            'role' => '1',
+            'role' => 'Super Admin',
+            'profile' => 'developer.png',
             'email' => 'developer@gmail.com',
             'password' => Hash::make('developer'),
             'created_at' => Carbon::now(),
@@ -40,7 +42,8 @@ class UserSeeder extends Seeder
         DB::table('users')->insert([
             'name' => 'User',
             'status' => 'Nonaktif',
-            'role' => '2',
+            'role' => 'User',
+            'profile' => 'user.png',
             'email' => 'user@gmail.com',
             'password' => Hash::make('user'),
             'created_at' => Carbon::now(),

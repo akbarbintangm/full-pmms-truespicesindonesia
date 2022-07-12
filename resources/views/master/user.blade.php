@@ -109,47 +109,44 @@
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1"
                                                 data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                             {{-- <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li><a href="#"><span>Last 30 Days</span></a></li>
-                                                                    <li><a href="#"><span>Last 6 Months</span></a></li>
-                                                                    <li><a href="#"><span>Last 1 Years</span></a></li>
-                                                                </ul>
-                                                            </div> --}}
+                                                            <ul class="link-list-opt no-bdr">
+                                                                <li><a><span>Last 30 Days</span></a></li>
+                                                                <li><a><span>Last 6 Months</span></a></li>
+                                                                <li><a><span>Last 1 Years</span></a></li>
+                                                            </ul>
+                                                        </div> --}}
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah User</span>
-                                                        </button>
+                                                                class="icon ni ni-plus-c"></em><span>Tambah
+                                                                User</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="icon ni ni-printer mr-2"></em>Export</a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                    </em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a href="#" class="justify"><span><em
+                                                                        <a class="justify"><span><em
                                                                                     class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
-                                                                        <a href="#" class="justify">
+                                                                        <a class="justify">
                                                                             <span><em
                                                                                     class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
@@ -165,6 +162,41 @@
                                 </div>{{-- .nk-block-between --}}
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
+                                @error('email')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
@@ -177,13 +209,12 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalUser }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -204,63 +235,67 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            <td>001</td>
-                                                            <td>
-                                                                <h5>Enrico</h5>
-                                                                <span> <em
-                                                                        class="icon ni ni-call-fill mr-1"></em>08974879215</span>
-                                                                &mdash; <span><em
-                                                                        class="icon ni ni-emails-fill mr-1"></em>enricoreky@gmail.com</span>
+                                                        @foreach ($allUsers as $allUsers)
+                                                            <tr>
+                                                                <td>{{ $allUsers->id }}</td>
+                                                                <td>
+                                                                    <h5>{{ $allUsers->name }}</h5>
+                                                                    <span> <em
+                                                                            class="icon ni ni-call-fill mr-1"></em>{{ $allUsers->phone }}</span>
+                                                                    &mdash; <span><em
+                                                                            class="icon ni ni-emails-fill mr-1"></em>{{ $allUsers->email }}</span>
 
-                                                            </td>
-                                                            <td><span
-                                                                    class="badge badge-circle badge-dark">Supervisor</span>
-                                                            </td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
+                                                                </td>
+                                                                <td><span
+                                                                        class="badge badge-circle badge-dark">{{ $allUsers->role }}</span>
+                                                                </td>
+                                                                <td>
+                                                                    {{ $allUsers->name }} <br>
+                                                                    <em
+                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                        class="d-none d-md-inline">{{ $allUsers->created_at }}</span>
+                                                                </td>
+                                                                <td>
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-menu-alt-r"></em></a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a data-toggle="modal"
+                                                                                            data-target="#edit-modal"
+                                                                                            class="justify"
+                                                                                            data-id="{{ $allUsers->id }}">
+                                                                                            <span><em
+                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a onClick="window.location.href='{{ route('hapus-user', ['id' => $allUsers->id]) }}';"
+                                                                                            style="cursor: pointer;"
+                                                                                            class="justify">
+                                                                                            <span><em
+                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
+                                                                    </li>
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
                                                         {{-- <tr>
-                                                            <td>X.CLFRD0002</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>X.CLFRD0003</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr> --}}
+                                                                                    <td>X.CLFRD0002</td>
+                                                                                    <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                                                    <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                                                </tr>
+                                                                                <tr>
+                                                                                    <td>X.CLFRD0003</td>
+                                                                                    <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                                                    <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                                                </tr> --}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -268,7 +303,6 @@
                                         {{-- </div> --}}
                                         <!-- nk-block -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -290,19 +324,21 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah User</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <a class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
+                    <form action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter"
+                        enctype="multipart/form-data">
+                        @csrf
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">No. User</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="001"
-                                        disabled>
+                                    <input type="text" class="form-control" required id="inPO"
+                                        value="{{ $lastID->id + 1 }}" disabled>
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -310,7 +346,8 @@
                                 <label class="form-label" for="email-address">Role</label>
                                 <div class="form-control-wrap">
                                     <div class="form-control-select">
-                                        <select class="form-control js-select2" id="bbSelect" data-search="on">
+                                        <select name="role" class="form-control js-select2" id="role_user"
+                                            data-search="on">
                                             <option value="default_option" disabled>- Pilih Role -</option>
                                             <option value="CL">Supervisor</option>
                                             <option value="NMAB">Super Admin</option>
@@ -320,31 +357,29 @@
                                 </div>
                             </div>
                         </div>
-
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama User</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: Kadek">
+                                <input name="name" id="name_user" type="text" class="form-control" required
+                                    placeholder="Cth: Kadek">
                             </div>
                         </div>
-
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">Email</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: enricoreky@gmail.com">
+                                    <input name="email" id="email_user" type="email" class="form-control" required
+                                        placeholder="Cth: enricoreky@gmail.com">
                                 </div>
                             </div>
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Telpon</label>
                                 <div class="form-control-wrap ">
-                                    <input type="number" class="form-control" required placeholder="Cth: 08974879215">
+                                    <input name="phone" id="phone_user" type="text" class="form-control" required
+                                        placeholder="Cth: 08974879215">
                                 </div>
                             </div>
                         </div>
-
-
-
                         <div class="form-group text-right mt-3">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
@@ -360,12 +395,11 @@
 
 @section('script')
     {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
+                                <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
-
-            $('#bbSelect').change(function() {
+            $('#role_user').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
             $('#supSelect').change(function() {
@@ -374,7 +408,23 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
-
+        });
+        $.ajax({
+            type: "GET",
+            url: "{{ route('edit-user', ['id' => $allUsers->id]) }}",
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(res) {
+                /* $('#CompanyModal').html("Edit Company");
+                $('#company-modal').modal('show');
+                $('#id').val(res.id);
+                $('#name').val(res.name);
+                $('#address').val(res.address);
+                $('#email').val(res.email); */
+                console.log(res.email);
+            }
         });
     </script>
 @endsection

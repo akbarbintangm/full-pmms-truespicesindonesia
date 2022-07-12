@@ -11,6 +11,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
 use App\Http\Controllers\ProduksiController;
+use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\WebsiteController;
 
 /*
@@ -82,10 +83,18 @@ Route::middleware(['auth'])->group(function () {
 
     /* User */
     Route::controller(UserController::class)->group(function () {
+        /* Users Lists */
         Route::get('/user', 'index')->name('user');
+        Route::post('/user', 'create')->name('tambah-user');
+        Route::get('/user/edit/{id}', 'edit')->name('edit-user');
+        Route::post('/user/update/{id}', 'update')->name('update-user');
+        Route::get('/user/delete/{id}', 'destroy')->name('hapus-user');
+
+        /* User Profile */
+        Route::get('/profile', 'profil')->name('profil');
     });
 
-    /* User */
+    /* Menu Akses */
     Route::controller(MenuAccessController::class)->group(function () {
         Route::get('/menu-access', 'index')->name('menu-access');
     });
@@ -105,5 +114,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
         Route::get('/transfer-produksi/detail-trf-produksi', 'detail_trf_production')->name('detail-trf-produksi');
         Route::get('/transfer-produksi/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
+    });
+
+    /* Log Activity */
+    Route::controller(HistoryController::class)->group(function () {
+        Route::get('/log_aktivitas', 'index')->name('log_aktivitas');
     });
 });

@@ -459,7 +459,7 @@ CREATE TABLE `users` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -468,7 +468,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','1',NULL,'administrator@gmail.com',NULL,'$2y$10$UzsnGSlAEQGhiSpBFdxIRetpWFAXaMH7tj2VjVILG7gvenE2ZMXWu',NULL,NULL,NULL,NULL,NULL,'0SaxsD2gqVGsfkkogSaGnREnj7b3fcMHyrGPKaQfMQL9D32phQOKQpzBfFIc','2022-07-12 01:48:43','2022-07-12 01:48:43'),(2,'Developer',NULL,NULL,NULL,'Aktif','1',NULL,'developer@gmail.com',NULL,'$2y$10$DT8MGWZpSjP1MFqnomevFeK/.PDuzoHaQE4QQCqbGFZj3FfPJ7u9m',NULL,NULL,NULL,NULL,NULL,'9OuDAABWx4O6IBtN9pw5ekiI4WYrCbvCsXrSzaKtltIvoA83AwpJZb0TGtuM','2022-07-12 01:48:43','2022-07-12 01:48:43'),(3,'User',NULL,NULL,NULL,'Nonaktif','2',NULL,'user@gmail.com',NULL,'$2y$10$IMrVJtI9mDIunRRkvsoWZu/1BmZOyC7.L4GLmws.EChCs16YM3iyO',NULL,NULL,NULL,NULL,NULL,NULL,'2022-07-12 01:48:43','2022-07-12 01:48:43'),(6,'Akbar Bintang Mahendra',NULL,NULL,NULL,'Nonaktif','2','akbar_bintang_mahendra.png','akbarbintangmahendra@gmail.com',NULL,'$2y$10$//u..SU6eQ8ef/n4XPvsVusHHkG6rv3OLIZ5foF1QVwm8lu7u7p0u',NULL,NULL,NULL,6,6,NULL,'2022-07-12 02:12:01','2022-07-12 02:12:01');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','Admin','administrator.png','administrator@gmail.com',NULL,'$2y$10$H6TaCTypDWUB/045LK8ffu14RN1fFaDLs/P0qriOB9KIInwoVri.G',NULL,NULL,NULL,NULL,NULL,'gkX95dSadgOxvTVxL5dOJefLKYH4SZVIYnERMa3hbhj1miDQpH6OshffSbX1','2022-07-12 05:17:14','2022-07-12 05:17:14'),(2,'Developer',NULL,NULL,NULL,'Aktif','Developer','developer.png','developer@gmail.com',NULL,'$2y$10$.os/ntbu3YTDXH5X6eJ4NunIGLhRCFH2.Z0wzsYuhnsjbwpA/Ipcu',NULL,NULL,NULL,NULL,NULL,NULL,'2022-07-12 05:17:14','2022-07-12 05:17:14'),(3,'User',NULL,NULL,NULL,'Nonaktif','User','user.png','user@gmail.com',NULL,'$2y$10$H7WXsgG80hyaNHJr85mfnO/zuwAbYYBTtlZtwYRiuT24ehtQXgwu6',NULL,NULL,NULL,NULL,NULL,NULL,'2022-07-12 05:17:14','2022-07-12 05:17:14'),(10,'Si Paling Mbak e Finan','666666666666',NULL,NULL,'Nonaktif','MCF','si_paling_mbak_e_finan.png','mbakefinan@tsi.com',NULL,'$2y$10$uzxLoLcIPubxKtWOrDY0.u7Ibw/fI3qwJVi7jxrNQvwg8Ox/8F5Xi',NULL,NULL,NULL,10,10,NULL,'2022-07-12 09:34:31','2022-07-12 09:34:31');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -507,4 +507,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-07-12 16:30:00
+-- Dump completed on 2022-07-13  0:08:46

@@ -99,48 +99,64 @@ class RegisterController extends Controller
         $role = 2;
         $status = 'Nonaktif';
 
-        $userCheck = User::where('email',$request->email)->first();
+        $userCheck = User::where('email',$validated['email'])->first();
 
         /* Check Email */
         if(!$userCheck) {
             // Insert to DB
-            User::create($validated);
+            /* User::create($validated); */
+            DB::table('users')
+            ->insert([
+                'name'=>$validated['name'],
+                'phone'=>null,
+                'staff_code'=>null,
+                'status_sdm'=>null,
+                'status'=>$status,
+                'role'=>$role,
+                'profile'=>null,
+                'email'=>$validated['email'],
+                'password'=>$validated['password'],
+                'created_by'=>null,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>null,
+                'updated_at'=>Carbon::now()
+            ]);
 
             /* Get Data From DB & String Replace */
-            $data = [DB::table('users')->where('email',$request->email)->pluck('id')];
+            $data = [DB::table('users')->where('email',$validated['email'])->pluck('id')];
             $newData = str_replace(array('[','"',']'), '', $data[0]);
 
             /* String to lower & String Replace */
-            $lowerString = strtolower($request->name);
+            $lowerString = strtolower($validated['name']);
             $newNameString = str_replace([' '], '_', $lowerString);
 
             /* Rename Files */
             $uploadedProfile = $newNameString.'.png';
 
             // Check Photo Profile Files
-            if(file_exists(public_path('lib/images/profile/'.$request->email))) {
+            if(file_exists(public_path('lib/images/profile/'.$validated['email']))) {
                 /* Deleting Folder if Exists */
-                Storage::delete('lib/images/profile/'.$request->email.'/'.$uploadedProfile);
-                Storage::deleteDirectory('lib/images/profile/'.$request->email);
+                Storage::delete('lib/images/profile/'.$validated['email'].'/'.$uploadedProfile);
+                Storage::deleteDirectory('lib/images/profile/'.$validated['email']);
                 /* Uploading Processes */
-                Storage::makeDirectory('lib/images/profile/'.$request->email);
-                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/'.$request->email.'/'.$uploadedProfile);
+                Storage::makeDirectory('lib/images/profile/'.$validated['email']);
+                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/'.$validated['email'].'/'.$uploadedProfile);
             }
             else {
                 /* Uploading Processes */
-                Storage::makeDirectory('lib/images/profile/'.$request->email);
-                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/'.$request->email.'/'.$uploadedProfile);
+                Storage::makeDirectory('lib/images/profile/'.$validated['email']);
+                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/'.$validated['email'].'/'.$uploadedProfile);
             }
 
             /* Update Data to DB */
             DB::table('users')
-            ->where('email',$request->email)
+            ->where('email',$validated['email'])
             ->update(array(
                 'profile'=>$uploadedProfile,
-                'role'=>$role,
-                'status'=>$status,
                 'created_by'=>$newData,
-                'updated_by'=>$newData
+                'created_at'=>Carbon::now(),
+                'updated_by'=>$newData,
+                'updated_at'=>Carbon::now()
             ));
 
             /* Insert to History */

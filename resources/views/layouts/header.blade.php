@@ -53,48 +53,6 @@
                                             <div class="nk-notification-time">2 hrs ago</div>
                                         </div>
                                     </div>
-                                    <div class="nk-notification-item dropdown-inner">
-                                        <div class="nk-notification-icon">
-                                            <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
-                                        </div>
-                                        <div class="nk-notification-content">
-                                            <div class="nk-notification-text">You have requested to
-                                                <span>Widthdrawl</span>
-                                            </div>
-                                            <div class="nk-notification-time">2 hrs ago</div>
-                                        </div>
-                                    </div>
-                                    <div class="nk-notification-item dropdown-inner">
-                                        <div class="nk-notification-icon">
-                                            <em class="icon icon-circle bg-success-dim ni ni-curve-down-left"></em>
-                                        </div>
-                                        <div class="nk-notification-content">
-                                            <div class="nk-notification-text">Your <span>Deposit Order</span> is placed
-                                            </div>
-                                            <div class="nk-notification-time">2 hrs ago</div>
-                                        </div>
-                                    </div>
-                                    <div class="nk-notification-item dropdown-inner">
-                                        <div class="nk-notification-icon">
-                                            <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
-                                        </div>
-                                        <div class="nk-notification-content">
-                                            <div class="nk-notification-text">You have requested to
-                                                <span>Widthdrawl</span>
-                                            </div>
-                                            <div class="nk-notification-time">2 hrs ago</div>
-                                        </div>
-                                    </div>
-                                    <div class="nk-notification-item dropdown-inner">
-                                        <div class="nk-notification-icon">
-                                            <em class="icon icon-circle bg-success-dim ni ni-curve-down-left"></em>
-                                        </div>
-                                        <div class="nk-notification-content">
-                                            <div class="nk-notification-text">Your <span>Deposit Order</span> is placed
-                                            </div>
-                                            <div class="nk-notification-time">2 hrs ago</div>
-                                        </div>
-                                    </div>
                                 </div>{{-- .nk-notification --}}
                             </div>{{-- .nk-dropdown-body --}}
                             <div class="dropdown-foot center">
@@ -102,12 +60,16 @@
                             </div>
                         </div>
                     </li>
-                    
+
                     <li class="dropdown user-dropdown">
                         <a href="#" class="dropdown-toggle mr-n1" data-toggle="dropdown">
                             <div class="user-toggle">
                                 <div class="user-avatar sm">
-                                    <em class="icon ni ni-user-alt"></em>
+                                    @php
+                                        $email = Auth::user()->email;
+                                        $profile = Auth::user()->profile;
+                                    @endphp
+                                    <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
                                 </div>
                             </div>
                         </a>
@@ -115,22 +77,28 @@
                             <div class="dropdown-inner user-card-wrap bg-lighter">
                                 <div class="user-card">
                                     <div class="user-avatar">
-                                        <span>AB</span>
+                                        <span>
+                                            @php
+                                                $email = Auth::user()->email;
+                                                $profile = Auth::user()->profile;
+                                            @endphp
+                                            <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                                        </span>
                                     </div>
                                     <div class="user-info">
-                                        <span class="lead-text">Abu Bin Ishtiyak</span>
-                                        <span class="sub-text">info@softnio.com</span>
+                                        <span class="lead-text">{{ Auth::user()->name; }}</span>
+                                        <span class="sub-text">{{ Auth::user()->email; }}</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="dropdown-inner">
                                 <ul class="link-list">
-                                    <li><a href="html/user-profile-regular.html"><em
+                                    <li><a href="{{ route('profil') }}"><em
                                                 class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
                                     {{-- <li><a href="html/user-profile-setting.html"><em
                                                 class="icon ni ni-setting-alt"></em><span>Account Setting</span></a>
                                     </li> --}}
-                                    <li><a href="html/user-profile-activity.html"><em
+                                    <li><a href="{{ route('log_aktivitas') }}"><em
                                                 class="icon ni ni-activity-alt"></em><span>Log Activity</span></a>
                                     </li>
                                     {{-- <li><a class="dark-switch" style="cursor: pointer;"><em
@@ -140,7 +108,7 @@
                             </div>
                             <div class="dropdown-inner">
                                 <ul class="link-list">
-                                    <li><a href="#"><em class="icon ni ni-signout"></em><span>Sign out</span></a></li>
+                                    <li><a onClick="window.location.href='{{ route('auth-logout') }}';" style="cursor: pointer;"><em class="icon ni ni-signout"></em><span>Sign out</span></a></li>
                                 </ul>
                             </div>
                         </div>

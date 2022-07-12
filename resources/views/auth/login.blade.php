@@ -37,21 +37,27 @@ ui-rounder npc-default pg-auth
                                     <div class="nk-block-des pb-2">
                                         <p>Access this website using your email and password.</p>
                                     </div>
-                                    @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
-                                        <strong>Well done!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
-                                    </div>
-                                    @endif
-                                    @if ($message = Session::get('error'))
+                                    @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @enderror
+                                    @error('password')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @enderror
+                                    @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                     @endif
                                     @if ($message = Session::get('warning'))
                                     <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
-                                        <strong>Warning!</strong> {{ $message }}
+                                        <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                     @endif
@@ -63,7 +69,7 @@ ui-rounder npc-default pg-auth
                                     @endif
                                     @if ($message = Session::get('danger'))
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
-                                        <strong>Info!</strong> {{ $message }}
+                                        <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                     @endif

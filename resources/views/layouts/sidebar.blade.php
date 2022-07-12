@@ -54,28 +54,40 @@
                 <div class="nk-sidebar-profile nk-sidebar-profile-fixed dropdown">
                     <a href="#" data-toggle="dropdown" data-offset="50,-50">
                         <div class="user-avatar">
-                            <span>AB</span>
+                            <span>
+                                @php
+                                    $email = Auth::user()->email;
+                                    $profile = Auth::user()->profile;
+                                @endphp
+                                <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                            </span>
                         </div>
                     </a>
                     <div class="dropdown-menu dropdown-menu-md ml-4">
                         <div class="dropdown-inner user-card-wrap d-none d-md-block">
                             <div class="user-card">
                                 <div class="user-avatar">
-                                    <span>AB</span>
+                                    <span>
+                                        @php
+                                        $email = Auth::user()->email;
+                                        $profile = Auth::user()->profile;
+                                    @endphp
+                                    <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                                    </span>
                                 </div>
                                 <div class="user-info">
-                                    <span class="lead-text">Abu Bin Ishtiyak</span>
-                                    <span class="sub-text text-soft">info@softnio.com</span>
+                                    <span class="lead-text">{{ Auth::user()->name; }}</span>
+                                    <span class="sub-text text-soft">{{ Auth::user()->email; }}</span>
                                 </div>
                             </div>
                         </div>
                         <div class="dropdown-inner">
                             <ul class="link-list">
-                                <li><a href="html/user-profile-regular.html"><em
+                                <li><a href="{{ route('profil') }}"><em
                                             class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
                                 {{-- <li><a href="html/user-profile-setting.html"><em
                                             class="icon ni ni-setting-alt"></em><span>Account Setting</span></a></li> --}}
-                                <li><a href="html/user-profile-activity.html"><em
+                                <li><a href="{{ route('log_aktivitas') }}"><em
                                             class="icon ni ni-activity-alt"></em><span>Log Activity</span></a></li>
                             </ul>
                         </div>
