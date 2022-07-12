@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('role');
             $table->string('list_menu');
             $table->string('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

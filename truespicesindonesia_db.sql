@@ -52,6 +52,87 @@ LOCK TABLES `activity_log` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `bahan_baku_datangs`
+--
+
+DROP TABLE IF EXISTS `bahan_baku_datangs`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `bahan_baku_datangs` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `bahan_baku_datangs`
+--
+
+LOCK TABLES `bahan_baku_datangs` WRITE;
+/*!40000 ALTER TABLE `bahan_baku_datangs` DISABLE KEYS */;
+/*!40000 ALTER TABLE `bahan_baku_datangs` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `bahan_bakus`
+--
+
+DROP TABLE IF EXISTS `bahan_bakus`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `bahan_bakus` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `nama_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `kode_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `no_kode_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `bahan_bakus`
+--
+
+LOCK TABLES `bahan_bakus` WRITE;
+/*!40000 ALTER TABLE `bahan_bakus` DISABLE KEYS */;
+/*!40000 ALTER TABLE `bahan_bakus` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `crackings`
+--
+
+DROP TABLE IF EXISTS `crackings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `crackings` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `crackings`
+--
+
+LOCK TABLES `crackings` WRITE;
+/*!40000 ALTER TABLE `crackings` DISABLE KEYS */;
+/*!40000 ALTER TABLE `crackings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `failed_jobs`
 --
 
@@ -89,6 +170,8 @@ DROP TABLE IF EXISTS `histories`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `histories` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -105,6 +188,61 @@ LOCK TABLES `histories` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `labels`
+--
+
+DROP TABLE IF EXISTS `labels`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `labels` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `labels`
+--
+
+LOCK TABLES `labels` WRITE;
+/*!40000 ALTER TABLE `labels` DISABLE KEYS */;
+/*!40000 ALTER TABLE `labels` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `menu_accesses`
+--
+
+DROP TABLE IF EXISTS `menu_accesses`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `menu_accesses` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `role` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `list_menu` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `menu_accesses`
+--
+
+LOCK TABLES `menu_accesses` WRITE;
+/*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
+/*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `migrations`
 --
 
@@ -116,7 +254,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -125,7 +263,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_resets_table',1),(3,'2014_10_12_200000_add_two_factor_columns_to_users_table',1),(4,'2019_08_19_000000_create_failed_jobs_table',1),(5,'2019_12_14_000001_create_personal_access_tokens_table',1),(6,'2022_03_30_122740_create_activity_log_table',1),(7,'2022_03_30_122741_add_event_column_to_activity_log_table',1),(8,'2022_03_30_122742_add_batch_uuid_column_to_activity_log_table',1),(9,'2022_03_30_125201_create_websites_table',1),(10,'2022_03_30_125218_create_transactions_table',1),(11,'2022_03_30_125230_create_reports_table',1),(12,'2022_03_30_125243_create_histories_table',1);
+INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_resets_table',1),(3,'2014_10_12_200000_add_two_factor_columns_to_users_table',1),(4,'2019_08_19_000000_create_failed_jobs_table',1),(5,'2019_12_14_000001_create_personal_access_tokens_table',1),(6,'2022_03_30_122740_create_activity_log_table',1),(7,'2022_03_30_122741_add_event_column_to_activity_log_table',1),(8,'2022_03_30_122742_add_batch_uuid_column_to_activity_log_table',1),(9,'2022_03_30_125201_create_websites_table',1),(10,'2022_03_30_125218_create_transactions_table',1),(11,'2022_03_30_125230_create_reports_table',1),(12,'2022_03_30_125243_create_histories_table',1),(13,'2022_07_11_082800_create_bahan_bakus_table',1),(14,'2022_07_11_082900_create_labels_table',1),(15,'2022_07_11_083007_create_menu_accesses_table',1),(16,'2022_07_11_083052_create_produksis_table',1),(17,'2022_07_11_083124_create_suppliers_table',1),(18,'2022_07_11_083202_create_bahan_baku_datangs_table',1),(19,'2022_07_11_083243_create_crackings_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -186,6 +324,32 @@ LOCK TABLES `personal_access_tokens` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `produksis`
+--
+
+DROP TABLE IF EXISTS `produksis`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `produksis` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `produksis`
+--
+
+LOCK TABLES `produksis` WRITE;
+/*!40000 ALTER TABLE `produksis` DISABLE KEYS */;
+/*!40000 ALTER TABLE `produksis` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `reports`
 --
 
@@ -194,6 +358,8 @@ DROP TABLE IF EXISTS `reports`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `reports` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -210,6 +376,35 @@ LOCK TABLES `reports` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `suppliers`
+--
+
+DROP TABLE IF EXISTS `suppliers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `suppliers` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `nama_supplier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `kode_supplier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `no_kode_supplier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `suppliers`
+--
+
+LOCK TABLES `suppliers` WRITE;
+/*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+/*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `transactions`
 --
 
@@ -218,6 +413,8 @@ DROP TABLE IF EXISTS `transactions`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `transactions` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -243,18 +440,26 @@ DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `staff_code` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status_sdm` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `role` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `profile` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `email` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `two_factor_secret` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `two_factor_recovery_codes` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `two_factor_confirmed_at` timestamp NULL DEFAULT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   `remember_token` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -263,6 +468,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','1',NULL,'administrator@gmail.com',NULL,'$2y$10$UzsnGSlAEQGhiSpBFdxIRetpWFAXaMH7tj2VjVILG7gvenE2ZMXWu',NULL,NULL,NULL,NULL,NULL,'0SaxsD2gqVGsfkkogSaGnREnj7b3fcMHyrGPKaQfMQL9D32phQOKQpzBfFIc','2022-07-12 01:48:43','2022-07-12 01:48:43'),(2,'Developer',NULL,NULL,NULL,'Aktif','1',NULL,'developer@gmail.com',NULL,'$2y$10$DT8MGWZpSjP1MFqnomevFeK/.PDuzoHaQE4QQCqbGFZj3FfPJ7u9m',NULL,NULL,NULL,NULL,NULL,'9OuDAABWx4O6IBtN9pw5ekiI4WYrCbvCsXrSzaKtltIvoA83AwpJZb0TGtuM','2022-07-12 01:48:43','2022-07-12 01:48:43'),(3,'User',NULL,NULL,NULL,'Nonaktif','2',NULL,'user@gmail.com',NULL,'$2y$10$IMrVJtI9mDIunRRkvsoWZu/1BmZOyC7.L4GLmws.EChCs16YM3iyO',NULL,NULL,NULL,NULL,NULL,NULL,'2022-07-12 01:48:43','2022-07-12 01:48:43'),(6,'Akbar Bintang Mahendra',NULL,NULL,NULL,'Nonaktif','2','akbar_bintang_mahendra.png','akbarbintangmahendra@gmail.com',NULL,'$2y$10$//u..SU6eQ8ef/n4XPvsVusHHkG6rv3OLIZ5foF1QVwm8lu7u7p0u',NULL,NULL,NULL,6,6,NULL,'2022-07-12 02:12:01','2022-07-12 02:12:01');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -275,6 +481,8 @@ DROP TABLE IF EXISTS `websites`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `websites` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
@@ -299,4 +507,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-07-10 21:40:41
+-- Dump completed on 2022-07-12 16:30:00

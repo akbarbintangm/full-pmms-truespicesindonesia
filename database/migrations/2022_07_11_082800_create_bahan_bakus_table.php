@@ -18,6 +18,8 @@ return new class extends Migration
             $table->string('nama_bahan_baku');
             $table->string('kode_bahan_baku');
             $table->string('no_kode_bahan_baku');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

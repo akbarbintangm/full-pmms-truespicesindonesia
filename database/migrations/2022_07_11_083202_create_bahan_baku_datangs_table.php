@@ -15,6 +15,8 @@ return new class extends Migration
     {
         Schema::create('bahan_baku_datangs', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

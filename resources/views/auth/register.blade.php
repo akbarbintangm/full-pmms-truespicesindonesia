@@ -34,23 +34,54 @@
                             <div class="nk-block-head">
                                 <div class="nk-block-head-content">
                                     <h5 class="nk-block-title">Register</h5>
-                                    <div class="nk-block-des">
+                                    <div class="nk-block-des pb-2">
                                         <p>Create New Account</p>
                                     </div>
+                                    @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Well done!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @endif
+                                    @if ($message = Session::get('error'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @endif
+                                    @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Warning!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @endif
+                                    @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @endif
+                                    @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                    @endif
                                 </div>
                             </div>{{-- .nk-block-head --}}
-                            <form action="html/pages/auths/auth-success.html">
+                            <form action="{{ route('register') }}" class="form-validate is-alter" method="POST" enctype="multipart/form-data">
+                                @csrf
                                 <div class="form-group">
                                     <label class="form-label" for="name">Name</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="form-control form-control-lg" id="name"
+                                        <input name="name" type="text" class="form-control form-control-lg" id="name"
                                             placeholder="Enter your name">
                                     </div>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label" for="email">Email or Username</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="form-control form-control-lg" id="email"
+                                        <input name="email" type="email" class="form-control form-control-lg" id="email"
                                             placeholder="Enter your email address or username">
                                     </div>
                                 </div>
@@ -62,7 +93,7 @@
                                             <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                             <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                                         </a>
-                                        <input type="password" class="form-control form-control-lg" id="password"
+                                        <input name="password" type="password" class="form-control form-control-lg" id="password"
                                             placeholder="Enter your password">
                                     </div>
                                 </div>
@@ -75,10 +106,10 @@
                                     </div>
                                 </div> --}}
                                 <div class="form-group">
-                                    <button class="btn btn-lg btn-primary btn-block">Register</button>
+                                    <button type="submit" class="btn btn-lg btn-primary btn-block">Register</button>
                                 </div>
                             </form>{{-- form --}}
-                            <div class="form-note-s2 pt-4"> Already have an account ? <a href="/login"><strong>Sign in
+                            <div class="form-note-s2 pt-4"> Already have an account ? <a class="text-primary" href="{{ route('auth-login') }}"><strong>Sign in
                                         instead</strong></a>
                             </div>
 
@@ -95,7 +126,7 @@
                                             href="https://truspices.com/contact">Contact</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" target="_blank" href="#">Help</a>
+                                        <a class="nav-link" target="_blank" href="https://truspices.com/help">Help</a>
                                     </li>
 
                                 </ul>{{-- nav --}}
