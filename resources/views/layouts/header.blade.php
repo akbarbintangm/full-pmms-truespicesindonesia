@@ -69,7 +69,11 @@
                                         $email = Auth::user()->email;
                                         $profile = Auth::user()->profile;
                                     @endphp
-                                    <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                                    @if(Auth::user()->profile == null)
+                                        AB
+                                    @else
+                                        <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                                    @endif
                                 </div>
                             </div>
                         </a>

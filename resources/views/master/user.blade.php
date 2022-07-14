@@ -129,7 +129,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 User</span></button>
@@ -263,13 +263,38 @@
                                                                                     class="icon ni ni-menu-alt-r"></em></a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
+                                                                                    @if($allUsers->status == "Nonaktif")
+                                                                                        <li>
+                                                                                            <a onClick="window.location.href='{{ route('konfirmasi-user', ['id' => $allUsers->id]) }}';"
+                                                                                                style="cursor: pointer;"
+                                                                                                class="justify">
+                                                                                                <span><em
+                                                                                                        class="icon ni ni-check mr-2"></em>Konfirmasi</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    @elseif($allUsers->status == "Aktif")
+                                                                                        <li>
+                                                                                            <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
+                                                                                                style="cursor: pointer;"
+                                                                                                class="justify">
+                                                                                                <span><em
+                                                                                                        class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    @else
+                                                                                        <li>
+                                                                                            <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
+                                                                                                style="cursor: pointer;"
+                                                                                                class="justify">
+                                                                                                <span><em
+                                                                                                        class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
+                                                                                            </a>
+                                                                                    </li>
+                                                                                    @endif
                                                                                     <li>
-                                                                                        <a data-toggle="modal"
-                                                                                            data-target="#edit-modal"
-                                                                                            class="justify"
-                                                                                            data-id="{{ $allUsers->id }}">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                        <a onClick="edit({{ $allUsers->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allUsers->id }}">
+                                                                                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                        </a>
                                                                                     </li>
                                                                                     <li>
                                                                                         <a onClick="window.location.href='{{ route('hapus-user', ['id' => $allUsers->id]) }}';"
@@ -287,15 +312,15 @@
                                                             </tr>
                                                         @endforeach
                                                         {{-- <tr>
-                                                                                    <td>X.CLFRD0002</td>
-                                                                                    <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                                                    <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                                                </tr>
-                                                                                <tr>
-                                                                                    <td>X.CLFRD0003</td>
-                                                                                    <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                                                    <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                                                </tr> --}}
+                                                            <td>X.CLFRD0002</td>
+                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>X.CLFRD0003</td>
+                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
+                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
+                                                        </tr> --}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -319,71 +344,18 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
+
+    <div class="modal fade" tabindex="-1" id="modal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah User</h5>
+                    <h5 class="modal-title">...</h5>
                     <a class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter"
-                        enctype="multipart/form-data">
-                        @csrf
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. User</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO"
-                                        value="{{ $lastID->id + 1 }}" disabled>
-                                </div>
-                                {{-- </div> --}}
-                            </div>
-                            <div class="col-xl-6">
-                                <label class="form-label" for="email-address">Role</label>
-                                <div class="form-control-wrap">
-                                    <div class="form-control-select">
-                                        <select name="role" class="form-control js-select2" id="role_user"
-                                            data-search="on">
-                                            <option value="default_option" disabled>- Pilih Role -</option>
-                                            <option value="CL">Supervisor</option>
-                                            <option value="NMAB">Super Admin</option>
-                                            <option value="MCF">Finance</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Nama User</label>
-                            <div class="form-control-wrap ">
-                                <input name="name" id="name_user" type="text" class="form-control" required
-                                    placeholder="Cth: Kadek">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                <label class="form-label" for="default-06">Email</label>
-                                <div class="form-control-wrap ">
-                                    <input name="email" id="email_user" type="email" class="form-control" required
-                                        placeholder="Cth: enricoreky@gmail.com">
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <label class="form-label" for="default-06">No. Telpon</label>
-                                <div class="form-control-wrap ">
-                                    <input name="phone" id="phone_user" type="text" class="form-control" required
-                                        placeholder="Cth: 08974879215">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
+                    <div id="page"><div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -409,22 +381,21 @@
                 $('#valPO').html($('#inPO').val());
             });
         });
-        $.ajax({
-            type: "GET",
-            url: "{{ route('edit-user', ['id' => $allUsers->id]) }}",
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(res) {
-                /* $('#CompanyModal').html("Edit Company");
-                $('#company-modal').modal('show');
-                $('#id').val(res.id);
-                $('#name').val(res.name);
-                $('#address').val(res.address);
-                $('#email').val(res.email); */
-                console.log(res.email);
-            }
-        });
+        /* Add Show Data */
+        function add() {
+            $.get("{{ route('menambah-user')}}", {}, function(data, status) {
+                $("#modal-title").html('Tambah Users');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
+        /* Edit Show Data */
+        function edit(id) {
+            $.get("{{ url('user/edit')}}/" + id, {}, function(data, status) {
+                $("#modal-title").html('Edit Users');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
     </script>
 @endsection

@@ -28,6 +28,14 @@ class UserController extends Controller
         ));
     }
 
+    public function add()
+    {
+        $lastID = DB::table('users')->orderBy('id','DESC')->first();
+        return view('master.user.create')->with([
+            'lastID' => $lastID
+        ]);
+    }
+
     public function create(Request $request)
     {
         /* Validate */
@@ -124,19 +132,50 @@ class UserController extends Controller
         }
     }
 
-    public function edit($id)
+    public function confirm($id)
     {
-        $editedUsers = DB::table('users')->where('id',$id)->get();
-
-        return Response()->json($editedUsers);
+        // Update to DB
+        DB::table('users')
+        ->where('id',$id)
+        ->update(array(
+            'status'=>'Aktif',
+            'created_by'=>Auth::user()->id,
+            'created_at'=>Carbon::now(),
+            'updated_by'=>Auth::user()->id,
+            'updated_at'=>Carbon::now()
+        ));
+        return redirect()->route('user')->with('success', 'Data berhasil dikonfirmasi.');
     }
 
-    public function update($id)
+    public function unconfirm($id)
+    {
+        // Update to DB
+        DB::table('users')
+        ->where('id',$id)
+        ->update(array(
+            'status'=>'Nonaktif',
+            'created_by'=>Auth::user()->id,
+            'created_at'=>Carbon::now(),
+            'updated_by'=>Auth::user()->id,
+            'updated_at'=>Carbon::now()
+        ));
+        return redirect()->route('user')->with('success', 'Data berhasil dibatal konfirmasi.');
+    }
+
+    public function edit($id)
+    {
+        $data = DB::table('users')->where('id',$id)->first();
+        return view('master.user.edit')->with([
+            'data' => $data
+        ]);
+    }
+
+    public function update($id, Request $request)
     {
         /* Validate */
         $validated = $request->validate([
             'name' => 'required|max:255',
-            'email' => 'required|email|unique:users',
+            'email' => 'required|email',
             'role' => 'required|max:255',
             'phone' => 'required|max:255',
         ],[
@@ -145,6 +184,10 @@ class UserController extends Controller
             'role' => 'The Field is required',
             'phone' => 'The Field is required',
         ]);
+
+        /* Get Data From DB & String Replace */
+        $data = [DB::table('users')->where('id',$id)->pluck('id')];
+        $newData = str_replace(array('[','"',']'), '', $data[0]);
 
         // Update to DB
         DB::table('users')
@@ -159,11 +202,12 @@ class UserController extends Controller
             'profile'=>null,
             'email'=>$validated['email'],
             /* 'password'=>$password, */
-            'created_by'=>$newData,
+            'created_by'=>Auth::user()->id,
             'created_at'=>Carbon::now(),
-            'updated_by'=>$newData,
+            'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ));
+        return redirect()->route('user')->with('success', 'Data berhasil diedit.');
     }
 
     public function destroy($id)

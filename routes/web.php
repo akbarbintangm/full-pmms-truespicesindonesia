@@ -33,7 +33,7 @@ Route::get('/reset', function () {
     $status2 = Artisan::call('config:clear');
     $status3 = Artisan::call('cache:clear');
     $status4 = Artisan::call('view:clear');
-    $status5 = Artisan::call('optimiz:clear');
+    $status5 = Artisan::call('optimize:clear');
     return redirect('/');
 });
 
@@ -85,10 +85,14 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(UserController::class)->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
-        Route::post('/user', 'create')->name('tambah-user');
+        Route::get('/user/add', 'add')->name('menambah-user');
+        Route::post('/user/add', 'create')->name('tambah-user');
         Route::get('/user/edit/{id}', 'edit')->name('edit-user');
         Route::post('/user/update/{id}', 'update')->name('update-user');
-        Route::get('/user/delete/{id}', 'destroy')->name('hapus-user');
+        Route::get('/user/hapus/{id}', 'destroy')->name('hapus-user');
+
+        Route::get('/user/konfirmasi/{id}', 'confirm')->name('konfirmasi-user');
+        Route::get('/user/batal-konfirmasi/{id}', 'unconfirm')->name('batal-konfirmasi-user');
 
         /* User Profile */
         Route::get('/profile', 'profil')->name('profil');
