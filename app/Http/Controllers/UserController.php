@@ -233,4 +233,9 @@ class UserController extends Controller
 
         return back()->with(['success' => 'Data Karyawan berhasil dihapus.']);
     }
+
+
+    public function view_profile() {
+        return view('master/profile');
+    }
 }
