@@ -94,7 +94,7 @@ CREATE TABLE `bahan_bakus` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -103,6 +103,7 @@ CREATE TABLE `bahan_bakus` (
 
 LOCK TABLES `bahan_bakus` WRITE;
 /*!40000 ALTER TABLE `bahan_bakus` DISABLE KEYS */;
+INSERT INTO `bahan_bakus` VALUES (1,'Bahan Baku2','KDBB12','',1,1,'2022-07-14 13:02:45','2022-07-14 13:02:45'),(2,'adasdasd','KDBB1','',1,1,'2022-07-14 13:02:35','2022-07-14 13:02:35');
 /*!40000 ALTER TABLE `bahan_bakus` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -230,7 +231,7 @@ CREATE TABLE `menu_accesses` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -239,6 +240,7 @@ CREATE TABLE `menu_accesses` (
 
 LOCK TABLES `menu_accesses` WRITE;
 /*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
+INSERT INTO `menu_accesses` VALUES (1,'Rolerrrrr','option_select1','Aktif',1,1,'2022-07-14 12:39:10','2022-07-14 12:39:10');
 /*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -392,7 +394,7 @@ CREATE TABLE `suppliers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -401,6 +403,7 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+INSERT INTO `suppliers` VALUES (3,'s','smnmn','',1,1,'2022-07-14 11:58:10','2022-07-14 11:58:10');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -459,7 +462,7 @@ CREATE TABLE `users` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -468,7 +471,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','Admin','administrator.png','administrator@gmail.com',NULL,'$2y$10$H6TaCTypDWUB/045LK8ffu14RN1fFaDLs/P0qriOB9KIInwoVri.G',NULL,NULL,NULL,NULL,NULL,'gkX95dSadgOxvTVxL5dOJefLKYH4SZVIYnERMa3hbhj1miDQpH6OshffSbX1','2022-07-12 05:17:14','2022-07-12 05:17:14'),(2,'Developer',NULL,NULL,NULL,'Aktif','Developer','developer.png','developer@gmail.com',NULL,'$2y$10$.os/ntbu3YTDXH5X6eJ4NunIGLhRCFH2.Z0wzsYuhnsjbwpA/Ipcu',NULL,NULL,NULL,NULL,NULL,NULL,'2022-07-12 05:17:14','2022-07-12 05:17:14'),(3,'User',NULL,NULL,NULL,'Nonaktif','User','user.png','user@gmail.com',NULL,'$2y$10$H7WXsgG80hyaNHJr85mfnO/zuwAbYYBTtlZtwYRiuT24ehtQXgwu6',NULL,NULL,NULL,NULL,NULL,NULL,'2022-07-12 05:17:14','2022-07-12 05:17:14'),(10,'Si Paling Mbak e Finan','666666666666',NULL,NULL,'Nonaktif','MCF','si_paling_mbak_e_finan.png','mbakefinan@tsi.com',NULL,'$2y$10$uzxLoLcIPubxKtWOrDY0.u7Ibw/fI3qwJVi7jxrNQvwg8Ox/8F5Xi',NULL,NULL,NULL,10,10,NULL,'2022-07-12 09:34:31','2022-07-12 09:34:31');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','','administrator.png','administrator@gmail.com',NULL,'$2y$10$H6TaCTypDWUB/045LK8ffu14RN1fFaDLs/P0qriOB9KIInwoVri.G',NULL,NULL,NULL,NULL,NULL,'L3GNxjFuL7ct1sXTkDLMyDqZEtZBsGS6pH4p3oKqwrdd98wDeUgbG9UfmLyn','2022-07-12 05:17:14','2022-07-12 05:17:14'),(2,'Developers','666',NULL,NULL,'Aktif','NMAB',NULL,'developer@gmail.com',NULL,'$2y$10$.os/ntbu3YTDXH5X6eJ4NunIGLhRCFH2.Z0wzsYuhnsjbwpA/Ipcu',NULL,NULL,NULL,2,2,NULL,'2022-07-14 08:41:37','2022-07-14 08:41:37'),(3,'User',NULL,NULL,NULL,'Nonaktif','','user.png','user@gmail.com',NULL,'$2y$10$H7WXsgG80hyaNHJr85mfnO/zuwAbYYBTtlZtwYRiuT24ehtQXgwu6',NULL,NULL,NULL,1,1,NULL,'2022-07-14 09:49:14','2022-07-14 09:49:14'),(10,'Si Paling Mbak e Finan','666666666666',NULL,NULL,'Nonaktif','MCF','si_paling_mbak_e_finan.png','mbakefinan@tsi.com',NULL,'$2y$10$uzxLoLcIPubxKtWOrDY0.u7Ibw/fI3qwJVi7jxrNQvwg8Ox/8F5Xi',NULL,NULL,NULL,10,10,NULL,'2022-07-12 09:34:31','2022-07-12 09:34:31'),(11,'Akbar Bintang Mahendra','+6287863385482',NULL,NULL,'Nonaktif','NMAB','akbar_bintang_mahendra.png','akbarbintangmahendra@gmail.com',NULL,'$2y$10$YXWBPWQR4ipB8soujU6w4O/Ppg/KjK5sCNTfJo3pGSSFWDgoCTc/.',NULL,NULL,NULL,11,11,NULL,'2022-07-14 09:26:16','2022-07-14 09:26:16'),(12,'Aman','8993588878',NULL,NULL,'Aktif','NMAB','aman.png','234234@werwer.com',NULL,'$2y$10$WLZfL57oozEBuptjw2hoLeikTKrSAaZVKuwsPu3bCJ9SLrqQMCjD2',NULL,NULL,NULL,1,1,NULL,'2022-07-14 09:48:57','2022-07-14 09:48:57');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -507,4 +510,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-07-13  0:08:46
+-- Dump completed on 2022-07-15  3:07:19

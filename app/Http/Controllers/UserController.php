@@ -71,9 +71,9 @@ class UserController extends Controller
                 'profile'=>null,
                 'email'=>$validated['email'],
                 'password'=>$password,
-                'created_by'=>null,
+                'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
-                'updated_by'=>null,
+                'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
 
@@ -207,7 +207,7 @@ class UserController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ));
-        return redirect()->route('user')->with('success', 'Data berhasil diedit.');
+        return redirect()->route('user')->with('success', 'Data User berhasil diedit.');
     }
 
     public function destroy($id)
@@ -275,9 +275,8 @@ class UserController extends Controller
             'updated_at'=>Carbon::now()
         ]); */
 
-        return back()->with(['success' => 'Data Karyawan berhasil dihapus.']);
+        return back()->with(['success' => 'Data User berhasil dihapus.']);
     }
-
 
     public function view_profile() {
         return view('master/profile');

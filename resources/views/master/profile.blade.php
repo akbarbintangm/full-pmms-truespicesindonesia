@@ -272,7 +272,7 @@
                                 <label class="form-label" for="default-06">No. User</label>
                                 <div class="form-control-wrap ">
                                     <input type="text" class="form-control" required id="inPO"
-                                        value="{{ $lastID->id + 1 }}" disabled>
+                                        value="{{-- {{ $lastID->id + 1 }} --}}" disabled>
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -342,23 +342,6 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
-        });
-        $.ajax({
-            type: "GET",
-            url: "{{ route('edit-user', ['id' => $allUsers->id]) }}",
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(res) {
-                /* $('#CompanyModal').html("Edit Company");
-                $('#company-modal').modal('show');
-                $('#id').val(res.id);
-                $('#name').val(res.name);
-                $('#address').val(res.address);
-                $('#email').val(res.email); */
-                console.log(res.email);
-            }
         });
     </script>
 @endsection

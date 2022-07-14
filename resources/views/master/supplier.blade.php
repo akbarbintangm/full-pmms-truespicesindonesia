@@ -130,10 +130,10 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Supplier</span>
-                                                        </button>
+                                                                class="icon ni ni-plus-c"></em><span>Tambah
+                                                                Supplier</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
 
@@ -165,6 +165,41 @@
                                 </div>{{-- .nk-block-between --}}
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
+                                @error('email')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
@@ -177,13 +212,12 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalSupplier }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -204,34 +238,34 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        @foreach ($allSuppliers as $allSuppliers)
                                                         <tr>
-                                                            <td>001</td>
-                                                            <td>KDK</td>
-                                                            <td>Kadek</td>
+                                                            <td>{{ $allSuppliers->id }}</td>
+                                                            <td>{{ $allSuppliers->kode_supplier }}</td>
+                                                            <td>{{ $allSuppliers->nama_supplier }}</td>
                                                             <td>
-                                                                Elfath <br>
+                                                                {{ $allSuppliers->nama_supplier }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                    class="d-none d-md-inline">{{ $allSuppliers->created_at }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
                                                                     <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                        <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
                                                                             data-toggle="dropdown"><em
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a onClick="edit({{ $allSuppliers->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allSuppliers->id }}">
+                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                    </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a href="#" class="justify">
+                                                                                    <a onClick="window.location.href='{{ route('hapus-supplier', ['id' => $allSuppliers->id]) }}';"
+                                                                                        style="cursor: pointer;"
+                                                                                        class="justify">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
@@ -242,6 +276,7 @@
                                                                 </li>
                                                             </td>
                                                         </tr>
+                                                        @endforeach
                                                         {{-- <tr>
                                                             <td>X.CLFRD0002</td>
                                                             <td>{{ date('l, d F Y - g:i A') }}</td>
@@ -276,49 +311,17 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" tabindex="-1" id="modal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Supplier</h5>
+                    <h5 class="modal-title">...</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. Supplier</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="001"
-                                        disabled>
-                                </div>
-                                {{-- </div> --}}
-                            </div>
-                            <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">Kode Supplier</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: KDK">
-                                </div>
-                                {{-- </div> --}}
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Nama Supplier</label>
-                            <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: Kadek">
-                            </div>
-                        </div>
-
-
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
+                    <div id="page"></div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -334,7 +337,6 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
-
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -344,7 +346,22 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
-
         });
+        /* Add Show Data */
+        function add() {
+            $.get("{{ route('menambah-supplier')}}", {}, function(data, status) {
+                $("#modal-title").html('Tambah Supplier');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
+        /* Edit Show Data */
+        function edit(id) {
+            $.get("{{ url('supplier/edit')}}/" + id, {}, function(data, status) {
+                $("#modal-title").html('Edit Supplier');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
     </script>
 @endsection

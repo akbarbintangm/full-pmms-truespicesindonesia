@@ -132,11 +132,10 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Bahan
-                                                                Baku</span>
-                                                        </button>
+                                                                class="icon ni ni-plus-c"></em><span>Tambah
+                                                                Bahan Baku</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
 
@@ -168,6 +167,41 @@
                                 </div>{{-- .nk-block-between --}}
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
+                                @error('email')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
@@ -180,7 +214,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalBahanBaku }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -207,15 +241,16 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        @foreach ($allBahanBaku as $allBahanBaku)
                                                         <tr>
-                                                            <td>001</td>
-                                                            <td>CL</td>
-                                                            <td>Cloves</td>
+                                                            <td>{{ $allBahanBaku->id }}</td>
+                                                            <td>{{ $allBahanBaku->kode_bahan_baku }}</td>
+                                                            <td>{{ $allBahanBaku->nama_bahan_baku }}</td>
                                                             <td>
-                                                                Elfath <br>
+                                                                {{ $allBahanBaku->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                    class="d-none d-md-inline">{{ $allBahanBaku->created_at }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -227,14 +262,14 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a onClick="edit({{ $allBahanBaku->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allBahanBaku->id }}">
+                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                    </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a href="#" class="justify">
+                                                                                    <a onClick="window.location.href='{{ route('hapus-bahan-baku', ['id' => $allBahanBaku->id]) }}';"
+                                                                                        style="cursor: pointer;"
+                                                                                        class="justify">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
@@ -245,6 +280,7 @@
                                                                 </li>
                                                             </td>
                                                         </tr>
+                                                        @endforeach
                                                         {{-- <tr>
                                                             <td>X.CLFRD0002</td>
                                                             <td>{{ date('l, d F Y - g:i A') }}</td>
@@ -279,49 +315,17 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" tabindex="-1" id="modal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Bahan Baku</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <h5 class="modal-title">...</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">No. Bahan Baku</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="001"
-                                        disabled>
-                                </div>
-                                {{-- </div> --}}
-                            </div>
-                            <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                <label class="form-label" for="default-06">Kode Bahan Baku</label>
-                                <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required placeholder="Cth: CL">
-                                </div>
-                                {{-- </div> --}}
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Nama Bahan Baku</label>
-                            <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: Cloves">
-                            </div>
-                        </div>
-
-
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
+                    <div id="page"><div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -337,7 +341,6 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
-
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -347,7 +350,22 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
-
         });
+        /* Add Show Data */
+        function add() {
+            $.get("{{ route('menambah-bahan-baku')}}", {}, function(data, status) {
+                $("#modal-title").html('Tambah Bahan Baku');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
+        /* Edit Show Data */
+        function edit(id) {
+            $.get("{{ url('bahan-baku/edit')}}/" + id, {}, function(data, status) {
+                $("#modal-title").html('Edit Bahan Baku');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
     </script>
 @endsection

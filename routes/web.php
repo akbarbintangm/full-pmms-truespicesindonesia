@@ -74,11 +74,21 @@ Route::middleware(['auth'])->group(function () {
     /* Bahan Baku */
     Route::controller(BahanBakuController::class)->group(function () {
         Route::get('/bahan-baku', 'index')->name('bahan-baku');
+        Route::get('/bahan-baku/add', 'add')->name('menambah-bahan-baku');
+        Route::post('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
+        Route::get('/bahan-baku/edit/{id}', 'edit')->name('edit-bahan-baku');
+        Route::post('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
+        Route::get('/bahan-baku/hapus/{id}', 'destroy')->name('hapus-bahan-baku');
     });
 
     /* Supplier */
     Route::controller(SupplierController::class)->group(function () {
         Route::get('/supplier', 'index')->name('supplier');
+        Route::get('/supplier/add', 'add')->name('menambah-supplier');
+        Route::post('/supplier/add', 'create')->name('tambah-supplier');
+        Route::get('/supplier/edit/{id}', 'edit')->name('edit-supplier');
+        Route::post('/supplier/update/{id}', 'update')->name('update-supplier');
+        Route::get('/supplier/hapus/{id}', 'destroy')->name('hapus-supplier');
     });
 
     /* User */
@@ -95,13 +105,17 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/user/batal-konfirmasi/{id}', 'unconfirm')->name('batal-konfirmasi-user');
 
         /* User Profile */
-        Route::get('/profile', 'profil')->name('profil');
         Route::get('/view-profile', 'view_profile')->name('view-profile');
     });
 
     /* Menu Akses */
     Route::controller(MenuAccessController::class)->group(function () {
         Route::get('/menu-access', 'index')->name('menu-access');
+        Route::get('/menu-access/add', 'add')->name('menambah-menu-access');
+        Route::post('/menu-access/add', 'create')->name('tambah-menu-access');
+        Route::get('/menu-access/edit/{id}', 'edit')->name('edit-menu-access');
+        Route::post('/menu-access/update/{id}', 'update')->name('update-menu-access');
+        Route::get('/menu-access/hapus/{id}', 'destroy')->name('hapus-menu-access');
     });
 
     /* Produksi */

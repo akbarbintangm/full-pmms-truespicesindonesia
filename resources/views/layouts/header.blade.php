@@ -97,7 +97,7 @@
                             </div>
                             <div class="dropdown-inner">
                                 <ul class="link-list">
-                                    <li><a href="{{ route('profil') }}"><em
+                                    <li><a href="{{ route('view-profile') }}"><em
                                                 class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
                                     {{-- <li><a href="html/user-profile-setting.html"><em
                                                 class="icon ni ni-setting-alt"></em><span>Account Setting</span></a>

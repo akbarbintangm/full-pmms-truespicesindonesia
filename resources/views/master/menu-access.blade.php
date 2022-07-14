@@ -136,13 +136,9 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat User Role</span>
-                                                        </button>
+                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah User Role</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-
                                                         <div class="drodown">
                                                             <a href="#"
                                                                 class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
@@ -171,6 +167,41 @@
                                 </div>{{-- .nk-block-between --}}
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
+                                @error('email')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
@@ -183,13 +214,12 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalUser }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -210,15 +240,16 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        @foreach ($allMenuAccess as $allMenuAccess)
                                                         <tr>
-                                                            <td>001</td>
+                                                            <td>{{ $allMenuAccess->id }}</td>
                                                             <td>
-                                                                Supervisor
+                                                                {{ $allMenuAccess->role }}
                                                             </td>
                                                             <td>
                                                                 <div class="card card-bordered">
-
-                                                                    <ul class="link-list-opt">
+                                                                    {{ $allMenuAccess->role }}
+                                                                    {{-- <ul class="link-list-opt">
                                                                         <li><a href="#"><em
                                                                                     class="icon ni ni-setting"></em><span>Kedatangan
                                                                                     Bahan Baku</span></a></li>
@@ -228,14 +259,14 @@
                                                                         <li><a href="#"><em
                                                                                     class="icon ni ni-activity-alt"></em><span>Cracking</span></a>
                                                                         </li>
-                                                                    </ul>
+                                                                    </ul> --}}
                                                                 </div>
                                                             </td>
                                                             <td>
-                                                                Elfath <br>
+                                                                {{ $allMenuAccess->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                    class="d-none d-md-inline">{{ $allMenuAccess->created_at }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -247,14 +278,14 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a onClick="edit({{ $allMenuAccess->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allMenuAccess->id }}">
+                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                    </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a href="#" class="justify">
+                                                                                    <a onClick="window.location.href='{{ route('hapus-menu-access', ['id' => $allMenuAccess->id]) }}';"
+                                                                                        style="cursor: pointer;"
+                                                                                        class="justify">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
@@ -265,6 +296,7 @@
                                                                 </li>
                                                             </td>
                                                         </tr>
+                                                        @endforeach
                                                         {{-- <tr>
                                                             <td>X.CLFRD0002</td>
                                                             <td>{{ date('l, d F Y - g:i A') }}</td>
@@ -299,7 +331,7 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" tabindex="-1" id="modal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -309,35 +341,7 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Nama User Role</label>
-                            <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: Kadek">
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label class="form-label" for="default-07">Menu Akses</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on" multiple>
-                                    <option value="option_select0" disabled>- Pilih Menu -</option>
-                                    <optgroup>Incoming</optgroup>
-                                    <option value="option_select1">Kedatangan Bahan Baku</option>
-                                    <optgroup>Produksi</optgroup>
-                                    <option value="option_select2">Transfer Produksi</option>
-                                    <option value="option_select2">Cracking</option>
-                                </select>
-                            </div>
-                        </div>
-
-
-
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
+                    <div id="page"></div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -363,7 +367,22 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
-
         });
+        /* Add Show Data */
+        function add() {
+            $.get("{{ route('menambah-menu-access')}}", {}, function(data, status) {
+                $("#modal-title").html('Tambah Menu Akses');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
+        /* Edit Show Data */
+        function edit(id) {
+            $.get("{{ url('menu-access/edit')}}/" + id, {}, function(data, status) {
+                $("#modal-title").html('Edit Menu Akses');
+                $("#page").html(data);
+                $("#modal").modal('show');
+            });
+        }
     </script>
 @endsection
