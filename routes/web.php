@@ -106,6 +106,7 @@ Route::middleware(['auth'])->group(function () {
 
         /* User Profile */
         Route::get('/view-profile', 'view_profile')->name('view-profile');
+        Route::get('/account-activity', 'account_activity')->name('account-activity');
     });
 
     /* Menu Akses */

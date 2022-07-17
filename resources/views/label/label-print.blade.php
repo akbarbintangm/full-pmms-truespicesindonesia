@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Label Print
+    Incoming Goods
 @endsection
 
 @section('body')
@@ -102,7 +102,7 @@
                             <div class="nk-block-head nk-block-head-sm">
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
-                                        <h3 class="nk-block-title page-title">Data Label Print</h3>
+                                        <h3 class="nk-block-title page-title">Data Kedatangan Bahan Baku</h3>
                                         <div class="nk-block-des text-soft">
                                             {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
@@ -149,7 +149,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Total Label Print</h6>
+                                                            <h6 class="title">Total Kedatangan</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
@@ -252,7 +252,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Cetak Label</h5>
+                <h5 class="modal-title">Buat Label</h5>
                 <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                     <em class="icon ni ni-cross"></em>
                 </a>
