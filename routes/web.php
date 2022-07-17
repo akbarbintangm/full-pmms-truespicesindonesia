@@ -40,7 +40,7 @@ Route::get('/reset', function () {
 /* Route::get('/pw', function () {
     $pw = Hash::make('developer');
     return $pw;
-}); */
+}); */ 
 
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {

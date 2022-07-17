@@ -24,8 +24,8 @@
         <h4 class="text-center pt-3">Nutmeg In Shell AT</h4>
         <hr>
         <p class="h6"><b>Lot Number :</b> X.NMSAT.FRD.008/0100</p>
-        <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeHTML('0130100089010029032201', 'CODABAR', 1.5, 70) !!}</div>
-        <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">0130100089010029032201</h6>
+        <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG('8998866202626', 'CODABAR', 1.5, 70) !!}</div>
+        <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">8 998866 202626 </h6>
     </div>
     <script>
         function printPromot() {
