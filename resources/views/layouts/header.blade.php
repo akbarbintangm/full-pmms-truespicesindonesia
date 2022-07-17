@@ -102,8 +102,8 @@
                                     {{-- <li><a href="html/user-profile-setting.html"><em
                                                 class="icon ni ni-setting-alt"></em><span>Account Setting</span></a>
                                     </li> --}}
-                                    <li><a href="{{ route('log_aktivitas') }}"><em
-                                                class="icon ni ni-activity-alt"></em><span>Log Activity</span></a>
+                                    <li><a href="{{ route('account-activity') }}"><em
+                                                class="icon ni ni-activity-alt"></em><span>Account Activity</span></a>
                                     </li>
                                     {{-- <li><a class="dark-switch" style="cursor: pointer;"><em
                                                 class="icon ni ni-moon"></em><span>Dark

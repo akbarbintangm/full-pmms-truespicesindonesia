@@ -89,10 +89,8 @@
                             <ul class="link-list">
                                 <li><a href="{{ route('view-profile') }}"><em
                                             class="icon ni ni-user-alt"></em><span>View Profile</span></a></li>
-                                {{-- <li><a href="html/user-profile-setting.html"><em
-                                            class="icon ni ni-setting-alt"></em><span>Account Setting</span></a></li> --}}
-                                <li><a href="{{ route('log_aktivitas') }}"><em
-                                            class="icon ni ni-activity-alt"></em><span>Log Activity</span></a></li>
+                                <li><a href="{{ route('account-activity') }}"><em
+                                            class="icon ni ni-activity-alt"></em><span>Account Activity</span></a></li>
                             </ul>
                         </div>
                         <div class="dropdown-inner">

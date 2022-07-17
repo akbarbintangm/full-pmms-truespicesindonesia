@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    User
+    Profile
 @endsection
 
 @section('body')
@@ -193,7 +193,7 @@
                                                         <li><a class="active" href="{{ route('view-profile') }}"><em
                                                                     class="icon ni ni-user-fill-c"></em><span>Personal
                                                                     Infomation</span></a></li>
-                                                        <li><a href="html/user-profile-activity.html"><em
+                                                        <li><a href="{{ route('account-activity') }}"><em
                                                                     class="icon ni ni-activity-round-fill"></em><span>Account
                                                                     Activity</span></a></li>
                                                     </ul>

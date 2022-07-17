@@ -281,4 +281,9 @@ class UserController extends Controller
     public function view_profile() {
         return view('master/profile');
     }
+
+    public function account_activity()
+    {
+        return view('master/account-activity');
+    }
 }
