@@ -130,13 +130,12 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal"
+                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 Supplier</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-
                                                         <div class="drodown">
                                                             <a href="#"
                                                                 class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
@@ -244,7 +243,7 @@
                                                             <td>{{ $allSuppliers->kode_supplier }}</td>
                                                             <td>{{ $allSuppliers->nama_supplier }}</td>
                                                             <td>
-                                                                {{ $allSuppliers->nama_supplier }} <br>
+                                                                {{ $allSuppliers->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
                                                                     class="d-none d-md-inline">{{ $allSuppliers->created_at }}</span>
@@ -258,14 +257,16 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a onClick="edit({{ $allSuppliers->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allSuppliers->id }}">
+                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    data-id="{{ $allSuppliers->id }}"
+                                                                                    data-kode-supplier="{{ $allSuppliers->kode_supplier }}"
+                                                                                    data-nama-supplier="{{ $allSuppliers->nama_supplier }}"
+                                                                                    >
                                                                                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a onClick="window.location.href='{{ route('hapus-supplier', ['id' => $allSuppliers->id]) }}';"
-                                                                                        style="cursor: pointer;"
-                                                                                        class="justify">
+                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" class="justify" style="cursor:pointer;" data-id="{{ $allSuppliers->id }}">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
@@ -294,7 +295,6 @@
                                         {{-- </div> --}}
                                         <!-- nk-block -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -304,24 +304,121 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal">
+    <div class="modal fade" tabindex="-1" id="modalAdd">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">...</h5>
+                    <h5 class="modal-title">Tambah Supplier</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
-                    <div id="page"></div>
+                    <form id="formAdd" action="{{ route('tambah-supplier') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group row">
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">No. Supplier</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" id="inPO" value="{{-- {{ $lastID->no_kode_supplier+1 }} --}}"
+                                        disabled>
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">Kode Supplier</label>
+                                <div class="form-control-wrap ">
+                                    <input name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama Supplier</label>
+                            <div class="form-control-wrap ">
+                                <input name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- <div class="modal fade" tabindex="-1" id="modalEdit">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Supplier</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group row">
+                            <div class="col-xl-6">
+                                <label class="form-label" for="default-06">No. Supplier</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required id="inPO" value="@if($lastID->id != NULL) {{ $lastID->id + 1 }} @else {{ __('1') }} @endif"
+                                        disabled>
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <label class="form-label" for="default-06">Kode Supplier</label>
+                                <div class="form-control-wrap ">
+                                    <input id="kode_supplier_update" name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama Supplier</label>
+                            <div class="form-control-wrap ">
+                                <input id="nama_supplier_update" name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div> --}}
+
+    <div class="modal fade" tabindex="-1" id="modalDelete">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Hapus Supplier</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <label>Apakah Anda ingin menghapus data ini?</label>
+                    <div class="form-group text-right mt-3">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -336,8 +433,17 @@
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
+        $(document).ready(function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        });
+    </script>
+    <script>
         $(document).ready(function() {
-            $('#bbSelect').change(function() {
+            $('#role_user').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
             $('#supSelect').change(function() {
@@ -347,21 +453,38 @@
                 $('#valPO').html($('#inPO').val());
             });
         });
-        /* Add Show Data */
-        function add() {
-            $.get("{{ route('menambah-supplier')}}", {}, function(data, status) {
-                $("#modal-title").html('Tambah Supplier');
-                $("#page").html(data);
-                $("#modal").modal('show');
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#editData').on('click', function() {
+                $('#formAdd').trigger("reset");
+                $('#formEdit').trigger("reset");
+
+                var id = $('#editData').data('id');
+                var nama_supplier = $('#editData').data('nama-supplier');
+                var kode_supplier = $('#editData').data('kode-supplier');
+
+                $('#infoPO').val(id);
+                $('#nama_supplier_update').val(nama_supplier);
+                $('#kode_supplier_update').val(kode_supplier);
+
+                var url = '{{ route('update-supplier', ':id') }}';
+                url = url.replace(':id', id);
+                $('#formEdit').attr('action',url);
             });
-        }
-        /* Edit Show Data */
-        function edit(id) {
-            $.get("{{ url('supplier/edit')}}/" + id, {}, function(data, status) {
-                $("#modal-title").html('Edit Supplier');
-                $("#page").html(data);
-                $("#modal").modal('show');
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#deleteData').on('click', function() {
+                var id = $('#deleteData').data('id');
+                var url = '{{ route('hapus-supplier', ':id') }}';
+                url = url.replace(':id', id);
+                /* $('#formDelete').attr('action',url); */
+                $('#deleteButton').on('click', function() {
+                    location.href = url;
+                });
             });
-        }
+        });
     </script>
 @endsection

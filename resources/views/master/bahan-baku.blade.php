@@ -132,7 +132,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal"
+                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 Bahan Baku</span></button>
@@ -214,7 +214,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">{{ $countTotalBahanBaku }}</div>
+                                                            <div class="amount">{{ $countTotalRawMaterial }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -241,16 +241,16 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($allBahanBaku as $allBahanBaku)
+                                                        @foreach ($allRawMaterials as $allRawMaterials)
                                                         <tr>
-                                                            <td>{{ $allBahanBaku->id }}</td>
-                                                            <td>{{ $allBahanBaku->kode_bahan_baku }}</td>
-                                                            <td>{{ $allBahanBaku->nama_bahan_baku }}</td>
+                                                            <td>{{ $allRawMaterials->id }}</td>
+                                                            <td>{{ $allRawMaterials->kode_bahan_baku }}</td>
+                                                            <td>{{ $allRawMaterials->nama_bahan_baku }}</td>
                                                             <td>
-                                                                {{ $allBahanBaku->created_by }} <br>
+                                                                {{ $allRawMaterials->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ $allBahanBaku->created_at }}</span>
+                                                                    class="d-none d-md-inline">{{ $allRawMaterials->created_at }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -262,16 +262,18 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a onClick="edit({{ $allBahanBaku->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allBahanBaku->id }}">
+                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    data-id="{{ $allRawMaterials->id }}"
+                                                                                    data-kode-bahan-baku="{{ $allRawMaterials->kode_bahan_baku }}"
+                                                                                    data-no-bahan-baku="{{ $allRawMaterials->no_kode_bahan_baku }}"
+                                                                                    data-nama-bahan-baku="{{ $allRawMaterials->nama_bahan_baku }}"
+                                                                                    >
                                                                                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a onClick="window.location.href='{{ route('hapus-bahan-baku', ['id' => $allBahanBaku->id]) }}';"
-                                                                                        style="cursor: pointer;"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="justify" data-id="{{ $allRawMaterials->id }}">
+                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
                                                                             </ul>
@@ -315,17 +317,119 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal">
+    <div class="modal fade" tabindex="-1" id="modalAdd">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">...</h5>
+                    <h5 class="modal-title">Tambah Bahan Baku</h5>
                     <a class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
-                    <div id="page"><div>
+                    <form id="formAdd" action="{{ route('tambah-bahan-baku') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group row">
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">No. Bahan Baku</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required id="inPO" value="{{-- {{ $lastID->id+1}} --}}"
+                                        disabled>
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">Kode Bahan Baku</label>
+                                <div class="form-control-wrap ">
+                                    <input name="kode_bahan_baku" type="text" class="form-control" required placeholder="Cth: CL">
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama Bahan Baku</label>
+                            <div class="form-control-wrap ">
+                                <input name="nama_bahan_baku" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" tabindex="-1" id="modalEdit">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Bahan Baku</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group row">
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">No. Bahan Baku</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required id="inPO" value="{{-- {{ $lastID->id+1}} --}}"
+                                        disabled>
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">Kode Bahan Baku</label>
+                                <div class="form-control-wrap ">
+                                    <input id="kode_bahan_baku_update" name="kode_bahan_baku" type="text" class="form-control" required placeholder="Cth: CL">
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama Bahan Baku</label>
+                            <div class="form-control-wrap ">
+                                <input id="nama_bahan_baku_update" name="nama_bahan_baku" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" tabindex="-1" id="modalDelete">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Hapus Bahan Baku</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <label>Apakah Anda ingin menghapus data ini?</label>
+                    <div class="form-group text-right mt-3">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -351,21 +455,38 @@
                 $('#valPO').html($('#inPO').val());
             });
         });
-        /* Add Show Data */
-        function add() {
-            $.get("{{ route('menambah-bahan-baku')}}", {}, function(data, status) {
-                $("#modal-title").html('Tambah Bahan Baku');
-                $("#page").html(data);
-                $("#modal").modal('show');
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#editData').on('click', function() {
+                $('#formAdd').trigger("reset");
+                $('#formEdit').trigger("reset");
+
+                var id = $('#editData').data('id');
+                var nama_bahan_baku = $('#editData').data('nama-bahan-baku');
+                var kode_bahan_baku = $('#editData').data('kode-bahan-baku');
+
+                $('#infoPO').val(id);
+                $('#nama_bahan_baku_update').val(nama_bahan_baku);
+                $('#kode_bahan_baku_update').val(kode_bahan_baku);
+
+                var url = '{{ route('update-bahan-baku', ':id') }}';
+                url = url.replace(':id', id);
+                $('#formEdit').attr('action',url);
             });
-        }
-        /* Edit Show Data */
-        function edit(id) {
-            $.get("{{ url('bahan-baku/edit')}}/" + id, {}, function(data, status) {
-                $("#modal-title").html('Edit Bahan Baku');
-                $("#page").html(data);
-                $("#modal").modal('show');
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#deleteData').on('click', function() {
+                var id = $('#deleteData').data('id');
+                var url = '{{ route('hapus-bahan-baku', ':id') }}';
+                url = url.replace(':id', id);
+                /* $('#formDelete').attr('action',url); */
+                $('#deleteButton').on('click', function() {
+                    location.href = url;
+                });
             });
-        }
+        });
     </script>
 @endsection

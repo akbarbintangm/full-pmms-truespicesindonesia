@@ -23,9 +23,12 @@
     <div class="card col-xl-4 mx-auto p-3 text-center" style="border-radius: 20px">
         <h4 class="text-center pt-3">Nutmeg In Shell AT</h4>
         <hr>
-        <p class="h6"><b>Lot Number :</b> X.NMSAT.FRD.008/0100</p>
-        <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG('8998866202626', 'CODABAR', 1.5, 70) !!}</div>
-        <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">8 998866 202626 </h6>
+        <p class="h6"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</p>
+        @php
+            $barcode = $printDetailLabel->label_detail_barcode;
+        @endphp
+        <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 1.5, 70) !!}</div>
+        <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">{{ $printDetailLabel->label_detail_barcode }}</h6>
     </div>
     <script>
         function printPromot() {

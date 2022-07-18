@@ -252,21 +252,21 @@
                                                 <div class="card card-bordered">
                                                     <div
                                                         class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.001
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataLabel->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">CL - Cloves</h5>
+                                                                <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} - {{ $dataLabel->nama_bahan_baku }}</h5>
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }} - {{ $dataLabel->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung : 3 Bag</h5>
-                                                                <p class="card-text">Total Berat Estimasi : 5.000 Kg
+                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
+                                                                <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
                                                                 </p>
-                                                                <p class="card-text">Total Berat Aktual : 4.800 Kg
+                                                                <p class="card-text">Total Berat Aktual : 0 Kg
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -299,8 +299,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>Elfath<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }} <br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ $dataLabel->created_at }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -315,7 +315,6 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
-
                                                         <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
@@ -342,6 +341,7 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody>
+                                                            @foreach ($dataDetailLabel as $dataDetailLabel)
                                                             <tr>
                                                                 {{-- <td style="width: 5px;">
                                                                     <div
@@ -352,19 +352,19 @@
                                                                             for="check1"></label>
                                                                     </div>
                                                                 </td> --}}
-                                                                <td>001</td>
+                                                                <td>{{ $dataDetailLabel->no_bagian }}</td>
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
                                                                             name="berat_bruto"
-                                                                            placeholder="Berat Bruto (Kg)">
+                                                                            placeholder="Berat Bruto (Kg)" value="{{ $dataDetailLabel->berat_bruto }}">
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
                                                                         <input type="text" class="form-control"
                                                                             name="berat_sak" placeholder="0" id="valSak"
-                                                                            disabled>
+                                                                            disabled value="{{ $dataDetailLabel->berat_sak }}">
                                                                     </div>
                                                                 </td>
                                                                 <td>
@@ -372,13 +372,12 @@
                                                                         <input type="text" class="form-control"
                                                                             name="berat_netto"
                                                                             jAutoCalc="{berat_bruto} * {berat_sak}"
-                                                                            placeholder="0" disabled>
+                                                                            placeholder="0" disabled value="{{ $dataDetailLabel->berat_netto }}">
                                                                     </div>
                                                                 </td>
                                                                 <td>
-                                                                    <a href="{{ route('print-label') }}" target="_blank"
-                                                                        class="btn btn-primary mb-3 text-right"><em
-                                                                            class="icon ni ni-printer-fill"></em>
+                                                                    <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
+                                                                        onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
                                                                     </a>
                                                                 </td>
                                                                 <td>
@@ -387,15 +386,14 @@
                                                                             class="icon ni ni-cross"></em>
                                                                     </a>
                                                                 </td>
-
                                                             </tr>
+                                                            @endforeach
                                                         </tbody>
                                                     </table>
                                                 </form>
                                             </div>
                                         </div><!-- .card-preview -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -534,6 +532,16 @@
 @endsection
 
 @section('script')
+    <script>
+        var popupWindow = null;
+        function centeredPopup(url,winName,w,h,scroll){
+        LeftPosition = (screen.width) ? (screen.width-w)/2 : 0;
+        TopPosition = (screen.height) ? (screen.height-h)/2 : 0;
+        settings =
+        'height='+h+',width='+w+',top='+TopPosition+',left='+LeftPosition+',scrollbars='+scroll+',resizable'
+        popupWindow = window.open(url,winName,settings)
+        }
+    </script>
     <script>
         $('.dropify').dropify();
     </script>

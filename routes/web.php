@@ -5,12 +5,14 @@ use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductionController;
+use App\Http\Controllers\CrackingController;
+use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\LabelController;
-use App\Http\Controllers\BahanBakuController;
+use App\Http\Controllers\LabelDetailController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
-use App\Http\Controllers\ProduksiController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\WebsiteController;
 
@@ -40,7 +42,7 @@ Route::get('/reset', function () {
 /* Route::get('/pw', function () {
     $pw = Hash::make('developer');
     return $pw;
-}); */ 
+}); */
 
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
@@ -66,17 +68,23 @@ Route::middleware(['auth'])->group(function () {
     /* Label Print */
     Route::controller(LabelController::class)->group(function () {
         Route::get('/label-print', 'index')->name('label-print');
-        Route::get('/label-print/detail-label-print', 'detail')->name('detail-label-print');
-        Route::get('/label-print/detail-label-print/print-label', 'print_label')->name('print-label');
+        Route::post('/label-print', 'create')->name('tambah-label-print');
+        /* Route::get('/label-print/edit/{id}', 'edit')->name('edit-label-print'); */
+        Route::post('/label-print/update/{id}', 'update')->name('update-label-print');
+        Route::get('/label-print/hapus/{id}', 'destroy')->name('hapus-label-print');
+
+        Route::get('/label-print/detail-label-print/{id}', 'detail')->name('detail-label-print');
+
+        Route::get('/label-print/detail-label-print/{id}/print-label/{sid}', 'print_label')->name('print-label');
+
     });
 
 
     /* Bahan Baku */
-    Route::controller(BahanBakuController::class)->group(function () {
+    Route::controller(RawMaterialController::class)->group(function () {
         Route::get('/bahan-baku', 'index')->name('bahan-baku');
-        Route::get('/bahan-baku/add', 'add')->name('menambah-bahan-baku');
         Route::post('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
-        Route::get('/bahan-baku/edit/{id}', 'edit')->name('edit-bahan-baku');
+        /* Route::get('/bahan-baku/edit/{id}', 'edit')->name('edit-bahan-baku'); */
         Route::post('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
         Route::get('/bahan-baku/hapus/{id}', 'destroy')->name('hapus-bahan-baku');
     });
@@ -84,9 +92,8 @@ Route::middleware(['auth'])->group(function () {
     /* Supplier */
     Route::controller(SupplierController::class)->group(function () {
         Route::get('/supplier', 'index')->name('supplier');
-        Route::get('/supplier/add', 'add')->name('menambah-supplier');
         Route::post('/supplier/add', 'create')->name('tambah-supplier');
-        Route::get('/supplier/edit/{id}', 'edit')->name('edit-supplier');
+        /* Route::get('/supplier/edit/{id}', 'edit')->name('edit-supplier'); */
         Route::post('/supplier/update/{id}', 'update')->name('update-supplier');
         Route::get('/supplier/hapus/{id}', 'destroy')->name('hapus-supplier');
     });
@@ -95,9 +102,8 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(UserController::class)->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
-        Route::get('/user/add', 'add')->name('menambah-user');
         Route::post('/user/add', 'create')->name('tambah-user');
-        Route::get('/user/edit/{id}', 'edit')->name('edit-user');
+        /* Route::get('/user/edit/{id}', 'edit')->name('edit-user'); */
         Route::post('/user/update/{id}', 'update')->name('update-user');
         Route::get('/user/hapus/{id}', 'destroy')->name('hapus-user');
 
@@ -112,15 +118,14 @@ Route::middleware(['auth'])->group(function () {
     /* Menu Akses */
     Route::controller(MenuAccessController::class)->group(function () {
         Route::get('/menu-access', 'index')->name('menu-access');
-        Route::get('/menu-access/add', 'add')->name('menambah-menu-access');
         Route::post('/menu-access/add', 'create')->name('tambah-menu-access');
-        Route::get('/menu-access/edit/{id}', 'edit')->name('edit-menu-access');
+        /* Route::get('/menu-access/edit/{id}', 'edit')->name('edit-menu-access'); */
         Route::post('/menu-access/update/{id}', 'update')->name('update-menu-access');
         Route::get('/menu-access/hapus/{id}', 'destroy')->name('hapus-menu-access');
     });
 
     /* Produksi */
-    Route::controller(ProduksiController::class)->group(function () {
+    Route::controller(ProductionController::class)->group(function () {
         Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
         Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
         Route::get('/harian-produksi', 'day_production')->name('harian-produksi');

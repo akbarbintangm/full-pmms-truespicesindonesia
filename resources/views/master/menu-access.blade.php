@@ -136,7 +136,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button onClick="add()" type="button" data-toggle="modal" data-target="#modal" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah User Role</span></button>
+                                                        <button type="button" data-toggle="modal" data-target="#modalAdd" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah User Role</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
@@ -278,14 +278,18 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a onClick="edit({{ $allMenuAccess->id }})" data-toggle="modal" data-target="#modal" class="justify" style="cursor:pointer;" data-id="{{ $allMenuAccess->id }}">
+                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    data-id="{{ $allMenuAccess->id }}"
+                                                                                    data-role="{{ $allMenuAccess->role }}"
+                                                                                    data-list-menu="{{ $allMenuAccess->list_menu }}"
+                                                                                    data-status="{{ $allMenuAccess->status }}"
+                                                                                    >
                                                                                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a onClick="window.location.href='{{ route('hapus-menu-access', ['id' => $allMenuAccess->id]) }}';"
-                                                                                        style="cursor: pointer;"
-                                                                                        class="justify">
+                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" class="justify" style="cursor:pointer;"
+                                                                                    data-id="{{ $allMenuAccess->id }}">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
@@ -314,7 +318,6 @@
                                         {{-- </div> --}}
                                         <!-- nk-block -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -324,14 +327,13 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal">
+    <div class="modal fade" tabindex="-1" id="modalAdd">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -341,7 +343,97 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <div id="page"></div>
+                    <form id="formAdd" action="{{ route('tambah-menu-access') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama User Role</label>
+                            <div class="form-control-wrap ">
+                                <input id="role" name="role" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-07">Menu Akses</label>
+                            <div class="form-control-wrap">
+                                <select id="list_menu" name="list_menu" class="form-select form-control form-control-lg" data-search="on" multiple>
+                                    <option value="option_select0" disabled>- Pilih Menu -</option>
+                                    <optgroup>Incoming</optgroup>
+                                    <option value="option_select1">Kedatangan Bahan Baku</option>
+                                    <optgroup>Produksi</optgroup>
+                                    <option value="option_select2">Transfer Produksi</option>
+                                    <option value="option_select2">Cracking</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" tabindex="-1" id="modalEdit">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit User Role</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label class="form-label" for="default-06">Nama User Role</label>
+                            <div class="form-control-wrap ">
+                                <input id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="default-07">Menu Akses</label>
+                            <div class="form-control-wrap">
+                                <select id="list_menu_update" name="list_menu" class="form-select form-control form-control-lg" data-search="on" multiple>
+                                    <option value="option_select0" disabled>- Pilih Menu -</option>
+                                    <optgroup>Incoming</optgroup>
+                                    <option value="option_select1">Kedatangan Bahan Baku</option>
+                                    <optgroup>Produksi</optgroup>
+                                    <option value="option_select2">Transfer Produksi</option>
+                                    <option value="option_select2">Cracking</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" tabindex="-1" id="modalDelete">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Hapus Bahan Baku</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <label>Apakah Anda ingin menghapus data ini?</label>
+                    <div class="form-group text-right mt-3">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -356,8 +448,16 @@
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
+        $(document).ready(function () {
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+        });
+    </script>
+    <script>
         $(document).ready(function() {
-
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -368,21 +468,38 @@
                 $('#valPO').html($('#inPO').val());
             });
         });
-        /* Add Show Data */
-        function add() {
-            $.get("{{ route('menambah-menu-access')}}", {}, function(data, status) {
-                $("#modal-title").html('Tambah Menu Akses');
-                $("#page").html(data);
-                $("#modal").modal('show');
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#editData').on('click', function() {
+                $('#formAdd').trigger("reset");
+                $('#formEdit').trigger("reset");
+
+                var id = $('#editData').data('id');
+                var role = $('#editData').data('role');
+                var list_menu = $('#editData').data('list-menu');
+
+                $('#infoPO').val(id);
+                $('#role_update').val(role);
+                $('#list_menu_update').val(list_menu);
+
+                var url = '{{ route('update-menu-access', ':id') }}';
+                url = url.replace(':id', id);
+                $('#formEdit').attr('action',url);
             });
-        }
-        /* Edit Show Data */
-        function edit(id) {
-            $.get("{{ url('menu-access/edit')}}/" + id, {}, function(data, status) {
-                $("#modal-title").html('Edit Menu Akses');
-                $("#page").html(data);
-                $("#modal").modal('show');
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#deleteData').on('click', function() {
+                var id = $('#deleteData').data('id');
+                var url = '{{ route('hapus-menu-access', ':id') }}';
+                url = url.replace(':id', id);
+                /* $('#formDelete').attr('action',url); */
+                $('#deleteButton').on('click', function() {
+                    location.href = url;
+                });
             });
-        }
+        });
     </script>
 @endsection

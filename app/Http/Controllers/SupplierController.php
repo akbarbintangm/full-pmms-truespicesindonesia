@@ -19,21 +19,13 @@ class SupplierController extends Controller
     public function index()
     {
         $countTotalSupplier = DB::table('suppliers')->count();
-        $lastID = DB::table('suppliers')->orderBy('id','DESC')->first();
+        //$lastID = DB::table('suppliers')->pluck('no_kode_supplier')->first();
         $allSuppliers = DB::table('suppliers')->get();
         return view('master/supplier', compact(
             'countTotalSupplier',
-            'lastID',
+            /* 'lastID', */
             'allSuppliers'
         ));
-    }
-
-    public function add()
-    {
-        $lastID = DB::table('suppliers')->orderBy('id','DESC')->first();
-        return view('master.supplier.create')->with([
-            'lastID' => $lastID
-        ]);
     }
 
     public function create(Request $request)
@@ -41,11 +33,11 @@ class SupplierController extends Controller
         /* Validate */
         $validated = $request->validate([
             'nama_supplier' => 'required|max:255',
-            'kode_supplier' => 'required|max:255',
+            'kode_supplier' => 'required|max:255'
             /* 'no_kode_supplier' => 'required|max:255', */
         ],[
             'nama_supplier' => 'The Field is required',
-            'kode_supplier' => 'The Field is required',
+            'kode_supplier' => 'The Field is required'
             /* 'no_kode_supplier' => 'The Field is required', */
         ]);
 

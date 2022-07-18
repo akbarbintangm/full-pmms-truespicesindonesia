@@ -130,7 +130,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Buat Label</span>
                                                         </button>
@@ -154,7 +154,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalLabel }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -180,14 +180,15 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                        @foreach ($allLabels as $allLabels)
                                                         <tr>
-                                                            <td>X.CL.FRD.0001</td>
-                                                            <td>10 Kg</td>
+                                                            <td>{{ $allLabels->label }}</td>
+                                                            <td>{{ $allLabels->berat_estimasi }} Kg</td>
                                                             <td>
-                                                                Elfath <br>
+                                                                {{ $allLabels->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                    class="d-none d-md-inline">{{ $allLabels->created_at }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -199,22 +200,24 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="{{ route('detail-label-print') }}"
-                                                                                        class="justify"><span><em
-                                                                                                class="icon ni ni-eye mr-2"></em>View
-                                                                                            Detail</span></a>
+                                                                                    <a href="{{ route('detail-label-print', ['id' => $allLabels->id]) }}" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    data-id="{{ $allLabels->id }}"
+                                                                                    data-label="{{ $allLabels->label }}"
+                                                                                    data-label-barcode="{{ $allLabels->label_barcode }}"
+                                                                                    data-berat-estimasi="{{ $allLabels->berat_estimasi }}"
+                                                                                    data-no-po="{{ $allLabels->no_po }}"
+                                                                                    data-bahan-baku="{{ $allLabels->id_bahan_baku }}"
+                                                                                    data-supplier="{{ $allLabels->id_supplier }}"
+                                                                                    >
+                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                    </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="justify" data-id="{{ $allLabels->id }}">
+                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
                                                                             </ul>
@@ -223,7 +226,7 @@
                                                                 </li>
                                                             </td>
                                                         </tr>
-
+                                                        @endforeach
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -248,96 +251,212 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Buat Label</h5>
-                <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                    <em class="icon ni ni-cross"></em>
-                </a>
-            </div>
-            <div class="modal-body">
-                <form action="#" class="form-validate is-alter">
-
-                    <div class="form-group row">
-                        <div class="col-xl-6 col-sm-6">
-                            <label class="form-label" for="email-address">Bahan Baku</label>
-                            <div class="form-control-wrap">
-                                <div class="form-control-select">
-
-                                    <select class="form-control js-select2" id="bbSelect" data-search="on">
-                                        <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                        <option value="CL">CL - Cloves</option>
-                                        <option value="NMAB">NMAB - Nutmeg ABCD</option>
-                                        <option value="MCF">MCF - Mace Whole FAQ</option>
-                                        <option value="CHI">CHI - Chilli</option>
-                                        <option value="KYT">KYT - Kunyit</option>
-                                    </select>
+    <div class="modal fade" tabindex="-1" id="modalAdd">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Buat Label</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form id="formAdd" action="{{ route('tambah-label-print') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group row">
+                            <div class="col-xl-6 col-sm-6">
+                                <label class="form-label" for="email-address">Bahan Baku</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-control-select">
+                                        <select name="bahan_baku" class="form-control js-select2" id="bbSelect" data-search="on">
+                                            <option value="default_option" disabled>- Pilih Bahan Baku -</option>
+                                            {{-- <option value="CL">CL - Cloves</option>
+                                            <option value="NMAB">NMAB - Nutmeg ABCD</option>
+                                            <option value="MCF">MCF - Mace Whole FAQ</option>
+                                            <option value="CHI">CHI - Chilli</option>
+                                            <option value="KYT">KYT - Kunyit</option> --}}
+                                            @foreach ($listRawMaterial as $listRawMaterial)
+                                                <option value="{{ $listRawMaterial->kode_bahan_baku }}">
+                                                    {{ $listRawMaterial->nama_bahan_baku }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-
-                        </div>
-                        <div class="col-xl-6 col-sm-6">
-                            <label class="form-label">Supplier</label>
-                            <div class="form-control-wrap">
-                                <div class="form-control-select">
-
-                                    <select class="form-control" data-search="on" id="supSelect">
-                                        <option value="default_option" disabled>- Pilih Supplier -</option>
-                                        <option value="KDK">KDK - Kadek</option>
-                                        <option value="FRD">FRD - Ferdy</option>
-                                        <option value="ANT">ANT - Anton</option>
-                                        <option value="STV">STV - Steven</option>
-                                        <option value="CRS">CRS - Christian</option>
-                                    </select>
+                            <div class="col-xl-6 col-sm-6">
+                                <label class="form-label">Supplier</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-control-select">
+                                        <select name="supplier" class="form-control" data-search="on" id="supSelect">
+                                            <option value="default_option" disabled>- Pilih Supplier -</option>
+                                            {{-- <option value="KDK">KDK - Kadek</option>
+                                            <option value="FRD">FRD - Ferdy</option>
+                                            <option value="ANT">ANT - Anton</option>
+                                            <option value="STV">STV - Steven</option>
+                                            <option value="CRS">CRS - Christian</option> --}}
+                                            @foreach ($listSupplier as $listSupplier)
+                                                <option value="{{ $listSupplier->kode_supplier }}">
+                                                    {{ $listSupplier->nama_supplier }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-
                         </div>
-                    </div>
-
-                    <div class="form-group row">
-                        <div class="col-xl-6">
-                            {{-- <div class="form-group"> --}}
-                            <label class="form-label" for="default-06">No. PO</label>
-                            <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                        <div class="form-group row">
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">No. PO</label>
+                                <div class="form-control-wrap ">
+                                    <input name="no_po" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                </div>
+                                {{-- </div> --}}
                             </div>
-                            {{-- </div> --}}
-                        </div>
-                        <div class="col-xl-6">
-                            {{-- <div class="form-group"> --}}
-                            <label class="form-label" for="default-06">Berat Estimasi</label>
-                            <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">Berat Estimasi</label>
+                                <div class="form-control-wrap ">
+                                    <input name="berat_estimasi" type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                </div>
+                                {{-- </div> --}}
                             </div>
-                            {{-- </div> --}}
                         </div>
-                    </div>
-
-
-
-                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
-                                title="001 sebagai awal untuk penomoran PO"></em></span></label>
-                    <div class="card card-preview">
-                        <div class="card-inner text-center">
-                            <h4><span class="h4">X</span>.<span class="h4"
-                                    id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span
-                                    class="h4" id="valPO">0001</span></h4>
+                        <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                    title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                        <div class="card card-preview">
+                            <div class="card-inner text-center">
+                                <h4>
+                                    <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span class="h4" id="valPO">0001</span>
+                                </h4>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer bg-light">
-                <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
+    <div class="modal fade" tabindex="-1" id="modalEdit">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Label</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group row">
+                            <div class="col-xl-6 col-sm-6">
+                                <label class="form-label" for="email-address">Bahan Baku</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-control-select">
+                                        <select name="bahan_baku" class="form-control js-select2" id="bbSelect" data-search="on">
+                                            <option value="default_option" disabled>- Pilih Bahan Baku -</option>
+                                            {{-- <option value="CL">CL - Cloves</option>
+                                            <option value="NMAB">NMAB - Nutmeg ABCD</option>
+                                            <option value="MCF">MCF - Mace Whole FAQ</option>
+                                            <option value="CHI">CHI - Chilli</option>
+                                            <option value="KYT">KYT - Kunyit</option> --}}
+                                            @foreach ($listRawMaterials as $listRawMaterials)
+                                                <option value="{{ $listRawMaterials->kode_bahan_baku }}">
+                                                    {{ $listRawMaterials->nama_bahan_baku }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-6 col-sm-6">
+                                <label class="form-label">Supplier</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-control-select">
+                                        <select name="supplier" class="form-control" data-search="on" id="supSelect">
+                                            <option value="default_option" disabled>- Pilih Supplier -</option>
+                                            {{-- <option value="KDK">KDK - Kadek</option>
+                                            <option value="FRD">FRD - Ferdy</option>
+                                            <option value="ANT">ANT - Anton</option>
+                                            <option value="STV">STV - Steven</option>
+                                            <option value="CRS">CRS - Christian</option> --}}
+                                            @foreach ($listSuppliers as $listSuppliers)
+                                                <option value="{{ $listSuppliers->kode_supplier }}">
+                                                    {{ $listSuppliers->nama_supplier }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">No. PO</label>
+                                <div class="form-control-wrap">
+                                    <input name="no_po" id="no_po_update" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                            <div class="col-xl-6">
+                                {{-- <div class="form-group"> --}}
+                                <label class="form-label" for="default-06">Berat Estimasi</label>
+                                <div class="form-control-wrap ">
+                                    <input name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                </div>
+                                {{-- </div> --}}
+                            </div>
+                        </div>
+                        <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                    title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                        <div class="card card-preview">
+                            <div class="card-inner text-center">
+                                <h4>
+                                    <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span class="h4" id="valPO">0001</span>
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="modalDelete">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Hapus Label</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <label>Apakah Anda ingin menghapus data ini?</label>
+                    <div class="form-group text-right mt-3">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -346,7 +465,6 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
-
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -356,7 +474,46 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#editData').on('click', function() {
+                $('#formAdd').trigger("reset");
+                $('#formEdit').trigger("reset");
 
+                var id = $('#editData').data('id');
+                var label = $('#editData').data('label');
+                var label_barcode = $('#editData').data('label-barcode');
+                var berat_estimasi = $('#editData').data('berat_estimasi');
+                var no_po = $('#editData').data('no_po');
+                var bahan_baku = $('#editData').data('bahan-baku');
+                var supplier = $('#editData').data('supplier');
+
+                $('#infoPO_update').val(id);
+                $('#label_update').val(nama_bahan_baku);
+                $('#inPO_update').val(no_po);
+                $('#berat_estimasi_update').val(berat_estimasi);
+                $('#bahan_baku_update').val(bahan_baku);
+                $('#supplier_update').val(supplier);
+
+                var url = '{{ route('update-label-print', ':id') }}';
+                url = url.replace(':id', id);
+                $('#formEdit').attr('action',url);
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#deleteData').on('click', function() {
+                var id = $('#deleteData').data('id');
+                var url = '{{ route('hapus-label-print', ':id') }}';
+                url = url.replace(':id', id);
+                /* $('#formDelete').attr('action',url); */
+                $('#deleteButton').on('click', function() {
+                    location.href = url;
+                });
+            });
         });
     </script>
 @endsection
