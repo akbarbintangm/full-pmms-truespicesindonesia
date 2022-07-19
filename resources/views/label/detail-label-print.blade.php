@@ -257,18 +257,53 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} - {{ $dataLabel->nama_bahan_baku }}</h5>
+                                                                <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} -
+                                                                    {{ $dataLabel->nama_bahan_baku }}</h5>
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }} - {{ $dataLabel->nama_supplier }}
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }}
+                                                                    - {{ $dataLabel->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung : 0 Bag</h5>
-                                                                <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
+                                                                {{-- <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
                                                                 </p>
                                                                 <p class="card-text">Total Berat Aktual : 0 Kg
-                                                                </p>
+                                                                </p> --}}
                                                             </div>
+
+                                                            <div class="col-xxl-4 my-3">
+                                                                <div class="row g-4">
+                                                                    <div class="col-sm-6 col-xxl-12">
+                                                                        <div
+                                                                            class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                            <div class="amount text-dark">
+                                                                                {{ $dataLabel->berat_estimasi }}
+                                                                                <small
+                                                                                    class="currenct currency-usd">Kg</small>
+                                                                            </div>
+
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-arrow-down-left"></em>
+                                                                                Total Berat Estimasi</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-6 col-xxl-12">
+                                                                        <div
+                                                                            class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                            <div class="amount text-dark">12,4
+                                                                                <small
+                                                                                    class="currenct currency-usd">Kg</small>
+                                                                            </div>
+
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-arrow-up-left"></em>
+                                                                                Total Berat Aktual</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div><!-- .col -->
+
                                                         </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
@@ -277,30 +312,29 @@
                                                                 <div class="row">
                                                                     <div class="col-xl-8">
                                                                         <div class="form-control-wrap">
+                                                                            <label for=""><span class="iconify mr-1"
+                                                                                    data-icon="healthicons:weight-outline"></span>Berat
+                                                                                Sak (Kg)</label>
                                                                             <div class="form-control-select">
-                                                                                <select class="form-control"
-                                                                                    id="sakSelect">
+                                                                                <select class="form-control" id="sakSelect">
                                                                                     <option value="default_option" disabled>
                                                                                         - Berat Sak (Kg) -</option>
                                                                                     <option value="0.2">0.2 Kg</option>
                                                                                     <option value="0.5">0.5 Kg</option>
-                                                                                    <option value="1">1 Kg</option>
+                                                                                    <option value="1.0">1.0 Kg</option>
                                                                                 </select>
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    {{-- <div class="col-xl-4">
-                                                                        <div class="form-group">
-                                                                            <button type="submit"
-                                                                                class="btn btn-primary">Set</button>
-                                                                        </div>
-                                                                    </div> --}}
                                                                 </div>
                                                             </div>
                                                             <div class="col-xl-8">
-                                                                <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }} <br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ $dataLabel->created_at }}
+                                                                <p class="card-text text-right my-3">
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }}
+                                                                    <br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }}
+                                                                    WIB
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -315,6 +349,9 @@
                                             <div class="card-inner">
                                                 <form action="">
                                                     <div class="text-right">
+                                                        <a href="#" class="btn btn-primary mb-3 text-right"><em
+                                                                class="icon ni ni-printer"></em><span>Print Label</span>
+                                                        </a>
                                                         <a href="{{ route('transfer-produksi') }}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
@@ -323,7 +360,7 @@
                                                     <table class="datatable-init table">
                                                         <thead>
                                                             <tr>
-                                                                {{-- <th>
+                                                                <th>
                                                                     <div
                                                                         class="custom-control custom-control-sm custom-checkbox">
                                                                         <input type="checkbox" class="custom-control-input"
@@ -331,7 +368,7 @@
                                                                         <label class="custom-control-label"
                                                                             for="checkall"></label>
                                                                     </div>
-                                                                </th> --}}
+                                                                </th>
                                                                 <th>No. Bag</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
@@ -342,51 +379,59 @@
                                                         </thead>
                                                         <tbody>
                                                             @foreach ($dataDetailLabel as $dataDetailLabel)
-                                                            <tr>
-                                                                {{-- <td style="width: 5px;">
-                                                                    <div
-                                                                        class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input type="checkbox" class="custom-control-input"
-                                                                            id="check1">
-                                                                        <label class="custom-control-label"
-                                                                            for="check1"></label>
-                                                                    </div>
-                                                                </td> --}}
-                                                                <td>{{ $dataDetailLabel->no_bagian }}</td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            name="berat_bruto"
-                                                                            placeholder="Berat Bruto (Kg)" value="{{ $dataDetailLabel->berat_bruto }}">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            name="berat_sak" placeholder="0" id="valSak"
-                                                                            disabled value="{{ $dataDetailLabel->berat_sak }}">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            name="berat_netto"
-                                                                            jAutoCalc="{berat_bruto} * {berat_sak}"
-                                                                            placeholder="0" disabled value="{{ $dataDetailLabel->berat_netto }}">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
-                                                                        onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
-                                                                    </a>
-                                                                </td>
-                                                                <td>
-                                                                    <a href="#" target="_blank"
-                                                                        class="btn btn-danger mb-3 text-right"><em
-                                                                            class="icon ni ni-cross"></em>
-                                                                    </a>
-                                                                </td>
-                                                            </tr>
+                                                                <tr>
+                                                                    <td style="width: 5px;">
+                                                                        <div
+                                                                            class="custom-control custom-control-sm custom-checkbox">
+                                                                            <input type="checkbox"
+                                                                                class="custom-control-input" id="check1">
+                                                                            <label class="custom-control-label"
+                                                                                for="check1"></label>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>{{ $dataDetailLabel->no_bagian }}</td>
+                                                                    <td>
+                                                                        
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <input type="number"
+                                                                                    class="form-control form-control-xl form-control-outlined"
+                                                                                    id="outlined-xl" disabled placeholder="0" value="{{ $dataDetailLabel->berat_bruto }}">
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <input type="number"
+                                                                                    class="form-control form-control-xl form-control-outlined"
+                                                                                    id="valSak" disabled placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <div class="form-control-wrap">
+                                                                                <input type="number"
+                                                                                    class="form-control form-control-xl form-control-outlined"
+                                                                                    id="outlined-xl" disabled placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
+                                                                            </div>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
+                                                                            onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
+                                                                            class="btn btn-primary mb-3 text-right"><em
+                                                                                class="icon ni ni-printer-fill"></em>
+                                                                        </a>
+                                                                    </td>
+                                                                    <td>
+                                                                        <a href="#" target="_blank"
+                                                                            class="btn btn-danger mb-3 text-right"><em
+                                                                                class="icon ni ni-cross"></em>
+                                                                        </a>
+                                                                    </td>
+                                                                </tr>
                                                             @endforeach
                                                         </tbody>
                                                     </table>
@@ -424,7 +469,8 @@
                             <div class="col-xl-6">
                                 <div class="form-group">
                                     <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
+                                        disabled>
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -490,7 +536,8 @@
                         <div class="form-group text-center">
                             <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
                                 <label class="btn btn-primary active">
-                                    <input type="radio" name="options" value="1" autocomplete="off" checked> Front Camera
+                                    <input type="radio" name="options" value="1" autocomplete="off" checked>
+                                    Front Camera
                                 </label>
                                 <label class="btn btn-secondary">
                                     <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
@@ -534,51 +581,18 @@
 @section('script')
     <script>
         var popupWindow = null;
-        function centeredPopup(url,winName,w,h,scroll){
-        LeftPosition = (screen.width) ? (screen.width-w)/2 : 0;
-        TopPosition = (screen.height) ? (screen.height-h)/2 : 0;
-        settings =
-        'height='+h+',width='+w+',top='+TopPosition+',left='+LeftPosition+',scrollbars='+scroll+',resizable'
-        popupWindow = window.open(url,winName,settings)
+
+        function centeredPopup(url, winName, w, h, scroll) {
+            LeftPosition = (screen.width) ? (screen.width - w) / 2 : 0;
+            TopPosition = (screen.height) ? (screen.height - h) / 2 : 0;
+            settings =
+                'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition + ',scrollbars=' + scroll +
+                ',resizable'
+            popupWindow = window.open(url, winName, settings)
         }
     </script>
-    <script>
-        $('.dropify').dropify();
-    </script>
-    <script type="text/javascript">
-        let scanner = new Instascan.Scanner({
-            video: document.getElementById('preview')
-        });
-        scanner.addListener('scan', function(content) {
-            console.log(content);
-        });
-        Instascan.Camera.getCameras().then(function(cameras) {
-            if (cameras.length > 0) {
-                scanner.start(cameras[0]);
-                $('[name="options"]').on('change', function() {
-                    if ($(this).val() == 1) {
-                        if (cameras[0] != "") {
-                            scanner.start(cameras[0]);
-                        } else {
-                            alert('No Front camera found!');
-                        }
-                    } else if ($(this).val() == 2) {
-                        if (cameras[1] != "") {
-                            scanner.start(cameras[1]);
-                        } else {
-                            alert('No Back camera found!');
-                        }
-                    }
-                });
-            } else {
-                console.error('No cameras found.');
-                alert('No cameras found.');
-            }
-        }).catch(function(e) {
-            console.error(e);
-        });
-    </script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
     <script>
         $('#sakSelect').change(function() {
             $('#valSak').val($(this).val());
