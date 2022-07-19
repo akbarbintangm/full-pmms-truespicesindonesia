@@ -1,3 +1,4 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/css/select2.min.css">
 @extends('layouts.app')
 
 @section('title-page')
@@ -165,7 +166,7 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <table class="datatable-init table">
+                                                <table class="datatable-init table text-left">
                                                     <thead>
                                                         <tr>
                                                             <th>Tgl. Permintaan</th>
@@ -187,8 +188,8 @@
                                                             </td>
                                                             <td>X.CL.FRD.001</td>
                                                             <td><span
-                                                                class="badge badge-md bg-info text-white border-white round-lg">Shift
-                                                                1</span>
+                                                                    class="badge badge-md bg-info text-white border-white round-lg">Shift
+                                                                    1</span>
                                                             </td>
                                                             <td>21</td>
                                                             <td>
@@ -275,7 +276,7 @@
                                     <em class="icon ni ni-calendar"></em>
                                 </div>
                                 <input type="text" class="form-control date-picker" id="datepicker"
-                                    data-date-format="d M yyyy" placeholder="{{ date('d M Y') }}">
+                                    data-date-format="d M yyyy" value="{{ date('d M Y') }}" disabled>
                             </div>
                         </div>
                         <div class="form-group">
@@ -307,7 +308,7 @@
                             </div>
                         </div>
                         <div class="form-group text-right">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Kirim</button>
                         </div>
                     </form>
                 </div>
@@ -321,7 +322,11 @@
 
 @section('script')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+	<script>
+		$(".form-select").select2();
+	</script>
     <script type="text/javascript">
+       
         $(document).ready(function() {
             $('#datepicker').datepicker({
                 minDate: '+1d',
