@@ -149,7 +149,7 @@
                                                                     <li>
                                                                         <a href="#"
                                                                             class="justify"><span><em
-                                                                                    class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
+                                                                                    class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a href="#" class="justify">
@@ -489,4 +489,5 @@
             });
         });
     </script>
+    
 @endsection
