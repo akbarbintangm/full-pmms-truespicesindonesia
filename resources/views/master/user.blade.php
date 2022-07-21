@@ -230,6 +230,7 @@
                                                             <th>No. User</th>
                                                             <th>Profil User</th>
                                                             <th>Role</th>
+                                                            <th>Status</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
@@ -249,10 +250,15 @@
                                                                         class="badge badge-circle badge-dark">{{ $allUsers->role }}</span>
                                                                 </td>
                                                                 <td>
+                                                                    <span
+                                                                        class="badge badge-circle {{ $allUsers->status == "Nonaktif" ? "badge-secondary" : "badge-success text-dark" }}">{{ $allUsers->status == "Nonaktif" ? "Not Verified" : "Verified" }}
+                                                                    </span>
+                                                                </td>
+                                                                <td>
                                                                     {{ $allUsers->created_by }} <br>
                                                                     <em
                                                                         class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                        class="d-none d-md-inline">{{ $allUsers->created_at }}</span>
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allUsers->created_at)) }} WIB</span>
                                                                 </td>
                                                                 <td>
                                                                     <li>
@@ -266,7 +272,7 @@
                                                                                     <li>
                                                                                         <a style="cursor: pointer;"
                                                                                             class="justify">
-                                                                                            <span><em class="icon ni ni-user mr-2"></em>Tidak ada aksi.</span>
+                                                                                            <span><em class="icon ni ni-server-fill mt-1 mr-2"></em>Nothing action for you!</span>
                                                                                         </a>
                                                                                     </li>
                                                                                     @else

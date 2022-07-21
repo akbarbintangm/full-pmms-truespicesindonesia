@@ -188,7 +188,7 @@
                                                                 {{ $allLabels->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ $allLabels->created_at }}</span>
+                                                                    class="d-none d-md-inline">{{ date('l. d M Y - H:i:s', strtotime($allLabels->created_at)) }} WIB</span>
                                                             </td>
                                                             <td>
                                                                 <li>

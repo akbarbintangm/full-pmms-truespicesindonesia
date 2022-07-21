@@ -250,7 +250,7 @@
                                                                 {{ $allRawMaterials->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ $allRawMaterials->created_at }}</span>
+                                                                    class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allRawMaterials->created_at)) }} WIB</span>
                                                             </td>
                                                             <td>
                                                                 <li>
