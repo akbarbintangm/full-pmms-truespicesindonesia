@@ -20,7 +20,10 @@ class SupplierController extends Controller
     {
         $countTotalSupplier = DB::table('suppliers')->count();
         //$lastID = DB::table('suppliers')->pluck('no_kode_supplier')->first();
-        $allSuppliers = DB::table('suppliers')->get();
+        $allSuppliers = DB::table('suppliers')
+            ->join('users as users1', 'users1.id', 'suppliers.created_by')
+            ->select('suppliers.*', 'users1.name as created_by')
+            ->get();
         return view('master/supplier', compact(
             'countTotalSupplier',
             /* 'lastID', */
@@ -35,7 +38,7 @@ class SupplierController extends Controller
             'nama_supplier' => 'required|max:255',
             'kode_supplier' => 'required|max:255'
             /* 'no_kode_supplier' => 'required|max:255', */
-        ],[
+        ], [
             'nama_supplier' => 'The Field is required',
             'kode_supplier' => 'The Field is required'
             /* 'no_kode_supplier' => 'The Field is required', */
@@ -43,15 +46,15 @@ class SupplierController extends Controller
 
         // Insert to DB
         DB::table('suppliers')
-        ->insert([
-            'nama_supplier'=>$validated['nama_supplier'],
-            'kode_supplier'=>$validated['kode_supplier'],
-            'no_kode_supplier'=>/* $validated['no_kode_supplier'] */ '',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]);
+            ->insert([
+                'nama_supplier' => $validated['nama_supplier'],
+                'kode_supplier' => $validated['kode_supplier'],
+                'no_kode_supplier' =>/* $validated['no_kode_supplier'] */ '',
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ]);
 
 
         /* Insert to History */
@@ -100,7 +103,7 @@ class SupplierController extends Controller
 
     public function edit($id)
     {
-        $data = DB::table('suppliers')->where('id',$id)->first();
+        $data = DB::table('suppliers')->where('id', $id)->first();
         return view('master.supplier.edit')->with([
             'data' => $data
         ]);
@@ -113,7 +116,7 @@ class SupplierController extends Controller
             'nama_supplier' => 'required|max:255',
             'kode_supplier' => 'required|max:255',
             /* 'no_kode_supplier' => 'required|max:255', */
-        ],[
+        ], [
             'nama_supplier' => 'The Field is required',
             'kode_supplier' => 'The Field is required',
             /* 'no_kode_supplier' => 'The Field is required', */
@@ -121,16 +124,16 @@ class SupplierController extends Controller
 
         // Update to DB
         DB::table('suppliers')
-        ->where('id',$id)
-        ->update(array(
-            'nama_supplier'=>$validated['nama_supplier'],
-            'kode_supplier'=>$validated['kode_supplier'],
-            'no_kode_supplier'=>/* $validated['no_kode_supplier'] */'',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ));
+            ->where('id', $id)
+            ->update(array(
+                'nama_supplier' => $validated['nama_supplier'],
+                'kode_supplier' => $validated['kode_supplier'],
+                'no_kode_supplier' =>/* $validated['no_kode_supplier'] */ '',
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ));
         return redirect()->route('supplier')->with('success', 'Data Supplier berhasil diedit.');
     }
 
@@ -155,8 +158,8 @@ class SupplierController extends Controller
 
         /* Delete Row from DB */
         DB::table('suppliers')
-        ->where('suppliers.id', $id)
-        ->delete();
+            ->where('suppliers.id', $id)
+            ->delete();
 
         /* Insert to History */
         /* DB::table('histories')
