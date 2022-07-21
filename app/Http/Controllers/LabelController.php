@@ -17,18 +17,10 @@ class LabelController extends Controller
     public function index()
     {
         $countTotalLabel = DB::table('labels')->count();
-<<<<<<< HEAD
         $allLabels = DB::table('labels')
                     ->join('users as users1','users1.id','labels.created_by')
                     ->select('labels.*','users1.name as created_by')
                     ->get();
-=======
-        $lastID = DB::table('labels')->orderBy('id', 'DESC')->first();
-        $allLabels = DB::table('labels')
-            ->join('users as users1', 'users1.id', 'labels.created_by')
-            ->select('labels.*', 'users1.name as created_by')
-            ->get();;
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         $listRawMaterial = DB::table('raw_materials')->get();
         $listSupplier = DB::table('suppliers')->get();
         $listRawMaterials = DB::table('raw_materials')->get();
@@ -51,19 +43,11 @@ class LabelController extends Controller
             'no_po' => 'required|max:255',
             'bahan_baku' => 'required|max:255',
             'supplier' => 'required|max:255',
-<<<<<<< HEAD
         ],[
             'berat_estimasi' => 'This Field is Required',
             'no_po' => 'This Field is Required',
             'bahan_baku' => 'This Field is Required',
             'supplier' => 'This Field is Required',
-=======
-        ], [
-            'berat_estimasi' => 'required|max:255',
-            'no_po' => 'required|max:255',
-            'bahan_baku' => 'required|max:255',
-            'supplier' => 'required|max:255',
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         ]);
 
         /* Converting to Text */
@@ -133,19 +117,11 @@ class LabelController extends Controller
             'no_po' => 'required|max:255',
             'bahan_baku' => 'required|max:255',
             'supplier' => 'required|max:255',
-<<<<<<< HEAD
         ],[
             'berat_estimasi' => 'This Field is Required',
             'no_po' => 'This Field is Required',
             'bahan_baku' => 'This Field is Required',
             'supplier' => 'This Field is Required',
-=======
-        ], [
-            'berat_estimasi' => 'required|max:255',
-            'no_po' => 'required|max:255',
-            'bahan_baku' => 'required|max:255',
-            'supplier' => 'required|max:255',
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         ]);
 
         /* Converting to Text */
