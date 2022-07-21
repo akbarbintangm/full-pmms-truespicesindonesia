@@ -17,11 +17,11 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('id_label');
             $table->bigInteger('no_bagian');
-            $table->integer('berat_bruto');
-            $table->integer('berat_sak');
-            $table->integer('berat_netto');
-            $table->string('label_detail');
-            $table->string('label_detail_barcode');
+            $table->float('berat_bruto', 10, 2);
+            $table->float('berat_sak', 10, 2);
+            $table->float('berat_netto', 10, 2);
+            $table->string('label_detail')->nullable();
+            $table->string('label_detail_barcode')->nullable();
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

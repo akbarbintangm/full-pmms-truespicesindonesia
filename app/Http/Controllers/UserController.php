@@ -20,7 +20,10 @@ class UserController extends Controller
     {
         $countTotalUser = DB::table('users')->count();
         $lastID = DB::table('users')->orderBy('id','DESC')->first();
-        $allUsers = DB::table('users')->get();
+        $allUsers = DB::table('users')
+                    ->join('users as users1','users1.id','users.created_by')
+                    ->select('users.*','users1.name as created_by')
+                    ->get();
         return view('master/user', compact(
             'countTotalUser',
             'lastID',

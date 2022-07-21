@@ -17,15 +17,16 @@ class LabelController extends Controller
     public function index()
     {
         $countTotalLabel = DB::table('labels')->count();
-        $lastID = DB::table('labels')->orderBy('id','DESC')->first();
-        $allLabels = DB::table('labels')->get();
+        $allLabels = DB::table('labels')
+                    ->join('users as users1','users1.id','labels.created_by')
+                    ->select('labels.*','users1.name as created_by')
+                    ->get();
         $listRawMaterial = DB::table('raw_materials')->get();
         $listSupplier = DB::table('suppliers')->get();
         $listRawMaterials = DB::table('raw_materials')->get();
         $listSuppliers = DB::table('suppliers')->get();
         return view('label/label-print', compact(
             'countTotalLabel',
-            'lastID',
             'allLabels',
             'listRawMaterial',
             'listSupplier',
@@ -43,10 +44,10 @@ class LabelController extends Controller
             'bahan_baku' => 'required|max:255',
             'supplier' => 'required|max:255',
         ],[
-            'berat_estimasi' => 'required|max:255',
-            'no_po' => 'required|max:255',
-            'bahan_baku' => 'required|max:255',
-            'supplier' => 'required|max:255',
+            'berat_estimasi' => 'This Field is Required',
+            'no_po' => 'This Field is Required',
+            'bahan_baku' => 'This Field is Required',
+            'supplier' => 'This Field is Required',
         ]);
 
         /* Converting to Text */
@@ -94,7 +95,6 @@ class LabelController extends Controller
             'updated_at'=>Carbon::now()
         ]);
 
-
         /* Insert to History */
         /* DB::table('histories')
         ->insert([
@@ -118,10 +118,10 @@ class LabelController extends Controller
             'bahan_baku' => 'required|max:255',
             'supplier' => 'required|max:255',
         ],[
-            'berat_estimasi' => 'required|max:255',
-            'no_po' => 'required|max:255',
-            'bahan_baku' => 'required|max:255',
-            'supplier' => 'required|max:255',
+            'berat_estimasi' => 'This Field is Required',
+            'no_po' => 'This Field is Required',
+            'bahan_baku' => 'This Field is Required',
+            'supplier' => 'This Field is Required',
         ]);
 
         /* Converting to Text */
@@ -147,7 +147,6 @@ class LabelController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ));
-
 
         /* Insert to History */
         /* DB::table('histories')
@@ -207,6 +206,17 @@ class LabelController extends Controller
 
     public function detail(Request $request, $id)
     {
+        $countTotalDetailLabel = DB::table('label_details')
+                        ->join('labels', 'labels.id', 'label_details.id_label')
+                        ->select('label_details.*','labels.*')
+                        ->where('label_details.id_label', $id)
+                        ->count();
+        $countTotalWeightEstimation = DB::table('label_details')
+                                    ->join('labels', 'labels.id', 'label_details.id_label')
+                                    ->select('label_details.*','labels.*')
+                                    ->where('label_details.id_label', $id)
+                                    ->pluck('label_details.berat_netto')
+                                    ->sum();
         $dataLabel = DB::table('labels')
                         ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
                         ->join('suppliers','suppliers.id','labels.id_supplier')
@@ -220,6 +230,8 @@ class LabelController extends Controller
                         ->where('label_details.id_label', $id)
                         ->get();
         return view('label/detail-label-print', compact(
+            'countTotalDetailLabel',
+            'countTotalWeightEstimation',
             'dataLabel',
             'dataDetailLabel'
         ));
@@ -234,5 +246,72 @@ class LabelController extends Controller
         return view('label/print-label', compact(
             'printDetailLabel'
         ));
+    }
+
+    public function update_print_label(Request $request, $id, $sid)
+    {
+        /* Fetch Row Labels */
+        $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
+        $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
+        $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
+
+        /* Fetch Row Label Detail */
+        $labels_details_data = DB::table('label_details')->where('no_bagian',$sid)->first();
+
+        /* if(($labels_details_data->label_detail == NULL) || ($labels_details_data->label_detail_barcode == NULL))
+        { */
+            $label_detail = $labels.'/'.$sid;
+            $label_detail_barcode = $labels_barcodes.$sid;
+
+            /* Validate */
+            /* $validated = $request->validate([
+                'berat_bruto' => 'required|max:255',
+                'berat_sak' => 'required|max:255',
+                'berat_netto' => 'required|max:255',
+            ],[
+                'berat_bruto' => 'This Field is Required',
+                'berat_sak' => 'This Field is Required',
+                'berat_netto' => 'This Field is Required',
+            ]); */
+
+            /* Update data */
+            /* DB::table('label_details')
+            ->where('id_label',$id)
+            ->where('no_bagian',$sid)
+            ->update(array(
+                'berat_bruto'=>$request['berat_bruto'],
+                'berat_sak'=>$request['berat_sak'],
+                'berat_netto'=>$request['berat_netto'],
+                'label_detail'=>$label_detail,
+                'label_detail_barcode'=>$label_detail_barcode,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            )); */
+
+            // Insert to DB for new data labels detail
+            /* DB::table('label_details')
+            ->insert([
+                'id_label'=>$id,
+                'no_bagian'=>$sid+1,
+                'berat_bruto'=>0,
+                'berat_sak'=>0,
+                'berat_netto'=>0,
+                'label_detail'=>null,
+                'label_detail_barcode'=>null,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]); */
+
+            /* return back()->with(['success' => 'Data Label berhasil di print.']); */
+            return dd($request);
+            return 'Try';
+        /* }
+        else { */
+            /* return back(); */
+        /* } */
     }
 }

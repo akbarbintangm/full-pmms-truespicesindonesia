@@ -20,7 +20,10 @@ class MenuAccessController extends Controller
     {
         $countTotalUser = DB::table('menu_accesses')->count();
         $lastID = DB::table('menu_accesses')->orderBy('id','DESC')->first();
-        $allMenuAccess = DB::table('menu_accesses')->get();
+        $allMenuAccess = DB::table('menu_accesses')
+                    ->join('users as users1','users1.id','menu_accesses.created_by')
+                    ->select('menu_accesses.*','users1.name as created_by')
+                    ->get();
         return view('master/menu-access', compact(
             'countTotalUser',
             'lastID',

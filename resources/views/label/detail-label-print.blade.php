@@ -265,7 +265,7 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
+                                                                <h5 class="card-title">Total Karung : {{ $countTotalDetailLabel }} Bag</h5>
                                                                 {{-- <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
                                                                 </p>
                                                                 <p class="card-text">Total Berat Aktual : 0 Kg
@@ -291,7 +291,7 @@
                                                                     <div class="col-sm-6 col-xxl-12">
                                                                         <div
                                                                             class="nk-order-ovwg-data sell border-lighter rounded-lg">
-                                                                            <div class="amount text-dark">12,4
+                                                                            <div class="amount text-dark">{{ $countTotalWeightEstimation }}
                                                                                 <small
                                                                                     class="currenct currency-usd">Kg</small>
                                                                             </div>
@@ -347,39 +347,40 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <form action="">
-                                                    <div class="text-right">
-                                                        <a href="#" class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-printer"></em><span>Print Label</span>
-                                                        </a>
-                                                        <a href="{{ route('transfer-produksi') }}"
-                                                            class="btn btn-secondary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
-                                                        </a>
-                                                    </div>
-                                                    <table class="datatable-init table">
-                                                        <thead>
+                                                <div class="text-right">
+                                                    <a href="#" class="btn btn-primary mb-3 text-right"><em
+                                                            class="icon ni ni-printer"></em><span>Print Label</span>
+                                                    </a>
+                                                    <a href="{{ route('transfer-produksi') }}"
+                                                        class="btn btn-secondary mb-3 text-right"><em
+                                                            class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
+                                                    </a>
+                                                </div>
+                                                <table class="datatable-init table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>
+                                                                <div
+                                                                    class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input type="checkbox" class="custom-control-input"
+                                                                        id="checkall">
+                                                                    <label class="custom-control-label"
+                                                                        for="checkall"></label>
+                                                                </div>
+                                                            </th>
+                                                            <th>No. Bag</th>
+                                                            <th>Berat Bruto (Kg)</th>
+                                                            <th>Berat Sak (Kg)</th>
+                                                            <th>Berat Netto (Kg)</th>
+                                                            <th>Aksi</th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach ($dataDetailLabel as $dataDetailLabel)
                                                             <tr>
-                                                                <th>
-                                                                    <div
-                                                                        class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input type="checkbox" class="custom-control-input"
-                                                                            id="checkall">
-                                                                        <label class="custom-control-label"
-                                                                            for="checkall"></label>
-                                                                    </div>
-                                                                </th>
-                                                                <th>No. Bag</th>
-                                                                <th>Berat Bruto (Kg)</th>
-                                                                <th>Berat Sak (Kg)</th>
-                                                                <th>Berat Netto (Kg)</th>
-                                                                <th>Aksi</th>
-                                                                <th></th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            @foreach ($dataDetailLabel as $dataDetailLabel)
-                                                                <tr>
+                                                                {{-- <form action="{{ route('print-label-kosong', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}" onsubmit="centeredPopup(this.action,'myWindow','1024','600','yes');return false" method="GET" id="updateBagian{{ $dataDetailLabel->no_bagian }}" enctype="multipart/form-data">
+                                                                    @csrf --}}
                                                                     <td style="width: 5px;">
                                                                         <div
                                                                             class="custom-control custom-control-sm custom-checkbox">
@@ -391,10 +392,9 @@
                                                                     </td>
                                                                     <td>{{ $dataDetailLabel->no_bagian }}</td>
                                                                     <td>
-                                                                        
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
-                                                                                <input type="number"
+                                                                                <input name="berat_bruto" type="number"
                                                                                     class="form-control form-control-xl form-control-outlined"
                                                                                     id="outlined-xl" disabled placeholder="0" value="{{ $dataDetailLabel->berat_bruto }}">
                                                                             </div>
@@ -403,7 +403,7 @@
                                                                     <td>
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
-                                                                                <input type="number"
+                                                                                <input name="berat_sak" type="number"
                                                                                     class="form-control form-control-xl form-control-outlined"
                                                                                     id="valSak" disabled placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
                                                                             </div>
@@ -412,18 +412,25 @@
                                                                     <td>
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
-                                                                                <input type="number"
+                                                                                <input name="berat_netto" type="number"
                                                                                     class="form-control form-control-xl form-control-outlined"
                                                                                     id="outlined-xl" disabled placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
                                                                             </div>
                                                                         </div>
                                                                     </td>
                                                                     <td>
-                                                                        <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
-                                                                            onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
-                                                                            class="btn btn-primary mb-3 text-right"><em
-                                                                                class="icon ni ni-printer-fill"></em>
-                                                                        </a>
+                                                                        @if(($dataDetailLabel->label_detail == NULL) || ($dataDetailLabel->label_detail_barcode == NULL))
+                                                                            {{-- <button type="submit" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em></button> --}}
+                                                                            <a href="{{ route('print-label-kosong', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
+                                                                                onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
+                                                                                class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
+                                                                            </a>
+                                                                        @else
+                                                                            <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
+                                                                                onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
+                                                                                class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
+                                                                            </a>
+                                                                        @endif
                                                                     </td>
                                                                     <td>
                                                                         <a href="#" target="_blank"
@@ -431,11 +438,11 @@
                                                                                 class="icon ni ni-cross"></em>
                                                                         </a>
                                                                     </td>
-                                                                </tr>
-                                                            @endforeach
-                                                        </tbody>
-                                                    </table>
-                                                </form>
+                                                                {{-- </form> --}}
+                                                            </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
                                             </div>
                                         </div><!-- .card-preview -->
                                     </div>
@@ -464,7 +471,7 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
+                    <form class="form-validate is-alter">
                         <div class="row">
                             <div class="col-xl-6">
                                 <div class="form-group">
@@ -502,7 +509,7 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
+                    <form class="form-validate is-alter">
                         <div class="form-group">
                             <input type="file" class="dropify" data-height="250">
                         </div>
@@ -532,7 +539,7 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
+                    <form class="form-validate is-alter">
                         <div class="form-group text-center">
                             <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
                                 <label class="btn btn-primary active">

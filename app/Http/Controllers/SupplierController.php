@@ -20,7 +20,10 @@ class SupplierController extends Controller
     {
         $countTotalSupplier = DB::table('suppliers')->count();
         //$lastID = DB::table('suppliers')->pluck('no_kode_supplier')->first();
-        $allSuppliers = DB::table('suppliers')->get();
+        $allSuppliers = DB::table('suppliers')
+                    ->join('users as users1','users1.id','suppliers.created_by')
+                    ->select('suppliers.*','users1.name as created_by')
+                    ->get();
         return view('master/supplier', compact(
             'countTotalSupplier',
             /* 'lastID', */

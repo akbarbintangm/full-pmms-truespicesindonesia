@@ -20,7 +20,10 @@ class RawMaterialController extends Controller
     {
         $countTotalRawMaterial = DB::table('raw_materials')->count();
         $lastID = DB::table('raw_materials')->orderBy('id','DESC')->first();
-        $allRawMaterials = DB::table('raw_materials')->get();
+        $allRawMaterials = DB::table('raw_materials')
+                    ->join('users as users1','users1.id','raw_materials.created_by')
+                    ->select('raw_materials.*','users1.name as created_by')
+                    ->get();
         return view('master/bahan-baku', compact(
             'countTotalRawMaterial',
             'lastID',
