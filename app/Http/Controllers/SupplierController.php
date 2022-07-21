@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Supplier;
+/* use App\Models\Supplier; */
 use App\Http\Requests\StoreSupplierRequest;
 use App\Http\Requests\UpdateSupplierRequest;
 use Illuminate\Http\Request;
@@ -18,21 +18,22 @@ class SupplierController extends Controller
 {
     public function index()
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
         $countTotalSupplier = DB::table('suppliers')->count();
-        //$lastID = DB::table('suppliers')->pluck('no_kode_supplier')->first();
+        $lastID = DB::table('suppliers')->latest()->first();
         $allSuppliers = DB::table('suppliers')
-<<<<<<< HEAD
                     ->join('users as users1','users1.id','suppliers.created_by')
                     ->select('suppliers.*','users1.name as created_by')
                     ->get();
-=======
-            ->join('users as users1', 'users1.id', 'suppliers.created_by')
-            ->select('suppliers.*', 'users1.name as created_by')
-            ->get();
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         return view('master/supplier', compact(
+            'firstName',
+            'lastName',
             'countTotalSupplier',
-            /* 'lastID', */
+            'lastID',
             'allSuppliers'
         ));
     }
@@ -42,12 +43,12 @@ class SupplierController extends Controller
         /* Validate */
         $validated = $request->validate([
             'nama_supplier' => 'required|max:255',
-            'kode_supplier' => 'required|max:255'
-            /* 'no_kode_supplier' => 'required|max:255', */
+            'kode_supplier' => 'required|max:255',
+            'no_kode_supplier' => 'required'
         ], [
             'nama_supplier' => 'The Field is required',
-            'kode_supplier' => 'The Field is required'
-            /* 'no_kode_supplier' => 'The Field is required', */
+            'kode_supplier' => 'The Field is required',
+            'no_kode_supplier' => 'The Field is required'
         ]);
 
         // Insert to DB
@@ -55,7 +56,7 @@ class SupplierController extends Controller
             ->insert([
                 'nama_supplier' => $validated['nama_supplier'],
                 'kode_supplier' => $validated['kode_supplier'],
-                'no_kode_supplier' =>/* $validated['no_kode_supplier'] */ '',
+                'no_kode_supplier' => $validated['no_kode_supplier'],
                 'created_by' => Auth::user()->id,
                 'created_at' => Carbon::now(),
                 'updated_by' => Auth::user()->id,
@@ -121,11 +122,11 @@ class SupplierController extends Controller
         $validated = $request->validate([
             'nama_supplier' => 'required|max:255',
             'kode_supplier' => 'required|max:255',
-            /* 'no_kode_supplier' => 'required|max:255', */
+            'no_kode_supplier' => 'required',
         ], [
             'nama_supplier' => 'The Field is required',
             'kode_supplier' => 'The Field is required',
-            /* 'no_kode_supplier' => 'The Field is required', */
+            'no_kode_supplier' => 'The Field is required',
         ]);
 
         // Update to DB
@@ -134,7 +135,7 @@ class SupplierController extends Controller
             ->update(array(
                 'nama_supplier' => $validated['nama_supplier'],
                 'kode_supplier' => $validated['kode_supplier'],
-                'no_kode_supplier' =>/* $validated['no_kode_supplier'] */ '',
+                'no_kode_supplier' => $validated['no_kode_supplier'],
                 'created_by' => Auth::user()->id,
                 'created_at' => Carbon::now(),
                 'updated_by' => Auth::user()->id,

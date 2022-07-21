@@ -295,7 +295,7 @@
                                                 <form action="">
                                                     <div class="text-right">
 
-                                                        <a href="{{ route('mesin-cracking') }}"
+                                                        <a href="{{-- {{ route('mesin-cracking') }} --}}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Next Cracking</span>
                                                         </a>

@@ -15,7 +15,7 @@ return new class extends Migration
     {
         Schema::create('raw_materials', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('no_kode_bahan_baku');
+            $table->bigInteger('no_kode_bahan_baku')->nullable();
             $table->string('kode_bahan_baku');
             $table->string('nama_bahan_baku');
             $table->bigInteger('created_by')->nullable();

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('nama_supplier');
             $table->string('kode_supplier');
-            $table->string('no_kode_supplier');
+            $table->bigInteger('no_kode_supplier');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

@@ -239,18 +239,14 @@
                                                     <tbody>
                                                         @foreach ($allSuppliers as $allSuppliers)
                                                         <tr>
-                                                            <td>{{ $allSuppliers->id }}</td>
+                                                            <td>{{ $allSuppliers->no_kode_supplier }}</td>
                                                             <td>{{ $allSuppliers->kode_supplier }}</td>
                                                             <td>{{ $allSuppliers->nama_supplier }}</td>
                                                             <td>
                                                                 {{ $allSuppliers->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-<<<<<<< HEAD
-                                                                    class="d-none d-md-inline">{{ date('l, d M Y H:i:s', strtotime($allSuppliers->created_at)) }} WIB</span>
-=======
                                                                     class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allSuppliers->created_at)) }} WIB</span>
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -261,8 +257,9 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
                                                                                     data-id="{{ $allSuppliers->id }}"
+                                                                                    data-no-kode-supplier="{{ $allSuppliers->no_kode_supplier }}"
                                                                                     data-kode-supplier="{{ $allSuppliers->kode_supplier }}"
                                                                                     data-nama-supplier="{{ $allSuppliers->nama_supplier }}"
                                                                                     >
@@ -270,7 +267,7 @@
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" class="justify" style="cursor:pointer;" data-id="{{ $allSuppliers->id }}">
+                                                                                    <a data-toggle="modal" data-target="#modalDelete" class="delete-data justify" style="cursor:pointer;" data-id="{{ $allSuppliers->id }}">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
@@ -331,8 +328,13 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">No. Supplier</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" id="inPO" value="{{-- {{ $lastID->no_kode_supplier+1 }} --}}"
-                                        disabled>
+                                    <input name="no_kode_supplier" type="number" class="form-control" required id="inPO" readonly
+                                    @if (!$lastID)
+                                        value="1"
+                                    @else
+                                        value="{{ $lastID->no_kode_supplier+1 }}"
+                                    @endif
+                                    >
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -340,7 +342,7 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">Kode Supplier</label>
                                 <div class="form-control-wrap ">
-                                    <input name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
+                                    <input name="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: KDK">
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -348,13 +350,14 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama Supplier</label>
                             <div class="form-control-wrap ">
-                                <input name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
+                                <input name="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required placeholder="Cth: Kadek">
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
+                    </form>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -363,7 +366,7 @@
         </div>
     </div>
 
-    {{-- <div class="modal fade" tabindex="-1" id="modalEdit">
+    <div class="modal fade" tabindex="-1" id="modalEdit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -379,34 +382,34 @@
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Supplier</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="@if($lastID->id != NULL) {{ $lastID->id + 1 }} @else {{ __('1') }} @endif"
-                                        disabled>
+                                    <input id="no_kode_supplier_update" name="no_kode_supplier" type="number" class="form-control" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">Kode Supplier</label>
                                 <div class="form-control-wrap ">
-                                    <input id="kode_supplier_update" name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
+                                    <input id="kode_supplier_update" style="text-transform: uppercase" name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama Supplier</label>
                             <div class="form-control-wrap ">
-                                <input id="nama_supplier_update" name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
+                                <input id="nama_supplier_update" style="text-transform: capitalize;" name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
+                    </form>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                 </div>
             </div>
         </div>
-    </div> --}}
+    </div>
 
     <div class="modal fade" tabindex="-1" id="modalDelete">
         <div class="modal-dialog" role="document">
@@ -421,7 +424,7 @@
                     <label>Apakah Anda ingin menghapus data ini?</label>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -454,23 +457,24 @@
                 $('#valSup').html($(this).val());
             }).change();
             $('#inPO').keyup(function() {
-                $('#valPO').html($('#inPO').val());
+                // $('#valPO').html($('#inPO').val());
             });
         });
     </script>
     <script>
         $(document).ready(function() {
-            $('#editData').on('click', function() {
+            $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
 
-                var id = $('#editData').data('id');
-                var nama_supplier = $('#editData').data('nama-supplier');
-                var kode_supplier = $('#editData').data('kode-supplier');
+                var id = $(this).data('id');
+                var nama_supplier = $(this).data('nama-supplier');
+                var kode_supplier = $(this).data('kode-supplier');
+                var no_kode_supplier = $(this).data('no-kode-supplier');
 
-                $('#infoPO').val(id);
                 $('#nama_supplier_update').val(nama_supplier);
                 $('#kode_supplier_update').val(kode_supplier);
+                $('#no_kode_supplier_update').val(no_kode_supplier);
 
                 var url = '{{ route('update-supplier', ':id') }}';
                 url = url.replace(':id', id);
@@ -480,12 +484,12 @@
     </script>
     <script>
         $(document).ready(function() {
-            $('#deleteData').on('click', function() {
-                var id = $('#deleteData').data('id');
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
                 var url = '{{ route('hapus-supplier', ':id') }}';
                 url = url.replace(':id', id);
                 /* $('#formDelete').attr('action',url); */
-                $('#deleteButton').on('click', function() {
+                $('.delete-button').on('click', function() {
                     location.href = url;
                 });
             });

@@ -65,15 +65,7 @@
                         <a href="#" class="dropdown-toggle mr-n1" data-toggle="dropdown">
                             <div class="user-toggle">
                                 <div class="user-avatar sm">
-                                    @php
-                                        $email = Auth::user()->email;
-                                        $profile = Auth::user()->profile;
-                                    @endphp
-                                    @if(Auth::user()->profile == null)
-                                        AB
-                                    @else
-                                        <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
-                                    @endif
+                                    {{ $firstName[0]."".$lastName[0] }}
                                 </div>
                             </div>
                         </a>
@@ -82,11 +74,7 @@
                                 <div class="user-card">
                                     <div class="user-avatar">
                                         <span>
-                                            @php
-                                                $email = Auth::user()->email;
-                                                $profile = Auth::user()->profile;
-                                            @endphp
-                                            <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                                            {{ $firstName[0]."".$lastName[0] }}
                                         </span>
                                     </div>
                                     <div class="user-info">

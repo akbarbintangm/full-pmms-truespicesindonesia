@@ -71,12 +71,13 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/label-print', 'create')->name('tambah-label-print');
         /* Route::get('/label-print/edit/{id}', 'edit')->name('edit-label-print'); */
         Route::post('/label-print/update/{id}', 'update')->name('update-label-print');
-        Route::get('/label-print/hapus/{id}', 'destroy')->name('hapus-label-print');
+        Route::get('/label-print/destroy/{id}', 'destroy')->name('hapus-label-print');
 
         Route::get('/label-print/detail-label-print/{id}', 'detail')->name('detail-label-print');
 
         Route::get('/label-print/detail-label-print/{id}/print-label/{sid}', 'print_label')->name('print-label');
-        Route::get('/label-print/label/{id}/detail_label/{sid}', 'update_print_label')->name('print-label-kosong');
+
+        // Route::get('/label-print/label/{id}/detail_label/{sid}', 'update_print_label')->name('print-label-kosong');
 
     });
 
@@ -87,7 +88,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
         /* Route::get('/bahan-baku/edit/{id}', 'edit')->name('edit-bahan-baku'); */
         Route::post('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
-        Route::get('/bahan-baku/hapus/{id}', 'destroy')->name('hapus-bahan-baku');
+        Route::get('/bahan-baku/destroy/{id}', 'destroy')->name('hapus-bahan-baku');
     });
 
     /* Supplier */
@@ -96,7 +97,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/supplier/add', 'create')->name('tambah-supplier');
         /* Route::get('/supplier/edit/{id}', 'edit')->name('edit-supplier'); */
         Route::post('/supplier/update/{id}', 'update')->name('update-supplier');
-        Route::get('/supplier/hapus/{id}', 'destroy')->name('hapus-supplier');
+        Route::get('/supplier/destroy/{id}', 'destroy')->name('hapus-supplier');
     });
 
     /* User */
@@ -106,7 +107,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/user/add', 'create')->name('tambah-user');
         /* Route::get('/user/edit/{id}', 'edit')->name('edit-user'); */
         Route::post('/user/update/{id}', 'update')->name('update-user');
-        Route::get('/user/hapus/{id}', 'destroy')->name('hapus-user');
+        Route::get('/user/destroy/{id}', 'destroy')->name('hapus-user');
 
         Route::get('/user/konfirmasi/{id}', 'confirm')->name('konfirmasi-user');
         Route::get('/user/batal-konfirmasi/{id}', 'unconfirm')->name('batal-konfirmasi-user');
@@ -122,7 +123,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/menu-access/add', 'create')->name('tambah-menu-access');
         /* Route::get('/menu-access/edit/{id}', 'edit')->name('edit-menu-access'); */
         Route::post('/menu-access/update/{id}', 'update')->name('update-menu-access');
-        Route::get('/menu-access/hapus/{id}', 'destroy')->name('hapus-menu-access');
+        Route::get('/menu-access/destroy/{id}', 'destroy')->name('hapus-menu-access');
     });
 
     /* Produksi */
@@ -137,9 +138,15 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
         Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
         Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
+
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
-        Route::get('/transfer-produksi/detail-trf-produksi', 'detail_trf_production')->name('detail-trf-produksi');
-        Route::get('/transfer-produksi/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
+        Route::post('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
+        Route::post('/transfer-produksi/update/{id}', 'update_trf_production')->name('update-transfer-produksi');
+        Route::get('/transfer-produksi/destroy/{id}', 'delete_trf_production')->name('hapus-transfer-produksi');
+
+        Route::get('/transfer-produksi/{id}/detail-trf-produksi', 'detail_trf_production')->name('detail-transfer-produksi');
+
+        Route::get('/transfer-produksi/{id}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
     });
 
     /* Log Activity */

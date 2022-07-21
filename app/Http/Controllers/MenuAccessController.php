@@ -18,33 +18,34 @@ class MenuAccessController extends Controller
 {
     public function index()
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
         $countTotalUser = DB::table('menu_accesses')->count();
-        $lastID = DB::table('menu_accesses')->orderBy('id','DESC')->first();
         $allMenuAccess = DB::table('menu_accesses')
                     ->join('users as users1','users1.id','menu_accesses.created_by')
                     ->select('menu_accesses.*','users1.name as created_by')
                     ->get();
         return view('master/menu-access', compact(
+            'firstName',
+            'lastName',
             'countTotalUser',
-            'lastID',
             'allMenuAccess'
         ));
     }
 
-    public function add()
-    {
-        $lastID = DB::table('menu_accesses')->orderBy('id','DESC')->first();
-        return view('master.menu-access.create')->with([
-            'lastID' => $lastID
-        ]);
-    }
-
     public function create(Request $request)
     {
+        /* Array to String */
+        $list_menu = $request->input('list_menu');
+        $list_menu = implode(',', $list_menu);
+
         /* Validate */
         $validated = $request->validate([
             'role' => 'required|max:255',
-            'list_menu' => 'required|max:255',
+            'list_menu' => 'required',
             /* 'status' => 'required|max:255', */
         ],[
             'role' => 'The Field is required',
@@ -56,7 +57,7 @@ class MenuAccessController extends Controller
         DB::table('menu_accesses')
         ->insert([
             'role'=>$validated['role'],
-            'list_menu'=>$validated['list_menu'],
+            'list_menu'=>$list_menu,
             'status'=>/* $validated['status'] */ 'Aktif',
             'created_by'=>Auth::user()->id,
             'created_at'=>Carbon::now(),

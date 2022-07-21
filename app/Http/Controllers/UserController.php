@@ -18,33 +18,24 @@ class UserController extends Controller
 {
     public function index()
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
         $countTotalUser = DB::table('users')->count();
-<<<<<<< HEAD
-        $lastID = DB::table('users')->orderBy('id','DESC')->first();
+        $lastID = DB::table('users')->latest()->first();
         $allUsers = DB::table('users')
                     ->join('users as users1','users1.id','users.created_by')
                     ->select('users.*','users1.name as created_by')
                     ->get();
-=======
-        $lastID = DB::table('users')->orderBy('id', 'DESC')->first();
-        $allUsers = DB::table('users')
-            ->join('users as users1', 'users1.id', 'users.created_by')
-            ->select('users.*', 'users1.name as created_by')
-            ->get();;
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         return view('master/user', compact(
             'countTotalUser',
             'lastID',
-            'allUsers'
+            'allUsers',
+            'firstName',
+            'lastName'
         ));
-    }
-
-    public function add()
-    {
-        $lastID = DB::table('users')->orderBy('id', 'DESC')->first();
-        return view('master.user.create')->with([
-            'lastID' => $lastID
-        ]);
     }
 
     public function create(Request $request)
@@ -79,7 +70,6 @@ class UserController extends Controller
                     'status_sdm' => null,
                     'status' => $status,
                     'role' => $validated['role'],
-                    'profile' => null,
                     'email' => $validated['email'],
                     'password' => $password,
                     'created_by' => Auth::user()->id,
@@ -89,32 +79,24 @@ class UserController extends Controller
                 ]);
 
             /* Get Data From DB & String Replace */
-            $data = [DB::table('users')->where('email', $validated['email'])->pluck('id')];
+            /* $data = [DB::table('users')->where('email', $validated['email'])->pluck('id')];
             $newData = str_replace(array('[', '"', ']'), '', $data[0]);
-
-            /* String to lower & String Replace */
             $lowerString = strtolower($validated['name']);
             $newNameString = str_replace([' '], '_', $lowerString);
-
-            /* Rename Files */
             $uploadedProfile = $newNameString . '.png';
 
-            // Check Photo Profile Files
             if (file_exists(public_path('lib/images/profile/' . $validated['email']))) {
-                /* Deleting Folder if Exists */
                 Storage::delete('lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
                 Storage::deleteDirectory('lib/images/profile/' . $validated['email']);
-                /* Uploading Processes */
                 Storage::makeDirectory('lib/images/profile/' . $validated['email']);
                 Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
             } else {
-                /* Uploading Processes */
                 Storage::makeDirectory('lib/images/profile/' . $validated['email']);
                 Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
-            }
+            } */
 
             /* Update Data to DB */
-            DB::table('users')
+            /* DB::table('users')
                 ->where('email', $validated['email'])
                 ->update(array(
                     'profile' => $uploadedProfile,
@@ -122,7 +104,7 @@ class UserController extends Controller
                     'created_at' => Carbon::now(),
                     'updated_by' => $newData,
                     'updated_at' => Carbon::now()
-                ));
+                )); */
 
             /* Insert to History */
             /* DB::table('histories')
@@ -171,14 +153,6 @@ class UserController extends Controller
         return redirect()->route('user')->with('success', 'Data berhasil dibatal konfirmasi.');
     }
 
-    public function edit($id)
-    {
-        $data = DB::table('users')->where('id', $id)->first();
-        return view('master.user.edit')->with([
-            'data' => $data
-        ]);
-    }
-
     public function update($id, Request $request)
     {
         /* Validate */
@@ -205,10 +179,9 @@ class UserController extends Controller
                 'name' => $validated['name'],
                 'phone' => $validated['phone'],
                 /* 'staff_code'=>null,
-            'status_sdm'=>null,
-            'status'=>$status, */
+                'status_sdm'=>null,
+                'status'=>$status, */
                 'role' => $validated['role'],
-                'profile' => null,
                 'email' => $validated['email'],
                 /* 'password'=>$password, */
                 'created_by' => Auth::user()->id,
@@ -222,14 +195,14 @@ class UserController extends Controller
     public function destroy($id)
     {
         /* Get Data From DB & String Replace */
-        $oldEmailProfile = [DB::table('users')->where('id', $id)->pluck('email')];
+        /* $oldEmailProfile = [DB::table('users')->where('id', $id)->pluck('email')];
         $newOldEmailProfile = str_replace(array('[', '"', ']'), '', $oldEmailProfile[0]);
         $oldPhotoProfile = [DB::table('users')->where('id', $id)->pluck('profile')];
-        $newOldPhotoProfile = str_replace(array('[', '"', ']'), '', $oldPhotoProfile[0]);
+        $newOldPhotoProfile = str_replace(array('[', '"', ']'), '', $oldPhotoProfile[0]); */
 
         /* Delete Files from Storage */
-        Storage::delete('lib/images/profile/' . $newOldEmailProfile . '/' . $newOldPhotoProfile);
-        Storage::deleteDirectory('lib/images/profile/' . $newOldEmailProfile);
+        /* Storage::delete('lib/images/profile/' . $newOldEmailProfile . '/' . $newOldPhotoProfile);
+        Storage::deleteDirectory('lib/images/profile/' . $newOldEmailProfile); */
 
         /* Insert to History */
         /* DB::table('histories')
@@ -289,11 +262,27 @@ class UserController extends Controller
 
     public function view_profile()
     {
-        return view('master/profile');
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
+        return view('master/profile', compact(
+            'firstName',
+            'lastName'
+        ));
     }
 
     public function account_activity()
     {
-        return view('master/account-activity');
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
+        return view('master/account-activity', compact(
+            'firstName',
+            'lastName'
+        ));
     }
 }

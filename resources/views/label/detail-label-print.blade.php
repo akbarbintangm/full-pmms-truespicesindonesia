@@ -81,7 +81,7 @@
 @endsection
 
 @section('meta-link')
-    
+
 @endsection
 
 @section('content')
@@ -267,66 +267,62 @@
                                                     <tbody>
                                                         @foreach ($dataDetailLabel as $dataDetailLabel)
                                                             <tr>
-                                                                {{-- <form action="{{ route('print-label-kosong', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}" onsubmit="centeredPopup(this.action,'myWindow','1024','600','yes');return false" method="GET" id="updateBagian{{ $dataDetailLabel->no_bagian }}" enctype="multipart/form-data">
-                                                                    @csrf --}}
-                                                                    <td style="width: 5px;">
-                                                                        <div
-                                                                            class="custom-control custom-control-sm custom-checkbox">
-                                                                            <input type="checkbox"
-                                                                                class="custom-control-input" id="check1">
-                                                                            <label class="custom-control-label"
-                                                                                for="check1"></label>
+                                                                <td style="width: 5px;">
+                                                                    <div
+                                                                        class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input type="checkbox"
+                                                                            class="custom-control-input" id="check1">
+                                                                        <label class="custom-control-label"
+                                                                            for="check1"></label>
+                                                                    </div>
+                                                                </td>
+                                                                <td>{{ $dataDetailLabel->no_bagian }}</td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <div class="form-control-wrap">
+                                                                            <input name="berat_bruto" type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                id="outlined-xl" placeholder="0" onclick="this.select();" onkeyup="this.select();">
                                                                         </div>
-                                                                    </td>
-                                                                    <td>{{ $dataDetailLabel->no_bagian }}</td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <input name="berat_bruto" type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined"
-                                                                                    id="outlined-xl" disabled placeholder="0" value="{{ $dataDetailLabel->berat_bruto }}">
-                                                                            </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <div class="form-control-wrap">
+                                                                            <input name="berat_sak" type="number"
+                                                                                class="form-control form-control-xl form-control-outlined"
+                                                                                id="valSak" readonly placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
                                                                         </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <input name="berat_sak" type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined"
-                                                                                    id="valSak" disabled placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
-                                                                            </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <div class="form-control-wrap">
+                                                                            <input name="berat_netto" type="number"
+                                                                                class="form-control form-control-xl form-control-outlined"
+                                                                                id="outlined-xl" readonly placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
                                                                         </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <input name="berat_netto" type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined"
-                                                                                    id="outlined-xl" disabled placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
-                                                                            </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        @if(($dataDetailLabel->label_detail == NULL) || ($dataDetailLabel->label_detail_barcode == NULL))
-                                                                            {{-- <button type="submit" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em></button> --}}
-                                                                            <a href="{{ route('print-label-kosong', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
-                                                                                onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
-                                                                                class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
-                                                                            </a>
-                                                                        @else
-                                                                            <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
-                                                                                onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
-                                                                                class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
-                                                                            </a>
-                                                                        @endif
-                                                                    </td>
-                                                                    <td>
-                                                                        <a href="#" target="_blank"
-                                                                            class="btn btn-danger mb-3 text-right"><em
-                                                                                class="icon ni ni-cross"></em>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    @if(($dataDetailLabel->label_detail == NULL) || ($dataDetailLabel->label_detail_barcode == NULL))
+                                                                        {{-- <button type="submit" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em></button> --}}
+                                                                        <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
+                                                                            onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
+                                                                            class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
                                                                         </a>
-                                                                    </td>
-                                                                {{-- </form> --}}
+                                                                    @else
+                                                                        <a href="{{ route('print-label', ['id' => $dataDetailLabel->id_label, 'sid' => $dataDetailLabel->no_bagian]) }}"
+                                                                            onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false"
+                                                                            class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em>
+                                                                        </a>
+                                                                    @endif
+                                                                </td>
+                                                                <td>
+                                                                    <a href="#" target="_blank"
+                                                                        class="btn btn-danger mb-3 text-right"><em
+                                                                            class="icon ni ni-cross"></em>
+                                                                    </a>
+                                                                </td>
                                                             </tr>
                                                         @endforeach
                                                     </tbody>

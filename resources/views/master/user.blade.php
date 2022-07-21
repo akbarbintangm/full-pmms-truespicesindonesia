@@ -258,11 +258,7 @@
                                                                     {{ $allUsers->created_by }} <br>
                                                                     <em
                                                                         class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-<<<<<<< HEAD
-                                                                        class="d-none d-md-inline">{{ date('l, d M Y H:i:s', strtotime($allUsers->created_at)) }} WIB</span>
-=======
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allUsers->created_at)) }} WIB</span>
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
                                                                 </td>
                                                                 <td>
                                                                     <li>
@@ -309,7 +305,7 @@
                                                                                         </li>
                                                                                         @endif
                                                                                         <li>
-                                                                                            <a id="editData" onclick="editData()" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="justify edit-data" style="cursor:pointer;"
                                                                                             data-id="{{ $allUsers->id }}"
                                                                                             data-name="{{ $allUsers->name }}"
                                                                                             data-phone="{{ $allUsers->phone }}"
@@ -317,16 +313,15 @@
                                                                                             data-status-sdm="{{ $allUsers->status_sdm }}"
                                                                                             data-status="{{ $allUsers->status }}"
                                                                                             data-role="{{ $allUsers->role }}"
-                                                                                            data-profile="{{ $allUsers->profile }}"
                                                                                             data-email="{{ $allUsers->email }}"
                                                                                             >
                                                                                                 <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                                                                                             </a>
                                                                                         </li>
                                                                                         <li>
-                                                                                            <a id="deleteData" data-toggle="modal" data-target="#modalDelete" data-id="{{ $allUsers->id }}"
+                                                                                            <a data-toggle="modal" data-target="#modalDelete" data-id="{{ $allUsers->id }}"
                                                                                                 style="cursor: pointer;"
-                                                                                                class="justify">
+                                                                                                class="justify delete-data">
                                                                                                 <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                             </a>
                                                                                         </li>
@@ -390,7 +385,7 @@
                                     <label class="form-label" for="default-06">No. User</label>
                                     <div class="form-control-wrap ">
                                         <input type="text" class="form-control" required id="inPO"
-                                        value="{{ $lastID->id + 1 }}" disabled>
+                                        value="{{ $lastID->id + 1 }}" readonly>
                                     </div>
                                     {{-- </div> --}}
                                 </div>
@@ -412,7 +407,7 @@
                             <label class="form-label" for="default-06">Nama User</label>
                             <div class="form-control-wrap ">
                                 <input name="name" id="name_user" type="text" class="form-control" required
-                                placeholder="Cth: Kadek">
+                                placeholder="Cth: Kadek" style="text-transform: capitalize;">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -420,7 +415,7 @@
                                 <label class="form-label" for="default-06">Email</label>
                                 <div class="form-control-wrap ">
                                     <input name="email" id="email_user" type="email" class="form-control" required
-                                    placeholder="Cth: enricoreky@gmail.com">
+                                    placeholder="Cth: enricoreky@gmail.com" style="text-transform: lowercase;">
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -460,7 +455,7 @@
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. User</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" disabled>
+                                    <input name="" type="text" class="form-control" required id="inPO" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -481,7 +476,7 @@
                             <label class="form-label" for="default-06">Nama User</label>
                             <div class="form-control-wrap ">
                                 <input name="name" id="name_user_update" type="text" class="form-control" required
-                                placeholder="Cth: Kadek">
+                                placeholder="Cth: Kadek" style="text-transform: capitalize;">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -489,7 +484,7 @@
                                 <label class="form-label" for="default-06">Email</label>
                                 <div class="form-control-wrap ">
                                     <input name="email" id="email_user_update" type="email" class="form-control" required
-                                    placeholder="Cth: enricoreky@gmail.com">
+                                    placeholder="Cth: enricoreky@gmail.com" style="text-transform: capitalize;">
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -517,7 +512,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Hapus Bahan Baku</h5>
+                    <h5 class="modal-title">Hapus User</h5>
                     <a class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -526,7 +521,7 @@
                     <label>Apakah Anda ingin menghapus data ini?</label>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -541,7 +536,7 @@
     {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-    <script>
+    <script type="text/javascript">
         $(document).ready(function () {
             $.ajaxSetup({
                 headers: {
@@ -550,7 +545,7 @@
             });
         });
     </script>
-    <script>
+    <script type="text/javascript">
         $(document).ready(function() {
             $('#role_user').change(function() {
                 $('#valBB').html($(this).val());
@@ -559,27 +554,26 @@
                 $('#valSup').html($(this).val());
             }).change();
             $('#inPO').keyup(function() {
-                $('#valPO').html($('#inPO').val());
+                // $('#valPO').html($('#inPO').val());
             });
         });
     </script>
-    <script>
+    <script type="text/javascript">
         $(document).ready(function() {
-            $('#editData').on('click', function() {
+            $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
 
-                var id = $('#editData').data('id');
-                var name = $('#editData').data('name');
-                var phone = $('#editData').data('phone');
-                var staffcode = $('#editData').data('staff-code');
-                var statussdm = $('#editData').data('statu-sdm');
-                var status = $('#editData').data('status');
-                var role = $('#editData').data('role');
-                var profile = $('#editData').data('profile');
-                var email = $('#editData').data('email');
+                var id = $(this).data('id');
+                var name = $(this).data('name');
+                var phone = $(this).data('phone');
+                var staffcode = $(this).data('staff-code');
+                var statussdm = $(this).data('statu-sdm');
+                var status = $(this).data('status');
+                var role = $(this).data('role');
+                var email = $(this).data('email');
 
-                $('#infoPO').val(id);
+                $('#inPO').val(id);
                 $('#role_user_update').val(role);
                 $('#name_user_update').val(name);
                 $('#email_user_update').val(email);
@@ -591,14 +585,14 @@
             });
         });
     </script>
-    <script>
+    <script type="text/javascript">
         $(document).ready(function() {
-            $('#deleteData').on('click', function() {
-                var id = $('#deleteData').data('id');
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
                 var url = '{{ route('hapus-user', ':id') }}';
                 url = url.replace(':id', id);
                 /* $('#formDelete').attr('action',url); */
-                $('#deleteButton').on('click', function() {
+                $('.delete-button').on('click', function() {
                     location.href = url;
                 });
             });

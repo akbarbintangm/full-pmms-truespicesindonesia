@@ -248,25 +248,29 @@
                                                             </td>
                                                             <td>
                                                                 <div class="card card-bordered">
-                                                                    {{ $allMenuAccess->role }}
-                                                                    {{-- <ul class="link-list-opt">
-                                                                        <li><a href="#"><em
-                                                                                    class="icon ni ni-setting"></em><span>Kedatangan
-                                                                                    Bahan Baku</span></a></li>
-                                                                        <li><a href="#"><em
-                                                                                    class="icon ni ni-notify"></em><span>Transfer
-                                                                                    Produksi</span></a></li>
-                                                                        <li><a href="#"><em
-                                                                                    class="icon ni ni-activity-alt"></em><span>Cracking</span></a>
-                                                                        </li>
-                                                                    </ul> --}}
+                                                                    <ul class="link-list-opt">
+                                                                        @php
+                                                                            $explodedListMenu = explode(',',$allMenuAccess->list_menu);
+                                                                            /* $fistExplodedListMenu = $explodedListMenu[0];
+                                                                            $secondExplodedListMenu = $explodedListMenu[1];
+                                                                            $thirdExplodedListMenu = $explodedListMenu[2]; */
+                                                                        @endphp
+                                                                        @if ($explodedListMenu[0])
+                                                                            <li><a><em class="icon ni ni-setting"></em><span>Kedatangan Bahan Baku</span></a></li>
+                                                                        @elseif ($explodedListMenu[1])
+                                                                            <li><a><em class="icon ni ni-notify"></em><span>Transfer Produksi</span></a></li>
+                                                                        @elseif ($explodedListMenu[2])
+                                                                            <li><a><em class="icon ni ni-activity-alt"></em><span>Cracking</span></a></li>
+                                                                        @else
+                                                                        @endif
+                                                                    </ul>
                                                                 </div>
                                                             </td>
                                                             <td>
                                                                 {{ $allMenuAccess->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d M Y H:i:s', strtotime($allMenuAccess->created_at)) }} WIB</span>
+                                                                    class="d-none d-md-inline">{{ date('l, d M Y - H:i:s', strtotime($allMenuAccess->created_at)) }} WIB</span>
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -278,7 +282,7 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
                                                                                     data-id="{{ $allMenuAccess->id }}"
                                                                                     data-role="{{ $allMenuAccess->role }}"
                                                                                     data-list-menu="{{ $allMenuAccess->list_menu }}"
@@ -288,7 +292,7 @@
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" class="justify" style="cursor:pointer;"
+                                                                                    <a data-toggle="modal" data-target="#modalDelete" class="delete-data justify" style="cursor:pointer;"
                                                                                     data-id="{{ $allMenuAccess->id }}">
                                                                                         <span><em
                                                                                                 class="icon ni ni-trash-fill mr-2"></em>Delete</span>
@@ -348,19 +352,19 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama User Role</label>
                             <div class="form-control-wrap ">
-                                <input id="role" name="role" type="text" class="form-control" required placeholder="Cth: Kadek">
+                                <input id="role" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="default-07">Menu Akses</label>
                             <div class="form-control-wrap">
-                                <select id="list_menu" name="list_menu" class="form-select form-control form-control-lg" data-search="on" multiple>
+                                <select id="list_menu" name="list_menu[]" class="form-select form-control form-control-lg" data-search="on" multiple>
                                     <option value="option_select0" disabled>- Pilih Menu -</option>
                                     <optgroup>Incoming</optgroup>
-                                    <option value="option_select1">Kedatangan Bahan Baku</option>
+                                    <option value="Kedatangan Bahan Baku">Kedatangan Bahan Baku</option>
                                     <optgroup>Produksi</optgroup>
-                                    <option value="option_select2">Transfer Produksi</option>
-                                    <option value="option_select2">Cracking</option>
+                                    <option value="Transfer Produksi">Transfer Produksi</option>
+                                    <option value="Cracking">Cracking</option>
                                 </select>
                             </div>
                         </div>
@@ -391,19 +395,19 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama User Role</label>
                             <div class="form-control-wrap ">
-                                <input id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek">
+                                <input id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="default-07">Menu Akses</label>
                             <div class="form-control-wrap">
-                                <select id="list_menu_update" name="list_menu" class="form-select form-control form-control-lg" data-search="on" multiple>
+                                <select id="list_menu_update" name="list_menu[]" class="form-select form-control form-control-lg" data-search="on" multiple>
                                     <option value="option_select0" disabled>- Pilih Menu -</option>
                                     <optgroup>Incoming</optgroup>
-                                    <option value="option_select1">Kedatangan Bahan Baku</option>
+                                    <option value="Kedatangan Bahan Baku">Kedatangan Bahan Baku</option>
                                     <optgroup>Produksi</optgroup>
-                                    <option value="option_select2">Transfer Produksi</option>
-                                    <option value="option_select2">Cracking</option>
+                                    <option value="Transfer Produksi">Transfer Produksi</option>
+                                    <option value="Cracking">Cracking</option>
                                 </select>
                             </div>
                         </div>
@@ -432,7 +436,7 @@
                     <label>Apakah Anda ingin menghapus data ini?</label>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -471,13 +475,13 @@
     </script>
     <script>
         $(document).ready(function() {
-            $('#editData').on('click', function() {
+            $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
 
-                var id = $('#editData').data('id');
-                var role = $('#editData').data('role');
-                var list_menu = $('#editData').data('list-menu');
+                var id = $(this).data('id');
+                var role = $(this).data('role');
+                var list_menu = $(this).data('list-menu');
 
                 $('#infoPO').val(id);
                 $('#role_update').val(role);
@@ -491,12 +495,12 @@
     </script>
     <script>
         $(document).ready(function() {
-            $('#deleteData').on('click', function() {
-                var id = $('#deleteData').data('id');
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
                 var url = '{{ route('hapus-menu-access', ':id') }}';
                 url = url.replace(':id', id);
                 /* $('#formDelete').attr('action',url); */
-                $('#deleteButton').on('click', function() {
+                $('.delete-button').on('click', function() {
                     location.href = url;
                 });
             });

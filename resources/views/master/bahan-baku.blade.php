@@ -138,7 +138,6 @@
                                                                 Bahan Baku</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-
                                                         <div class="drodown">
                                                             <a href="#"
                                                                 class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
@@ -243,18 +242,14 @@
                                                     <tbody>
                                                         @foreach ($allRawMaterials as $allRawMaterials)
                                                         <tr>
-                                                            <td>{{ $allRawMaterials->id }}</td>
+                                                            <td>{{ $allRawMaterials->no_kode_bahan_baku }}</td>
                                                             <td>{{ $allRawMaterials->kode_bahan_baku }}</td>
                                                             <td>{{ $allRawMaterials->nama_bahan_baku }}</td>
                                                             <td>
                                                                 {{ $allRawMaterials->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-<<<<<<< HEAD
-                                                                    class="d-none d-md-inline">{{ date('l, d M Y H:i:s', strtotime($allRawMaterials->created_at)) }} WIB</span>
-=======
                                                                     class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allRawMaterials->created_at)) }} WIB</span>
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -266,7 +261,7 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
                                                                                     data-id="{{ $allRawMaterials->id }}"
                                                                                     data-kode-bahan-baku="{{ $allRawMaterials->kode_bahan_baku }}"
                                                                                     data-no-bahan-baku="{{ $allRawMaterials->no_kode_bahan_baku }}"
@@ -276,7 +271,7 @@
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="justify" data-id="{{ $allRawMaterials->id }}">
+                                                                                    <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allRawMaterials->id }}">
                                                                                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
@@ -338,8 +333,13 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">No. Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="{{-- {{ $lastID->id+1}} --}}"
-                                        disabled>
+                                    <input type="number" name="no_kode_bahan_baku" class="form-control" required id="inPO" readonly
+                                    @if (!$lastID)
+                                        value="1"
+                                    @else
+                                        value="{{ $lastID->no_kode_bahan_baku+1 }}"
+                                    @endif
+                                    >
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -347,7 +347,7 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">Kode Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input name="kode_bahan_baku" type="text" class="form-control" required placeholder="Cth: CL">
+                                    <input name="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -355,7 +355,7 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input name="nama_bahan_baku" type="text" class="form-control" required placeholder="Cth: Cloves">
+                                <input name="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
@@ -387,8 +387,7 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">No. Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO" value="{{-- {{ $lastID->id+1}} --}}"
-                                        disabled>
+                                    <input type="number" name="no_kode_bahan_baku" class="form-control" required id="no_bahan_baku_update" readonly>
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -432,7 +431,7 @@
                     <label>Apakah Anda ingin menghapus data ini?</label>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -456,21 +455,22 @@
                 $('#valSup').html($(this).val());
             }).change();
             $('#inPO').keyup(function() {
-                $('#valPO').html($('#inPO').val());
+                // $('#valPO').html($('#inPO').val());
             });
         });
     </script>
     <script>
         $(document).ready(function() {
-            $('#editData').on('click', function() {
+            $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
 
-                var id = $('#editData').data('id');
-                var nama_bahan_baku = $('#editData').data('nama-bahan-baku');
-                var kode_bahan_baku = $('#editData').data('kode-bahan-baku');
+                var id = $(this).data('id');
+                var no_bahan_baku = $(this).data('no-bahan-baku');
+                var nama_bahan_baku = $(this).data('nama-bahan-baku');
+                var kode_bahan_baku = $(this).data('kode-bahan-baku');
 
-                $('#infoPO').val(id);
+                $('#no_bahan_baku_update').val(no_bahan_baku);
                 $('#nama_bahan_baku_update').val(nama_bahan_baku);
                 $('#kode_bahan_baku_update').val(kode_bahan_baku);
 
@@ -482,16 +482,15 @@
     </script>
     <script>
         $(document).ready(function() {
-            $('#deleteData').on('click', function() {
-                var id = $('#deleteData').data('id');
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
                 var url = '{{ route('hapus-bahan-baku', ':id') }}';
                 url = url.replace(':id', id);
                 /* $('#formDelete').attr('action',url); */
-                $('#deleteButton').on('click', function() {
+                $('.delete-button').on('click', function() {
                     location.href = url;
                 });
             });
         });
     </script>
-
 @endsection

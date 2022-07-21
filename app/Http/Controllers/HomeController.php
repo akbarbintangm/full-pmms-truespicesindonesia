@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Arr;
 
 class HomeController extends Controller
 {
@@ -23,6 +26,14 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
+        return view('home', compact(
+            'firstName',
+            'lastName'
+        ));
     }
 }

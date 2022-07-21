@@ -16,6 +16,11 @@ class LabelController extends Controller
 {
     public function index()
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
         $countTotalLabel = DB::table('labels')->count();
         $allLabels = DB::table('labels')
                     ->join('users as users1','users1.id','labels.created_by')
@@ -26,6 +31,8 @@ class LabelController extends Controller
         $listRawMaterials = DB::table('raw_materials')->get();
         $listSuppliers = DB::table('suppliers')->get();
         return view('label/label-print', compact(
+            'firstName',
+            'lastName',
             'countTotalLabel',
             'allLabels',
             'listRawMaterial',
@@ -206,6 +213,11 @@ class LabelController extends Controller
 
     public function detail(Request $request, $id)
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
         $countTotalDetailLabel = DB::table('label_details')
                         ->join('labels', 'labels.id', 'label_details.id_label')
                         ->select('label_details.*','labels.*')
@@ -230,6 +242,8 @@ class LabelController extends Controller
             ->where('label_details.id_label', $id)
             ->get();
         return view('label/detail-label-print', compact(
+            'firstName',
+            'lastName',
             'countTotalDetailLabel',
             'countTotalWeightEstimation',
             'dataLabel',
@@ -243,13 +257,7 @@ class LabelController extends Controller
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $sid)
             ->first();
-        return view('label/print-label', compact(
-            'printDetailLabel'
-        ));
-    }
 
-    public function update_print_label(Request $request, $id, $sid)
-    {
         /* Fetch Row Labels */
         $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
         $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
@@ -258,16 +266,16 @@ class LabelController extends Controller
         /* Fetch Row Label Detail */
         $labels_details_data = DB::table('label_details')->where('no_bagian',$sid)->first();
 
-        /* if(($labels_details_data->label_detail == NULL) || ($labels_details_data->label_detail_barcode == NULL))
-        { */
+        if(($labels_details_data->label_detail == NULL) || ($labels_details_data->label_detail_barcode == NULL))
+        {
             $label_detail = $labels.'/'.$sid;
             $label_detail_barcode = $labels_barcodes.$sid;
 
             /* Validate */
             /* $validated = $request->validate([
-                'berat_bruto' => 'required|max:255',
-                'berat_sak' => 'required|max:255',
-                'berat_netto' => 'required|max:255',
+                'berat_bruto' => 'required',
+                'berat_sak' => 'required',
+                'berat_netto' => 'required',
             ],[
                 'berat_bruto' => 'This Field is Required',
                 'berat_sak' => 'This Field is Required',
@@ -275,7 +283,7 @@ class LabelController extends Controller
             ]); */
 
             /* Update data */
-            /* DB::table('label_details')
+            DB::table('label_details')
             ->where('id_label',$id)
             ->where('no_bagian',$sid)
             ->update(array(
@@ -288,7 +296,7 @@ class LabelController extends Controller
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
-            )); */
+            ));
 
             // Insert to DB for new data labels detail
             /* DB::table('label_details')
@@ -306,12 +314,19 @@ class LabelController extends Controller
                 'updated_at'=>Carbon::now()
             ]); */
 
-            /* return back()->with(['success' => 'Data Label berhasil di print.']); */
-            return dd($request);
-            return 'Try';
-        /* }
-        else { */
-            /* return back(); */
-        /* } */
+            return view('label/print-label', compact(
+                'printDetailLabel'
+            ))->with('success', 'Label berhasil di Print.');
+        }
+        else {
+            return view('label/print-label', compact(
+                'printDetailLabel'
+            ));
+        }
+    }
+
+    public function update_print_label(Request $request, $id, $sid)
+    {
+
     }
 }

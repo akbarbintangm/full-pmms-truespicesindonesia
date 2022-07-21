@@ -18,33 +18,24 @@ class RawMaterialController extends Controller
 {
     public function index()
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+
         $countTotalRawMaterial = DB::table('raw_materials')->count();
-<<<<<<< HEAD
-        $lastID = DB::table('raw_materials')->orderBy('id','DESC')->first();
+        $lastID = DB::table('raw_materials')->latest()->first();
         $allRawMaterials = DB::table('raw_materials')
                     ->join('users as users1','users1.id','raw_materials.created_by')
                     ->select('raw_materials.*','users1.name as created_by')
                     ->get();
-=======
-        $lastID = DB::table('raw_materials')->orderBy('id', 'DESC')->first();
-        $allRawMaterials = DB::table('raw_materials')
-            ->join('users as users1', 'users1.id', 'raw_materials.created_by')
-            ->select('raw_materials.*', 'users1.name as created_by')
-            ->get();
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         return view('master/bahan-baku', compact(
+            'firstName',
+            'lastName',
             'countTotalRawMaterial',
             'lastID',
             'allRawMaterials'
         ));
-    }
-
-    public function add()
-    {
-        $lastID = DB::table('raw_materials')->orderBy('id', 'DESC')->first();
-        return view('master.bahan-baku.create')->with([
-            'lastID' => $lastID
-        ]);
     }
 
     public function create(Request $request)
@@ -53,11 +44,11 @@ class RawMaterialController extends Controller
         $validated = $request->validate([
             'nama_bahan_baku' => 'required|max:255',
             'kode_bahan_baku' => 'required|max:255',
-            /* 'no_kode_bahan_baku' => 'required|max:255', */
+            'no_kode_bahan_baku' => 'required',
         ], [
             'nama_bahan_baku' => 'The Field is required',
             'kode_bahan_baku' => 'The Field is required',
-            /* 'no_kode_bahan_baku' => 'The Field is required', */
+            'no_kode_bahan_baku' => 'The Field is required',
         ]);
 
         // Insert to DB
@@ -65,7 +56,7 @@ class RawMaterialController extends Controller
             ->insert([
                 'nama_bahan_baku' => $validated['nama_bahan_baku'],
                 'kode_bahan_baku' => $validated['kode_bahan_baku'],
-                'no_kode_bahan_baku' =>/* $validated['no_kode_bahan_baku'] */ '',
+                'no_kode_bahan_baku' =>$validated['no_kode_bahan_baku'],
                 'created_by' => Auth::user()->id,
                 'created_at' => Carbon::now(),
                 'updated_by' => Auth::user()->id,
@@ -131,11 +122,11 @@ class RawMaterialController extends Controller
         $validated = $request->validate([
             'nama_bahan_baku' => 'required|max:255',
             'kode_bahan_baku' => 'required|max:255',
-            /* 'no_kode_bahan_baku' => 'required|max:255', */
+            'no_kode_bahan_baku' => 'required|max:255',
         ], [
             'nama_bahan_baku' => 'The Field is required',
             'kode_bahan_baku' => 'The Field is required',
-            /* 'no_kode_bahan_baku' => 'The Field is required', */
+            'no_kode_bahan_baku' => 'The Field is required',
         ]);
 
         // Update to DB
@@ -144,7 +135,7 @@ class RawMaterialController extends Controller
             ->update(array(
                 'nama_bahan_baku' => $validated['nama_bahan_baku'],
                 'kode_bahan_baku' => $validated['kode_bahan_baku'],
-                'no_kode_bahan_baku' =>/* $validated['no_kode_bahan_baku'] */ '',
+                'no_kode_bahan_baku' =>$validated['no_kode_bahan_baku'],
                 'created_by' => Auth::user()->id,
                 'created_at' => Carbon::now(),
                 'updated_by' => Auth::user()->id,

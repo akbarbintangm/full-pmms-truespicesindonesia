@@ -126,7 +126,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                        <button type="button" data-toggle="modal" data-target="#addModal"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Buat Form</span>
                                                         </button>
@@ -138,6 +138,41 @@
                                 </div>{{-- .nk-block-between --}}
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
+                                @error('email')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
@@ -150,13 +185,12 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalProductions }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrder"></canvas>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -179,60 +213,69 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-
-                                                            <td>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em>
-                                                                <span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y') }}</span>
-                                                            </td>
-                                                            <td>X.CL.FRD.001</td>
-                                                            <td><span
-                                                                    class="badge badge-md bg-info text-white border-white round-lg">Shift
-                                                                    1</span>
-                                                            </td>
-                                                            <td>21</td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a href="{{ route('detail-trf-produksi') }}"
-                                                                                        class="justify"><span><em
-                                                                                                class="icon ni ni-eye mr-2"></em>View
-                                                                                            Detail</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
+                                                            @foreach ($allProductions as $allProductions)
+                                                                <td>
+                                                                    <em
+                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em>
+                                                                    <span class="d-none d-md-inline">{{ date('l, d F Y', strtotime($allProductions->tanggal_permintaan)) }}</span>
+                                                                </td>
+                                                                <td>{{ $allProductions->label }}</td>
+                                                                <td>
+                                                                    @if ($allProductions->shift == 1)
+                                                                        <span class="badge badge-md bg-info text-white border-white round-lg">
+                                                                            Shift 1
+                                                                        </span>
+                                                                    @else
+                                                                        <span class="badge badge-md bg-warning text-white border-white round-lg">
+                                                                            Shift 2
+                                                                        </span>
+                                                                    @endif
+                                                                </td>
+                                                                <td>{{ $allProductions-> jumlah_permintaan }}</td>
+                                                                <td>
+                                                                    {{ $allProductions->created_by }} <br>
+                                                                    <em
+                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allProductions->created_at)) }} WIB</span>
+                                                                </td>
+                                                                <td>
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-menu-alt-r"></em></a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a href="{{ route('detail-transfer-produksi', ['id' => $allProductions->id ]) }}"
+                                                                                            class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a data-id="{{ $allProductions->id }}"
+                                                                                            data-toggle="modal"
+                                                                                            data-target="#editModal"
+                                                                                            data-tanggal-permintaan="{{ $allProductions->tanggal_permintaan }}"
+                                                                                            data-label="{{ $allProductions->id_label }}"
+                                                                                            data-shift="{{ $allProductions->shift }}"
+                                                                                            data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}"
+                                                                                            class="edit-data justify">
+                                                                                            <span><em
+                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a data-toggle="modal" data-target="#deleteModal" class="delete-data justify" data-id="{{ $allProductions->id }}" >
+                                                                                            <span><em
+                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
+                                                                    </li>
+                                                                </td>
+                                                            @endforeach
                                                         </tr>
-
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -240,7 +283,6 @@
                                         {{-- </div> --}}
                                         <!-- nk-block -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -250,14 +292,13 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" tabindex="-1" id="addModal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -267,50 +308,139 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-
+                    <form action="{{ route('tambah-transfer-produksi') }}" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
+                        @csrf
                         <div class="form-group">
                             <label class="form-label">Tgl. Permintaan</label>
                             <div class="form-control-wrap">
                                 <div class="form-icon form-icon-left">
                                     <em class="icon ni ni-calendar"></em>
                                 </div>
-                                <input type="text" class="form-control date-picker" id="datepicker"
-                                    data-date-format="d M yyyy" value="{{ date('d M Y') }}" disabled>
+                                <input name="tanggal_permintaan" type="text" class="form-control date-picker" id="datepicker"
+                                    data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="email-address">Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
+                                <select name="label" class="form-select form-control form-control-lg" data-search="on">
                                     <option value="default_option" disabled>- Cari Label -</option>
-                                    <option value="x">X.CL.FRD.001</option>
+                                    {{-- <option value="x">X.CL.FRD.001</option>
                                     <option value="x">X.NMSAT.FRD.001</option>
-                                    <option value="x">X.NMSHL.STV.001</option>
+                                    <option value="x">X.NMSHL.STV.001</option> --}}
+                                    @foreach ($listLabels1 as $listLabels1)
+                                        <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
-
                         <div class="form-group mt-2">
                             <label class="form-label" for="email-address">Shift</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
+                                <select name="shift" class="form-select form-control form-control-lg" data-search="on">
                                     <option value="default_option" disabled>- Pilih Shift -</option>
-                                    <option value="x">Shift 1 (08.00 - 16.00 WIB)</option>
-                                    <option value="x">Shift 2 (15.00 - 20.00 WIB)</option>
+                                    <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
+                                    <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Jumlah Permintaan Karung</label>
                             <div class="form-control-wrap">
-                                <input type="text" class="form-control " placeholder="Cth: 21">
+                                <input name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
                             </div>
                         </div>
                         <div class="form-group text-right">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                             <button type="submit" class="btn btn-lg btn-primary">Kirim</button>
                         </div>
                     </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" tabindex="-1" id="editModal">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Form Transfer Request</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form method="POST" enctype="multipart/form-data" class="form-validate is-alter">
+                        @csrf
+                        <div class="form-group">
+                            <label class="form-label">Tgl. Permintaan</label>
+                            <div class="form-control-wrap">
+                                <div class="form-icon form-icon-left">
+                                    <em class="icon ni ni-calendar"></em>
+                                </div>
+                                <input id="tanggal_permintaan_update" name="tanggal_permintaan" type="text" class="form-control date-picker" id="datepicker"
+                                data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email-address">Label</label>
+                            <div class="form-control-wrap">
+                                <select id="label_update" name="label" class="form-select form-control form-control-lg" data-search="on">
+                                    <option value="default_option" disabled>- Cari Label -</option>
+                                    {{-- <option value="x">X.CL.FRD.001</option>
+                                    <option value="x">X.NMSAT.FRD.001</option>
+                                    <option value="x">X.NMSHL.STV.001</option> --}}
+                                    @foreach ($listLabels2 as $listLabels2)
+                                        <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group mt-2">
+                            <label class="form-label" for="email-address">Shift</label>
+                            <div class="form-control-wrap">
+                                <select id="shift_update" name="shift" class="form-select form-control form-control-lg" data-search="on">
+                                    <option value="default_option" disabled>- Pilih Shift -</option>
+                                    <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
+                                    <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Jumlah Permintaan Karung</label>
+                            <div class="form-control-wrap">
+                                <input id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
+                            </div>
+                        </div>
+                        <div class="form-group text-right">
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="btn btn-lg btn-primary">Update</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" tabindex="-1" id="modalDelete">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Hapus Transfer Produksi</h5>
+                    <a class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <label>Apakah Anda ingin menghapus data ini?</label>
+                    <div class="form-group text-right mt-3">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -322,16 +452,65 @@
 
 @section('script')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 	<script>
 		$(".form-select").select2();
 	</script>
     <script type="text/javascript">
-       
         $(document).ready(function() {
             $('#datepicker').datepicker({
                 minDate: '+1d',
                 todayHighlight: true,
                 autoClose: true
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('#bbSelect').change(function() {
+                $('#valBB').html($(this).val());
+            }).change();
+            $('#supSelect').change(function() {
+                $('#valSup').html($(this).val());
+            }).change();
+            $('#inPO').keyup(function() {
+                // $('#valPO').html($('#inPO').val());
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('.edit-data').on('click', function() {
+                $('#formAdd').trigger("reset");
+                $('#formEdit').trigger("reset");
+
+                var id = $(this).data('id');
+                var tanggal_permintaan = $(this).data('tanggal-permintaan');
+                var label = $(this).data('label');
+                var shift = $(this).data('shift');
+                var jumlah_permintaan = $(this).data('jumlah-permintaan');
+
+                $('#tanggal_permintaan_update').val(tanggal_permintaan);
+                $('#label_update').val(label);
+                $('#shift_update').val(shift);
+                $('#jumlah_permintaan_update').val(jumlah_permintaan);
+
+                var url = '{{ route('update-transfer-produksi', ':id') }}';
+                url = url.replace(':id', id);
+                $('#formEdit').attr('action',url);
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
+                var url = '{{ route('hapus-transfer-produksi', ':id') }}';
+                url = url.replace(':id', id);
+                /* $('#formDelete').attr('action',url); */
+                $('.delete-button').on('click', function() {
+                    location.href = url;
+                });
             });
         });
     </script>

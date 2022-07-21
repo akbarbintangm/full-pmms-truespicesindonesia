@@ -55,15 +55,7 @@
                     <a href="#" data-toggle="dropdown" data-offset="50,-50">
                         <div class="user-avatar">
                             <span>
-                                @php
-                                    $email = Auth::user()->email;
-                                    $profile = Auth::user()->profile;
-                                @endphp
-                                @if(Auth::user()->profile == null)
-                                    AB
-                                @else
-                                    <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
-                                @endif
+                                {{ $firstName[0]."".$lastName[0] }}
                             </span>
                         </div>
                     </a>
@@ -72,11 +64,7 @@
                             <div class="user-card">
                                 <div class="user-avatar">
                                     <span>
-                                        @php
-                                        $email = Auth::user()->email;
-                                        $profile = Auth::user()->profile;
-                                    @endphp
-                                    <img src="{{ asset('lib/images/profile/' . $email . '/' . $profile) }}">
+                                        {{ $firstName[0]."".$lastName[0] }}
                                     </span>
                                 </div>
                                 <div class="user-info">
@@ -154,7 +142,7 @@
                                         Transfer Produksi</span></a>
                             </li>
                             <li class="nk-menu-item @yield('cracking-data-menu-item')">
-                                <a href="{{ route('mesin-cracking') }}" class="nk-menu-link"><span
+                                <a href="{{-- {{ route('mesin-cracking') }} --}}" class="nk-menu-link"><span
                                         class="nk-menu-text">Cracking</span>
                                 </a>
                             </li>

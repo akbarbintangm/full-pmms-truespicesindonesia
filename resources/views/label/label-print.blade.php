@@ -188,11 +188,7 @@
                                                                 {{ $allLabels->created_by }} <br>
                                                                 <em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-<<<<<<< HEAD
-                                                                    class="d-none d-md-inline">{{ date('l, d M Y H:i:s', strtotime($allLabels->created_at)) }} WIB</span>
-=======
                                                                     class="d-none d-md-inline">{{ date('l. d M Y - H:i:s', strtotime($allLabels->created_at)) }} WIB</span>
->>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
                                                             </td>
                                                             <td>
                                                                 <li>
@@ -207,7 +203,7 @@
                                                                                     <a href="{{ route('detail-label-print', ['id' => $allLabels->id]) }}" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a id="editData" data-toggle="modal" data-target="#modalEdit" class="justify" style="cursor:pointer;"
+                                                                                    <a class="edit-data justify" data-toggle="modal" data-target="#modalEdit" style="cursor:pointer;"
                                                                                     data-id="{{ $allLabels->id }}"
                                                                                     data-label="{{ $allLabels->label }}"
                                                                                     data-label-barcode="{{ $allLabels->label_barcode }}"
@@ -220,7 +216,7 @@
                                                                                     </a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a id="deleteData" data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="justify" data-id="{{ $allLabels->id }}">
+                                                                                    <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allLabels->id }}">
                                                                                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
@@ -364,7 +360,7 @@
                                 <label class="form-label" for="email-address">Bahan Baku</label>
                                 <div class="form-control-wrap">
                                     <div class="form-control-select">
-                                        <select name="bahan_baku" class="form-control js-select2" id="bbSelect" data-search="on">
+                                        <select name="bahan_baku" class="form-control js-select2" id="bbSelectUpdate" data-search="on">
                                             <option value="default_option" disabled>- Pilih Bahan Baku -</option>
                                             {{-- <option value="CL">CL - Cloves</option>
                                             <option value="NMAB">NMAB - Nutmeg ABCD</option>
@@ -383,7 +379,7 @@
                                 <label class="form-label">Supplier</label>
                                 <div class="form-control-wrap">
                                     <div class="form-control-select">
-                                        <select name="supplier" class="form-control" data-search="on" id="supSelect">
+                                        <select name="supplier" class="form-control" data-search="on" id="supSelectUpdate">
                                             <option value="default_option" disabled>- Pilih Supplier -</option>
                                             {{-- <option value="KDK">KDK - Kadek</option>
                                             <option value="FRD">FRD - Ferdy</option>
@@ -404,7 +400,7 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">No. PO</label>
                                 <div class="form-control-wrap">
-                                    <input name="no_po" id="no_po_update" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                    <input name="no_po" id="inPOUpdate" type="text" class="form-control" required placeholder="Cth: 0001">
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -422,7 +418,7 @@
                         <div class="card card-preview">
                             <div class="card-inner text-center">
                                 <h4>
-                                    <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span class="h4" id="valPO">0001</span>
+                                    <span class="h4">X</span>.<span class="h4" id="valBBUpdate">CL</span>.<span class="h4" id="valSupUpdate">FRD</span>.<span class="h4" id="valPOUpdate">0001</span>
                                 </h4>
                             </div>
                         </div>
@@ -452,7 +448,7 @@
                     <label>Apakah Anda ingin menghapus data ini?</label>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button id="deleteButton" type="submit" class="btn btn-lg btn-primary">Hapus</button>
+                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -478,28 +474,37 @@
             $('#inPO').keyup(function() {
                 $('#valPO').html($('#inPO').val());
             });
+
+            $('#bbSelectUpdate').change(function() {
+                $('#valBBUpdate').html($(this).val());
+            }).change();
+            $('#supSelectUpdate').change(function() {
+                $('#valSupUpdate').html($(this).val());
+            }).change();
+            $('#inPOUpdate').keyup(function() {
+                $('#valPOUpdate').html($('#inPOUpdate').val());
+            });
         });
     </script>
     <script>
         $(document).ready(function() {
-            $('#editData').on('click', function() {
+            $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
 
-                var id = $('#editData').data('id');
-                var label = $('#editData').data('label');
-                var label_barcode = $('#editData').data('label-barcode');
-                var berat_estimasi = $('#editData').data('berat_estimasi');
-                var no_po = $('#editData').data('no_po');
-                var bahan_baku = $('#editData').data('bahan-baku');
-                var supplier = $('#editData').data('supplier');
+                var id = $('.edit-data').data('id');
+                var label = $('.edit-data').data('label');
+                var label_barcode = $('.edit-data').data('label-barcode');
+                var berat_estimasi = $('.edit-data').data('berat-estimasi');
+                var no_po = $('.edit-data').data('no-po');
+                var bahan_baku = $('.edit-data').data('bahan-baku');
+                var supplier = $('.edit-data').data('supplier');
 
-                $('#infoPO_update').val(id);
                 $('#label_update').val(nama_bahan_baku);
-                $('#inPO_update').val(no_po);
+                $('#inPOUpdate').val(no_po);
                 $('#berat_estimasi_update').val(berat_estimasi);
-                $('#bahan_baku_update').val(bahan_baku);
-                $('#supplier_update').val(supplier);
+                $('#bbSelectUpdate').val(bahan_baku);
+                $('#supSelectUpdate').val(supplier);
 
                 var url = '{{ route('update-label-print', ':id') }}';
                 url = url.replace(':id', id);
@@ -509,12 +514,12 @@
     </script>
     <script>
         $(document).ready(function() {
-            $('#deleteData').on('click', function() {
-                var id = $('#deleteData').data('id');
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
                 var url = '{{ route('hapus-label-print', ':id') }}';
                 url = url.replace(':id', id);
                 /* $('#formDelete').attr('action',url); */
-                $('#deleteButton').on('click', function() {
+                $('.delete-button').on('click', function() {
                     location.href = url;
                 });
             });

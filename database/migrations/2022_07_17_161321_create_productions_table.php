@@ -15,6 +15,10 @@ return new class extends Migration
     {
         Schema::create('productions', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->date('tanggal_permintaan');
+            $table->bigInteger('id_label');
+            $table->integer('shift');
+            $table->bigInteger('jumlah_permintaan');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
