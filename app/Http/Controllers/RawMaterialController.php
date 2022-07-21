@@ -19,11 +19,19 @@ class RawMaterialController extends Controller
     public function index()
     {
         $countTotalRawMaterial = DB::table('raw_materials')->count();
+<<<<<<< HEAD
         $lastID = DB::table('raw_materials')->orderBy('id','DESC')->first();
         $allRawMaterials = DB::table('raw_materials')
                     ->join('users as users1','users1.id','raw_materials.created_by')
                     ->select('raw_materials.*','users1.name as created_by')
                     ->get();
+=======
+        $lastID = DB::table('raw_materials')->orderBy('id', 'DESC')->first();
+        $allRawMaterials = DB::table('raw_materials')
+            ->join('users as users1', 'users1.id', 'raw_materials.created_by')
+            ->select('raw_materials.*', 'users1.name as created_by')
+            ->get();
+>>>>>>> 92ff15b8edb77c1ed547354dfb35ab2436da6b2b
         return view('master/bahan-baku', compact(
             'countTotalRawMaterial',
             'lastID',
@@ -33,7 +41,7 @@ class RawMaterialController extends Controller
 
     public function add()
     {
-        $lastID = DB::table('raw_materials')->orderBy('id','DESC')->first();
+        $lastID = DB::table('raw_materials')->orderBy('id', 'DESC')->first();
         return view('master.bahan-baku.create')->with([
             'lastID' => $lastID
         ]);
@@ -46,7 +54,7 @@ class RawMaterialController extends Controller
             'nama_bahan_baku' => 'required|max:255',
             'kode_bahan_baku' => 'required|max:255',
             /* 'no_kode_bahan_baku' => 'required|max:255', */
-        ],[
+        ], [
             'nama_bahan_baku' => 'The Field is required',
             'kode_bahan_baku' => 'The Field is required',
             /* 'no_kode_bahan_baku' => 'The Field is required', */
@@ -54,15 +62,15 @@ class RawMaterialController extends Controller
 
         // Insert to DB
         DB::table('raw_materials')
-        ->insert([
-            'nama_bahan_baku'=>$validated['nama_bahan_baku'],
-            'kode_bahan_baku'=>$validated['kode_bahan_baku'],
-            'no_kode_bahan_baku'=>/* $validated['no_kode_bahan_baku'] */ '',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]);
+            ->insert([
+                'nama_bahan_baku' => $validated['nama_bahan_baku'],
+                'kode_bahan_baku' => $validated['kode_bahan_baku'],
+                'no_kode_bahan_baku' =>/* $validated['no_kode_bahan_baku'] */ '',
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ]);
 
 
         /* Insert to History */
@@ -111,7 +119,7 @@ class RawMaterialController extends Controller
 
     public function edit($id)
     {
-        $data = DB::table('raw_materials')->where('id',$id)->first();
+        $data = DB::table('raw_materials')->where('id', $id)->first();
         return view('master.bahan-baku.edit')->with([
             'data' => $data
         ]);
@@ -124,7 +132,7 @@ class RawMaterialController extends Controller
             'nama_bahan_baku' => 'required|max:255',
             'kode_bahan_baku' => 'required|max:255',
             /* 'no_kode_bahan_baku' => 'required|max:255', */
-        ],[
+        ], [
             'nama_bahan_baku' => 'The Field is required',
             'kode_bahan_baku' => 'The Field is required',
             /* 'no_kode_bahan_baku' => 'The Field is required', */
@@ -132,16 +140,16 @@ class RawMaterialController extends Controller
 
         // Update to DB
         DB::table('raw_materials')
-        ->where('id',$id)
-        ->update(array(
-            'nama_bahan_baku'=>$validated['nama_bahan_baku'],
-            'kode_bahan_baku'=>$validated['kode_bahan_baku'],
-            'no_kode_bahan_baku'=>/* $validated['no_kode_bahan_baku'] */'',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ));
+            ->where('id', $id)
+            ->update(array(
+                'nama_bahan_baku' => $validated['nama_bahan_baku'],
+                'kode_bahan_baku' => $validated['kode_bahan_baku'],
+                'no_kode_bahan_baku' =>/* $validated['no_kode_bahan_baku'] */ '',
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ));
         return redirect()->route('bahan-baku')->with('success', 'Data Bahan Baku berhasil diedit.');
     }
 
@@ -166,8 +174,8 @@ class RawMaterialController extends Controller
 
         /* Delete Row from DB */
         DB::table('raw_materials')
-        ->where('raw_materials.id', $id)
-        ->delete();
+            ->where('raw_materials.id', $id)
+            ->delete();
 
         /* Insert to History */
         /* DB::table('histories')
