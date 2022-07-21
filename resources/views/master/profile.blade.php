@@ -119,6 +119,11 @@
                                                     </div>
                                                 </div>
                                             </div><!-- .nk-block-head -->
+                                            @php
+                                                $email = Auth::user()->email;
+                                                $profile = Auth::user()->profile;
+                                                $phone = Auth::user()->phone;
+                                            @endphp
                                             <div class="nk-block">
                                                 <div class="nk-data data-list">
                                                     <div class="data-head">
@@ -128,7 +133,7 @@
                                                         data-target="#modal-update-profile">
                                                         <div class="data-col">
                                                             <span class="data-label">Full Name</span>
-                                                            <span class="data-value">Abu Bin Ishtiyak</span>
+                                                            <span class="data-value">{{ Auth::user()->name; }}</span>
                                                         </div>
                                                         <div class="data-col data-col-end"><span class="data-more"><em
                                                                     class="icon ni ni-forward-ios"></em></span></div>
@@ -137,7 +142,7 @@
                                                     <div class="data-item">
                                                         <div class="data-col">
                                                             <span class="data-label">Email</span>
-                                                            <span class="data-value">info@softnio.com</span>
+                                                            <span class="data-value">{{ Auth::user()->email; }}</span>
                                                         </div>
                                                         <div class="data-col data-col-end"><span
                                                                 class="data-more disable"><em
@@ -147,7 +152,7 @@
                                                         data-target="#modal-update-profile">
                                                         <div class="data-col">
                                                             <span class="data-label">Phone Number</span>
-                                                            <span class="data-value text-soft">08974879215</span>
+                                                            <span class="data-value  {{ Auth::user()->phone == null ? 'text-danger' : 'text-soft'  }}">{{ Auth::user()->phone == null ? 'Phone number not added!' : Auth::user()->phone  }}</span>
                                                         </div>
                                                         <div class="data-col data-col-end"><span class="data-more"><em
                                                                     class="icon ni ni-forward-ios"></em></span></div>
@@ -181,8 +186,8 @@
                                                             <span>AB</span>
                                                         </div>
                                                         <div class="user-info">
-                                                            <span class="lead-text">Abu Bin Ishtiyak</span>
-                                                            <span class="sub-text">Supervisor</span>
+                                                            <span class="lead-text">{{ Auth::user()->name; }}</span>
+                                                            <span class="sub-text">{{ Auth::user()->role; }}</span>
                                                         </div>
 
                                                     </div><!-- .user-card -->
