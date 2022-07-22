@@ -21,6 +21,9 @@
     <link rel="stylesheet" href="https://jeremyfagis.github.io/dropify/dist/css/dropify.min.css">
     <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script>
     <link rel="stylesheet" href="{{ asset('lib/css/main.min.css') }}">
+    <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    {{-- Custom CSS --}}
+    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
     @yield('meta-link')
 </head>
 

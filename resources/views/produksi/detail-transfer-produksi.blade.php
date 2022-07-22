@@ -82,120 +82,7 @@
 @endsection
 
 @section('meta-link')
-    <style>
-        .screenshot-image {
-            width: 150px;
-            height: 90px;
-            border-radius: 4px;
-            border: 2px solid whitesmoke;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-            position: absolute;
-            bottom: 5px;
-            left: 10px;
-            background: white;
-        }
-
-        .display-cover {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 70%;
-            margin: 5% auto;
-            position: relative;
-        }
-
-        video {
-            //margin: 5% auto;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .video-options {
-            position: absolute;
-            left: 20px;
-            top: 30px;
-        }
-
-        .controls {
-            position: absolute;
-            right: 20px;
-            top: 20px;
-            display: flex;
-        }
-
-        .controls>button {
-            width: 45px;
-            height: 45px;
-            text-align: center;
-            border-radius: 100%;
-            margin: 0 6px;
-            background: transparent;
-
-            &:hover {
-                svg {
-                    color: white !important;
-                }
-            }
-        }
-
-        @media (min-width: 300px) and (max-width: 400px) {
-            .controls {
-                flex-direction: column;
-
-                button {
-                    margin: 5px 0 !important;
-                }
-            }
-        }
-
-        .controls>button>svg {
-            height: 20px;
-            width: 18px;
-            text-align: center;
-            margin: 0 auto;
-            padding: 0;
-        }
-
-        .controls button:nth-child(1) {
-            border: 2px solid #D2002E;
-
-            svg {
-                color: #D2002E;
-            }
-        }
-
-        .controls button:nth-child(2) {
-            border: 2px solid #008496;
-
-            svg {
-                color: #008496;
-            }
-        }
-
-        .controls button:nth-child(3) {
-            border: 2px solid #00B541;
-
-            svg {
-                color: #00B541;
-            }
-        }
-
-        .controls>button {
-            width: 45px;
-            height: 45px;
-            text-align: center;
-            border-radius: 100%;
-            margin: 0 6px;
-            background: transparent;
-
-            &:hover {
-                svg {
-                    color: white;
-                }
-            }
-        }
-
-    </style>
+    
 @endsection
 
 @section('content')
@@ -271,8 +158,7 @@
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label"><span><em
-                                                                            class="icon ni ni-info mr-2"
+                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2"
                                                                             data-toggle="tooltip"
                                                                             title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
                                                             </div>
@@ -292,12 +178,21 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
+                                                <p class="form-label text-danger blink">
+                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                    Arahkan kursor ke field tersebut, untuk memulai scan label!
+                                                </p>
                                                 <form action="">
-                                                    <div class="text-right">
-
-                                                        <a href="{{-- {{ route('mesin-cracking') }} --}}"
-                                                            class="btn btn-secondary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Next Cracking</span>
+                                                    <div class="row ">
+                                                        <div class="form-group col-10">
+                                                            <input type="text" id="form-scan"
+                                                                class="form-control form-control-xl form-control-outlined outlined"
+                                                                placeholder="Klik disini, untuk melakukan scan label"
+                                                                readonly>
+                                                        </div>
+                                                        <a href="{{-- {{ route('mesin-cracking') }} --}}" class="btn btn-primary mb-4 col-2"
+                                                            style="font-size: 1.2em"><em
+                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>
                                                     </div>
                                                     <table class="datatable-init table">
@@ -317,32 +212,37 @@
                                                                 <td>001</td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="Berat Bruto (Kg)">
+                                                                        <input type="text"
+                                                                            class="form-control form-control-xl form-control-outlined"
+                                                                            placeholder="Berat Bruto (Kg)" readonly>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0.2" value="0.2" disabled>
+                                                                        <input type="text"
+                                                                            class="form-control form-control-xl form-control-outlined"
+                                                                            placeholder="0.2" value="0.2" readonly>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="25.0" disabled>
+                                                                        <input type="text"
+                                                                            class="form-control form-control-xl form-control-outlined"
+                                                                            placeholder="25.0" readonly>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0" value="0" disabled>
+                                                                        <input type="text"
+                                                                            class="form-control form-control-xl form-control-outlined"
+                                                                            placeholder="0" value="0" readonly>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0" disabled>
+                                                                        <input type="text"
+                                                                            class="form-control form-control-xl form-control-outlined"
+                                                                            placeholder="0" readonly>
                                                                     </div>
                                                                 </td>
                                                                 <td>
@@ -381,5 +281,5 @@
 @endsection
 
 @section('script')
-
+   
 @endsection

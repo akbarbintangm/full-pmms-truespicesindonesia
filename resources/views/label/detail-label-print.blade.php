@@ -144,7 +144,7 @@
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
-                                                            <div class="col-xl-6">
+                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                                                 <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} -
                                                                     {{ $dataLabel->nama_bahan_baku }}</h5>
                                                                 <p class="card-text"><em
@@ -152,7 +152,7 @@
                                                                     - {{ $dataLabel->nama_supplier }}
                                                                 </p>
                                                             </div>
-                                                            <div class="col-xl-6 text-right">
+                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total Karung : <b class="total-sack">{{-- {{ $countTotalDetailLabel }} --}}</b> Bag</h5>
                                                                 {{-- <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
                                                                 </p>
