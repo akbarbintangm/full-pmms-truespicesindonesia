@@ -144,7 +144,7 @@
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
-                                                            <div class="col-xl-6">
+                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                                                 <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} -
                                                                     {{ $dataLabel->nama_bahan_baku }}</h5>
                                                                 <p class="card-text"><em
@@ -152,7 +152,7 @@
                                                                     - {{ $dataLabel->nama_supplier }}
                                                                 </p>
                                                             </div>
-                                                            <div class="col-xl-6 text-right">
+                                                            <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total Karung : {{ $countTotalDetailLabel }} Bag</h5>
                                                                 {{-- <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
                                                                 </p>
@@ -281,7 +281,7 @@
                                                                     <div class="form-group">
                                                                         <div class="form-control-wrap">
                                                                             <input name="berat_bruto" type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                id="outlined-xl" placeholder="0">
+                                                                                id="outlined-xl" placeholder="0" readonly>
                                                                         </div>
                                                                     </div>
                                                                 </td>
@@ -290,7 +290,7 @@
                                                                         <div class="form-control-wrap">
                                                                             <input name="berat_sak" type="number"
                                                                                 class="form-control form-control-xl form-control-outlined"
-                                                                                id="valSak" readonly placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
+                                                                                id="valSak"  placeholder="0" value="{{ $dataDetailLabel->berat_sak }}" readonly>
                                                                         </div>
                                                                     </div>
                                                                 </td>
@@ -299,7 +299,7 @@
                                                                         <div class="form-control-wrap">
                                                                             <input name="berat_netto" type="number"
                                                                                 class="form-control form-control-xl form-control-outlined"
-                                                                                id="outlined-xl" readonly placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
+                                                                                id="outlined-xl"  placeholder="0" value="{{ $dataDetailLabel->berat_netto }}" readonly>
                                                                         </div>
                                                                     </div>
                                                                 </td>
