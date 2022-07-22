@@ -281,7 +281,7 @@
                                                                     <div class="form-group">
                                                                         <div class="form-control-wrap">
                                                                             <input name="berat_bruto" type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                id="outlined-xl" placeholder="0" onclick="this.select();" onkeyup="this.select();">
+                                                                                id="outlined-xl" placeholder="0">
                                                                         </div>
                                                                     </div>
                                                                 </td>

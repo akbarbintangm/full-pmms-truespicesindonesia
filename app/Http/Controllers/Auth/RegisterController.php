@@ -113,51 +113,13 @@ class RegisterController extends Controller
                 'status_sdm'=>null,
                 'status'=>$status,
                 'role'=>$role,
-                'profile'=>null,
                 'email'=>$validated['email'],
                 'password'=>$validated['password'],
-                'created_by'=>null,
+                'created_by'=>1,
                 'created_at'=>Carbon::now(),
-                'updated_by'=>null,
+                'updated_by'=>1,
                 'updated_at'=>Carbon::now()
             ]);
-
-            /* Get Data From DB & String Replace */
-            $data = [DB::table('users')->where('email',$validated['email'])->pluck('id')];
-            $newData = str_replace(array('[','"',']'), '', $data[0]);
-
-            /* String to lower & String Replace */
-            $lowerString = strtolower($validated['name']);
-            $newNameString = str_replace([' '], '_', $lowerString);
-
-            /* Rename Files */
-            $uploadedProfile = $newNameString.'.png';
-
-            // Check Photo Profile Files
-            if(file_exists(public_path('lib/images/profile/'.$validated['email']))) {
-                /* Deleting Folder if Exists */
-                Storage::delete('lib/images/profile/'.$validated['email'].'/'.$uploadedProfile);
-                Storage::deleteDirectory('lib/images/profile/'.$validated['email']);
-                /* Uploading Processes */
-                Storage::makeDirectory('lib/images/profile/'.$validated['email']);
-                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/'.$validated['email'].'/'.$uploadedProfile);
-            }
-            else {
-                /* Uploading Processes */
-                Storage::makeDirectory('lib/images/profile/'.$validated['email']);
-                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/'.$validated['email'].'/'.$uploadedProfile);
-            }
-
-            /* Update Data to DB */
-            DB::table('users')
-            ->where('email',$validated['email'])
-            ->update(array(
-                'profile'=>$uploadedProfile,
-                'created_by'=>$newData,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>$newData,
-                'updated_at'=>Carbon::now()
-            ));
 
             /* Insert to History */
             /* DB::table('histories')
