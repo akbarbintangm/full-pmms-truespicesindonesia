@@ -87,7 +87,7 @@ class LabelController extends Controller
         $label_detail_barcode = $label_barcode . $no_bagian;
 
         // Insert to DB
-        DB::table('label_details')
+        /* DB::table('label_details')
             ->insert([
                 'id_label' => $labels,
                 'no_bagian' => $no_bagian,
@@ -100,7 +100,7 @@ class LabelController extends Controller
                 'created_at' => Carbon::now(),
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
-            ]);
+            ]); */
 
         /* Insert to History */
         /* DB::table('histories')
@@ -251,6 +251,11 @@ class LabelController extends Controller
         ));
     }
 
+    public function save_detail(Request $request, $id)
+    {
+        return redirect()->route('transfer-produksi')->with('success', 'Tambah Incoming Bahan Baku dan Print Label selesai, Silahkan isi form Transfer Produksi.');
+    }
+
     public function print_label(Request $request, $id, $sid)
     {
         $printDetailLabel = DB::table('label_details')
@@ -272,7 +277,7 @@ class LabelController extends Controller
             $label_detail_barcode = $labels_barcodes.$sid;
 
             /* Validate */
-            /* $validated = $request->validate([
+            $validated = $request->validate([
                 'berat_bruto' => 'required',
                 'berat_sak' => 'required',
                 'berat_netto' => 'required',
@@ -280,7 +285,7 @@ class LabelController extends Controller
                 'berat_bruto' => 'This Field is Required',
                 'berat_sak' => 'This Field is Required',
                 'berat_netto' => 'This Field is Required',
-            ]); */
+            ]);
 
             /* Update data */
             DB::table('label_details')
