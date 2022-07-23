@@ -238,7 +238,7 @@
                                                         <button type="submit" class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print Label</span></button>
                                                         <button type="submit" class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
                                                     </div>
-                                                    <table id="table" class="datatable-init table">
+                                                    <table id="table" class="{{-- datatable-init --}} table">
                                                         <thead>
                                                             <tr>
                                                                 <th>
@@ -552,6 +552,12 @@
                 $(this).closest('tr').remove();
                 $(this).parent().parent().remove();
                 i--;
+                if(i < 1) {
+                    $('.save-all-row').attr('disabled','disabled');
+                }
+                else {
+                    $('.save-all-row').removeAttr('disabled','disabled');
+                }
             }
             $('.total-sack').html(i-1);
             $('.total-actual').html(berat_netto_delete);
