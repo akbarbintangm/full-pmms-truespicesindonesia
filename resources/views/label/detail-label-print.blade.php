@@ -194,19 +194,19 @@
                                                         <div class="row">
                                                             <div class="col-xl-4">
                                                                 <div class="row">
-                                                                    <div class="col-xl-8">
+                                                                    <div class="col-xl-12">
                                                                         <div class="form-control-wrap">
-                                                                            <label for=""><span class="iconify mr-1"
-                                                                                    data-icon="healthicons:weight-outline"></span>Berat
-                                                                                Sak (Kg)</label>
-                                                                            <div class="form-control-select">
-                                                                                <select class="form-control sak-select">
-                                                                                    <option value="default_option" disabled selected>
-                                                                                        - Berat Sak (Kg) -</option>
+                                                                            <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat Sak (Kg)</label>
+                                                                            <div class="input-group form-control-select">
+                                                                                <select class="form-control sak-select" style="cursor: pointer;">
+                                                                                    <option value="default_option" disabled selected>- Berat Sak (Kg) -</option>
                                                                                     <option value="0.2">0.2 Kg</option>
                                                                                     <option value="0.5">0.5 Kg</option>
                                                                                     <option value="1.0">1.0 Kg</option>
                                                                                 </select>
+                                                                                <div class="input-group-append">
+                                                                                    <button class="reset-all-row btn btn-outline-dark mb-3 text-right"><em class="icon ni ni-undo"></em></button>
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -424,6 +424,7 @@
         $('.print-all-row').attr('disabled','disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
         $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
         $(".sak-select").addClass('is-invalid');
+        $('.reset-all-row').attr('disabled','disabled');
 
         $(document).on('input', '.form-control', function() {
             var i;
@@ -445,6 +446,8 @@
                 $('#berat-sak-'+idx).val($('.sak-select').val());
                 $('#berat-netto-'+idx).val(total_netto);
                 $('.add-first-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus pilih Berat Sak terlebih dahulu');
+                $('.sak-select').attr('disabled','disabled');
+                $('.reset-all-row').removeAttr('disabled','disabled');
             });
             /* Input Value on keyup event */
             $('#berat-bruto-'+idx).on('keyup', function() {
@@ -457,6 +460,9 @@
                 }
             });
             $('#berat-netto-'+idx).val(total_netto);
+            $('#berat-sak-'+idx).on('change', function() {
+                $('#berat-netto-'+idx).val(total_netto);
+            });
             /* Selecting for all input */
             for(i=0; i<=idxmax; i++) {
                 $('#berat-sak-'+i).val($('.sak-select').val());
@@ -481,10 +487,10 @@
             /* Checker Option changer */
             $('.check-all').change(function() {
                 if ($('.check-all:checked').length > 0) {
-                    /* $('#check-'+idx).checked() == true; */
+                    $('.check-'+idx).checked() == true;
                     $('.print-all-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus pilih beberapa label terlebih dahulu');
                 } else {
-                    /* $('#check-'+idx).checked() == false; */
+                    $('.check-'+idx).checked() == false;
                     $('.print-all-row').attr('disabled','disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
                 }
             });
@@ -503,7 +509,7 @@
             <tr>
                 <td style="width: 5px;">
                     <div class="custom-control custom-control-sm custom-checkbox">
-                        <input data-idx="`+loop+`" id="check-`+loop+`" name="label[`+loop+`][check]" type="checkbox" class="custom-control-input">
+                        <input data-idx="`+loop+`" id="check-`+loop+`" name="label[`+loop+`][check]" type="checkbox" class="check-`+loop+` custom-control-input">
                         <label class="custom-control-label" for="check-`+loop+`"></label>
                     </div>
                 </td>
@@ -538,6 +544,7 @@
             </tr>
             `);
             i++;
+            $('#berat-sak-'+loop).val($('.sak-select').val());
             $('.total-sack').html(i-1);
             return false;
         });
@@ -552,16 +559,19 @@
                 $(this).closest('tr').remove();
                 $(this).parent().parent().remove();
                 i--;
-                if(i < 1) {
-                    $('.save-all-row').attr('disabled','disabled');
-                }
-                else {
-                    $('.save-all-row').removeAttr('disabled','disabled');
-                }
             }
             $('.total-sack').html(i-1);
             $('.total-actual').html(berat_netto_delete);
             return false;
+        });
+
+        /* Reset Rows and Choose Sack weight*/
+        $('.reset-all-row').on('click', function() {
+            i = 1;
+            $('.table-body tr').remove();
+            $('.total-actual').html(0);
+            $('.sak-select').removeAttr('disabled','disabled').addClass('is-invalid').removeClass('is-valid');
+            $('.add-first-row').attr('disabled','disabled');
         });
     </script>
 @endsection
