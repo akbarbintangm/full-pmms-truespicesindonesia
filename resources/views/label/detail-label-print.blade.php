@@ -201,7 +201,7 @@
                                                                                 Sak (Kg)</label>
                                                                             <div class="form-control-select">
                                                                                 <select class="form-control sak-select">
-                                                                                    <option value="default_option" disabled>
+                                                                                    <option value="default_option" disabled selected>
                                                                                         - Berat Sak (Kg) -</option>
                                                                                     <option value="0.2">0.2 Kg</option>
                                                                                     <option value="0.5">0.5 Kg</option>
@@ -235,18 +235,16 @@
                                                     @csrf
                                                     <div class="text-right">
                                                         <button class="add-first-row btn btn-info mb-3 text-right"><em class="icon ni ni-plus"></em>Tambah Label</button>
-                                                        <a href="#" class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-printer"></em><span>Print Label</span>
-                                                        </a>
-                                                        <button type="submit" class="btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                        <button type="submit" class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print Label</span></button>
+                                                        <button type="submit" class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
                                                     </div>
                                                     <table id="table" class="datatable-init table">
                                                         <thead>
                                                             <tr>
                                                                 <th>
                                                                     <div class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input type="checkbox" class="custom-control-input" id="checkall">
-                                                                        <label class="custom-control-label" for="checkall"></label>
+                                                                        <input type="checkbox" class="custom-control-input check-all" id="check-all">
+                                                                        <label class="custom-control-label" for="check-all"></label>
                                                                     </div>
                                                                 </th>
                                                                 <th>No. Bag</th>
@@ -261,52 +259,6 @@
                                                         </tbody>
                                                     </table>
                                                 </form>
-                                                {{-- <button type="#" id="tambahbarang" class="btn btn-success edit"  style="float: right" >+ Tambah barang</button><br><br>
-                                                    <div class="box-body" id="container">
-                                                    <table id="tablebarangpengiriman" class="table table-bordered table-striped display nowrap perhitungan" >
-                                                        <thead>
-                                                        <tr>
-                                                        <th>Nama Barang</th>
-                                                        <th>Partai</th>
-                                                        <th>Qty(coly)</th>
-                                                        <th>Tonase/Meter</th>
-                                                        <th>P (CM)</th>
-                                                        <th>L (CM)</th>
-                                                        <th>T (CM)</th>
-                                                        <th>Kubikasi (CM <sup>3</sup>)</th>
-                                                        <th>Kubikasi (M <sup>3</sup>)</th>
-                                                        <th>action</th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody id="bodybarang" >
-                                                            <tr>
-                                                                <td><input type="text" id="namabarang-0" name="barang[0][namabarang]"  data-idx="0" required> </td>
-                                                            <td><input style="resize:none;width:70px;height:27px;" type="text" id="partai-0" name="barang[0][partai]"  data-idx="0" required> </td>
-                                                                <td><input style="resize:none;width:70px;height:27px;"type="number" id="qty-0" name="barang[0][qty]" class="input-change"  data-idx="0" onkeypress="return isNumberKey(event);" required></td>
-                                                            <td> <select class="form-control" id="tonasemeter-0" name="barang[0][tonasemeter]" data-idx="0"> <option value="Centi Meter" required>Centi Meter</option><option value="Meter" required>Meter</option><option value="Tonase">Tonase</option></select></td>
-                                                                <td><input style="resize:none;width:70px;height:27px;" type="number" step='0.001' value='0.000' placeholder='0.000' id="panjang-0" name="barang[0][panjang]" class="input-change"  data-idx="0" required ></td>
-                                                                <td><input style="resize:none;width:70px;height:27px;" type="number" step='0.001' value='0.000' placeholder='0.000' id="lebar-0" name="barang[0][lebar]"  class="input-change"  data-idx="0" required></td>
-                                                                <td><input style="resize:none;width:70px;height:27px;" type="number" step='0.001' value='0.000' placeholder='0.000' id="tinggi-0" name="barang[0][tinggi]"  class="input-change"  data-idx="0" required></td>
-                                                            <td><input style="resize:none;width:100px;height:27px;" type="text" id="hasilcm-0" step='0.001' value="0.000" name="barang[0][hasilcm]" class="input-change"  data-idx="0"  readonly="readonly"></td>
-                                                                <td><input style="resize:none;width:100px;height:27px;"type="text" id="hasil-0" step='0.001' value="0.000" name="barang[0][hasil]" class="input-change"  data-idx="0"  readonly="readonly"></td>
-                                                            <td></td>
-                                                            </tr>
-                                                        </tbody>
-                                                        <tfoot id="footbarang">
-                                                        <tr>
-                                                            <td></td>
-                                                            <td style="text-align: right;"><b>TOTAL QTY</b></td>
-                                                            <td><input style="resize:none;width:70px;height:27px;" type="text" id="totalqtycoly"class="totalqtycoly" name="totalqtycoly" disabled="disabled" ></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                            <td></td>
-                                                            <td style="text-align: right;"><b>TOTAL (CM <sup>3</sup>/ M <sup>3</sup>)</b></td>
-                                                            <td><input style="resize:none;width:100px;height:27px;" type="text" id="totalkubikasicm" class="totalkubikasicm" name="totalkubikasicm" disabled="disabled"></td>
-                                                            <td><input style="resize:none;width:100px;height:27px;" type="text" id="totalkubikasi" class="totalkubikasi" name="totalkubikasi" disabled="disabled" ></td>
-                                                            <td></td>
-                                                        </tr>
-                                                        </tfoot>
-                                                    </table> --}}
                                             </div>
                                         </div><!-- .card-preview -->
                                     </div>
@@ -468,12 +420,85 @@
         var loop = 0;
         $('.total-actual').html(0);
         $('.total-sack').html(0);
+        $('.add-first-row').attr('disabled','disabled').attr('title','Anda harus pilih Berat Sak terlebih dahulu');
+        $('.print-all-row').attr('disabled','disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
+        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+        $(".sak-select").addClass('is-invalid');
+
+        $(document).on('input', '.form-control', function() {
+            var i;
+            var idx = $(this).data('idx');
+            var idxmax = 0;
+            var all_netto = 0;
+            /* Fetch idxmax from idx */
+            $(".table-body tr td input[data-idx]").each(function(){
+                var value = $(this).attr("data-idx");
+                idxmax = idxmax < value ? value : idxmax;
+            });
+            /* Calculation */
+            var berat_bruto = $('#berat-bruto-'+idx).val();
+            var berat_sak = $('#berat-sak-'+idx).val();
+            var berat_netto = $('#berat-netto-'+idx).val();
+            var total_netto = berat_bruto - berat_sak;
+            /* Select Option changer */
+            $('.sak-select').on('change', function() {
+                $('#berat-sak-'+idx).val($('.sak-select').val());
+                $('#berat-netto-'+idx).val(total_netto);
+                $('.add-first-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus pilih Berat Sak terlebih dahulu');
+            });
+            /* Input Value on keyup event */
+            $('#berat-bruto-'+idx).on('keyup', function() {
+                $('#berat-netto-'+idx).val(total_netto);
+                if($('#berat-bruto-'+idx).val() == 0) {
+                    $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled');
+                }
+                else {
+                    $('#print-button-'+idx).removeClass('disabled').removeAttr('disabled','disabled');
+                }
+            });
+            $('#berat-netto-'+idx).val(total_netto);
+            /* Selecting for all input */
+            for(i=0; i<=idxmax; i++) {
+                $('#berat-sak-'+i).val($('.sak-select').val());
+                var total_all_netto = $('#berat-netto-'+i).val()||0;
+                all_netto += total_all_netto;
+            }
+            /* Printing problem, when didn't printed yet, add row will be disabled */
+            $(document).on('click', '.printed', function() {
+                var id = $(this).closest('tr').find('#loop-delete').val();
+                if (i > 1) {
+                    $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                    if($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                        $('.add-first-row').attr('disabled','disabled');
+                        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    }
+                    else {
+                        $('.add-first-row').removeAttr('disabled','disabled');
+                        $('.save-all-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    }
+                }
+            });
+            /* Checker Option changer */
+            $('.check-all').change(function() {
+                if ($('.check-all:checked').length > 0) {
+                    /* $('#check-'+idx).checked() == true; */
+                    $('.print-all-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus pilih beberapa label terlebih dahulu');
+                } else {
+                    /* $('#check-'+idx).checked() == false; */
+                    $('.print-all-row').attr('disabled','disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
+                }
+            });
+            /* Output Sum Calculation on the html element*/
+            $('.total-actual').html(all_netto);
+        });
 
         /* Add Rows */
         $('.add-first-row').on('click', function() {
             loop ++;
             var url = '{{ route('print-label', ['id' => $dataLabel->id, ':sid' ]) }}';
             url = url.replace(':sid', i);
+            $('.add-first-row').attr('disabled','disabled');
+            $(".sak-select").removeClass('is-invalid').addClass('is-valid');
             scntDiv.append(`
             <tr>
                 <td style="width: 5px;">
@@ -505,7 +530,7 @@
                     </div>
                 </td>
                 <td>
-                    <a href="`+url+`" onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false" class="btn btn-primary mb-3 text-right"><em class="icon ni ni-printer-fill"></em></a>
+                    <a data-idx="`+loop+`" id="print-button-`+loop+`" href="`+url+`" onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false" class="printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
                 </td>
                 <td>
                     <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-cross"></em></a>
@@ -515,35 +540,6 @@
             i++;
             $('.total-sack').html(i-1);
             return false;
-        });
-
-        $(document).on('input', '.form-control', function() {
-            var i;
-            var idx = $(this).data('idx');
-            var idxmax = 0;
-            $(".table-body tr td input[data-idx]").each(function(){
-                var value = $(this).attr("data-idx");
-                idxmax = idxmax < value ? value : idxmax;
-            });
-            var berat_bruto = $('#berat-bruto-'+idx).val();
-            var berat_sak = $('#berat-sak-'+idx).val();
-            var berat_netto = $('#berat-netto-'+idx).val();
-            var total_netto = berat_bruto - berat_sak;
-            $('.sak-select').on('change', function() {
-                $('#berat-sak-'+idx).val($('.sak-select').val());
-            });
-            $('#berat-bruto-'+idx).on('keyup', function() {
-                $('#berat-netto-'+idx).val(total_netto);
-            });
-            $('#berat-netto-'+idx).val(total_netto);
-
-            for(i=0; i<=idxmax; i++)
-            {
-                var all_netto = 0;
-                var total_all_netto = $('#berat-netto-'+i).val()||0;
-                all_netto+=total_all_netto;
-            }
-            $('.total-actual').html(all_netto);
         });
 
         /* Delete Rows */
@@ -562,152 +558,4 @@
             return false;
         });
     </script>
-
-{{-- <script type="text/javascript">
-    var scntDiv = $('#bodybarang');
-    var i = $('#bodybarang tr').length + 1;
-    var loop = 0;
-
-    $('#tambahbarang').click(function() {
-        loop ++;
-        scntDiv.append(`
-            <tr>
-                <td><input type="text" id="namabarang-`+loop+`" name="barang[`+loop+`][namabarang]" data-idx="`+loop+`" required> <input type="text" id="idloopdelete" class="idloopdelete" name="idloopdelete" value="`+loop+`" hidden ></td>
-              <td><input style="resize:none;width:70px;height:27px;" type="text" id="partai-`+loop+`" name="barang[`+loop+`][partai]" data-idx="`+loop+`" required></td>
-                <td><input style="resize:none;width:70px;height:27px;" type="number" id="qty-`+loop+`" name="barang[`+loop+`][qty]" class="input-change" data-idx="`+loop+`" required></td>
-              <td><select class="form-control" id="tonasemeter-`+loop+`" name="barang[`+loop+`][tonasemeter]" data-idx="`+loop+`">  <option value="Centi Meter" required>Centi Meter</option><option value="Tonase">Tonase</option><option value="Meter">Meter</option> </select></td>
-                <td><input style="resize:none;width:70px;height:27px;" type="number" step='0.001' value='0.000' placeholder='0.000' id="panjang-`+loop+`" name="barang[`+loop+`][panjang]" class="input-change" data-idx="`+loop+`" required></td>
-                <td><input style="resize:none;width:70px;height:27px;" type="number" step='0.001' value='0.000' placeholder='0.000' id="lebar-`+loop+`" name="barang[`+loop+`][lebar]"  class="input-change" data-idx="`+loop+`" required></td>
-                <td><input style="resize:none;width:70px;height:27px;" type="number" step='0.001' value='0.000' placeholder='0.000' id="tinggi-`+loop+`" name="barang[`+loop+`][tinggi]"  class="input-change" data-idx="`+loop+`" required></td>
-              <td><input style="resize:none;width:100px;height:27px;" type="text" id="hasilcm-`+loop+`" name="barang[`+loop+`][hasilcm]" step='0.001' value="0.000" class="input-change" data-idx="`+loop+`" readonly="readonly"></td>
-                <td><input style="resize:none;width:100px;height:27px;" type="text" id="hasil-`+loop+`" name="barang[`+loop+`][hasil]" step='0.001' value="0.000"class="input-change" data-idx="`+loop+`" readonly="readonly"></td>
-                <td><button type="button" id="deleteitem" class="btn btn-danger delete" style="display: block; margin: auto;""><i class="fa fa-trash"></i></button></td>
-            </tr>
-            `);
-        i++;
-        return false;
-    });
-
-    $(document).on('input', '.input-change', function()
-    {
-       var selectedlistcont = $("#listcontainer").val();
-       var totalpenjumlahankubikasi =0;
-       var totalpenjumlahankubikasicm =0;
-       var totalpenjumlahanqty = 0;
-       var idx = $(this).data('idx');
-       var qty = $('#qty-' + idx).val();
-       var panjang = $('#panjang-'+idx).val();
-       var lebar =  $('#lebar-'+idx).val();
-       var tinggi =  $('#tinggi-'+idx).val();
-       var volume = qty*(panjang*lebar*tinggi);
-       var decimal = volume.toFixed(2);
-       // Mencari max index (idx) untuk perhitungan total kubikasi cm/m agar tidak salah apabila change p x l x t  di index manapun
-       var idxmax = 0;
-        $("#bodybarang tr td input[data-idx]").each(function(){
-           var value = $(this).attr("data-idx");
-           idxmax = idxmax < value ? value : idxmax;
-        });
-        // console.log('indexxx'+max);
-        // end max index
-
-       // $('#hasil-'+idx).val(decimal);
-       $('#hasil-'+idx).val((decimal/1000000).toFixed(3));
-       $('#hasilcm-'+idx).val(decimal);
-
-       var i;
-       for(i=0; i<=idxmax; i++)
-       {
-
-        var hasilm3 = $('#hasil-'+i).val();
-        var hasilcm3 = $('#hasilcm-'+i).val();
-        var totalkubikasi = parseFloat(hasilm3)|| 0;
-        var totalkubikasicm = parseFloat(hasilcm3) || 0;
-        var totalqty = parseFloat($('#qty-'+i).val()) || 0;
-
-
-        totalpenjumlahankubikasi+=totalkubikasi;
-        totalpenjumlahankubikasicm+=totalkubikasicm;
-        totalpenjumlahanqty+=totalqty;
-       }
-
-       // IF ELSE untuk selected list container yang ada di db temp
-       if (selectedlistcont==" ") {
-        var sisa = $(".btsminimtampil").val()-totalpenjumlahankubikasi;
-       }
-       else
-       {
-        // acuan pada input sisahide untuk pengurangan
-        var sisa = $(".sisahide").val()-totalpenjumlahankubikasi;
-       }
-       // console.log(sisa);
-       var decimaltotalm3 = totalpenjumlahankubikasi.toFixed(3);
-       var decimaltotalcm3 = totalpenjumlahankubikasicm.toFixed(3);
-
-       // total kubikasi cm3
-       $('.totalkubikasicm').val(decimaltotalcm3);
-
-       // alert(decimaltotalcm3);
-
-       // total kubikasi m3
-       $('.totalkubikasi').val(decimaltotalm3);
-
-       // alert(decimaltotalm3);
-
-       // total qty/coly
-       $(".totalqtycoly").val(totalpenjumlahanqty);
-
-       //untuk di tampilkan
-       $('.sisatampil').val(sisa.toFixed(3));
-
-       //untuk di update di table jenis_container update
-       $('.sisatampilupdatedb').val(sisa.toFixed(3));
-
-       //$('#btsminim').val($("#batasminimum").val()+' ('+sisa+')');
-
-
-
-    });
-
-    //remove
-    $(document).on('click', '.delete', function() {
-      var id = $(this).closest('tr').find('#idloopdelete').val();
-
-      var totalkubikasidelete= $(".totalkubikasi").val();
-      var totalkubikasideletecm= $(".totalkubikasicm").val(); //untuk cm
-      var totalqtydelete = $(".totalqtycoly").val();
-      var sisatampildelete = $(".sisatampil").val();
-
-
-      var qty = $("#qty-"+id).val();
-      var kubikasi = $("#hasil-"+id).val();
-      var kubikasicm = $("#hasilcm-"+id).val(); // untuk cm
-
-
-      var kubikasiafterdelete = totalkubikasidelete-kubikasi;
-      var kubikasiafterdeletecm = totalkubikasideletecm-kubikasicm;
-      var qtyafterdelete = totalqtydelete-qty;
-      var sisatampilafterdelete = parseFloat(sisatampildelete+kubikasi);
-
-       // total kubikasi after delete dalam M
-       $('.totalkubikasi').val(kubikasiafterdelete.toFixed(3));
-
-       // total kubikasi after delete dalam CM
-       $('.totalkubikasicm').val(kubikasiafterdeletecm.toFixed(3));
-
-       // total qty/coly after delete
-       $(".totalqtycoly").val(qtyafterdelete);
-
-       // sisa tampil after delete
-       $(".sisatampil").val(sisatampilafterdelete.toFixed(3));
-
-        if (i > 2) {
-            $(this).closest('tr').remove();
-            $(this).parent().parent().remove();
-            i--;
-        }
-        return false;
-
-    });
-    </script> --}}
-
 @endsection
