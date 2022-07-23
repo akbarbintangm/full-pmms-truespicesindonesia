@@ -82,7 +82,7 @@
 @endsection
 
 @section('meta-link')
-    
+
 @endsection
 
 @section('content')
@@ -247,7 +247,7 @@
                                                                 </td>
                                                                 <td>
                                                                     <button type="button" class="btn-block btn btn-danger">
-                                                                        <em class="icon ni ni-cross"></em>
+                                                                        <em class="icon ni ni-undo"></em>
                                                                     </button>
                                                                 </td>
 
@@ -281,5 +281,5 @@
 @endsection
 
 @section('script')
-   
+
 @endsection

@@ -405,6 +405,12 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
     <script type="text/javascript">
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
+            }
+        });
+
         var popupWindow = null;
         function centeredPopup(url, winName, w, h, scroll) {
             LeftPosition = (screen.width) ? (screen.width - w) / 2 : 0;
@@ -418,6 +424,7 @@
         var scntDiv = $('.table-body');
         var i = $('.table-body tr').length + 1;
         var loop = 0;
+
         $('.total-actual').html(0);
         $('.total-sack').html(0);
         $('.add-first-row').attr('disabled','disabled').attr('title','Anda harus pilih Berat Sak terlebih dahulu');
@@ -437,9 +444,9 @@
                 idxmax = idxmax < value ? value : idxmax;
             });
             /* Calculation */
-            var berat_bruto = $('#berat-bruto-'+idx).val();
-            var berat_sak = $('#berat-sak-'+idx).val();
-            var berat_netto = $('#berat-netto-'+idx).val();
+            var berat_bruto = parseFloat($('#berat-bruto-'+idx).val())||0;
+            var berat_sak = parseFloat($('#berat-sak-'+idx).val())||0;
+            var berat_netto = parseFloat($('#berat-netto-'+idx).val())||0;
             var total_netto = berat_bruto - berat_sak;
             /* Select Option changer */
             $('.sak-select').on('change', function() {
@@ -454,9 +461,15 @@
                 $('#berat-netto-'+idx).val(total_netto);
                 if($('#berat-bruto-'+idx).val() == 0) {
                     $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled');
+                    /* $('#print-button-'+idx).attr('data-bruto-'+idx,berat_sak);
+                    $('#print-button-'+idx).attr('data-sak-'+idx,berat_netto);
+                    $('#print-button-'+idx).attr('data-netto-'+idx,total_netto); */
                 }
                 else {
                     $('#print-button-'+idx).removeClass('disabled').removeAttr('disabled','disabled');
+                    /* $('#print-button-'+idx).attr('data-bruto-'+idx,berat_sak);
+                    $('#print-button-'+idx).attr('data-sak-'+idx,berat_netto);
+                    $('#print-button-'+idx).attr('data-netto-'+idx,total_netto); */
                 }
             });
             $('#berat-netto-'+idx).val(total_netto);
@@ -466,12 +479,31 @@
             /* Selecting for all input */
             for(i=0; i<=idxmax; i++) {
                 $('#berat-sak-'+i).val($('.sak-select').val());
-                var total_all_netto = $('#berat-netto-'+i).val()||0;
+                var total_all_netto = parseFloat($('#berat-netto-'+i).val())||0;
                 all_netto += total_all_netto;
             }
-            /* Printing problem, when didn't printed yet, add row will be disabled */
-            $(document).on('click', '.printed', function() {
+            /* Printing problem, when didn't printed yet, add row will be disabled, and saving to the DB */
+            $('#print-button-'+idx).on('click', function(e) {
+                e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
+                var url_printed = '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid' ]) }}';
+                url_printed = url_printed.replace(':sid', id);
+                var url_printing = '{{ route('print-label', ['id' => $dataLabel->id, ':sid' ]) }}';
+                url_printing = url_printing.replace(':sid', id);
+                $.ajax({
+                    url: url_printed,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_bruto : berat_bruto,
+                        berat_sak : berat_sak,
+                        berat_netto : total_netto
+                    },
+                    dataType: 'json',
+                    success: function(data) {
+                        centeredPopup(url_printing,'myWindow','1024','600','yes');
+                    }
+                });
                 if (i > 1) {
                     $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                     if($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
@@ -483,6 +515,7 @@
                         $('.save-all-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
                     }
                 }
+                centeredPopup(url_printing,'myWindow','1024','600','yes');
             });
             /* Checker Option changer */
             $('.check-all').change(function() {
@@ -501,8 +534,8 @@
         /* Add Rows */
         $('.add-first-row').on('click', function() {
             loop ++;
-            var url = '{{ route('print-label', ['id' => $dataLabel->id, ':sid' ]) }}';
-            url = url.replace(':sid', i);
+            var url_add = '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid' ]) }}';
+            url_add = url_add.replace(':sid', i);
             $('.add-first-row').attr('disabled','disabled');
             $(".sak-select").removeClass('is-invalid').addClass('is-valid');
             scntDiv.append(`
@@ -536,10 +569,10 @@
                     </div>
                 </td>
                 <td>
-                    <a data-idx="`+loop+`" id="print-button-`+loop+`" href="`+url+`" onclick="centeredPopup(this.href,'myWindow','1024','600','yes');return false" class="printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
+                    <a data-idx="`+loop+`" id="print-button-`+loop+`" class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
                 </td>
                 <td>
-                    <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-cross"></em></a>
+                    <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
                 </td>
             </tr>
             `);
@@ -550,18 +583,41 @@
         });
 
         /* Delete Rows */
-        $(document).on('click', '.delete-row', function() {
+        $('.delete-row').on('click', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
             var netto_before = $('.total-actual').html();
             var berat_netto = $('#berat-netto-'+id).val();
             var berat_netto_delete = netto_before-berat_netto;
-            if (i > 1) {
-                $(this).closest('tr').remove();
-                $(this).parent().parent().remove();
-                i--;
-            }
-            $('.total-sack').html(i-1);
-            $('.total-actual').html(berat_netto_delete);
+
+            var url_delete = "{{ route('hapus-detail-label', ['id' => $dataLabel->id, ':sid' ]) }}";
+            url_delete = url_delete.replace(':sid', id);
+            $.ajax({
+                url: url_delete,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    no_bagian : id
+                },
+                dataType: 'json',
+                success: function(data) {
+                    if (i > 1) {
+                        $(this).closest('tr').remove();
+                        $(this).parent().parent().remove();
+                        i--;
+                    }
+                    $('.total-sack').html(i-1);
+                    $('.total-actual').html(berat_netto_delete);
+                },
+                error: function(xhr, status, error) {
+                    if (i > 1) {
+                        $(this).closest('tr').remove();
+                        $(this).parent().parent().remove();
+                        i--;
+                    }
+                    $('.total-sack').html(i-1);
+                    $('.total-actual').html(berat_netto_delete);
+                }
+            });
             return false;
         });
 
