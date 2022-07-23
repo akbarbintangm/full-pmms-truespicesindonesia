@@ -256,6 +256,44 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
+                                                            {{-- @foreach ($dataDetailLabel as $dataDetailLabel)
+                                                            <tr>
+                                                                <td style="width: 5px;">
+                                                                    <div class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="check-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][check]" type="checkbox" class="check-{{ $dataDetailLabel->no_bagian }} custom-control-input">
+                                                                        <label class="custom-control-label" for="check-{{ $dataDetailLabel->no_bagian }}"></label>
+                                                                    </div>
+                                                                </td>
+                                                                <td><b id="number-{{ $dataDetailLabel->no_bagian }}">{{ $dataDetailLabel->no_bagian }}</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="{{ $dataDetailLabel->no_bagian }}" hidden ></td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <div class="form-control-wrap">
+                                                                            <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-bruto-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $dataDetailLabel->berat_bruto }}">
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <div class="form-control-wrap">
+                                                                            <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-sak-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <div class="form-control-wrap">
+                                                                            <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-netto-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
+                                                                        </div>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <a data-idx="{{ $dataDetailLabel->no_bagian }}" id="print-button-{{ $dataDetailLabel->no_bagian }}" class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
+                                                                </td>
+                                                                <td>
+                                                                    <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
+                                                                </td>
+                                                            </tr>
+                                                            @endforeach --}}
                                                         </tbody>
                                                     </table>
                                                 </form>
@@ -501,7 +539,7 @@
                     },
                     dataType: 'json',
                     success: function(data) {
-                        centeredPopup(url_printing,'myWindow','1024','600','yes');
+                        /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
                     }
                 });
                 if (i > 1) {
@@ -583,12 +621,11 @@
         });
 
         /* Delete Rows */
-        $('.delete-row').on('click', function() {
+        $(document).on('click', '.delete-row', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
             var netto_before = $('.total-actual').html();
             var berat_netto = $('#berat-netto-'+id).val();
             var berat_netto_delete = netto_before-berat_netto;
-
             var url_delete = "{{ route('hapus-detail-label', ['id' => $dataLabel->id, ':sid' ]) }}";
             url_delete = url_delete.replace(':sid', id);
             $.ajax({
@@ -600,24 +637,17 @@
                 },
                 dataType: 'json',
                 success: function(data) {
-                    if (i > 1) {
-                        $(this).closest('tr').remove();
-                        $(this).parent().parent().remove();
-                        i--;
-                    }
-                    $('.total-sack').html(i-1);
-                    $('.total-actual').html(berat_netto_delete);
                 },
                 error: function(xhr, status, error) {
-                    if (i > 1) {
-                        $(this).closest('tr').remove();
-                        $(this).parent().parent().remove();
-                        i--;
-                    }
-                    $('.total-sack').html(i-1);
-                    $('.total-actual').html(berat_netto_delete);
                 }
             });
+            $('.total-sack').html(i-1);
+            $('.total-actual').html(berat_netto_delete);
+            if (i > 1) {
+                $(this).closest('tr').remove();
+                $(this).parent().parent().remove();
+                i--;
+            }
             return false;
         });
 
