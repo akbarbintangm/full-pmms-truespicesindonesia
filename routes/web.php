@@ -78,6 +78,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print/detail-label-print/{id}/print/{sid}', 'save_print_label')->name('save-print-label');
         Route::get('/label-print/detail-label-print/{id}/print-label/{sid}', 'print_label')->name('print-label');
         Route::get('/label-print/detail-label-print/{id}/{sid}', 'delete_detail')->name('hapus-detail-label');
+        Route::get('/label-print/hapus-detail/{id}', 'delete_all_detail')->name('hapus-semua-detail-label');
     });
 
 

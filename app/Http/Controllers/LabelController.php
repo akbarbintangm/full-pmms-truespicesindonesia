@@ -356,6 +356,16 @@ class LabelController extends Controller
         return Response::json();
     }
 
+    public function delete_all_detail(Request $request, $id)
+    {
+        /* Delete Data */
+        DB::table('label_details')
+        ->where('label_details.id_label', $id)
+        ->delete();
+
+        return Response::json();
+    }
+
     public function print_label(Request $request, $id, $sid)
     {
         $printDetailLabel = DB::table('label_details')

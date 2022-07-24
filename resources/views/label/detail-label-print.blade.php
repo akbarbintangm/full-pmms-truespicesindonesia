@@ -495,7 +495,31 @@
                 $('.reset-all-row').removeAttr('disabled','disabled');
             });
             /* Input Value on keyup event */
+            $('#berat-bruto-'+idx).on('click', function() {
+                $(this).select();
+            });
             $('#berat-bruto-'+idx).on('keyup', function() {
+                let inputStart, inputStop;
+                $('#berat-bruto-'+idx)[0].onpaste = e => e.preventDefault();
+                // handle a key value being entered by either keyboard or scanner
+                var lastInput
+                let checkValidity = () => {
+                    if ($('#berat-bruto-'+idx).val().length < 0) {
+                        $('#berat-bruto-'+idx).val('')
+                    } else { }
+                    timeout = false
+                }
+                let timeout = false
+                $('#berat-bruto-'+idx).keypress(function (e) {
+                    if (performance.now() - lastInput > 50) {
+                        $('#berat-bruto-'+idx).val('')
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 50)
+                    }
+                });
+
                 $('#berat-netto-'+idx).val(total_netto);
                 if($('#berat-bruto-'+idx).val() == 0) {
                     $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled');
@@ -650,10 +674,21 @@
             }
             return false;
         });
-
         /* Reset Rows and Choose Sack weight*/
         $('.reset-all-row').on('click', function() {
-            i = 1;
+            var url_delete_all = "{{ route('hapus-semua-detail-label', ['id' => $dataLabel->id]) }}";
+            var id = {{ $dataLabel->id }};
+            $.ajax({
+                url: url_delete_all,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    id_label : id
+                },
+                dataType: 'json',
+                success: function(data) {},
+                error: function(xhr, status, error) {}
+            });
             $('.table-body tr').remove();
             $('.total-actual').html(0);
             $('.sak-select').removeAttr('disabled','disabled').addClass('is-invalid').removeClass('is-valid');

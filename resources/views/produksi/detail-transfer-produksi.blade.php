@@ -140,18 +140,18 @@
                                                 <div class="card card-bordered">
                                                     <div
                                                         class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.001
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">CL - Cloves</h5>
+                                                                <h5 class="card-title">{{ $dataDetailProductions->kode_bahan_baku }} - {{ $dataDetailProductions->nama_bahan_baku }}</h5>
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->kode_supplier }} - {{ $dataDetailProductions->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
+                                                                <h5 class="card-title">Total Karung : <b class="total-sack"></b> Bag</h5>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -160,12 +160,12 @@
                                                             <div class="col-xl-4">
                                                                 <p class="form-label"><span><em class="icon ni ni-info mr-2"
                                                                             data-toggle="tooltip"
-                                                                            title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
+                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight[0] }} Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>Elfath<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataDetailProductions->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -183,19 +183,16 @@
                                                     Arahkan kursor ke field tersebut, untuk memulai scan label!
                                                 </p>
                                                 <form action="">
-                                                    <div class="row ">
+                                                    <div class="row">
                                                         <div class="form-group col-10">
-                                                            <input type="text" id="form-scan"
-                                                                class="form-control form-control-xl form-control-outlined outlined"
-                                                                placeholder="Klik disini, untuk melakukan scan label"
-                                                                readonly>
+                                                            <input type="text" name="search-barcode" id="search-barcode" class="search-barcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label">
                                                         </div>
-                                                        <a href="{{-- {{ route('mesin-cracking') }} --}}" class="btn btn-primary mb-4 col-2"
-                                                            style="font-size: 1.2em"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
+                                                        <a href="{{-- {{ route('mesin-cracking') }} --}}" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
+                                                            <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                            <span>Simpan</span>
                                                         </a>
                                                     </div>
-                                                    <table class="datatable-init table">
+                                                    <table class="{{-- datatable-init --}} table">
                                                         <thead>
                                                             <tr>
                                                                 <th>No. Urut Sak</th>
@@ -207,51 +204,8 @@
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>001</td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text"
-                                                                            class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="Berat Bruto (Kg)" readonly>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text"
-                                                                            class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="0.2" value="0.2" readonly>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text"
-                                                                            class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="25.0" readonly>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text"
-                                                                            class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="0" value="0" readonly>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text"
-                                                                            class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="0" readonly>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <button type="button" class="btn-block btn btn-danger">
-                                                                        <em class="icon ni ni-undo"></em>
-                                                                    </button>
-                                                                </td>
+                                                        <tbody class="table-body">
 
-                                                            </tr>
                                                         </tbody>
                                                     </table>
                                                 </form>
@@ -274,12 +228,72 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
-
-
-    =
 @endsection
 
 @section('script')
+<script type="text/javascript">
+    $.ajaxSetup({
+        headers: {
+            'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
+        }
+    });
 
+    var scntDiv = $('.table-body');
+    var i = $('.table-body tr').length + 1;
+    var loop = 0;
+
+    $('.total-sack').html(0);
+    $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+    $('.reset-all-row').attr('disabled','disabled');
+
+    /* Add Rows */
+    $('.search-barcode').on('input', function() {
+        loop ++;
+        $('.save-all-row').attr('disabled','disabled');
+        scntDiv.append(`
+
+        <tr>
+            <td><b id="number-`+loop+`">`+i+`</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="`+loop+`" hidden ></td>
+            <td>
+                <div class="form-group">
+                    <input data-idx="`+loop+`" id="berat-bruto-`+loop+`" name="transfer[`+loop+`][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input data-idx="`+loop+`" id="berat-sak-`+loop+`" name="transfer[`+loop+`][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input data-idx="`+loop+`" id="berat-netto-`+loop+`" name="transfer[`+loop+`][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input data-idx="`+loop+`" id="berat-bersih-`+loop+`" name="transfer[`+loop+`][berat_bersih]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                </div>
+            </td>
+            <td>
+                <div class="form-group">
+                    <input data-idx="`+loop+`" id="berat-susut-`+loop+`" name="transfer[`+loop+`][berat_susut]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                </div>
+            </td>
+            <td>
+                <button type="button" class="reset-selected-row btn-block btn btn-danger">
+                    <em class="icon ni ni-undo"></em>
+                </button>
+            </td>
+        </tr>
+        `);
+        i++;
+        $('.total-sack').html(i-1);
+        return false;
+    });
+
+    /* Reset Rows and Choose Sack weight*/
+    $('.reset-selected-row').on('click', function() {
+        /* Input reseted */
+    });
+</script>
 @endsection

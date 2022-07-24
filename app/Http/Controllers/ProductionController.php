@@ -226,18 +226,48 @@ class ProductionController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
 
+        $countTotalSackWeight = DB::table('label_details')
+                                ->join('labels', 'labels.id', 'label_details.id_label')
+                                ->join('production_details','production_details.id_label','labels.id')
+                                ->join('productions','productions.id','production_details.id_production')
+                                ->where('productions.id',$id)
+                                ->select('label_details.*','labels.*','production_details.*','productions.*')
+                                ->pluck('label_details.berat_sak')
+                                ->groupBy('label_details.berat_sak')
+                                ->first();
+
+        $dataDetailProductions = DB::table('production_details')
+                                ->join('users as users1','users1.id','production_details.created_by')
+                                ->join('productions','productions.id','production_details.id_production')
+                                ->join('labels','labels.id','production_details.id_label')
+                                ->join('label_details','label_details.id_label','labels.id')
+                                ->join('suppliers','suppliers.id','labels.id_supplier')
+                                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                                ->select('raw_materials.*','production_details.*','productions.*','labels.*','label_details.*','suppliers.*','users1.name as created_by')
+                                ->where('productions.id',$id)
+                                ->first();
+
         $allDetailProductions = DB::table('production_details')
                     ->join('users as users1','users1.id','production_details.created_by')
                     ->join('productions','productions.id','production_details.id_production')
-                    ->select('production_details.*','productions.*','users1.name as created_by')
+                    ->join('labels','labels.id','production_details.id_label')
+                    ->join('label_details','label_details.id_label','labels.id')
+                    ->select('production_details.*','productions.*','labels.*','label_details.*','users1.name as created_by')
                     ->where('productions.id',$id)
                     ->get();
 
         return view('produksi/detail-transfer-produksi', compact(
             'firstName',
             'lastName',
+            'countTotalSackWeight',
+            'dataDetailProductions',
             'allDetailProductions'
         ));
+    }
+
+    public function search_data_label($barcode)
+    {
+        
     }
 
     public function next_step2()
