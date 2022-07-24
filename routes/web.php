@@ -145,6 +145,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/destroy/{id}', 'delete_trf_production')->name('hapus-transfer-produksi');
 
         Route::get('/transfer-produksi/{id}/detail-trf-produksi', 'detail_trf_production')->name('detail-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail-trf-produksi/cari-data-label', 'search_data_label')->name('cari-transfer-produksi');
 
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
     });

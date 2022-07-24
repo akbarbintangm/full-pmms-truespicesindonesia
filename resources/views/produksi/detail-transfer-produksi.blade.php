@@ -160,7 +160,7 @@
                                                             <div class="col-xl-4">
                                                                 <p class="form-label"><span><em class="icon ni ni-info mr-2"
                                                                             data-toggle="tooltip"
-                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight[0] }} Kg</p>
+                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight->berat_sak }} Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
@@ -185,7 +185,7 @@
                                                 <form action="">
                                                     <div class="row">
                                                         <div class="form-group col-10">
-                                                            <input type="text" name="search-barcode" id="search-barcode" class="search-barcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label">
+                                                            <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label">
                                                         </div>
                                                         <a href="{{-- {{ route('mesin-cracking') }} --}}" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
                                                             <em class="icon ni ni-chevron-right-fill-c"></em>
@@ -205,7 +205,6 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
-
                                                         </tbody>
                                                     </table>
                                                 </form>
@@ -247,47 +246,86 @@
     $('.reset-all-row').attr('disabled','disabled');
 
     /* Add Rows */
-    $('.search-barcode').on('input', function() {
-        loop ++;
-        $('.save-all-row').attr('disabled','disabled');
-        scntDiv.append(`
+    $('.searchbarcode').on('input', function() {
+        /* handle a key value being entered by either keyboard or scanner */
+        /* let inputStart, inputStop;
+        $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+        var lastInput
+        let checkValidity = () => {
+            if ($('.searchbarcode').val().length < 0) {
+                $('.searchbarcode').val('')
+            } else { }
+            timeout = false
+        }
+        let timeout = false
+        $('.searchbarcode').keypress(function (e) {
+            if (performance.now() - lastInput > 50) {
+                $('.searchbarcode').val('')
+            }
+            lastInput = performance.now();
+            if (!timeout) {
+                timeout = setTimeout(checkValidity, 50)
+            }
+        }); */
+        /* Search Data */
+        var barcode = $('.searchbarcode').val();
+        var url_search_barcode = "{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}";
+        $.ajax({
+            url: url_search_barcode,
+            type: 'GET',
+            enctype: 'multipart/form-data',
+            data: {
+                'searchbarcode' : barcode
+            },
+            dataType: 'json',
+            async: false,
+            success: function(response) {
+                console.log(response);
+                loop ++;
+                $('.save-all-row').attr('disabled','disabled');
+                scntDiv.append(`
+                <tr>
+                    <td><b id="number-`+loop+`">`+i+`</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="`+loop+`" hidden ></td>
+                    <td>
+                        <div class="form-group">
+                            <input data-idx="`+loop+`" id="berat-bruto-`+loop+`" name="transfer[`+loop+`][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <input data-idx="`+loop+`" id="berat-sak-`+loop+`" name="transfer[`+loop+`][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <input data-idx="`+loop+`" id="berat-netto-`+loop+`" name="transfer[`+loop+`][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <input data-idx="`+loop+`" id="berat-bersih-`+loop+`" name="transfer[`+loop+`][berat_bersih]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <input data-idx="`+loop+`" id="berat-susut-`+loop+`" name="transfer[`+loop+`][berat_susut]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
+                        </div>
+                    </td>
+                    <td>
+                        <button type="button" class="reset-selected-row btn-block btn btn-danger">
+                            <em class="icon ni ni-undo"></em>
+                        </button>
+                    </td>
+                </tr>
+                `);
+                i++;
+                $('.total-sack').html(i-1);
+            },
+            error: function(err) {
+                console.log(err);
+            }
+        });
 
-        <tr>
-            <td><b id="number-`+loop+`">`+i+`</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="`+loop+`" hidden ></td>
-            <td>
-                <div class="form-group">
-                    <input data-idx="`+loop+`" id="berat-bruto-`+loop+`" name="transfer[`+loop+`][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
-                </div>
-            </td>
-            <td>
-                <div class="form-group">
-                    <input data-idx="`+loop+`" id="berat-sak-`+loop+`" name="transfer[`+loop+`][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                </div>
-            </td>
-            <td>
-                <div class="form-group">
-                    <input data-idx="`+loop+`" id="berat-netto-`+loop+`" name="transfer[`+loop+`][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                </div>
-            </td>
-            <td>
-                <div class="form-group">
-                    <input data-idx="`+loop+`" id="berat-bersih-`+loop+`" name="transfer[`+loop+`][berat_bersih]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                </div>
-            </td>
-            <td>
-                <div class="form-group">
-                    <input data-idx="`+loop+`" id="berat-susut-`+loop+`" name="transfer[`+loop+`][berat_susut]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                </div>
-            </td>
-            <td>
-                <button type="button" class="reset-selected-row btn-block btn btn-danger">
-                    <em class="icon ni ni-undo"></em>
-                </button>
-            </td>
-        </tr>
-        `);
-        i++;
-        $('.total-sack').html(i-1);
         return false;
     });
 

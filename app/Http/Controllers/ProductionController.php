@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
 use Intervention\Image\ImageManager;
+use Response;
 
 class ProductionController extends Controller
 {
@@ -226,24 +227,20 @@ class ProductionController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
 
-        $countTotalSackWeight = DB::table('label_details')
-                                ->join('labels', 'labels.id', 'label_details.id_label')
-                                ->join('production_details','production_details.id_label','labels.id')
-                                ->join('productions','productions.id','production_details.id_production')
+        $countTotalSackWeight = DB::table('productions')
+                                ->join('labels', 'labels.id', 'productions.id_label')
+                                ->join('label_details','label_details.id_label','labels.id')
+                                ->select('label_details.*','labels.*','productions.*')
                                 ->where('productions.id',$id)
-                                ->select('label_details.*','labels.*','production_details.*','productions.*')
-                                ->pluck('label_details.berat_sak')
-                                ->groupBy('label_details.berat_sak')
                                 ->first();
 
-        $dataDetailProductions = DB::table('production_details')
-                                ->join('users as users1','users1.id','production_details.created_by')
-                                ->join('productions','productions.id','production_details.id_production')
-                                ->join('labels','labels.id','production_details.id_label')
+        $dataDetailProductions = DB::table('productions')
+                                ->join('users as users1','users1.id','productions.created_by')
+                                ->join('labels','labels.id','productions.id_label')
                                 ->join('label_details','label_details.id_label','labels.id')
                                 ->join('suppliers','suppliers.id','labels.id_supplier')
                                 ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
-                                ->select('raw_materials.*','production_details.*','productions.*','labels.*','label_details.*','suppliers.*','users1.name as created_by')
+                                ->select('raw_materials.*','productions.*','labels.*','label_details.*','suppliers.*','users1.name as created_by')
                                 ->where('productions.id',$id)
                                 ->first();
 
@@ -265,9 +262,24 @@ class ProductionController extends Controller
         ));
     }
 
-    public function search_data_label($barcode)
+    public function search_data_label(Request $request, $id)
     {
-        
+        if($request->ajax()) {
+            /* Search Data */
+                $data_label = DB::table('productions')
+                ->join('users as users1','users1.id','productions.created_by')
+                ->join('labels','labels.id','productions.id_label')
+                ->join('label_details','label_details.id_label','labels.id')
+                ->join('suppliers','suppliers.id','labels.id_supplier')
+                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                ->select('raw_materials.*','suppliers.*','productions.*','labels.*','label_details.*','users1.name as created_by')
+                ->where('productions.id',$id)
+                ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                ->orWhere('label_details.label_detail_barcode',$request->searchbarcode)
+                ->get()
+                ->toArray();
+            return Response()->json($data_label);
+        }
     }
 
     public function next_step2()
