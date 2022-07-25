@@ -165,7 +165,7 @@
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
                                                                     <em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataDetailProductions->created_at)) }}
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataDetailProductions->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -182,15 +182,15 @@
                                                     <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                     Arahkan kursor ke field tersebut, untuk memulai scan label!
                                                 </p>
-                                                <form action="">
+                                                {{-- <form action=""> --}}
                                                     <div class="row">
                                                         <div class="form-group col-10">
                                                             <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label">
                                                         </div>
-                                                        <a href="{{-- {{ route('mesin-cracking') }} --}}" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
+                                                        <button class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
                                                             <em class="icon ni ni-chevron-right-fill-c"></em>
                                                             <span>Simpan</span>
-                                                        </a>
+                                                        </button>
                                                     </div>
                                                     <table class="{{-- datatable-init --}} table">
                                                         <thead>
@@ -201,13 +201,13 @@
                                                                 <th>Berat Netto Bahan Baku (Kg)</th>
                                                                 <th>Berat Bersih (Kg)</th>
                                                                 <th>Susut (Kg)</th>
-                                                                <th>Aksi</th>
+                                                                <th>Reset</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
                                                         </tbody>
                                                     </table>
-                                                </form>
+                                                {{-- </form> --}}
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -230,108 +230,154 @@
 @endsection
 
 @section('script')
-<script type="text/javascript">
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
-        }
-    });
-
-    var scntDiv = $('.table-body');
-    var i = $('.table-body tr').length + 1;
-    var loop = 0;
-
-    $('.total-sack').html(0);
-    $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-    $('.reset-all-row').attr('disabled','disabled');
-
-    /* Add Rows */
-    $('.searchbarcode').on('input', function() {
-        /* handle a key value being entered by either keyboard or scanner */
-        /* let inputStart, inputStop;
-        $('.searchbarcode')[0].onpaste = e => e.preventDefault();
-        var lastInput
-        let checkValidity = () => {
-            if ($('.searchbarcode').val().length < 0) {
-                $('.searchbarcode').val('')
-            } else { }
-            timeout = false
-        }
-        let timeout = false
-        $('.searchbarcode').keypress(function (e) {
-            if (performance.now() - lastInput > 50) {
-                $('.searchbarcode').val('')
-            }
-            lastInput = performance.now();
-            if (!timeout) {
-                timeout = setTimeout(checkValidity, 50)
-            }
-        }); */
-        /* Search Data */
-        var barcode = $('.searchbarcode').val();
-        var url_search_barcode = "{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}";
-        $.ajax({
-            url: url_search_barcode,
-            type: 'GET',
-            enctype: 'multipart/form-data',
-            data: {
-                'searchbarcode' : barcode
-            },
-            dataType: 'json',
-            async: false,
-            success: function(response) {
-                console.log(response);
-                loop ++;
-                $('.save-all-row').attr('disabled','disabled');
-                scntDiv.append(`
-                <tr>
-                    <td><b id="number-`+loop+`">`+i+`</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="`+loop+`" hidden ></td>
-                    <td>
-                        <div class="form-group">
-                            <input data-idx="`+loop+`" id="berat-bruto-`+loop+`" name="transfer[`+loop+`][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <input data-idx="`+loop+`" id="berat-sak-`+loop+`" name="transfer[`+loop+`][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <input data-idx="`+loop+`" id="berat-netto-`+loop+`" name="transfer[`+loop+`][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <input data-idx="`+loop+`" id="berat-bersih-`+loop+`" name="transfer[`+loop+`][berat_bersih]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <input data-idx="`+loop+`" id="berat-susut-`+loop+`" name="transfer[`+loop+`][berat_susut]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" readonly>
-                        </div>
-                    </td>
-                    <td>
-                        <button type="button" class="reset-selected-row btn-block btn btn-danger">
-                            <em class="icon ni ni-undo"></em>
-                        </button>
-                    </td>
-                </tr>
-                `);
-                i++;
-                $('.total-sack').html(i-1);
-            },
-            error: function(err) {
-                console.log(err);
+    <script type="text/javascript">
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': jQuery('meta[name="csrf-token"]').attr('content')
             }
         });
+        window.onload = function() {
+            document.getElementById("searchbarcode").focus();
+        }
+        var scntDiv = $('.table-body');
+        var i = $('.table-body tr').length + 1;
+        var loop = 0;
+        $('.total-sack').html(0);
+        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+        /* $('.reset-all-row').attr('disabled','disabled'); */
+        $(document).on('input', '.input-control', function() {
+            var i;
+            var idx = $(this).data('idx');
+            var idxmax = 0;
+            $(".table-body tr td input[data-idx]").each(function(){
+                var value = $(this).attr("data-idx");
+                idxmax = idxmax < value ? value : idxmax;
+            });
+            var berat_bruto = parseFloat($('#berat-bruto-'+idx).val())||0;
+            var berat_sak = parseFloat($('#berat-sak-'+idx).val())||0;
+            var berat_netto = parseFloat($('#berat-netto-'+idx).val())||0;
+            var berat_bersih = parseFloat($('#berat-bersih-'+idx).val())||0;
+            var berat_susut = parseFloat($('#berat-susut-'+idx).val())||0;
+            var total_bersih = berat_bruto - berat_sak;
+            var total_susut = berat_netto - berat_bersih;
+            $('#berat-bersih-'+idx).val(total_bersih);
+            $('#berat-susut-'+idx).val(total_susut);
+            $('#berat-bruto-'+idx).on('keyup', function() {
+                let inputStart, inputStop;
+                $('#berat-bruto-'+idx)[0].onpaste = e => e.preventDefault();
+                // handle a key value being entered by either keyboard or scanner
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('#berat-bruto-'+idx).val().length < 1) {
+                        $('#berat-bruto-'+idx).val('');
+                    } else { }
+                    timeout = false;
+                }
+                let timeout = false
+                $('#berat-bruto-'+idx).keypress(function (e) {
+                    if (performance.now() - lastInput > 50) {
+                        $('#berat-bruto-'+idx).val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 50);
+                    }
+                });
+                $('#berat-bersih-'+idx).val(total_bersih);
+                $('#berat-susut-'+idx).val(total_susut);
+            });
+            $('#berat-bruto-'+idx).on('click', function() {
+                $(this).select();
+            });
+            $('#berat-sak-'+idx).on('change', function() {
+                $('#berat-bersih-'+idx).val(total_bersih);
+                $('#berat-susut-'+idx).val(total_susut);
+            });
+        });
+        /* Search & Add Rows */
+        $('.searchbarcode').on('input', function() {
+            $('.searchbarcode').focus();
+            /* Search Data */
+            var barcode = $('.searchbarcode').val();
+            var url_search_barcode = "{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}";
+            $.ajax({
+                url: url_search_barcode,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    'searchbarcode' : barcode
+                },
+                dataType: 'json',
+                async: true,
+                success:'success',
+                success: function(data) {
+                    if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {}
+                    else {
+                        /* loop ++;
+                        $('.save-all-row').attr('disabled','disabled'); */
+                        i++;
+                        $('.table-body').append(data.table_data);
+                        $('.total-sack').html(i-1);
+                        $('.save-all-row').removeAttr('disabled','disabled');
+                        $('.searchbarcode').val('').focus();
+                    }
+                },
+                error: function(err) {
+                    console.log(err);
+                }
+            });
+            return false;
+        })/* .on('keyup', function() {
+            let inputStart, inputStop;
+            $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+            var lastInput;
+            let checkValidity = () => {
+                if ($('.searchbarcode').val().length < 7) {
+                    $('.searchbarcode').val('');
+                } else { }
+                timeout = false
+            }
+            let timeout = false;
+            $('.searchbarcode').keypress(function (e) {
+                if (performance.now() - lastInput > 100) {
+                    $('.searchbarcode').val('');
+                }
+                lastInput = performance.now();
+                if (!timeout) {
+                    timeout = setTimeout(checkValidity, 100);
+                }
+            });
+        }) */;
+        /* Delete Selected Row */
+        $(document).on('click', '.reset-selected-row', function() {
+            var id = $(this).closest('tr').find('#loop-delete').val();
+            var url_delete = "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, ':sid' ]) }}";
+            url_delete = url_delete.replace(':sid', id);
+            $.ajax({
+                url: url_delete,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    no_bagian : id
+                },
+                dataType: 'json',
+                async: false,
+                success: function(data) {
+                },
+                error: function(xhr, status, error) {
+                }
+            });
+            if (i > 1) {
+                $(this).closest('tr').remove();
+                $(this).parent().parent().remove();
+                i--;
+            }
+            $('.total-sack').html(i-1);
+            return false;
+        });
+        /* Save All */
+        $('.save-all-row').on('click', function() {
 
-        return false;
-    });
-
-    /* Reset Rows and Choose Sack weight*/
-    $('.reset-selected-row').on('click', function() {
-        /* Input reseted */
-    });
-</script>
+        });
+    </script>
 @endsection

@@ -218,7 +218,7 @@
                                                                         class="d-none d-sm-inline icon ni ni-calender-date"></em>
                                                                     <span class="d-none d-md-inline">{{ date('l, d F Y', strtotime($allProductions->tanggal_permintaan)) }}</span>
                                                                 </td>
-                                                                <td>{{ $allProductions->label }}</td>
+                                                                <td>{{ $allProductions->labels }}</td>
                                                                 <td>
                                                                     @if ($allProductions->shift == 1)
                                                                         <span class="badge badge-md bg-info text-white border-white round-lg">

@@ -502,21 +502,21 @@
                 let inputStart, inputStop;
                 $('#berat-bruto-'+idx)[0].onpaste = e => e.preventDefault();
                 // handle a key value being entered by either keyboard or scanner
-                var lastInput
+                var lastInput;
                 let checkValidity = () => {
-                    if ($('#berat-bruto-'+idx).val().length < 0) {
-                        $('#berat-bruto-'+idx).val('')
+                    if ($('#berat-bruto-'+idx).val().length < 1) {
+                        $('#berat-bruto-'+idx).val('');
                     } else { }
-                    timeout = false
+                    timeout = false;
                 }
                 let timeout = false
                 $('#berat-bruto-'+idx).keypress(function (e) {
                     if (performance.now() - lastInput > 50) {
-                        $('#berat-bruto-'+idx).val('')
+                        $('#berat-bruto-'+idx).val('');
                     }
                     lastInput = performance.now();
                     if (!timeout) {
-                        timeout = setTimeout(checkValidity, 50)
+                        timeout = setTimeout(checkValidity, 50);
                     }
                 });
 
@@ -565,7 +565,9 @@
                     async: false,
                     success: function(response) {
                         /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
-                        console.log(response);
+                        /* console.log(response); */
+                    },
+                    error: function(xhr, status, error) {
                     }
                 });
                 if (i > 1) {
@@ -662,6 +664,7 @@
                     no_bagian : id
                 },
                 dataType: 'json',
+                async: false,
                 success: function(data) {
                 },
                 error: function(xhr, status, error) {
@@ -688,6 +691,7 @@
                     id_label : id
                 },
                 dataType: 'json',
+                async: false,
                 success: function(data) {},
                 error: function(xhr, status, error) {}
             });

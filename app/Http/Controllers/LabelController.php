@@ -318,7 +318,8 @@ class LabelController extends Controller
         ->where('label_details.no_bagian', $sid)
         ->delete();
 
-        return Response::json();
+        /* return Response::json(); */
+        return Response()->json();
     }
 
     public function delete_all_detail(Request $request, $id)
@@ -328,7 +329,8 @@ class LabelController extends Controller
         ->where('label_details.id_label', $id)
         ->delete();
 
-        return Response::json();
+        /* return Response::json(); */
+        return Response()->json();
     }
 
     public function print_label(Request $request, $id, $sid)
