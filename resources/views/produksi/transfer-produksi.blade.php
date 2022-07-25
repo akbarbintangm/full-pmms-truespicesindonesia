@@ -122,7 +122,6 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span
                                                                     class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
@@ -212,8 +211,8 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        <tr>
-                                                            @foreach ($allProductions as $allProductions)
+                                                        @foreach ($allProductions as $allProductions)
+                                                            <tr>
                                                                 <td>
                                                                     <em
                                                                         class="d-none d-sm-inline icon ni ni-calender-date"></em>
@@ -274,8 +273,8 @@
                                                                         </div>
                                                                     </li>
                                                                 </td>
-                                                            @endforeach
-                                                        </tr>
+                                                            </tr>
+                                                        @endforeach
                                                     </tbody>
                                                 </table>
                                             </div>

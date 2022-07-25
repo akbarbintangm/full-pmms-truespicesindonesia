@@ -259,89 +259,54 @@ class LabelController extends Controller
 
     public function save_print_label(Request $request, $id, $sid)
     {
-        /* Fetch Row Labels */
-        $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
-        $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
-        $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
+        if($request->ajax()) {
+            /* Fetch Row Labels */
+            $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
+            $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
+            $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
 
-        /* Fetch Row Label Detail */
-        $labels_details_data = DB::table('label_details')->where('id_label',$id)->where('no_bagian',$sid)->first();
+            /* Fetch Row Label Detail */
+            $labels_details_data = DB::table('label_details')->where('id_label',$id)->where('no_bagian',$sid)->first();
 
-        if(!$labels_details_data)
-        {
-            $label_detail = $labels.'/'.$sid;
-            $label_detail_barcode = $labels_barcodes.$sid;
+            if(!$labels_details_data) {
+                $label_detail = $labels.'/'.$sid;
+                $label_detail_barcode = $labels_barcodes.$sid;
 
-            /* Validate */
-            /* $validated = $request->validate([
-                'berat_bruto' => 'required',
-                'berat_sak' => 'required',
-                'berat_netto' => 'required',
-            ],[
-                'berat_bruto' => 'This Field is Required',
-                'berat_sak' => 'This Field is Required',
-                'berat_netto' => 'This Field is Required',
-            ]); */
+                // Insert to DB for new data labels detail
+                $label_detail_save = DB::table('label_details')
+                ->insert([
+                    'id_label'=>$id,
+                    'no_bagian'=>$sid,
+                    'berat_bruto'=>$request['berat_bruto'],
+                    'berat_sak'=>$request['berat_sak'],
+                    'berat_netto'=>$request['berat_netto'],
+                    'label_detail'=>$label_detail,
+                    'label_detail_barcode'=>$label_detail_barcode,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
 
-            // Insert to DB for new data labels detail
-            DB::table('label_details')
-            ->insert([
-                'id_label'=>$id,
-                'no_bagian'=>$sid,
-                'berat_bruto'=>$request['berat_bruto'],
-                'berat_sak'=>$request['berat_sak'],
-                'berat_netto'=>$request['berat_netto'],
-                'label_detail'=>$label_detail,
-                'label_detail_barcode'=>$label_detail_barcode,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
+                /* return Response::json(); */
+                return Response()->json($label_detail_save);
+            }
+            else {
+                /* Update data */
+                $label_detail_update = DB::table('label_details')
+                ->where('id_label',$id)
+                ->where('no_bagian',$sid)
+                ->update(array(
+                    'berat_bruto'=>$request['berat_bruto'],
+                    'berat_sak'=>$request['berat_sak'],
+                    'berat_netto'=>$request['berat_netto'],
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
 
-            return Response::json();
-        }
-        else {
-            /* Validate */
-            /* $validated = $request->validate([
-                'berat_bruto' => 'required',
-                'berat_sak' => 'required',
-                'berat_netto' => 'required',
-            ],[
-                'berat_bruto' => 'This Field is Required',
-                'berat_sak' => 'This Field is Required',
-                'berat_netto' => 'This Field is Required',
-            ]); */
-
-            /* Update data */
-            DB::table('label_details')
-            ->where('id_label',$id)
-            ->where('no_bagian',$sid)
-            ->update(array(
-                'berat_bruto'=>$request['berat_bruto'],
-                'berat_sak'=>$request['berat_sak'],
-                'berat_netto'=>$request['berat_netto'],
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
-
-            // Insert to DB for new data labels detail
-            DB::table('label_details')
-            ->insert([
-                'id_label'=>$id,
-                'no_bagian'=>$sid,
-                'berat_bruto'=>$request['berat_bruto'],
-                'berat_sak'=>$request['berat_sak'],
-                'berat_netto'=>$request['berat_netto'],
-                'label_detail'=>$label_detail,
-                'label_detail_barcode'=>$label_detail_barcode,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-
-            return Response::json();
+                /* return Response::json(); */
+                return Response()->json($label_detail_update);
+            }
         }
     }
 

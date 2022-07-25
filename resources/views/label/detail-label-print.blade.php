@@ -562,8 +562,10 @@
                         berat_netto : total_netto
                     },
                     dataType: 'json',
-                    success: function(data) {
+                    async: false,
+                    success: function(response) {
                         /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
+                        console.log(response);
                     }
                 });
                 if (i > 1) {
