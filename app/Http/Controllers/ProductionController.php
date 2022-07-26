@@ -242,9 +242,9 @@ class ProductionController extends Controller
                                 ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
                                 ->select(
                                     'productions.*',
+                                    'labels.label',
                                     'raw_materials.kode_bahan_baku',
                                     'raw_materials.nama_bahan_baku',
-                                    'labels.label',
                                     /* 'label_details.*', */
                                     'suppliers.nama_supplier',
                                     'suppliers.kode_supplier',
@@ -301,7 +301,6 @@ class ProductionController extends Controller
                             ->where('productions.id',$id)
                             ->get()
                             ->toArray();
-
             $get_id_label = DB::table('productions')
                             ->join('labels','labels.id','productions.id_label')
                             ->join('label_details','label_details.id_label','labels.id')
@@ -313,11 +312,9 @@ class ProductionController extends Controller
                             ->where('productions.id',$id)
                             ->pluck('label_details.id')
                             ->first();
-
             $get_id_detail = DB::table('production_details')
                             ->where('production_details.id_label',$get_id_label)
                             ->first();
-
             $output = '';
             if($data_label) {
                 if(!$get_id_detail) {
@@ -339,7 +336,6 @@ class ProductionController extends Controller
                                 <td>
                                     <b id="number-'.$data_label->no_bagian.'">'.$data_label->no_bagian.'</b>
                                     <input type="number" id="loop-delete" class="loop-delete" name="loop-delete" value="'.$data_label->no_bagian.'" hidden>
-
                                     <input type="number" id="id-'.$data_label->id.'" class="id-'.$data_label->id.'" name="transfer['.$data_label->id.'][id]" value="'.$data_label->id.'" hidden>
                                     <input type="number" id="no-bagian-'.$data_label->no_bagian.'" class="no-bagian-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][no_bagian]" value="'.$data_label->no_bagian.'" hidden>
                                     <input type="number" id="id-label-'.$data_label->id_label.'" class="id-label-'.$data_label->id_label.'" name="transfer['.$data_label->id_label.'][id_label]" value="'.$data_label->id_label.'" hidden>
@@ -382,7 +378,7 @@ class ProductionController extends Controller
                     return json_encode($data);
                 }
                 else {
-
+                    return Response()->json('Data tidak cocok atau sudah ada di daftar');
                 }
             }
         }

@@ -311,7 +311,9 @@
                 async: true,
                 success:'success',
                 success: function(data) {
-                    if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {}
+                    if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {
+                        $('.searchbarcode').select().val('').focus();
+                    }
                     else {
                         /* loop ++;
                         $('.save-all-row').attr('disabled','disabled'); */
@@ -319,15 +321,16 @@
                         $('.table-body').append(data.table_data);
                         $('.total-sack').html(i-1);
                         $('.save-all-row').removeAttr('disabled','disabled');
-                        $('.searchbarcode').val('').focus();
+                        $('.searchbarcode').select().val('').focus();
                     }
                 },
-                error: function(err) {
+                error: function(err,data) {
                     console.log(err);
+                    $('.searchbarcode').select().val('').focus();
                 }
             });
             return false;
-        })/* .on('keyup', function() {
+        }).on('keyup', function() {
             let inputStart, inputStop;
             $('.searchbarcode')[0].onpaste = e => e.preventDefault();
             var lastInput;
@@ -347,7 +350,9 @@
                     timeout = setTimeout(checkValidity, 100);
                 }
             });
-        }) */;
+        }).on('click', function() {
+            $(this).select();
+        });
         /* Delete Selected Row */
         $(document).on('click', '.reset-selected-row', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
