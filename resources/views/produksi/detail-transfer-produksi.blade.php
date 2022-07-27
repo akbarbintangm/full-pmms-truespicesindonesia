@@ -327,6 +327,7 @@
                 error: function(err,data) {
                     console.log(err);
                     $('.searchbarcode').select().val('').focus();
+                    // Show Alert ""
                 }
             });
             return false;
