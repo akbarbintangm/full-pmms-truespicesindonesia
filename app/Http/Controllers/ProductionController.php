@@ -218,14 +218,22 @@ class ProductionController extends Controller
         DB::table('production_details')
             ->where('production_details.id_production', $id)
             ->delete();
+
+        return redirect()->route('transfer-produksi')->with('success', 'Hapus Permintaan Produksi berhasil.');
     }
 
-    public function detail_trf_production(Request $request, $id)
+    public function detail_trf_production(Request $request, $id, $sid)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
+
+        $countTotalDetailProduction = DB::table('production_details')
+                                        ->select('production_details.*')
+                                        ->where('production_details.id_production',$id)
+                                        ->where('production_details.id_label',$sid)
+                                        ->count();
 
         $countTotalSackWeight = DB::table('productions')
                                 ->join('labels', 'labels.id', 'productions.id_label')
@@ -237,7 +245,6 @@ class ProductionController extends Controller
         $dataDetailProductions = DB::table('productions')
                                 ->join('users as users1','users1.id','productions.created_by')
                                 ->join('labels','labels.id','productions.id_label')
-                                /* ->join('label_details','label_details.id_label','labels.id') */
                                 ->join('suppliers','suppliers.id','labels.id_supplier')
                                 ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
                                 ->select(
@@ -245,32 +252,37 @@ class ProductionController extends Controller
                                     'labels.label',
                                     'raw_materials.kode_bahan_baku',
                                     'raw_materials.nama_bahan_baku',
-                                    /* 'label_details.*', */
                                     'suppliers.nama_supplier',
                                     'suppliers.kode_supplier',
                                     'users1.name as created_by'
                                 )
                                 ->where('productions.id',$id)
+                                ->where('productions.id_label',$sid)
                                 ->first();
 
         $allDetailProductions = DB::table('production_details')
-                    ->join('users as users1','users1.id','production_details.created_by')
-                    ->join('productions','productions.id','production_details.id_production')
-                    ->join('labels','labels.id','production_details.id_label')
-                    ->join('label_details','label_details.id_label','labels.id')
-                    ->select(
-                        'production_details.*',
-                        'productions.*',
-                        'labels.*',
-                        'label_details.*',
-                        'users1.name as created_by'
-                    )
-                    ->where('productions.id',$id)
-                    ->get();
+                                ->join('users as users1','users1.id','production_details.created_by')
+                                ->join('productions','productions.id','production_details.id_production')
+                                ->join('label_details','label_details.no_bagian','production_details.no_bagian')
+                                ->select(
+                                    'production_details.*',
+                                    'label_details.berat_bruto',
+                                    'label_details.berat_sak',
+                                    'label_details.berat_netto',
+                                    'label_details.label_detail',
+                                    'label_details.label_detail_barcode',
+                                    'users1.name as created_by'
+                                )
+                                ->where('productions.id',$id)
+                                ->where('production_details.id_production',$id)
+                                ->where('production_details.id_label',$sid)
+                                ->where('label_details.id_label',$sid)
+                                ->get();
 
         return view('produksi/detail-transfer-produksi', compact(
             'firstName',
             'lastName',
+            'countTotalDetailProduction',
             'countTotalSackWeight',
             'dataDetailProductions',
             'allDetailProductions'
@@ -281,26 +293,6 @@ class ProductionController extends Controller
     {
         /* Search Data */
         if($request->ajax()) {
-            $data_label = DB::table('productions')
-                            ->join('users as users1','users1.id','productions.created_by')
-                            ->join('labels','labels.id','productions.id_label')
-                            ->join('label_details','label_details.id_label','labels.id')
-                            ->select(
-                                'productions.*',
-                                'labels.label',
-                                'labels.label_barcode',
-                                'label_details.no_bagian',
-                                'label_details.berat_bruto',
-                                'label_details.berat_sak',
-                                'label_details.berat_netto',
-                                'label_details.label_detail',
-                                'label_details.label_detail_barcode',
-                                'users1.name as created_by'
-                            )
-                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
-                            ->where('productions.id',$id)
-                            ->get()
-                            ->toArray();
             $get_id_label = DB::table('productions')
                             ->join('labels','labels.id','productions.id_label')
                             ->join('label_details','label_details.id_label','labels.id')
@@ -312,17 +304,57 @@ class ProductionController extends Controller
                             ->where('productions.id',$id)
                             ->pluck('label_details.id')
                             ->first();
+            $get_no_bagian = DB::table('productions')
+                            ->join('labels','labels.id','productions.id_label')
+                            ->join('label_details','label_details.id_label','labels.id')
+                            ->select(
+                                'productions.*',
+                                'labels.label',
+                                'label_details.no_bagian',
+                            )
+                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('productions.id',$id)
+                            ->pluck('label_details.no_bagian')
+                            ->first();
             $get_id_detail = DB::table('production_details')
-                            ->where('production_details.id_label',$get_id_label)
+                            ->where('production_details.no_bagian',$get_no_bagian)
+                            ->pluck('production_details.no_bagian')
+                            ->first();
+            $get_berat_sak = DB::table('label_details')
+                            ->select('label_details.*')
+                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->pluck('label_details.berat_sak')
+                            ->first();
+            $get_berat_netto = DB::table('label_details')
+                            ->select('label_details.*')
+                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->pluck('label_details.berat_netto')
                             ->first();
             $output = '';
-            if($data_label) {
+            $check_data = DB::table('productions')
+                            ->join('users as users1','users1.id','productions.created_by')
+                            ->join('labels','labels.id','productions.id_label')
+                            ->join('label_details','label_details.id_label','labels.id')
+                            ->select(
+                                'productions.*',
+                                'labels.label',
+                                'users1.name as created_by'
+                            )
+                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('productions.id',$id)
+                            ->get()
+                            ->toArray();
+            if($check_data) {
                 if(!$get_id_detail) {
                     // Insert to DB for new data labels detail
                     DB::table('production_details')
                     ->insert([
                         'id_production'=>$id,
                         'id_label'=>$get_id_label,
+                        'no_bagian'=>$get_no_bagian,
+                        'berat_bruto_tf'=>0,
+                        'berat_sak_tf'=>$get_berat_sak,
+                        'berat_netto_tf'=>$get_berat_netto,
                         'berat_bersih'=>0,
                         'susut'=>0,
                         'created_by'=>Auth::user()->id,
@@ -330,9 +362,27 @@ class ProductionController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
+                    $data_label = DB::table('production_details')
+                                ->join('users as users1','users1.id','production_details.created_by')
+                                ->join('productions','productions.id','production_details.id_production')
+                                ->join('label_details','label_details.no_bagian','production_details.no_bagian')
+                                ->select(
+                                    'production_details.*',
+                                    'label_details.berat_bruto',
+                                    'label_details.berat_sak',
+                                    'label_details.berat_netto',
+                                    'label_details.label_detail',
+                                    'label_details.label_detail_barcode',
+                                    'users1.name as created_by'
+                                )
+                                ->where('productions.id',$id)
+                                ->where('production_details.id_production',$id)
+                                ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                                ->get()
+                                ->toArray();
                     foreach($data_label as $key => $data_label) {
                         $output .= '
-                            <tr>
+                            <tr data-id="'.$data_label->no_bagian.'">
                                 <td>
                                     <b id="number-'.$data_label->no_bagian.'">'.$data_label->no_bagian.'</b>
                                     <input type="number" id="loop-delete" class="loop-delete" name="loop-delete" value="'.$data_label->no_bagian.'" hidden>
@@ -341,29 +391,35 @@ class ProductionController extends Controller
                                     <input type="number" id="id-label-'.$data_label->id_label.'" class="id-label-'.$data_label->id_label.'" name="transfer['.$data_label->id_label.'][id_label]" value="'.$data_label->id_label.'" hidden>
                                 </td>
                                 <td>
+                                    <p>'.$data_label->label_detail.'</p>
+                                </td>
+                                <td>
                                     <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-bruto-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_bruto]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_bruto.'">
+                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-bruto-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_bruto]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_bruto_tf.'">
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-sak-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_sak]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_sak.'" readonly>
+                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-sak-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_sak]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_sak_tf.'" readonly>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-netto-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_netto]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_netto.'" readonly>
+                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-netto-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_netto]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_netto_tf.'" readonly>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-bersih-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_bersih]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="0" readonly>
+                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-bersih-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_bersih]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_bersih.'" readonly>
                                     </div>
                                 </td>
                                 <td>
                                     <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-susut-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_susut]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="0" readonly>
+                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-susut-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_susut]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->susut.'" readonly>
                                     </div>
+                                </td>
+                                <td>
+                                    <a data-idx="'.$data_label->no_bagian.'" id="print-button-'.$data_label->no_bagian.'" class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
                                 </td>
                                 <td>
                                     <a class="reset-selected-row btn-block btn btn-danger">
@@ -384,49 +440,50 @@ class ProductionController extends Controller
         }
     }
 
-    public function save_detail_production(Request $request, $id, $sid)
+    public function save_detail_production(Request $request, $id, $sid, $tid)
     {
         /* Fetch Row Label Detail */
-        $labels_details_data = DB::table('label_details')->where('id_label',$id)->where('no_bagian',$sid)->first();
+        $production_details_data = DB::table('production_details')
+                                    ->where('id_production',$id)
+                                    ->where('id_label',$sid)
+                                    ->where('no_bagian',$tid)
+                                    ->first();
 
-        if(!$labels_details_data) {
-            $label_detail = $labels.'/'.$sid;
-            $label_detail_barcode = $labels_barcodes.$sid;
-
+        if(!$production_details_data) {
             // Insert to DB for new data labels detail
-            $label_detail_save = DB::table('label_details')
+            /* $production_details_save = DB::table('production_details')
             ->insert([
-                'id_label'=>$id,
-                'no_bagian'=>$sid,
-                'berat_bruto'=>$request['berat_bruto'],
-                'berat_sak'=>$request['berat_sak'],
-                'berat_netto'=>$request['berat_netto'],
-                'label_detail'=>$label_detail,
-                'label_detail_barcode'=>$label_detail_barcode,
+                'id_production'=>$id,
+                'id_label'=>$sid,
+                'no_bagian'=>$tid,
+                'berat_bruto_tf'=>$request['berat_bruto'],
+                'berat_sak_tf'=>$request['berat_sak'],
+                'berat_netto_tf'=>$request['berat_netto'],
+                'berat_bersih'=>$request['berat_bersih'],
+                'susut'=>$request['susut'],
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
-            ]);
-
-            /* return Response::json(); */
-            return Response()->json($label_detail_save);
+            ]); */
+            return Response()->json('Data tidak diperbolehkan masuk dalam database');
         }
         else {
             /* Update data */
-            $label_detail_update = DB::table('label_details')
-            ->where('id_label',$id)
-            ->where('no_bagian',$sid)
+            $production_details_update = DB::table('production_details')
+            ->where('id_production',$id)
+            ->where('id_label',$sid)
+            ->where('no_bagian',$tid)
             ->update(array(
-                'berat_bruto'=>$request['berat_bruto'],
-                'berat_sak'=>$request['berat_sak'],
-                'berat_netto'=>$request['berat_netto'],
+                'berat_bruto_tf'=>$request['berat_bruto'],
+                'berat_sak_tf'=>$request['berat_sak'],
+                'berat_netto_tf'=>$request['berat_netto'],
+                'berat_bersih'=>$request['berat_bersih'],
+                'susut'=>$request['susut'],
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
-
-            /* return Response::json(); */
-            return Response()->json($label_detail_update);
+            return Response()->json($production_details_update);
         }
     }
 
@@ -440,7 +497,7 @@ class ProductionController extends Controller
         /* Delete Data */
         DB::table('production_details')
         ->where('production_details.id_production', $id)
-        ->where('production_details.id_label', $sid)
+        ->where('production_details.no_bagian', $sid)
         ->delete();
 
         return Response()->json();

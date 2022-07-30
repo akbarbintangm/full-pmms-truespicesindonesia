@@ -230,7 +230,7 @@
                                                                         </span>
                                                                     @endif
                                                                 </td>
-                                                                <td>{{ $allProductions-> jumlah_permintaan }}</td>
+                                                                <td>{{ $allProductions->jumlah_permintaan }}</td>
                                                                 <td>
                                                                     {{ $allProductions->created_by }} <br>
                                                                     <em
@@ -247,25 +247,23 @@
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
                                                                                     <li>
-                                                                                        <a href="{{ route('detail-transfer-produksi', ['id' => $allProductions->id ]) }}"
+                                                                                        <a href="{{ route('detail-transfer-produksi', ['id' => $allProductions->id, 'sid' => $allProductions->id_label, ]) }}"
                                                                                             class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
                                                                                     </li>
                                                                                     <li>
-                                                                                        <a data-id="{{ $allProductions->id }}"
+                                                                                        <a class="edit-data justify"
                                                                                             data-toggle="modal"
                                                                                             data-target="#editModal"
+                                                                                            data-id="{{ $allProductions->id }}"
                                                                                             data-tanggal-permintaan="{{ $allProductions->tanggal_permintaan }}"
-                                                                                            data-label="{{ $allProductions->id_label }}"
+                                                                                            data-label="{{ $allProductions->labels }}"
                                                                                             data-shift="{{ $allProductions->shift }}"
-                                                                                            data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}"
-                                                                                            class="edit-data justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                            data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}">
+                                                                                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
                                                                                     </li>
                                                                                     <li>
-                                                                                        <a data-toggle="modal" data-target="#deleteModal" class="delete-data justify" data-id="{{ $allProductions->id }}" >
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        <a class="delete-data justify" data-toggle="modal" data-target="#deleteModal" data-id="{{ $allProductions->id }}" >
+                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                         </a>
                                                                                     </li>
                                                                                 </ul>
@@ -307,7 +305,7 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('tambah-transfer-produksi') }}" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
+                    <form id="formAdd" action="{{ route('tambah-transfer-produksi') }}" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
                         @csrf
                         <div class="form-group">
                             <label class="form-label">Tgl. Permintaan</label>
@@ -323,10 +321,7 @@
                             <label class="form-label" for="email-address">Label</label>
                             <div class="form-control-wrap">
                                 <select name="label" class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Cari Label -</option>
-                                    {{-- <option value="x">X.CL.FRD.001</option>
-                                    <option value="x">X.NMSAT.FRD.001</option>
-                                    <option value="x">X.NMSHL.STV.001</option> --}}
+                                    <option value="default_option" disabled selected>- Cari Label -</option>
                                     @foreach ($listLabels1 as $listLabels1)
                                         <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
                                     @endforeach
@@ -337,7 +332,7 @@
                             <label class="form-label" for="email-address">Shift</label>
                             <div class="form-control-wrap">
                                 <select name="shift" class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Shift -</option>
+                                    <option value="default_option" disabled selected>- Pilih Shift -</option>
                                     <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
                                     <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
                                 </select>
@@ -371,53 +366,91 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form method="POST" enctype="multipart/form-data" class="form-validate is-alter">
-                        @csrf
-                        <div class="form-group">
-                            <label class="form-label">Tgl. Permintaan</label>
-                            <div class="form-control-wrap">
-                                <div class="form-icon form-icon-left">
-                                    <em class="icon ni ni-calendar"></em>
+                    <div class="row">
+                        <div class="col">
+                            <label class="form-label">Data Lama</label>
+                            <div class="dropdown-divier"></div>
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Permintaan</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-icon form-icon-left">
+                                        <em class="icon ni ni-calendar"></em>
+                                    </div>
+                                    <input disabled id="tanggal_permintaan_disabled" name="tanggal_permintaan" type="text" class="tanggal_permintaan_disabled form-control date-picker"
+                                        id="datepicker2" data-date-format="dd-mm-yyyy">
                                 </div>
-                                <input id="tanggal_permintaan_update" name="tanggal_permintaan" type="text" class="form-control date-picker" id="datepicker"
-                                data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email-address">Label</label>
+                                <div class="form-control-wrap">
+                                    <input disabled id="label_disabled" name="label" class="label_disabled form-control">
+                                </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label class="form-label" for="email-address">Shift</label>
+                                <div class="form-control-wrap">
+                                    <input disabled id="shift_disabled" name="shift" class="shift_disabled form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jumlah Permintaan Karung</label>
+                                <div class="form-control-wrap">
+                                    <input disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="text" class="jumlah_permintaan_disabled form-control"
+                                        placeholder="Cth: 21">
+                                </div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" for="email-address">Label</label>
-                            <div class="form-control-wrap">
-                                <select id="label_update" name="label" class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Cari Label -</option>
-                                    {{-- <option value="x">X.CL.FRD.001</option>
-                                    <option value="x">X.NMSAT.FRD.001</option>
-                                    <option value="x">X.NMSHL.STV.001</option> --}}
-                                    @foreach ($listLabels2 as $listLabels2)
-                                        <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
+                        <div class="col">
+                            <label class="form-label">Data Baru</label>
+                            <div class="dropdown-divier"></div>
+                            <form id="formEdit" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
+                                @csrf
+                                <div class="form-group">
+                                    <label class="form-label">Tgl. Permintaan</label>
+                                    <div class="form-control-wrap">
+                                        <div class="form-icon form-icon-left">
+                                            <em class="icon ni ni-calendar"></em>
+                                        </div>
+                                        <input id="tanggal_permintaan_update" name="tanggal_permintaan" type="text" class="form-control date-picker"
+                                            id="datepicker3" data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly
+                                            onclick="this.val({{ date('Y-m-d') }})">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email-address">Label</label>
+                                    <div class="form-control-wrap">
+                                        <select id="label_update" name="label" class="form-control" data-search="on">
+                                            <option value="default_option" disabled selected>- Cari Label -</option>
+                                            @foreach ($listLabels2 as $listLabels2)
+                                                <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group mt-2">
+                                    <label class="form-label" for="email-address">Shift</label>
+                                    <div class="form-control-wrap">
+                                        <select id="shift_update" name="shift" class="form-control" data-search="on">
+                                            <option value="default_option" disabled selected>- Pilih Shift -</option>
+                                            <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
+                                            <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Jumlah Permintaan Karung</label>
+                                    <div class="form-control-wrap">
+                                        <input id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control"
+                                            placeholder="Cth: 21">
+                                    </div>
+                                </div>
+                                <div class="form-group text-right">
+                                    <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                                    <button type="submit" class="btn btn-lg btn-primary">Update</button>
+                                </div>
+                            </form>
                         </div>
-                        <div class="form-group mt-2">
-                            <label class="form-label" for="email-address">Shift</label>
-                            <div class="form-control-wrap">
-                                <select id="shift_update" name="shift" class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Shift -</option>
-                                    <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
-                                    <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Jumlah Permintaan Karung</label>
-                            <div class="form-control-wrap">
-                                <input id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
-                            </div>
-                        </div>
-                        <div class="form-group text-right">
-                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Update</button>
-                        </div>
-                    </form>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -425,7 +458,7 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" tabindex="-1" id="modalDelete">
+    <div class="modal fade" tabindex="-1" id="deleteModal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -452,64 +485,66 @@
 @section('script')
     <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-	<script>
-		$(".form-select").select2();
-	</script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $('#datepicker').datepicker({
-                minDate: '+1d',
-                todayHighlight: true,
-                autoClose: true
-            });
+	<script type="text/javascript">
+		/* $(".form-select").select2(); */
+        /* $('#datepicker').datepicker({
+            minDate: '+1d',
+            todayHighlight: true,
+            autoClose: true
         });
-    </script>
-    <script>
-        $(document).ready(function() {
-            $('#bbSelect').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                // $('#valPO').html($('#inPO').val());
-            });
+        $('#datepicker2').datepicker({
+            minDate: '+1d',
+            todayHighlight: true,
+            autoClose: true
         });
-    </script>
-    <script>
-        $(document).ready(function() {
-            $('.edit-data').on('click', function() {
-                $('#formAdd').trigger("reset");
-                $('#formEdit').trigger("reset");
+        $('#datepicker3').datepicker({
+            minDate: '+1d',
+            todayHighlight: true,
+            autoClose: true
+        }); */
+        /* $('#bbSelect').change(function() {
+            $('#valBB').html($(this).val());
+        }).change();
+        $('#supSelect').change(function() {
+            $('#valSup').html($(this).val());
+        }).change();
+        $('#inPO').keyup(function() {
+            $('#valPO').html($('#inPO').val());
+        }); */
+        $('.edit-data').on('click', function() {
+            $('#formAdd').trigger("reset");
+            $('#formEdit').trigger("reset");
 
-                var id = $(this).data('id');
-                var tanggal_permintaan = $(this).data('tanggal-permintaan');
-                var label = $(this).data('label');
-                var shift = $(this).data('shift');
-                var jumlah_permintaan = $(this).data('jumlah-permintaan');
+            var id = $(this).data('id');
+            var tanggal_permintaan = $(this).data('tanggal-permintaan');
+            var label = $(this).data('label');
+            var shift = $(this).data('shift');
+            var jumlah_permintaan = $(this).data('jumlah-permintaan');
 
-                $('#tanggal_permintaan_update').val(tanggal_permintaan);
-                $('#label_update').val(label);
-                $('#shift_update').val(shift);
-                $('#jumlah_permintaan_update').val(jumlah_permintaan);
+            $('.tanggal_permintaan_disabled').val(tanggal_permintaan);
+            $('.label_disabled').val(label);
+            if(shift = 1) {
+                $('.shift_disabled').val('Shift 1 (08.00 - 16.00 WIB)');
+            }
+            else if(shift = 2) {
+                $('.shift_disabled').val('Shift 2 (15.00 - 20.00 WIB)');
+            }
+            else {
+                $('.shift_disabled').val(shift);
+            }
+            $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
 
-                var url = '{{ route('update-transfer-produksi', ':id') }}';
-                url = url.replace(':id', id);
-                $('#formEdit').attr('action',url);
-            });
+            var url = '{{ route('update-transfer-produksi', ':id') }}';
+            url = url.replace(':id', id);
+            $('#formEdit').attr('action',url);
         });
-    </script>
-    <script>
-        $(document).ready(function() {
-            $('.delete-data').on('click', function() {
-                var id = $(this).data('id');
-                var url = '{{ route('hapus-transfer-produksi', ':id') }}';
-                url = url.replace(':id', id);
-                /* $('#formDelete').attr('action',url); */
-                $('.delete-button').on('click', function() {
-                    location.href = url;
-                });
+        $('.delete-data').on('click', function() {
+            var id = $(this).data('id');
+            var url = '{{ route('hapus-transfer-produksi', ':id') }}';
+            url = url.replace(':id', id);
+            /* $('#formDelete').attr('action',url); */
+            $('.delete-button').on('click', function() {
+                location.href = url;
             });
         });
     </script>

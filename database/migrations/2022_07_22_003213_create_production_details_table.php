@@ -17,6 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('id_production');
             $table->bigInteger('id_label');
+            $table->bigInteger('no_bagian');
             $table->float('berat_bersih', 10, 2);
             $table->float('susut', 10, 2);
             $table->bigInteger('created_by')->nullable();

@@ -144,9 +144,9 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/transfer-produksi/update/{id}', 'update_trf_production')->name('update-transfer-produksi');
         Route::get('/transfer-produksi/destroy/{id}', 'delete_trf_production')->name('hapus-transfer-produksi');
 
-        Route::get('/transfer-produksi/{id}/detail-trf-produksi', 'detail_trf_production')->name('detail-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi', 'detail_trf_production')->name('detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/cari-data-label', 'search_data_label')->name('cari-transfer-produksi');
-        Route::get('/transfer-produksi/{id}/detail-trf-produksi/save/{sid}', 'save_detail_production')->name('save-detail-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail-trf-produksi/save/{sid}/{tid}', 'save_detail_production')->name('save-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/update/{sid}', 'update_detail_production')->name('update-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/delete/{sid}', 'delete_detail_production')->name('hapus-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/hapus-detail', 'delete_all_detail_production')->name('hapus-semua-transfer-produksi');

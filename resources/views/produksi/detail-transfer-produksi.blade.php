@@ -151,7 +151,15 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung : <b class="total-sack"></b> Bag</h5>
+                                                                <h5 class="card-title">Total Karung : <b class="total-sack">
+                                                                    @if (empty($countTotalDetailProduction))
+                                                                        0
+                                                                    @else
+                                                                        {{ $countTotalDetailProduction }}
+                                                                    @endif
+                                                                    </b>
+                                                                    Bag
+                                                                </h5>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -196,15 +204,102 @@
                                                         <thead>
                                                             <tr>
                                                                 <th>No. Urut Sak</th>
+                                                                <th>Barcode</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
                                                                 <th>Berat Netto Bahan Baku (Kg)</th>
                                                                 <th>Berat Bersih (Kg)</th>
                                                                 <th>Susut (Kg)</th>
+                                                                <th>Simpan</th>
                                                                 <th>Reset</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
+                                                            @foreach ($allDetailProductions as $allDetailProductions)
+                                                                <tr data-id="{{ $allDetailProductions->no_bagian }}">
+                                                                    <td>
+                                                                        <b id="number-{{ $allDetailProductions->no_bagian }}">{{ $allDetailProductions->no_bagian }}</b>
+                                                                        <input type="number" id="loop-delete" class="loop-delete" name="loop-delete"
+                                                                            value="{{ $allDetailProductions->no_bagian }}" hidden>
+                                                                        <input type="number" id="id-{{ $allDetailProductions->no_bagian }}" class="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                            name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]" value="{{ $allDetailProductions->no_bagian }}" hidden>
+                                                                        <input type="number" id="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                            class="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                            name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
+                                                                            value="{{ $allDetailProductions->no_bagian }}" hidden>
+                                                                        <input type="number" id="id-label-{{ $allDetailProductions->id_label }}"
+                                                                            class="id-label-{{ $allDetailProductions->id_label }}"
+                                                                            name="transfer[{{ $allDetailProductions->id_label }}][id_label]"
+                                                                            value="{{ $allDetailProductions->id_label }}" hidden>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <p>{{ $allDetailProductions->label_detail }}</p>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-bruto-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bruto]" type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0"
+                                                                                value="{{ $allDetailProductions->berat_bruto_tf }}">
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-sak-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_sak]" type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0"
+                                                                                value="{{ $allDetailProductions->berat_sak_tf }}" readonly>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-netto-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_netto]" type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0"
+                                                                                value="{{ $allDetailProductions->berat_netto_tf }}" readonly>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-bersih-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bersih]" type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $allDetailProductions->berat_bersih }}"
+                                                                                readonly>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-susut-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_susut]" type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $allDetailProductions->susut }}"
+                                                                                readonly>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        @if ($allDetailProductions->berat_bruto_tf != 0 || $allDetailProductions->berat_bruto_tf != null)
+                                                                            <a data-idx="{{ $allDetailProductions->no_bagian }}" id="print-button-{{ $allDetailProductions->no_bagian }}"
+                                                                                class="text-light printed btn btn-primary mb-3 text-right"><em
+                                                                                    class="icon ni ni-check"></em></a>
+                                                                        @else
+                                                                                <a data-idx="{{ $allDetailProductions->no_bagian }}" id="print-button-{{ $allDetailProductions->no_bagian }}"
+                                                                                    class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em
+                                                                                        class="icon ni ni-printer-fill"></em></a>
+                                                                        @endif
+                                                                    </td>
+                                                                    <td>
+                                                                        <a class="reset-selected-row btn-block btn btn-danger">
+                                                                            <em class="icon ni ni-undo"></em>
+                                                                        </a>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
                                                         </tbody>
                                                     </table>
                                                 {{-- </form> --}}
@@ -242,7 +337,7 @@
         var scntDiv = $('.table-body');
         var i = $('.table-body tr').length + 1;
         var loop = 0;
-        $('.total-sack').html(0);
+        /* $('.total-sack').html(0); */
         $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
         /* $('.reset-all-row').attr('disabled','disabled'); */
         $(document).on('input', '.input-control', function() {
@@ -259,13 +354,18 @@
             var berat_bersih = parseFloat($('#berat-bersih-'+idx).val())||0;
             var berat_susut = parseFloat($('#berat-susut-'+idx).val())||0;
             var total_bersih = berat_bruto - berat_sak;
-            var total_susut = berat_netto - berat_bersih;
+            var total_susut = berat_netto - total_bersih;
             $('#berat-bersih-'+idx).val(total_bersih);
             $('#berat-susut-'+idx).val(total_susut);
-            $('#berat-bruto-'+idx).on('keyup', function() {
+            $('#berat-bruto-'+idx).on('click', function() {
+                $(this).select();
+                $(this).val('');
+            }).on('change', function(){
+                $('#berat-bersih-'+idx).val(total_bersih);
+                $('#berat-susut-'+idx).val(total_susut);
+            }).on('keyup', function() {
                 let inputStart, inputStop;
                 $('#berat-bruto-'+idx)[0].onpaste = e => e.preventDefault();
-                // handle a key value being entered by either keyboard or scanner
                 var lastInput;
                 let checkValidity = () => {
                     if ($('#berat-bruto-'+idx).val().length < 1) {
@@ -285,13 +385,50 @@
                 });
                 $('#berat-bersih-'+idx).val(total_bersih);
                 $('#berat-susut-'+idx).val(total_susut);
-            });
-            $('#berat-bruto-'+idx).on('click', function() {
-                $(this).select();
+                if($('#berat-bruto-'+idx).val() == 0) {
+                    $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                }
+                else {
+                    $('#print-button-'+idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                }
             });
             $('#berat-sak-'+idx).on('change', function() {
                 $('#berat-bersih-'+idx).val(total_bersih);
                 $('#berat-susut-'+idx).val(total_susut);
+            });
+            $('#print-button-'+idx).on('click', function(e) {
+            e.preventDefault();
+                var id = $(this).closest('tr').find('#loop-delete').val();
+                var url_printed = '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid' ]) }}';
+                url_printed = url_printed.replace(':tid', id);
+                $.ajax({
+                    url: url_printed,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                    berat_bruto : berat_bruto,
+                    berat_sak : berat_sak,
+                    berat_netto : berat_netto,
+                    berat_bersih : total_bersih,
+                    susut : total_susut
+                    },
+                    dataType: 'json',
+                    async: false,
+                    success: function(response) {
+                        $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                            if($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        }
+                        else {
+                            $('.save-all-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        }
+                    },
+                    error: function(xhr, status, error) { }
+                });
+                /* if (i > 1) {
+
+                } */
+                /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
             });
         });
         /* Search & Add Rows */
@@ -322,6 +459,7 @@
                         $('.total-sack').html(i-1);
                         $('.save-all-row').removeAttr('disabled','disabled');
                         $('.searchbarcode').select().val('').focus();
+                        console.log(data);
                     }
                 },
                 error: function(err,data) {
@@ -332,7 +470,7 @@
             });
             return false;
         }).on('keyup', function() {
-            let inputStart, inputStop;
+            /* let inputStart, inputStop;
             $('.searchbarcode')[0].onpaste = e => e.preventDefault();
             var lastInput;
             let checkValidity = () => {
@@ -350,7 +488,7 @@
                 if (!timeout) {
                     timeout = setTimeout(checkValidity, 100);
                 }
-            });
+            }); */
         }).on('click', function() {
             $(this).select();
         });
