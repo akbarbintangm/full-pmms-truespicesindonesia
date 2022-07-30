@@ -25,12 +25,22 @@ class LabelController extends Controller
         $countTotalLabel = DB::table('labels')->count();
         $allLabels = DB::table('labels')
                     ->join('users as users1','users1.id','labels.created_by')
-                    ->select('labels.*','users1.name as created_by')
+                    ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                    ->join('suppliers','suppliers.id','labels.id_supplier')
+                    ->select(
+                        'labels.*',
+                        'raw_materials.nama_bahan_baku',
+                        'raw_materials.kode_bahan_baku',
+                        'suppliers.nama_supplier',
+                        'suppliers.kode_supplier',
+                        'users1.name as created_by')
                     ->get();
         $listRawMaterial = DB::table('raw_materials')->get();
         $listSupplier = DB::table('suppliers')->get();
         $listRawMaterials = DB::table('raw_materials')->get();
         $listSuppliers = DB::table('suppliers')->get();
+        $listRawMaterials2 = DB::table('raw_materials')->get();
+        $listSuppliers2 = DB::table('suppliers')->get();
         return view('label/label-print', compact(
             'firstName',
             'lastName',
@@ -39,7 +49,9 @@ class LabelController extends Controller
             'listRawMaterial',
             'listSupplier',
             'listRawMaterials',
-            'listSuppliers'
+            'listSuppliers',
+            'listRawMaterials2',
+            'listSuppliers2'
         ));
     }
 
@@ -121,10 +133,10 @@ class LabelController extends Controller
     {
         /* Validate */
         $validated = $request->validate([
-            'berat_estimasi' => 'required|max:255',
-            'no_po' => 'required|max:255',
-            'bahan_baku' => 'required|max:255',
-            'supplier' => 'required|max:255',
+            'berat_estimasi' => 'required',
+            'no_po' => 'required',
+            'bahan_baku' => 'required',
+            'supplier' => 'required',
         ],[
             'berat_estimasi' => 'This Field is Required',
             'no_po' => 'This Field is Required',
@@ -219,6 +231,11 @@ class LabelController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
 
+        $countTotalSackWeight = DB::table('label_details')
+                                ->join('labels', 'labels.id', 'label_details.id_label')
+                                ->select('label_details.berat_sak','labels.id')
+                                ->where('labels.id',$id)
+                                ->first();
         $countTotalDetailLabel = DB::table('label_details')
                         ->join('labels', 'labels.id', 'label_details.id_label')
                         ->select('label_details.*','labels.*')
@@ -226,7 +243,7 @@ class LabelController extends Controller
                         ->count();
         $countTotalWeightEstimation = DB::table('label_details')
                                     ->join('labels', 'labels.id', 'label_details.id_label')
-                                    ->select('label_details.*','labels.*')
+                                    ->select('label_details.*','labels.id')
                                     ->where('label_details.id_label', $id)
                                     ->pluck('label_details.berat_netto')
                                     ->sum();
@@ -234,17 +251,33 @@ class LabelController extends Controller
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
             ->join('users as users1', 'users1.id', 'labels.created_by')
-            ->select('raw_materials.*', 'suppliers.*', 'labels.*', 'users1.name as created_by')
+            ->select(
+                'raw_materials.nama_bahan_baku',
+                'raw_materials.kode_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+                'labels.*',
+                'users1.name as created_by')
             ->where('labels.id', $id)
             ->first();
         $dataDetailLabel = DB::table('label_details')
             ->join('labels', 'labels.id', 'label_details.id_label')
-            ->select('label_details.*', 'labels.*')
+            ->select(
+                'label_details.id_label',
+                'label_details.no_bagian',
+                'label_details.berat_bruto',
+                'label_details.berat_sak',
+                'label_details.berat_netto',
+                'label_details.label_detail',
+                'label_details.label_detail_barcode',
+                'labels.*')
             ->where('label_details.id_label', $id)
             ->get();
+
         return view('label/detail-label-print', compact(
             'firstName',
             'lastName',
+            'countTotalSackWeight',
             'countTotalDetailLabel',
             'countTotalWeightEstimation',
             'dataLabel',

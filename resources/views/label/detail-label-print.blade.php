@@ -153,7 +153,15 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
-                                                                <h5 class="card-title">Total Karung : <b class="total-sack">{{-- {{ $countTotalDetailLabel }} --}}</b> Bag</h5>
+                                                                <h5 class="card-title">Total Karung :
+                                                                    <b class="total-sack">
+                                                                    @if (empty($countTotalDetailLabel))
+                                                                        0
+                                                                    @else
+                                                                        {{ $countTotalDetailLabel }}
+                                                                    @endif
+                                                                    </b> Bag
+                                                                </h5>
                                                                 {{-- <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
                                                                 </p>
                                                                 <p class="card-text">Total Berat Aktual : 0 Kg
@@ -165,9 +173,7 @@
                                                                         <div
                                                                             class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                             <div class="amount text-dark">
-                                                                                {{ $dataLabel->berat_estimasi }}
-                                                                                <small
-                                                                                    class="currenct currency-usd">Kg</small>
+                                                                                <b class="total-estimation">{{ $dataLabel->berat_estimasi }}</b> <small class="currenct currency-usd">Kg</small>
                                                                             </div>
                                                                             <div class="title"><em
                                                                                     class="icon ni ni-arrow-down-left"></em>
@@ -177,7 +183,14 @@
                                                                     <div class="col-sm-6 col-xxl-12">
                                                                         <div
                                                                             class="nk-order-ovwg-data sell border-lighter rounded-lg">
-                                                                            <div class="amount text-dark"><b class="total-actual">{{-- {{ $countTotalWeightEstimation }} --}}</b>
+                                                                            <div class="amount text-dark">
+                                                                                <b class="total-actual">
+                                                                                @if (empty($countTotalWeightEstimation))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $countTotalWeightEstimation }}
+                                                                                @endif
+                                                                                </b>
                                                                                 <small
                                                                                     class="currenct currency-usd">Kg</small>
                                                                             </div>
@@ -198,15 +211,30 @@
                                                                         <div class="form-control-wrap">
                                                                             <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat Sak (Kg)</label>
                                                                             <div class="input-group form-control-select">
-                                                                                <select class="form-control sak-select" style="cursor: pointer;">
-                                                                                    <option value="default_option" disabled selected>- Berat Sak (Kg) -</option>
-                                                                                    <option value="0.2">0.2 Kg</option>
-                                                                                    <option value="0.5">0.5 Kg</option>
-                                                                                    <option value="1.0">1.0 Kg</option>
-                                                                                </select>
-                                                                                <div class="input-group-append">
-                                                                                    <button class="reset-all-row btn btn-outline-dark mb-3 text-right"><em class="icon ni ni-undo"></em></button>
-                                                                                </div>
+                                                                                @if (empty($countTotalSackWeight->berat_sak))
+                                                                                    <select class="form-control sak-select is-invalid" style="cursor: pointer;">
+                                                                                        <option value="default_option" disabled selected>- Berat Sak (Kg) -</option>
+                                                                                        <option value="0.2">0.2 Kg</option>
+                                                                                        <option value="0.5">0.5 Kg</option>
+                                                                                        <option value="1.0">1.0 Kg</option>
+                                                                                    </select>
+                                                                                    <div class="input-group-append">
+                                                                                        <button class="reset-all-row btn btn-outline-dark mb-3 text-right" disabled="disabled"><em class="icon ni ni-undo"></em></button>
+                                                                                    </div>
+                                                                                @else
+                                                                                    <select class="form-control sak-select is-valid" style="cursor: pointer;" disabled="disabled">
+                                                                                        <option value="default_option" disabled>- Berat Sak (Kg) -</option>
+                                                                                        <option value="default_option" disabled>- Berat Sebelumnya -</option>
+                                                                                        <option value="{{ $countTotalSackWeight->berat_sak }}" selected>{{ $countTotalSackWeight->berat_sak }} Kg</option>
+                                                                                        <option value="default_option" disabled>- Berat Baru -</option>
+                                                                                        <option value="0.2">0.2 Kg</option>
+                                                                                        <option value="0.5">0.5 Kg</option>
+                                                                                        <option value="1.0">1.0 Kg</option>
+                                                                                    </select>
+                                                                                    <div class="input-group-append">
+                                                                                        <button class="reset-all-row btn btn-outline-dark mb-3 text-right"><em class="icon ni ni-undo"></em></button>
+                                                                                    </div>
+                                                                                @endif
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -233,11 +261,33 @@
                                             <div class="card-inner">
                                                 <form action="{{ route('save-detail-label-print', ['id' => $dataLabel->id ]) }}" method="POST" enctype="multipart/form-data">
                                                     @csrf
-                                                    <div class="text-right">
-                                                        <button class="add-first-row btn btn-info mb-3 text-right"><em class="icon ni ni-plus"></em>Tambah Label</button>
-                                                        <button type="submit" class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print Label</span></button>
-                                                        <button type="submit" class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                    <div class="row">
+                                                        <div class="col">
+                                                            <p class="form-label text-danger blink">
+                                                                <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                                Untuk menghapus daftar per label, hapus dari bawah! Atau tekan tombol reset samping berat sak untuk hapus semua label!
+                                                            </p>
+                                                        </div>
+                                                        <div class="col">
+                                                            <div class="text-right">
+                                                                @if (empty($countTotalSackWeight->berat_sak) || $countTotalSackWeight->berat_sak == null)
+                                                                <button class="add-first-row btn btn-info mb-3 text-right" disabled="disabled"><em
+                                                                        class="icon ni ni-plus"></em>Tambah Label</button>
+                                                                <button type="submit" class="print-all-row btn btn-primary mb-3 text-right"><em
+                                                                        class="icon ni ni-printer"></em><span>Print Label</span></button>
+                                                                <button type="submit" class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em
+                                                                        class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                                @else
+                                                                <button class="add-first-row btn btn-info mb-3 text-right"><em class="icon ni ni-plus"></em>Tambah Label</button>
+                                                                <button type="submit" class="print-all-row btn btn-primary mb-3 text-right"><em
+                                                                        class="icon ni ni-printer"></em><span>Print Label</span></button>
+                                                                <button type="submit" class="save-all-row btn btn-secondary mb-3 text-right"><em
+                                                                        class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                                @endif
+                                                            </div>
+                                                        </div>
                                                     </div>
+
                                                     <table id="table" class="{{-- datatable-init --}} table">
                                                         <thead>
                                                             <tr>
@@ -256,44 +306,63 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
-                                                            {{-- @foreach ($dataDetailLabel as $dataDetailLabel)
-                                                            <tr>
-                                                                <td style="width: 5px;">
-                                                                    <div class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="check-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][check]" type="checkbox" class="check-{{ $dataDetailLabel->no_bagian }} custom-control-input">
-                                                                        <label class="custom-control-label" for="check-{{ $dataDetailLabel->no_bagian }}"></label>
-                                                                    </div>
-                                                                </td>
-                                                                <td><b id="number-{{ $dataDetailLabel->no_bagian }}">{{ $dataDetailLabel->no_bagian }}</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="{{ $dataDetailLabel->no_bagian }}" hidden ></td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <div class="form-control-wrap">
-                                                                            <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-bruto-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $dataDetailLabel->berat_bruto }}">
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <div class="form-control-wrap">
-                                                                            <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-sak-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0" value="{{ $dataDetailLabel->berat_sak }}">
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <div class="form-control-wrap">
-                                                                            <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-netto-{{ $dataDetailLabel->no_bagian }}" name="label[{{ $dataDetailLabel->no_bagian }}][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0" value="{{ $dataDetailLabel->berat_netto }}">
-                                                                        </div>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <a data-idx="{{ $dataDetailLabel->no_bagian }}" id="print-button-{{ $dataDetailLabel->no_bagian }}" class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
-                                                                </td>
-                                                                <td>
-                                                                    <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
-                                                                </td>
-                                                            </tr>
-                                                            @endforeach --}}
+                                                            @if (empty($dataDetailLabel))
+                                                            @else
+                                                                @foreach ($dataDetailLabel as $dataDetailLabel)
+                                                                    <tr data-id="{{ $dataDetailLabel->no_bagian }}">
+                                                                        <td style="width: 5px;">
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="check-{{ $dataDetailLabel->no_bagian }}"
+                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][check]" type="checkbox"
+                                                                                    class="check-{{ $dataDetailLabel->no_bagian }} custom-control-input">
+                                                                                <label class="custom-control-label" for="check-{{ $dataDetailLabel->no_bagian }}"></label>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td><b id="number-{{ $dataDetailLabel->no_bagian }}">{{ $dataDetailLabel->no_bagian }}</b> <input type="text"
+                                                                                id="loop-delete" class="loop-delete" name="loop-delete" value="{{ $dataDetailLabel->no_bagian }}" hidden>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
+                                                                                        name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]" type="number"
+                                                                                        class="form-control form-control-xl form-control-outlined" placeholder="0"
+                                                                                        value="{{ $dataDetailLabel->berat_bruto }}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-sak-{{ $dataDetailLabel->no_bagian }}"
+                                                                                        name="label[{{ $dataDetailLabel->no_bagian }}][berat_sak]" type="number"
+                                                                                        class="form-control form-control-xl form-control-outlined" readonly placeholder="0"
+                                                                                        value="{{ $dataDetailLabel->berat_sak }}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-netto-{{ $dataDetailLabel->no_bagian }}"
+                                                                                        name="label[{{ $dataDetailLabel->no_bagian }}][berat_netto]" type="number"
+                                                                                        class="form-control form-control-xl form-control-outlined" readonly placeholder="0"
+                                                                                        value="{{ $dataDetailLabel->berat_netto }}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a data-idx="{{ $dataDetailLabel->no_bagian }}" id="print-button-{{ $dataDetailLabel->no_bagian }}"
+                                                                                class="text-light printed btn btn-primary mb-3 text-right">
+                                                                                <em class="icon ni ni-check"></em>
+                                                                            </a>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                @endforeach
+                                                            @endif
                                                         </tbody>
                                                     </table>
                                                 </form>
@@ -400,7 +469,7 @@
                                     <input type="radio" name="options" value="1" autocomplete="off" checked>
                                     Front Camera
                                 </label>
-                    
+
                                 <label class="btn btn-secondary">
                                     <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
                                 </label>
@@ -459,21 +528,23 @@
                 ',resizable'
             popupWindow = window.open(url, winName, settings)
         }
-
+        var total_estimation = parseFloat($('.total-estimation').html())||0;
+        var total_actual = parseFloat($('.total-actual').html())||0;
+        var total_sack = parseFloat($('.total-sack').html())||0;
         var scntDiv = $('.table-body');
-        var i = $('.table-body tr').length + 1;
+        var i = $('.table-body tr').length;
         var loop = 0;
 
-        $('.total-actual').html(0);
-        $('.total-sack').html(0);
-        $('.add-first-row').attr('disabled','disabled').attr('title','Anda harus pilih Berat Sak terlebih dahulu');
+        /* $('.total-actual').html();
+        $('.total-sack').html(); */
+        $('.add-first-row').attr('title','Anda harus pilih Berat Sak terlebih dahulu');
         $('.print-all-row').attr('disabled','disabled').attr('title','Anda harus pilih beberapa label terlebih dahulu');
-        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-        $(".sak-select").addClass('is-invalid');
-        $('.reset-all-row').attr('disabled','disabled');
+        $('.save-all-row').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+        //$(".sak-select").addClass('is-invalid');
+        //$('.reset-all-row').attr('disabled','disabled');
 
         $(document).on('input', '.form-control', function() {
-            var i;
+            /* var i; */
             var idx = $(this).data('idx');
             var idxmax = 0;
             var all_netto = 0;
@@ -502,7 +573,6 @@
             $('#berat-bruto-'+idx).on('keyup', function() {
                 let inputStart, inputStop;
                 $('#berat-bruto-'+idx)[0].onpaste = e => e.preventDefault();
-                // handle a key value being entered by either keyboard or scanner
                 var lastInput;
                 let checkValidity = () => {
                     if ($('#berat-bruto-'+idx).val().length < 1) {
@@ -520,19 +590,12 @@
                         timeout = setTimeout(checkValidity, 50);
                     }
                 });
-
                 $('#berat-netto-'+idx).val(total_netto);
                 if($('#berat-bruto-'+idx).val() == 0) {
-                    $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled');
-                    /* $('#print-button-'+idx).attr('data-bruto-'+idx,berat_sak);
-                    $('#print-button-'+idx).attr('data-sak-'+idx,berat_netto);
-                    $('#print-button-'+idx).attr('data-netto-'+idx,total_netto); */
+                    $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 }
                 else {
-                    $('#print-button-'+idx).removeClass('disabled').removeAttr('disabled','disabled');
-                    /* $('#print-button-'+idx).attr('data-bruto-'+idx,berat_sak);
-                    $('#print-button-'+idx).attr('data-sak-'+idx,berat_netto);
-                    $('#print-button-'+idx).attr('data-netto-'+idx,total_netto); */
+                    $('#print-button-'+idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 }
             });
             $('#berat-netto-'+idx).val(total_netto);
@@ -596,63 +659,125 @@
             });
             /* Output Sum Calculation on the html element*/
             $('.total-actual').html(all_netto);
+            if(all_netto > total_estimation) {
+                $('.total-actual').addClass('text-danger').removeClass('text-dark');
+            }
+            else {
+                $('.total-actual').removeClass('text-danger').addClass('text-dark');
+            }
         });
-
         /* Add Rows */
         $('.add-first-row').on('click', function() {
-            loop ++;
-            var url_add = '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid' ]) }}';
-            url_add = url_add.replace(':sid', i);
-            $('.add-first-row').attr('disabled','disabled');
-            $(".sak-select").removeClass('is-invalid').addClass('is-valid');
-            scntDiv.append(`
-            <tr>
-                <td style="width: 5px;">
-                    <div class="custom-control custom-control-sm custom-checkbox">
-                        <input data-idx="`+loop+`" id="check-`+loop+`" name="label[`+loop+`][check]" type="checkbox" class="check-`+loop+` custom-control-input">
-                        <label class="custom-control-label" for="check-`+loop+`"></label>
-                    </div>
-                </td>
-                <td><b id="number-`+loop+`">`+i+`</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete" value="`+loop+`" hidden ></td>
-                <td>
-                    <div class="form-group">
-                        <div class="form-control-wrap">
-                            <input data-idx="`+loop+`" id="berat-bruto-`+loop+`" name="label[`+loop+`][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
+            /* i++; */
+            var id = $('.table-body tr:last').data('id');
+            var idp = id + 1;
+            console.log(id);
+            if(!id) {
+                $('#berat-sak-'+i).val($('.sak-select').val());
+                $('.total-sack').html(i);
+                $('.add-first-row').attr('disabled','disabled');
+                $(".sak-select").removeClass('is-invalid').addClass('is-valid');
+                scntDiv.append(`
+                <tr data-id="`+i+`">
+                    <td style="width: 5px;">
+                        <div class="custom-control custom-control-sm custom-checkbox">
+                            <input data-idx="`+i+`" id="check-`+i+`" name="label[`+i+`][check]" type="checkbox"
+                                class="check-`+i+` custom-control-input">
+                            <label class="custom-control-label" for="check-`+i+`"></label>
                         </div>
-                    </div>
-                </td>
-                <td>
-                    <div class="form-group">
-                        <div class="form-control-wrap">
-                            <input data-idx="`+loop+`" id="berat-sak-`+loop+`" name="label[`+loop+`][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                    </td>
+                    <td><b id="number-`+i+`">`+i+`</b> <input type="text" id="loop-delete" class="loop-delete" name="i-delete"
+                            value="`+i+`" hidden></td>
+                    <td>
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <input data-idx="`+i+`" id="berat-bruto-`+i+`" name="label[`+i+`][berat_bruto]" type="number"
+                                    class="form-control form-control-xl form-control-outlined" placeholder="0">
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <td>
-                    <div class="form-group">
-                        <div class="form-control-wrap">
-                            <input data-idx="`+loop+`" id="berat-netto-`+loop+`" name="label[`+loop+`][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <input data-idx="`+i+`" id="berat-sak-`+i+`" name="label[`+i+`][berat_sak]" type="number"
+                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                            </div>
                         </div>
-                    </div>
-                </td>
-                <td>
-                    <a data-idx="`+loop+`" id="print-button-`+loop+`" class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
-                </td>
-                <td>
-                    <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
-                </td>
-            </tr>
-            `);
-            i++;
-            $('#berat-sak-'+loop).val($('.sak-select').val());
-            $('.total-sack').html(i-1);
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <input data-idx="`+i+`" id="berat-netto-`+i+`" name="label[`+i+`][berat_netto]" type="number"
+                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <a data-idx="`+i+`" id="print-button-`+i+`" class="text-light printed btn btn-primary mb-3 text-right disabled"
+                            disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
+                    </td>
+                    <td>
+                        <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
+                    </td>
+                </tr>
+                `);
+            }
+            else {
+                $('#berat-sak-'+i).val($('.sak-select').val());
+                $('.total-sack').html(i);
+                $('.add-first-row').attr('disabled','disabled');
+                $(".sak-select").removeClass('is-invalid').addClass('is-valid');
+                scntDiv.append(`
+                <tr data-id="`+idp+`">
+                    <td style="width: 5px;">
+                        <div class="custom-control custom-control-sm custom-checkbox">
+                            <input data-idx="`+idp+`" id="check-`+idp+`" name="label[`+idp+`][check]" type="checkbox"
+                                class="check-`+idp+` custom-control-input">
+                            <label class="custom-control-label" for="check-`+idp+`"></label>
+                        </div>
+                    </td>
+                    <td><b id="number-`+idp+`">`+idp+`</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete"
+                            value="`+idp+`" hidden></td>
+                    <td>
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <input data-idx="`+idp+`" id="berat-bruto-`+idp+`" name="label[`+idp+`][berat_bruto]" type="number"
+                                    class="form-control form-control-xl form-control-outlined" placeholder="0">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <input data-idx="`+idp+`" id="berat-sak-`+idp+`" name="label[`+idp+`][berat_sak]" type="number"
+                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-group">
+                            <div class="form-control-wrap">
+                                <input data-idx="`+idp+`" id="berat-netto-`+idp+`" name="label[`+idp+`][berat_netto]" type="number"
+                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <a data-idx="`+idp+`" id="print-button-`+idp+`" class="text-light printed btn btn-primary mb-3 text-right disabled"
+                            disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
+                    </td>
+                    <td>
+                        <a class="delete-row btn btn-danger mb-3 text-right"><em class="icon ni ni-undo"></em></a>
+                    </td>
+                </tr>
+                `);
+            }
             return false;
         });
-
         /* Delete Rows */
         $(document).on('click', '.delete-row', function() {
-            var id = $(this).closest('tr').find('#loop-delete').val();
-            var netto_before = $('.total-actual').html();
+            var id = $(this).closest('tr').data('id');
+            var netto_before = parseFloat($('.total-actual').html())||0;
             var berat_netto = $('#berat-netto-'+id).val();
             var berat_netto_delete = netto_before-berat_netto;
             var url_delete = "{{ route('hapus-detail-label', ['id' => $dataLabel->id, ':sid' ]) }}";
@@ -671,13 +796,14 @@
                 error: function(xhr, status, error) {
                 }
             });
-            $('.total-sack').html(i-1);
+            $('.total-sack').html(id-1);
             $('.total-actual').html(berat_netto_delete);
-            if (i > 1) {
+            if (id > 1) {
                 $(this).closest('tr').remove();
                 $(this).parent().parent().remove();
                 i--;
             }
+            $('.add-first-row').removeAttr('disabled','disabled');
             return false;
         });
         /* Reset Rows and Choose Sack weight*/
