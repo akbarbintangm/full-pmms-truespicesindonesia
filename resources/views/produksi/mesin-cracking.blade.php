@@ -221,7 +221,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('detail-trf-produksi') }}"><em
+                                            <a href="{{-- {{ route('detail-trf-produksi') }} --}}"><em
                                                     class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Proses Mesin Cracking
                                         </h3>
@@ -301,7 +301,7 @@
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Lanjut
                                                                 Proses Cracking</span>
                                                         </a> --}}
-                                                        <a href="{{ route('detail-trf-produksi') }}"
+                                                        <a href="{{-- {{ route('detail-trf-produksi') }} --}}"
                                                             class="btn btn-secondary mb-3 text-right"><em
                                                                 class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
                                                         </a>

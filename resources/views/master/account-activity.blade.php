@@ -293,13 +293,14 @@
                                                 <div class="card-inner">
                                                     <div class="user-card">
                                                         <div class="user-avatar bg-primary">
-                                                            <span>AB</span>
+                                                            <span>
+                                                                {{ $firstName[0]."".$lastName[0] }}
+                                                            </span>
                                                         </div>
                                                         <div class="user-info">
-                                                            <span class="lead-text">Abu Bin Ishtiyak</span>
-                                                            <span class="sub-text">Supervisor</span>
+                                                            <span class="lead-text">{{ Auth::user()->name; }}</span>
+                                                            <span class="sub-text">{{ Auth::user()->role; }}</span>
                                                         </div>
-
                                                     </div><!-- .user-card -->
                                                 </div><!-- .card-inner -->
 

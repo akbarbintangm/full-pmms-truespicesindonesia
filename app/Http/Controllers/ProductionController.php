@@ -513,6 +513,10 @@ class ProductionController extends Controller
         return Response()->json();
     }
 
+    public function save_all_detail_production(Request $request, $id, $sid)
+    {
+        return redirect()->route('mesin-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Hapus Permintaan Produksi berhasil.');
+    }
 
     public function next_step2()
     {

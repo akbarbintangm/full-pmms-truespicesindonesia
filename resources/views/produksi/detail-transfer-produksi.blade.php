@@ -190,15 +190,23 @@
                                                     <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                     Arahkan kursor ke field tersebut, untuk memulai scan label!
                                                 </p>
-                                                {{-- <form action=""> --}}
+                                                <form action="{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label ]) }}" method="POST" enctype="multipart/form-data">
+                                                    @csrf
                                                     <div class="row">
                                                         <div class="form-group col-10">
                                                             <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label">
                                                         </div>
-                                                        <button class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
-                                                            <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                            <span>Simpan</span>
-                                                        </button>
+                                                        @if (empty($countTotalDetailProduction))
+                                                            <button type="submit" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em" disabled="disabled">
+                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                                <span>Simpan</span>
+                                                            </button>
+                                                        @else
+                                                            <button type="submit" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
+                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                                <span>Simpan</span>
+                                                            </button>
+                                                        @endif
                                                     </div>
                                                     <table class="{{-- datatable-init --}} table">
                                                         <thead>
@@ -302,7 +310,7 @@
                                                             @endforeach
                                                         </tbody>
                                                     </table>
-                                                {{-- </form> --}}
+                                                </form>
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -338,7 +346,7 @@
         var i = $('.table-body tr').length + 1;
         var loop = 0;
         /* $('.total-sack').html(0); */
-        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+        $('.save-all-row')/* .attr('disabled','disabled') */.attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
         /* $('.reset-all-row').attr('disabled','disabled'); */
         $(document).on('input', '.input-control', function() {
             var i;
@@ -425,9 +433,6 @@
                     },
                     error: function(xhr, status, error) { }
                 });
-                /* if (i > 1) {
-
-                } */
                 /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
             });
         });
@@ -470,7 +475,7 @@
             });
             return false;
         }).on('keyup', function() {
-            /* let inputStart, inputStop;
+            let inputStart, inputStop;
             $('.searchbarcode')[0].onpaste = e => e.preventDefault();
             var lastInput;
             let checkValidity = () => {
@@ -488,7 +493,7 @@
                 if (!timeout) {
                     timeout = setTimeout(checkValidity, 100);
                 }
-            }); */
+            });
         }).on('click', function() {
             $(this).select();
         });
@@ -518,10 +523,6 @@
             }
             $('.total-sack').html(i-1);
             return false;
-        });
-        /* Save All */
-        $('.save-all-row').on('click', function() {
-
         });
     </script>
 @endsection

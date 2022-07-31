@@ -183,7 +183,9 @@
                                                 <div class="card-inner">
                                                     <div class="user-card">
                                                         <div class="user-avatar bg-primary">
-                                                            <span>AB</span>
+                                                            <span>
+                                                                {{ $firstName[0]."".$lastName[0] }}
+                                                            </span>
                                                         </div>
                                                         <div class="user-info">
                                                             <span class="lead-text">{{ Auth::user()->name; }}</span>
@@ -216,7 +218,6 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
@@ -233,15 +234,13 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter"
-                        enctype="multipart/form-data">
+                    <form action="{{ route('update-profile') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
                         @csrf
-
                         <div class="form-group">
                             <label class="form-label" for="default-06">Full Name</label>
                             <div class="form-control-wrap ">
                                 <input name="name" id="name_user" type="text" class="form-control" required
-                                    placeholder="Cth: Kadek">
+                                    placeholder="Cth: Kadek" value="{{ Auth::user()->name; }}">
                             </div>
                         </div>
                         <div class="form-group row">
@@ -249,14 +248,14 @@
                                 <label class="form-label" for="default-06">Email</label>
                                 <div class="form-control-wrap ">
                                     <input name="email" id="email_user" type="email" class="form-control" required
-                                        placeholder="Cth: enricoreky@gmail.com">
+                                        placeholder="Cth: enricoreky@gmail.com" value="{{ Auth::user()->email; }}" disabled="disabled">
                                 </div>
                             </div>
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Telpon</label>
                                 <div class="form-control-wrap ">
                                     <input name="phone" id="phone_user" type="text" class="form-control" required
-                                        placeholder="Cth: 08974879215">
+                                        placeholder="Cth: 08974879215" value="{{ Auth::user()->phone; }}">
                                 </div>
                             </div>
                         </div>
@@ -282,10 +281,8 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter"
-                        enctype="multipart/form-data">
-                        @csrf
-
+                    {{-- <form class="form-validate is-alter">
+                        @csrf --}}
                         <div class="form-group">
                             <label class="form-label" for="default-06">Password Lama</label>
                             <div class="form-control-wrap">
@@ -294,8 +291,8 @@
                                     <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                     <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                                 </a>
-                                <input name="password-old" autocomplete="new-password" type="password"
-                                    class="form-control form-control-lg" required id="password"
+                                <input name="password_old" id="password_old" autocomplete="new-password" type="password"
+                                    class="form-control form-control-lg input-check-password" required id="password"
                                     placeholder="Enter your old password">
                             </div>
                         </div>
@@ -307,16 +304,16 @@
                                     <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                     <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                                 </a>
-                                <input name="password-new" autocomplete="new-password" type="password"
-                                    class="form-control form-control-lg" required id="password"
+                                <input name="password_new" id="password_new" autocomplete="new-password" type="password"
+                                    class="form-control form-control-lg input-check-password" required id="password"
                                     placeholder="Enter your new password">
                             </div>
                         </div>
-
+                        <div class="form-group text-left mt-3 password-checker"></div>
                         <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button class="check-password btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -328,4 +325,52 @@
 
 @section('script')
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    <script type="text/javascript">
+        $('.check-password').attr('disabled','disabled');
+        $(document).on('input', '.input-check-password', function() {
+            if($('#password_old').val() == '' && $('#password_new').val() == '') {
+                $('.check-password').attr('disabled','disabled');
+            }
+            else {
+                $('.check-password').removeAttr('disabled','disabled');
+            }
+        });
+        $('.check-password').on('click', function(e) {
+            e.preventDefault();
+            var url_update = '{{ route('update-password-profile') }}';
+            var url_logout = '{{ route('reset-auth-logout') }}';
+            var password_old = $('#password_old').val();
+            var password_new = $('#password_new').val();
+            $.ajax({
+                url: url_update,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    password_old : password_old,
+                    password_new : password_new
+                },
+                dataType: 'json',
+                async: false,
+                success: function(data) {
+                    if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {
+                        $('.password-checker').html('');
+                    }
+                    else {
+                        if((!data.return_data) || ($.trim(data.return_data)=='') || ($.trim(data.return_data)==null) || (data.return_data==null)) {
+                            $('.password-checker').html(data.alert_data);
+                        }
+                        else {
+                            $('.password-checker').html(data.alert_data);
+                            window.setTimeout(function() {
+                                window.location.href = url_logout;
+                            }, 5000);
+                        }
+                    }
+                },
+                error: function(xhr, status, error) {
+                    $('.password-checker').html(data.alert_data);
+                }
+            });
+        });
+    </script>
 @endsection

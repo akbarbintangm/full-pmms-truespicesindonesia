@@ -49,6 +49,7 @@ Route::controller(LoginController::class)->group(function () {
     Route::get('/auth-login', 'index')->name('auth-login');
     Route::post('/auth-login', 'login')->name('auth');
     Route::get('/auth-logout', 'logout')->name('auth-logout');
+    Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
 });
 
 /* Register */
@@ -114,6 +115,8 @@ Route::middleware(['auth'])->group(function () {
 
         /* User Profile */
         Route::get('/view-profile', 'view_profile')->name('view-profile');
+        Route::post('/view-profile/update', 'update_profile')->name('update-profile');
+        Route::get('/view-profile/update/password', 'update_password_profile')->name('update-password-profile');
         Route::get('/account-activity', 'account_activity')->name('account-activity');
     });
 
@@ -147,11 +150,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi', 'detail_trf_production')->name('detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/cari-data-label', 'search_data_label')->name('cari-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/save/{sid}/{tid}', 'save_detail_production')->name('save-detail-transfer-produksi');
-        Route::get('/transfer-produksi/{id}/detail-trf-produksi/update/{sid}', 'update_detail_production')->name('update-detail-transfer-produksi');
+        /* Route::get('/transfer-produksi/{id}/detail-trf-produksi/update/{sid}', 'update_detail_production')->name('update-detail-transfer-produksi'); */
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/delete/{sid}', 'delete_detail_production')->name('hapus-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/hapus-detail', 'delete_all_detail_production')->name('hapus-semua-transfer-produksi');
+        Route::post('/transfer-produksi/{id}/detail-trf-produksi/save/{sid}', 'save_all_detail_production')->name('save-transfer-produksi');
 
-        Route::get('/transfer-produksi/{id}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
+        Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
     });
 
     /* Log Activity */

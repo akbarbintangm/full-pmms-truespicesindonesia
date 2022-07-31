@@ -112,7 +112,28 @@ class LoginController extends Controller
         } */
     }
 
-    public function logout()
+    public function logout(Request $request)
+    {
+        /* DB::table('histories')
+        ->insert([
+            'name_history'=>'Success Logout',
+            'content_history'=>'',
+            'created_by'=>Auth::user()->id,
+            'created_at'=>Carbon::now(),
+            'updated_by'=>Auth::user()->id,
+            'updated_at'=>Carbon::now()
+        ]); */
+        if($request->ajax()) {
+            Auth::Logout();
+            return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
+        }
+        else {
+            Auth::Logout();
+            return redirect()->route('auth-login')->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
+        }
+    }
+
+    public function password_reset_logout(Request $request)
     {
         /* DB::table('histories')
         ->insert([
@@ -124,6 +145,6 @@ class LoginController extends Controller
             'updated_at'=>Carbon::now()
         ]); */
         Auth::Logout();
-        return redirect()->route('auth-login')->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
+        return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
     }
 }

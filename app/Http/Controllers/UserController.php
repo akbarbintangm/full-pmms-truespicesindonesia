@@ -273,6 +273,78 @@ class UserController extends Controller
         ));
     }
 
+    public function update_profile(Request $request)
+    {
+        /* Validate */
+        $validated = $request->validate([
+            'name' => 'required',
+            'phone' => 'required',
+        ], [
+            'name' => 'The Field is required',
+            'phone' => 'The Field is required',
+        ]);
+        // Update to DB
+        DB::table('users')
+            ->where('id', Auth::user()->id)
+            ->update(array(
+                'name' => $validated['name'],
+                'phone' => $validated['phone'],
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ));
+        return back()->with('success', 'Data Anda berhasil diupdate.');
+    }
+
+    public function update_password_profile(Request $request)
+    {
+        if($request->ajax()) {
+            /* $validated = $request->validate([
+                'password_old' => 'required',
+                'password_new' => 'required',
+            ], [
+                'password_old' => 'The Field is required',
+                'password_new' => 'The Field is required',
+            ]); */
+            $password = User::where('id',Auth::user()->id)->pluck('password')->first();
+            $output = '';
+            $data_return = '';
+            if(Hash::check($request['password_old'], $password)) {
+                $output .= '
+                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                        <strong>Berhasil!</strong> Password berhasil diganti, mohon tunggu beberapa detik.
+                        <button type="button" class="close" data-dismiss="alert"></button>
+                    </div>
+                ';
+                $request['password_new'] = Hash::make($request['password_new']);
+                DB::table('users')
+                    ->where('id', Auth::user()->id)
+                    ->update(array(
+                        'password' => $request['password_new'],
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                $data_return .= 'CONNECTION OK';
+                $data = array(
+                    'alert_data'  => $output,
+                    'return_data' => $data_return
+                );
+                return json_encode($data);
+            }
+            else {
+                $output .= '
+                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                        <strong>Error!</strong> Maaf Password lama Anda salah! Mohon Ulangi!
+                        <button type="button" class="close" data-dismiss="alert"></button>
+                    </div>
+                ';
+                $data = array(
+                    'alert_data'  => $output
+                );
+                return json_encode($data);
+            }
+        }
+    }
+
     public function account_activity()
     {
         $initialsName = Auth::user()->name;
