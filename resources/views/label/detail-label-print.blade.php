@@ -326,7 +326,7 @@
                                                                                 <div class="form-control-wrap">
                                                                                     <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
                                                                                         name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]" type="number"
-                                                                                        class="form-control form-control-xl form-control-outlined" placeholder="0"
+                                                                                        class="form-control form-control-xl form-control-outlined" placeholder="0" readonly
                                                                                         value="{{ $dataDetailLabel->berat_bruto }}">
                                                                                 </div>
                                                                             </div>
