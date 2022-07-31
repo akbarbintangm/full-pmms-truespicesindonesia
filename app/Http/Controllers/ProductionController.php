@@ -161,17 +161,18 @@ class ProductionController extends Controller
                             ->pluck('id')
                             ->first();
         // Insert to DB
-        DB::table('production_details')
+        /* DB::table('production_details')
             ->insert([
                 'id_production' => $productionData,
                 'id_label' => $validated['label'],
+                'no_bagian' => 0,
                 'berat_bersih' => 0,
                 'susut' => 0,
                 'created_by' => Auth::user()->id,
                 'created_at' => Carbon::now(),
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
-            ]);
+            ]); */
 
         return redirect()->route('transfer-produksi')->with('success', 'Tambah Permintaan Produksi berhasil.');
     }
