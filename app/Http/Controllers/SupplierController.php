@@ -110,7 +110,6 @@ class SupplierController extends Controller
 
     public function update($id, Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'nama_supplier' => 'required|max:255',
             'kode_supplier' => 'required|max:255',
@@ -120,8 +119,6 @@ class SupplierController extends Controller
             'kode_supplier' => 'The Field is required',
             'no_kode_supplier' => 'The Field is required',
         ]);
-
-        // Update to DB
         DB::table('suppliers')
             ->where('id', $id)
             ->update(array(
@@ -133,26 +130,58 @@ class SupplierController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ));
-
-        /* $getLabel = DB::table('labels')->select('label','label_barcode')->where('id_supplier',$id)->get();
+        $getLabel = DB::table('labels')->select('labels.*')->where('id_supplier',$id)->get();
         foreach($getLabel as $key => $newLabels) {
-            if($getLabel) {
-                $explodedLabel = explode('.', $newLabels->label);
-                $newLabel = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$validated['kode_supplier'].'.'.$explodedLabel[3];
-                $newLabelBarcode = $explodedLabel[0].$explodedLabel[1].$validated['kode_supplier'].$explodedLabel[3];
-                $label_save = DB::table('labels')
+            $explodedLabel = explode('.', $newLabels->label);
+            $newLabel = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$validated['kode_supplier'].'.'.$explodedLabel[3];
+            $newLabelBarcode = $explodedLabel[0].$explodedLabel[1].$validated['kode_supplier'].$explodedLabel[3];
+            $searchOldLabel = DB::table('labels')->select('labels.*')->where('id_supplier',$id)->where('id',$newLabels->id)->pluck('id')->first();
+            if($searchOldLabel) {
+                DB::table('labels')
                 ->where('id_supplier',$id)
+                ->where('id',$searchOldLabel)
                 ->update(array(
-                        'label'=>$newLabel,
-                        'label_barcode'=>$newLabelBarcode,
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
+                    'label' => $newLabel,
+                    'label_barcode' => $newLabelBarcode
                 ));
             }
-            else {}
-        } */
-
-        return redirect()->route('supplier')->with('success', 'Data Supplier berhasil diedit.');
+        }
+        $getLabelDetail = DB::table('label_details')->join('labels','labels.id','label_details.id_label')->select('label_details.*','labels.id_supplier')->where('labels.id_supplier',$id)->get();
+        foreach($getLabelDetail as $key => $newLabelDetails) {
+            $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
+            $explodedLabelDetail = explode('.', $replaceLabelDetail);
+            $newLabelDetail = $explodedLabelDetail[0].'.'.$explodedLabelDetail[1].'.'.$validated['kode_supplier'].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
+            $newLabelDetailBarcode = $explodedLabelDetail[0].$explodedLabelDetail[1].$validated['kode_supplier'].$explodedLabelDetail[3].$newLabelDetails->no_bagian;
+            $searchOldLabelDetail = DB::table('label_details')
+                                    ->join('labels','labels.id','label_details.id_label')
+                                    ->where('label_details.id',$newLabelDetails->id)
+                                    ->where('label_details.no_bagian',$newLabelDetails->no_bagian)
+                                    ->where('labels.id_supplier',$id)
+                                    ->pluck('label_details.id')
+                                    ->first();
+            $searchOldSackLabelDetail = DB::table('label_details')
+                                    ->join('labels','labels.id','label_details.id_label')
+                                    ->where('label_details.id',$newLabelDetails->id)
+                                    ->where('label_details.no_bagian',$newLabelDetails->no_bagian)
+                                    ->where('labels.id_supplier',$id)
+                                    ->pluck('label_details.no_bagian')
+                                    ->first();
+            if($searchOldLabelDetail && $searchOldSackLabelDetail) {
+                $input = DB::table('label_details')
+                ->join('labels','labels.id','label_details.id_label')
+                ->select('label_details.*','labels.id_supplier')
+                ->where('label_details.id',$searchOldLabelDetail)
+                ->where('label_details.no_bagian',$searchOldSackLabelDetail)
+                ->where('labels.id_supplier',$id)
+                ->update(array(
+                        'label_details.label_detail'=>$newLabelDetail,
+                        'label_details.label_detail_barcode'=>$newLabelDetailBarcode,
+                        'label_details.updated_by'=>Auth::user()->id,
+                        'label_details.updated_at'=>Carbon::now()
+                ));
+            }
+        }
+        return redirect()->route('supplier')->with('success', 'Data Supplier berhasil diedit. Anda harus print ulang semua detail print yang sudah didata sebelumnya.');
     }
 
     public function destroy($id)

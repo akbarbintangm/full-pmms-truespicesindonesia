@@ -532,7 +532,7 @@
                         icon: 'error',
                         title: 'Oops...',
                         text: 'Label tidak tersedia di kedatangan bahan baku!',
-                    })
+                    });
                 }
             });
             return false;
