@@ -382,7 +382,6 @@
 @endsection
 
 @section('script')
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="text/javascript">
         $.ajaxSetup({
             headers: {
