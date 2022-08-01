@@ -387,6 +387,10 @@ class LabelController extends Controller
     public function print_label(Request $request, $id, $sid)
     {
         $printDetailLabel = DB::table('label_details')
+            ->join('labels', 'labels.id', 'label_details.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select(
+            'label_details.*','raw_materials.nama_bahan_baku')
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $sid)
             ->first();
