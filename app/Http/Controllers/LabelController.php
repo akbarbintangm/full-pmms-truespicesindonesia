@@ -168,6 +168,24 @@ class LabelController extends Controller
                 'updated_at' => Carbon::now()
             ));
 
+        $noLabel = DB::table('label_details')->select('no_bagian')->where('id_label', $id)->get();
+        foreach($noLabel as $key => $newNoLabel) {
+            if($noLabel) {
+                $label_detail = $label.'/'.$newNoLabel->no_bagian;
+                $label_detail_barcode = $label_barcode.$newNoLabel->no_bagian;
+                $label_detail_save = DB::table('label_details')
+                ->where('id_label', $id)
+                ->where('no_bagian', $newNoLabel->no_bagian)
+                ->update(array(
+                        'label_detail'=>$label_detail,
+                        'label_detail_barcode'=>$label_detail_barcode,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                ));
+            }
+            else {}
+        }
+
         /* Insert to History */
         /* DB::table('histories')
         ->insert([

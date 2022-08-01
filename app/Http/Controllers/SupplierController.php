@@ -108,14 +108,6 @@ class SupplierController extends Controller
         return redirect()->route('supplier')->with('success', 'Data berhasil dibatal konfirmasi.');
     } */
 
-    public function edit($id)
-    {
-        $data = DB::table('suppliers')->where('id', $id)->first();
-        return view('master.supplier.edit')->with([
-            'data' => $data
-        ]);
-    }
-
     public function update($id, Request $request)
     {
         /* Validate */
@@ -141,6 +133,25 @@ class SupplierController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ));
+
+        /* $getLabel = DB::table('labels')->select('label','label_barcode')->where('id_supplier',$id)->get();
+        foreach($getLabel as $key => $newLabels) {
+            if($getLabel) {
+                $explodedLabel = explode('.', $newLabels->label);
+                $newLabel = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$validated['kode_supplier'].'.'.$explodedLabel[3];
+                $newLabelBarcode = $explodedLabel[0].$explodedLabel[1].$validated['kode_supplier'].$explodedLabel[3];
+                $label_save = DB::table('labels')
+                ->where('id_supplier',$id)
+                ->update(array(
+                        'label'=>$newLabel,
+                        'label_barcode'=>$newLabelBarcode,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                ));
+            }
+            else {}
+        } */
+
         return redirect()->route('supplier')->with('success', 'Data Supplier berhasil diedit.');
     }
 
