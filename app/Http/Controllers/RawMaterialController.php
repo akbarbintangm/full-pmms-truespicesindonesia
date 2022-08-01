@@ -142,24 +142,25 @@ class RawMaterialController extends Controller
                 'updated_at' => Carbon::now()
             ));
 
-        $getLabel = DB::table('labels')->select('label','label_barcode')->where('id_bahan_baku',$id)->get();
-        foreach($getLabel as $key => $newLabels) {
-            if($getLabel) {
-                $explodedLabel = explode('.', $newLabels->label);
-                $newLabel = $explodedLabel[0].'.'.$validated['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
-                $newLabelBarcode = $explodedLabel[0].$validated['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
-                $label_save = DB::table('labels')
-                ->where('id_bahan_baku',$id)
-                ->update(array(
-                        'label'=>$newLabel,
-                        'label_barcode'=>$newLabelBarcode,
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                ));
-                /* return $newLabel.' + '.$newLabelBarcode; */
-            }
-            else {}
+        $data = [];
+        $getLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->get();
+        foreach($getLabel as $newLabels) {
+            $explodedLabel = explode('.', $newLabels->label);
+            $newLabel = $explodedLabel[0].'.'.$validated['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
+            $newLabelBarcode = $explodedLabel[0].$validated['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
+            /* $label_save = DB::table('labels')
+            ->where('id_bahan_baku',$id)
+            ->where('id',[$key])
+            ->update(array(
+                    'label'=>$newLabel,
+                    'label_barcode'=>$newLabelBarcode,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+            )); */
+
+
         }
+        /* return $getLabel; */
         /* $getLabelForward = DB::table('labels')->select('label')->where('id_bahan_baku',$id)->pluck('label')->first();
         $explodedLabelForward = explode('.', $getLabelForward); */
         /* $getIdLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->pluck('labels.id')->first();
@@ -182,7 +183,7 @@ class RawMaterialController extends Controller
             else {}
         } */
         /* return 'OK'; */
-        /* return redirect()->route('bahan-baku')->with('success', 'Data Bahan Baku berhasil diedit.'); */
+        return redirect()->route('bahan-baku')->with('success', 'Data Bahan Baku berhasil diedit.');
     }
 
     public function destroy($id)
