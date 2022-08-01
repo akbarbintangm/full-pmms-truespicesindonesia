@@ -697,9 +697,11 @@
                     async: false,
                     success: function(response) {
                         centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                        $('#berat-bruto-' + idx).attr('readonly','readonly');
                     },
                     error: function(xhr, status, error) {}
                 });
+                $('#berat-bruto-' + idx).attr('readonly','readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
                     $('.add-first-row').attr('disabled', 'disabled');
