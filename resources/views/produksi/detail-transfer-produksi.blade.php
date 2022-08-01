@@ -82,7 +82,6 @@
 @endsection
 
 @section('meta-link')
-
 @endsection
 
 @section('content')
@@ -140,23 +139,27 @@
                                                 <div class="card card-bordered">
                                                     <div
                                                         class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
+                                                        <em
+                                                            class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">{{ $dataDetailProductions->kode_bahan_baku }} - {{ $dataDetailProductions->nama_bahan_baku }}</h5>
+                                                                <h5 class="card-title">
+                                                                    {{ $dataDetailProductions->kode_bahan_baku }} -
+                                                                    {{ $dataDetailProductions->nama_bahan_baku }}</h5>
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->kode_supplier }} - {{ $dataDetailProductions->nama_supplier }}
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->kode_supplier }}
+                                                                    - {{ $dataDetailProductions->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung : <b class="total-sack">
-                                                                    @if (empty($countTotalDetailProduction))
-                                                                        0
-                                                                    @else
-                                                                        {{ $countTotalDetailProduction }}
-                                                                    @endif
+                                                                        @if (empty($countTotalDetailProduction))
+                                                                            0
+                                                                        @else
+                                                                            {{ $countTotalDetailProduction }}
+                                                                        @endif
                                                                     </b>
                                                                     Bag
                                                                 </h5>
@@ -168,11 +171,13 @@
                                                             <div class="col-xl-4">
                                                                 <p class="form-label"><span><em class="icon ni ni-info mr-2"
                                                                             data-toggle="tooltip"
-                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight->berat_sak }} Kg</p>
+                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight->berat_sak }}
+                                                                    Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataDetailProductions->created_at)) }}
                                                                 </p>
                                                             </div>
@@ -187,22 +192,31 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <p class="form-label text-danger blink">
-                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid"
+                                                        data-width="20"></span>
                                                     Arahkan kursor ke field tersebut, untuk memulai scan label!
                                                 </p>
-                                                <form action="{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label ]) }}" method="POST" enctype="multipart/form-data">
+                                                <form
+                                                    action="{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}"
+                                                    method="POST" enctype="multipart/form-data">
                                                     @csrf
                                                     <div class="row">
                                                         <div class="form-group col-10">
-                                                            <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label">
+                                                            <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                placeholder="Klik disini, untuk melakukan scan label">
                                                         </div>
                                                         @if (empty($countTotalDetailProduction))
-                                                            <button type="submit" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em" disabled="disabled">
+                                                            <button type="submit"
+                                                                class="save-all-row btn btn-primary mb-4 col-2"
+                                                                style="font-size: 1.2em" disabled="disabled">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Simpan</span>
                                                             </button>
                                                         @else
-                                                            <button type="submit" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
+                                                            <button type="submit"
+                                                                class="save-all-row btn btn-primary mb-4 col-2"
+                                                                style="font-size: 1.2em">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Simpan</span>
                                                             </button>
@@ -226,83 +240,118 @@
                                                             @foreach ($allDetailProductions as $allDetailProductions)
                                                                 <tr data-id="{{ $allDetailProductions->no_bagian }}">
                                                                     <td>
-                                                                        <b id="number-{{ $allDetailProductions->no_bagian }}">{{ $allDetailProductions->no_bagian }}</b>
-                                                                        <input type="number" id="loop-delete" class="loop-delete" name="loop-delete"
-                                                                            value="{{ $allDetailProductions->no_bagian }}" hidden>
-                                                                        <input type="number" id="id-{{ $allDetailProductions->no_bagian }}" class="no-bagian-{{ $allDetailProductions->no_bagian }}"
-                                                                            name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]" value="{{ $allDetailProductions->no_bagian }}" hidden>
-                                                                        <input type="number" id="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                        <b
+                                                                            id="number-{{ $allDetailProductions->no_bagian }}">{{ $allDetailProductions->no_bagian }}</b>
+                                                                        <input type="number" id="loop-delete"
+                                                                            class="loop-delete" name="loop-delete"
+                                                                            value="{{ $allDetailProductions->no_bagian }}"
+                                                                            hidden>
+                                                                        <input type="number"
+                                                                            id="id-{{ $allDetailProductions->no_bagian }}"
                                                                             class="no-bagian-{{ $allDetailProductions->no_bagian }}"
                                                                             name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
-                                                                            value="{{ $allDetailProductions->no_bagian }}" hidden>
-                                                                        <input type="number" id="id-label-{{ $allDetailProductions->id_label }}"
+                                                                            value="{{ $allDetailProductions->no_bagian }}"
+                                                                            hidden>
+                                                                        <input type="number"
+                                                                            id="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                            class="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                            name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
+                                                                            value="{{ $allDetailProductions->no_bagian }}"
+                                                                            hidden>
+                                                                        <input type="number"
+                                                                            id="id-label-{{ $allDetailProductions->id_label }}"
                                                                             class="id-label-{{ $allDetailProductions->id_label }}"
                                                                             name="transfer[{{ $allDetailProductions->id_label }}][id_label]"
-                                                                            value="{{ $allDetailProductions->id_label }}" hidden>
+                                                                            value="{{ $allDetailProductions->id_label }}"
+                                                                            hidden>
                                                                     </td>
                                                                     <td>
                                                                         <div class="form-group">
-                                                                            <p>{{ $allDetailProductions->label_detail }}</p>
+                                                                            <p>{{ $allDetailProductions->label_detail }}
+                                                                            </p>
                                                                         </div>
                                                                     </td>
                                                                     <td>
                                                                         <div class="form-group">
-                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                            <input
+                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
                                                                                 id="berat-bruto-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bruto]" type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bruto]"
+                                                                                type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined"
+                                                                                placeholder="0"
                                                                                 value="{{ $allDetailProductions->berat_bruto_tf }}">
                                                                         </div>
                                                                     </td>
                                                                     <td>
                                                                         <div class="form-group">
-                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                            <input
+                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
                                                                                 id="berat-sak-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_sak]" type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0"
-                                                                                value="{{ $allDetailProductions->berat_sak_tf }}" readonly>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-netto-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_netto]" type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0"
-                                                                                value="{{ $allDetailProductions->berat_netto_tf }}" readonly>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-bersih-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bersih]" type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $allDetailProductions->berat_bersih }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_sak]"
+                                                                                type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined"
+                                                                                placeholder="0"
+                                                                                value="{{ $allDetailProductions->berat_sak_tf }}"
                                                                                 readonly>
                                                                         </div>
                                                                     </td>
                                                                     <td>
                                                                         <div class="form-group">
-                                                                            <input data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                            <input
+                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-netto-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_netto]"
+                                                                                type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined"
+                                                                                placeholder="0"
+                                                                                value="{{ $allDetailProductions->berat_netto_tf }}"
+                                                                                readonly>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input
+                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="berat-bersih-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bersih]"
+                                                                                type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined"
+                                                                                placeholder="0"
+                                                                                value="{{ $allDetailProductions->berat_bersih }}"
+                                                                                readonly>
+                                                                        </div>
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="form-group">
+                                                                            <input
+                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
                                                                                 id="berat-susut-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_susut]" type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $allDetailProductions->susut }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_susut]"
+                                                                                type="number"
+                                                                                class="input-control form-control form-control-xl form-control-outlined"
+                                                                                placeholder="0"
+                                                                                value="{{ $allDetailProductions->susut }}"
                                                                                 readonly>
                                                                         </div>
                                                                     </td>
                                                                     <td>
                                                                         @if ($allDetailProductions->berat_bruto_tf != 0 || $allDetailProductions->berat_bruto_tf != null)
-                                                                            <a data-idx="{{ $allDetailProductions->no_bagian }}" id="print-button-{{ $allDetailProductions->no_bagian }}"
+                                                                            <a data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="print-button-{{ $allDetailProductions->no_bagian }}"
                                                                                 class="text-light printed btn btn-primary mb-3 text-right"><em
                                                                                     class="icon ni ni-check"></em></a>
                                                                         @else
-                                                                                <a data-idx="{{ $allDetailProductions->no_bagian }}" id="print-button-{{ $allDetailProductions->no_bagian }}"
-                                                                                    class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em
-                                                                                        class="icon ni ni-printer-fill"></em></a>
+                                                                            <a data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                id="print-button-{{ $allDetailProductions->no_bagian }}"
+                                                                                class="text-light printed btn btn-primary mb-3 text-right disabled"
+                                                                                disabled="disabled"><em
+                                                                                    class="icon ni ni-printer-fill"></em></a>
                                                                         @endif
                                                                     </td>
                                                                     <td>
-                                                                        <a class="reset-selected-row btn-block btn btn-danger">
+                                                                        <a
+                                                                            class="reset-selected-row btn-block btn btn-danger">
                                                                             <em class="icon ni ni-undo"></em>
                                                                         </a>
                                                                     </td>
@@ -333,6 +382,7 @@
 @endsection
 
 @section('script')
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script type="text/javascript">
         $.ajaxSetup({
             headers: {
@@ -346,92 +396,100 @@
         var i = $('.table-body tr').length + 1;
         var loop = 0;
         /* $('.total-sack').html(0); */
-        $('.save-all-row')/* .attr('disabled','disabled') */.attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+        $('.save-all-row') /* .attr('disabled','disabled') */ .attr('title',
+            'Anda harus mengisi dan print beberapa label terlebih dahulu');
         /* $('.reset-all-row').attr('disabled','disabled'); */
         $(document).on('input', '.input-control', function() {
             var i;
             var idx = $(this).data('idx');
             var idxmax = 0;
-            $(".table-body tr td input[data-idx]").each(function(){
+            $(".table-body tr td input[data-idx]").each(function() {
                 var value = $(this).attr("data-idx");
                 idxmax = idxmax < value ? value : idxmax;
             });
-            var berat_bruto = parseFloat($('#berat-bruto-'+idx).val())||0;
-            var berat_sak = parseFloat($('#berat-sak-'+idx).val())||0;
-            var berat_netto = parseFloat($('#berat-netto-'+idx).val())||0;
-            var berat_bersih = parseFloat($('#berat-bersih-'+idx).val())||0;
-            var berat_susut = parseFloat($('#berat-susut-'+idx).val())||0;
+            var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
+            var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
+            var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0;
+            var berat_bersih = parseFloat($('#berat-bersih-' + idx).val()) || 0;
+            var berat_susut = parseFloat($('#berat-susut-' + idx).val()) || 0;
             var total_bersih = berat_bruto - berat_sak;
             var total_susut = berat_netto - total_bersih;
-            $('#berat-bersih-'+idx).val(total_bersih);
-            $('#berat-susut-'+idx).val(total_susut);
-            $('#berat-bruto-'+idx).on('click', function() {
+            $('#berat-bersih-' + idx).val(total_bersih);
+            $('#berat-susut-' + idx).val(total_susut);
+            $('#berat-bruto-' + idx).on('click', function() {
                 $(this).select();
                 $(this).val('');
-            }).on('change', function(){
-                $('#berat-bersih-'+idx).val(total_bersih);
-                $('#berat-susut-'+idx).val(total_susut);
+            }).on('change', function() {
+                $('#berat-bersih-' + idx).val(total_bersih);
+                $('#berat-susut-' + idx).val(total_susut);
             }).on('keyup', function() {
                 let inputStart, inputStop;
-                $('#berat-bruto-'+idx)[0].onpaste = e => e.preventDefault();
+                $('#berat-bruto-' + idx)[0].onpaste = e => e.preventDefault();
                 var lastInput;
                 let checkValidity = () => {
-                    if ($('#berat-bruto-'+idx).val().length < 1) {
-                        $('#berat-bruto-'+idx).val('');
-                    } else { }
+                    if ($('#berat-bruto-' + idx).val().length < 1) {
+                        $('#berat-bruto-' + idx).val('');
+                    } else {}
                     timeout = false;
                 }
                 let timeout = false
-                $('#berat-bruto-'+idx).keypress(function (e) {
+                $('#berat-bruto-' + idx).keypress(function(e) {
                     if (performance.now() - lastInput > 50) {
-                        $('#berat-bruto-'+idx).val('');
+                        $('#berat-bruto-' + idx).val('');
                     }
                     lastInput = performance.now();
                     if (!timeout) {
                         timeout = setTimeout(checkValidity, 50);
                     }
                 });
-                $('#berat-bersih-'+idx).val(total_bersih);
-                $('#berat-susut-'+idx).val(total_susut);
-                if($('#berat-bruto-'+idx).val() == 0) {
-                    $('#print-button-'+idx).addClass('disabled').attr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                }
-                else {
-                    $('#print-button-'+idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                $('#berat-bersih-' + idx).val(total_bersih);
+                $('#berat-susut-' + idx).val(total_susut);
+                if ($('#berat-bruto-' + idx).val() == 0) {
+                    $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html(
+                        '<em class="icon ni ni-printer-fill"></em>');
+                } else {
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled')
+                        .html('<em class="icon ni ni-printer-fill"></em>');
                 }
             });
-            $('#berat-sak-'+idx).on('change', function() {
-                $('#berat-bersih-'+idx).val(total_bersih);
-                $('#berat-susut-'+idx).val(total_susut);
+            $('#berat-sak-' + idx).on('change', function() {
+                $('#berat-bersih-' + idx).val(total_bersih);
+                $('#berat-susut-' + idx).val(total_susut);
             });
-            $('#print-button-'+idx).on('click', function(e) {
-            e.preventDefault();
+            $('#print-button-' + idx).on('click', function(e) {
+                e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
-                var url_printed = '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid' ]) }}';
+                var url_printed =
+                    '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}';
                 url_printed = url_printed.replace(':tid', id);
                 $.ajax({
                     url: url_printed,
                     type: 'GET',
                     enctype: 'multipart/form-data',
                     data: {
-                    berat_bruto : berat_bruto,
-                    berat_sak : berat_sak,
-                    berat_netto : berat_netto,
-                    berat_bersih : total_bersih,
-                    susut : total_susut
+                        berat_bruto: berat_bruto,
+                        berat_sak: berat_sak,
+                        berat_netto: berat_netto,
+                        berat_bersih: total_bersih,
+                        susut: total_susut
                     },
                     dataType: 'json',
                     async: false,
                     success: function(response) {
                         $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                            if($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                        $('.save-all-row').attr('disabled','disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-                        }
-                        else {
-                            $('.save-all-row').removeAttr('disabled','disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        if ($(this).closest('.printed').html() ==
+                            '<em class="icon ni ni-printer-fill"></em>') {
+                            $('.save-all-row').attr('disabled', 'disabled').attr('title',
+                                'Anda harus mengisi dan print beberapa label terlebih dahulu'
+                            );
+                        } else {
+                            $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr(
+                                'title',
+                                'Anda harus mengisi dan print beberapa label terlebih dahulu'
+                            );
                         }
                     },
-                    error: function(xhr, status, error) { }
+                    error: function(xhr, status, error) {}
                 });
                 /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
             });
@@ -447,30 +505,34 @@
                 type: 'GET',
                 enctype: 'multipart/form-data',
                 data: {
-                    'searchbarcode' : barcode
+                    'searchbarcode': barcode
                 },
                 dataType: 'json',
                 async: true,
-                success:'success',
+                success: 'success',
                 success: function(data) {
-                    if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {
+                    if ((!data) || ($.trim(data) == '') || ($.trim(data) == null) || (data == null)) {
                         $('.searchbarcode').select().val('').focus();
-                    }
-                    else {
+                    } else {
                         /* loop ++;
                         $('.save-all-row').attr('disabled','disabled'); */
                         i++;
                         $('.table-body').append(data.table_data);
-                        $('.total-sack').html(i-1);
-                        $('.save-all-row').removeAttr('disabled','disabled');
+                        $('.total-sack').html(i - 1);
+                        $('.save-all-row').removeAttr('disabled', 'disabled');
                         $('.searchbarcode').select().val('').focus();
                         console.log(data);
                     }
                 },
-                error: function(err,data) {
+                error: function(err, data) {
                     console.log(err);
                     $('.searchbarcode').select().val('').focus();
-                    // Show Alert ""
+                    // Show Alert "Label tidak tersedia di kedatangan bahan baku"
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Label tidak tersedia di kedatangan bahan baku!',
+                    })
                 }
             });
             return false;
@@ -481,11 +543,11 @@
             let checkValidity = () => {
                 if ($('.searchbarcode').val().length < 7) {
                     $('.searchbarcode').val('');
-                } else { }
+                } else {}
                 timeout = false
             }
             let timeout = false;
-            $('.searchbarcode').keypress(function (e) {
+            $('.searchbarcode').keypress(function(e) {
                 if (performance.now() - lastInput > 100) {
                     $('.searchbarcode').val('');
                 }
@@ -500,28 +562,27 @@
         /* Delete Selected Row */
         $(document).on('click', '.reset-selected-row', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
-            var url_delete = "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, ':sid' ]) }}";
+            var url_delete =
+                "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, ':sid']) }}";
             url_delete = url_delete.replace(':sid', id);
             $.ajax({
                 url: url_delete,
                 type: 'GET',
                 enctype: 'multipart/form-data',
                 data: {
-                    no_bagian : id
+                    no_bagian: id
                 },
                 dataType: 'json',
                 async: false,
-                success: function(data) {
-                },
-                error: function(xhr, status, error) {
-                }
+                success: function(data) {},
+                error: function(xhr, status, error) {}
             });
             if (i > 1) {
                 $(this).closest('tr').remove();
                 $(this).parent().parent().remove();
                 i--;
             }
-            $('.total-sack').html(i-1);
+            $('.total-sack').html(i - 1);
             return false;
         });
     </script>
