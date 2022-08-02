@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
-use Intervention\Image\ImageManager;
+use DataTables;
 use Response;
 
 class LabelController extends Controller
@@ -389,8 +389,7 @@ class LabelController extends Controller
         $printDetailLabel = DB::table('label_details')
             ->join('labels', 'labels.id', 'label_details.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select(
-            'label_details.*','raw_materials.nama_bahan_baku')
+            ->select('label_details.*','raw_materials.nama_bahan_baku')
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $sid)
             ->first();
@@ -398,5 +397,22 @@ class LabelController extends Controller
         return view('label/print-label', compact(
                 'printDetailLabel'
             ))/* ->with('success', 'Label berhasil di Print.') */;
+    }
+
+    public function print_all_label(Request $request, $id)
+    {
+        if($request->ajax()) {
+            return $request['label'];
+        }
+        /* $printAllDetailLabel = DB::table('label_details')
+            ->join('labels', 'labels.id', 'label_details.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('label_details.*','raw_materials.nama_bahan_baku')
+            ->where('label_details.id_label', $id)
+            ->first();
+
+        return view('label/print-semua-label', compact(
+                'printAllDetailLabel'
+            )) *//* ->with('success', 'Label berhasil di Print.') */;
     }
 }

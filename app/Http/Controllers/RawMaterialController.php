@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\RawMaterial;
-use App\Http\Requests\StoreUserRequest;
-use App\Http\Requests\UpdateUserRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -12,7 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
-use Intervention\Image\ImageManager;
+use DataTables;
+use Response;
 
 class RawMaterialController extends Controller
 {

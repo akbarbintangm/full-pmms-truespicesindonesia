@@ -152,7 +152,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount">{{ $countTotalLabel }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -175,7 +175,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">338</div>
+                                                            <div class="amount">{{ $countTotalRawMaterial }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayRevenue"></canvas>
@@ -198,7 +198,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">847</div>
+                                                            <div class="amount">{{ $countTotalProductions }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayCustomers"></canvas>
@@ -221,7 +221,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">2456</div>
+                                                            <div class="amount">{{ $countTotalSupplier }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayVisitors"></canvas>

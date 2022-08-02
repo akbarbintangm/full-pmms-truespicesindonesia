@@ -3,9 +3,14 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
+use DataTables;
+use Response;
 
 class HomeController extends Controller
 {
@@ -31,9 +36,18 @@ class HomeController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
 
+        $countTotalProductions = DB::table('productions')->count();
+        $countTotalLabel = DB::table('labels')->count();
+        $countTotalRawMaterial = DB::table('raw_materials')->count();
+        $countTotalSupplier = DB::table('suppliers')->count();
+
         return view('home', compact(
             'firstName',
-            'lastName'
+            'lastName',
+            'countTotalProductions',
+            'countTotalLabel',
+            'countTotalRawMaterial',
+            'countTotalSupplier'
         ));
     }
 }

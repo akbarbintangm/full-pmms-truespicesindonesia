@@ -163,6 +163,7 @@
                                                                     </b>
                                                                     Bag
                                                                 </h5>
+                                                                <p class="card-text">Permintaan : {{ $dataDetailProductions->jumlah_permintaan }} Karung</p>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -391,12 +392,17 @@
         window.onload = function() {
             document.getElementById("searchbarcode").focus();
         }
+        var data_permintaan = '{{ $dataDetailProductions->jumlah_permintaan }}';
         var scntDiv = $('.table-body');
         var i = $('.table-body tr').length + 1;
         var loop = 0;
+        if(i > data_permintaan) {
+            $('.searchbarcode').attr('disabled','disabled');
+        } else {
+            $('.searchbarcode').removeAttr('disabled','disabled');
+        }
         /* $('.total-sack').html(0); */
-        $('.save-all-row') /* .attr('disabled','disabled') */ .attr('title',
-            'Anda harus mengisi dan print beberapa label terlebih dahulu');
+        $('.save-all-row') /* .attr('disabled','disabled') */ .attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
         /* $('.reset-all-row').attr('disabled','disabled'); */
         $(document).on('input', '.input-control', function() {
             var i;
@@ -490,13 +496,10 @@
                     },
                     error: function(xhr, status, error) {}
                 });
-                /* centeredPopup(url_printing,'myWindow','1024','600','yes'); */
             });
         });
-        /* Search & Add Rows */
         $('.searchbarcode').on('input', function() {
             $('.searchbarcode').focus();
-            /* Search Data */
             var barcode = $('.searchbarcode').val();
             var url_search_barcode = "{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}";
             $.ajax({
@@ -512,6 +515,11 @@
                 success: function(data) {
                     if ((!data) || ($.trim(data) == '') || ($.trim(data) == null) || (data == null)) {
                         $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Oops...',
+                            text: 'Label tidak tersedia di kedatangan bahan baku!',
+                        });
                     } else {
                         /* loop ++;
                         $('.save-all-row').attr('disabled','disabled'); */
@@ -520,13 +528,16 @@
                         $('.total-sack').html(i - 1);
                         $('.save-all-row').removeAttr('disabled', 'disabled');
                         $('.searchbarcode').select().val('').focus();
-                        console.log(data);
+                        if(i > data_permintaan) {
+                            $('.searchbarcode').attr('disabled','disabled');
+                        } else {
+                            $('.searchbarcode').removeAttr('disabled','disabled');
+                        }
                     }
                 },
                 error: function(err, data) {
                     console.log(err);
                     $('.searchbarcode').select().val('').focus();
-                    // Show Alert "Label tidak tersedia di kedatangan bahan baku"
                     Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
@@ -558,7 +569,6 @@
         }).on('click', function() {
             $(this).select();
         });
-        /* Delete Selected Row */
         $(document).on('click', '.reset-selected-row', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
             var url_delete =
@@ -573,13 +583,24 @@
                 },
                 dataType: 'json',
                 async: false,
-                success: function(data) {},
+                success: function(data) {
+                    if(i > data_permintaan) {
+                        $('.searchbarcode').attr('disabled','disabled');
+                    } else {
+                        $('.searchbarcode').removeAttr('disabled','disabled');
+                    }
+                },
                 error: function(xhr, status, error) {}
             });
             if (i > 1) {
                 $(this).closest('tr').remove();
                 $(this).parent().parent().remove();
                 i--;
+                if(i > data_permintaan) {
+                    $('.searchbarcode').attr('disabled','disabled');
+                } else {
+                    $('.searchbarcode').removeAttr('disabled','disabled');
+                }
             }
             $('.total-sack').html(i - 1);
             return false;

@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
-use Intervention\Image\ImageManager;
+use DataTables;
 use Response;
 
 class ProductionController extends Controller
@@ -298,12 +298,13 @@ class ProductionController extends Controller
                             ->join('labels','labels.id','productions.id_label')
                             ->join('label_details','label_details.id_label','labels.id')
                             ->select(
-                                'productions.*',
-                                'labels.label',
+                                'productions.id',
+                                'labels.id',
+                                'label_details.label_detail_barcode'
                             )
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->where('productions.id',$id)
-                            ->pluck('label_details.id')
+                            ->pluck('labels.id')
                             ->first();
             $get_no_bagian = DB::table('productions')
                             ->join('labels','labels.id','productions.id_label')

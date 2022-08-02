@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
-use Intervention\Image\ImageManager;
+use DataTables;
+use Response;
 
 class UserController extends Controller
 {
