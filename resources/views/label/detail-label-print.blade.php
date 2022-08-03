@@ -321,10 +321,10 @@
                                                                 <button
                                                                     class="add-first-row btn btn-info mb-3 text-right"><em
                                                                         class="icon ni ni-plus mr-2"></em>Tambah Label</button>
-                                                                <button
+                                                                {{-- <button
                                                                     class="print-all-row btn btn-primary mb-3 text-right"><em
                                                                         class="icon ni ni-printer"></em><span>Print
-                                                                        Label</span></button>
+                                                                        Label</span></button> --}}
                                                                 {{-- <button
                                                                     class="save-all-row btn btn-secondary mb-3 text-right"><em
                                                                         class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button> --}}
@@ -335,7 +335,7 @@
                                                 <table id="table" class="{{-- datatable-init --}} table">
                                                     <thead>
                                                         <tr>
-                                                            <th>
+                                                            {{-- <th>
                                                                 <div
                                                                     class="custom-control custom-control-sm custom-checkbox">
                                                                     <input type="checkbox"
@@ -344,7 +344,7 @@
                                                                     <label class="custom-control-label"
                                                                         for="check-all"></label>
                                                                 </div>
-                                                            </th>
+                                                            </th> --}}
                                                             <th>No. Karung</th>
                                                             <th>Berat Bruto (Kg)</th>
                                                             <th>Berat Sak (Kg)</th>
@@ -359,18 +359,18 @@
                                                         @else
                                                             @foreach ($dataDetailLabel as $dataDetailLabel)
                                                                 <tr data-id="{{ $dataDetailLabel->no_bagian }}">
-                                                                    <td style="width: 5px;">
+                                                                    {{-- <td style="width: 5px;">
                                                                         <div
                                                                             class="custom-control custom-control-sm custom-checkbox">
                                                                             <input
                                                                                 data-idx="{{ $dataDetailLabel->no_bagian }}"
                                                                                 id="check-{{ $dataDetailLabel->no_bagian }}"
-                                                                                name="label[]" type="checkbox"
+                                                                                name="check[]" type="checkbox"
                                                                                 class="check-{{ $dataDetailLabel->no_bagian }} checker custom-control-input form-control">
                                                                             <label class="custom-control-label"
                                                                                 for="check-{{ $dataDetailLabel->no_bagian }}"></label>
                                                                         </div>
-                                                                    </td>
+                                                                    </td> --}}
                                                                     <td><b
                                                                             id="number-{{ $dataDetailLabel->no_bagian }}">{{ $dataDetailLabel->no_bagian }}</b>
                                                                         <input type="text" id="loop-delete"
@@ -381,14 +381,10 @@
                                                                     <td>
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
-                                                                                <input
-                                                                                    data-idx="{{ $dataDetailLabel->no_bagian }}"
-                                                                                    id="check-{{ $dataDetailLabel->no_bagian }}"
-                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][check]"
-                                                                                    type="checkbox"
-                                                                                    class="check-{{ $dataDetailLabel->no_bagian }} checker custom-control-input form-control">
-                                                                                <label class="custom-control-label"
-                                                                                    for="check-{{ $dataDetailLabel->no_bagian }}"></label>
+                                                                                <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
+                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]" type="number"
+                                                                                    class="form-control form-control-xl form-control-outlined" placeholder="0" readonly
+                                                                                    value="{{ $dataDetailLabel->berat_bruto }}">
                                                                             </div>
                                                                         </div>
                                                                     </td>
@@ -592,14 +588,10 @@
                 }
             });
             var popupWindow = null;
-
             function centeredPopup(url, winName, w, h, scroll) {
                 LeftPosition = (screen.width) ? (screen.width - w) / 2 : 0;
                 TopPosition = (screen.height) ? (screen.height - h) / 2 : 0;
-                settings =
-                    'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition +
-                    ',scrollbars=' + scroll +
-                    ',resizable'
+                settings = 'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition +',scrollbars=' + scroll +',resizable'
                 popupWindow = window.open(url, winName, settings)
             }
             var total_estimation = parseFloat($('.total-estimation').html()) || 0;
@@ -609,18 +601,38 @@
             var i = $('.table-body tr').length;
             var loop = 0;
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
-            $('.print-all-row').attr('disabled', 'disabled').attr('title',
-                'Anda harus pilih beberapa label terlebih dahulu');
+            $('.print-all-row').hide().attr('title','Anda harus pilih beberapa label terlebih dahulu');
             /* $('.save-all-row').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu'); */
             /* $(".sak-select").addClass('is-invalid'); */
             /* $('.reset-all-row').attr('disabled','disabled'); */
-            if (i = 0 || i < 0) {
+            /* if (i = 0 || i < 0) {
                 $('.print-all-row').hide();
                 $('.save-all-row').hide();
             } else {
                 $('.print-all-row').show();
                 $('.save-all-row').show();
-            }
+            } */
+            /* $('.form-control').each(function(e){
+                let inputStart, inputStop;
+                $('.form-control')[0].onpaste = e => e.preventDefault();
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('.form-control').val().length < 1) {
+                        $('.form-control').val('');
+                    } else {}
+                    timeout = false;
+                }
+                let timeout = false
+                $('.form-control').keypress(function(e) {
+                    if (performance.now() - lastInput > 50) {
+                        $('.form-control').val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 50);
+                    }
+                });
+            }); */
             $(document).on('input', '.form-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -645,8 +657,7 @@
                 $('.sak-select').on('change', function() {
                     $('#berat-sak-' + idx).val($('.sak-select').val());
                     $('#berat-netto-' + idx).val(total_netto);
-                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title',
-                        'Anda harus pilih Berat Sak terlebih dahulu');
+                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
                     $('.sak-select').attr('disabled', 'disabled');
                     $(".sak-select").removeClass('is-invalid').addClass('is-valid');
                     $('.reset-all-row').removeAttr('disabled', 'disabled');
@@ -660,14 +671,14 @@
                     var lastInput;
                     let checkValidity = () => {
                         if ($('#berat-bruto-' + idx).val().length < 1) {
-                            $('#berat-bruto-' + idx).val('');
+                            $('#berat-bruto-' + idx).select().val('');
                         } else {}
                         timeout = false;
                     }
-                    let timeout = false
+                    let timeout = false;
                     $('#berat-bruto-' + idx).keypress(function(e) {
                         if (performance.now() - lastInput > 50) {
-                            $('#berat-bruto-' + idx).val('');
+                            $('#berat-bruto-' + idx).select().val('');
                         }
                         lastInput = performance.now();
                         if (!timeout) {
@@ -677,11 +688,9 @@
                     $('#berat-netto-' + idx).val(total_netto);
                     if ($('#berat-bruto-' + idx).val() == 0) {
                         $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled')
-                            .html(
-                                '<em class="icon ni ni-printer-fill"></em>');
+                            .html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
-                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled',
-                                'disabled')
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled')
                             .html('<em class="icon ni ni-printer-fill"></em>');
                     }
                     return false;
@@ -698,11 +707,9 @@
                 $('#print-button-' + idx).on('click', function(e) {
                     e.preventDefault();
                     var id = $(this).closest('tr').find('#loop-delete').val();
-                    var url_printed =
-                        '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid']) }}';
+                    var url_printed = '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid']) }}';
                     url_printed = url_printed.replace(':sid', id);
-                    var url_printing =
-                        '{{ route('print-label', ['id' => $dataLabel->id, ':sid']) }}';
+                    var url_printing = '{{ route('print-label', ['id' => $dataLabel->id, ':sid']) }}';
                     url_printing = url_printing.replace(':sid', id);
                     $.ajax({
                         url: url_printed,
@@ -716,30 +723,27 @@
                         dataType: 'json',
                         async: false,
                         success: function(response) {
-                            centeredPopup(url_printing, 'myWindow', '1024', '600',
-                                'yes');
-                            $('#berat-bruto-' + idx).attr('readonly', 'readonly');
+                            centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                            /* $('#berat-bruto-' + idx).attr('readonly', 'readonly');
                             if (i = 0 || i < 0) {
                                 $('.print-all-row').hide();
                                 $('.save-all-row').hide();
                             } else {
                                 $('.print-all-row').show();
                                 $('.save-all-row').show();
-                            }
+                            } */
                         },
                         error: function(xhr, status, error) {}
                     });
                     $('#berat-bruto-' + idx).attr('readonly', 'readonly');
                     $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                    if ($(this).closest('.printed').html() ==
-                        '<em class="icon ni ni-printer-fill"></em>') {
+                    if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
                         $('.add-first-row').attr('disabled', 'disabled');
                         $('.save-all-row').attr('disabled', 'disabled').attr('title',
                             'Anda harus mengisi dan print beberapa label terlebih dahulu');
                     } else {
                         $('.add-first-row').removeAttr('disabled', 'disabled');
-                        $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
-                            'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
                     }
                 });
                 $('.total-actual').html(all_netto);
@@ -767,47 +771,41 @@
                     $('.add-first-row').attr('disabled', 'disabled');
                     $(".sak-select").removeClass('is-invalid').addClass('is-valid');
                     scntDiv.append(`
-                <tr data-id="` + i + `">
-                    <td style="width: 5px;">
-                        <div class="custom-control custom-control-sm custom-checkbox">
-                            <input data-idx="` + i + `" id="check-` + i + `" name="label[` + i + `][check]" type="checkbox"
-                                class="check-` + i + ` checker custom-control-input">
-                            <label class="custom-control-label" for="check-` + i + `"></label>
-                        </div>
-                    </td>
-                    <td><b id="number-` + i + `">` + i + `</b> <input type="text" id="loop-delete" class="loop-delete" name="i-delete"
-                            value="` + i + `" hidden></td>
-                    <td>
-                        <div class="form-group">
-                            <div class="form-control-wrap">
-                                <input data-idx="` + i + `" id="berat-bruto-` + i + `" name="label[` + i + `][berat_bruto]" type="number"
-                                    class="form-control form-control-xl form-control-outlined" placeholder="0">
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <div class="form-control-wrap">
-                                <input data-idx="` + i + `" id="berat-sak-` + i + `" name="label[` + i + `][berat_sak]" type="number"
-                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <div class="form-control-wrap">
-                                <input data-idx="` + i + `" id="berat-netto-` + i + `" name="label[` + i + `][berat_netto]" type="number"
-                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <a data-idx="` + i + `" id="print-button-` + i + `" class="text-light printed btn btn-primary  disabled"
-                            disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
-                            <a class="delete-row btn btn-danger text-white"><em class="icon ni ni-undo"></em></a>
-                    </td>
-                </tr>
-                `);
+                        <tr data-id="` + i + `">
+                            <!-- <td style="width: 5px;">
+                                <div class="custom-control custom-control-sm custom-checkbox">
+                                    <input data-idx="` + i + `" id="check-` + i + `" name="label[` + i + `][check]" type="checkbox" class="check-` + i + ` checker custom-control-input">
+                                    <label class="custom-control-label" for="check-` + i + `"></label>
+                                </div>
+                            </td> -->
+                            <td><b id="number-` + i + `">` + i + `</b> <input type="text" id="loop-delete" class="loop-delete" name="i-delete" value="` + i + `" hidden></td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-control-wrap">
+                                        <input data-idx="` + i + `" id="berat-bruto-` + i + `" name="label[` + i + `][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-control-wrap">
+                                        <input data-idx="` + i + `" id="berat-sak-` + i + `" name="label[` + i + `][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-control-wrap">
+                                        <input data-idx="` + i + `" id="berat-netto-` + i + `" name="label[` + i + `][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a data-idx="` + i + `" id="print-button-` + i + `" class="text-light printed btn btn-primary  disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
+                                <a class="delete-row btn btn-danger text-white"><em class="icon ni ni-undo"></em></a>
+                            </td>
+                        </tr>
+                    `);
                     i++;
                     $('.save-all-row').attr('disabled', 'disabled');
                 } else {
@@ -817,47 +815,42 @@
                     $('.add-first-row').attr('disabled', 'disabled');
                     $(".sak-select").removeClass('is-invalid').addClass('is-valid');
                     scntDiv.append(`
-                <tr data-id="` + idp + `">
-                    <td style="width: 5px;">
-                        <div class="custom-control custom-control-sm custom-checkbox">
-                            <input data-idx="` + idp + `" id="check-` + idp + `" name="label[` + idp + `][check]" type="checkbox"
-                                class="check-` + idp + ` checker custom-control-input">
-                            <label class="custom-control-label" for="check-` + idp + `"></label>
-                        </div>
-                    </td>
-                    <td><b id="number-` + idp + `">` + idp + `</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete"
-                            value="` + idp + `" hidden></td>
-                    <td>
-                        <div class="form-group">
-                            <div class="form-control-wrap">
-                                <input data-idx="` + idp + `" id="berat-bruto-` + idp + `" name="label[` + idp + `][berat_bruto]" type="number"
-                                    class="form-control form-control-xl form-control-outlined" placeholder="0">
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <div class="form-control-wrap">
-                                <input data-idx="` + idp + `" id="berat-sak-` + idp + `" name="label[` + idp + `][berat_sak]" type="number"
-                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <div class="form-group">
-                            <div class="form-control-wrap">
-                                <input data-idx="` + idp + `" id="berat-netto-` + idp + `" name="label[` + idp + `][berat_netto]" type="number"
-                                    class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        <a data-idx="` + idp + `" id="print-button-` + idp + `" class="text-light printed btn btn-primary text-white disabled"
-                            disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
-                        <a class="delete-row btn btn-danger text-white"><em class="icon ni ni-undo"></em></a>
-                    </td>
-                </tr>
-                `);
+                        <tr data-id="` + idp + `">
+                            <!-- <td style="width: 5px;">
+                                <div class="custom-control custom-control-sm custom-checkbox">
+                                    <input data-idx="` + idp + `" id="check-` + idp + `" name="label[` + idp + `][check]" type="checkbox" class="check-` + idp + ` checker custom-control-input">
+                                    <label class="custom-control-label" for="check-` + idp + `"></label>
+                                </div>
+                            </td> -->
+                            <td><b id="number-` + idp + `">` + idp + `</b> <input type="text" id="loop-delete" class="loop-delete" name="loop-delete"
+                                    value="` + idp + `" hidden></td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-control-wrap">
+                                        <input data-idx="` + idp + `" id="berat-bruto-` + idp + `" name="label[` + idp + `][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-control-wrap">
+                                        <input data-idx="` + idp + `" id="berat-sak-` + idp + `" name="label[` + idp + `][berat_sak]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="form-group">
+                                    <div class="form-control-wrap">
+                                        <input data-idx="` + idp + `" id="berat-netto-` + idp + `" name="label[` + idp + `][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <a data-idx="` + idp + `" id="print-button-` + idp + `" class="text-light printed btn btn-primary text-white disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
+                                <a class="delete-row btn btn-danger text-white"><em class="icon ni ni-undo"></em></a>
+                            </td>
+                        </tr>
+                    `);
                     idp++;
                     $('.save-all-row').attr('disabled', 'disabled');
                 }
@@ -881,13 +874,13 @@
                     dataType: 'json',
                     async: false,
                     success: function(data) {
-                        if (i = 0 || i < 0) {
+                        /* if (i = 0 || i < 0) {
                             $('.print-all-row').hide();
                             $('.save-all-row').hide();
                         } else {
                             $('.print-all-row').show();
                             $('.save-all-row').show();
-                        }
+                        } */
                     },
                     error: function(xhr, status, error) {}
                 });
@@ -898,91 +891,25 @@
                     $(this).parent().parent().remove();
                     i--;
                 }
+                else if (id = 1) {
+                    /* $('.table-body tr').remove(); */
+                    $(this).closest('tr').remove();
+                    $(this).parent().parent().remove();
+                    i=1;
+                }
                 $('.add-first-row').removeAttr('disabled', 'disabled');
-<<<<<<< HEAD
-                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
-                    'Anda harus mengisi dan print beberapa label terlebih dahulu');
-            }
-            if(i = 0 || i < 0) {
-                $('.print-all-row').hide();
-                $('.save-all-row').hide();
-            }
-            else {
-                $('.print-all-row').show();
-                $('.save-all-row').show();
-            }
-        });
-        /* $('.print-all-row') */$(document).on('click', '.print-all-row', function() {
-            /* var idx = $('.checker').data('idx');
-            var idxmax = 0;
-            $(".table-body tr td input[data-idx]").each(function() {
-                var value = $(this).data("idx");
-                idxmax = idxmax < value ? value : idxmax;
-            });
-            var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
-            var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
-            var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0; */
-            var checksackdata = [];
-            $('.checker:checked').each(function(){
-                checksackdata.push($('.checker').data('idx'));
-            });
-            var url_print_all = "{{ route('print-semua-label', ['id' => $dataLabel->id]) }}";
-            var id = '{{$dataLabel->id}}';
-            /* $.ajax({
-                url: url_print_all,
-                type: 'GET',
-                enctype: 'multipart/form-data',
-                data: {
-                    id_label: id,
-                    'check': checksackdata,
-                    'berat_bruto': berat_bruto,
-                    'berat_sak':berat_sak,
-                    'berat_netto':berat_netto
-                },
-                dataType: 'json',
-                async: true,
-                success: function(data) {
-                    centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
-                },
-                error: function(xhr, status, error) {}
-            }); */
-            $.get(url_print_all,
-            {
-                id_label: id,
-                'check': checksackdata
-            },
-            function(data) {
-                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
-            });
-            /* console.log(berat_bruto); */
-        });
-        $('.check-all').on('click', function () {
-            var checkAll = $('.check-all').prop('checked');
-            if (checkAll) {
-                $('.checker').prop('checked', true);
-                $('.print-all-row').removeAttr('disabled','disabled');
-            } else {
-                $('.checker').prop('checked', false);
-                $('.print-all-row').attr('disabled','disabled');
-            }
-        });
-        $('.checker').on('click', function(){
-            if($('.checker').length == $('.checker:checked').length) {
-                $('.check-all').prop('checked', true);
-                $('.print-all-row').removeAttr('disabled','disabled');
-            } else {
-                $('.check-all').prop('checked', false);
-                $('.print-all-row').attr('disabled','disabled');
-            }
-        });
-    })/* .on('keyup', function() {
-        console.log((this).val());
-    }) */;
-=======
+                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                /* if(i = 0 || i < 0) {
+                    $('.print-all-row').hide();
+                    $('.save-all-row').hide();
+                }
+                else {
+                    $('.print-all-row').show();
+                    $('.save-all-row').show();
+                } */
                 return false;
             });
             $('.reset-all-row').on('click', function() {
-                // Add Sweet Alert
                 Swal.fire({
                     title: 'Apakah anda yakin?',
                     text: "Reset seluruh sak di label ini.",
@@ -993,9 +920,7 @@
                     confirmButtonText: 'Yes'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        // statement delete record to database
-
-                        let timerInterval
+                        let timerInterval;
                         Swal.fire({
                             title: 'Processing..',
                             timer: 2000,
@@ -1011,9 +936,7 @@
                                 clearInterval(timerInterval)
                             }
                         }).then((result) => {
-                            /* Read more about handling dismissals below */
                             if (result.dismiss === Swal.DismissReason.timer) {
-                                console.log('Reset all row')
                                 var url_delete_all =
                                     "{{ route('hapus-semua-detail-label', ['id' => $dataLabel->id]) }}";
                                 var id = {{ $dataLabel->id }};
@@ -1027,13 +950,14 @@
                                     dataType: 'json',
                                     async: false,
                                     success: function(data) {
-                                        if (i = 0 || i < 0) {
+                                        /* if(i = 0 || i < 0) {
                                             $('.print-all-row').hide();
                                             $('.save-all-row').hide();
-                                        } else {
+                                        }
+                                        else {
                                             $('.print-all-row').show();
                                             $('.save-all-row').show();
-                                        }
+                                        } */
                                     },
                                     error: function(xhr, status, error) {}
                                 });
@@ -1050,15 +974,11 @@
                                     'Deleted!',
                                     'Seluruh sak berhasil di reset.',
                                     'success'
-                                )
+                                );
                             }
-                        })
-
-
-
+                        });
                     }
-                })
-
+                });
             });
             $('.printed').on('click', function(e) {
                 e.preventDefault();
@@ -1068,6 +988,14 @@
                 centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                    /* if(i = 0 || i < 0) {
+                        $('.print-all-row').hide();
+                        $('.save-all-row').hide();
+                    }
+                    else {
+                        $('.print-all-row').show();
+                        $('.save-all-row').show();
+                    } */
                     $('.add-first-row').attr('disabled', 'disabled');
                     $('.save-all-row').attr('disabled', 'disabled').attr('title',
                         'Anda harus mengisi dan print beberapa label terlebih dahulu');
@@ -1075,58 +1003,74 @@
                     $('.add-first-row').removeAttr('disabled', 'disabled');
                     $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
                         'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    /* if(i = 0 || i < 0) {
+                        $('.print-all-row').hide();
+                        $('.save-all-row').hide();
+                    }
+                    else {
+                        $('.print-all-row').show();
+                        $('.save-all-row').show();
+                    } */
                 }
-                if (i = 0 || i < 0) {
+                /* if (i = 0 || i < 0) {
                     $('.print-all-row').hide();
                     $('.save-all-row').hide();
                 } else {
                     $('.print-all-row').show();
                     $('.save-all-row').show();
-                }
+                } */
             });
-            $('.print-all-row').on('click', function() {
-                var checkSackData = [];
-                $('.checker:checked').each(function() {
-                    checkSackData.push($(this).data('idx'));
+            /* $('.print-all-row') */$(document).on('click', '.print-all-row', function() {
+                /* var idx = $('.checker').data('idx');
+                var idxmax = 0;
+                $(".table-body tr td input[data-idx]").each(function() {
+                    var value = $(this).data("idx");
+                    idxmax = idxmax < value ? value : idxmax;
+                });
+                var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
+                var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
+                var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0; */
+                var checksackdata = [];
+                $('.checker:checked').each(function(e){
+                    checksackdata.push($(this).data('idx'));
                 });
                 var url_print_all = "{{ route('print-semua-label', ['id' => $dataLabel->id]) }}";
+                var id = '{{$dataLabel->id}}';
                 $.ajax({
                     url: url_print_all,
                     type: 'GET',
                     enctype: 'multipart/form-data',
                     data: {
-                        'id_label': '{{ $dataLabel->id }}',
-                        'label': checkSackData
+                        'id_label': id,
+                        'check': checksackdata
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     success: function(data) {
                         centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                     },
                     error: function(xhr, status, error) {}
                 });
-                console.log($.ajax);
             });
-            $('.check-all').on('click', function() {
+            $('.check-all').on('click', function () {
                 var checkAll = $('.check-all').prop('checked');
                 if (checkAll) {
                     $('.checker').prop('checked', true);
-                    $('.print-all-row').removeAttr('disabled', 'disabled');
+                    $('.print-all-row').removeAttr('disabled','disabled');
                 } else {
                     $('.checker').prop('checked', false);
-                    $('.print-all-row').attr('disabled', 'disabled');
+                    $('.print-all-row').attr('disabled','disabled');
                 }
             });
-            $('.checker').on('click', function() {
-                if ($('.checker').length == $('.checker:checked').length) {
+            $('.checker').on('click', function(){
+                if($('.checker').length == $('.checker:checked').length) {
                     $('.check-all').prop('checked', true);
-                    $('.print-all-row').removeAttr('disabled', 'disabled');
+                    $('.print-all-row').removeAttr('disabled','disabled');
                 } else {
                     $('.check-all').prop('checked', false);
-                    $('.print-all-row').attr('disabled', 'disabled');
+                    $('.print-all-row').attr('disabled','disabled');
                 }
             });
-        });
->>>>>>> f643021276d73c4b7fae037fc670385b12d7de3e
+        })/* .on('keyup', function() {}) */;
     </script>
 @endsection

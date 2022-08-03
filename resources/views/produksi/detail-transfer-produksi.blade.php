@@ -510,22 +510,19 @@
                     'searchbarcode': barcode
                 },
                 dataType: 'json',
-                async: true,
                 success: 'success',
                 success: function(data) {
                     if ((!data) || ($.trim(data) == '') || ($.trim(data) == null) || (data == null)) {
                         $('.searchbarcode').select().val('').focus();
-                        Swal.fire({
+                        /* Swal.fire({
                             icon: 'error',
                             title: 'Oops...',
                             text: 'Label tidak tersedia di kedatangan bahan baku!',
-                        });
+                        }); */
                     } else {
-                        /* loop ++;
-                        $('.save-all-row').attr('disabled','disabled'); */
-                        i++;
+                        /* $('.save-all-row').attr('disabled','disabled'); */
                         $('.table-body').append(data.table_data);
-                        $('.total-sack').html(i - 1);
+                        $('.total-sack').html(i);
                         $('.save-all-row').removeAttr('disabled', 'disabled');
                         $('.searchbarcode').select().val('').focus();
                         if(i > data_permintaan) {
@@ -534,21 +531,22 @@
                             $('.searchbarcode').removeAttr('disabled','disabled');
                         }
                     }
+                    console.log(data);
                 },
                 error: function(err, data) {
-                    /* console.log(err);
                     $('.searchbarcode').select().val('').focus();
-                    Swal.fire({
+                    /* Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
                         text: 'Label tidak tersedia di kedatangan bahan baku!',
                     }); */
+                    console.log(data);
                 }
             });
             return false;
         }).on('keyup', function() {
             let inputStart, inputStop;
-            $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+            //$('.searchbarcode')[0].onpaste = e => e.preventDefault();
             var lastInput;
             let checkValidity = () => {
                 if ($('.searchbarcode').val().length < 7) {

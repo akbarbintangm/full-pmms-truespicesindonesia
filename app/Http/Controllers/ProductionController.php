@@ -303,7 +303,6 @@ class ProductionController extends Controller
 
     public function search_data_label(Request $request, $id)
     {
-        /* Search Data */
         if($request->ajax()) {
             $get_id_label = DB::table('productions')
                             ->join('labels','labels.id','productions.id_label')
@@ -359,7 +358,6 @@ class ProductionController extends Controller
                             ->toArray();
             if($check_data) {
                 if(!$get_id_detail) {
-                    // Insert to DB for new data labels detail
                     DB::table('production_details')
                     ->insert([
                         'id_production'=>$id,

@@ -401,18 +401,21 @@ class LabelController extends Controller
 
     public function print_all_label(Request $request, $id)
     {
-        /* if($request->ajax()) { */
-            return $request['check'];
-        /* } */
-        /* $printAllDetailLabel = DB::table('label_details')
-            ->join('labels', 'labels.id', 'label_details.id_label')
-            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('label_details.*','raw_materials.nama_bahan_baku')
-            ->where('label_details.id_label', $id)
-            ->first();
-
-        return view('label/print-semua-label', compact(
+        if($request->ajax()) {
+            $printAllDetailLabel = DB::table('label_details')
+                ->join('labels', 'labels.id', 'label_details.id_label')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('label_details.*','raw_materials.nama_bahan_baku')
+                ->where('label_details.id_label', $id)
+                ->where('label_details.no_bagian', $request['check'])
+                ->get();
+            return view('label/print-semua-label', compact(
                 'printAllDetailLabel'
-            )) *//* ->with('success', 'Label berhasil di Print.') */;
+            )) /* ->with('success', 'Label berhasil di Print.') */;
+            /* $data = array(
+                'check'  => $request['check']
+            );
+            return json_encode($data); */
+        }
     }
 }
