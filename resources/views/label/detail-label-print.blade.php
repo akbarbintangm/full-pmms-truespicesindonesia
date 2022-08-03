@@ -311,7 +311,7 @@
                                                             @if (empty($countTotalSackWeight->berat_sak) || $countTotalSackWeight->berat_sak == null)
                                                                 <button class="add-first-row btn btn-info mb-3 text-right"
                                                                     disabled="disabled"><em
-                                                                        class="icon ni ni-plus"></em>Tambah
+                                                                        class="icon ni ni-plus mr-2"></em>Tambah
                                                                     Label</button>
                                                                 {{-- <button class="print-all-row btn btn-primary mb-3 text-right"><em
                                                                         class="icon ni ni-printer"></em><span>Print Label</span></button> --}}
@@ -320,7 +320,7 @@
                                                             @else
                                                                 <button
                                                                     class="add-first-row btn btn-info mb-3 text-right"><em
-                                                                        class="icon ni ni-plus"></em>Tambah Label</button>
+                                                                        class="icon ni ni-plus mr-2"></em>Tambah Label</button>
                                                                 <button
                                                                     class="print-all-row btn btn-primary mb-3 text-right"><em
                                                                         class="icon ni ni-printer"></em><span>Print
