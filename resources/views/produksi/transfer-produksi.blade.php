@@ -246,19 +246,18 @@
                                                                                     class="icon ni ni-menu-alt-r"></em></a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
+                                                                                    {{-- @if (empty($allProductions->berat_sak))
+
+                                                                                    @else --}}
                                                                                     <li>
                                                                                         <a href="{{ route('detail-transfer-produksi', ['id' => $allProductions->id, 'sid' => $allProductions->id_label, ]) }}"
                                                                                             class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
                                                                                     </li>
+                                                                                    {{-- @endif --}}
                                                                                     <li>
-                                                                                        <a class="edit-data justify"
-                                                                                            data-toggle="modal"
-                                                                                            data-target="#editModal"
-                                                                                            data-id="{{ $allProductions->id }}"
-                                                                                            data-tanggal-permintaan="{{ $allProductions->tanggal_permintaan }}"
-                                                                                            data-label="{{ $allProductions->labels }}"
-                                                                                            data-shift="{{ $allProductions->shift }}"
-                                                                                            data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}">
+                                                                                        <a class="edit-data justify" data-toggle="modal" data-target="#editModal" data-id="{{ $allProductions->id }}"
+                                                                                            data-tanggal-permintaan="{{ $allProductions->tanggal_permintaan }}" data-label="{{ $allProductions->labels }}"
+                                                                                            data-shift="{{ $allProductions->shift }}" data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}">
                                                                                             <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
                                                                                     </li>
                                                                                     <li>
@@ -427,7 +426,7 @@
                                         </select>
                                     </div>
                                 </div>
-                                
+
                                 <div class="form-group mt-2">
                                     <label class="form-label" for="email-address">Shift</label>
                                     <div class="form-control-wrap">

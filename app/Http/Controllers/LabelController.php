@@ -401,9 +401,9 @@ class LabelController extends Controller
 
     public function print_all_label(Request $request, $id)
     {
-        if($request->ajax()) {
-            return $request['label'];
-        }
+        /* if($request->ajax()) { */
+            return $request['check'];
+        /* } */
         /* $printAllDetailLabel = DB::table('label_details')
             ->join('labels', 'labels.id', 'label_details.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')

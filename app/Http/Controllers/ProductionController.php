@@ -109,8 +109,13 @@ class ProductionController extends Controller
         $allProductions = DB::table('productions')
                     ->join('users as users1','users1.id','productions.created_by')
                     ->join('labels','labels.id','productions.id_label')
-                    ->select('productions.*','labels.label as labels','users1.name as created_by')
+                    /* ->join('label_details','label_details.id_label','labels.id') */
+                    ->select('productions.*','labels.label as labels',/* 'label_details.*', */'users1.name as created_by')
                     ->get();
+        /* $checkLabelDetails = DB::table('label_details')
+                    ->join('labels','labels.id','label_details.id_label')
+                    ->select('label_details.*','labels.*')
+                    ->get(); */
         $listLabels1 = DB::table('labels')->get();
         $listLabels2 = DB::table('labels')->get();
 
@@ -119,6 +124,7 @@ class ProductionController extends Controller
             'lastName',
             'countTotalProductions',
             'allProductions',
+            /* 'checkLabelDetails', */
             'listLabels1',
             'listLabels2'
         ));
@@ -279,15 +285,20 @@ class ProductionController extends Controller
                                 ->where('production_details.id_label',$sid)
                                 ->where('label_details.id_label',$sid)
                                 ->get();
+        if(!$countTotalSackWeight) {
+            return back()->with('danger','Data Detail Incoming belum terisi.');
+        }
+        else {
+                return view('produksi/detail-transfer-produksi', compact(
+                'firstName',
+                'lastName',
+                'countTotalDetailProduction',
+                'countTotalSackWeight',
+                'dataDetailProductions',
+                'allDetailProductions'
+            ));
+        }
 
-        return view('produksi/detail-transfer-produksi', compact(
-            'firstName',
-            'lastName',
-            'countTotalDetailProduction',
-            'countTotalSackWeight',
-            'dataDetailProductions',
-            'allDetailProductions'
-        ));
     }
 
     public function search_data_label(Request $request, $id)

@@ -354,7 +354,7 @@
                                                                                 <input
                                                                                     data-idx="{{ $dataDetailLabel->no_bagian }}"
                                                                                     id="check-{{ $dataDetailLabel->no_bagian }}"
-                                                                                    name="label[]"
+                                                                                    name="label[][{{ $dataDetailLabel->no_bagian }}][check]"
                                                                                     type="checkbox"
                                                                                     class="check-{{ $dataDetailLabel->no_bagian }} checker custom-control-input form-control">
                                                                                 <label class="custom-control-label"
@@ -941,28 +941,49 @@
                 $('.save-all-row').show();
             }
         });
-        $('.print-all-row').on('click', function() {
-            var checkSackData = [];
+        /* $('.print-all-row') */$(document).on('click', '.print-all-row', function() {
+            /* var idx = $('.checker').data('idx');
+            var idxmax = 0;
+            $(".table-body tr td input[data-idx]").each(function() {
+                var value = $(this).data("idx");
+                idxmax = idxmax < value ? value : idxmax;
+            });
+            var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
+            var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
+            var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0; */
+            var checksackdata = [];
             $('.checker:checked').each(function(){
-                checkSackData.push($(this).data('idx'));
+                checksackdata.push($('.checker').data('idx'));
             });
             var url_print_all = "{{ route('print-semua-label', ['id' => $dataLabel->id]) }}";
-            $.ajax({
+            var id = '{{$dataLabel->id}}';
+            /* $.ajax({
                 url: url_print_all,
                 type: 'GET',
                 enctype: 'multipart/form-data',
                 data: {
-                    'id_label': '{{$dataLabel->id}}',
-                    'label': checkSackData
+                    id_label: id,
+                    'check': checksackdata,
+                    'berat_bruto': berat_bruto,
+                    'berat_sak':berat_sak,
+                    'berat_netto':berat_netto
                 },
                 dataType: 'json',
-                async: false,
+                async: true,
                 success: function(data) {
                     centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                 },
                 error: function(xhr, status, error) {}
+            }); */
+            $.get(url_print_all,
+            {
+                id_label: id,
+                'check': checksackdata
+            },
+            function(data) {
+                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
             });
-            console.log($.ajax);
+            /* console.log(berat_bruto); */
         });
         $('.check-all').on('click', function () {
             var checkAll = $('.check-all').prop('checked');
@@ -983,6 +1004,8 @@
                 $('.print-all-row').attr('disabled','disabled');
             }
         });
-    });
+    })/* .on('keyup', function() {
+        console.log((this).val());
+    }) */;
     </script>
 @endsection

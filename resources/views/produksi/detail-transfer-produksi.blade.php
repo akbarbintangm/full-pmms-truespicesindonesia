@@ -536,13 +536,13 @@
                     }
                 },
                 error: function(err, data) {
-                    console.log(err);
+                    /* console.log(err);
                     $('.searchbarcode').select().val('').focus();
                     Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
                         text: 'Label tidak tersedia di kedatangan bahan baku!',
-                    });
+                    }); */
                 }
             });
             return false;
