@@ -437,7 +437,7 @@
                     } else {}
                     timeout = false;
                 }
-                let timeout = false
+                let timeout = false;
                 $('#berat-bruto-' + idx).keypress(function(e) {
                     if (performance.now() - lastInput > 50) {
                         $('#berat-bruto-' + idx).val('');
@@ -520,7 +520,6 @@
                             text: 'Label tidak tersedia di kedatangan bahan baku!',
                         }); */
                     } else {
-                        /* $('.save-all-row').attr('disabled','disabled'); */
                         $('.table-body').append(data.table_data);
                         $('.total-sack').html(i);
                         $('.save-all-row').removeAttr('disabled', 'disabled');
