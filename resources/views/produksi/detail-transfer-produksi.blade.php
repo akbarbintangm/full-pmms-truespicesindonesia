@@ -392,20 +392,32 @@
         window.onload = function() {
             document.getElementById("searchbarcode").focus();
         }
-        var data_permintaan = '{{ $dataDetailProductions->jumlah_permintaan }}';
+        var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
+        var total_sack = parseInt($('.total-sack').html());
         var scntDiv = $('.table-body');
-        var i = $('.table-body tr').length + 1;
+        var i = $('.table-body tr').length;
         var loop = 0;
-        if(i > data_permintaan) {
+        $(document).on('change', function() {
+            if(total_sack > data_permintaan - 1) {
+                $('.searchbarcode').attr('disabled','disabled');
+            } else {
+                $('.searchbarcode').removeAttr('disabled','disabled');
+            }
+        }).on('ready', function() {
+            if(total_sack > data_permintaan - 1) {
+                $('.searchbarcode').attr('disabled','disabled');
+            } else {
+                $('.searchbarcode').removeAttr('disabled','disabled');
+            }
+        });
+        if(total_sack > data_permintaan - 1) {
             $('.searchbarcode').attr('disabled','disabled');
         } else {
             $('.searchbarcode').removeAttr('disabled','disabled');
         }
-        /* $('.total-sack').html(0); */
         $('.save-all-row') /* .attr('disabled','disabled') */ .attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
         /* $('.reset-all-row').attr('disabled','disabled'); */
         $(document).on('input', '.input-control', function() {
-            var i;
             var idx = $(this).data('idx');
             var idxmax = 0;
             $(".table-body tr td input[data-idx]").each(function() {
@@ -450,11 +462,9 @@
                 $('#berat-bersih-' + idx).val(total_bersih);
                 $('#berat-susut-' + idx).val(total_susut);
                 if ($('#berat-bruto-' + idx).val() == 0) {
-                    $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html(
-                        '<em class="icon ni ni-printer-fill"></em>');
+                    $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 } else {
-                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled')
-                        .html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 }
             });
             $('#berat-sak-' + idx).on('change', function() {
@@ -464,8 +474,7 @@
             $('#print-button-' + idx).on('click', function(e) {
                 e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
-                var url_printed =
-                    '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}';
+                var url_printed = '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}';
                 url_printed = url_printed.replace(':tid', id);
                 $.ajax({
                     url: url_printed,
@@ -482,16 +491,11 @@
                     async: false,
                     success: function(response) {
                         $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                        if ($(this).closest('.printed').html() ==
-                            '<em class="icon ni ni-printer-fill"></em>') {
-                            $('.save-all-row').attr('disabled', 'disabled').attr('title',
-                                'Anda harus mengisi dan print beberapa label terlebih dahulu'
+                        if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                            $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu'
                             );
                         } else {
-                            $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr(
-                                'title',
-                                'Anda harus mengisi dan print beberapa label terlebih dahulu'
-                            );
+                            $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
                         }
                     },
                     error: function(xhr, status, error) {}
@@ -514,23 +518,44 @@
                 success: function(data) {
                     if ((!data) || ($.trim(data) == '') || ($.trim(data) == null) || (data == null)) {
                         $('.searchbarcode').select().val('').focus();
-                        /* Swal.fire({
-                            icon: 'error',
-                            title: 'Oops...',
-                            text: 'Label tidak tersedia di kedatangan bahan baku!',
-                        }); */
                     } else {
-                        $('.table-body').append(data.table_data);
-                        $('.total-sack').html(i);
-                        $('.save-all-row').removeAttr('disabled', 'disabled');
-                        $('.searchbarcode').select().val('').focus();
-                        if(i > data_permintaan) {
-                            $('.searchbarcode').attr('disabled','disabled');
-                        } else {
-                            $('.searchbarcode').removeAttr('disabled','disabled');
-                        }
+                        if(data.table_data) {
+                            $('.table-body').append(data.table_data);
+                            total_sack = total_sack + 1;
+                            $('.total-sack').html(total_sack);
+                            $('.save-all-row').removeAttr('disabled', 'disabled');
+                            $('.searchbarcode').select().val('').focus();
+                            if(total_sack > data_permintaan - 1) {
+                                $('.searchbarcode').attr('disabled','disabled');
+                            } else {
+                                $('.searchbarcode').removeAttr('disabled','disabled');
+                            }
+                        } else if(data.warning_data) {
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: data.warning_data,
+                            });
+                            if(total_sack > data_permintaan - 1) {
+                                $('.searchbarcode').attr('disabled','disabled');
+                            } else {
+                                $('.searchbarcode').removeAttr('disabled','disabled');
+                            }
+                        } else if(data.lost_data) {
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: data.lost_data,
+                            });
+                            if(total_sack > data_permintaan - 1) {
+                                $('.searchbarcode').attr('disabled','disabled');
+                            } else {
+                                $('.searchbarcode').removeAttr('disabled','disabled');
+                            }
+                        } else { $('.searchbarcode').select().val('').focus(); }
                     }
-                    console.log(data);
                 },
                 error: function(err, data) {
                     $('.searchbarcode').select().val('').focus();
@@ -539,19 +564,18 @@
                         title: 'Oops...',
                         text: 'Label tidak tersedia di kedatangan bahan baku!',
                     });
-                    console.log(data);
                 }
             });
             return false;
         }).on('keyup', function() {
             let inputStart, inputStop;
-            //$('.searchbarcode')[0].onpaste = e => e.preventDefault();
+            $('.searchbarcode')[0].onpaste = e => e.preventDefault();
             var lastInput;
             let checkValidity = () => {
                 if ($('.searchbarcode').val().length < 7) {
                     $('.searchbarcode').val('');
                 } else {}
-                timeout = false
+                timeout = false;
             }
             let timeout = false;
             $('.searchbarcode').keypress(function(e) {
@@ -568,8 +592,9 @@
         });
         $(document).on('click', '.reset-selected-row', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
-            var url_delete =
-                "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, ':sid']) }}";
+            total_sack = total_sack - 1;
+            $('.total-sack').html(total_sack);
+            var url_delete = "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, ':sid']) }}";
             url_delete = url_delete.replace(':sid', id);
             $.ajax({
                 url: url_delete,
@@ -581,7 +606,7 @@
                 dataType: 'json',
                 async: false,
                 success: function(data) {
-                    if(i > data_permintaan) {
+                    if(total_sack > data_permintaan - 1) {
                         $('.searchbarcode').attr('disabled','disabled');
                     } else {
                         $('.searchbarcode').removeAttr('disabled','disabled');
@@ -589,17 +614,26 @@
                 },
                 error: function(xhr, status, error) {}
             });
-            if (i > 1) {
+            if (id > 1) {
                 $(this).closest('tr').remove();
                 $(this).parent().parent().remove();
                 i--;
-                if(i > data_permintaan) {
+                if(total_sack > data_permintaan - 1) {
                     $('.searchbarcode').attr('disabled','disabled');
                 } else {
                     $('.searchbarcode').removeAttr('disabled','disabled');
                 }
             }
-            $('.total-sack').html(i - 1);
+            else if (id = 1) {
+                $(this).closest('tr').remove();
+                $(this).parent().parent().remove();
+                if(total_sack > data_permintaan - 1) {
+                    $('.searchbarcode').attr('disabled','disabled');
+                } else {
+                    $('.searchbarcode').removeAttr('disabled','disabled');
+                }
+                $('.total-sack').html(total_sack);
+            }
             return false;
         });
         $('.save-all-row').on('click', function() {

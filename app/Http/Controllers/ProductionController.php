@@ -445,8 +445,17 @@ class ProductionController extends Controller
                     return json_encode($data);
                 }
                 else {
-                    return Response()->json('Data tidak cocok atau sudah ada di daftar');
+                    $data = array(
+                        'warning_data'  => 'Data sudah ada di kolom tabel!'
+                    );
+                    return json_encode($data);
                 }
+            }
+            else {
+                $data = array(
+                    'lost_data'  => 'Data tidak cocok dengan Form Label yang dipilih!'
+                );
+                return json_encode($data);
             }
         }
     }

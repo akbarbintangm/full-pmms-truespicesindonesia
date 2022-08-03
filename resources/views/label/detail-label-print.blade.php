@@ -892,7 +892,6 @@
                     i--;
                 }
                 else if (id = 1) {
-                    /* $('.table-body tr').remove(); */
                     $(this).closest('tr').remove();
                     $(this).parent().parent().remove();
                     i=1;
