@@ -226,7 +226,7 @@
                                                     <table class="{{-- datatable-init --}} table">
                                                         <thead>
                                                             <tr>
-                                                                <th>No. Urut Sak</th>
+                                                                <th>No. Sak</th>
                                                                 <th>Barcode</th>
                                                                 <th>Berat Bruto (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
