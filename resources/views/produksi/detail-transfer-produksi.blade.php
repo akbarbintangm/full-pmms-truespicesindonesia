@@ -197,10 +197,10 @@
                                                         data-width="20"></span>
                                                     Arahkan kursor ke field tersebut, untuk memulai scan label!
                                                 </p>
-                                                <form
+                                                {{-- <form
                                                     action="{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}"
                                                     method="POST" enctype="multipart/form-data">
-                                                    @csrf
+                                                    @csrf --}}
                                                     <div class="row">
                                                         <div class="form-group col-10">
                                                             <input type="text" name="searchbarcode" id="searchbarcode"
@@ -208,14 +208,14 @@
                                                                 placeholder="Klik disini, untuk melakukan scan label">
                                                         </div>
                                                         @if (empty($countTotalDetailProduction))
-                                                            <button type="submit"
+                                                            <button type="button"
                                                                 class="save-all-row btn btn-primary mb-4 col-2"
                                                                 style="font-size: 1.2em" disabled="disabled">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Simpan</span>
                                                             </button>
                                                         @else
-                                                            <button type="submit"
+                                                            <button type="button"
                                                                 class="save-all-row btn btn-primary mb-4 col-2"
                                                                 style="font-size: 1.2em">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
@@ -360,7 +360,7 @@
                                                             @endforeach
                                                         </tbody>
                                                     </table>
-                                                </form>
+                                                {{-- </form> --}}
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -535,11 +535,11 @@
                 },
                 error: function(err, data) {
                     $('.searchbarcode').select().val('').focus();
-                    /* Swal.fire({
+                    Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
                         text: 'Label tidak tersedia di kedatangan bahan baku!',
-                    }); */
+                    });
                     console.log(data);
                 }
             });
@@ -602,6 +602,10 @@
             }
             $('.total-sack').html(i - 1);
             return false;
+        });
+        $('.save-all-row').on('click', function() {
+            var url_save_all = "{{ route('transfer-produksi') }}";
+            window.location.href = url_save_all;
         });
     </script>
 @endsection
