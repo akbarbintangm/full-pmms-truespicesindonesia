@@ -356,7 +356,13 @@ class ProductionController extends Controller
                             ->where('productions.id',$id)
                             ->get()
                             ->toArray();
-            if($check_data) {
+            if(!$check_data) {
+                $data = array(
+                    'lost_data'  => 'Data tidak cocok dengan Form Label yang dipilih!'
+                );
+                return json_encode($data);
+            }
+            else if ($check_data) {
                 if(!$get_id_detail) {
                     DB::table('production_details')
                     ->insert([
@@ -440,7 +446,8 @@ class ProductionController extends Controller
                             </tr>';
                     }
                     $data = array(
-                        'table_data'  => $output
+                        'table_data'  => $output,
+                        'success_data'  => 'Data ditambahkan ke tabel!'
                     );
                     return json_encode($data);
                 }
@@ -450,12 +457,6 @@ class ProductionController extends Controller
                     );
                     return json_encode($data);
                 }
-            }
-            else {
-                $data = array(
-                    'lost_data'  => 'Data tidak cocok dengan Form Label yang dipilih!'
-                );
-                return json_encode($data);
             }
         }
     }
