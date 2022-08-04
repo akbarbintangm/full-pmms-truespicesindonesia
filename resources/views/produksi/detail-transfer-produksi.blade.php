@@ -532,11 +532,11 @@
                             }
                         } else if(data.warning_data) {
                             $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
+                            /* Swal.fire({
                                 icon: 'error',
                                 title: 'Oops...',
                                 text: data.warning_data,
-                            });
+                            }); */
                             if(total_sack > data_permintaan - 1) {
                                 $('.searchbarcode').attr('disabled','disabled');
                             } else {
@@ -544,11 +544,11 @@
                             }
                         } else if(data.lost_data) {
                             $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
+                            /* Swal.fire({
                                 icon: 'error',
                                 title: 'Oops...',
                                 text: data.lost_data,
-                            });
+                            }); */
                             if(total_sack > data_permintaan - 1) {
                                 $('.searchbarcode').attr('disabled','disabled');
                             } else {
