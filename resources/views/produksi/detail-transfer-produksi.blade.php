@@ -559,11 +559,11 @@
                 },
                 error: function(err, data) {
                     $('.searchbarcode').select().val('').focus();
-                    Swal.fire({
+                    /* Swal.fire({
                         icon: 'error',
                         title: 'Oops...',
                         text: 'Label tidak tersedia di kedatangan bahan baku!',
-                    });
+                    }); */
                 }
             });
             return false;
