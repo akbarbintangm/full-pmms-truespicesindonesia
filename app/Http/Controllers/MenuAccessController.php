@@ -23,7 +23,6 @@ class MenuAccessController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalUser = DB::table('menu_accesses')->count();
         $allMenuAccess = DB::table('menu_accesses')
                     ->join('users as users1','users1.id','menu_accesses.created_by')
@@ -39,11 +38,8 @@ class MenuAccessController extends Controller
 
     public function create(Request $request)
     {
-        /* Array to String */
         $list_menu = $request->input('list_menu');
         $list_menu = implode(',', $list_menu);
-
-        /* Validate */
         $validated = $request->validate([
             'role' => 'required|max:255',
             'list_menu' => 'required',
@@ -53,8 +49,6 @@ class MenuAccessController extends Controller
             'list_menu' => 'The Field is required',
             /* 'status' => 'The Field is required', */
         ]);
-
-        // Insert to DB
         DB::table('menu_accesses')
         ->insert([
             'role'=>$validated['role'],
@@ -65,8 +59,6 @@ class MenuAccessController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ]);
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Success Register Account',
@@ -82,7 +74,6 @@ class MenuAccessController extends Controller
 
     /* public function confirm($id)
     {
-        // Update to DB
         DB::table('menu_accesses')
         ->where('id',$id)
         ->update(array(
@@ -97,7 +88,6 @@ class MenuAccessController extends Controller
 
     public function unconfirm($id)
     {
-        // Update to DB
         DB::table('menu_accesses')
         ->where('id',$id)
         ->update(array(
@@ -110,17 +100,8 @@ class MenuAccessController extends Controller
         return redirect()->route('user')->with('success', 'Data Role berhasil dibatal konfirmasi.');
     } */
 
-    public function edit($id)
-    {
-        $data = DB::table('menu_accesses')->where('id',$id)->first();
-        return view('master.menu-access.edit')->with([
-            'data' => $data
-        ]);
-    }
-
     public function update($id, Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'role' => 'required|max:255',
             'list_menu' => 'required|max:255',
@@ -130,8 +111,6 @@ class MenuAccessController extends Controller
             'list_menu' => 'The Field is required',
             /* 'status' => 'The Field is required', */
         ]);
-
-        // Update to DB
         DB::table('menu_accesses')
         ->where('id',$id)
         ->update(array(
@@ -148,17 +127,6 @@ class MenuAccessController extends Controller
 
     public function destroy($id)
     {
-
-        /* Update Row from DB */
-        /* DB::table('products')
-        ->where('created_by',Auth::user()->id)
-        ->update(array(
-            'created_by' => Auth::user()->id,
-            'updated_at' => Carbon::now(),
-            'updated_by' => Auth::user()->id
-        )); */
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Admin has changed the Products Information',
@@ -167,20 +135,14 @@ class MenuAccessController extends Controller
             'created_at'=>Carbon::now(),
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
-        ]); */
-
-        /* Delete Row from DB */
+        ]);
         /* DB::table('histories')
         ->where('histories.created_by', Auth::user()->id)
         ->where('histories.updated_by', Auth::user()->id)
         ->delete(); */
-
-        /* Delete Row from DB */
         DB::table('menu_accesses')
         ->where('menu_accesses.id', $id)
         ->delete();
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>$newOldEmailProfile.' Deleted Account',
@@ -190,7 +152,6 @@ class MenuAccessController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
         return back()->with(['success' => 'Data Menu Akses dan Role berhasil dihapus.']);
     }
 }

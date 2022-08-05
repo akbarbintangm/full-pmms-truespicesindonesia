@@ -236,113 +236,107 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($allUsers as $allUsers)
-                                                            <tr>
-                                                                <td>{{ $allUsers->id }}</td>
-                                                                <td>
-                                                                    <h5>{{ $allUsers->name }}</h5>
-                                                                    <span> <em
-                                                                            class="icon ni ni-call-fill mr-1"></em>{{ $allUsers->phone }}</span>
-                                                                    &mdash; <span><em
-                                                                            class="icon ni ni-emails-fill mr-1"></em>{{ $allUsers->email }}</span>
-                                                                </td>
-                                                                <td><span
-                                                                        class="badge badge-circle badge-dark">{{ $allUsers->role }}</span>
-                                                                </td>
-                                                                <td>
-                                                                    <span
-                                                                        class="badge badge-circle {{ $allUsers->status == "Nonaktif" ? "badge-secondary" : "badge-success text-dark" }}">{{ $allUsers->status == "Nonaktif" ? "Not Verified" : "Verified" }}
-                                                                    </span>
-                                                                </td>
-                                                                <td>
-                                                                    {{ $allUsers->created_by }} <br>
-                                                                    <em
-                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allUsers->created_at)) }} WIB</span>
-                                                                </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-                                                                                    @if($allUsers->email == Auth::user()->email)
-                                                                                    <li>
-                                                                                        <a style="cursor: pointer;"
-                                                                                            class="justify">
-                                                                                            <span><em class="icon ni ni-server-fill mt-1 mr-2"></em>Nothing action for you!</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                    @else
-                                                                                        @if($allUsers->status == "Nonaktif")
-                                                                                            <li>
-                                                                                                <a onClick="window.location.href='{{ route('konfirmasi-user', ['id' => $allUsers->id]) }}';"
-                                                                                                    style="cursor: pointer;"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-check mr-2"></em>Konfirmasi</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        @elseif($allUsers->status == "Aktif")
-                                                                                            <li>
-                                                                                                <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
-                                                                                                    style="cursor: pointer;"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
-                                                                                                </a>
-                                                                                            </li>
+                                                        @if (empty($allUsers))
+                                                        {{-- Empty State --}}
+                                                        @else
+                                                            @foreach ($allUsers as $allUsers)
+                                                                <tr>
+                                                                    <td>{{ $allUsers->id }}</td>
+                                                                    <td>
+                                                                        <h5>{{ $allUsers->name }}</h5>
+                                                                        <span> <em
+                                                                                class="icon ni ni-call-fill mr-1"></em>{{ $allUsers->phone }}</span>
+                                                                        &mdash; <span><em
+                                                                                class="icon ni ni-emails-fill mr-1"></em>{{ $allUsers->email }}</span>
+                                                                    </td>
+                                                                    <td><span
+                                                                            class="badge badge-circle badge-dark">{{ $allUsers->role }}</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <span
+                                                                            class="badge badge-circle {{ $allUsers->status == "Nonaktif" ? "badge-secondary" : "badge-success text-dark" }}">{{ $allUsers->status == "Nonaktif" ? "Not Verified" : "Verified" }}
+                                                                        </span>
+                                                                    </td>
+                                                                    <td>
+                                                                        {{ $allUsers->created_by }} <br>
+                                                                        <em
+                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allUsers->created_at)) }} WIB</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <li>
+                                                                            <div class="drodown">
+                                                                                <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                    data-toggle="dropdown"><em
+                                                                                        class="icon ni ni-menu-alt-r"></em></a>
+                                                                                <div class="dropdown-menu dropdown-menu-right">
+                                                                                    <ul class="link-list-opt no-bdr">
+                                                                                        @if($allUsers->email == Auth::user()->email)
+                                                                                        <li>
+                                                                                            <a style="cursor: pointer;"
+                                                                                                class="justify">
+                                                                                                <span><em class="icon ni ni-server-fill mt-1 mr-2"></em>Nothing action for you!</span>
+                                                                                            </a>
+                                                                                        </li>
                                                                                         @else
+                                                                                            @if($allUsers->status == "Nonaktif")
+                                                                                                <li>
+                                                                                                    <a onClick="window.location.href='{{ route('konfirmasi-user', ['id' => $allUsers->id]) }}';"
+                                                                                                        style="cursor: pointer;"
+                                                                                                        class="justify">
+                                                                                                        <span><em
+                                                                                                                class="icon ni ni-check mr-2"></em>Konfirmasi</span>
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                            @elseif($allUsers->status == "Aktif")
+                                                                                                <li>
+                                                                                                    <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
+                                                                                                        style="cursor: pointer;"
+                                                                                                        class="justify">
+                                                                                                        <span><em
+                                                                                                                class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
+                                                                                                    </a>
+                                                                                                </li>
+                                                                                            @else
+                                                                                                <li>
+                                                                                                    <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
+                                                                                                        style="cursor: pointer;"
+                                                                                                        class="justify">
+                                                                                                        <span><em
+                                                                                                                class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
+                                                                                                    </a>
+                                                                                            </li>
+                                                                                            @endif
                                                                                             <li>
-                                                                                                <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
-                                                                                                    style="cursor: pointer;"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
+                                                                                                <a data-toggle="modal" data-target="#modalEdit" class="justify edit-data" style="cursor:pointer;"
+                                                                                                data-id="{{ $allUsers->id }}"
+                                                                                                data-name="{{ $allUsers->name }}"
+                                                                                                data-phone="{{ $allUsers->phone }}"
+                                                                                                data-staff-code="{{ $allUsers->staff_code }}"
+                                                                                                data-status-sdm="{{ $allUsers->status_sdm }}"
+                                                                                                data-status="{{ $allUsers->status }}"
+                                                                                                data-role="{{ $allUsers->role }}"
+                                                                                                data-email="{{ $allUsers->email }}"
+                                                                                                >
+                                                                                                    <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                                                                                                 </a>
-                                                                                        </li>
+                                                                                            </li>
+                                                                                            <li>
+                                                                                                <a data-toggle="modal" data-target="#modalDelete" data-id="{{ $allUsers->id }}"
+                                                                                                    style="cursor: pointer;"
+                                                                                                    class="justify delete-data">
+                                                                                                    <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                                </a>
+                                                                                            </li>
                                                                                         @endif
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="justify edit-data" style="cursor:pointer;"
-                                                                                            data-id="{{ $allUsers->id }}"
-                                                                                            data-name="{{ $allUsers->name }}"
-                                                                                            data-phone="{{ $allUsers->phone }}"
-                                                                                            data-staff-code="{{ $allUsers->staff_code }}"
-                                                                                            data-status-sdm="{{ $allUsers->status_sdm }}"
-                                                                                            data-status="{{ $allUsers->status }}"
-                                                                                            data-role="{{ $allUsers->role }}"
-                                                                                            data-email="{{ $allUsers->email }}"
-                                                                                            >
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalDelete" data-id="{{ $allUsers->id }}"
-                                                                                                style="cursor: pointer;"
-                                                                                                class="justify delete-data">
-                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    @endif
-                                                                                </ul>
+                                                                                    </ul>
+                                                                                </div>
                                                                             </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                        {{-- <tr>
-                                                            <td>X.CLFRD0002</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>X.CLFRD0003</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr> --}}
+                                                                        </li>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
+                                                        @endif
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -359,13 +353,11 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
 
     <div class="modal fade" tabindex="-1" id="modalAdd">
         <div class="modal-dialog" role="document">
@@ -381,19 +373,17 @@
                         @csrf
                         <div class="form-group row">
                             <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
-                                    <label class="form-label" for="default-06">No. User</label>
-                                    <div class="form-control-wrap ">
-                                        <input type="text" class="form-control" required id="inPO"
-                                        value="{{ $lastID->id + 1 }}" readonly>
-                                    </div>
-                                    {{-- </div> --}}
+                                <label class="form-label" for="default-06">No. User</label>
+                                <div class="form-control-wrap ">
+                                    <input type="text" class="form-control" required id="inPO"
+                                    value="{{ $lastID->id + 1 }}" readonly>
                                 </div>
-                                <div class="col-xl-6">
-                                    <label class="form-label" for="email-address">Role</label>
-                                    <div class="form-control-wrap">
-                                        <div class="form-control-select">
-                                            <select name="role" class="form-control js-select2" id="role_user" data-search="on">
+                            </div>
+                            <div class="col-xl-6">
+                                <label class="form-label" for="email-address">Role</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-control-select">
+                                        <select name="role" class="form-control js-select2" id="role_user" data-search="on">
                                             <option value="default_option" disabled>- Pilih Role -</option>
                                             <option value="CL">Supervisor</option>
                                             <option value="NMAB">Super Admin</option>
@@ -533,8 +523,6 @@
 @endsection
 
 @section('script')
-    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
@@ -563,7 +551,6 @@
             $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
-
                 var id = $(this).data('id');
                 var name = $(this).data('name');
                 var phone = $(this).data('phone');
@@ -572,13 +559,11 @@
                 var status = $(this).data('status');
                 var role = $(this).data('role');
                 var email = $(this).data('email');
-
                 $('#inPO').val(id);
                 $('#role_user_update').val(role);
                 $('#name_user_update').val(name);
                 $('#email_user_update').val(email);
                 $('#phone_user_update').val(phone);
-
                 var url = '{{ route('update-user', ':id') }}';
                 url = url.replace(':id', id);
                 $('#formEdit').attr('action',url);
@@ -591,7 +576,6 @@
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-user', ':id') }}';
                 url = url.replace(':id', id);
-                /* $('#formDelete').attr('action',url); */
                 $('.delete-button').on('click', function() {
                     location.href = url;
                 });

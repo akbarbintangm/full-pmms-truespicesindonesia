@@ -26,13 +26,10 @@
             <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
             <p class="h6"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</p>
             <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 1.5, 70) !!}</div>
-            {{-- <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">{{ $printDetailLabel->label_detail_barcode }}</h6> --}}
         </div>
     </div>
     <script>
-        function printPromot() {
-            window.print();
-        }
+        function printPromot() {window.print();}
     </script>
 </body>
 

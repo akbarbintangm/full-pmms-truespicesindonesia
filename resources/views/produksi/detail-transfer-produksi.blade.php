@@ -238,126 +238,130 @@
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
-                                                            @foreach ($allDetailProductions as $allDetailProductions)
-                                                                <tr data-id="{{ $allDetailProductions->no_bagian }}">
-                                                                    <td>
-                                                                        <b
-                                                                            id="number-{{ $allDetailProductions->no_bagian }}">{{ $allDetailProductions->no_bagian }}</b>
-                                                                        <input type="number" id="loop-delete"
-                                                                            class="loop-delete" name="loop-delete"
-                                                                            value="{{ $allDetailProductions->no_bagian }}"
-                                                                            hidden>
-                                                                        <input type="number"
-                                                                            id="id-{{ $allDetailProductions->no_bagian }}"
-                                                                            class="no-bagian-{{ $allDetailProductions->no_bagian }}"
-                                                                            name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
-                                                                            value="{{ $allDetailProductions->no_bagian }}"
-                                                                            hidden>
-                                                                        <input type="number"
-                                                                            id="no-bagian-{{ $allDetailProductions->no_bagian }}"
-                                                                            class="no-bagian-{{ $allDetailProductions->no_bagian }}"
-                                                                            name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
-                                                                            value="{{ $allDetailProductions->no_bagian }}"
-                                                                            hidden>
-                                                                        <input type="number"
-                                                                            id="id-label-{{ $allDetailProductions->id_label }}"
-                                                                            class="id-label-{{ $allDetailProductions->id_label }}"
-                                                                            name="transfer[{{ $allDetailProductions->id_label }}][id_label]"
-                                                                            value="{{ $allDetailProductions->id_label }}"
-                                                                            hidden>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <p>{{ $allDetailProductions->label_detail }}
-                                                                            </p>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input
-                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-bruto-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bruto]"
-                                                                                type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined"
-                                                                                placeholder="0"
-                                                                                value="{{ $allDetailProductions->berat_bruto_tf }}">
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input
-                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-sak-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_sak]"
-                                                                                type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined"
-                                                                                placeholder="0"
-                                                                                value="{{ $allDetailProductions->berat_sak_tf }}"
-                                                                                readonly>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input
-                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-netto-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_netto]"
-                                                                                type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined"
-                                                                                placeholder="0"
-                                                                                value="{{ $allDetailProductions->berat_netto_tf }}"
-                                                                                readonly>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input
-                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-bersih-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bersih]"
-                                                                                type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined"
-                                                                                placeholder="0"
-                                                                                value="{{ $allDetailProductions->berat_bersih }}"
-                                                                                readonly>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <input
-                                                                                data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="berat-susut-{{ $allDetailProductions->no_bagian }}"
-                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][berat_susut]"
-                                                                                type="number"
-                                                                                class="input-control form-control form-control-xl form-control-outlined"
-                                                                                placeholder="0"
-                                                                                value="{{ $allDetailProductions->susut }}"
-                                                                                readonly>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        @if ($allDetailProductions->berat_bruto_tf != 0 || $allDetailProductions->berat_bruto_tf != null)
-                                                                            <a data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="print-button-{{ $allDetailProductions->no_bagian }}"
-                                                                                class="text-light printed btn btn-primary mb-3 text-right"><em
-                                                                                    class="icon ni ni-check"></em></a>
-                                                                        @else
-                                                                            <a data-idx="{{ $allDetailProductions->no_bagian }}"
-                                                                                id="print-button-{{ $allDetailProductions->no_bagian }}"
-                                                                                class="text-light printed btn btn-primary mb-3 text-right disabled"
-                                                                                disabled="disabled"><em
-                                                                                    class="icon ni ni-printer-fill"></em></a>
-                                                                        @endif
-                                                                    </td>
-                                                                    <td>
-                                                                        <a
-                                                                            class="reset-selected-row btn-block btn btn-danger">
-                                                                            <em class="icon ni ni-undo"></em>
-                                                                        </a>
-                                                                    </td>
-                                                                </tr>
-                                                            @endforeach
+                                                            @if (empty($allDetailProductions))
+                                                                {{-- empty state --}}
+                                                            @else
+                                                                @foreach ($allDetailProductions as $allDetailProductions)
+                                                                    <tr data-id="{{ $allDetailProductions->no_bagian }}">
+                                                                        <td>
+                                                                            <b
+                                                                                id="number-{{ $allDetailProductions->no_bagian }}">{{ $allDetailProductions->no_bagian }}</b>
+                                                                            <input type="number" id="loop-delete"
+                                                                                class="loop-delete" name="loop-delete"
+                                                                                value="{{ $allDetailProductions->no_bagian }}"
+                                                                                hidden>
+                                                                            <input type="number"
+                                                                                id="id-{{ $allDetailProductions->no_bagian }}"
+                                                                                class="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
+                                                                                value="{{ $allDetailProductions->no_bagian }}"
+                                                                                hidden>
+                                                                            <input type="number"
+                                                                                id="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                                class="no-bagian-{{ $allDetailProductions->no_bagian }}"
+                                                                                name="transfer[{{ $allDetailProductions->no_bagian }}][no_bagian]"
+                                                                                value="{{ $allDetailProductions->no_bagian }}"
+                                                                                hidden>
+                                                                            <input type="number"
+                                                                                id="id-label-{{ $allDetailProductions->id_label }}"
+                                                                                class="id-label-{{ $allDetailProductions->id_label }}"
+                                                                                name="transfer[{{ $allDetailProductions->id_label }}][id_label]"
+                                                                                value="{{ $allDetailProductions->id_label }}"
+                                                                                hidden>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <p>{{ $allDetailProductions->label_detail }}
+                                                                                </p>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input
+                                                                                    data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="berat-bruto-{{ $allDetailProductions->no_bagian }}"
+                                                                                    name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bruto]"
+                                                                                    type="number"
+                                                                                    class="input-control form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0"
+                                                                                    value="{{ $allDetailProductions->berat_bruto_tf }}">
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input
+                                                                                    data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="berat-sak-{{ $allDetailProductions->no_bagian }}"
+                                                                                    name="transfer[{{ $allDetailProductions->no_bagian }}][berat_sak]"
+                                                                                    type="number"
+                                                                                    class="input-control form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0"
+                                                                                    value="{{ $allDetailProductions->berat_sak_tf }}"
+                                                                                    readonly>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input
+                                                                                    data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="berat-netto-{{ $allDetailProductions->no_bagian }}"
+                                                                                    name="transfer[{{ $allDetailProductions->no_bagian }}][berat_netto]"
+                                                                                    type="number"
+                                                                                    class="input-control form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0"
+                                                                                    value="{{ $allDetailProductions->berat_netto_tf }}"
+                                                                                    readonly>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input
+                                                                                    data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="berat-bersih-{{ $allDetailProductions->no_bagian }}"
+                                                                                    name="transfer[{{ $allDetailProductions->no_bagian }}][berat_bersih]"
+                                                                                    type="number"
+                                                                                    class="input-control form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0"
+                                                                                    value="{{ $allDetailProductions->berat_bersih }}"
+                                                                                    readonly>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input
+                                                                                    data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="berat-susut-{{ $allDetailProductions->no_bagian }}"
+                                                                                    name="transfer[{{ $allDetailProductions->no_bagian }}][berat_susut]"
+                                                                                    type="number"
+                                                                                    class="input-control form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0"
+                                                                                    value="{{ $allDetailProductions->susut }}"
+                                                                                    readonly>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            @if ($allDetailProductions->berat_bruto_tf != 0 || $allDetailProductions->berat_bruto_tf != null)
+                                                                                <a data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="print-button-{{ $allDetailProductions->no_bagian }}"
+                                                                                    class="text-light printed btn btn-primary mb-3 text-right"><em
+                                                                                        class="icon ni ni-check"></em></a>
+                                                                            @else
+                                                                                <a data-idx="{{ $allDetailProductions->no_bagian }}"
+                                                                                    id="print-button-{{ $allDetailProductions->no_bagian }}"
+                                                                                    class="text-light printed btn btn-primary mb-3 text-right disabled"
+                                                                                    disabled="disabled"><em
+                                                                                        class="icon ni ni-printer-fill"></em></a>
+                                                                            @endif
+                                                                        </td>
+                                                                        <td>
+                                                                            <a
+                                                                                class="reset-selected-row btn-block btn btn-danger">
+                                                                                <em class="icon ni ni-undo"></em>
+                                                                            </a>
+                                                                        </td>
+                                                                    </tr>
+                                                                @endforeach
+                                                            @endif
                                                         </tbody>
                                                     </table>
                                                 {{-- </form> --}}

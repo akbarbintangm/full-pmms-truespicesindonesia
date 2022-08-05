@@ -23,7 +23,6 @@ class UserController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalUser = DB::table('users')->count();
         $lastID = DB::table('users')->latest()->first();
         $allUsers = DB::table('users')
@@ -41,7 +40,6 @@ class UserController extends Controller
 
     public function create(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|email|unique:users',
@@ -53,16 +51,10 @@ class UserController extends Controller
             'role' => 'The Field is required',
             'phone' => 'The Field is required',
         ]);
-
-        /* Get Request & Get Variable */
         $password = Hash::make('truespices');
         $status = 'Nonaktif';
-
         $userCheck = User::where('email', $validated['email'])->first();
-
-        /* Check Email */
         if (!$userCheck) {
-            // Insert to DB
             DB::table('users')
                 ->insert([
                     'name' => $validated['name'],
@@ -78,14 +70,11 @@ class UserController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ]);
-
-            /* Get Data From DB & String Replace */
             /* $data = [DB::table('users')->where('email', $validated['email'])->pluck('id')];
             $newData = str_replace(array('[', '"', ']'), '', $data[0]);
             $lowerString = strtolower($validated['name']);
             $newNameString = str_replace([' '], '_', $lowerString);
             $uploadedProfile = $newNameString . '.png';
-
             if (file_exists(public_path('lib/images/profile/' . $validated['email']))) {
                 Storage::delete('lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
                 Storage::deleteDirectory('lib/images/profile/' . $validated['email']);
@@ -95,8 +84,6 @@ class UserController extends Controller
                 Storage::makeDirectory('lib/images/profile/' . $validated['email']);
                 Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
             } */
-
-            /* Update Data to DB */
             /* DB::table('users')
                 ->where('email', $validated['email'])
                 ->update(array(
@@ -106,8 +93,6 @@ class UserController extends Controller
                     'updated_by' => $newData,
                     'updated_at' => Carbon::now()
                 )); */
-
-            /* Insert to History */
             /* DB::table('histories')
             ->insert([
                 'name_history'=>'Success Register Account',
@@ -117,7 +102,6 @@ class UserController extends Controller
                 'updated_by'=>$newData,
                 'updated_at'=>Carbon::now()
             ]); */
-
             return redirect()->route('user')->with('success', 'Tambah User berhasil.');
         } else {
             return redirect()->route('user')->with('danger', 'Email user sudah terdaftar, mohon isikan dengan akun email yang lain.');
@@ -126,7 +110,6 @@ class UserController extends Controller
 
     public function confirm($id)
     {
-        // Update to DB
         DB::table('users')
             ->where('id', $id)
             ->update(array(
@@ -141,7 +124,6 @@ class UserController extends Controller
 
     public function unconfirm($id)
     {
-        // Update to DB
         DB::table('users')
             ->where('id', $id)
             ->update(array(
@@ -156,7 +138,6 @@ class UserController extends Controller
 
     public function update($id, Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|email',
@@ -168,12 +149,8 @@ class UserController extends Controller
             'role' => 'The Field is required',
             'phone' => 'The Field is required',
         ]);
-
-        /* Get Data From DB & String Replace */
         $data = [DB::table('users')->where('id', $id)->pluck('id')];
         $newData = str_replace(array('[', '"', ']'), '', $data[0]);
-
-        // Update to DB
         DB::table('users')
             ->where('id', $id)
             ->update(array(
@@ -195,17 +172,6 @@ class UserController extends Controller
 
     public function destroy($id)
     {
-        /* Get Data From DB & String Replace */
-        /* $oldEmailProfile = [DB::table('users')->where('id', $id)->pluck('email')];
-        $newOldEmailProfile = str_replace(array('[', '"', ']'), '', $oldEmailProfile[0]);
-        $oldPhotoProfile = [DB::table('users')->where('id', $id)->pluck('profile')];
-        $newOldPhotoProfile = str_replace(array('[', '"', ']'), '', $oldPhotoProfile[0]); */
-
-        /* Delete Files from Storage */
-        /* Storage::delete('lib/images/profile/' . $newOldEmailProfile . '/' . $newOldPhotoProfile);
-        Storage::deleteDirectory('lib/images/profile/' . $newOldEmailProfile); */
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>$newOldEmailProfile.' Deleted Photo',
@@ -215,8 +181,6 @@ class UserController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
-        /* Update Row from DB */
         /* DB::table('products')
         ->where('created_by',Auth::user()->id)
         ->update(array(
@@ -224,8 +188,6 @@ class UserController extends Controller
             'updated_at' => Carbon::now(),
             'updated_by' => Auth::user()->id
         )); */
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Admin has changed the Products Information',
@@ -235,19 +197,13 @@ class UserController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
-        /* Delete Row from DB */
         /* DB::table('histories')
         ->where('histories.created_by', Auth::user()->id)
         ->where('histories.updated_by', Auth::user()->id)
         ->delete(); */
-
-        /* Delete Row from DB */
         DB::table('users')
             ->where('users.id', $id)
             ->delete();
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>$newOldEmailProfile.' Deleted Account',
@@ -257,7 +213,6 @@ class UserController extends Controller
             'updated_by'=>Auth::user()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
         return back()->with(['success' => 'Data User berhasil dihapus.']);
     }
 
@@ -267,7 +222,6 @@ class UserController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('master/profile', compact(
             'firstName',
             'lastName'
@@ -276,7 +230,6 @@ class UserController extends Controller
 
     public function update_profile(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'name' => 'required',
             'phone' => 'required',
@@ -284,7 +237,6 @@ class UserController extends Controller
             'name' => 'The Field is required',
             'phone' => 'The Field is required',
         ]);
-        // Update to DB
         DB::table('users')
             ->where('id', Auth::user()->id)
             ->update(array(
@@ -352,7 +304,6 @@ class UserController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('master/account-activity', compact(
             'firstName',
             'lastName'

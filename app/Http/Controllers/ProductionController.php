@@ -26,7 +26,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/harian-produksi', compact(
             'firstName',
             'lastName'
@@ -39,7 +38,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/wip-produksi', compact(
             'firstName',
             'lastName'
@@ -52,7 +50,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/report-harian-produksi', compact(
             'firstName',
             'lastName'
@@ -65,7 +62,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/report-detail-produksi', compact(
             'firstName',
             'lastName'
@@ -78,7 +74,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/detail-line', compact(
             'firstName',
             'lastName'
@@ -91,7 +86,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/detail-produksi', compact(
             'firstName',
             'lastName'
@@ -104,7 +98,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalProductions = DB::table('productions')->count();
         $allProductions = DB::table('productions')
                     ->join('users as users1','users1.id','productions.created_by')
@@ -118,7 +111,6 @@ class ProductionController extends Controller
                     ->get(); */
         $listLabels1 = DB::table('labels')->get();
         $listLabels2 = DB::table('labels')->get();
-
         return view('produksi/transfer-produksi', compact(
             'firstName',
             'lastName',
@@ -132,7 +124,6 @@ class ProductionController extends Controller
 
     public function create_trf_production(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'tanggal_permintaan' => 'required',
             'label' => 'required',
@@ -144,8 +135,6 @@ class ProductionController extends Controller
             'shift' => 'This Field is Required',
             'jumlah_permintaan' => 'This Field is Required',
         ]);
-
-        // Insert to DB
         DB::table('productions')
             ->insert([
                 'tanggal_permintaan' => $validated['tanggal_permintaan'],
@@ -157,8 +146,6 @@ class ProductionController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-
-        /* Fetch Data */
         $productionData = DB::table('productions')
                             ->where('tanggal_permintaan',$validated['tanggal_permintaan'])
                             ->where('id_label',$validated['label'])
@@ -166,7 +153,6 @@ class ProductionController extends Controller
                             ->where('jumlah_permintaan',$validated['jumlah_permintaan'])
                             ->pluck('id')
                             ->first();
-        // Insert to DB
         /* DB::table('production_details')
             ->insert([
                 'id_production' => $productionData,
@@ -179,13 +165,11 @@ class ProductionController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]); */
-
         return redirect()->route('transfer-produksi')->with('success', 'Tambah Permintaan Produksi berhasil.');
     }
 
     public function update_trf_production(Request $request, $id)
     {
-        /* Validate */
         $validated = $request->validate([
             'tanggal_permintaan' => 'required',
             'label' => 'required',
@@ -197,8 +181,6 @@ class ProductionController extends Controller
             'shift' => 'This Field is Required',
             'jumlah_permintaan' => 'This Field is Required',
         ]);
-
-        // Insert to DB
         DB::table('productions')
             ->where('id', $id)
             ->update(array(
@@ -211,21 +193,17 @@ class ProductionController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ));
-
         return redirect()->route('transfer-produksi')->with('success', 'Edit Permintaan Produksi berhasil.');
     }
 
     public function delete_trf_production(Request $request, $id)
     {
-        /* Delete Row from DB */
         DB::table('productions')
             ->where('productions.id', $id)
             ->delete();
-
         DB::table('production_details')
             ->where('production_details.id_production', $id)
             ->delete();
-
         return redirect()->route('transfer-produksi')->with('success', 'Hapus Permintaan Produksi berhasil.');
     }
 
@@ -235,20 +213,17 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalDetailProduction = DB::table('production_details')
                                         ->select('production_details.*')
                                         ->where('production_details.id_production',$id)
                                         ->where('production_details.id_label',$sid)
                                         ->count();
-
         $countTotalSackWeight = DB::table('productions')
                                 ->join('labels', 'labels.id', 'productions.id_label')
                                 ->join('label_details','label_details.id_label','labels.id')
                                 ->select('label_details.*','labels.*','productions.*')
                                 ->where('productions.id',$id)
                                 ->first();
-
         $dataDetailProductions = DB::table('productions')
                                 ->join('users as users1','users1.id','productions.created_by')
                                 ->join('labels','labels.id','productions.id_label')
@@ -266,7 +241,6 @@ class ProductionController extends Controller
                                 ->where('productions.id',$id)
                                 ->where('productions.id_label',$sid)
                                 ->first();
-
         $allDetailProductions = DB::table('production_details')
                                 ->join('users as users1','users1.id','production_details.created_by')
                                 ->join('productions','productions.id','production_details.id_production')
@@ -298,7 +272,6 @@ class ProductionController extends Controller
                 'allDetailProductions'
             ));
         }
-
     }
 
     public function search_data_label(Request $request, $id)
@@ -463,7 +436,6 @@ class ProductionController extends Controller
 
     public function save_detail_production(Request $request, $id, $sid, $tid)
     {
-        /* Fetch Row Label Detail */
         $production_details_data = DB::table('production_details')
                                     ->where('id_production',$id)
                                     ->where('id_label',$sid)
@@ -471,7 +443,6 @@ class ProductionController extends Controller
                                     ->first();
 
         if(!$production_details_data) {
-            // Insert to DB for new data labels detail
             /* $production_details_save = DB::table('production_details')
             ->insert([
                 'id_production'=>$id,
@@ -490,7 +461,6 @@ class ProductionController extends Controller
             return Response()->json('Data tidak diperbolehkan masuk dalam database');
         }
         else {
-            /* Update data */
             $production_details_update = DB::table('production_details')
             ->where('id_production',$id)
             ->where('id_label',$sid)
@@ -510,12 +480,11 @@ class ProductionController extends Controller
 
     public function update_detail_production(Request $request, $id, $sid)
     {
-
+        //
     }
 
     public function delete_detail_production(Request $request, $id, $sid)
     {
-        /* Delete Data */
         DB::table('production_details')
         ->where('production_details.id_production', $id)
         ->where('production_details.no_bagian', $sid)
@@ -526,7 +495,6 @@ class ProductionController extends Controller
 
     public function delete_all_detail_production(Request $request, $id)
     {
-        /* Delete Data */
         DB::table('production_details')
         ->where('production_details.id_production', $id)
         ->delete();
@@ -545,7 +513,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/step-2', compact(
             'firstName',
             'lastName'
@@ -558,7 +525,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/proses-kemas', compact(
             'firstName',
             'lastName'
@@ -571,7 +537,6 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         return view('produksi/mesin-cracking', compact(
             'firstName',
             'lastName'

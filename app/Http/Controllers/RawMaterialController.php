@@ -21,7 +21,6 @@ class RawMaterialController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalRawMaterial = DB::table('raw_materials')->count();
         $lastID = DB::table('raw_materials')->latest()->first();
         $allRawMaterials = DB::table('raw_materials')
@@ -39,7 +38,6 @@ class RawMaterialController extends Controller
 
     public function create(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'nama_bahan_baku' => 'required|max:255',
             'kode_bahan_baku' => 'required|max:255',
@@ -49,8 +47,6 @@ class RawMaterialController extends Controller
             'kode_bahan_baku' => 'The Field is required',
             'no_kode_bahan_baku' => 'The Field is required',
         ]);
-
-        // Insert to DB
         DB::table('raw_materials')
             ->insert([
                 'nama_bahan_baku' => $validated['nama_bahan_baku'],
@@ -61,9 +57,6 @@ class RawMaterialController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Success Register Account',
@@ -79,7 +72,6 @@ class RawMaterialController extends Controller
 
     /* public function confirm($id)
     {
-        // Update to DB
         DB::table('raw_materials')
         ->where('id',$id)
         ->update(array(
@@ -94,7 +86,6 @@ class RawMaterialController extends Controller
 
     public function unconfirm($id)
     {
-        // Update to DB
         DB::table('raw_materials')
         ->where('id',$id)
         ->update(array(
@@ -185,7 +176,6 @@ class RawMaterialController extends Controller
 
     public function destroy($id)
     {
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Admin has changed the Products Information',
@@ -195,19 +185,13 @@ class RawMaterialController extends Controller
             'updated_by'=>Auth::supplier()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
-        /* Delete Row from DB */
         /* DB::table('histories')
         ->where('histories.created_by', Auth::supplier()->id)
         ->where('histories.updated_by', Auth::supplier()->id)
         ->delete(); */
-
-        /* Delete Row from DB */
         DB::table('raw_materials')
             ->where('raw_materials.id', $id)
             ->delete();
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>$newOldEmailProfile.' Deleted Account',
@@ -217,7 +201,6 @@ class RawMaterialController extends Controller
             'updated_by'=>Auth::supplier()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
         return back()->with(['success' => 'Data Bahan Baku berhasil dihapus.']);
     }
 }

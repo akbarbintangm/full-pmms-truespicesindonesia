@@ -211,67 +211,67 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($allProductions as $allProductions)
-                                                            <tr>
-                                                                <td>
-                                                                    <em
-                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em>
-                                                                    <span class="d-none d-md-inline">{{ date('l, d F Y', strtotime($allProductions->tanggal_permintaan)) }}</span>
-                                                                </td>
-                                                                <td>{{ $allProductions->labels }}</td>
-                                                                <td>
-                                                                    @if ($allProductions->shift == 1)
-                                                                        <span class="badge badge-md bg-info text-white border-white round-lg">
-                                                                            Shift 1
-                                                                        </span>
-                                                                    @else
-                                                                        <span class="badge badge-md bg-warning text-white border-white round-lg">
-                                                                            Shift 2
-                                                                        </span>
-                                                                    @endif
-                                                                </td>
-                                                                <td>{{ $allProductions->jumlah_permintaan }}</td>
-                                                                <td>
-                                                                    {{ $allProductions->created_by }} <br>
-                                                                    <em
-                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allProductions->created_at)) }} WIB</span>
-                                                                </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a href="#"
-                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-                                                                                    {{-- @if (empty($allProductions->berat_sak))
-
-                                                                                    @else --}}
-                                                                                    <li>
-                                                                                        <a href="{{ route('detail-transfer-produksi', ['id' => $allProductions->id, 'sid' => $allProductions->id_label, ]) }}"
-                                                                                            class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
-                                                                                    </li>
-                                                                                    {{-- @endif --}}
-                                                                                    <li>
-                                                                                        <a class="edit-data justify" data-toggle="modal" data-target="#editModal" data-id="{{ $allProductions->id }}"
-                                                                                            data-tanggal-permintaan="{{ $allProductions->tanggal_permintaan }}" data-label="{{ $allProductions->labels }}"
-                                                                                            data-shift="{{ $allProductions->shift }}" data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}">
-                                                                                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a class="delete-data justify" data-toggle="modal" data-target="#deleteModal" data-id="{{ $allProductions->id }}" >
-                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                </ul>
+                                                        @if (empty($allProductions))
+                                                            {{-- empty state --}}
+                                                        @else
+                                                            @foreach ($allProductions as $allProductions)
+                                                                <tr>
+                                                                    <td>
+                                                                        <em
+                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em>
+                                                                        <span class="d-none d-md-inline">{{ date('l, d F Y', strtotime($allProductions->tanggal_permintaan)) }}</span>
+                                                                    </td>
+                                                                    <td>{{ $allProductions->labels }}</td>
+                                                                    <td>
+                                                                        @if ($allProductions->shift == 1)
+                                                                            <span class="badge badge-md bg-info text-white border-white round-lg">
+                                                                                Shift 1
+                                                                            </span>
+                                                                        @else
+                                                                            <span class="badge badge-md bg-warning text-white border-white round-lg">
+                                                                                Shift 2
+                                                                            </span>
+                                                                        @endif
+                                                                    </td>
+                                                                    <td>{{ $allProductions->jumlah_permintaan }}</td>
+                                                                    <td>
+                                                                        {{ $allProductions->created_by }} <br>
+                                                                        <em
+                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                                class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allProductions->created_at)) }} WIB</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <li>
+                                                                            <div class="drodown">
+                                                                                <a href="#"
+                                                                                    class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                    data-toggle="dropdown"><em
+                                                                                        class="icon ni ni-menu-alt-r"></em></a>
+                                                                                <div class="dropdown-menu dropdown-menu-right">
+                                                                                    <ul class="link-list-opt no-bdr">
+                                                                                        <li>
+                                                                                            <a href="{{ route('detail-transfer-produksi', ['id' => $allProductions->id, 'sid' => $allProductions->id_label, ]) }}"
+                                                                                                class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                            <a class="edit-data justify" data-toggle="modal" data-target="#editModal" data-id="{{ $allProductions->id }}"
+                                                                                                data-tanggal-permintaan="{{ $allProductions->tanggal_permintaan }}" data-label="{{ $allProductions->labels }}"
+                                                                                                data-shift="{{ $allProductions->shift }}" data-jumlah-permintaan="{{ $allProductions->jumlah_permintaan }}">
+                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                            <a class="delete-data justify" data-toggle="modal" data-target="#deleteModal" data-id="{{ $allProductions->id }}" >
+                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    </ul>
+                                                                                </div>
                                                                             </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
+                                                                        </li>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
+                                                        @endif
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -321,9 +321,13 @@
                             <div class="form-control-wrap">
                                 <select name="label" class="form-select form-control form-control-lg" data-search="on">
                                     <option value="default_option" disabled selected>- Cari Label -</option>
-                                    @foreach ($listLabels1 as $listLabels1)
-                                        <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
-                                    @endforeach
+                                    @if (empty($listLabels1))
+                                        {{-- Empty State --}}
+                                    @else
+                                        @foreach ($listLabels1 as $listLabels1)
+                                            <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
+                                        @endforeach
+                                    @endif
                                 </select>
                             </div>
                         </div>
@@ -355,6 +359,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" tabindex="-1" id="editModal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -420,13 +425,16 @@
                                     <div class="form-control-wrap">
                                         <select id="label_update" name="label" class="form-control" data-search="on">
                                             <option value="default_option" disabled selected>- Cari Label -</option>
-                                            @foreach ($listLabels2 as $listLabels2)
-                                                <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
-                                            @endforeach
+                                            @if (empty($listLabels2))
+                                                {{-- Empty State --}}
+                                            @else
+                                                @foreach ($listLabels2 as $listLabels2)
+                                                    <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
+                                                @endforeach
+                                            @endif
                                         </select>
                                     </div>
                                 </div>
-
                                 <div class="form-group mt-2">
                                     <label class="form-label" for="email-address">Shift</label>
                                     <div class="form-control-wrap">
@@ -458,6 +466,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" tabindex="-1" id="deleteModal">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -491,36 +500,15 @@
             minDate: '+1d',
             todayHighlight: true,
             autoClose: true
-        });
-        $('#datepicker2').datepicker({
-            minDate: '+1d',
-            todayHighlight: true,
-            autoClose: true
-        });
-        $('#datepicker3').datepicker({
-            minDate: '+1d',
-            todayHighlight: true,
-            autoClose: true
-        }); */
-        /* $('#bbSelect').change(function() {
-            $('#valBB').html($(this).val());
-        }).change();
-        $('#supSelect').change(function() {
-            $('#valSup').html($(this).val());
-        }).change();
-        $('#inPO').keyup(function() {
-            $('#valPO').html($('#inPO').val());
         }); */
         $('.edit-data').on('click', function() {
             $('#formAdd').trigger("reset");
             $('#formEdit').trigger("reset");
-
             var id = $(this).data('id');
             var tanggal_permintaan = $(this).data('tanggal-permintaan');
             var label = $(this).data('label');
             var shift = $(this).data('shift');
             var jumlah_permintaan = $(this).data('jumlah-permintaan');
-
             $('.tanggal_permintaan_disabled').val(tanggal_permintaan);
             $('.label_disabled').val(label);
             if(shift = 1) {
@@ -533,7 +521,6 @@
                 $('.shift_disabled').val(shift);
             }
             $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
-
             var url = '{{ route('update-transfer-produksi', ':id') }}';
             url = url.replace(':id', id);
             $('#formEdit').attr('action',url);
@@ -542,7 +529,6 @@
             var id = $(this).data('id');
             var url = '{{ route('hapus-transfer-produksi', ':id') }}';
             url = url.replace(':id', id);
-            /* $('#formDelete').attr('action',url); */
             $('.delete-button').on('click', function() {
                 location.href = url;
             });

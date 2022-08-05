@@ -120,13 +120,6 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-                                                            {{-- <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li><a href="#"><span>Last 30 Days</span></a></li>
-                                                                    <li><a href="#"><span>Last 6 Months</span></a></li>
-                                                                    <li><a href="#"><span>Last 1 Years</span></a></li>
-                                                                </ul>
-                                                            </div> --}}
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
@@ -179,55 +172,59 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($allLabels as $allLabels)
-                                                        <tr>
-                                                            <td>{{ $allLabels->label }}</td>
-                                                            <td>{{ $allLabels->berat_estimasi }} Kg</td>
-                                                            <td>
-                                                                {{ $allLabels->created_by }} <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l. d M Y - H:i:s', strtotime($allLabels->created_at)) }} WIB</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a href="{{ route('detail-label-print', ['id' => $allLabels->id]) }}" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a class="edit-data justify" data-toggle="modal" data-target="#modalEdit" style="cursor:pointer;"
-                                                                                    data-id="{{ $allLabels->id }}"
-                                                                                    data-label="{{ $allLabels->label }}"
-                                                                                    data-label-barcode="{{ $allLabels->label_barcode }}"
-                                                                                    data-berat-estimasi="{{ $allLabels->berat_estimasi }}"
-                                                                                    data-no-po="{{ $allLabels->no_po }}"
-                                                                                    data-bahan-baku="{{ $allLabels->kode_bahan_baku }}"
-                                                                                    data-supplier="{{ $allLabels->kode_supplier }}"
-                                                                                    data-nama-bahan-baku="{{ $allLabels->nama_bahan_baku }}"
-                                                                                    data-nama-supplier="{{ $allLabels->nama_supplier }}"
-                                                                                    >
-                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allLabels->id }}">
-                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
+                                                        @if (empty($allLabels))
+                                                            {{-- Empty State --}}
+                                                        @else
+                                                            @foreach ($allLabels as $allLabels)
+                                                            <tr>
+                                                                <td>{{ $allLabels->label }}</td>
+                                                                <td>{{ $allLabels->berat_estimasi }} Kg</td>
+                                                                <td>
+                                                                    {{ $allLabels->created_by }} <br>
+                                                                    <em
+                                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                        class="d-none d-md-inline">{{ date('l. d M Y - H:i:s', strtotime($allLabels->created_at)) }} WIB</span>
+                                                                </td>
+                                                                <td>
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-menu-alt-r"></em></a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a href="{{ route('detail-label-print', ['id' => $allLabels->id]) }}" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View Detail</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a class="edit-data justify" data-toggle="modal" data-target="#modalEdit" style="cursor:pointer;"
+                                                                                        data-id="{{ $allLabels->id }}"
+                                                                                        data-label="{{ $allLabels->label }}"
+                                                                                        data-label-barcode="{{ $allLabels->label_barcode }}"
+                                                                                        data-berat-estimasi="{{ $allLabels->berat_estimasi }}"
+                                                                                        data-no-po="{{ $allLabels->no_po }}"
+                                                                                        data-bahan-baku="{{ $allLabels->kode_bahan_baku }}"
+                                                                                        data-supplier="{{ $allLabels->kode_supplier }}"
+                                                                                        data-nama-bahan-baku="{{ $allLabels->nama_bahan_baku }}"
+                                                                                        data-nama-supplier="{{ $allLabels->nama_supplier }}"
+                                                                                        >
+                                                                                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allLabels->id }}">
+                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
-                                                        @endforeach
+                                                                    </li>
+                                                                </td>
+                                                            </tr>
+                                                            @endforeach
+                                                        @endif
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -244,7 +241,6 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
@@ -270,10 +266,13 @@
                                     <div class="form-control-select">
                                         <select name="bahan_baku" class="form-control js-select2" id="bbSelect" data-search="on">
                                             <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                            @foreach ($listRawMaterial as $listRawMaterial)
-                                                <option value="{{ $listRawMaterial->kode_bahan_baku }}">
-                                                    {{ $listRawMaterial->nama_bahan_baku }}</option>
-                                            @endforeach
+                                            @if (empty($listRawMaterial))
+                                                {{-- Empty State --}}
+                                            @else
+                                                @foreach ($listRawMaterial as $listRawMaterial)
+                                                    <option value="{{ $listRawMaterial->kode_bahan_baku }}">{{ $listRawMaterial->nama_bahan_baku }}</option>
+                                                @endforeach
+                                            @endif
                                         </select>
                                     </div>
                                 </div>
@@ -284,10 +283,13 @@
                                     <div class="form-control-select">
                                         <select name="supplier" class="form-control" data-search="on" id="supSelect">
                                             <option value="default_option" disabled>- Pilih Supplier -</option>
-                                            @foreach ($listSupplier as $listSupplier)
-                                                <option value="{{ $listSupplier->kode_supplier }}">
-                                                    {{ $listSupplier->nama_supplier }}</option>
-                                            @endforeach
+                                            @if (empty($listSupplier))
+                                                {{-- Empty State --}}
+                                            @else
+                                                @foreach ($listSupplier as $listSupplier)
+                                                    <option value="{{ $listSupplier->kode_supplier }}">{{ $listSupplier->nama_supplier }}</option>
+                                                @endforeach
+                                            @endif
                                         </select>
                                     </div>
                                 </div>
@@ -295,20 +297,16 @@
                         </div>
                         <div class="form-group row">
                             <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">No. PO</label>
                                 <div class="form-control-wrap ">
                                     <input name="no_po" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
                                 </div>
-                                {{-- </div> --}}
                             </div>
                             <div class="col-xl-6">
-                                {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">Berat Estimasi</label>
                                 <div class="form-control-wrap ">
                                     <input name="berat_estimasi" type="text" class="form-control" required placeholder="Cth: 10 Kg">
                                 </div>
-                                {{-- </div> --}}
                             </div>
                         </div>
                         <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
@@ -367,22 +365,16 @@
                             </div>
                             <div class="form-group row">
                                 <div class="col-xl-6">
-                                    {{-- <div class="form-group"> --}}
-                                        <label class="form-label" for="default-06">No. PO</label>
-                                        <div class="form-control-wrap">
-                                            <input disabled name="" id="inPODisabled" type="text" class="form-control">
-                                        </div>
-                                        {{--
-                                    </div> --}}
+                                    <label class="form-label" for="default-06">No. PO</label>
+                                    <div class="form-control-wrap">
+                                        <input disabled name="" id="inPODisabled" type="text" class="form-control">
+                                    </div>
                                 </div>
                                 <div class="col-xl-6">
-                                    {{-- <div class="form-group"> --}}
-                                        <label class="form-label" for="default-06">Berat Estimasi</label>
-                                        <div class="form-control-wrap ">
-                                            <input disabled name="" id="estimasiDisabled" type="text" class="form-control">
-                                        </div>
-                                        {{--
-                                    </div> --}}
+                                    <label class="form-label" for="default-06">Berat Estimasi</label>
+                                    <div class="form-control-wrap ">
+                                        <input disabled name="" id="estimasiDisabled" type="text" class="form-control">
+                                    </div>
                                 </div>
                             </div>
                             <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
@@ -407,9 +399,13 @@
                                             <div class="form-control-select">
                                                 <select name="bahan_baku" class="form-control js-select2" id="bbSelectUpdate" data-search="on">
                                                     <option value="default_option" disabled selected>- Pilih Bahan Baku -</option>
-                                                    @foreach ($listRawMaterials2 as $listRawMaterials2)
-                                                        <option value="{{ $listRawMaterials2->kode_bahan_baku }}">{{ $listRawMaterials2->nama_bahan_baku }}</option>
-                                                    @endforeach
+                                                    @if (empty($listRawMaterials2))
+                                                        {{-- Empty State --}}
+                                                    @else
+                                                        @foreach ($listRawMaterials2 as $listRawMaterials2)
+                                                            <option value="{{ $listRawMaterials2->kode_bahan_baku }}">{{ $listRawMaterials2->nama_bahan_baku }}</option>
+                                                        @endforeach
+                                                    @endif
                                                 </select>
                                             </div>
                                         </div>
@@ -420,9 +416,13 @@
                                             <div class="form-control-select">
                                                 <select name="supplier" class="form-control" data-search="on" id="supSelectUpdate">
                                                     <option value="default_option" disabled selected>- Pilih Supplier -</option>
-                                                    @foreach ($listSuppliers2 as $listSuppliers2)
-                                                        <option value="{{ $listSuppliers2->kode_supplier }}">{{ $listSuppliers2->nama_supplier }}</option>
-                                                    @endforeach
+                                                    @if (empty($listSuppliers2))
+                                                        {{-- Empty State --}}
+                                                    @else
+                                                        @foreach ($listSuppliers2 as $listSuppliers2)
+                                                            <option value="{{ $listSuppliers2->kode_supplier }}">{{ $listSuppliers2->nama_supplier }}</option>
+                                                        @endforeach
+                                                    @endif
                                                 </select>
                                             </div>
                                         </div>
@@ -430,24 +430,18 @@
                                 </div>
                                 <div class="form-group row">
                                     <div class="col-xl-6">
-                                        {{-- <div class="form-group"> --}}
-                                            <label class="form-label" for="default-06">No. PO</label>
-                                            <div class="form-control-wrap">
-                                                <input name="no_po" id="inPOUpdate" type="text" class="form-control" required
-                                                    placeholder="Cth: 0001">
-                                            </div>
-                                            {{--
-                                        </div> --}}
+                                        <label class="form-label" for="default-06">No. PO</label>
+                                        <div class="form-control-wrap">
+                                            <input name="no_po" id="inPOUpdate" type="text" class="form-control" required
+                                                placeholder="Cth: 0001">
+                                        </div>
                                     </div>
                                     <div class="col-xl-6">
-                                        {{-- <div class="form-group"> --}}
-                                            <label class="form-label" for="default-06">Berat Estimasi</label>
-                                            <div class="form-control-wrap ">
-                                                <input name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required
-                                                    placeholder="Cth: 10 Kg">
-                                            </div>
-                                            {{--
-                                        </div> --}}
+                                        <label class="form-label" for="default-06">Berat Estimasi</label>
+                                        <div class="form-control-wrap ">
+                                            <input name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required
+                                                placeholder="Cth: 10 Kg">
+                                        </div>
                                     </div>
                                 </div>
                                 <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
@@ -499,8 +493,6 @@
 @endsection
 
 @section('script')
-    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script type="text/javascript">
         $('#bbSelect').change(function() {
@@ -512,7 +504,6 @@
         $('#inPO').keyup(function() {
             $('#valPO').html($('#inPO').val());
         });
-
         $('#bbSelectUpdate').change(function() {
             $('#valBBUpdate').html($(this).val());
         }).change();
@@ -522,11 +513,9 @@
         $('#inPOUpdate').keyup(function() {
             $('#valPOUpdate').html($('#inPOUpdate').val());
         });
-
         $('.edit-data').on('click', function() {
             $('#formAdd').trigger("reset");
             $('#formEdit').trigger("reset");
-
             var id = $(this).data('id');
             var label = $(this).data('label');
             var label_barcode = $(this).data('label-barcode');
@@ -536,24 +525,19 @@
             var supplier = $(this).data('supplier');
             var nama_bahan_baku = $(this).data('nama-bahan-baku');
             var nama_supplier = $(this).data('nama-supplier');
-
-            /* Disable Section */
             $('.labelDisabled').html('X.'+bahan_baku+'.'+supplier+'.'+no_po);
             $('#bbSelectDisabled').val(bahan_baku+' - '+nama_bahan_baku);
             $('#supSelectDisabled').val(supplier+' - '+nama_supplier);
             $('#inPODisabled').val(no_po);
             $('#estimasiDisabled').val(berat_estimasi+' Kg');
-
             var url = '{{ route('update-label-print', ':id') }}';
             url = url.replace(':id', id);
             $('#formEdit').attr('action',url);
         });
-
         $('.delete-data').on('click', function() {
             var id = $(this).data('id');
             var url = '{{ route('hapus-label-print', ':id') }}';
             url = url.replace(':id', id);
-            /* $('#formDelete').attr('action',url); */
             $('.delete-button').on('click', function() {
                 location.href = url;
             });

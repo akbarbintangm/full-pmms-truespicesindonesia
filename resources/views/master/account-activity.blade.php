@@ -66,7 +66,6 @@
     active
 @endsection
 @section('user-karyawan-menu-item')
-    active current-page
 @endsection
 @section('user-supplier-menu-item')
 @endsection
@@ -141,7 +140,6 @@
                                                         </ul>
                                                         <div class="tab-content">
                                                             <div class="tab-pane active" id="tabItem1">
-
                                                                 <table class="datatable-init table">
                                                                     <thead>
                                                                         <tr>
@@ -171,7 +169,6 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </td>
-
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
@@ -206,7 +203,6 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </td>
-
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
@@ -241,7 +237,6 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </td>
-
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
@@ -276,13 +271,11 @@
                                                                                     </div>
                                                                                 </div>
                                                                             </td>
-
                                                                         </tr>
                                                                     </tbody>
                                                                 </table>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div><!-- .card-preview -->
                                             </div><!-- .nk-block -->
@@ -303,7 +296,6 @@
                                                         </div>
                                                     </div><!-- .user-card -->
                                                 </div><!-- .card-inner -->
-
                                                 <div class="card-inner p-0">
                                                     <ul class="link-list-menu">
                                                         <li><a href="{{ route('view-profile') }}"><em
@@ -327,114 +319,11 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
-    <div class="modal fade" tabindex="-1" id="modal-update-profile">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Ubah Profil</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter"
-                        enctype="multipart/form-data">
-                        @csrf
-
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Full Name</label>
-                            <div class="form-control-wrap ">
-                                <input name="name" id="name_user" type="text" class="form-control" required
-                                    placeholder="Cth: Kadek">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <div class="col-xl-6">
-                                <label class="form-label" for="default-06">Email</label>
-                                <div class="form-control-wrap ">
-                                    <input name="email" id="email_user" type="email" class="form-control" required
-                                        placeholder="Cth: enricoreky@gmail.com">
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <label class="form-label" for="default-06">No. Telpon</label>
-                                <div class="form-control-wrap ">
-                                    <input name="phone" id="phone_user" type="text" class="form-control" required
-                                        placeholder="Cth: 08974879215">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="modal-update-password">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Ubah Password</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter"
-                        enctype="multipart/form-data">
-                        @csrf
-
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Password Lama</label>
-                            <div class="form-control-wrap">
-                                <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg"
-                                    data-target="password">
-                                    <em class="passcode-icon icon-show icon ni ni-eye"></em>
-                                    <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
-                                </a>
-                                <input name="password-old" autocomplete="new-password" type="password"
-                                    class="form-control form-control-lg" required id="password"
-                                    placeholder="Enter your old password">
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Password Baru</label>
-                            <div class="form-control-wrap">
-                                <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg"
-                                    data-target="password">
-                                    <em class="passcode-icon icon-show icon ni ni-eye"></em>
-                                    <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
-                                </a>
-                                <input name="password-new" autocomplete="new-password" type="password"
-                                    class="form-control form-control-lg" required id="password"
-                                    placeholder="Enter your new password">
-                            </div>
-                        </div>
-
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @section('script')

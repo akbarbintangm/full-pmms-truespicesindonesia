@@ -23,7 +23,6 @@ class SupplierController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalSupplier = DB::table('suppliers')->count();
         $lastID = DB::table('suppliers')->latest()->first();
         $allSuppliers = DB::table('suppliers')
@@ -41,7 +40,6 @@ class SupplierController extends Controller
 
     public function create(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'nama_supplier' => 'required|max:255',
             'kode_supplier' => 'required|max:255',
@@ -51,8 +49,6 @@ class SupplierController extends Controller
             'kode_supplier' => 'The Field is required',
             'no_kode_supplier' => 'The Field is required'
         ]);
-
-        // Insert to DB
         DB::table('suppliers')
             ->insert([
                 'nama_supplier' => $validated['nama_supplier'],
@@ -63,9 +59,6 @@ class SupplierController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Success Register Account',
@@ -75,13 +68,11 @@ class SupplierController extends Controller
             'updated_by'=>$newData,
             'updated_at'=>Carbon::now()
         ]); */
-
         return redirect()->route('supplier')->with('success', 'Tambah Supplier berhasil.');
     }
 
     /* public function confirm($id)
     {
-        // Update to DB
         DB::table('suppliers')
         ->where('id',$id)
         ->update(array(
@@ -96,7 +87,6 @@ class SupplierController extends Controller
 
     public function unconfirm($id)
     {
-        // Update to DB
         DB::table('suppliers')
         ->where('id',$id)
         ->update(array(
@@ -187,7 +177,6 @@ class SupplierController extends Controller
 
     public function destroy($id)
     {
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Admin has changed the Products Information',
@@ -197,19 +186,13 @@ class SupplierController extends Controller
             'updated_by'=>Auth::supplier()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
-        /* Delete Row from DB */
         /* DB::table('histories')
         ->where('histories.created_by', Auth::supplier()->id)
         ->where('histories.updated_by', Auth::supplier()->id)
         ->delete(); */
-
-        /* Delete Row from DB */
         DB::table('suppliers')
             ->where('suppliers.id', $id)
             ->delete();
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>$newOldEmailProfile.' Deleted Account',
@@ -219,7 +202,6 @@ class SupplierController extends Controller
             'updated_by'=>Auth::supplier()->id,
             'updated_at'=>Carbon::now()
         ]); */
-
         return back()->with(['success' => 'Data Supplier berhasil dihapus.']);
     }
 }

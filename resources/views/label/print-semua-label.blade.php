@@ -21,24 +21,21 @@
 
 <body class="bg-white p-1" onload="printPromot()">
     <div class="row">
-        @foreach ($printAllDetailLabel as $printAllDetailLabel)
-        <div class="card col-xl mx-1 my-auto px-3 py-1 text-center"
-            style="border-radius: 20px; width: 375px; height: 189px;">
-
-                <h4 class="text-center pt-2">{{ $printAllDetailLabel->nama_bahan_baku }}</h4>
-                <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
-                <p class="h6"><b>Lot Number :</b> {{ $printAllDetailLabel->label_detail }}</p>
-                <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printAllDetailLabel->label_detail_barcode, 'C128', 1.5, 70)
-                    !!}</div>
-                {{-- <h6 class="mt-1 font-weight-lighter" style="font-size: 25px;">{{
-                    $printAllDetailLabel->label_detail_barcode }}</h6> --}}
-        </div>
-        @endforeach
+        @if (empty($printAllDetailLabel))
+        {{-- Empty State --}}
+        @else
+            @foreach ($printAllDetailLabel as $printAllDetailLabel)
+                <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
+                    <h4 class="text-center pt-2">{{ $printAllDetailLabel->nama_bahan_baku }}</h4>
+                    <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
+                    <p class="h6"><b>Lot Number :</b> {{ $printAllDetailLabel->label_detail }}</p>
+                    <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printAllDetailLabel->label_detail_barcode, 'C128', 1.5, 70)!!}</div>
+                </div>
+            @endforeach
+        @endif
     </div>
     <script>
-        function printPromot() {
-            window.print();
-        }
+        function printPromot() {window.print();}
     </script>
 </body>
 

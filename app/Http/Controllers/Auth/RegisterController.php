@@ -83,7 +83,6 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|unique:users',
@@ -93,18 +92,11 @@ class RegisterController extends Controller
             'email' => 'The Field is required',
             'password' => 'The Field is required'
         ]);
-
-        /* Get Request & Get Variable */
         $validated['password'] = Hash::make($validated['password']);
         $role = 2;
         $status = 'Nonaktif';
-
         $userCheck = User::where('email',$validated['email'])->first();
-
-        /* Check Email */
         if(!$userCheck) {
-            // Insert to DB
-            /* User::create($validated); */
             DB::table('users')
             ->insert([
                 'name'=>$validated['name'],
@@ -120,8 +112,6 @@ class RegisterController extends Controller
                 'updated_by'=>1,
                 'updated_at'=>Carbon::now()
             ]);
-
-            /* Insert to History */
             /* DB::table('histories')
             ->insert([
                 'name_history'=>'Success Register Account',
@@ -131,7 +121,6 @@ class RegisterController extends Controller
                 'updated_by'=>$newData,
                 'updated_at'=>Carbon::now()
             ]); */
-
             return redirect()->route('auth-login')->with('success', 'Register berhasil, silahkan login dengan akun yang telah diregistrasi.');
         }
         else {

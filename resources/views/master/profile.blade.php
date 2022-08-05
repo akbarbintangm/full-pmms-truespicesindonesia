@@ -66,7 +66,6 @@
     active
 @endsection
 @section('user-karyawan-menu-item')
-    active current-page
 @endsection
 @section('user-supplier-menu-item')
 @endsection
@@ -119,11 +118,6 @@
                                                     </div>
                                                 </div>
                                             </div><!-- .nk-block-head -->
-                                            @php
-                                                $email = Auth::user()->email;
-                                                $profile = Auth::user()->profile;
-                                                $phone = Auth::user()->phone;
-                                            @endphp
                                             <div class="nk-block">
                                                 <div class="nk-data data-list">
                                                     <div class="data-head">
@@ -138,7 +132,6 @@
                                                         <div class="data-col data-col-end"><span class="data-more"><em
                                                                     class="icon ni ni-forward-ios"></em></span></div>
                                                     </div><!-- data-item -->
-
                                                     <div class="data-item">
                                                         <div class="data-col">
                                                             <span class="data-label">Email</span>
@@ -157,7 +150,6 @@
                                                         <div class="data-col data-col-end"><span class="data-more"><em
                                                                     class="icon ni ni-forward-ios"></em></span></div>
                                                     </div><!-- data-item -->
-
                                                 </div><!-- data-list -->
                                                 <div class="nk-data data-list">
                                                     <div class="data-head">
@@ -171,9 +163,7 @@
                                                         <div class="data-col data-col-end"><a href="#"
                                                                 data-toggle="modal" data-target="#modal-update-password"
                                                                 class="link link-primary">Change</a></div>
-
                                                     </div><!-- data-item -->
-
                                                 </div><!-- data-list -->
                                             </div><!-- .nk-block -->
                                         </div>
@@ -191,10 +181,8 @@
                                                             <span class="lead-text">{{ Auth::user()->name; }}</span>
                                                             <span class="sub-text">{{ Auth::user()->role; }}</span>
                                                         </div>
-
                                                     </div><!-- .user-card -->
                                                 </div><!-- .card-inner -->
-
                                                 <div class="card-inner p-0">
                                                     <ul class="link-list-menu">
                                                         <li><a class="active" href="{{ route('view-profile') }}"><em
@@ -327,11 +315,21 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script type="text/javascript">
         $('.check-password').attr('disabled','disabled');
-        $(document).on('input', '.input-check-password', function() {
-            if($('#password_old').val() == '' && $('#password_new').val() == '') {
+        $('#password_new').attr('disabled','disabled');
+        $('.check-password').attr('disabled','disabled');
+        $('#password_old').on('keyup', function() {
+            if($('#password_old').val() == '') {
+                $('#password_new').attr('disabled','disabled');
+                $('.check-password').attr('disabled','disabled');
+            } else {
+                $('#password_new').removeAttr('disabled','disabled');
                 $('.check-password').attr('disabled','disabled');
             }
-            else {
+        });
+        $('#password_new').on('keyup', function() {
+            if($('#password_new').val() == '') {
+                $('.check-password').attr('disabled','disabled');
+            } else {
                 $('.check-password').removeAttr('disabled','disabled');
             }
         });
@@ -341,6 +339,7 @@
             var url_logout = '{{ route('reset-auth-logout') }}';
             var password_old = $('#password_old').val();
             var password_new = $('#password_new').val();
+            /* Sweet Alert disini, ajax di dalam swal jika confirmed, loading 5s */
             $.ajax({
                 url: url_update,
                 type: 'GET',
@@ -361,9 +360,9 @@
                         }
                         else {
                             $('.password-checker').html(data.alert_data);
-                            window.setTimeout(function() {
+                            /* window.setTimeout(function() { */
                                 window.location.href = url_logout;
-                            }, 5000);
+                            /* }, 5000); */
                         }
                     }
                 },

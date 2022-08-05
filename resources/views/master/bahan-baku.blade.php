@@ -219,7 +219,6 @@
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -240,58 +239,52 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($allRawMaterials as $allRawMaterials)
-                                                        <tr>
-                                                            <td>{{ $allRawMaterials->no_kode_bahan_baku }}</td>
-                                                            <td>{{ $allRawMaterials->kode_bahan_baku }}</td>
-                                                            <td>{{ $allRawMaterials->nama_bahan_baku }}</td>
-                                                            <td>
-                                                                {{ $allRawMaterials->created_by }} <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allRawMaterials->created_at)) }} WIB</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
-                                                                                    data-id="{{ $allRawMaterials->id }}"
-                                                                                    data-kode-bahan-baku="{{ $allRawMaterials->kode_bahan_baku }}"
-                                                                                    data-no-bahan-baku="{{ $allRawMaterials->no_kode_bahan_baku }}"
-                                                                                    data-nama-bahan-baku="{{ $allRawMaterials->nama_bahan_baku }}"
-                                                                                    >
-                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allRawMaterials->id }}">
-                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
-                                                        @endforeach
-                                                        {{-- <tr>
-                                                            <td>X.CLFRD0002</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>X.CLFRD0003</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr> --}}
+                                                        @if (empty($allRawMaterials))
+                                                        {{-- Empty State --}}
+                                                        @else
+                                                            @foreach ($allRawMaterials as $allRawMaterials)
+                                                                <tr>
+                                                                    <td>{{ $allRawMaterials->no_kode_bahan_baku }}</td>
+                                                                    <td>{{ $allRawMaterials->kode_bahan_baku }}</td>
+                                                                    <td>{{ $allRawMaterials->nama_bahan_baku }}</td>
+                                                                    <td>
+                                                                        {{ $allRawMaterials->created_by }} <br>
+                                                                        <em
+                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allRawMaterials->created_at)) }} WIB</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <li>
+                                                                            <div class="drodown">
+                                                                                <a href="#"
+                                                                                    class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                    data-toggle="dropdown"><em
+                                                                                        class="icon ni ni-menu-alt-r"></em></a>
+                                                                                <div class="dropdown-menu dropdown-menu-right">
+                                                                                    <ul class="link-list-opt no-bdr">
+                                                                                        <li>
+                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
+                                                                                            data-id="{{ $allRawMaterials->id }}"
+                                                                                            data-kode-bahan-baku="{{ $allRawMaterials->kode_bahan_baku }}"
+                                                                                            data-no-bahan-baku="{{ $allRawMaterials->no_kode_bahan_baku }}"
+                                                                                            data-nama-bahan-baku="{{ $allRawMaterials->nama_bahan_baku }}"
+                                                                                            >
+                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                            <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allRawMaterials->id }}">
+                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                            </div>
+                                                                        </li>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
+                                                        @endif
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -299,7 +292,6 @@
                                         {{-- </div> --}}
                                         <!-- nk-block -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -309,7 +301,6 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
@@ -370,6 +361,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" tabindex="-1" id="modalEdit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -418,6 +410,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" tabindex="-1" id="modalDelete">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -443,8 +436,6 @@
 @endsection
 
 @section('script')
-    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function() {
@@ -464,16 +455,13 @@
             $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
-
                 var id = $(this).data('id');
                 var no_bahan_baku = $(this).data('no-bahan-baku');
                 var nama_bahan_baku = $(this).data('nama-bahan-baku');
                 var kode_bahan_baku = $(this).data('kode-bahan-baku');
-
                 $('#no_bahan_baku_update').val(no_bahan_baku);
                 $('#nama_bahan_baku_update').val(nama_bahan_baku);
                 $('#kode_bahan_baku_update').val(kode_bahan_baku);
-
                 var url = '{{ route('update-bahan-baku', ':id') }}';
                 url = url.replace(':id', id);
                 $('#formEdit').attr('action',url);
@@ -486,7 +474,6 @@
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-bahan-baku', ':id') }}';
                 url = url.replace(':id', id);
-                /* $('#formDelete').attr('action',url); */
                 $('.delete-button').on('click', function() {
                     location.href = url;
                 });

@@ -52,14 +52,11 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        /* Get User Remember or Not */
         $remember = $request->has('remember') ? true : false;
         $credentials = $request->validate([
             'email' => 'required',
             'password' => 'required'
         ]);
-
-        /* Get Data From DB*/
         $active = User::where('email',$credentials['email'])->pluck('status')->first();
         $email = User::where('email',$credentials['email'])->pluck('email')->first();
         $password = User::where('email',$credentials['email'])->pluck('password')->first();

@@ -56,11 +56,10 @@
                                 </div>{{-- .nk-notification --}}
                             </div>{{-- .nk-dropdown-body --}}
                             <div class="dropdown-foot center">
-                                <a href="#">View All</a>
+                                <a href="{{ route('account-activity') }}">View All</a>
                             </div>
                         </div>
                     </li>
-
                     <li class="dropdown user-dropdown">
                         <a href="#" class="dropdown-toggle mr-n1" data-toggle="dropdown">
                             <div class="user-toggle">

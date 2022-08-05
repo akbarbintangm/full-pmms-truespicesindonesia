@@ -21,7 +21,6 @@ class LabelController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalLabel = DB::table('labels')->count();
         $allLabels = DB::table('labels')
                     ->join('users as users1','users1.id','labels.created_by')
@@ -57,7 +56,6 @@ class LabelController extends Controller
 
     public function create(Request $request)
     {
-        /* Validate */
         $validated = $request->validate([
             'berat_estimasi' => 'required|max:255',
             'no_po' => 'required|max:255',
@@ -69,16 +67,10 @@ class LabelController extends Controller
             'bahan_baku' => 'This Field is Required',
             'supplier' => 'This Field is Required',
         ]);
-
-        /* Converting to Text */
         $label = 'X' . '.' . $validated['bahan_baku'] . '.' . $validated['supplier'] . '.' . $validated['no_po'];
         $label_barcode = 'X' . $validated['bahan_baku'] . $validated['supplier'] . $validated['no_po'];
-
-        /* Fetch data Supplier & Raw Material from code select */
         $raw_material = DB::table('raw_materials')->where('kode_bahan_baku', $validated['bahan_baku'])->pluck('id')->first();
         $supplier = DB::table('suppliers')->where('kode_supplier', $validated['supplier'])->pluck('id')->first();
-
-        // Insert to DB
         DB::table('labels')
             ->insert([
                 'label' => $label,
@@ -92,30 +84,10 @@ class LabelController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-
-        /* Fetch Row */
         $labels = DB::table('labels')->where('label', $label)->pluck('id')->first();
         $no_bagian = 1;
         $label_detail = $label . '/' . $no_bagian;
         $label_detail_barcode = $label_barcode . $no_bagian;
-
-        // Insert to DB
-        /* DB::table('label_details')
-            ->insert([
-                'id_label' => $labels,
-                'no_bagian' => $no_bagian,
-                'berat_bruto' => 0,
-                'berat_sak' => 0,
-                'berat_netto' => 0,
-                'label_detail' => $label_detail,
-                'label_detail_barcode' => $label_detail_barcode,
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
-            ]); */
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Success Register Account',
@@ -125,13 +97,11 @@ class LabelController extends Controller
             'updated_by'=>$newData,
             'updated_at'=>Carbon::now()
         ]); */
-
         return redirect()->route('label-print')->with('success', 'Tambah Label berhasil.');
     }
 
     public function update(Request $request, $id)
     {
-        /* Validate */
         $validated = $request->validate([
             'berat_estimasi' => 'required',
             'no_po' => 'required',
@@ -143,16 +113,10 @@ class LabelController extends Controller
             'bahan_baku' => 'This Field is Required',
             'supplier' => 'This Field is Required',
         ]);
-
-        /* Converting to Text */
         $label = 'X' . '.' . $validated['bahan_baku'] . '.' . $validated['supplier'] . '.' . $validated['no_po'];
         $label_barcode = 'X' . $validated['bahan_baku'] . $validated['supplier'] . $validated['no_po'];
-
-        /* Fetch data Supplier & Raw Material from code select */
         $raw_material = DB::table('raw_materials')->where('kode_bahan_baku', $validated['bahan_baku'])->pluck('id')->first();
         $supplier = DB::table('suppliers')->where('kode_supplier', $validated['supplier'])->pluck('id')->first();
-
-        // Insert to DB
         DB::table('labels')
             ->where('id', $id)
             ->update(array(
@@ -167,7 +131,6 @@ class LabelController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ));
-
         $noLabel = DB::table('label_details')->select('no_bagian')->where('id_label', $id)->get();
         foreach($noLabel as $key => $newNoLabel) {
             if($noLabel) {
@@ -185,8 +148,6 @@ class LabelController extends Controller
             }
             else {}
         }
-
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Success Register Account',
@@ -202,7 +163,6 @@ class LabelController extends Controller
 
     public function destroy($id)
     {
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>'Admin has changed the Products Information',
@@ -211,24 +171,19 @@ class LabelController extends Controller
             'created_at'=>Carbon::now(),
             'updated_by'=>Auth::supplier()->id,
             'updated_at'=>Carbon::now()
-        ]); */
-
-        /* Delete Row from DB */
+        ]);
         /* DB::table('histories')
         ->where('histories.created_by', Auth::supplier()->id)
         ->where('histories.updated_by', Auth::supplier()->id)
         ->delete(); */
 
-        /* Delete Row from DB */
         DB::table('labels')
             ->where('labels.id', $id)
             ->delete();
-
         DB::table('label_details')
             ->where('label_details.id_label', $id)
             ->delete();
 
-        /* Insert to History */
         /* DB::table('histories')
         ->insert([
             'name_history'=>$newOldEmailProfile.' Deleted Account',
@@ -248,7 +203,6 @@ class LabelController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-
         $countTotalSackWeight = DB::table('label_details')
                                 ->join('labels', 'labels.id', 'label_details.id_label')
                                 ->select('label_details.berat_sak','labels.id')
@@ -291,7 +245,6 @@ class LabelController extends Controller
                 'labels.*')
             ->where('label_details.id_label', $id)
             ->get();
-
         return view('label/detail-label-print', compact(
             'firstName',
             'lastName',
@@ -311,19 +264,14 @@ class LabelController extends Controller
     public function save_print_label(Request $request, $id, $sid)
     {
         if($request->ajax()) {
-            /* Fetch Row Labels */
             $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
             $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
             $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
-
-            /* Fetch Row Label Detail */
             $labels_details_data = DB::table('label_details')->where('id_label',$id)->where('no_bagian',$sid)->first();
 
             if(!$labels_details_data) {
                 $label_detail = $labels.'/'.$sid;
                 $label_detail_barcode = $labels_barcodes.$sid;
-
-                // Insert to DB for new data labels detail
                 $label_detail_save = DB::table('label_details')
                 ->insert([
                     'id_label'=>$id,
@@ -338,12 +286,9 @@ class LabelController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
-
-                /* return Response::json(); */
                 return Response()->json($label_detail_save);
             }
             else {
-                /* Update data */
                 $label_detail_update = DB::table('label_details')
                 ->where('id_label',$id)
                 ->where('no_bagian',$sid)
@@ -354,8 +299,6 @@ class LabelController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
-
-                /* return Response::json(); */
                 return Response()->json($label_detail_update);
             }
         }
@@ -363,24 +306,18 @@ class LabelController extends Controller
 
     public function delete_detail(Request $request, $id, $sid)
     {
-        /* Delete Data */
         DB::table('label_details')
         ->where('label_details.id_label', $id)
         ->where('label_details.no_bagian', $sid)
         ->delete();
-
-        /* return Response::json(); */
         return Response()->json();
     }
 
     public function delete_all_detail(Request $request, $id)
     {
-        /* Delete Data */
         DB::table('label_details')
         ->where('label_details.id_label', $id)
         ->delete();
-
-        /* return Response::json(); */
         return Response()->json();
     }
 
@@ -393,7 +330,6 @@ class LabelController extends Controller
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $sid)
             ->first();
-
         return view('label/print-label', compact(
                 'printDetailLabel'
             ))/* ->with('success', 'Label berhasil di Print.') */;

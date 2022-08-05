@@ -240,81 +240,76 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @foreach ($allMenuAccess as $allMenuAccess)
-                                                        <tr>
-                                                            <td>{{ $allMenuAccess->id }}</td>
-                                                            <td>
-                                                                {{ $allMenuAccess->role }}
-                                                            </td>
-                                                            <td>
-                                                                <div class="card card-bordered">
-                                                                    <ul class="link-list-opt">
-                                                                        @php
-                                                                            $explodedListMenu = explode(',',$allMenuAccess->list_menu);
-                                                                            /* $fistExplodedListMenu = $explodedListMenu[0];
-                                                                            $secondExplodedListMenu = $explodedListMenu[1];
-                                                                            $thirdExplodedListMenu = $explodedListMenu[2]; */
-                                                                        @endphp
-                                                                        @if ($explodedListMenu[0])
-                                                                            <li><a><em class="icon ni ni-setting"></em><span>Kedatangan Bahan Baku</span></a></li>
-                                                                        @elseif ($explodedListMenu[1])
-                                                                            <li><a><em class="icon ni ni-notify"></em><span>Transfer Produksi</span></a></li>
-                                                                        @elseif ($explodedListMenu[2])
-                                                                            <li><a><em class="icon ni ni-activity-alt"></em><span>Cracking</span></a></li>
-                                                                        @else
-                                                                        @endif
-                                                                    </ul>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                {{ $allMenuAccess->created_by }} <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d M Y - H:i:s', strtotime($allMenuAccess->created_at)) }} WIB</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
-                                                                                    data-id="{{ $allMenuAccess->id }}"
-                                                                                    data-role="{{ $allMenuAccess->role }}"
-                                                                                    data-list-menu="{{ $allMenuAccess->list_menu }}"
-                                                                                    data-status="{{ $allMenuAccess->status }}"
-                                                                                    >
-                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a data-toggle="modal" data-target="#modalDelete" class="delete-data justify" style="cursor:pointer;"
-                                                                                    data-id="{{ $allMenuAccess->id }}">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
+                                                        @if (empty($allMenuAccess))
+                                                        {{-- Empty State --}}
+                                                        @else
+                                                            @foreach ($allMenuAccess as $allMenuAccess)
+                                                                <tr>
+                                                                    <td>{{ $allMenuAccess->id }}</td>
+                                                                    <td>
+                                                                        {{ $allMenuAccess->role }}
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="card card-bordered">
+                                                                            <ul class="link-list-opt">
+                                                                                @php
+                                                                                    $explodedListMenu = explode(',',$allMenuAccess->list_menu);
+                                                                                @endphp
+                                                                                @foreach ($explodedListMenu as $explodedListMenus)
+                                                                                    <li><a>
+                                                                                        @if ($explodedListMenus == 'Kedatangan Bahan Baku')
+                                                                                            <em class="icon ni ni-setting"></em>
+                                                                                        @elseif ($explodedListMenus == 'Transfer Produksi')
+                                                                                            <em class="icon ni ni-notify"></em>
+                                                                                        @elseif ($explodedListMenus == 'Cracking')
+                                                                                            <em class="icon ni ni-activity-alt"></em>
+                                                                                        @endif
+                                                                                        <span>{{ $explodedListMenus }}</span>
+                                                                                    </a></li>
+                                                                                @endforeach
                                                                             </ul>
                                                                         </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
-                                                        @endforeach
-                                                        {{-- <tr>
-                                                            <td>X.CLFRD0002</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>X.CLFRD0003</td>
-                                                            <td>{{ date('l, d F Y - g:i A') }}</td>
-                                                            <td><a href="" class="btn btn-primary">Detail</a></td>
-                                                        </tr> --}}
+                                                                    </td>
+                                                                    <td>
+                                                                        {{ $allMenuAccess->created_by }} <br>
+                                                                        <em
+                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                            class="d-none d-md-inline">{{ date('l, d M Y - H:i:s', strtotime($allMenuAccess->created_at)) }} WIB</span>
+                                                                    </td>
+                                                                    <td>
+                                                                        <li>
+                                                                            <div class="drodown">
+                                                                                <a href="#"
+                                                                                    class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                    data-toggle="dropdown"><em
+                                                                                        class="icon ni ni-menu-alt-r"></em></a>
+                                                                                <div class="dropdown-menu dropdown-menu-right">
+                                                                                    <ul class="link-list-opt no-bdr">
+                                                                                        <li>
+                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
+                                                                                            data-id="{{ $allMenuAccess->id }}"
+                                                                                            data-role="{{ $allMenuAccess->role }}"
+                                                                                            data-list-menu="{{ $allMenuAccess->list_menu }}"
+                                                                                            data-status="{{ $allMenuAccess->status }}"
+                                                                                            >
+                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                        <li>
+                                                                                            <a data-toggle="modal" data-target="#modalDelete" class="delete-data justify" style="cursor:pointer;"
+                                                                                            data-id="{{ $allMenuAccess->id }}">
+                                                                                                <span><em
+                                                                                                        class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    </ul>
+                                                                                </div>
+                                                                            </div>
+                                                                        </li>
+                                                                    </td>
+                                                                </tr>
+                                                            @endforeach
+                                                        @endif
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -380,6 +375,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" tabindex="-1" id="modalEdit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -423,6 +419,7 @@
             </div>
         </div>
     </div>
+
     <div class="modal fade" tabindex="-1" id="modalDelete">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -448,8 +445,6 @@
 @endsection
 
 @section('script')
-    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script>
         $(document).ready(function () {
@@ -478,15 +473,12 @@
             $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
-
                 var id = $(this).data('id');
                 var role = $(this).data('role');
                 var list_menu = $(this).data('list-menu');
-
                 $('#infoPO').val(id);
                 $('#role_update').val(role);
                 $('#list_menu_update').val(list_menu);
-
                 var url = '{{ route('update-menu-access', ':id') }}';
                 url = url.replace(':id', id);
                 $('#formEdit').attr('action',url);
@@ -499,7 +491,6 @@
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-menu-access', ':id') }}';
                 url = url.replace(':id', id);
-                /* $('#formDelete').attr('action',url); */
                 $('.delete-button').on('click', function() {
                     location.href = url;
                 });

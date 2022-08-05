@@ -123,7 +123,6 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-
                                                 </ul>
                                             </div>
                                         </div>
@@ -161,10 +160,6 @@
                                                                         @endif
                                                                     </b> Bag
                                                                 </h5>
-                                                                {{-- <p class="card-text">Total Berat Estimasi : {{ $dataLabel->berat_estimasi }} Kg
-                                                                </p>
-                                                                <p class="card-text">Total Berat Aktual : 0 Kg
-                                                                </p> --}}
                                                             </div>
                                                             <div class="col-xxl-4 my-3">
                                                                 <div class="row g-4">
@@ -489,7 +484,6 @@
             </div>
         </div>
     </div> --}}
-
     {{-- <div class="modal fade" tabindex="-1" id="add-photo">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -519,7 +513,6 @@
             </div>
         </div>
     </div> --}}
-
     {{-- <div class="modal fade" tabindex="-1" id="live-camera">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
@@ -556,7 +549,6 @@
             </div>
         </div>
     </div> --}}
-
     {{-- <div class="modal fade" tabindex="-1" id="modal-view">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
@@ -603,15 +595,7 @@
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
             $('.print-all-row').hide().attr('title','Anda harus pilih beberapa label terlebih dahulu');
             /* $('.save-all-row').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu'); */
-            /* $(".sak-select").addClass('is-invalid'); */
             /* $('.reset-all-row').attr('disabled','disabled'); */
-            /* if (i = 0 || i < 0) {
-                $('.print-all-row').hide();
-                $('.save-all-row').hide();
-            } else {
-                $('.print-all-row').show();
-                $('.save-all-row').show();
-            } */
             /* $('.form-control').each(function(e){
                 let inputStart, inputStop;
                 $('.form-control')[0].onpaste = e => e.preventDefault();
@@ -724,14 +708,7 @@
                         async: false,
                         success: function(response) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
-                            /* $('#berat-bruto-' + idx).attr('readonly', 'readonly');
-                            if (i = 0 || i < 0) {
-                                $('.print-all-row').hide();
-                                $('.save-all-row').hide();
-                            } else {
-                                $('.print-all-row').show();
-                                $('.save-all-row').show();
-                            } */
+                            /* $('#berat-bruto-' + idx).attr('readonly', 'readonly'); */
                         },
                         error: function(xhr, status, error) {}
                     });
@@ -754,14 +731,6 @@
                 }
             });
             $('.add-first-row').on('click', function() {
-                /* if(i = 0 || i < 0) {
-                    $('.print-all-row').hide();
-                    $('.save-all-row').hide();
-                }
-                else {
-                    $('.print-all-row').show();
-                    $('.save-all-row').show();
-                } */
                 var id = $('.table-body tr:last').data('id');
                 var idp = id + 1;
                 if ((!id) || (id == null) || (id = 0)) {
@@ -873,15 +842,7 @@
                     },
                     dataType: 'json',
                     async: false,
-                    success: function(data) {
-                        /* if (i = 0 || i < 0) {
-                            $('.print-all-row').hide();
-                            $('.save-all-row').hide();
-                        } else {
-                            $('.print-all-row').show();
-                            $('.save-all-row').show();
-                        } */
-                    },
+                    success: function(data) {},
                     error: function(xhr, status, error) {}
                 });
                 $('.total-sack').html(total_sack);
@@ -898,14 +859,6 @@
                 }
                 $('.add-first-row').removeAttr('disabled', 'disabled');
                 $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
-                /* if(i = 0 || i < 0) {
-                    $('.print-all-row').hide();
-                    $('.save-all-row').hide();
-                }
-                else {
-                    $('.print-all-row').show();
-                    $('.save-all-row').show();
-                } */
                 return false;
             });
             $('.reset-all-row').on('click', function() {
@@ -948,16 +901,7 @@
                                     },
                                     dataType: 'json',
                                     async: false,
-                                    success: function(data) {
-                                        /* if(i = 0 || i < 0) {
-                                            $('.print-all-row').hide();
-                                            $('.save-all-row').hide();
-                                        }
-                                        else {
-                                            $('.print-all-row').show();
-                                            $('.save-all-row').show();
-                                        } */
-                                    },
+                                    success: function(data) {},
                                     error: function(xhr, status, error) {}
                                 });
                                 $('.table-body tr').remove();
@@ -987,37 +931,12 @@
                 centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                    /* if(i = 0 || i < 0) {
-                        $('.print-all-row').hide();
-                        $('.save-all-row').hide();
-                    }
-                    else {
-                        $('.print-all-row').show();
-                        $('.save-all-row').show();
-                    } */
                     $('.add-first-row').attr('disabled', 'disabled');
-                    $('.save-all-row').attr('disabled', 'disabled').attr('title',
-                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
                 } else {
                     $('.add-first-row').removeAttr('disabled', 'disabled');
-                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
-                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
-                    /* if(i = 0 || i < 0) {
-                        $('.print-all-row').hide();
-                        $('.save-all-row').hide();
-                    }
-                    else {
-                        $('.print-all-row').show();
-                        $('.save-all-row').show();
-                    } */
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
-                /* if (i = 0 || i < 0) {
-                    $('.print-all-row').hide();
-                    $('.save-all-row').hide();
-                } else {
-                    $('.print-all-row').show();
-                    $('.save-all-row').show();
-                } */
             });
             /* $('.print-all-row') */$(document).on('click', '.print-all-row', function() {
                 /* var idx = $('.checker').data('idx');
