@@ -17,8 +17,59 @@ use Response;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->ajax()) {
+            $dataUsers = DB::table('users')
+                    ->join('users as users1','users1.id','users.created_by')
+                    ->select(
+                        'users.id',
+                        'users.name',
+                        'users.phone',
+                        'users.email',
+                        'users.role',
+                        'users.status',
+                        'users.staff_code',
+                        'users.status_sdm',
+                        'users.created_at',
+                        'users1.name as created_by'
+                    );
+            return Datatables::of($dataUsers)
+                    ->addIndexColumn()
+                    ->addColumn('profil', function($row){
+                        $dataUsers['name'] = $row->name;
+                        $dataUsers['phone'] = $row->phone;
+                        $dataUsers['email'] = $row->email;
+                        return view('components.master.user.profile', $dataUsers);
+                    })
+                    ->addColumn('role', function($row){
+                        $dataUsers['role'] = $row->role;
+                        return view('components.master.user.role', $dataUsers);
+                    })
+                    ->addColumn('status', function($row){
+                        $dataUsers['status'] = $row->status;
+                        return view('components.master.user.status', $dataUsers);
+                    })
+                    ->addColumn('keterangan', function($row){
+                        $dataUsers['created_by'] = $row->created_by;
+                        $dataUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.date', $dataUsers);
+                    })
+                    ->addColumn('action', function($row){
+                        $dataUsers['id'] = $row->id;
+                        $dataUsers['name'] = $row->name;
+                        $dataUsers['phone'] = $row->phone;
+                        $dataUsers['email'] = $row->email;
+                        $dataUsers['role'] = $row->role;
+                        $dataUsers['status'] = $row->status;
+                        $dataUsers['staff_code'] = $row->staff_code;
+                        $dataUsers['status_sdm'] = $row->status_sdm;
+                        return view('components.master.user.button-action', $dataUsers);
+                    })
+                    ->rawColumns(['profil','role','status','keterangan','action'])
+                    ->escapeColumns([])
+                    ->make();
+        }
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];

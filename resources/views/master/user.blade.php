@@ -81,6 +81,8 @@
 @endsection
 
 @section('meta-link')
+    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
@@ -223,120 +225,27 @@
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
-                                            <div class="card-inner">
-                                                <table class="datatable-init table">
+                                            <div class="card-inner table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. User</th>
-                                                            <th>Profil User</th>
-                                                            <th>Role</th>
-                                                            <th>Status</th>
-                                                            <th>Keterangan</th>
-                                                            <th>Aksi</th>
+                                                            <th data-column="id">No. User</th>
+                                                            <th data-column="profile">Profil</th>
+                                                            <th data-column="role">Role</th>
+                                                            <th data-column="status">Status</th>
+                                                            <th data-column="created_by">Keterangan</th>
+                                                            <th data-column="action">Aksi</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @if (empty($allUsers))
-                                                        {{-- Empty State --}}
+                                                        {{-- @if (empty($allUsers))
+                                                        Empty State
                                                         @else
                                                             @foreach ($allUsers as $allUsers)
                                                                 <tr>
-                                                                    <td>{{ $allUsers->id }}</td>
-                                                                    <td>
-                                                                        <h5>{{ $allUsers->name }}</h5>
-                                                                        <span> <em
-                                                                                class="icon ni ni-call-fill mr-1"></em>{{ $allUsers->phone }}</span>
-                                                                        &mdash; <span><em
-                                                                                class="icon ni ni-emails-fill mr-1"></em>{{ $allUsers->email }}</span>
-                                                                    </td>
-                                                                    <td><span
-                                                                            class="badge badge-circle badge-dark">{{ $allUsers->role }}</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <span
-                                                                            class="badge badge-circle {{ $allUsers->status == "Nonaktif" ? "badge-secondary" : "badge-success text-dark" }}">{{ $allUsers->status == "Nonaktif" ? "Not Verified" : "Verified" }}
-                                                                        </span>
-                                                                    </td>
-                                                                    <td>
-                                                                        {{ $allUsers->created_by }} <br>
-                                                                        <em
-                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allUsers->created_at)) }} WIB</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                    data-toggle="dropdown"><em
-                                                                                        class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        @if($allUsers->email == Auth::user()->email)
-                                                                                        <li>
-                                                                                            <a style="cursor: pointer;"
-                                                                                                class="justify">
-                                                                                                <span><em class="icon ni ni-server-fill mt-1 mr-2"></em>Nothing action for you!</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        @else
-                                                                                            @if($allUsers->status == "Nonaktif")
-                                                                                                <li>
-                                                                                                    <a onClick="window.location.href='{{ route('konfirmasi-user', ['id' => $allUsers->id]) }}';"
-                                                                                                        style="cursor: pointer;"
-                                                                                                        class="justify">
-                                                                                                        <span><em
-                                                                                                                class="icon ni ni-check mr-2"></em>Konfirmasi</span>
-                                                                                                    </a>
-                                                                                                </li>
-                                                                                            @elseif($allUsers->status == "Aktif")
-                                                                                                <li>
-                                                                                                    <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
-                                                                                                        style="cursor: pointer;"
-                                                                                                        class="justify">
-                                                                                                        <span><em
-                                                                                                                class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
-                                                                                                    </a>
-                                                                                                </li>
-                                                                                            @else
-                                                                                                <li>
-                                                                                                    <a onClick="window.location.href='{{ route('batal-konfirmasi-user', ['id' => $allUsers->id]) }}';"
-                                                                                                        style="cursor: pointer;"
-                                                                                                        class="justify">
-                                                                                                        <span><em
-                                                                                                                class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
-                                                                                                    </a>
-                                                                                            </li>
-                                                                                            @endif
-                                                                                            <li>
-                                                                                                <a data-toggle="modal" data-target="#modalEdit" class="justify edit-data" style="cursor:pointer;"
-                                                                                                data-id="{{ $allUsers->id }}"
-                                                                                                data-name="{{ $allUsers->name }}"
-                                                                                                data-phone="{{ $allUsers->phone }}"
-                                                                                                data-staff-code="{{ $allUsers->staff_code }}"
-                                                                                                data-status-sdm="{{ $allUsers->status_sdm }}"
-                                                                                                data-status="{{ $allUsers->status }}"
-                                                                                                data-role="{{ $allUsers->role }}"
-                                                                                                data-email="{{ $allUsers->email }}"
-                                                                                                >
-                                                                                                    <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                            <li>
-                                                                                                <a data-toggle="modal" data-target="#modalDelete" data-id="{{ $allUsers->id }}"
-                                                                                                    style="cursor: pointer;"
-                                                                                                    class="justify delete-data">
-                                                                                                    <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        @endif
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </td>
                                                                 </tr>
                                                             @endforeach
-                                                        @endif
+                                                        @endif --}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -523,7 +432,10 @@
 @endsection
 
 @section('script')
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
             $.ajaxSetup({
@@ -532,9 +444,25 @@
                 }
             });
         });
-    </script>
-    <script type="text/javascript">
         $(document).ready(function() {
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('user') }}",
+                columns: [
+                {data: 'id', name: 'users.id', orderable:true, searchable:false},
+                {data: 'profil', name: 'users.name', orderable:true, searchable:true},
+                {data: 'role', name: 'users.role', orderable:true, searchable:true},
+                {data: 'status', name: 'users.status', orderable:true, searchable:true},
+                {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                {data: 'action', name: 'action', orderable:false, searchable:false}
+                ]
+            })/* .on('draw', function(){
+            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+            $('input[name="main_checkbox"]').prop('checked', false);
+            $('button#deleteAllBtn').addClass('d-none');
+            }) */;
             $('#role_user').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -544,10 +472,6 @@
             $('#inPO').keyup(function() {
                 // $('#valPO').html($('#inPO').val());
             });
-        });
-    </script>
-    <script type="text/javascript">
-        $(document).ready(function() {
             $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
