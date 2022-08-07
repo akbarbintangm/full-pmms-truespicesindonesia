@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use DataTables;
 use Response;
 
@@ -105,46 +108,25 @@ class UserController extends Controller
         if($request->ajax()) {
             $password = Hash::make('truespices');
             $status = 'Nonaktif';
-            $userCheck = DB::table('users')->where('email',$request['email_user'])->first();
+            $newEmail = Str::lower($request['email_user']);
+            $newName = Str::title($request['name_user']);
+            $userCheck = DB::table('users')->where('email',$newEmail)->first();
             if (!$userCheck) {
                 DB::table('users')
                     ->insert([
-                        'name' => $request['name_user'],
+                        'name' => $newName,
                         'phone' => $request['phone_user'],
                         'staff_code' => null,
                         'status_sdm' => null,
                         'status' => $status,
                         'role' => $request['role_user'],
-                        'email' => $request['email_user'],
+                        'email' => $newEmail,
                         'password' => $password,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                /* $data = [DB::table('users')->where('email', $validated['email'])->pluck('id')];
-                $newData = str_replace(array('[', '"', ']'), '', $data[0]);
-                $lowerString = strtolower($validated['name']);
-                $newNameString = str_replace([' '], '_', $lowerString);
-                $uploadedProfile = $newNameString . '.png';
-                if (file_exists(public_path('lib/images/profile/' . $validated['email']))) {
-                    Storage::delete('lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
-                    Storage::deleteDirectory('lib/images/profile/' . $validated['email']);
-                    Storage::makeDirectory('lib/images/profile/' . $validated['email']);
-                    Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
-                } else {
-                    Storage::makeDirectory('lib/images/profile/' . $validated['email']);
-                    Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
-                } */
-                /* DB::table('users')
-                    ->where('email', $validated['email'])
-                    ->update(array(
-                        'profile' => $uploadedProfile,
-                        'created_by' => $newData,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => $newData,
-                        'updated_at' => Carbon::now()
-                    )); */
                 /* DB::table('histories')
                 ->insert([
                     'name_history'=>'Success Register Account',
@@ -161,37 +143,63 @@ class UserController extends Controller
         }
     }
 
-    public function confirm($id)
+    public function confirm(Request $request, $id)
     {
-        DB::table('users')
-            ->where('id', $id)
-            ->update(array(
-                'status' => 'Aktif',
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
-            ));
-        return redirect()->route('user')->with('success', 'Data berhasil dikonfirmasi.');
+        if($request->ajax()) {
+            $confirmData = DB::table('users')
+                ->where('id', $id)
+                ->update(array(
+                    'status' => 'Aktif',
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            /* DB::table('histories')
+                ->insert([
+                    'name_history'=>'Success Register Account',
+                    'content_history'=>'Not Verified',
+                    'created_by'=>$newData,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$newData,
+                    'updated_at'=>Carbon::now()
+                ]); */
+            if($confirmData) {
+                return json_encode(['code'=>1,'message'=>'Data berhasil dikonfirmasi']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data gagal dikonfirmasi, mohon coba lagi.']);
+            }
+        }
     }
 
-    public function unconfirm($id)
+    public function unconfirm(Request $request, $id)
     {
-        DB::table('users')
-            ->where('id', $id)
-            ->update(array(
-                'status' => 'Nonaktif',
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
-            ));
-        return redirect()->route('user')->with('success', 'Data berhasil dibatal konfirmasi.');
+        if($request->ajax()) {
+            $confirmData = DB::table('users')
+                ->where('id', $id)
+                ->update(array(
+                    'status' => 'Nonaktif',
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            /* DB::table('histories')
+                ->insert([
+                    'name_history'=>'Success Register Account',
+                    'content_history'=>'Not Verified',
+                    'created_by'=>$newData,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$newData,
+                    'updated_at'=>Carbon::now()
+                ]); */
+            if($confirmData) {
+                return json_encode(['code'=>1,'message'=>'Data berhasil dibatal konfirmasi']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data gagal dikonfirmasi, mohon coba lagi.']);
+            }
+        }
     }
 
-    public function update($id, Request $request)
+    public function update(Request $request)
     {
-        $validated = $request->validate([
+        /* $validated = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|email',
             'role' => 'required|max:255',
@@ -201,72 +209,63 @@ class UserController extends Controller
             'email' => 'The Field is required',
             'role' => 'The Field is required',
             'phone' => 'The Field is required',
-        ]);
-        $data = [DB::table('users')->where('id', $id)->pluck('id')];
-        $newData = str_replace(array('[', '"', ']'), '', $data[0]);
-        DB::table('users')
-            ->where('id', $id)
-            ->update(array(
-                'name' => $validated['name'],
-                'phone' => $validated['phone'],
-                /* 'staff_code'=>null,
-                'status_sdm'=>null,
-                'status'=>$status, */
-                'role' => $validated['role'],
-                'email' => $validated['email'],
-                /* 'password'=>$password, */
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
-            ));
-        return redirect()->route('user')->with('success', 'Data User berhasil diedit.');
+        ]); */
+        if($request->ajax()) {
+            $newEmail = Str::lower($request['email_user']);
+            $newName = Str::title($request['name_user']);
+            $updateData = DB::table('users')
+                ->orWhere('users.id', $request['id'])
+                ->update(array(
+                    'name' => $request['name_user'],
+                    'phone' => $request['phone_user'],
+                    /* 'staff_code'=>null,
+                    'status_sdm'=>null,
+                    'status'=>$status, */
+                    'role' => $request['role_user'],
+                    'email' => $request['email_user'],
+                    /* 'password'=>$password, */
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            /* DB::table('histories')
+                ->insert([
+                    'name_history'=>'Success Register Account',
+                    'content_history'=>'Not Verified',
+                    'created_by'=>$newData,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$newData,
+                    'updated_at'=>Carbon::now()
+                ]); */
+            if($updateData) {
+                return json_encode(['code'=>1,'message'=>'Edit User berhasil. <br> Email: '.$request['email_user']]);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Email '.$request['email_user'].' tidak bisa diupdate, mohon coba lagi.']);
+            }
+        }
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>$newOldEmailProfile.' Deleted Photo',
-            'content_history'=>$newOldPhotoProfile,
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]); */
-        /* DB::table('products')
-        ->where('created_by',Auth::user()->id)
-        ->update(array(
-            'created_by' => Auth::user()->id,
-            'updated_at' => Carbon::now(),
-            'updated_by' => Auth::user()->id
-        )); */
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>'Admin has changed the Products Information',
-            'content_history'=>'All product created by '.$newOldEmailProfile,
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]); */
-        /* DB::table('histories')
-        ->where('histories.created_by', Auth::user()->id)
-        ->where('histories.updated_by', Auth::user()->id)
-        ->delete(); */
-        DB::table('users')
-            ->where('users.id', $id)
-            ->delete();
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>$newOldEmailProfile.' Deleted Account',
-            'content_history'=>'History and Files has been deleted.',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]); */
-        return back()->with(['success' => 'Data User berhasil dihapus.']);
+        if($request->ajax()) {
+            $deleteData = DB::table('users')
+                ->where('users.id', $id)
+                ->orWhere('users.id', $request['id'])
+                ->delete();
+            /* DB::table('histories')
+                ->insert([
+                    'name_history'=>'Success Register Account',
+                    'content_history'=>'Not Verified',
+                    'created_by'=>$newData,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$newData,
+                    'updated_at'=>Carbon::now()
+                ]); */
+            if($deleteData) {
+                return json_encode(['code'=>1,'message'=>'Hapus user berhasil.']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data user gagal dihapus.']);
+            }
+        }
     }
 
     public function view_profile()
@@ -298,6 +297,15 @@ class UserController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ));
+        /* DB::table('histories')
+            ->insert([
+                'name_history'=>'Success Register Account',
+                'content_history'=>'Not Verified',
+                'created_by'=>$newData,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>$newData,
+                'updated_at'=>Carbon::now()
+            ]); */
         return back()->with('success', 'Data Anda berhasil diupdate.');
     }
 
@@ -329,6 +337,15 @@ class UserController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
+                /* DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Success Register Account',
+                        'content_history'=>'Not Verified',
+                        'created_by'=>$newData,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>$newData,
+                        'updated_at'=>Carbon::now()
+                    ]); */
                 $data_return .= 'CONNECTION OK';
                 $data = array(
                     'alert_data'  => $output,

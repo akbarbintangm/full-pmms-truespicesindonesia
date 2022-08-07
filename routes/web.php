@@ -91,7 +91,7 @@ Route::middleware(['auth'])->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
         Route::get('/user/add', 'create')->name('tambah-user');
-        Route::get('/user/update/{id}', 'update')->name('update-user');
+        Route::get('/user/update', 'update')->name('update-user');
         Route::get('/user/destroy/{id}', 'destroy')->name('hapus-user');
         /* Confirmations */
         Route::get('/user/konfirmasi/{id}', 'confirm')->name('konfirmasi-user');

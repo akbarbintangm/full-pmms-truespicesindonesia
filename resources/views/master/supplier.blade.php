@@ -81,6 +81,8 @@
 @endsection
 
 @section('meta-link')
+    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
@@ -426,18 +428,13 @@
 @endsection
 
 @section('script')
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
         $(document).ready(function () {
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             $('#role_user').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -447,10 +444,6 @@
             $('#inPO').keyup(function() {
                 // $('#valPO').html($('#inPO').val());
             });
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
             $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
@@ -465,10 +458,6 @@
                 url = url.replace(':id', id);
                 $('#formEdit').attr('action',url);
             });
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
             $('.delete-data').on('click', function() {
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-supplier', ':id') }}';

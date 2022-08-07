@@ -83,6 +83,8 @@
 @endsection
 
 @section('meta-link')
+    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
@@ -492,45 +494,51 @@
 @endsection
 
 @section('script')
+	{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
-	<script type="text/javascript">
-		/* $(".form-select").select2(); */
-        /* $('#datepicker').datepicker({
-            minDate: '+1d',
-            todayHighlight: true,
-            autoClose: true
-        }); */
-        $('.edit-data').on('click', function() {
-            $('#formAdd').trigger("reset");
-            $('#formEdit').trigger("reset");
-            var id = $(this).data('id');
-            var tanggal_permintaan = $(this).data('tanggal-permintaan');
-            var label = $(this).data('label');
-            var shift = $(this).data('shift');
-            var jumlah_permintaan = $(this).data('jumlah-permintaan');
-            $('.tanggal_permintaan_disabled').val(tanggal_permintaan);
-            $('.label_disabled').val(label);
-            if(shift = 1) {
-                $('.shift_disabled').val('Shift 1 (08.00 - 16.00 WIB)');
-            }
-            else if(shift = 2) {
-                $('.shift_disabled').val('Shift 2 (15.00 - 20.00 WIB)');
-            }
-            else {
-                $('.shift_disabled').val(shift);
-            }
-            $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
-            var url = '{{ route('update-transfer-produksi', ':id') }}';
-            url = url.replace(':id', id);
-            $('#formEdit').attr('action',url);
-        });
-        $('.delete-data').on('click', function() {
-            var id = $(this).data('id');
-            var url = '{{ route('hapus-transfer-produksi', ':id') }}';
-            url = url.replace(':id', id);
-            $('.delete-button').on('click', function() {
-                location.href = url;
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            /* $(".form-select").select2(); */
+            /* $('#datepicker').datepicker({
+                minDate: '+1d',
+                todayHighlight: true,
+                autoClose: true
+            }); */
+            $('.edit-data').on('click', function() {
+                $('#formAdd').trigger("reset");
+                $('#formEdit').trigger("reset");
+                var id = $(this).data('id');
+                var tanggal_permintaan = $(this).data('tanggal-permintaan');
+                var label = $(this).data('label');
+                var shift = $(this).data('shift');
+                var jumlah_permintaan = $(this).data('jumlah-permintaan');
+                $('.tanggal_permintaan_disabled').val(tanggal_permintaan);
+                $('.label_disabled').val(label);
+                if(shift = 1) {
+                    $('.shift_disabled').val('Shift 1 (08.00 - 16.00 WIB)');
+                }
+                else if(shift = 2) {
+                    $('.shift_disabled').val('Shift 2 (15.00 - 20.00 WIB)');
+                }
+                else {
+                    $('.shift_disabled').val(shift);
+                }
+                $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
+                var url = '{{ route('update-transfer-produksi', ':id') }}';
+                url = url.replace(':id', id);
+                $('#formEdit').attr('action',url);
+            });
+            $('.delete-data').on('click', function() {
+                var id = $(this).data('id');
+                var url = '{{ route('hapus-transfer-produksi', ':id') }}';
+                url = url.replace(':id', id);
+                $('.delete-button').on('click', function() {
+                    location.href = url;
+                });
             });
         });
     </script>

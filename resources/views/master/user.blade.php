@@ -229,7 +229,7 @@
                                                 <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
-                                                            <th data-column="id">No. User</th>
+                                                            <th data-column="id">No. Urut</th>
                                                             <th data-column="profile">Profil</th>
                                                             <th data-column="role">Role</th>
                                                             <th data-column="status">Status</th>
@@ -273,7 +273,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah User</h5>
-                    <button id="button-close-modal" class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="close close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -338,23 +338,23 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalEdit">
+    <div class="modal fade" tabindex="-1" id="modal-edit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Edit User</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. User</label>
                                 <div class="form-control-wrap ">
-                                    <input name="" type="text" class="form-control" required id="inPO" readonly>
+                                    <input type="text" class="form-control" required id="id" readonly>
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -383,7 +383,7 @@
                                 <label class="form-label" for="default-06">Email</label>
                                 <div class="form-control-wrap ">
                                     <input name="email" id="email_user_update" type="email" class="form-control" required
-                                    placeholder="Cth: enricoreky@gmail.com" style="text-transform: capitalize;">
+                                    placeholder="Cth: enricoreky@gmail.com" style="text-transform: lowercase;">
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -396,9 +396,9 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Edit</button>
+                            <button type="submit" class="btn btn-lg btn-primary button-update-user">Edit</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -438,11 +438,8 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         $(document).ready(function () {
-            $.ajaxSetup({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                }
-            });
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
             var count_total_user = parseInt($('.count-total-user').html());
             var table = $('.table').DataTable({
                 autoWidth: true,
@@ -471,9 +468,10 @@
             $('#inPO').keyup(function() {
                 // $('#valPO').html($('#inPO').val());
             });
-            $('.edit-data').on('click', function() {
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 //$('#formAdd').trigger("reset");
-                $('#formEdit').trigger("reset");
+                //$('#formEdit').trigger("reset");
                 var id = $(this).data('id');
                 var name = $(this).data('name');
                 var phone = $(this).data('phone');
@@ -482,21 +480,233 @@
                 var status = $(this).data('status');
                 var role = $(this).data('role');
                 var email = $(this).data('email');
-                $('#inPO').val(id);
+                $('#id').val(id);
                 $('#role_user_update').val(role);
                 $('#name_user_update').val(name);
                 $('#email_user_update').val(email);
                 $('#phone_user_update').val(phone);
-                var url = '{{ route('update-user', ':id') }}';
-                url = url.replace(':id', id);
-                $('#formEdit').attr('action',url);
+                var url = '{{ route('update-user') }}';
+                $(document).on('click', '.button-update-user', function(e) {
+                    e.preventDefault();
+                    var role_update = $('#role_user_update').val();
+                    var name_update = $('#name_user_update').val();
+                    var email_update = $('#email_user_update').val();
+                    var phone_update = $('#phone_user_update').val();
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        enctype: 'multipart/form-data',
+                        _token: token,
+                        data: {
+                            id : id,
+                            role_user: role_update,
+                            name_user: name_update,
+                            email_user: email_update,
+                            phone_user: phone_update
+                        },
+                        async: false,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success:function(data) {
+                            if(data.code == 0) {
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 5000,
+                                    toast: true
+                                });
+                            } else if (data.code == 1) {
+                                $('#role_user_update').val('- Pilih Role -');
+                                $('#name_user_update').val('');
+                                $('#email_user_update').val('');
+                                $('#phone_user_update').val('');
+                                $('.button-close-modal').trigger('click');
+                                $('.table').DataTable().ajax.reload(null, false);
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            }
+                        }
+                    });
+                });
             });
-            $('.delete-data').on('click', function() {
+            $(document).on('click', '.delete-data', function() {
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-user', ':id') }}';
                 url = url.replace(':id', id);
-                $('.delete-button').on('click', function() {
-                    location.href = url;
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus data ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $.each(data.error, function(prefix, val){});
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    $('.count-total-user').html(count_total_user-1);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $(document).on('click', '.confirm-user', function() {
+                var id = $(this).data('id');
+                var url = '{{ route('konfirmasi-user', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin konfirmasi user ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Konfirmasi',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $.each(data.error, function(prefix, val){});
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data batal dikonfirmasi',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $(document).on('click', '.unconfirm-user', function() {
+                var id = $(this).data('id');
+                var url = '{{ route('batal-konfirmasi-user', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin batal konfirmasi user ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Batal Konfirmasi',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $.each(data.error, function(prefix, val){});
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data batal dikonfirmasi',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
                 });
             });
             $('.button-save-user').on('click', function () {
@@ -516,9 +726,7 @@
                     },
                     async: true,
                     dataType: 'json',
-                    beforeSend: function() {
-                        //$(form).find('span.error-text').text('');
-                    },
+                    beforeSend: function() {},
                     success:function(data) {
                         if(data.code == 0) {
                             $.each(data.error, function(prefix, val){});
@@ -535,7 +743,7 @@
                             $('#name_user').val('');
                             $('#email_user').val('');
                             $('#phone_user').val('');
-                            $('#button-close-modal').trigger('click');
+                            $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
                             $('.count-total-user').html(count_total_user+1);
                             Swal.fire({
