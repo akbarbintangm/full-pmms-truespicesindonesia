@@ -91,7 +91,7 @@ class UserController extends Controller
 
     public function create(Request $request)
     {
-        $validated = $request->validate([
+        /* $validated = $request->validate([
             'name' => 'required|max:255',
             'email' => 'required|email|unique:users',
             'role' => 'required|max:255',
@@ -101,61 +101,63 @@ class UserController extends Controller
             'email' => 'The Field is required',
             'role' => 'The Field is required',
             'phone' => 'The Field is required',
-        ]);
-        $password = Hash::make('truespices');
-        $status = 'Nonaktif';
-        $userCheck = User::where('email', $validated['email'])->first();
-        if (!$userCheck) {
-            DB::table('users')
+        ]); */
+        if($request->ajax()) {
+            $password = Hash::make('truespices');
+            $status = 'Nonaktif';
+            $userCheck = DB::table('users')->where('email',$request['email_user'])->first();
+            if (!$userCheck) {
+                DB::table('users')
+                    ->insert([
+                        'name' => $request['name_user'],
+                        'phone' => $request['phone_user'],
+                        'staff_code' => null,
+                        'status_sdm' => null,
+                        'status' => $status,
+                        'role' => $request['role_user'],
+                        'email' => $request['email_user'],
+                        'password' => $password,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                /* $data = [DB::table('users')->where('email', $validated['email'])->pluck('id')];
+                $newData = str_replace(array('[', '"', ']'), '', $data[0]);
+                $lowerString = strtolower($validated['name']);
+                $newNameString = str_replace([' '], '_', $lowerString);
+                $uploadedProfile = $newNameString . '.png';
+                if (file_exists(public_path('lib/images/profile/' . $validated['email']))) {
+                    Storage::delete('lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
+                    Storage::deleteDirectory('lib/images/profile/' . $validated['email']);
+                    Storage::makeDirectory('lib/images/profile/' . $validated['email']);
+                    Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
+                } else {
+                    Storage::makeDirectory('lib/images/profile/' . $validated['email']);
+                    Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
+                } */
+                /* DB::table('users')
+                    ->where('email', $validated['email'])
+                    ->update(array(
+                        'profile' => $uploadedProfile,
+                        'created_by' => $newData,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => $newData,
+                        'updated_at' => Carbon::now()
+                    )); */
+                /* DB::table('histories')
                 ->insert([
-                    'name' => $validated['name'],
-                    'phone' => $validated['phone'],
-                    'staff_code' => null,
-                    'status_sdm' => null,
-                    'status' => $status,
-                    'role' => $validated['role'],
-                    'email' => $validated['email'],
-                    'password' => $password,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
-                ]);
-            /* $data = [DB::table('users')->where('email', $validated['email'])->pluck('id')];
-            $newData = str_replace(array('[', '"', ']'), '', $data[0]);
-            $lowerString = strtolower($validated['name']);
-            $newNameString = str_replace([' '], '_', $lowerString);
-            $uploadedProfile = $newNameString . '.png';
-            if (file_exists(public_path('lib/images/profile/' . $validated['email']))) {
-                Storage::delete('lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
-                Storage::deleteDirectory('lib/images/profile/' . $validated['email']);
-                Storage::makeDirectory('lib/images/profile/' . $validated['email']);
-                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
+                    'name_history'=>'Success Register Account',
+                    'content_history'=>'Not Verified',
+                    'created_by'=>$newData,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$newData,
+                    'updated_at'=>Carbon::now()
+                ]); */
+                return json_encode(['code'=>1,'message'=>'Tambah User berhasil. <br> Email: '.$request['email_user']]);
             } else {
-                Storage::makeDirectory('lib/images/profile/' . $validated['email']);
-                Storage::copy('lib/images/profile/example.jpg', 'lib/images/profile/' . $validated['email'] . '/' . $uploadedProfile);
-            } */
-            /* DB::table('users')
-                ->where('email', $validated['email'])
-                ->update(array(
-                    'profile' => $uploadedProfile,
-                    'created_by' => $newData,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => $newData,
-                    'updated_at' => Carbon::now()
-                )); */
-            /* DB::table('histories')
-            ->insert([
-                'name_history'=>'Success Register Account',
-                'content_history'=>'Not Verified',
-                'created_by'=>$newData,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>$newData,
-                'updated_at'=>Carbon::now()
-            ]); */
-            return redirect()->route('user')->with('success', 'Tambah User berhasil.');
-        } else {
-            return redirect()->route('user')->with('danger', 'Email user sudah terdaftar, mohon isikan dengan akun email yang lain.');
+                return json_encode(['code'=>0,'message'=>'Email '.$request['email_user'].' sudah terdaftar, mohon isikan dengan akun email yang lain.']);
+            }
         }
     }
 

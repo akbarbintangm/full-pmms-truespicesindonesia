@@ -131,7 +131,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 User</span></button>
@@ -211,7 +211,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">{{ $countTotalUser }}</div>
+                                                            <div class="amount count-total-user">{{ $countTotalUser }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -268,18 +268,18 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modalAdd">
+    <div class="modal fade" tabindex="-1" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah User</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
+                    <button id="button-close-modal" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formAdd" action="{{ route('tambah-user') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formAdd" class="form-add-user form-validate is-alter"> --}}
+                        {{-- @csrf --}}
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. User</label>
@@ -327,9 +327,9 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="button" class="btn btn-lg btn-primary button-save-user">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -443,8 +443,7 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-        });
-        $(document).ready(function() {
+            var count_total_user = parseInt($('.count-total-user').html());
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -473,7 +472,7 @@
                 // $('#valPO').html($('#inPO').val());
             });
             $('.edit-data').on('click', function() {
-                $('#formAdd').trigger("reset");
+                //$('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
                 var id = $(this).data('id');
                 var name = $(this).data('name');
@@ -492,16 +491,63 @@
                 url = url.replace(':id', id);
                 $('#formEdit').attr('action',url);
             });
-        });
-    </script>
-    <script type="text/javascript">
-        $(document).ready(function() {
             $('.delete-data').on('click', function() {
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-user', ':id') }}';
                 url = url.replace(':id', id);
                 $('.delete-button').on('click', function() {
                     location.href = url;
+                });
+            });
+            $('.button-save-user').on('click', function () {
+                var role_user = $('#role_user').val();
+                var name_user = $('#name_user').val();
+                var email_user = $('#email_user').val();
+                var phone_user = $('#phone_user').val();
+                $.ajax({
+                    url: '{{ route('tambah-user') }}',
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        role_user: role_user,
+                        name_user: name_user,
+                        email_user: email_user,
+                        phone_user: phone_user
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {
+                        //$(form).find('span.error-text').text('');
+                    },
+                    success:function(data) {
+                        if(data.code == 0) {
+                            $.each(data.error, function(prefix, val){});
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('#role_user').val('- Pilih Role -');
+                            $('#name_user').val('');
+                            $('#email_user').val('');
+                            $('#phone_user').val('');
+                            $('#button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            $('.count-total-user').html(count_total_user+1);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    }
                 });
             });
         });
