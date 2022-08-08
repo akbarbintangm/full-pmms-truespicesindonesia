@@ -73,29 +73,33 @@ class LoginController extends Controller
                     /* If Remember */
                     if(Auth::attempt(['email' => $request->input('email'), 'password' => $request->input('password')], $remember)) {
                         $request->session()->regenerate();
-                        /* DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Success Login',
-                            'content_history'=>'With Remember Token',
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]); */
+                        DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Login',
+                                'content_history'=>'Login berhasil',
+                                'alert_history'=>'success',
+                                'action_history'=>'user-check',
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
                         return redirect()->route('home')->with('success', 'Selamat Datang! '.Auth::user()->name);
                     }
                     else if(Auth::attempt($credentials)) {
                         /* If User didn't Click Remember */
                         $request->session()->regenerate();
-                        /* DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Success Login',
-                            'content_history'=>'Without Remember Token',
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]); */
+                        DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Login',
+                                'content_history'=>'Login berhasil',
+                                'alert_history'=>'success',
+                                'action_history'=>'user-check',
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
                         return redirect()->route('home')->with('success', 'Selamat Datang! '.Auth::user()->name);
                     }
                     else {
@@ -111,15 +115,17 @@ class LoginController extends Controller
 
     public function logout(Request $request)
     {
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>'Success Logout',
-            'content_history'=>'',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]); */
+        DB::table('histories')
+            ->insert([
+                'name_history'=>'Logout',
+                'content_history'=>'Logout berhasil',
+                'alert_history'=>'success',
+                'action_history'=>'user-remove',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
         if($request->ajax()) {
             Auth::Logout();
             return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
@@ -132,15 +138,6 @@ class LoginController extends Controller
 
     public function password_reset_logout(Request $request)
     {
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>'Success Logout',
-            'content_history'=>'',
-            'created_by'=>Auth::user()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::user()->id,
-            'updated_at'=>Carbon::now()
-        ]); */
         Auth::Logout();
         return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
     }

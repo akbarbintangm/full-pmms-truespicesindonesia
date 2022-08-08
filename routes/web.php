@@ -82,6 +82,7 @@ Route::middleware(['auth'])->group(function () {
     /* Supplier */
     Route::controller(SupplierController::class)->group(function () {
         Route::get('/supplier', 'index')->name('supplier');
+        Route::get('/supplier/all', 'get_all_suppliers')->name('all-supplier');
         Route::post('/supplier/add', 'create')->name('tambah-supplier');
         Route::post('/supplier/update/{id}', 'update')->name('update-supplier');
         Route::get('/supplier/destroy/{id}', 'destroy')->name('hapus-supplier');

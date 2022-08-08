@@ -136,15 +136,30 @@ class UserController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                /* DB::table('histories')
+                DB::table('histories')
                 ->insert([
-                    'name_history'=>'Success Register Account',
-                    'content_history'=>'Not Verified',
-                    'created_by'=>$newData,
+                    'name_history'=>'Add User',
+                    'content_history'=>'Tambah User '.$newEmail,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
-                    'updated_by'=>$newData,
+                    'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
-                ]); */
+                ]);
+                $pluckId = DB::table('users')->where('email',$newEmail)->pluck('id');
+                $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Add User',
+                    'content_history'=>'Registrasi User oleh Admin',
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'created_by'=>$newDataId,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$newDataId,
+                    'updated_at'=>Carbon::now()
+                ]);
                 return json_encode(['code'=>1,'message'=>'Tambah User berhasil. <br> Email: '.$request['email_user']]);
             } else {
                 return json_encode(['code'=>0,'message'=>'Email '.$request['email_user'].' sudah terdaftar, mohon isikan dengan akun email yang lain.']);
@@ -162,15 +177,30 @@ class UserController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
-            /* DB::table('histories')
+            $pluckId = DB::table('users')->where('id',$id)->pluck('email');
+            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            DB::table('histories')
                 ->insert([
-                    'name_history'=>'Success Register Account',
-                    'content_history'=>'Not Verified',
-                    'created_by'=>$newData,
+                    'name_history'=>'Confirm User',
+                    'content_history'=>'Konfirmasi User '.$newDataId,
+                    'alert_history'=>'success',
+                    'action_history'=>'check',
+                    'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
-                    'updated_by'=>$newData,
+                    'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
-                ]); */
+                ]);
+            DB::table('histories')
+                ->insert([
+                    'name_history'=>'Confirm User',
+                    'content_history'=>'Akun Anda Terkonfirmasi',
+                    'alert_history'=>'success',
+                    'action_history'=>'check',
+                    'created_by'=>$id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$id,
+                    'updated_at'=>Carbon::now()
+                ]);
             if($confirmData) {
                 return json_encode(['code'=>1,'message'=>'Data berhasil dikonfirmasi']);
             } else {
@@ -189,15 +219,30 @@ class UserController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
-            /* DB::table('histories')
+            $pluckId = DB::table('users')->where('id',$id)->pluck('email');
+            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            DB::table('histories')
                 ->insert([
-                    'name_history'=>'Success Register Account',
-                    'content_history'=>'Not Verified',
-                    'created_by'=>$newData,
+                    'name_history'=>'Unconfirm User',
+                    'content_history'=>'Batal Konfirmasi User '.$newDataId,
+                    'alert_history'=>'success',
+                    'action_history'=>'minus',
+                    'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
-                    'updated_by'=>$newData,
+                    'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
-                ]); */
+                ]);
+            DB::table('histories')
+                ->insert([
+                    'name_history'=>'Unconfirm User',
+                    'content_history'=>'Akun Anda tidak dikonfirmasi',
+                    'alert_history'=>'warning',
+                    'action_history'=>'minus',
+                    'created_by'=>$id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>$id,
+                    'updated_at'=>Carbon::now()
+                ]);
             if($confirmData) {
                 return json_encode(['code'=>1,'message'=>'Data berhasil dibatal konfirmasi']);
             } else {
@@ -236,15 +281,17 @@ class UserController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
-            /* DB::table('histories')
+            DB::table('histories')
                 ->insert([
-                    'name_history'=>'Success Register Account',
-                    'content_history'=>'Not Verified',
-                    'created_by'=>$newData,
+                    'name_history'=>'Update User',
+                    'content_history'=>'Update User '.$newEmail,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
-                    'updated_by'=>$newData,
+                    'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
-                ]); */
+                ]);
             if($updateData) {
                 return json_encode(['code'=>1,'message'=>'Edit User berhasil. <br> Email: '.$request['email_user']]);
             } else {
@@ -256,19 +303,27 @@ class UserController extends Controller
     public function destroy(Request $request, $id)
     {
         if($request->ajax()) {
+            $pluckId = DB::table('users')->where('id',$id)->pluck('email');
+            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            DB::table('histories')
+                ->insert([
+                    'name_history'=>'Delete User',
+                    'content_history'=>'Hapus User '.$newDataId,
+                    'alert_history'=>'danger',
+                    'action_history'=>'trash',
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
             $deleteData = DB::table('users')
                 ->where('users.id', $id)
                 ->orWhere('users.id', $request['id'])
                 ->delete();
-            /* DB::table('histories')
-                ->insert([
-                    'name_history'=>'Success Register Account',
-                    'content_history'=>'Not Verified',
-                    'created_by'=>$newData,
-                    'created_at'=>Carbon::now(),
-                    'updated_by'=>$newData,
-                    'updated_at'=>Carbon::now()
-                ]); */
+            $deleteDataHistories = DB::table('histories')
+                ->where('histories.created_by', $id)
+                ->orWhere('histories.created_by', $request['id'])
+                ->delete();
             if($deleteData) {
                 return json_encode(['code'=>1,'message'=>'Hapus user berhasil.']);
             } else {
@@ -306,15 +361,17 @@ class UserController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ));
-        /* DB::table('histories')
+        DB::table('histories')
             ->insert([
-                'name_history'=>'Success Register Account',
-                'content_history'=>'Not Verified',
-                'created_by'=>$newData,
+                'name_history'=>'Update Profile',
+                'content_history'=>'Update Data Profil',
+                'alert_history'=>'success',
+                'action_history'=>'user-alt',
+                'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
-                'updated_by'=>$newData,
+                'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
-            ]); */
+            ]);
         return back()->with('success', 'Data Anda berhasil diupdate.');
     }
 
@@ -346,15 +403,17 @@ class UserController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
-                /* DB::table('histories')
+                DB::table('histories')
                     ->insert([
-                        'name_history'=>'Success Register Account',
-                        'content_history'=>'Not Verified',
-                        'created_by'=>$newData,
+                        'name_history'=>'Update Password Profile',
+                        'content_history'=>'Update Password Profil',
+                        'alert_history'=>'success',
+                        'action_history'=>'shield',
+                        'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
-                        'updated_by'=>$newData,
+                        'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
-                    ]); */
+                    ]);
                 $data_return .= 'CONNECTION OK';
                 $data = array(
                     'alert_data'  => $output,
@@ -401,7 +460,8 @@ class UserController extends Controller
                         'histories.alert_history',
                         'histories.action_history',
                         'histories.created_at'
-                    );
+                    )
+                    ->orderBy('histories.created_at','DESC');
             return Datatables::of($allActivityUsers)
                     ->addIndexColumn()
                     ->addColumn('date', function($row){
@@ -434,7 +494,8 @@ class UserController extends Controller
                         'histories.alert_history',
                         'histories.action_history',
                         'histories.created_at'
-                    );
+                    )
+                    ->orderBy('histories.created_at','DESC');
             return Datatables::of($todayActivityUsers)
                     ->addIndexColumn()
                     ->addColumn('date', function($row){
@@ -470,7 +531,8 @@ class UserController extends Controller
                         'histories.alert_history',
                         'histories.action_history',
                         'histories.created_at'
-                    );
+                    )
+                    ->orderBy('histories.created_at','DESC');
             return Datatables::of($weeklyActivityUsers)
                     ->addIndexColumn()
                     ->addColumn('date', function($row){
@@ -506,7 +568,8 @@ class UserController extends Controller
                         'histories.alert_history',
                         'histories.action_history',
                         'histories.created_at'
-                    );
+                    )
+                    ->orderBy('histories.created_at','DESC');
             return Datatables::of($monthlyActivityUsers)
                     ->addIndexColumn()
                     ->addColumn('date', function($row){

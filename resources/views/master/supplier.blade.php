@@ -132,7 +132,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 Supplier</span></button>
@@ -213,7 +213,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">{{ $countTotalSupplier }}</div>
+                                                            <div class="amount count-total-supplier">{{ $countTotalSupplier }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -227,64 +227,26 @@
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
-                                            <div class="card-inner">
-                                                <table class="datatable-init table">
+                                            <div class="card-inner table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. Supplier</th>
-                                                            <th>Kode Supplier</th>
-                                                            <th>Nama Supplier</th>
-                                                            <th>Keterangan</th>
-                                                            <th>Aksi</th>
+                                                            <th data-column="id">No. Urut</th>
+                                                            <th data-column="kode_supplier">Kode Supplier</th>
+                                                            <th data-column="nama_supplier">Nama Supplier</th>
+                                                            <th data-column="created_by">Keterangan</th>
+                                                            <th data-column="action">Aksi</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @if (empty($allSuppliers))
+                                                        {{-- @if (empty($allSuppliers)) --}}
                                                         {{-- Empty State --}}
-                                                        @else
+                                                        {{-- @else
                                                             @foreach ($allSuppliers as $allSuppliers)
                                                                 <tr>
-                                                                    <td>{{ $allSuppliers->no_kode_supplier }}</td>
-                                                                    <td>{{ $allSuppliers->kode_supplier }}</td>
-                                                                    <td>{{ $allSuppliers->nama_supplier }}</td>
-                                                                    <td>
-                                                                        {{ $allSuppliers->created_by }} <br>
-                                                                        <em
-                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allSuppliers->created_at)) }} WIB</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                    data-toggle="dropdown"><em
-                                                                                        class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
-                                                                                            data-id="{{ $allSuppliers->id }}"
-                                                                                            data-no-kode-supplier="{{ $allSuppliers->no_kode_supplier }}"
-                                                                                            data-kode-supplier="{{ $allSuppliers->kode_supplier }}"
-                                                                                            data-nama-supplier="{{ $allSuppliers->nama_supplier }}"
-                                                                                            >
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalDelete" class="delete-data justify" style="cursor:pointer;" data-id="{{ $allSuppliers->id }}">
-                                                                                                <span><em
-                                                                                                        class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </td>
                                                                 </tr>
                                                             @endforeach
-                                                        @endif
+                                                        @endif --}}
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -307,7 +269,7 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modalAdd">
+    <div class="modal fade" tabindex="-1" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -317,8 +279,8 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form id="formAdd" action="{{ route('tambah-supplier') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formAdd" action="{{ route('tambah-supplier') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Supplier</label>
@@ -335,21 +297,21 @@
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">Kode Supplier</label>
                                 <div class="form-control-wrap ">
-                                    <input name="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: KDK">
+                                    <input name="kode_supplier" id="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: KDK">
                                 </div>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama Supplier</label>
                             <div class="form-control-wrap ">
-                                <input name="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required placeholder="Cth: Kadek">
+                                <input name="nama_supplier" id="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required placeholder="Cth: Kadek">
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -358,7 +320,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalEdit">
+    <div class="modal fade" tabindex="-1" id="modal-edit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -403,7 +365,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalDelete">
+    {{-- <div class="modal fade" tabindex="-1" id="modalDelete">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -424,7 +386,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 @endsection
 
 @section('script')
@@ -435,15 +397,25 @@
     <script>
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-            $('#role_user').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                // $('#valPO').html($('#inPO').val());
-            });
+            var token = '{{ Session::token() }}';
+            var count_total_supplier = parseInt($('.count-total-supplier').html());
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('all-supplier') }}",
+                columns: [
+                {data: 'id', name: 'suppliers.id', orderable:true, searchable:false},
+                {data: 'kode_supplier', name: 'suppliers.kode_supplier', orderable:true, searchable:true},
+                {data: 'nama_supplier', name: 'suppliers.nama_supplier', orderable:true, searchable:true},
+                {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                {data: 'action', name: 'action', orderable:false, searchable:false}
+                ]
+            })/* .on('draw', function(){
+            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+            $('input[name="main_checkbox"]').prop('checked', false);
+            $('button#deleteAllBtn').addClass('d-none');
+            }) */;
             $('.edit-data').on('click', function() {
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
@@ -464,6 +436,56 @@
                 url = url.replace(':id', id);
                 $('.delete-button').on('click', function() {
                     location.href = url;
+                });
+            });
+
+            $('.button-save-user').on('click', function () {
+                var role_user = $('#role_user').val();
+                var name_user = $('#name_user').val();
+                var email_user = $('#email_user').val();
+                var phone_user = $('#phone_user').val();
+                $.ajax({
+                    url: '{{ route('tambah-user') }}',
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        role_user: role_user,
+                        name_user: name_user,
+                        email_user: email_user,
+                        phone_user: phone_user
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success:function(data) {
+                        if(data.code == 0) {
+                            $.each(data.error, function(prefix, val){});
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('#role_user').val('- Pilih Role -');
+                            $('#name_user').val('');
+                            $('#email_user').val('');
+                            $('#phone_user').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            $('.count-total-user').html(count_total_user+1);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    }
                 });
             });
         });

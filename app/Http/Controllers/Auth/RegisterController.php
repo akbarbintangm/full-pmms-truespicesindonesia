@@ -92,35 +92,47 @@ class RegisterController extends Controller
             'email' => 'The Field is required',
             'password' => 'The Field is required'
         ]);
+        $newEmail = Str::lower($validated['email']);
+        $newName = Str::title($validated['name']);
         $validated['password'] = Hash::make($validated['password']);
-        $role = 'MCF';
+        $role = 'FIN';
         $status = 'Nonaktif';
-        $userCheck = DB::table('users')->where('email',$validated['email'])->first();
+        $userCheck = DB::table('users')->where('email',$newEmail)->first();
         if(!$userCheck) {
             DB::table('users')
             ->insert([
-                'name'=>$validated['name'],
+                'name'=>$newName,
                 'phone'=>null,
                 'staff_code'=>null,
                 'status_sdm'=>null,
                 'status'=>$status,
                 'role'=>$role,
-                'email'=>$validated['email'],
+                'email'=>$newEmail,
                 'password'=>$validated['password'],
                 'created_by'=>1,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>1,
                 'updated_at'=>Carbon::now()
             ]);
-            /* DB::table('histories')
+            $pluckId = DB::table('users')->where('email',$newEmail)->pluck('id');
+            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            DB::table('users')
+            ->where('id',$newDataId)
+            ->update(array(
+                'created_by'=>$newDataId,
+                'updated_by'=>$newDataId,
+            ));
+            DB::table('histories')
             ->insert([
-                'name_history'=>'Success Register Account',
-                'content_history'=>'Not Verified',
-                'created_by'=>$newData,
+                'name_history'=>'Register',
+                'content_history'=>'Pendaftaran Akun berhasil',
+                'alert_history'=>'success',
+                'action_history'=>'user-check',
+                'created_by'=>$newDataId,
                 'created_at'=>Carbon::now(),
-                'updated_by'=>$newData,
+                'updated_by'=>$newDataId,
                 'updated_at'=>Carbon::now()
-            ]); */
+            ]);
             return redirect()->route('auth-login')->with('success', 'Register berhasil, silahkan login dengan akun yang telah diregistrasi.');
         }
         else {

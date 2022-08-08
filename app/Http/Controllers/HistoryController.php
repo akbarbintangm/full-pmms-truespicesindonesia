@@ -107,7 +107,8 @@ class HistoryController extends Controller
                     'histories.action_history',
                     'histories.created_at'
                 )
-                ->get();
+                ->orderBy('histories.created_at','DESC')
+                ->paginate(5);
             $notificationLists = '';
             foreach($allActivityNotifBar as $key => $allActivityNotifBar) {
                 $diffTime = Carbon::parse($allActivityNotifBar->created_at)->diffForHumans();

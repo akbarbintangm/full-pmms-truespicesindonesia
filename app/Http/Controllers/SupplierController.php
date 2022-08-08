@@ -41,9 +41,49 @@ class SupplierController extends Controller
         ));
     }
 
+    public function get_all_suppliers(Request $request) {
+        if ($request->ajax()) {
+            $dataSuppliers = DB::table('suppliers')
+                    ->join('users as users1','users1.id','suppliers.created_by')
+                    ->select(
+                        'suppliers.id',
+                        'suppliers.nama_supplier',
+                        'suppliers.kode_supplier',
+                        'suppliers.no_kode_supplier',
+                        'suppliers.created_at',
+                        'users1.name as created_by'
+                    );
+            return Datatables::of($dataSuppliers)
+                    ->addIndexColumn()
+                    ->addColumn('kode_supplier', function($row){
+                        $dataSuppliers['kode_supplier'] = $row->kode_supplier;
+                        return view('components.master.supplier.kode', $dataSuppliers);
+                    })
+                    ->addColumn('nama_supplier', function($row){
+                        $dataSuppliers['nama_supplier'] = $row->nama_supplier;
+                        return view('components.master.supplier.name', $dataSuppliers);
+                    })
+                    ->addColumn('keterangan', function($row){
+                        $dataSuppliers['created_by'] = $row->created_by;
+                        $dataSuppliers['created_at'] = $row->created_at;
+                        return view('components.master.supplier.date', $dataSuppliers);
+                    })
+                    ->addColumn('action', function($row){
+                        $dataSuppliers['id'] = $row->id;
+                        $dataSuppliers['nama_supplier'] = $row->nama_supplier;
+                        $dataSuppliers['kode_supplier'] = $row->kode_supplier;
+                        $dataSuppliers['no_kode_supplier'] = $row->no_kode_supplier;
+                        return view('components.master.supplier.button-action', $dataSuppliers);
+                    })
+                    ->rawColumns(['kode_supplier','nama_supplier','keterangan','action'])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
     public function create(Request $request)
     {
-        $validated = $request->validate([
+        /* $validated = $request->validate([
             'nama_supplier' => 'required|max:255',
             'kode_supplier' => 'required|max:255',
             'no_kode_supplier' => 'required'
@@ -51,7 +91,10 @@ class SupplierController extends Controller
             'nama_supplier' => 'The Field is required',
             'kode_supplier' => 'The Field is required',
             'no_kode_supplier' => 'The Field is required'
-        ]);
+        ]); */
+        $newEmail = Str::lower($request['email_user']);
+        $newEmail = Str::lower($request['email_user']);
+        $newName = Str::title($request['name_user']);
         DB::table('suppliers')
             ->insert([
                 'nama_supplier' => $validated['nama_supplier'],

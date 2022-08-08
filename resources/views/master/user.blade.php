@@ -413,7 +413,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalDelete">
+    {{-- <div class="modal fade" tabindex="-1" id="modalDelete">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -434,7 +434,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 @endsection
 
 @section('script')
@@ -465,15 +465,6 @@
             $('input[name="main_checkbox"]').prop('checked', false);
             $('button#deleteAllBtn').addClass('d-none');
             }) */;
-            $('#role_user').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                // $('#valPO').html($('#inPO').val());
-            });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 //$('#formAdd').trigger("reset");
