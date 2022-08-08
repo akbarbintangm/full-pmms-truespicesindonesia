@@ -142,7 +142,7 @@
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
                                                             <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                class="dropdown-toggle btn btn-secondary text-white"
                                                                 data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">

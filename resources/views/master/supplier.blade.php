@@ -140,7 +140,7 @@
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
                                                             <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                class="dropdown-toggle btn btn-secondary text-white"
                                                                 data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
@@ -338,6 +338,7 @@
                                 <div class="form-control-wrap ">
                                     <input id="no_kode_supplier_update" name="no_kode_supplier" type="number" class="form-control" readonly>
                                 </div>
+
                             </div>
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">Kode Supplier</label>

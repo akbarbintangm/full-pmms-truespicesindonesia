@@ -78,6 +78,9 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
         Route::post('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
         Route::get('/bahan-baku/destroy/{id}', 'destroy')->name('hapus-bahan-baku');
+
+        // Berat Sak
+        Route::get('/berat-sak', 'berat_sak')->name('berat-sak');
     });
     /* Supplier */
     Route::controller(SupplierController::class)->group(function () {

@@ -125,7 +125,14 @@
                             <span class="nk-menu-text">Data Bahan Baku</span>
                         </a>
                     </li>{{-- .nk-menu-item --}}
+                    <li class="nk-menu-item has-sub @yield('berat-sak-data-menu-item')">
+                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                            <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill-c"></em></span>
+                            <span class="nk-menu-text">Data Berat Sak</span>
+                        </a>
+                    </li>{{-- .nk-menu-item --}}
                 </ul>
+                
             </div>
             <div class="nk-menu-content @yield('produksi-menu-content')" data-content="navMisc">
                 <h5 class="title">Produksi</h5>
