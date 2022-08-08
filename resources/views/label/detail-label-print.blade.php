@@ -125,6 +125,36 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                    </em>Export</a>
+                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                <ul class="link-list-opt no-bdr">
+                                                                    <li>
+                                                                        <a class="justify"><span><em
+                                                                                    class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
+                                                                    </li>
+                                                                    <li>
+                                                                        <a class="justify">
+                                                                            <span><em
+                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                        </a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a href="#" data-toggle="modal" data-target="#add-karung"
+                                                                class="dropdown-toggle btn btn-primary "
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-plus-c"></em><span><span
+                                                                        class="d-none d-md-inline">Tambah Karung</span></a>
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -225,12 +255,29 @@
                                                                                         </option>
                                                                                         <option value="1.0">1.0 Kg
                                                                                         </option>
+
                                                                                     </select>
                                                                                     <div class="input-group-append">
                                                                                         <button
-                                                                                            class="reset-all-row btn btn-secondary mb-3 text-right"
-                                                                                            disabled="disabled"><em
-                                                                                                class="icon ni ni-undo"></em></button>
+                                                                                            class="btn btn-outline-secondary dropdown-toggle px-4"
+                                                                                            type="button"
+                                                                                            data-toggle="dropdown"
+                                                                                            aria-haspopup="true"
+                                                                                            aria-expanded="false">Action</button>
+                                                                                        <div class="dropdown-menu">
+                                                                                            <a class="dropdown-item"
+                                                                                                data-toggle="modal"
+                                                                                                data-target="#add-berat-sak"
+                                                                                                href="#"><em
+                                                                                                    class="icon ni ni-plus-round-fill mr-2"></em>Tambah
+                                                                                                Berat Sak</a>
+                                                                                            <a class="reset-all-row dropdown-item"
+                                                                                                href="#"><em
+                                                                                                    class="icon ni ni-undo mr-2"
+                                                                                                    disabled="disabled"></em>Reset</a>
+
+                                                                                        </div>
+
                                                                                     </div>
                                                                                 @else
                                                                                     <select
@@ -254,11 +301,26 @@
                                                                                         <option value="1.0">1.0 Kg
                                                                                         </option>
                                                                                     </select>
+
                                                                                     <div class="input-group-append">
                                                                                         <button
-                                                                                            class="reset-all-row btn btn-secondary mb-3 text-right"><em
-                                                                                                class="icon ni ni-undo"></em></button>
-                                                                                    </div>
+                                                                                            class="btn btn-outline-secondary dropdown-toggle px-4"
+                                                                                            type="button"
+                                                                                            data-toggle="dropdown"
+                                                                                            aria-haspopup="true"
+                                                                                            aria-expanded="false">Action</button>
+                                                                                        <div class="dropdown-menu">
+                                                                                            <a class="dropdown-item"
+                                                                                                data-toggle="modal"
+                                                                                                data-target="#add-berat-sak"
+                                                                                                href="#"><em
+                                                                                                    class="icon ni ni-plus-round-fill mr-2"></em>Tambah
+                                                                                                Berat Sak</a>
+                                                                                            <a class="reset-all-row dropdown-item"
+                                                                                                href="#"><em
+                                                                                                    class="icon ni ni-undo mr-2"></em>Reset</a>
+
+                                                                                        </div>
                                                                                 @endif
                                                                             </div>
                                                                         </div>
@@ -317,7 +379,8 @@
                                                             @else
                                                                 <button
                                                                     class="add-first-row btn btn-info mb-3 text-right"><em
-                                                                        class="icon ni ni-plus mr-2"></em>Tambah Label</button>
+                                                                        class="icon ni ni-plus mr-2"></em>Tambah
+                                                                    Label</button>
                                                                 {{-- <button
                                                                     class="print-all-row btn btn-primary mb-3 text-right"><em
                                                                         class="icon ni ni-printer"></em><span>Print
@@ -378,9 +441,13 @@
                                                                     <td>
                                                                         <div class="form-group">
                                                                             <div class="form-control-wrap">
-                                                                                <input data-idx="{{ $dataDetailLabel->no_bagian }}" id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
-                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]" type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined" placeholder="0" readonly
+                                                                                <input
+                                                                                    data-idx="{{ $dataDetailLabel->no_bagian }}"
+                                                                                    id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
+                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]"
+                                                                                    type="number"
+                                                                                    class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0" readonly
                                                                                     value="{{ $dataDetailLabel->berat_bruto }}">
                                                                             </div>
                                                                         </div>
@@ -423,8 +490,6 @@
                                                                             class="delete-row btn btn-danger text-white text-left"><em
                                                                                 class="icon ni ni-undo"></em></a>
                                                                     </td>
-                                                                    {{-- <td>
-                                                                        </td> --}}
                                                                 </tr>
                                                             @endforeach
                                                         @endif
@@ -449,7 +514,39 @@
     </div>
     {{-- main @e --}}
 
-    {{-- <div class="modal fade" tabindex="-1" id="add-karung">
+    <div class="modal fade" tabindex="-1" id="add-berat-sak">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Berat Sak Baru</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-control-wrap">
+                            <div class="input-group">
+                                <input type="text" class="form-control">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">Kg
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="add-karung">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -463,7 +560,7 @@
                         <div class="row">
                             <div class="col-xl-6">
                                 <div class="form-group">
-                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
+                                    <label class="form-label">No. Karung (Terakhir)</label>
                                     <input type="number" class="form-control" id="pay-amount" placeholder="0003"
                                         disabled>
                                 </div>
@@ -485,90 +582,9 @@
                 </div>
             </div>
         </div>
-    </div> --}}
-    {{-- <div class="modal fade" tabindex="-1" id="add-photo">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambahkan Foto</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="form-group">
-                            <input type="file" class="dropify" data-height="250">
-                        </div>
-                        <div class="form-group text-center">
-                            <button type="button" data-target="#live-camera" data-toggle="modal"
-                                class="btn btn-sm btn-primary"><em class="icon ni ni-camera mr-2"></em>Use
-                                Camera</button>
-                            <button type="submit" class="btn btn-sm btn-secondary"><em
-                                    class="icon ni ni-camera mr-2"></em>Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    {{-- <div class="modal fade" tabindex="-1" id="live-camera">
-        <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Use Camera</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="form-group text-center">
-                            <div class="btn-group btn-group-toggle mb-3 btn-primary" data-toggle="buttons">
-                                <label class="btn btn-primary active">
-                                    <input type="radio" name="options" value="1" autocomplete="off" checked>
-                                    Front Camera
-                                </label>
+    </div>
 
-                                <label class="btn btn-secondary">
-                                    <input type="radio" name="options" value="2" autocomplete="off"> Back Camera
-                                </label>
-                            </div>
-                        </div>
-                        <video id="preview"></video>
-                        <div class="form-group text-center">
-                            <button type="submit" class="btn btn-lg btn-primary rounded-xl mt-3"><em
-                                    class="icon ni ni-focus"></em></button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
-    {{-- <div class="modal fade" tabindex="-1" id="modal-view">
-        <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Foto</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <img src="{{ asset('lib/images/gfx/e.png') }}" class="img-thumbnail" alt="">
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
+
 @endsection
 
 @section('script')
@@ -579,12 +595,18 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         $(document).on('ready', function() {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var popupWindow = null;
+
             function centeredPopup(url, winName, w, h, scroll) {
                 LeftPosition = (screen.width) ? (screen.width - w) / 2 : 0;
                 TopPosition = (screen.height) ? (screen.height - h) / 2 : 0;
-                settings = 'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition +',scrollbars=' + scroll +',resizable'
+                settings = 'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition +
+                    ',scrollbars=' + scroll + ',resizable'
                 popupWindow = window.open(url, winName, settings)
             }
             var total_estimation = parseFloat($('.total-estimation').html()) || 0;
@@ -594,7 +616,7 @@
             var i = $('.table-body tr').length;
             var loop = 0;
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
-            $('.print-all-row').hide().attr('title','Anda harus pilih beberapa label terlebih dahulu');
+            $('.print-all-row').hide().attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
             /* $('.save-all-row').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu'); */
             /* $('.reset-all-row').attr('disabled','disabled'); */
             /* $('.form-control').each(function(e){
@@ -642,7 +664,8 @@
                 $('.sak-select').on('change', function() {
                     $('#berat-sak-' + idx).val($('.sak-select').val());
                     $('#berat-netto-' + idx).val(total_netto);
-                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
+                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                        'Anda harus pilih Berat Sak terlebih dahulu');
                     $('.sak-select').attr('disabled', 'disabled');
                     $(".sak-select").removeClass('is-invalid').addClass('is-valid');
                     $('.reset-all-row').removeAttr('disabled', 'disabled');
@@ -675,7 +698,8 @@
                         $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled')
                             .html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
-                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled')
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                                'disabled')
                             .html('<em class="icon ni ni-printer-fill"></em>');
                     }
                     return false;
@@ -692,9 +716,11 @@
                 $('#print-button-' + idx).on('click', function(e) {
                     e.preventDefault();
                     var id = $(this).closest('tr').find('#loop-delete').val();
-                    var url_printed = '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid']) }}';
+                    var url_printed =
+                        '{{ route('save-print-label', ['id' => $dataLabel->id, ':sid']) }}';
                     url_printed = url_printed.replace(':sid', id);
-                    var url_printing = '{{ route('print-label', ['id' => $dataLabel->id, ':sid']) }}';
+                    var url_printing =
+                        '{{ route('print-label', ['id' => $dataLabel->id, ':sid']) }}';
                     url_printing = url_printing.replace(':sid', id);
                     $.ajax({
                         url: url_printed,
@@ -708,20 +734,23 @@
                         dataType: 'json',
                         async: false,
                         success: function(response) {
-                            centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                            centeredPopup(url_printing, 'myWindow', '1024', '600',
+                                'yes');
                             /* $('#berat-bruto-' + idx).attr('readonly', 'readonly'); */
                         },
                         error: function(xhr, status, error) {}
                     });
                     $('#berat-bruto-' + idx).attr('readonly', 'readonly');
                     $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                    if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                    if ($(this).closest('.printed').html() ==
+                        '<em class="icon ni ni-printer-fill"></em>') {
                         $('.add-first-row').attr('disabled', 'disabled');
                         $('.save-all-row').attr('disabled', 'disabled').attr('title',
                             'Anda harus mengisi dan print beberapa label terlebih dahulu');
                     } else {
                         $('.add-first-row').removeAttr('disabled', 'disabled');
-                        $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                            'Anda harus mengisi dan print beberapa label terlebih dahulu');
                     }
                 });
                 $('.total-actual').html(all_netto);
@@ -744,11 +773,14 @@
                         <tr data-id="` + i + `">
                             <!-- <td style="width: 5px;">
                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                    <input data-idx="` + i + `" id="check-` + i + `" name="label[` + i + `][check]" type="checkbox" class="check-` + i + ` checker custom-control-input">
+                                    <input data-idx="` + i + `" id="check-` + i + `" name="label[` + i +
+                        `][check]" type="checkbox" class="check-` + i + ` checker custom-control-input">
                                     <label class="custom-control-label" for="check-` + i + `"></label>
                                 </div>
                             </td> -->
-                            <td><b id="number-` + i + `">` + i + `</b> <input type="text" id="loop-delete" class="loop-delete" name="i-delete" value="` + i + `" hidden></td>
+                            <td><b id="number-` + i + `">` + i +
+                        `</b> <input type="text" id="loop-delete" class="loop-delete" name="i-delete" value="` +
+                        i + `" hidden></td>
                             <td>
                                 <div class="form-group">
                                     <div class="form-control-wrap">
@@ -788,7 +820,8 @@
                         <tr data-id="` + idp + `">
                             <!-- <td style="width: 5px;">
                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                    <input data-idx="` + idp + `" id="check-` + idp + `" name="label[` + idp + `][check]" type="checkbox" class="check-` + idp + ` checker custom-control-input">
+                                    <input data-idx="` + idp + `" id="check-` + idp + `" name="label[` + idp +
+                        `][check]" type="checkbox" class="check-` + idp + ` checker custom-control-input">
                                     <label class="custom-control-label" for="check-` + idp + `"></label>
                                 </div>
                             </td> -->
@@ -797,7 +830,8 @@
                             <td>
                                 <div class="form-group">
                                     <div class="form-control-wrap">
-                                        <input data-idx="` + idp + `" id="berat-bruto-` + idp + `" name="label[` + idp + `][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
+                                        <input data-idx="` + idp + `" id="berat-bruto-` + idp + `" name="label[` +
+                        idp + `][berat_bruto]" type="number" class="form-control form-control-xl form-control-outlined" placeholder="0">
                                     </div>
                                 </div>
                             </td>
@@ -811,7 +845,8 @@
                             <td>
                                 <div class="form-group">
                                     <div class="form-control-wrap">
-                                        <input data-idx="` + idp + `" id="berat-netto-` + idp + `" name="label[` + idp + `][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
+                                        <input data-idx="` + idp + `" id="berat-netto-` + idp + `" name="label[` +
+                        idp + `][berat_netto]" type="number" class="form-control form-control-xl form-control-outlined" readonly placeholder="0">
                                     </div>
                                 </div>
                             </td>
@@ -852,14 +887,14 @@
                     $(this).closest('tr').remove();
                     $(this).parent().parent().remove();
                     i--;
-                }
-                else if (id = 1) {
+                } else if (id = 1) {
                     $(this).closest('tr').remove();
                     $(this).parent().parent().remove();
-                    i=1;
+                    i = 1;
                 }
                 $('.add-first-row').removeAttr('disabled', 'disabled');
-                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                    'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 return false;
             });
             $('.reset-all-row').on('click', function() {
@@ -933,13 +968,16 @@
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
                     $('.add-first-row').attr('disabled', 'disabled');
-                    $('.save-all-row').attr('disabled', 'disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 } else {
                     $('.add-first-row').removeAttr('disabled', 'disabled');
-                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
             });
-            /* $('.print-all-row') */$(document).on('click', '.print-all-row', function() {
+            /* $('.print-all-row') */
+            $(document).on('click', '.print-all-row', function() {
                 /* var idx = $('.checker').data('idx');
                 var idxmax = 0;
                 $(".table-body tr td input[data-idx]").each(function() {
@@ -950,11 +988,11 @@
                 var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
                 var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0; */
                 var checksackdata = [];
-                $('.checker:checked').each(function(e){
+                $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
                 var url_print_all = "{{ route('print-semua-label', ['id' => $dataLabel->id]) }}";
-                var id = '{{$dataLabel->id}}';
+                var id = '{{ $dataLabel->id }}';
                 $.ajax({
                     url: url_print_all,
                     type: 'GET',
@@ -971,25 +1009,25 @@
                     error: function(xhr, status, error) {}
                 });
             });
-            $('.check-all').on('click', function () {
+            $('.check-all').on('click', function() {
                 var checkAll = $('.check-all').prop('checked');
                 if (checkAll) {
                     $('.checker').prop('checked', true);
-                    $('.print-all-row').removeAttr('disabled','disabled');
+                    $('.print-all-row').removeAttr('disabled', 'disabled');
                 } else {
                     $('.checker').prop('checked', false);
-                    $('.print-all-row').attr('disabled','disabled');
+                    $('.print-all-row').attr('disabled', 'disabled');
                 }
             });
-            $('.checker').on('click', function(){
-                if($('.checker').length == $('.checker:checked').length) {
+            $('.checker').on('click', function() {
+                if ($('.checker').length == $('.checker:checked').length) {
                     $('.check-all').prop('checked', true);
-                    $('.print-all-row').removeAttr('disabled','disabled');
+                    $('.print-all-row').removeAttr('disabled', 'disabled');
                 } else {
                     $('.check-all').prop('checked', false);
-                    $('.print-all-row').attr('disabled','disabled');
+                    $('.print-all-row').attr('disabled', 'disabled');
                 }
             });
-        })/* .on('keyup', function() {}) */;
+        }) /* .on('keyup', function() {}) */ ;
     </script>
 @endsection
