@@ -93,4 +93,41 @@ class HistoryController extends Controller
     {
         //
     }
+
+    public function notifications(Request $request)
+    {
+        if ($request->ajax()) {
+            $allActivityNotifBar = DB::table('histories')
+                ->join('users','users.id','histories.created_by')
+                ->where('histories.created_by',Auth::user()->id)
+                ->select(
+                    'histories.name_history',
+                    'histories.content_history',
+                    'histories.alert_history',
+                    'histories.action_history',
+                    'histories.created_at'
+                )
+                ->get();
+            $notificationLists = '';
+            foreach($allActivityNotifBar as $key => $allActivityNotifBar) {
+                $diffTime = Carbon::parse($allActivityNotifBar->created_at)->diffForHumans();
+                $notificationLists .= '
+                    <div class="nk-notification-item dropdown-inner">
+                        <div class="nk-notification-icon">
+                            <em class="icon icon-circle bg-'.$allActivityNotifBar->alert_history.'-dim ni ni-'.$allActivityNotifBar->action_history.'"></em>
+                        </div>
+                        <div class="nk-notification-content">
+                            <div class="nk-notification-text">'.$allActivityNotifBar->content_history.'</div>
+                            <div class="nk-notification-time">'.$diffTime.'</div>
+                        </div>
+                    </div>
+                ';
+            }
+            $data = array(
+                'notifications'  => $notificationLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
 }

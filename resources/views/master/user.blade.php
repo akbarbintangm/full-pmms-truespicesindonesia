@@ -451,7 +451,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: "{{ route('user') }}",
+                ajax: "{{ route('all-user') }}",
                 columns: [
                 {data: 'id', name: 'users.id', orderable:true, searchable:false},
                 {data: 'profil', name: 'users.name', orderable:true, searchable:true},

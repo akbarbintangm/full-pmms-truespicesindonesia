@@ -22,6 +22,31 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+        $countTotalUser = DB::table('users')->count();
+        $lastID = DB::table('users')->latest()->first();
+        $allUsers = DB::table('users')
+                    ->join('users as users1','users1.id','users.created_by')
+                    ->join('menu_accesses','menu_accesses.kode_role','users.role')
+                    ->select('users.*','users1.name as created_by','menu_accesses.role')
+                    ->get();
+        $roleSelect1 = DB::table('menu_accesses')->get();
+        $roleSelect2 = DB::table('menu_accesses')->get();
+        return view('master/user', compact(
+            'countTotalUser',
+            'lastID',
+            'allUsers',
+            'roleSelect1',
+            'roleSelect2',
+            'firstName',
+            'lastName'
+        ));
+    }
+
+    public function get_all_users(Request $request) {
         if ($request->ajax()) {
             $dataUsers = DB::table('users')
                     ->join('users as users1','users1.id','users.created_by')
@@ -74,28 +99,6 @@ class UserController extends Controller
                     ->escapeColumns([])
                     ->make();
         }
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ',trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array)-1];
-        $countTotalUser = DB::table('users')->count();
-        $lastID = DB::table('users')->latest()->first();
-        $allUsers = DB::table('users')
-                    ->join('users as users1','users1.id','users.created_by')
-                    ->join('menu_accesses','menu_accesses.kode_role','users.role')
-                    ->select('users.*','users1.name as created_by','menu_accesses.role')
-                    ->get();
-        $roleSelect1 = DB::table('menu_accesses')->get();
-        $roleSelect2 = DB::table('menu_accesses')->get();
-        return view('master/user', compact(
-            'countTotalUser',
-            'lastID',
-            'allUsers',
-            'roleSelect1',
-            'roleSelect2',
-            'firstName',
-            'lastName'
-        ));
     }
 
     public function create(Request $request)

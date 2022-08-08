@@ -90,6 +90,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(UserController::class)->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
+        Route::get('/user/all', 'get_all_users')->name('all-user');
         Route::get('/user/add', 'create')->name('tambah-user');
         Route::get('/user/update', 'update')->name('update-user');
         Route::get('/user/destroy/{id}', 'destroy')->name('hapus-user');
@@ -142,6 +143,6 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {
-        Route::get('/log_aktivitas', 'index')->name('log_aktivitas');
+        Route::get('/notifications', 'notifications')->name('notifications');
     });
 });
