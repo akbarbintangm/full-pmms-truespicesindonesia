@@ -424,6 +424,7 @@ class UserController extends Controller
             $todayActivityUsers = DB::table('histories')
                     ->join('users','users.id','histories.created_by')
                     ->where('histories.created_by',Auth::user()->id)
+                    ->where('histories.created_at', '>=', Carbon::now()->today())
                     ->select(
                         'histories.name_history',
                         'histories.content_history',
@@ -456,6 +457,10 @@ class UserController extends Controller
             $weeklyActivityUsers = DB::table('histories')
                     ->join('users','users.id','histories.created_by')
                     ->where('histories.created_by',Auth::user()->id)
+                    ->whereBetween('histories.created_at', [
+                        Carbon::now()->startOfWeek(),
+                        Carbon::now()->endOfWeek()
+                    ])
                     ->select(
                         'histories.name_history',
                         'histories.content_history',
@@ -488,6 +493,10 @@ class UserController extends Controller
             $monthlyActivityUsers = DB::table('histories')
                     ->join('users','users.id','histories.created_by')
                     ->where('histories.created_by',Auth::user()->id)
+                    ->whereBetween('histories.created_at', [
+                        Carbon::now()->startOfMonth(),
+                        Carbon::now()->endOfMonth()
+                    ])
                     ->select(
                         'histories.name_history',
                         'histories.content_history',
