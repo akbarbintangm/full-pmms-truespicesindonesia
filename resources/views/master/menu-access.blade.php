@@ -236,6 +236,7 @@
                                                         <tr>
                                                             <th>No. Role</th>
                                                             <th>Nama Role</th>
+                                                            <th>Kode Role</th>
                                                             <th>Menu Akses</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
@@ -250,6 +251,9 @@
                                                                     <td>{{ $allMenuAccess->id }}</td>
                                                                     <td>
                                                                         {{ $allMenuAccess->role }}
+                                                                    </td>
+                                                                    <td>
+                                                                        {{ $allMenuAccess->kode_role }}
                                                                     </td>
                                                                     <td>
                                                                         <div class="card card-bordered">
@@ -291,6 +295,7 @@
                                                                                             <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
                                                                                             data-id="{{ $allMenuAccess->id }}"
                                                                                             data-role="{{ $allMenuAccess->role }}"
+                                                                                            data-kode-role="{{ $allMenuAccess->kode_role }}"
                                                                                             data-list-menu="{{ $allMenuAccess->list_menu }}"
                                                                                             data-status="{{ $allMenuAccess->status }}"
                                                                                             >
@@ -388,32 +393,46 @@
                     </a>
                 </div>
                 <div class="modal-body">
-                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
-                        <div class="form-group">
-                            <label class="form-label" for="default-06">Nama User Role</label>
-                            <div class="form-control-wrap ">
-                                <input id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                    <div class="row">
+                        <div class="col-lg">
+                            <h5 class="modal-title">Hak Akses Sebelumnya</h5>
+                            <br>
+                            <div class="card card-bordered">
+                                <ul class="link-list-opt menu_accesses_role">
+                                </ul>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label" for="default-07">Menu Akses</label>
-                            <div class="form-control-wrap">
-                                <select id="list_menu_update" name="list_menu[]" class="form-select form-control form-control-lg" data-search="on" multiple>
-                                    <option value="option_select0" disabled>- Pilih Menu -</option>
-                                    <optgroup>Incoming</optgroup>
-                                    <option value="Kedatangan Bahan Baku">Kedatangan Bahan Baku</option>
-                                    <optgroup>Produksi</optgroup>
-                                    <option value="Transfer Produksi">Transfer Produksi</option>
-                                    <option value="Cracking">Cracking</option>
-                                </select>
-                            </div>
+                        <div class="col-lg">
+                            <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group">
+                                    <label class="form-label" for="default-06">Nama User Role</label>
+                                    <div class="form-control-wrap ">
+                                        <input id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek"
+                                            style="text-transform: capitalize;">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="default-07">Menu Akses Baru</label>
+                                    <div class="form-control-wrap">
+                                        <select id="list_menu_update" name="list_menu[]" class="form-select form-control form-control-lg"
+                                            data-search="on" multiple>
+                                            <option value="option_select0" disabled>- Pilih Menu -</option>
+                                            <optgroup>Incoming</optgroup>
+                                            <option value="Kedatangan Bahan Baku">Kedatangan Bahan Baku</option>
+                                            <optgroup>Produksi</optgroup>
+                                            <option value="Transfer Produksi">Transfer Produksi</option>
+                                            <option value="Cracking">Cracking</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group text-right mt-3">
+                                    <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                                    <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                                </div>
+                            </form>
                         </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -464,6 +483,7 @@
                 $('#valPO').html($('#inPO').val());
             });
             $('.edit-data').on('click', function() {
+                $('.menu_accesses_role').html('');
                 $('#formAdd').trigger("reset");
                 $('#formEdit').trigger("reset");
                 var id = $(this).data('id');
@@ -472,6 +492,16 @@
                 $('#infoPO').val(id);
                 $('#role_update').val(role);
                 $('#list_menu_update').val(list_menu);
+                var list_menu_exploded = list_menu.split(',');
+                for(var i = 0; i < list_menu_exploded.length; i++) {
+                    if (list_menu_exploded[i] == 'Kedatangan Bahan Baku') {
+                        $('.menu_accesses_role').append('<li><a><em class="icon ni ni-setting"></em><span>'+list_menu_exploded[i]+'</span></a></li>');
+                    } else if (list_menu_exploded[i] == 'Transfer Produksi') {
+                        $('.menu_accesses_role').append('<li><a><em class="icon ni ni-notify"></em><span>'+list_menu_exploded[i]+'</span></a></li>');
+                    } else if (list_menu_exploded[i] == 'Cracking') {
+                        $('.menu_accesses_role').append('<li><a><em class="icon ni ni-activity-alt"></em><span>'+list_menu_exploded[i]+'</span></a></li>');
+                    }
+                }
                 var url = '{{ route('update-menu-access', ':id') }}';
                 url = url.replace(':id', id);
                 $('#formEdit').attr('action',url);

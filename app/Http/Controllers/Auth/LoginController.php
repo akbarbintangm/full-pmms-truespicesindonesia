@@ -57,9 +57,9 @@ class LoginController extends Controller
             'email' => 'required',
             'password' => 'required'
         ]);
-        $active = User::where('email',$credentials['email'])->pluck('status')->first();
-        $email = User::where('email',$credentials['email'])->pluck('email')->first();
-        $password = User::where('email',$credentials['email'])->pluck('password')->first();
+        $active = DB::table('users')->where('email',$credentials['email'])->pluck('status')->first();
+        $email = DB::table('users')->where('email',$credentials['email'])->pluck('email')->first();
+        $password = DB::table('users')->where('email',$credentials['email'])->pluck('password')->first();
         $passwordCheck = Hash::check($password, $request->password);
         /* if($email != $credentials['email']) {
             return redirect()->route('auth-login')->with('danger', 'Your Email is wrong.');

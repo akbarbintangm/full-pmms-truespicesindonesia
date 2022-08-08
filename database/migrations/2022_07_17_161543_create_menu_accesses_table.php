@@ -16,6 +16,7 @@ return new class extends Migration
         Schema::create('menu_accesses', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('role');
+            $table->string('kode_role');
             $table->text('list_menu');
             $table->string('status');
             $table->bigInteger('created_by')->nullable();

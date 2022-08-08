@@ -294,9 +294,12 @@
                                     <div class="form-control-select">
                                         <select name="role" class="form-control js-select2" id="role_user" data-search="on">
                                             <option value="default_option" disabled>- Pilih Role -</option>
-                                            <option value="CL">Supervisor</option>
+                                            {{-- <option value="CL">Supervisor</option>
                                             <option value="NMAB">Super Admin</option>
-                                            <option value="MCF">Finance</option>
+                                            <option value="MCF">Finance</option> --}}
+                                            @foreach ($roleSelect1 as $roleSelect1)
+                                                <option value="{{ $roleSelect1->kode_role }}">{{ $roleSelect1->role}}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -363,9 +366,12 @@
                                     <div class="form-control-select">
                                         <select name="role" class="form-control js-select2" id="role_user_update" data-search="on">
                                             <option value="default_option" disabled>- Pilih Role -</option>
-                                            <option value="CL">Supervisor</option>
+                                            {{-- <option value="CL">Supervisor</option>
                                             <option value="NMAB">Super Admin</option>
-                                            <option value="MCF">Finance</option>
+                                            <option value="MCF">Finance</option> --}}
+                                            @foreach ($roleSelect2 as $roleSelect2)
+                                                <option value="{{ $roleSelect2->kode_role }}">{{ $roleSelect2->role}}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>

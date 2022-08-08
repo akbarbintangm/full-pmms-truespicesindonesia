@@ -74,7 +74,7 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        /* return User::create([
+        /* return DB::table('users')->create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
@@ -93,9 +93,9 @@ class RegisterController extends Controller
             'password' => 'The Field is required'
         ]);
         $validated['password'] = Hash::make($validated['password']);
-        $role = 2;
+        $role = 'MCF';
         $status = 'Nonaktif';
-        $userCheck = User::where('email',$validated['email'])->first();
+        $userCheck = DB::table('users')->where('email',$validated['email'])->first();
         if(!$userCheck) {
             DB::table('users')
             ->insert([

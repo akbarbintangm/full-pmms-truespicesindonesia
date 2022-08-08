@@ -15,8 +15,12 @@ return new class extends Migration
     {
         Schema::create('histories', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('created_by')->nullable();
-            $table->bigInteger('updated_by')->nullable();
+            $table->string('name_history');
+            $table->text('content_history');
+            $table->text('alert_history');
+            $table->text('action_history');
+            $table->bigInteger('created_by');
+            $table->bigInteger('updated_by');
             $table->timestamps();
         });
     }

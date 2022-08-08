@@ -22,6 +22,7 @@ return new class extends Migration
             $table->float('berat_netto', 10, 2);
             $table->string('label_detail')->nullable();
             $table->string('label_detail_barcode')->nullable();
+            $table->string('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

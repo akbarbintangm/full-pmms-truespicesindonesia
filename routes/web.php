@@ -101,6 +101,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/view-profile/update', 'update_profile')->name('update-profile');
         Route::get('/view-profile/update/password', 'update_password_profile')->name('update-password-profile');
         Route::get('/account-activity', 'account_activity')->name('account-activity');
+        Route::get('/account-activity/all', 'all_account_activity')->name('all-account-activity');
+        Route::get('/account-activity/today', 'today_account_activity')->name('today-account-activity');
+        Route::get('/account-activity/weekly', 'weekly_account_activity')->name('weekly-account-activity');
+        Route::get('/account-activity/monthly', 'monthly_account_activity')->name('monthly-account-activity');
     });
     /* Menu Access */
     Route::controller(MenuAccessController::class)->group(function () {

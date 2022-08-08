@@ -124,157 +124,65 @@
                                                     <div class="card-inner">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
-                                                                <a class="nav-link active" data-toggle="tab"
-                                                                    href="#tabItem1">All</a>
+                                                                <a class="nav-link active all_history" data-toggle="tab"
+                                                                    href="#all_history">All</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link" data-toggle="tab"
-                                                                    href="#tabItem2">Today</a>
+                                                                <a class="nav-link today_history" data-toggle="tab"
+                                                                    href="#today_history">Today</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link" data-toggle="tab"
-                                                                    href="#tabItem3">Weekly</a>
+                                                                <a class="nav-link weekly_history" data-toggle="tab"
+                                                                    href="#weekly_history">Weekly</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link" data-toggle="tab"
-                                                                    href="#tabItem4">Monthly</a>
+                                                                <a class="nav-link monthly_history" data-toggle="tab"
+                                                                    href="#monthly_history">Monthly</a>
                                                             </li>
                                                         </ul>
                                                         <div class="tab-content">
-                                                            <div class="tab-pane active" id="tabItem1">
-                                                                <table class="datatable-init table">
+                                                            <div class="tab-pane table-responsive-lg active" id="all_history">
+                                                                <table class="{{-- datatable-init --}} table w-100 table-all-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
                                                                             <th>Activity</th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody>
-                                                                        <tr>
-                                                                            <td><em
-                                                                                    class="icon ni ni-calendar-alt-fill mr-1"></em><span>{{ date('l, d F Y - H:i:s') }}
-                                                                                    WIB</span> </td>
-                                                                            <td>
-                                                                                <div
-                                                                                    class="nk-notification-item dropdown-inner p-1">
-                                                                                    <div class="nk-notification-icon">
-                                                                                        <em
-                                                                                            class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
-                                                                                    </div>
-                                                                                    <div class="nk-notification-content">
-                                                                                        <div class="nk-notification-text">
-                                                                                            You have requested to
-                                                                                            <span>Widthdrawl</span>
-                                                                                        </div>
-                                                                                        <div class="nk-notification-time">2
-                                                                                            hrs ago</div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
+                                                                    <tbody></tbody>
                                                                 </table>
                                                             </div>
-                                                            <div class="tab-pane" id="tabItem2">
-                                                                <table class="datatable-init table">
+                                                            <div class="tab-pane table-responsive-lg" id="today_history">
+                                                                <table class="{{-- datatable-init --}} table w-100 table-today-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
                                                                             <th>Activity</th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody>
-                                                                        <tr>
-                                                                            <td><em
-                                                                                    class="icon ni ni-calendar-alt-fill mr-1"></em><span>{{ date('l, d F Y - H:i:s') }}
-                                                                                    WIB</span> </td>
-                                                                            <td>
-                                                                                <div
-                                                                                    class="nk-notification-item dropdown-inner p-1">
-                                                                                    <div class="nk-notification-icon">
-                                                                                        <em
-                                                                                            class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
-                                                                                    </div>
-                                                                                    <div class="nk-notification-content">
-                                                                                        <div class="nk-notification-text">
-                                                                                            You have requested to
-                                                                                            <span>Widthdrawl</span>
-                                                                                        </div>
-                                                                                        <div class="nk-notification-time">2
-                                                                                            hrs ago</div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
+                                                                    <tbody></tbody>
                                                                 </table>
                                                             </div>
-                                                            <div class="tab-pane" id="tabItem3">
-                                                                <table class="datatable-init table">
+                                                            <div class="tab-pane table-responsive-lg" id="weekly_history">
+                                                                <table class="{{-- datatable-init --}} table w-100 table-weekly-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
                                                                             <th>Activity</th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody>
-                                                                        <tr>
-                                                                            <td><em
-                                                                                    class="icon ni ni-calendar-alt-fill mr-1"></em><span>{{ date('l, d F Y - H:i:s') }}
-                                                                                    WIB</span> </td>
-                                                                            <td>
-                                                                                <div
-                                                                                    class="nk-notification-item dropdown-inner p-1">
-                                                                                    <div class="nk-notification-icon">
-                                                                                        <em
-                                                                                            class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
-                                                                                    </div>
-                                                                                    <div class="nk-notification-content">
-                                                                                        <div class="nk-notification-text">
-                                                                                            You have requested to
-                                                                                            <span>Widthdrawl</span>
-                                                                                        </div>
-                                                                                        <div class="nk-notification-time">2
-                                                                                            hrs ago</div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
+                                                                    <tbody></tbody>
                                                                 </table>
                                                             </div>
-                                                            <div class="tab-pane" id="tabItem4">
-                                                                <table class="datatable-init table">
+                                                            <div class="tab-pane table-responsive-lg" id="monthly_history">
+                                                                <table class="{{-- datatable-init --}} table w-100 table-monthly-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
                                                                             <th>Activity</th>
                                                                         </tr>
                                                                     </thead>
-                                                                    <tbody>
-                                                                        <tr>
-                                                                            <td><em
-                                                                                    class="icon ni ni-calendar-alt-fill mr-1"></em><span>{{ date('l, d F Y - H:i:s') }}
-                                                                                    WIB</span> </td>
-                                                                            <td>
-                                                                                <div
-                                                                                    class="nk-notification-item dropdown-inner p-1">
-                                                                                    <div class="nk-notification-icon">
-                                                                                        <em
-                                                                                            class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
-                                                                                    </div>
-                                                                                    <div class="nk-notification-content">
-                                                                                        <div class="nk-notification-text">
-                                                                                            You have requested to
-                                                                                            <span>Widthdrawl</span>
-                                                                                        </div>
-                                                                                        <div class="nk-notification-time">2
-                                                                                            hrs ago</div>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </td>
-                                                                        </tr>
-                                                                    </tbody>
+                                                                    <tbody></tbody>
                                                                 </table>
                                                             </div>
                                                         </div>
@@ -333,7 +241,72 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script>
     $(document).ready(function() {
         $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        var token = '{{ Session::token() }}';
+        var all_histories_table = $('.table-all-activity').DataTable({
+            autoWidth: true,
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('all-account-activity') }}",
+            columns: [
+            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
+            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
+            ]
+        })/* .on('draw', function(){
+        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+        $('input[name="main_checkbox"]').prop('checked', false);
+        $('button#deleteAllBtn').addClass('d-none');
+        }) */;
+        var today_histories_table = $('.table-today-activity').DataTable({
+            autoWidth: true,
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('today-account-activity') }}",
+            columns: [
+            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
+            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
+            ]
+        })/* .on('draw', function(){
+        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+        $('input[name="main_checkbox"]').prop('checked', false);
+        $('button#deleteAllBtn').addClass('d-none');
+        }) */;
+        var weekly_histories_table = $('.table-weekly-activity').DataTable({
+            autoWidth: true,
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('weekly-account-activity') }}",
+            columns: [
+            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
+            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
+            ]
+        })/* .on('draw', function(){
+        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+        $('input[name="main_checkbox"]').prop('checked', false);
+        $('button#deleteAllBtn').addClass('d-none');
+        }) */;
+        var monthly_histories_table = $('.table-monthly-activity').DataTable({
+            autoWidth: true,
+            processing: true,
+            serverSide: true,
+            ajax: "{{ route('monthly-account-activity') }}",
+            columns: [
+            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
+            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
+            ]
+        })/* .on('draw', function(){
+        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+        $('input[name="main_checkbox"]').prop('checked', false);
+        $('button#deleteAllBtn').addClass('d-none');
+        }) */;
     });
+    $(document).on('click', 'nav-item', function() {
+        $('.table-all-activity').DataTable().ajax.reload(null, false);
+        $('.table-today-activity').DataTable().ajax.reload(null, false);
+        $('.table-weekly-activity').DataTable().ajax.reload(null, false);
+        $('.table-monthly-activity').DataTable().ajax.reload(null, false);
+    })
+    </script>
 @endsection

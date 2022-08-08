@@ -25,12 +25,13 @@ class UserController extends Controller
         if ($request->ajax()) {
             $dataUsers = DB::table('users')
                     ->join('users as users1','users1.id','users.created_by')
+                    ->join('menu_accesses','menu_accesses.kode_role','users.role')
                     ->select(
                         'users.id',
                         'users.name',
                         'users.phone',
                         'users.email',
-                        'users.role',
+                        'menu_accesses.role',
                         'users.status',
                         'users.staff_code',
                         'users.status_sdm',
@@ -81,12 +82,17 @@ class UserController extends Controller
         $lastID = DB::table('users')->latest()->first();
         $allUsers = DB::table('users')
                     ->join('users as users1','users1.id','users.created_by')
-                    ->select('users.*','users1.name as created_by')
+                    ->join('menu_accesses','menu_accesses.kode_role','users.role')
+                    ->select('users.*','users1.name as created_by','menu_accesses.role')
                     ->get();
+        $roleSelect1 = DB::table('menu_accesses')->get();
+        $roleSelect2 = DB::table('menu_accesses')->get();
         return view('master/user', compact(
             'countTotalUser',
             'lastID',
             'allUsers',
+            'roleSelect1',
+            'roleSelect2',
             'firstName',
             'lastName'
         ));
@@ -368,7 +374,7 @@ class UserController extends Controller
         }
     }
 
-    public function account_activity()
+    public function account_activity(Request $request)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
@@ -378,5 +384,133 @@ class UserController extends Controller
             'firstName',
             'lastName'
         ));
+    }
+
+    public function all_account_activity(Request $request)
+    {
+        if ($request->ajax()) {
+            $allActivityUsers = DB::table('histories')
+                    ->join('users','users.id','histories.created_by')
+                    ->where('histories.created_by',Auth::user()->id)
+                    ->select(
+                        'histories.name_history',
+                        'histories.content_history',
+                        'histories.alert_history',
+                        'histories.action_history',
+                        'histories.created_at'
+                    );
+            return Datatables::of($allActivityUsers)
+                    ->addIndexColumn()
+                    ->addColumn('date', function($row){
+                        $allActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.all-date', $allActivityUsers);
+                    })
+                    ->addColumn('activity', function($row){
+                        $allActivityUsers['alert_history'] = $row->alert_history;
+                        $allActivityUsers['action_history'] = $row->action_history;
+                        $allActivityUsers['content_history'] = $row->content_history;
+                        $allActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.all-activity', $allActivityUsers);
+                    })
+                    ->rawColumns(['date','activity'])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
+    public function today_account_activity(Request $request)
+    {
+        if ($request->ajax()) {
+            $todayActivityUsers = DB::table('histories')
+                    ->join('users','users.id','histories.created_by')
+                    ->where('histories.created_by',Auth::user()->id)
+                    ->select(
+                        'histories.name_history',
+                        'histories.content_history',
+                        'histories.alert_history',
+                        'histories.action_history',
+                        'histories.created_at'
+                    );
+            return Datatables::of($todayActivityUsers)
+                    ->addIndexColumn()
+                    ->addColumn('date', function($row){
+                        $todayActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.today-date', $todayActivityUsers);
+                    })
+                    ->addColumn('activity', function($row){
+                        $todayActivityUsers['alert_history'] = $row->alert_history;
+                        $todayActivityUsers['action_history'] = $row->action_history;
+                        $todayActivityUsers['content_history'] = $row->content_history;
+                        $todayActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.today-activity', $todayActivityUsers);
+                    })
+                    ->rawColumns(['date','activity'])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
+    public function weekly_account_activity(Request $request)
+    {
+        if ($request->ajax()) {
+            $weeklyActivityUsers = DB::table('histories')
+                    ->join('users','users.id','histories.created_by')
+                    ->where('histories.created_by',Auth::user()->id)
+                    ->select(
+                        'histories.name_history',
+                        'histories.content_history',
+                        'histories.alert_history',
+                        'histories.action_history',
+                        'histories.created_at'
+                    );
+            return Datatables::of($weeklyActivityUsers)
+                    ->addIndexColumn()
+                    ->addColumn('date', function($row){
+                        $weeklyActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.weekly-date', $weeklyActivityUsers);
+                    })
+                    ->addColumn('activity', function($row){
+                        $weeklyActivityUsers['alert_history'] = $row->alert_history;
+                        $weeklyActivityUsers['action_history'] = $row->action_history;
+                        $weeklyActivityUsers['content_history'] = $row->content_history;
+                        $weeklyActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.weekly-activity', $weeklyActivityUsers);
+                    })
+                    ->rawColumns(['date','activity'])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
+    public function monthly_account_activity(Request $request)
+    {
+        if ($request->ajax()) {
+            $monthlyActivityUsers = DB::table('histories')
+                    ->join('users','users.id','histories.created_by')
+                    ->where('histories.created_by',Auth::user()->id)
+                    ->select(
+                        'histories.name_history',
+                        'histories.content_history',
+                        'histories.alert_history',
+                        'histories.action_history',
+                        'histories.created_at'
+                    );
+            return Datatables::of($monthlyActivityUsers)
+                    ->addIndexColumn()
+                    ->addColumn('date', function($row){
+                        $monthlyActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.monthly-date', $monthlyActivityUsers);
+                    })
+                    ->addColumn('activity', function($row){
+                        $monthlyActivityUsers['alert_history'] = $row->alert_history;
+                        $monthlyActivityUsers['action_history'] = $row->action_history;
+                        $monthlyActivityUsers['content_history'] = $row->content_history;
+                        $monthlyActivityUsers['created_at'] = $row->created_at;
+                        return view('components.master.user.activity-user.monthly-activity', $monthlyActivityUsers);
+                    })
+                    ->rawColumns(['date','activity'])
+                    ->escapeColumns([])
+                    ->make();
+        }
     }
 }

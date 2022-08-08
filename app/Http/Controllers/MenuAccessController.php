@@ -17,6 +17,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
+use \Kbs1\Abbreviations\HasAbbreviation;
 
 class MenuAccessController extends Controller
 {
@@ -43,6 +44,7 @@ class MenuAccessController extends Controller
     {
         $list_menu = $request->input('list_menu');
         $list_menu = implode(',', $list_menu);
+        $kode_role = abbreviate($request->input('role'));
         $validated = $request->validate([
             'role' => 'required|max:255',
             'list_menu' => 'required',
@@ -55,6 +57,7 @@ class MenuAccessController extends Controller
         DB::table('menu_accesses')
         ->insert([
             'role'=>$validated['role'],
+            'kode_role'=>$kode_role,
             'list_menu'=>$list_menu,
             'status'=>/* $validated['status'] */ 'Aktif',
             'created_by'=>Auth::user()->id,
@@ -105,6 +108,9 @@ class MenuAccessController extends Controller
 
     public function update($id, Request $request)
     {
+        $list_menu = $request->input('list_menu');
+        $list_menu = implode(',', $list_menu);
+        $kode_role = abbreviate($request->input('role'));
         $validated = $request->validate([
             'role' => 'required|max:255',
             'list_menu' => 'required|max:255',
@@ -118,7 +124,8 @@ class MenuAccessController extends Controller
         ->where('id',$id)
         ->update(array(
             'role'=>$validated['role'],
-            'list_menu'=>$validated['list_menu'],
+            'kode_role'=>$kode_role,
+            'list_menu'=>$list_menu,
             'status'=>/* $validated['status'] */ 'Aktif',
             'created_by'=>Auth::user()->id,
             'created_at'=>Carbon::now(),
