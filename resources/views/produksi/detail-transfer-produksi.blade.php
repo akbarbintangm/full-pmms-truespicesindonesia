@@ -126,6 +126,15 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a href="#" data-toggle="modal" data-target="#add-karung"
+                                                                class="dropdown-toggle btn btn-primary "
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-plus-c"></em><span><span
+                                                                        class="d-none d-md-inline">Tambah Karung</span></a>
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -197,7 +206,7 @@
                                                 <p class="form-label text-danger blink">
                                                     <span class="iconify mr-1" data-icon="clarity:warning-standard-solid"
                                                         data-width="20"></span>
-                                                    Arahkan kursor ke field tersebut, untuk memulai scan label!
+                                                    Klik disini, untuk memulai scan label!
                                                 </p>
                                                 {{-- <form
                                                     action="{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}"
@@ -386,6 +395,44 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
+
+    <div class="modal fade" tabindex="-1" id="add-karung">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Karung</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">No. Karung (Terakhir)</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
+                                        disabled>
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">Jumlah Karung</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
