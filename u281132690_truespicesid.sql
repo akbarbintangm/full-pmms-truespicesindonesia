@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 08, 2022 at 01:08 PM
+-- Generation Time: Aug 08, 2022 at 09:06 PM
 -- Server version: 10.4.22-MariaDB
 -- PHP Version: 8.1.2
 
@@ -95,9 +95,40 @@ CREATE TABLE `histories` (
 --
 
 INSERT INTO `histories` (`id`, `name_history`, `content_history`, `alert_history`, `action_history`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'Add User', 'Tambah User akbarbintangmahendra@gmail.com', 'success', 'plus', 1, 1, '2022-08-08 05:56:09', '2022-08-08 05:56:09'),
-(2, 'Add User', 'Tambah User akbarbintangmahendra@gmail.com', 'success', 'plus', 1, 1, '2022-08-08 05:56:09', '2022-08-08 05:56:09'),
-(3, 'Add User', 'Tambah User akbarbintangmahendra@gmail.com', 'success', 'plus', 1, 1, '2022-08-08 05:56:09', '2022-08-08 05:56:09');
+(1, 'Add User', 'Tambah User akbarbintangmahendra.freelancer@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:12:20', '2022-08-08 18:12:20'),
+(2, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 6, 6, '2022-08-08 18:12:20', '2022-08-08 18:12:20'),
+(3, 'Add Supplier', 'Tambah Supplier - Kadek', 'success', 'plus', 5, 5, '2022-08-08 18:13:54', '2022-08-08 18:13:54'),
+(4, 'Add User', 'Tambah User akbarbintangmahendrahnn@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:15:17', '2022-08-08 18:15:17'),
+(5, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 7, 7, '2022-08-08 18:15:17', '2022-08-08 18:15:17'),
+(6, 'Add User', 'Tambah User eqeqweqe@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:17:41', '2022-08-08 18:17:41'),
+(7, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 8, 8, '2022-08-08 18:17:41', '2022-08-08 18:17:41'),
+(8, 'Add User', 'Tambah User asdasdad@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:19:37', '2022-08-08 18:19:37'),
+(9, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 9, 9, '2022-08-08 18:19:37', '2022-08-08 18:19:37'),
+(10, 'Login', 'Login berhasil', 'success', 'user-check', 5, 5, '2022-08-08 18:38:10', '2022-08-08 18:38:10'),
+(11, 'Add User', 'Tambah User 456456@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:38:24', '2022-08-08 18:38:24'),
+(12, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 10, 10, '2022-08-08 18:38:24', '2022-08-08 18:38:24'),
+(13, 'Add User', 'Tambah User rgfgdfdgfdg@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:40:26', '2022-08-08 18:40:26'),
+(14, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 11, 11, '2022-08-08 18:40:26', '2022-08-08 18:40:26'),
+(15, 'Add User', 'Tambah User 456456456@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:41:50', '2022-08-08 18:41:50'),
+(16, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 12, 12, '2022-08-08 18:41:50', '2022-08-08 18:41:50'),
+(17, 'Add User', 'Tambah User 345345345@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:42:15', '2022-08-08 18:42:15'),
+(18, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 13, 13, '2022-08-08 18:42:15', '2022-08-08 18:42:15'),
+(19, 'Add User', 'Tambah User 32434234@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:43:38', '2022-08-08 18:43:38'),
+(20, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 14, 14, '2022-08-08 18:43:38', '2022-08-08 18:43:38'),
+(21, 'Add User', 'Tambah User 4353534ffsd@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:44:37', '2022-08-08 18:44:37'),
+(22, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 15, 15, '2022-08-08 18:44:37', '2022-08-08 18:44:37'),
+(23, 'Add User', 'Tambah User 234234234@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:46:26', '2022-08-08 18:46:26'),
+(24, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 16, 16, '2022-08-08 18:46:26', '2022-08-08 18:46:26'),
+(25, 'Add User', 'Tambah User 23226262636326@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 18:47:21', '2022-08-08 18:47:21'),
+(26, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 17, 17, '2022-08-08 18:47:21', '2022-08-08 18:47:21'),
+(27, 'Add User', 'Tambah User 8932748973@8979.com', 'success', 'plus', 5, 5, '2022-08-08 19:01:49', '2022-08-08 19:01:49'),
+(28, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 18, 18, '2022-08-08 19:01:49', '2022-08-08 19:01:49'),
+(29, 'Add User', 'Tambah User 345454545434545@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 19:02:40', '2022-08-08 19:02:40'),
+(30, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 19, 19, '2022-08-08 19:02:40', '2022-08-08 19:02:40'),
+(31, 'Add User', 'Tambah User 43544@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 19:03:06', '2022-08-08 19:03:06'),
+(32, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 20, 20, '2022-08-08 19:03:06', '2022-08-08 19:03:06'),
+(33, 'Add User', 'Tambah User 788979@gmail.com', 'success', 'plus', 5, 5, '2022-08-08 19:04:05', '2022-08-08 19:04:05'),
+(34, 'Add User', 'Registrasi User oleh Admin', 'success', 'plus', 21, 21, '2022-08-08 19:04:05', '2022-08-08 19:04:05');
 
 -- --------------------------------------------------------
 
@@ -164,9 +195,9 @@ CREATE TABLE `menu_accesses` (
 --
 
 INSERT INTO `menu_accesses` (`id`, `role`, `kode_role`, `list_menu`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(2, 'Super Admin', 'SA', 'Kedatangan Bahan Baku,Transfer Produksi,Cracking', 'Aktif', 1, 1, '2022-08-08 06:26:35', '2022-08-08 06:26:35'),
-(3, 'Supervisor', 'SUP', 'Kedatangan Bahan Baku,Transfer Produksi,Cracking', 'Aktif', 1, 1, '2022-08-08 06:26:56', '2022-08-08 06:26:56'),
-(5, 'Finance', 'FIN', 'Transfer Produksi', 'Aktif', 1, 1, '2022-08-08 06:39:24', '2022-08-08 06:39:24');
+(1, 'Supervisor', 'SUP', 'Kedatangan Bahan Baku,Transfer Produksi,Cracking', 'Aktif', 1, 1, '2022-08-08 18:11:43', '2022-08-08 18:11:43'),
+(2, 'Super Admin', 'SA', 'Kedatangan Bahan Baku,Transfer Produksi,Cracking', 'Aktif', 1, 1, '2022-08-08 18:11:43', '2022-08-08 18:11:43'),
+(3, 'Finance', 'FIN', 'Kedatangan Bahan Baku', 'Aktif', 1, 1, '2022-08-08 18:11:43', '2022-08-08 18:11:43');
 
 -- --------------------------------------------------------
 
@@ -284,6 +315,7 @@ CREATE TABLE `raw_materials` (
   `no_kode_bahan_baku` bigint(20) DEFAULT NULL,
   `kode_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `nama_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
   `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -315,11 +347,19 @@ CREATE TABLE `suppliers` (
   `nama_supplier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `kode_supplier` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `no_kode_supplier` bigint(20) NOT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
   `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `suppliers`
+--
+
+INSERT INTO `suppliers` (`id`, `nama_supplier`, `kode_supplier`, `no_kode_supplier`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
+(1, 'Kadek', 'TRYSPLR', 1, 'Aktif', 5, 5, '2022-08-08 18:13:54', '2022-08-08 18:13:54');
 
 -- --------------------------------------------------------
 
@@ -367,12 +407,27 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `phone`, `staff_code`, `status_sdm`, `status`, `role`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `created_by`, `updated_by`, `remember_token`, `created_at`, `updated_at`) VALUES
-(1, 'Administrator', NULL, NULL, NULL, 'Aktif', 'SA', 'administrator@gmail.com', NULL, '$2y$10$6QNVymM7Xoc.I9mXN.9y1.95l2tqc8A7QEc6dW/x8zm9VhCkzPID2', NULL, NULL, NULL, 1, 1, 'dt0220QxuAoBbUjXjpvn0ajsbYH7VaQPwfOQST94NVEHYAVQUTo9BuRQcKsP', '2022-08-08 05:56:09', '2022-08-08 05:56:09'),
-(2, 'Developer', NULL, NULL, NULL, 'Aktif', 'SA', 'developer@gmail.com', NULL, '$2y$10$OwzWMgK39SGRPox.lTQpDOjko0rXFnMyCBFS.7/2fHAo/MxaZ4zLG', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 05:56:09', '2022-08-08 05:56:09'),
-(3, 'User', NULL, NULL, NULL, 'Nonaktif', 'FIN', 'user@gmail.com', NULL, '$2y$10$0adUURvH9TOwgpHlG.u0XeU7qt3eXKMWWM11KSeTfRgdSNet.VVA2', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 05:56:09', '2022-08-08 05:56:09'),
-(4, 'Programmer', NULL, NULL, NULL, 'Aktif', 'SA', 'programmer@gmail.com', NULL, '$2y$10$o9UEbh3DzWvGs5Nd3uWZQ.XCaEo/hs7JcJ84d8ujYkJ14OPbBJsEq', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 05:56:10', '2022-08-08 05:56:10'),
-(5, 'Akbar Bintang Mahendra', NULL, NULL, NULL, 'Aktif', 'SA', 'akbarbintangmahendra@gmail.com', NULL, '$2y$10$DPRVP03RFaGzXQ2rlFfOduJrN0G.dh6vW8biJ3km7pa2E4Z74Qz8y', NULL, NULL, NULL, 1, 1, 'ynnUny32PT1VtB71JbJjCnpRAvrI8rK6qK6TEysTqm0PUU4LChVm8jUqj1oy', '2022-08-08 05:56:10', '2022-08-08 05:56:10'),
-(6, 'Hendra Surya Akbar', '+6287863385482', NULL, NULL, 'Nonaktif', 'SUP', 'hendrasuryaakbar@gmail.com', NULL, '$2y$10$Fxltgx2/y9GLVohX9bynM.s0VUMeV7YPC4Oj6wIX3vk8x0WTpzsEu', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 06:35:24', '2022-08-08 06:36:59');
+(1, 'Administrator', NULL, NULL, NULL, 'Aktif', 'SA', 'administrator@gmail.com', NULL, '$2y$10$Mj1rSOiR7nrpBTs88tNykeaTgLwMA0z0Ng9UZR3J7Y99dueAxBKxG', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 18:10:22', '2022-08-08 18:10:22'),
+(2, 'Developer', NULL, NULL, NULL, 'Aktif', 'SA', 'developer@gmail.com', NULL, '$2y$10$ehUrNjfBD9vsus23TG193urmtqfwxtRJH9kYv2id9J2MQPi.aLDzW', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 18:10:22', '2022-08-08 18:10:22'),
+(3, 'User', NULL, NULL, NULL, 'Nonaktif', 'FIN', 'user@gmail.com', NULL, '$2y$10$FPZGU5ezQ9ZPx0Zyw/7LyOuWdB32CGbIKxalpLi0PCZeD9uXg1d2O', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 18:10:22', '2022-08-08 18:10:22'),
+(4, 'Programmer', NULL, NULL, NULL, 'Aktif', 'SA', 'programmer@gmail.com', NULL, '$2y$10$4p1iqOhgg3bEMXZmqySZ/OeMn5L.TtbXS5KFR/S1vFZuegYRIX5Oe', NULL, NULL, NULL, 1, 1, NULL, '2022-08-08 18:10:22', '2022-08-08 18:10:22'),
+(5, 'Akbar Bintang Mahendra', NULL, NULL, NULL, 'Aktif', 'SA', 'akbarbintangmahendra@gmail.com', NULL, '$2y$10$f5hIjdoQmisf1n4o8h0MnONZ5hB3FoVoZCjXSq900jSX8ZwSQHeJe', NULL, NULL, NULL, 1, 1, 'rzrIQM9l6d6LzJRbhKQn5u9i4SG1GnQHd4ITkD2X022fThT7fFHkIzkrVYMN', '2022-08-08 18:10:22', '2022-08-08 18:10:22'),
+(6, 'Hendra Surya Akbar', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', 'akbarbintangmahendra.freelancer@gmail.com', NULL, '$2y$10$WNiNocLd02eILdd7OC1iMezVi/QhgVDxwAou2keJ8uk8MaXMVsZ.e', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:12:20', '2022-08-08 18:12:20'),
+(7, 'Hendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', 'akbarbintangmahendrahnn@gmail.com', NULL, '$2y$10$GbYdrcOO76MTadBvTY1ADu9EL3xYTeywkQLr8D1EoqClGKexMHsoi', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:15:17', '2022-08-08 18:15:17'),
+(8, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', 'eqeqweqe@gmail.com', NULL, '$2y$10$nzXddsfPZ70A9TT03o3O/.sTaG3OE.FfxMhp1HKhrHFX77ZXHb4su', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:17:41', '2022-08-08 18:17:41'),
+(9, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', 'asdasdad@gmail.com', NULL, '$2y$10$QPVOhjI1QT/Y.TJZe15opOs/OQi143ty6BTRXbfTr4QcMlho2C7Gu', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:19:37', '2022-08-08 18:19:37'),
+(10, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', '456456@gmail.com', NULL, '$2y$10$LJ3RmHbcbgrMO4q15cpiKeV5xBC9e.EflihTBp4XmO1AeFVmbDA7.', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:38:24', '2022-08-08 18:38:24'),
+(11, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', 'rgfgdfdgfdg@gmail.com', NULL, '$2y$10$Kd3815h5k3S7Q/ctbmJPVu495.zTJb9sKGlJ3k1/D04w4c29aVGWy', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:40:26', '2022-08-08 18:40:26'),
+(12, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', '456456456@gmail.com', NULL, '$2y$10$1ltTCHuxd7OiNdnPSixhruETP0skd6aQ./KrBpfBefikdejX/rSra', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:41:50', '2022-08-08 18:41:50'),
+(13, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', '345345345@gmail.com', NULL, '$2y$10$cYXAtpcp8qA.pWYNumWb4.MEeXvx32Y.8PcMty4snIIpGuW4ETjQK', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:42:15', '2022-08-08 18:42:15'),
+(14, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', '32434234@gmail.com', NULL, '$2y$10$2O2ayRpChpeoGZBf0yWWNOThc/lN9CpSDZJ/Uwr23ngVN5CtlueV6', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:43:38', '2022-08-08 18:43:38'),
+(15, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', '4353534ffsd@gmail.com', NULL, '$2y$10$r16iEdv4qLa.l5ohp9VosuO907ZydqHYZlwsZSnCwXAGglNoXsbB.', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:44:37', '2022-08-08 18:44:37'),
+(16, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', '234234234@gmail.com', NULL, '$2y$10$dNBoRSti1HbV5v2hvOV8g.kkPbWNSiwXqeT7lmZR9R9QHKAEL5aoq', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:46:26', '2022-08-08 18:46:26'),
+(17, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', '23226262636326@gmail.com', NULL, '$2y$10$EewaXF03JP7ZUDRJQAoauuRCxZqQfna1.wCt0/ruL24dKEkj9G12m', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 18:47:21', '2022-08-08 18:47:21'),
+(18, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', '8932748973@8979.com', NULL, '$2y$10$isnYNrPAcC0jZJ9dHdV/m.RL6TlLWiaK.48TC/uhbQ.IBkV1WY1qq', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 19:01:49', '2022-08-08 19:01:49'),
+(19, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SUP', '345454545434545@gmail.com', NULL, '$2y$10$oR1aUSFw7U3jv5gUG8bS/OETA5VmN0wfm8b5yiYr7csV8KYYikQVW', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 19:02:40', '2022-08-08 19:02:40'),
+(20, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'FIN', '43544@gmail.com', NULL, '$2y$10$JSyAhQe1.gSfjcn4eEciBumQAF1wnUtzDi2iQWXyIlhcCzxFv/pmi', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 19:03:06', '2022-08-08 19:03:06'),
+(21, 'Akbar Bintang Mahendra', '+6287863385482', NULL, NULL, 'Nonaktif', 'SA', '788979@gmail.com', NULL, '$2y$10$.Zevx3ujS7Af2sLzrIaVE.A77knGZMN0MgHOmLLC9ucqHhmqh0COm', NULL, NULL, NULL, 5, 5, NULL, '2022-08-08 19:04:05', '2022-08-08 19:04:05');
 
 -- --------------------------------------------------------
 
@@ -533,7 +588,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `histories`
 --
 ALTER TABLE `histories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `labels`
@@ -551,7 +606,7 @@ ALTER TABLE `label_details`
 -- AUTO_INCREMENT for table `menu_accesses`
 --
 ALTER TABLE `menu_accesses`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `migrations`
@@ -593,7 +648,7 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `suppliers`
 --
 ALTER TABLE `suppliers`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `transactions`
@@ -605,7 +660,7 @@ ALTER TABLE `transactions`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT for table `websites`
