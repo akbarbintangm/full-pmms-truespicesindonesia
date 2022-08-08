@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Detail Label Print
+    Detail Incoming Bahan Baku
 @endsection
 
 @section('body')
@@ -107,7 +107,7 @@
                                         <h3 class="nk-block-title page-title">
                                             <a href="{{ route('label-print') }}"><em
                                                     class="icon ni ni-chevron-left-c mr-3"></em></a>
-                                            Detail Label Print
+                                            Detail Incoming Bahan Baku
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
@@ -128,33 +128,13 @@
                                                     <li>
                                                         <div class="drodown">
                                                             <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="modal" data-target="#print-excel"
                                                                 data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
-                                                                    </em>Export</a>
-                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li>
-                                                                        <a class="justify"><span><em
-                                                                                    class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a class="justify">
-                                                                            <span><em
-                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
-                                                                        </a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
+                                                                </em>Export</a>
+
                                                         </div>
                                                     </li>
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a href="#" data-toggle="modal" data-target="#add-karung"
-                                                                class="dropdown-toggle btn btn-primary "
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-plus-c"></em><span><span
-                                                                        class="d-none d-md-inline">Tambah Karung</span></a>
-                                                        </div>
-                                                    </li>
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -271,10 +251,11 @@
                                                                                                 href="#"><em
                                                                                                     class="icon ni ni-plus-round-fill mr-2"></em>Tambah
                                                                                                 Berat Sak</a>
-                                                                                            <a class="reset-all-row dropdown-item"
+                                                                                            <button
+                                                                                                class="reset-all-row dropdown-item"
                                                                                                 href="#"><em
                                                                                                     class="icon ni ni-undo mr-2"
-                                                                                                    disabled="disabled"></em>Reset</a>
+                                                                                                    disabled="disabled"></em>Reset</button>
 
                                                                                         </div>
 
@@ -316,9 +297,10 @@
                                                                                                 href="#"><em
                                                                                                     class="icon ni ni-plus-round-fill mr-2"></em>Tambah
                                                                                                 Berat Sak</a>
-                                                                                            <a class="reset-all-row dropdown-item"
+                                                                                            <button
+                                                                                                class="reset-all-row dropdown-item"
                                                                                                 href="#"><em
-                                                                                                    class="icon ni ni-undo mr-2"></em>Reset</a>
+                                                                                                    class="icon ni ni-undo mr-2"></em>Reset</button>
 
                                                                                         </div>
                                                                                 @endif
@@ -527,7 +509,7 @@
                     <form class="form-validate is-alter">
                         <div class="form-control-wrap">
                             <div class="input-group">
-                                <input type="text" class="form-control">
+                                <input type="text" class="form-control" placeholder="0.2">
                                 <div class="input-group-append">
                                     <span class="input-group-text">Kg
                                     </span>
@@ -546,30 +528,36 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="add-karung">
+    <div class="modal fade" tabindex="-1" id="print-excel">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Karung</h5>
+                    <h5 class="modal-title">Report Incoming Bahan Baku</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
                 </div>
                 <div class="modal-body">
                     <form class="form-validate is-alter">
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. Karung (Terakhir)</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
-                                        disabled>
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Kedatangan</label>
+                            <div class="input-group form-control-wrap">
+                                <div class="input-daterange date-picker-range input-group"> <input type="text"
+                                        class="form-control" />
+                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
                                 </div>
                             </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">Jumlah Karung</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                                </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">No. PO / Label</label>
+                            <div class="form-control-wrap">
+                                <select class="form-control" data-search="on">
+                                    <option value="" selected disabled>- Pilih Label -</option>
+                                    <option value="">Label 1</option>
+                                    <option value="">Label 2</option>
+                                    <option value="">Label 3</option>
+                                    <option value="">Label 4</option>
+                                </select>
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
