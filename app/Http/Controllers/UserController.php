@@ -46,6 +46,17 @@ class UserController extends Controller
         ));
     }
 
+    public function get_count_users(Request $request) {
+        if ($request->ajax()) {
+            $countTotalUser = DB::table('users')->count();
+            if ($countTotalUser) {
+                return json_encode(['code'=>1,'count'=>$countTotalUser]);
+            } else {
+                return json_encode(['code'=>0,'count'=>'ERROR']);
+            }
+        }
+    }
+
     public function get_all_users(Request $request) {
         if ($request->ajax()) {
             $dataUsers = DB::table('users')

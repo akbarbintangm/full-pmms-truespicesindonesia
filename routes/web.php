@@ -86,8 +86,9 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(SupplierController::class)->group(function () {
         Route::get('/supplier', 'index')->name('supplier');
         Route::get('/supplier/all', 'get_all_suppliers')->name('all-supplier');
-        Route::post('/supplier/add', 'create')->name('tambah-supplier');
-        Route::post('/supplier/update/{id}', 'update')->name('update-supplier');
+        Route::get('/supplier/count', 'get_count_suppliers')->name('count-supplier');
+        Route::get('/supplier/add', 'create')->name('tambah-supplier');
+        Route::get('/supplier/update/{id}', 'update')->name('update-supplier');
         Route::get('/supplier/destroy/{id}', 'destroy')->name('hapus-supplier');
     });
     /* User */
@@ -95,6 +96,7 @@ Route::middleware(['auth'])->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
         Route::get('/user/all', 'get_all_users')->name('all-user');
+        Route::get('/user/count', 'get_count_users')->name('count-user');
         Route::get('/user/add', 'create')->name('tambah-user');
         Route::get('/user/update', 'update')->name('update-user');
         Route::get('/user/destroy/{id}', 'destroy')->name('hapus-user');
@@ -148,5 +150,6 @@ Route::middleware(['auth'])->group(function () {
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {
         Route::get('/notifications', 'notifications')->name('notifications');
+        Route::get('/notifications/get', 'get_notifications')->name('get-notifications');
     });
 });

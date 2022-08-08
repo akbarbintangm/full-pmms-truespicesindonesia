@@ -23,12 +23,12 @@
                 <ul class="nk-quick-nav">
                     <li class="dropdown notification-dropdown">
                         <a href="#" class="dropdown-toggle nk-quick-nav-icon notifications" data-toggle="dropdown">
-                            <div class="icon-status icon-status-info"><em class="icon ni ni-bell"></em></div>
+                            <div id="dot-notifications" class="icon-status"><em class="icon ni ni-bell"></em></div>
                         </a>
                         <div class="dropdown-menu dropdown-menu-xl dropdown-menu-right">
                             <div class="dropdown-head">
                                 <span class="sub-title nk-dropdown-title">Notifications</span>
-                                <a href="#">Mark All as Read</a>
+                                {{-- <a href="#">Mark All as Read</a> --}}
                             </div>
                             <div class="dropdown-body">
                                 <div class="nk-notification">

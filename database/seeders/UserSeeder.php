@@ -18,7 +18,6 @@ class UserSeeder extends Seeder
     public function run()
     {
         DB::table('users')->insert([
-            'id' => '1',
             'name' => 'Administrator',
             'status' => 'Aktif',
             'role' => /* 'NMAB' */ 'SA',
@@ -31,7 +30,6 @@ class UserSeeder extends Seeder
         ]);
 
         DB::table('users')->insert([
-            'id' => '2',
             'name' => 'Developer',
             'status' => 'Aktif',
             'role' => /* 'NMAB' */ 'SA',
@@ -44,7 +42,6 @@ class UserSeeder extends Seeder
         ]);
 
         DB::table('users')->insert([
-            'id' => '3',
             'name' => 'User',
             'status' => 'Nonaktif',
             'role' => /* 'MCF' */ 'FIN',
@@ -57,7 +54,6 @@ class UserSeeder extends Seeder
         ]);
 
         DB::table('users')->insert([
-            'id' => '4',
             'name' => 'Programmer',
             'status' => 'Aktif',
             'role' => /* 'NMAB' */ 'SA',

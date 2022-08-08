@@ -39,12 +39,30 @@
     {{-- <script src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js" type="text/javascript"></script> --}}
     @yield('script')
     <script type="text/javascript">
+        function reloadDotsNotifications(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('get-notifications') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('#dot-notifications').removeClass('icon-status-light');
+                    $('#dot-notifications').removeClass('icon-status-success');
+                },
+                success:function(data) {
+                    $('#dot-notifications').addClass(data.dots_notifications);
+                }
+            });
+            return data;
+        }
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
-            var count_total_user = parseInt($('.count-total-user').html());
             $('.notifications').on('click', function () {
-                $('.nk-notification').html('');
                 $.ajax({
                     url: '{{ route('notifications') }}',
                     method: 'GET',
@@ -53,10 +71,11 @@
                     async: true,
                     dataType: 'json',
                     beforeSend: function() {
-                        $('.nk-notification').html('');
+                        // $('.dot-notifications').addClass('icon-status-success').removeClass('icon-status-light');
                     },
                     success:function(data) {
                         $('.nk-notification').html(data.notifications);
+                        $('#dot-notifications').removeClass('icon-status-success').addClass('icon-status-light');
                     }
                 });
             });
@@ -65,5 +84,4 @@
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
 </body>
-
 </html>

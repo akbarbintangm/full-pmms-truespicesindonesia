@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('nama_supplier');
             $table->string('kode_supplier');
             $table->bigInteger('no_kode_supplier');
+            $table->string('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

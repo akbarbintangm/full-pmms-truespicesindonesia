@@ -274,9 +274,9 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah Supplier</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="button-close-modal close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
                     {{-- <form id="formAdd" action="{{ route('tambah-supplier') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
@@ -309,7 +309,7 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-save-user btn btn-lg btn-primary">Simpan</button>
                         </div>
                     {{-- </form> --}}
                 </div>
@@ -325,20 +325,19 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Edit Supplier</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="button-close-modal close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Supplier</label>
                                 <div class="form-control-wrap ">
                                     <input id="no_kode_supplier_update" name="no_kode_supplier" type="number" class="form-control" readonly>
                                 </div>
-
                             </div>
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">Kode Supplier</label>
@@ -355,9 +354,9 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-update-supplier btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -396,6 +395,25 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+        function reloadCountSupplier(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-supplier') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-supplier').html();
+                },
+                success:function(data) {
+                    $('.count-total-supplier').html(data.count);
+                }
+            });
+            return data;
+        }
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
@@ -417,9 +435,8 @@
             $('input[name="main_checkbox"]').prop('checked', false);
             $('button#deleteAllBtn').addClass('d-none');
             }) */;
-            $('.edit-data').on('click', function() {
-                $('#formAdd').trigger("reset");
-                $('#formEdit').trigger("reset");
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
                 var nama_supplier = $(this).data('nama-supplier');
                 var kode_supplier = $(this).data('kode-supplier');
@@ -429,38 +446,137 @@
                 $('#no_kode_supplier_update').val(no_kode_supplier);
                 var url = '{{ route('update-supplier', ':id') }}';
                 url = url.replace(':id', id);
-                $('#formEdit').attr('action',url);
+                $(document).on('click', '.button-update-supplier', function(e) {
+                    e.preventDefault();
+                    var nama_supplier = $('#nama_supplier_update').val();
+                    var kode_supplier = $('#kode_supplier_update').val();
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        enctype: 'multipart/form-data',
+                        _token: token,
+                        data: {
+                            id : id,
+                            nama_supplier: nama_supplier,
+                            kode_supplier: kode_supplier,
+                        },
+                        async: false,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success:function(data) {
+                            if(data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSupplier();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 5000,
+                                    toast: true
+                                });
+                            } else if (data.code == 1) {
+                                $('#nama_supplier').val('');
+                                $('#kode_supplier').val('');
+                                $('#no_kode_supplier').val('');
+                                $('.button-close-modal').trigger('click');
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSupplier();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            }
+                        }
+                    });
+                });
             });
-            $('.delete-data').on('click', function() {
+            $(document).on('click', '.delete-data', function() {
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-supplier', ':id') }}';
                 url = url.replace(':id', id);
-                $('.delete-button').on('click', function() {
-                    location.href = url;
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus supplier ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: false,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSupplier();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSupplier();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountSupplier();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
                 });
             });
-
             $('.button-save-user').on('click', function () {
-                var role_user = $('#role_user').val();
-                var name_user = $('#name_user').val();
-                var email_user = $('#email_user').val();
-                var phone_user = $('#phone_user').val();
+                var nama_supplier = $('#nama_supplier').val();
+                var kode_supplier = $('#kode_supplier').val();
+                // var no_kode_supplier = $('#no_kode_supplier').val();
                 $.ajax({
-                    url: '{{ route('tambah-user') }}',
+                    url: '{{ route('tambah-supplier') }}',
                     method: 'GET',
                     enctype: 'multipart/form-data',
                     data: {
-                        role_user: role_user,
-                        name_user: name_user,
-                        email_user: email_user,
-                        phone_user: phone_user
+                        nama_supplier: nama_supplier,
+                        kode_supplier: kode_supplier,
+                        // no_kode_supplier: no_kode_supplier
                     },
-                    async: true,
+                    async: false,
                     dataType: 'json',
                     beforeSend: function() {},
                     success:function(data) {
                         if(data.code == 0) {
-                            $.each(data.error, function(prefix, val){});
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSupplier();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -470,13 +586,13 @@
                                 toast: true
                             });
                         } else if (data.code == 1) {
-                            $('#role_user').val('- Pilih Role -');
-                            $('#name_user').val('');
-                            $('#email_user').val('');
-                            $('#phone_user').val('');
+                            $('#nama_supplier').val('');
+                            $('#kode_supplier').val('');
+                            $('#no_kode_supplier').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
-                            $('.count-total-user').html(count_total_user+1);
+                            reloadCountSupplier();
+                            reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',

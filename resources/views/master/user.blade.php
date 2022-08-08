@@ -443,6 +443,25 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
+        function reloadCountUser(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-user') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-user').html();
+                },
+                success:function(data) {
+                    $('.count-total-user').html(data.count);
+                }
+            });
+            return data;
+        }
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
@@ -467,8 +486,6 @@
             }) */;
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
-                //$('#formAdd').trigger("reset");
-                //$('#formEdit').trigger("reset");
                 var id = $(this).data('id');
                 var name = $(this).data('name');
                 var phone = $(this).data('phone');
@@ -506,6 +523,8 @@
                         beforeSend: function() {},
                         success:function(data) {
                             if(data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountUser();
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
@@ -521,6 +540,8 @@
                                 $('#phone_user_update').val('');
                                 $('.button-close-modal').trigger('click');
                                 $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountUser();
+                                reloadDotsNotifications();
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',
@@ -552,12 +573,13 @@
                             data: {
                                 id: id,
                             },
-                            async: true,
+                            async: false,
                             dataType: 'json',
                             beforeSend: function() {},
                             success:function(data) {
                                 if(data.code == 0) {
-                                    $.each(data.error, function(prefix, val){});
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -568,7 +590,8 @@
                                     });
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    $('.count-total-user').html(count_total_user-1);
+                                    reloadCountUser();
+                                    reloadDotsNotifications();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
@@ -581,6 +604,7 @@
                             }
                         });
                     } else if (result.isDenied) {
+                        reloadCountUser();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -610,12 +634,13 @@
                             data: {
                                 id: id,
                             },
-                            async: true,
+                            async: false,
                             dataType: 'json',
                             beforeSend: function() {},
                             success:function(data) {
                                 if(data.code == 0) {
-                                    $.each(data.error, function(prefix, val){});
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -626,6 +651,8 @@
                                     });
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    reloadDotsNotifications();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
@@ -638,6 +665,7 @@
                             }
                         });
                     } else if (result.isDenied) {
+                        reloadCountUser();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -667,12 +695,13 @@
                             data: {
                                 id: id,
                             },
-                            async: true,
+                            async: false,
                             dataType: 'json',
                             beforeSend: function() {},
                             success:function(data) {
                                 if(data.code == 0) {
-                                    $.each(data.error, function(prefix, val){});
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -683,6 +712,8 @@
                                     });
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    reloadDotsNotifications();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
@@ -695,6 +726,7 @@
                             }
                         });
                     } else if (result.isDenied) {
+                        reloadCountUser();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -721,12 +753,13 @@
                         email_user: email_user,
                         phone_user: phone_user
                     },
-                    async: true,
+                    async: false,
                     dataType: 'json',
                     beforeSend: function() {},
                     success:function(data) {
                         if(data.code == 0) {
-                            $.each(data.error, function(prefix, val){});
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountUser();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -742,7 +775,8 @@
                             $('#phone_user').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
-                            $('.count-total-user').html(count_total_user+1);
+                            reloadCountUser();
+                            reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',

@@ -131,4 +131,33 @@ class HistoryController extends Controller
             return json_encode($data);
         }
     }
+
+    public function get_notifications(Request $request)
+    {
+        if ($request->ajax()) {
+            $getAllActivityNotifBar = DB::table('histories')
+                ->join('users','users.id','histories.created_by')
+                ->where('histories.created_by',Auth::user()->id)
+                ->where('histories.created_at', '=', Carbon::now())
+                ->select(
+                    'histories.name_history',
+                    'histories.content_history',
+                    'histories.alert_history',
+                    'histories.action_history',
+                    'histories.created_at'
+                )
+                ->first();
+            $notificationDots = '';
+            if($getAllActivityNotifBar) {
+                $notificationDots .= 'icon-status-success';
+            } else {
+                $notificationDots .= 'icon-status-success';
+            }
+            $data = array(
+                'dots_notifications'  => $notificationDots,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
 }

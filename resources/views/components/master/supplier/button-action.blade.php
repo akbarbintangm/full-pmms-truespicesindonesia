@@ -13,7 +13,7 @@
                     </a>
                 </li>
                 <li>
-                    <a {{-- data-toggle="modal" data-target="#modalDelete" --}} class="delete-data justify"
+                    <a class="delete-data justify" {{-- data-toggle="modal" data-target="#modalDelete" --}}
                         style="cursor:pointer;" data-id="{{ $id }}">
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                     </a>
