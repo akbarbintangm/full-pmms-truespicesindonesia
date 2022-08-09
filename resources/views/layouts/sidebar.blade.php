@@ -167,22 +167,21 @@
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item @yield('produksi-harian-data-menu-item')">
-                                <a href="{{ route('harian-produksi') }}" class="nk-menu-link"><span
-                                        class="nk-menu-text">Data
-                                        Harian Produksi</span></a>
+                                <a href="{{ route('share-line') }}" class="nk-menu-link"><span
+                                        class="nk-menu-text">Share Line</span></a>
                             </li>
-                            <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
+                            {{-- <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
                                 <a href="{{ route('report-harian-produksi') }}" class="nk-menu-link"><span
                                         class="nk-menu-text">Laporan Harian
                                         Produksi</span></a>
-                            </li>
+                            </li> --}}
                         </ul><!-- .nk-menu-sub -->
                     </li>
-                    <li class="nk-menu-item @yield('produksi-wip-menu-item')">
+                    {{-- <li class="nk-menu-item @yield('produksi-wip-menu-item')">
                         <a href="{{ route('wip-produksi') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>
                             <span class="nk-menu-text">WIP Produksi</span></a>
-                    </li>
+                    </li> --}}
                 </ul>{{-- .nk-menu --}}
             </div>
             <div class="nk-menu-content @yield('user-menu-content')" data-content="navUser">

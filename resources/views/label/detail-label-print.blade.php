@@ -173,9 +173,9 @@
                                                                     </b> Bag
                                                                 </h5>
                                                             </div>
-                                                            <div class="col-xxl-4 my-3">
+                                                            <div class="my-3">
                                                                 <div class="row g-4">
-                                                                    <div class="col-sm-6 col-xxl-12">
+                                                                    <div class="col-sm-6">
                                                                         <div
                                                                             class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                             <div class="amount text-dark">
@@ -189,7 +189,7 @@
                                                                                 Total Berat Estimasi</div>
                                                                         </div>
                                                                     </div>
-                                                                    <div class="col-sm-6 col-xxl-12">
+                                                                    <div class="col-sm-6">
                                                                         <div
                                                                             class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                             <div class="amount text-dark">
