@@ -236,62 +236,47 @@
                         <div class="form-group">
                             <label class="form-label" for="email-address">Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
+                                <select class="form-select form-control form-control-lg" data-search="on" id="search_label">
                                     <option value="default_option" disabled>- Cari Label -</option>
-                                    <option value="x1">X.CL.FRD.001</option>
-                                    <option value="x">X.NMSAT.FRD.001</option>
-                                    <option value="x">X.NMSHL.STV.001</option>
+                                    <option value="weight-1">X.CL.FRD.001</option>
+                                    <option value="weight-2">X.NMSAT.FRD.001</option>
+                                    <option value="weight-3">X.NMSHL.STV.001</option>
                                 </select>
                             </div>
-                            <div class="card card-bordered mt-2">
+                            <div class="card card-bordered mt-2 weight-1 card-weight">
                                 <div class="card-inner stretch flex-column">
                                     <div class="card-title-group">
                                         <div class="card-title card-title-sm">
-                                            <h6 class="title">Sessions by Device</h6>
+                                            <h6 class="title">Total Berat Bersih & Kusam</h6>
                                         </div>
                                         <div class="card-tools">
                                             <div class="drodown"> <a href="#"
-                                                    class="dropdown-toggle dropdown-indicator btn btn-sm btn-outline-light btn-white"
-                                                    data-bs-toggle="dropdown">30 Days</a>
-                                                <div class="dropdown-menu dropdown-menu-end dropdown-menu-xs">
-                                                    <ul class="link-list-opt no-bdr">
-                                                        <li><a href="#"><span>7 Days</span></a></li>
-                                                        <li><a href="#"><span>15 Days</span></a></li>
-                                                        <li><a href="#"><span>30 Days</span></a></li>
-                                                    </ul>
-                                                </div>
+                                                    class="btn btn-sm btn-outline-light btn-white"
+                                                    data-bs-toggle="dropdown"><em
+                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em>
+                                                    <span class="d-none d-md-inline">{{ date('d F Y') }}</span> </a>
+
                                             </div>
                                         </div>
                                     </div>
                                     <div class="device-status my-auto">
-                                        <div class="device-status-ck"> <canvas class="analytics-doughnut"
-                                                id="deviceStatusData"></canvas> </div>
-                                        <div class="device-status-group">
+                                        <div class="device-status-group text-center">
                                             <div class="device-status-data"> <em data-color="#798bff"
-                                                    class="icon ni ni-monitor"></em>
-                                                <div class="title">Desktop</div>
-                                                <div class="amount">84.5%</div>
-                                                <div class="change up text-danger"><em
-                                                        class="icon ni ni-arrow-long-up"></em>4.5%</div>
+                                                    class="icon ni ni-tile-thumb"></em>
+                                                <div class="title">Total Berat Bersih</div>
+                                                <div class="amount">84.6 Kg</div>
                                             </div>
                                             <div class="device-status-data"> <em data-color="#baaeff"
-                                                    class="icon ni ni-mobile"></em>
-                                                <div class="title">Mobile</div>
-                                                <div class="amount">14.2%</div>
-                                                <div class="change up text-danger"><em
-                                                        class="icon ni ni-arrow-long-up"></em>133.2%</div>
+                                                    class="icon ni ni-tile-thumb-fill"></em>
+                                                <div class="title">Total Berat Kusam</div>
+                                                <div class="amount">14.5 Kg</div>
                                             </div>
-                                            <div class="device-status-data"> <em data-color="#7de1f8"
-                                                    class="icon ni ni-tablet"></em>
-                                                <div class="title">Tablet</div>
-                                                <div class="amount">1.3%</div>
-                                                <div class="change up text-danger"><em
-                                                        class="icon ni ni-arrow-long-up"></em>25.3%</div>
-                                            </div>
+
                                         </div><!-- .device-status-group -->
                                     </div><!-- .device-status -->
                                 </div>
                             </div><!-- .card -->
+                            
                         </div>
 
                         <div class="form-group mt-3">
@@ -343,20 +328,6 @@
                                 </ul>
                             </div>
                         </div>
-                        {{-- <div class="form-group mt-3">
-                            <label class="form-label" for="email-address">Line</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Team Lead -</option>
-                                    <option value="a">A</option>
-                                    <option value="b">B</option>
-                                    <option value="c">C</option>
-                                    <option value="d">D</option>
-                                    <option value="e">E</option>
-                                    <option value="f">F</option>
-                                </select>
-                            </div>
-                        </div> --}}
                         <div class="row">
                             <div class="col-xl-6 col-sm-6">
                                 <div class="form-group">
@@ -394,14 +365,14 @@
                                 <ul class="custom-control-group">
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
-                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                type="radio" class="custom-control-input" name="fv-sex2"
                                                 id="shift-1" required=""><label class="custom-control-label"
                                                 for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00 WIB)</label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
-                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                type="radio" class="custom-control-input" name="fv-sex2"
                                                 id="shift-2" required=""><label class="custom-control-label"
                                                 for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
                                                 WIB)</label></div>
@@ -447,6 +418,23 @@
                     'csrftoken': '{{ csrf_token() }}'
                 }
             });
-        }); <
-        script >
-        @endsection
+        });
+
+        $(document).ready(function() {
+
+            $("#search_label").change(function() {
+                $(this).find("option:selected").each(function() {
+                    if ($(this).attr("value") == "weight-1") {
+                        $(".card-weight").not(".weight-2").hide();
+                        $(".weight-1").show();
+                    } else if ($(this).attr("value") == "weight-2") {
+                        $(".card-weight").not(".weight-1").hide();
+                        $(".weight-2").show();
+                    }  else {
+                        $(".card-weight").hide();
+                    }
+                });
+            }).change();
+        });
+    </script>
+@endsection
