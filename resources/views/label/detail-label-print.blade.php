@@ -128,7 +128,7 @@
                                                     <li>
                                                         <div class="drodown">
                                                             <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="modal" data-target="#print-excel"
+                                                                data-toggle="modal" data-target="#print-detail"
                                                                 data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
 
@@ -528,11 +528,11 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="print-excel">
+    <div class="modal fade" tabindex="-1" id="print-detail">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Report Incoming Bahan Baku</h5>
+                    <h5 class="modal-title">Report Detail Incoming Bahan Baku</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -540,25 +540,8 @@
                 <div class="modal-body">
                     <form class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label">Tanggal Kedatangan</label>
-                            <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group"> <input type="text"
-                                        class="form-control" />
-                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">No. PO / Label</label>
-                            <div class="form-control-wrap">
-                                <select class="form-control" data-search="on">
-                                    <option value="" selected disabled>- Pilih Label -</option>
-                                    <option value="">Label 1</option>
-                                    <option value="">Label 2</option>
-                                    <option value="">Label 3</option>
-                                    <option value="">Label 4</option>
-                                </select>
-                            </div>
+                            <label class="form-label">Cetak Label <strong>{{ $dataLabel->label }}</strong> ini?</label>
+                            
                         </div>
                         <div class="row text-right">
                             <div class="col"></div>

@@ -132,6 +132,15 @@
                                                                 class="icon ni ni-plus-c"></em><span>Buat Form</span>
                                                         </button>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="modal" data-target="#print"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                </em>Export</a>
+
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -484,6 +493,63 @@
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                         <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
                     </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="print">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Report Data Transfer Produksi</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Kedatangan</label>
+                            <div class="input-group form-control-wrap">
+                                <div class="input-daterange date-picker-range input-group"> <input type="text"
+                                        class="form-control" />
+                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">No. PO / Label</label>
+                            <div class="form-control-wrap">
+                                <select class="form-control" data-search="on">
+                                    <option value="" selected disabled>- Pilih Label -</option>
+                                    <option value="">Label 1</option>
+                                    <option value="">Label 2</option>
+                                    <option value="">Label 3</option>
+                                    <option value="">Label 4</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em
+                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>

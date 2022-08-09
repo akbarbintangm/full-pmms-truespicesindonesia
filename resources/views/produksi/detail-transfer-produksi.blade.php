@@ -135,6 +135,15 @@
                                                                         class="d-none d-md-inline">Tambah Karung</span></a>
                                                         </div>
                                                     </li>
+                                                     <li>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="modal" data-target="#print-detail"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                </em>Export</a>
+
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -424,6 +433,46 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="print-detail">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Report Detail Transfer Produksi</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Cetak Label <strong>{{ $dataDetailProductions->label }}</strong> ini?</label>
+                            
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em
+                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
                         </div>
                     </form>
                 </div>
