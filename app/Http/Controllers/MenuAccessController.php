@@ -27,7 +27,7 @@ class MenuAccessController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalMenuAccess = DB::table('menu_accesses')->count();
+        $countTotalMenuAccess = DB::table('menu_accesses')->where('status','Aktif')->count();
         $allMenuAccess = DB::table('menu_accesses')
                     ->join('users as users1','users1.id','menu_accesses.created_by')
                     ->select('menu_accesses.*','users1.name as created_by')
@@ -46,7 +46,7 @@ class MenuAccessController extends Controller
             if ($countTotalMenuAccess) {
                 return json_encode(['code'=>1,'count'=>$countTotalMenuAccess]);
             } else {
-                return json_encode(['code'=>0,'count'=>'ERROR']);
+                return json_encode(['code'=>0,'count'=>'0']);
             }
         }
     }
@@ -143,7 +143,7 @@ class MenuAccessController extends Controller
         }
     }
 
-    public function update(Request $request)
+    public function update(Request $request, $id)
     {
         if ($request->ajax()) {
             $kode_role = abbreviate($request['role']);
@@ -156,7 +156,8 @@ class MenuAccessController extends Controller
             ]); */
             if($request['list_menu'] == null) {
                 $editMenuAccess = DB::table('menu_accesses')
-                ->where('id',$request['id'])
+                ->where('id',$id)
+                ->orWhere('id',$request['id'])
                 ->update(array(
                     'role'=>$request['role'],
                     'kode_role'=>$kode_role,
@@ -167,7 +168,8 @@ class MenuAccessController extends Controller
                 $list_menu = $request['list_menu'];
                 $list_menu = implode(',', $list_menu);
                 $editMenuAccess = DB::table('menu_accesses')
-                ->where('id',$request['id'])
+                ->where('id',$id)
+                ->orWhere('id',$request['id'])
                 ->update(array(
                     'role'=>$request['role'],
                     'kode_role'=>$kode_role,

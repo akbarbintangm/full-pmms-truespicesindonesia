@@ -1,0 +1,1 @@
+{{ $sack_weight }} Kg
