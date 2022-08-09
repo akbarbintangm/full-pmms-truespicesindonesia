@@ -203,8 +203,39 @@ class SackWeightController extends Controller
      * @param  \App\Models\SackWeight  $sackWeight
      * @return \Illuminate\Http\Response
      */
-    public function destroy(SackWeight $sackWeight)
+    public function destroy(SackWeight $sackWeight, Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+            $pluckId = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
+            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Deactivate Raw Material',
+                'content_history'=>'Nonaktif Berat Sak - '.$newDataId.' Kg',
+                'alert_history'=>'danger',
+                'action_history'=>'trash',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            /* DB::table('raw_materials')
+            ->where('id', $id)
+            ->orWhere('id', $request['id'])
+            ->delete(); */
+            $editMenuAccess = DB::table('sack_weights')
+            ->where('id', $id)
+            ->orWhere('id', $request['id'])
+            ->update(array(
+                'status' => 'Nonaktif',
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ));
+            if($editMenuAccess) {
+                return json_encode(['code'=>1,'message'=>'Hapus berat sak berhasil.']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data berat sak gagal dihapus.']);
+            }
+        }
     }
 }
