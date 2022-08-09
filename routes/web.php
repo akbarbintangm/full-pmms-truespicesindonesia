@@ -137,7 +137,6 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(ProductionController::class)->group(function () {
         Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
         Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
-        Route::get('/harian-produksi', 'day_production')->name('harian-produksi');
         Route::get('/wip-produksi', 'wip_production')->name('wip-produksi');
         Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
         Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
@@ -163,6 +162,10 @@ Route::middleware(['auth'])->group(function () {
         // Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
         Route::get('/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
         Route::get('/pre-cracking', 'pre_cracking')->name('pre-cracking');
+
+        // Share Line
+        Route::get('/share-line', 'share_line')->name('share-line');
+
     });
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {

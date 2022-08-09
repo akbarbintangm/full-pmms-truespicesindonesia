@@ -23,13 +23,13 @@ class ProductionController extends Controller
         //
     }
 
-    public function day_production()
+    public function share_line()
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        return view('produksi/harian-produksi', compact(
+        return view('produksi/share-line', compact(
             'firstName',
             'lastName'
         ));

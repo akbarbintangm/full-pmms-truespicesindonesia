@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Proses Mesin Cracking
+    Cracking
 @endsection
 
 @section('body')
@@ -84,123 +84,6 @@
 @section('meta-link')
     {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
-    <style>
-        .screenshot-image {
-            width: 150px;
-            height: 90px;
-            border-radius: 4px;
-            border: 2px solid whitesmoke;
-            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
-            position: absolute;
-            bottom: 5px;
-            left: 10px;
-            background: white;
-        }
-
-        .display-cover {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 70%;
-            margin: 5% auto;
-            position: relative;
-        }
-
-        video {
-            //margin: 5% auto;
-            width: 100%;
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        .video-options {
-            position: absolute;
-            left: 20px;
-            top: 30px;
-        }
-
-        .controls {
-            position: absolute;
-            right: 20px;
-            top: 20px;
-            display: flex;
-
-        }
-
-        .controls>button {
-            width: 45px;
-            height: 45px;
-            text-align: center;
-            border-radius: 100%;
-            margin: 0 6px;
-            background: transparent;
-
-            &:hover {
-                svg {
-                    color: white !important;
-                }
-            }
-        }
-
-
-        @media (min-width: 300px) and (max-width: 400px) {
-            .controls {
-                flex-direction: column;
-
-                button {
-                    margin: 5px 0 !important;
-                }
-            }
-        }
-
-        .controls>button>svg {
-            height: 20px;
-            width: 18px;
-            text-align: center;
-            margin: 0 auto;
-            padding: 0;
-        }
-
-        .controls button:nth-child(1) {
-            border: 2px solid #D2002E;
-
-            svg {
-                color: #D2002E;
-
-            }
-        }
-
-        .controls button:nth-child(2) {
-            border: 2px solid #008496;
-
-            svg {
-                color: #008496;
-            }
-        }
-
-        .controls button:nth-child(3) {
-            border: 2px solid #00B541;
-
-            svg {
-                color: #00B541;
-            }
-        }
-
-        .controls>button {
-            width: 45px;
-            height: 45px;
-            text-align: center;
-            border-radius: 100%;
-            margin: 0 6px;
-            background: transparent;
-
-            &:hover {
-                svg {
-                    color: white;
-                }
-            }
-        }
-
-    </style>
 @endsection
 
 @section('content')
@@ -225,7 +108,7 @@
                                         <h3 class="nk-block-title page-title">
                                             <a href="{{-- {{ route('detail-trf-produksi') }} --}}"><em
                                                     class="icon ni ni-chevron-left-c mr-3"></em></a>
-                                            Proses Mesin Cracking
+                                            Cracking
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
@@ -272,12 +155,42 @@
                                                                 <h5 class="card-title">Total Karung : 0 Bag</h5>
                                                             </div>
                                                         </div>
+                                                        <div class=" my-3">
+                                                            <div class="row g-4">
+                                                                <div class="col-sm-6">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-estimation">10</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-arrow-down-left"></em>
+                                                                            Total Berat Bersih</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-actual">
+                                                                                19
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-arrow-up-left"></em>
+                                                                            Total Berat Kusam</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div><!-- .col -->
                                                     </div>
+
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label"><span><em
-                                                                            class="icon ni ni-info mr-2"
+                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2"
                                                                             data-toggle="tooltip"
                                                                             title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
                                                             </div>
@@ -297,67 +210,179 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <form action="">
-                                                    <div class="text-right">
-                                                        {{-- <a href="" class="btn btn-primary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Lanjut
-                                                                Proses Cracking</span>
-                                                        </a> --}}
-                                                        <a href="{{-- {{ route('detail-trf-produksi') }} --}}"
-                                                            class="btn btn-secondary mb-3 text-right"><em
-                                                                class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span>
-                                                        </a>
+
+                                                <ul class="nav nav-tabs">
+                                                    <li class="nav-item">
+                                                        <a class="nav-link active" data-toggle="tab"
+                                                            href="#tabItem1">Bersih</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link" data-toggle="tab" href="#tabItem2">Kusam</a>
+                                                    </li>
+
+                                                </ul>
+                                                <div class="tab-content">
+                                                    <div class="tab-pane active" id="tabItem1">
+                                                        <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1"
+                                                                data-icon="clarity:warning-standard-solid"
+                                                                data-width="20"></span>
+                                                            Klik disini, untuk memulai scan label!
+                                                        </p>
+                                                        <div class="row">
+                                                            <div class="form-group col-10">
+                                                                <input type="text" name="searchbarcode"
+                                                                    id="searchbarcode"
+                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label">
+                                                            </div>
+                                                            <button type="button"
+                                                                class="save-all-row btn btn-primary mb-4 col-2"
+                                                                style="font-size: 1.2em">
+                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                                <span>Simpan</span>
+                                                            </button>
+                                                        </div>
+                                                        <form action="">
+
+                                                            <table class="table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Barcode</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Sak (Kg)</th>
+                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                                        <th>Susut (Kg)</th>
+                                                                        <th>Aksi</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td>X.CL.FRD.001/1/0</td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0.35" disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0.2" value="0.2"
+                                                                                    disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="25.0">
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0" value="0"
+                                                                                    disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0" disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a
+                                                                                class="reset-selected-row btn-block btn btn-danger text-white">
+                                                                                <em class="icon ni ni-undo"></em>
+                                                                            </a>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </form>
                                                     </div>
-                                                    <table class="datatable-init table">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>No. Urut Sak</th>
-                                                                <th>Berat Bruto (Kg)</th>
-                                                                <th>Berat Sak (Kg)</th>
-                                                                <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                                <th>Berat Netto (Setelah Cracking = Kg)</th>
-                                                                <th>Susut (Kg)</th>
+                                                    <div class="tab-pane" id="tabItem2">
+                                                        <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1"
+                                                                data-icon="clarity:warning-standard-solid"
+                                                                data-width="20"></span>
+                                                            Klik disini, untuk memulai scan label!
+                                                        </p>
+                                                        <div class="row">
+                                                            <div class="form-group col-10">
+                                                                <input type="text" name="searchbarcode"
+                                                                    id="searchbarcode"
+                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label">
+                                                            </div>
+                                                            <button type="button"
+                                                                class="save-all-row btn btn-primary mb-4 col-2"
+                                                                style="font-size: 1.2em">
+                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                                <span>Simpan</span>
+                                                            </button>
+                                                        </div>
+                                                        <form action="">
 
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>001</td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0.35" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0.2" value="0.2" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="25.0">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0" value="0" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control"
-                                                                            placeholder="0" disabled>
-                                                                    </div>
-                                                                </td>
+                                                            <table class="table">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Barcode</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Sak (Kg)</th>
+                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                                        <th>Susut (Kg)</th>
 
-                                                            </tr>
-                                                        </tbody>
-                                                    </table>
-                                                </form>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td>X.CL.FRD.001/1/1</td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0.35" disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0.2" value="0.2"
+                                                                                    disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="25.0">
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0" value="0"
+                                                                                    disabled>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
+                                                                                    placeholder="0" disabled>
+                                                                            </div>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </form>
+                                                    </div>
+                                                </div>
+
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -402,7 +427,8 @@
                             </div>
                             <img class="screenshot-image d-none" alt="">
                             <div class="controls">
-                                <button class="btn btn-danger play" title="Play"><i data-feather="play-circle"></i></button>
+                                <button class="btn btn-danger play" title="Play"><i
+                                        data-feather="play-circle"></i></button>
                                 <button class="btn btn-info pause d-none" title="Pause"><i
                                         data-feather="pause"></i></button>
                                 <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
@@ -465,9 +491,13 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
-    $(document).ready(function () {
-        $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-        $('.dropify').dropify();
-    });
-    <script>
-@endsection
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            $('.dropify').dropify();
+        }); <
+        script >
+        @endsection

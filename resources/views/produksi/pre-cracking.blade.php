@@ -157,6 +157,39 @@
                                                                 <h5 class="card-title">Total Karung : 0 Bag</h5>
                                                             </div>
                                                         </div>
+                                                        <div class=" my-3">
+                                                                <div class="row g-4">
+                                                                    <div class="col-sm-6">
+                                                                        <div
+                                                                            class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                            <div class="amount text-dark">
+                                                                                <b
+                                                                                    class="total-estimation">10</b>
+                                                                                <small
+                                                                                    class="currenct currency-usd">Kg</small>
+                                                                            </div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-arrow-down-left"></em>
+                                                                                Total Berat Bersih</div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-6">
+                                                                        <div
+                                                                            class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                            <div class="amount text-dark">
+                                                                                <b class="total-actual">
+                                                                                    19
+                                                                                </b>
+                                                                                <small
+                                                                                    class="currenct currency-usd">Kg</small>
+                                                                            </div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-arrow-up-left"></em>
+                                                                                Total Berat Kusam</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div><!-- .col -->
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
@@ -217,19 +250,19 @@
                                                                 <td>X.CL.FRD.001/01</td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
+                                                                        <input type="text" class="form-control form-control-xl form-control-outlined"
                                                                             placeholder="0.35" disabled>
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
+                                                                        <input type="text" class="form-control form-control-xl form-control-outlined"
                                                                             placeholder="0.2">
                                                                     </div>
                                                                 </td>
                                                                 <td>
                                                                     <div class="form-group">
-                                                                        <input type="text" class="form-control"
+                                                                        <input type="text" class="form-control form-control-xl form-control-outlined"
                                                                             placeholder="25.0">
                                                                     </div>
                                                                 </td>
@@ -263,84 +296,9 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambahkan Foto</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="form-group">
-                            <input type="file" class="dropify" data-height="250">
-                        </div>
-                        <div class="form-group">
-                            <video autoplay></video>
-                            <canvas class="d-none"></canvas>
-                            <div class="video-options">
-                                <select name="" id="" class="custom-select">
-                                    <option value="">Select camera</option>
-                                </select>
-                            </div>
-                            <img class="screenshot-image d-none" alt="">
-                            <div class="controls">
-                                <button class="btn btn-danger play" title="Play"><i
-                                        data-feather="play-circle"></i></button>
-                                <button class="btn btn-info pause d-none" title="Pause"><i
-                                        data-feather="pause"></i></button>
-                                <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
-                                        data-feather="image"></i></button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
-    <div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Karung</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
-                                        disabled>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">Jumlah Karung</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 @endsection
 
 @section('script')

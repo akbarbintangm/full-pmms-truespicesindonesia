@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Harian Produksi
+    Share Line
 @endsection
 
 @section('body')
@@ -105,7 +105,7 @@
                             <div class="nk-block-head nk-block-head-sm">
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
-                                        <h3 class="nk-block-title page-title">Harian Produksi</h3>
+                                        <h3 class="nk-block-title page-title">Share Line</h3>
                                         <div class="nk-block-des text-soft">
                                             {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
@@ -123,19 +123,13 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-                                                            {{-- <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li><a href="#"><span>Last 30 Days</span></a></li>
-                                                                    <li><a href="#"><span>Last 6 Months</span></a></li>
-                                                                    <li><a href="#"><span>Last 1 Years</span></a></li>
-                                                                </ul>
-                                                            </div> --}}
+
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat Laporan</span>
+                                                                class="icon ni ni-plus-c"></em><span>Buat Form</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -177,8 +171,6 @@
                                                     <thead>
                                                         <tr>
                                                             <th>Label</th>
-                                                            <th>Bahan Baku</th>
-                                                            <th>Supplier</th>
                                                             <th>Line</th>
                                                             <th>Team Leader</th>
                                                             <th>Shift</th>
@@ -189,10 +181,8 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>X.CL.FRD.0001</td>
-                                                            <td>CL - Cloves</td>
-                                                            <td>FRD - Ferdy</td>
-                                                            <td>A</td>
+                                                            <td>X.CL.FRD.001</td>
+                                                            <td><button class="btn btn-outline-secondary">A</button></td>
                                                             <td>Brandon</td>
                                                             <td><span
                                                                     class="badge badge-md bg-info text-white border-white round-lg">Shift
@@ -204,8 +194,9 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
-                                                            <td><a href="{{ route('detail-produksi') }}"
-                                                                    class="btn btn-primary">Detail</a></td>
+                                                            <td><a href="#" class="btn btn-primary"><em
+                                                                        class="icon ni ni-filter-fill mr-2"></em> Sortir</a>
+                                                            </td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -235,7 +226,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Buat Laporan</h5>
+                    <h5 class="modal-title">Buat Form</h5>
                     <a href="#" class="close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </a>
@@ -247,40 +238,112 @@
                             <div class="form-control-wrap">
                                 <select class="form-select form-control form-control-lg" data-search="on">
                                     <option value="default_option" disabled>- Cari Label -</option>
-                                    <option value="x">X.CL.FRD.001</option>
+                                    <option value="x1">X.CL.FRD.001</option>
                                     <option value="x">X.NMSAT.FRD.001</option>
                                     <option value="x">X.NMSHL.STV.001</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Supplier</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Supplier -</option>
-                                    <option value="option_select_name">KDK - Kadek</option>
-                                    <option value="option_select_name">FRD - Ferdy</option>
-                                    <option value="option_select_name">ANT - Anton</option>
-                                    <option value="option_select_name">STV - Steven</option>
-                                    <option value="option_select_name">CRS - Christian</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="email-address">Bahan Baku</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                    <option value="x">CL - Cloves</option>
-                                    <option value="x">NMAB - Nutmeg ABCD</option>
-                                    <option value="x">MCF - Mace Whole FAQ</option>
-                                    <option value="y">CHI - Chilli</option>
-                                    <option value="z">KYT - Kunyit</option>
-                                </select>
-                            </div>
+                            <div class="card card-bordered mt-2">
+                                <div class="card-inner stretch flex-column">
+                                    <div class="card-title-group">
+                                        <div class="card-title card-title-sm">
+                                            <h6 class="title">Sessions by Device</h6>
+                                        </div>
+                                        <div class="card-tools">
+                                            <div class="drodown"> <a href="#"
+                                                    class="dropdown-toggle dropdown-indicator btn btn-sm btn-outline-light btn-white"
+                                                    data-bs-toggle="dropdown">30 Days</a>
+                                                <div class="dropdown-menu dropdown-menu-end dropdown-menu-xs">
+                                                    <ul class="link-list-opt no-bdr">
+                                                        <li><a href="#"><span>7 Days</span></a></li>
+                                                        <li><a href="#"><span>15 Days</span></a></li>
+                                                        <li><a href="#"><span>30 Days</span></a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="device-status my-auto">
+                                        <div class="device-status-ck"> <canvas class="analytics-doughnut"
+                                                id="deviceStatusData"></canvas> </div>
+                                        <div class="device-status-group">
+                                            <div class="device-status-data"> <em data-color="#798bff"
+                                                    class="icon ni ni-monitor"></em>
+                                                <div class="title">Desktop</div>
+                                                <div class="amount">84.5%</div>
+                                                <div class="change up text-danger"><em
+                                                        class="icon ni ni-arrow-long-up"></em>4.5%</div>
+                                            </div>
+                                            <div class="device-status-data"> <em data-color="#baaeff"
+                                                    class="icon ni ni-mobile"></em>
+                                                <div class="title">Mobile</div>
+                                                <div class="amount">14.2%</div>
+                                                <div class="change up text-danger"><em
+                                                        class="icon ni ni-arrow-long-up"></em>133.2%</div>
+                                            </div>
+                                            <div class="device-status-data"> <em data-color="#7de1f8"
+                                                    class="icon ni ni-tablet"></em>
+                                                <div class="title">Tablet</div>
+                                                <div class="amount">1.3%</div>
+                                                <div class="change up text-danger"><em
+                                                        class="icon ni ni-arrow-long-up"></em>25.3%</div>
+                                            </div>
+                                        </div><!-- .device-status-group -->
+                                    </div><!-- .device-status -->
+                                </div>
+                            </div><!-- .card -->
                         </div>
 
                         <div class="form-group mt-3">
+                            <label class="form-label" for="fv-phone">Line</label>
+                            <div class="form-control-wrap">
+                                <ul class="custom-control-group">
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="line-a" required=""><label class="custom-control-label"
+                                                for="line-a"><strong>A</strong></label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="line-b" required=""><label class="custom-control-label"
+                                                for="line-b"><strong>B</strong> </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="line-c" required=""><label class="custom-control-label"
+                                                for="line-c"><strong>C</strong> </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="line-d" required=""><label class="custom-control-label"
+                                                for="line-d"><strong>D</strong> </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="line-e" required=""><label class="custom-control-label"
+                                                for="line-e"><strong>E</strong> </label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="line-f" required=""><label class="custom-control-label"
+                                                for="line-f"><strong>F</strong> </label>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        {{-- <div class="form-group mt-3">
                             <label class="form-label" for="email-address">Line</label>
                             <div class="form-control-wrap">
                                 <select class="form-select form-control form-control-lg" data-search="on">
@@ -293,26 +356,14 @@
                                     <option value="f">F</option>
                                 </select>
                             </div>
-                        </div>
+                        </div> --}}
                         <div class="row">
-                            <div class="col-xl-6 col-sm-6">
-                                <div class="form-group">
-                                    <label class="form-label" for="default-07">Anggota Line</label>
-                                    <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on" multiple>
-                                            <option value="option_select0" disabled>- Pilih Anggota -</option>
-                                            <option value="option_select1">Brandon</option>
-                                            <option value="option_select2">Charlie</option>
-                                            <option value="option_select2">Sugestian</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
                             <div class="col-xl-6 col-sm-6">
                                 <div class="form-group">
                                     <label class="form-label" for="email-address">Leader</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on">
+                                        <select class="form-select form-control form-control-lg" data-search="on"
+                                            tabindex="-1" aria-hidden="true">
                                             <option value="default_option" disabled>- Pilih Team Lead -</option>
                                             <option value="x">Enrico</option>
                                             <option value="y">Alfin</option>
@@ -321,17 +372,44 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="col-xl-6 col-sm-6">
+                                <div class="form-group">
+                                    <label class="form-label" for="default-07">Anggota Line</label>
+                                    <div class="form-control-wrap">
+                                        <select class="form-select form-control form-control-lg" data-search="on"
+                                            data-placeholder="Pilih Anggota" multiple="">
+                                            <option value="option_select0" disabled>- Pilih Anggota -</option>
+                                            <option value="option_select1">Brandon</option>
+                                            <option value="option_select2">Charlie</option>
+                                            <option value="option_select2">Sugestian</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
-                        <div class="form-group mt-2">
-                            <label class="form-label" for="email-address">Shift</label>
+                        <div class="form-group mt-3">
+                            <label class="form-label" for="fv-phone">Jam Kerja</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Shift -</option>
-                                    <option value="x">Shift 1 (08.00 - 16.00 WIB)</option>
-                                    <option value="x">Shift 2 (15.00 - 20.00 WIB)</option>
-                                </select>
+                                <ul class="custom-control-group">
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="shift-1" required=""><label class="custom-control-label"
+                                                for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00 WIB)</label>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="custom-control custom-radio custom-control-pro no-control"><input
+                                                type="radio" class="custom-control-input" name="fv-sex"
+                                                id="shift-2" required=""><label class="custom-control-label"
+                                                for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
+                                                WIB)</label></div>
+                                    </li>
+                                </ul>
                             </div>
                         </div>
+
                         <div class="form-group">
                             <label class="form-label" for="email-address">Supervisor</label>
                             <div class="form-control-wrap">
@@ -363,8 +441,12 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
-        $(document).ready(function () {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-        });
-    <script>
-@endsection
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+        }); <
+        script >
+        @endsection
