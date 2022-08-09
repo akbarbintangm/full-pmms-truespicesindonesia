@@ -560,8 +560,21 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em
+                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
                         </div>
                     </form>
                 </div>
