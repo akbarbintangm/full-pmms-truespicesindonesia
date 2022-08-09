@@ -148,8 +148,13 @@
                                         class="nk-menu-text">Data
                                         Transfer Produksi</span></a>
                             </li>
+                            <li class="nk-menu-item @yield('pre-cracking-data-menu-item')">
+                                <a href="{{ route('pre-cracking') }}" class="nk-menu-link"><span
+                                        class="nk-menu-text">Pre-Cracking</span>
+                                </a>
+                            </li>
                             <li class="nk-menu-item @yield('cracking-data-menu-item')">
-                                <a href="{{-- {{ route('mesin-cracking') }} --}}" class="nk-menu-link"><span
+                                <a href="{{ route('mesin-cracking') }}" class="nk-menu-link"><span
                                         class="nk-menu-text">Cracking</span>
                                 </a>
                             </li>

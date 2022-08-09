@@ -1,0 +1,363 @@
+@extends('layouts.app')
+
+@section('title-page')
+    Pre-Cracking
+@endsection
+
+@section('body')
+    ui-rounder npc-default has-sidebar
+@endsection
+
+@section('dashboard-menu-item')
+@endsection
+@section('dashboard-menu-content')
+@endsection
+@section('dashboard-menu')
+@endsection
+@section('dashboard-primary-menu-item')
+@endsection
+
+@section('label-menu-item')
+@endsection
+@section('label-menu-content')
+@endsection
+@section('label-menu')
+@endsection
+@section('label-baku-menu-item')
+@endsection
+
+@section('bahan-baku-menu-item')
+@endsection
+@section('bahan-baku-menu-content')
+@endsection
+@section('bahan-baku-menu')
+@endsection
+@section('bahan-baku-data-menu-item')
+@endsection
+
+@section('produksi-menu-item')
+    active current-page
+@endsection
+@section('produksi-menu-content')
+    menu-active
+@endsection
+@section('produksi-menu')
+    active
+@endsection
+@section('produksi-transfer-menu-item')
+    active current-page
+@endsection
+@section('produksi-trasfer-data-menu-item')
+@endsection
+@section('cracking-data-menu-item')
+@endsection
+@section('pre-cracking-data-menu-item')
+    has-sub active current-page
+@endsection
+@section('produksi-harian-menu-item')
+@endsection
+@section('produksi-harian-data-menu-item')
+@endsection
+@section('produksi-harian-report-menu-item')
+@endsection
+@section('produksi-wip-menu-item')
+@endsection
+
+@section('users-menu-item')
+@endsection
+@section('user-menu-content')
+@endsection
+@section('user-menu')
+@endsection
+@section('user-karyawan-menu-item')
+@endsection
+@section('user-supplier-menu-item')
+@endsection
+
+@section('menu-akses-menu-item')
+@endsection
+@section('menu-akses-content')
+@endsection
+@section('menu-akses')
+@endsection
+@section('menu-akses-primary-menu-item')
+@endsection
+
+@section('meta-link')
+    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+@endsection
+
+@section('content')
+    {{-- sidebar @s --}}
+    @include('layouts.sidebar')
+    {{-- sidebar @e --}}
+    {{-- main @s --}}
+    <div class="nk-main">
+        {{-- wrap @s --}}
+        <div class="nk-wrap">
+            {{-- main header @s --}}
+            @include('layouts.header')
+            {{-- main header @e --}}
+            {{-- content @s --}}
+            <div class="nk-content ">
+                <div class="container-fluid">
+                    <div class="nk-content-inner">
+                        <div class="nk-content-body">
+                            <div class="nk-block-head nk-block-head-sm">
+                                <div class="nk-block-between">
+                                    <div class="nk-block-head-content">
+                                        <h3 class="nk-block-title page-title">
+                                            <a href="{{-- {{ route('detail-trf-produksi') }} --}}"><em
+                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            Pre-Cracking
+                                        </h3>
+                                    </div>{{-- .nk-block-head-content --}}
+                                    <div class="nk-block-head-content">
+                                        <div class="toggle-wrap nk-block-tools-toggle">
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <div class="toggle-expand-content" data-content="pageMenu">
+                                                <ul class="nk-block-tools g-3">
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>{{-- .nk-block-head-content --}}
+                                </div>{{-- .nk-block-between --}}
+                            </div>{{-- .nk-block-head --}}
+                            <div class="nk-block">
+                                <div class="row g-gs">
+                                    <div class="col-xxl-12 col-sm-12">
+                                        <div class="card ">
+                                            <div class="nk-ecwg nk-ecwg6">
+                                                <!-- With Footer Header -->
+                                                <div class="card card-bordered">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.001
+                                                    </div>
+                                                    <div class="card-body">
+                                                        <div class="row">
+                                                            <div class="col-xl-6">
+                                                                <h5 class="card-title">CL - Cloves</h5>
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
+                                                                </p>
+                                                            </div>
+                                                            <div class="col-xl-6 text-right">
+                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card-footer border-top text-muted">
+                                                        <div class="row">
+                                                            <div class="col-xl-4">
+                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2"
+                                                                            data-toggle="tooltip"
+                                                                            title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
+                                                            </div>
+                                                            <div class="col-xl-8">
+                                                                <p class="card-text text-right">
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>Elfath<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
+                                                                </p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>{{-- .nk-ecwg --}}
+                                        </div>{{-- .card --}}
+                                    </div>{{-- .col --}}
+                                    <div class="col-xxl-12">
+                                        {{-- <div class="nk-block nk-block-lg"> --}}
+                                        <div class="card card-preview">
+                                            <div class="card-inner">
+                                                <p class="form-label text-danger blink">
+                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid"
+                                                        data-width="20"></span>
+                                                    Klik disini, untuk memulai scan label!
+                                                </p>
+                                                <div class="row">
+                                                    <div class="form-group col-10">
+                                                        <input type="text" name="searchbarcode" id="searchbarcode"
+                                                            class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                            placeholder="Klik disini, untuk melakukan scan label">
+                                                    </div>
+                                                    <button type="button" class="save-all-row btn btn-primary mb-4 col-2"
+                                                        style="font-size: 1.2em">
+                                                        <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                        <span>Simpan</span>
+                                                    </button>
+                                                </div>
+                                                <form action="">
+                                                    <table class=" table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>No. Sak</th>
+                                                                <th>Barcode</th>
+                                                                <th>Berat Netto (Kg)</th>
+                                                                <th>Berat Kusam (Kg)</th>
+                                                                <th>Berat Tidak Kusam (Kg)</th>
+                                                                <th>Aksi</th>
+
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>1</td>
+                                                                <td>X.CL.FRD.001/01</td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0.35" disabled>
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="0.2">
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="form-group">
+                                                                        <input type="text" class="form-control"
+                                                                            placeholder="25.0">
+                                                                    </div>
+                                                                </td>
+                                                                <td>
+                                                                    <a class="reset-selected-row btn-block btn btn-danger text-white">
+                                                                        <em class="icon ni ni-undo"></em>
+                                                                    </a>
+                                                                </td>
+
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </form>
+                                            </div>
+                                        </div><!-- .card-preview -->
+                                        {{-- </div> --}}
+                                        <!-- nk-block -->
+                                    </div>
+                                </div>{{-- .row --}}
+                            </div>{{-- .nk-block --}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{-- content @e --}}
+            {{-- footer @s --}}
+            @include('layouts.footer')
+            {{-- footer @e --}}
+        </div>
+        {{-- wrap @s --}}
+    </div>
+    {{-- main @e --}}
+
+    <div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambahkan Foto</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="form-group">
+                            <input type="file" class="dropify" data-height="250">
+                        </div>
+                        <div class="form-group">
+                            <video autoplay></video>
+                            <canvas class="d-none"></canvas>
+                            <div class="video-options">
+                                <select name="" id="" class="custom-select">
+                                    <option value="">Select camera</option>
+                                </select>
+                            </div>
+                            <img class="screenshot-image d-none" alt="">
+                            <div class="controls">
+                                <button class="btn btn-danger play" title="Play"><i
+                                        data-feather="play-circle"></i></button>
+                                <button class="btn btn-info pause d-none" title="Pause"><i
+                                        data-feather="pause"></i></button>
+                                <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
+                                        data-feather="image"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Karung</h5>
+                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </a>
+                </div>
+                <div class="modal-body">
+                    <form action="#" class="form-validate is-alter">
+                        <div class="row">
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
+                                        disabled>
+                                </div>
+                            </div>
+                            <div class="col-xl-6">
+                                <div class="form-group">
+                                    <label class="form-label">Jumlah Karung</label>
+                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group text-right mt-3">
+                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('script')
+    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
+    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            $('.dropify').dropify();
+        }); <
+        script >
+        @endsection

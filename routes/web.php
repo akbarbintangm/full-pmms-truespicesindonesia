@@ -147,7 +147,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/detail-trf-produksi/hapus-detail', 'delete_all_detail_production')->name('hapus-semua-transfer-produksi');
         Route::post('/transfer-produksi/{id}/detail-trf-produksi/save/{sid}', 'save_all_detail_production')->name('save-transfer-produksi');
         /* Cracking */
-        Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
+        // Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
+        Route::get(
+        '/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
+        Route::get('/pre-cracking', 'pre_cracking')->name('pre-cracking');
     });
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {

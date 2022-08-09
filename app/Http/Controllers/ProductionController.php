@@ -534,6 +534,18 @@ class ProductionController extends Controller
         ));
     }
 
+    public function pre_cracking()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('produksi/pre-cracking', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
+
     public function mesin_cracking()
     {
         $initialsName = Auth::user()->name;
