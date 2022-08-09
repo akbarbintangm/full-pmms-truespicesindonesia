@@ -116,8 +116,10 @@ Route::middleware(['auth'])->group(function () {
     /* Menu Access */
     Route::controller(MenuAccessController::class)->group(function () {
         Route::get('/menu-access', 'index')->name('menu-access');
-        Route::post('/menu-access/add', 'create')->name('tambah-menu-access');
-        Route::post('/menu-access/update/{id}', 'update')->name('update-menu-access');
+        Route::get('/menu-access/all', 'get_all_menu_access')->name('all-menu-access');
+        Route::get('/menu-access/count', 'get_count_menu_access')->name('count-menu-access');
+        Route::get('/menu-access/add', 'create')->name('tambah-menu-access');
+        Route::get('/menu-access/update', 'update')->name('update-menu-access');
         Route::get('/menu-access/destroy/{id}', 'destroy')->name('hapus-menu-access');
     });
     /* Productions */

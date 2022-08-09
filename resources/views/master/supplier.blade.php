@@ -417,7 +417,6 @@
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
-            var count_total_supplier = parseInt($('.count-total-supplier').html());
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

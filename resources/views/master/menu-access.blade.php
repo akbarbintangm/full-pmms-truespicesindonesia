@@ -138,7 +138,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modalAdd" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah User Role</span></button>
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Tambah User Role</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
@@ -216,7 +216,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">{{ $countTotalUser }}</div>
+                                                            <div class="amount count-total-menu-access">{{ $countTotalMenuAccess }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -230,8 +230,8 @@
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
-                                            <div class="card-inner">
-                                                <table class="datatable-init table">
+                                            <div class="card-inner table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
                                                             <th>No. Role</th>
@@ -243,80 +243,6 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
-                                                        @if (empty($allMenuAccess))
-                                                        {{-- Empty State --}}
-                                                        @else
-                                                            @foreach ($allMenuAccess as $allMenuAccess)
-                                                                <tr>
-                                                                    <td>{{ $allMenuAccess->id }}</td>
-                                                                    <td>
-                                                                        {{ $allMenuAccess->role }}
-                                                                    </td>
-                                                                    <td>
-                                                                        {{ $allMenuAccess->kode_role }}
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="card card-bordered">
-                                                                            <ul class="link-list-opt">
-                                                                                @php
-                                                                                    $explodedListMenu = explode(',',$allMenuAccess->list_menu);
-                                                                                @endphp
-                                                                                @foreach ($explodedListMenu as $explodedListMenus)
-                                                                                    <li><a>
-                                                                                        @if ($explodedListMenus == 'Kedatangan Bahan Baku')
-                                                                                            <em class="icon ni ni-setting"></em>
-                                                                                        @elseif ($explodedListMenus == 'Transfer Produksi')
-                                                                                            <em class="icon ni ni-notify"></em>
-                                                                                        @elseif ($explodedListMenus == 'Cracking')
-                                                                                            <em class="icon ni ni-activity-alt"></em>
-                                                                                        @endif
-                                                                                        <span>{{ $explodedListMenus }}</span>
-                                                                                    </a></li>
-                                                                                @endforeach
-                                                                            </ul>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        {{ $allMenuAccess->created_by }} <br>
-                                                                        <em
-                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                            class="d-none d-md-inline">{{ date('l, d M Y - H:i:s', strtotime($allMenuAccess->created_at)) }} WIB</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a href="#"
-                                                                                    class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                    data-toggle="dropdown"><em
-                                                                                        class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
-                                                                                            data-id="{{ $allMenuAccess->id }}"
-                                                                                            data-role="{{ $allMenuAccess->role }}"
-                                                                                            data-kode-role="{{ $allMenuAccess->kode_role }}"
-                                                                                            data-list-menu="{{ $allMenuAccess->list_menu }}"
-                                                                                            data-status="{{ $allMenuAccess->status }}"
-                                                                                            >
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalDelete" class="delete-data justify" style="cursor:pointer;"
-                                                                                            data-id="{{ $allMenuAccess->id }}">
-                                                                                                <span><em
-                                                                                                        class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </td>
-                                                                </tr>
-                                                            @endforeach
-                                                        @endif
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -339,18 +265,18 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modalAdd">
+    <div class="modal fade" tabindex="-1" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Buat User Role</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formAdd" action="{{ route('tambah-menu-access') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formAdd" action="{{ route('tambah-menu-access') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama User Role</label>
                             <div class="form-control-wrap ">
@@ -372,9 +298,9 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-save-menu-access btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -383,14 +309,14 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalEdit">
+    <div class="modal fade" tabindex="-1" id="modal-edit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Edit User Role</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -403,8 +329,8 @@
                             </div>
                         </div>
                         <div class="col-lg">
-                            <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                                @csrf
+                            {{-- <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                                @csrf --}}
                                 <div class="form-group">
                                     <label class="form-label" for="default-06">Nama User Role</label>
                                     <div class="form-control-wrap ">
@@ -428,9 +354,9 @@
                                 </div>
                                 <div class="form-group text-right mt-3">
                                     <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                                    <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                                    <button type="submit" class="button-update-menu-access btn btn-lg btn-primary">Simpan</button>
                                 </div>
-                            </form>
+                            {{-- </form> --}}
                         </div>
                     </div>
                 </div>
@@ -441,7 +367,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalDelete">
+    {{-- <div class="modal fade" tabindex="-1" id="modalDelete">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -462,7 +388,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 @endsection
 
 @section('script')
@@ -471,21 +397,49 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+        function reloadCountMenuAccess(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-menu-access') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-menu-access').html();
+                },
+                success:function(data) {
+                    $('.count-total-menu-access').html(data.count);
+                }
+            });
+            return data;
+        }
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-            $('#bbSelect').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                $('#valPO').html($('#inPO').val());
-            });
-            $('.edit-data').on('click', function() {
+            var token = '{{ Session::token() }}';
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('all-menu-access') }}",
+                columns: [
+                {data: 'id', name: 'menu_accesses.id', orderable:true, searchable:false},
+                {data: 'role', name: 'menu_accesses.role', orderable:true, searchable:true},
+                {data: 'kode_role', name: 'menu_accesses.kode_role', orderable:true, searchable:true},
+                {data: 'list_menu', name: 'menu_accesses.list_menu', orderable:true, searchable:true},
+                {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                {data: 'action', name: 'action', orderable:false, searchable:false}
+                ]
+            })/* .on('draw', function(){
+            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+            $('input[name="main_checkbox"]').prop('checked', false);
+            $('button#deleteAllBtn').addClass('d-none');
+            }) */;
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 $('.menu_accesses_role').html('');
-                $('#formAdd').trigger("reset");
-                $('#formEdit').trigger("reset");
                 var id = $(this).data('id');
                 var role = $(this).data('role');
                 var list_menu = $(this).data('list-menu');
@@ -502,16 +456,158 @@
                         $('.menu_accesses_role').append('<li><a><em class="icon ni ni-activity-alt"></em><span>'+list_menu_exploded[i]+'</span></a></li>');
                     }
                 }
-                var url = '{{ route('update-menu-access', ':id') }}';
-                url = url.replace(':id', id);
-                $('#formEdit').attr('action',url);
+                $(document).on('click', '.button-update-menu-access', function(e) {
+                    e.preventDefault();
+                    var role = $('#role_update').val();
+                    var list_menu = $('#list_menu_update').val();
+                    $.ajax({
+                        url: '{{ route('update-menu-access') }}',
+                        method: 'GET',
+                        enctype: 'multipart/form-data',
+                        data: {
+                            id : id,
+                            role : role,
+                            list_menu : list_menu
+                        },
+                        async: false,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success:function(data) {
+                            if(data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSupplier();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 5000,
+                                    toast: true
+                                });
+                            } else if (data.code == 1) {
+                                $('#role').val('');
+                                $('#list_menu').val('');
+                                $('.button-close-modal').trigger('click');
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountMenuAccess();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            }
+                        }
+                    });
+                });
             });
-            $('.delete-data').on('click', function() {
+            $(document).on('click', '.delete-data', function() {
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-menu-access', ':id') }}';
                 url = url.replace(':id', id);
-                $('.delete-button').on('click', function() {
-                    location.href = url;
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus menu akses ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: false,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMenuAccess();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMenuAccess();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountSupplier();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $('.button-save-menu-access').on('click', function () {
+                var role = $('#role').val();
+                var list_menu = $('#list_menu').val();
+                $.ajax({
+                    url: '{{ route('tambah-menu-access') }}',
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        role : role,
+                        list_menu : list_menu
+                    },
+                    async: false,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success:function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSupplier();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('#role').val('');
+                            $('#list_menu').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountMenuAccess();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    }
                 });
             });
         });
