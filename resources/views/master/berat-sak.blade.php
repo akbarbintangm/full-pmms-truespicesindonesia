@@ -136,7 +136,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah Berat Sak</span></button>
                                                     </li>
@@ -216,7 +216,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">10</div>
+                                                            <div class="amount count-total-sack-weight">{{ $countTotalSackWeight }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -230,8 +230,8 @@
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
-                                            <div class="card-inner">
-                                                <table class="datatable-init table">
+                                            <div class="card-inner table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
                                                             <th>No.</th>
@@ -240,51 +240,7 @@
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>1</td>
-                                                            <td>0.2 Kg</td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - H:i:s') }}
-                                                                    WIB</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-                                                                                <li>
-                                                                                    <a data-toggle="modal"
-                                                                                        data-target="#modalEdit"
-                                                                                        class="edit-data justify"
-                                                                                        style="cursor:pointer;">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a data-toggle="modal"
-                                                                                        data-target="#modalDelete"
-                                                                                        style="cursor: pointer;"
-                                                                                        class="delete-data justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
+                                                    <tbody></tbody>
                                                 </table>
                                             </div>
                                         </div><!-- .card-preview -->
@@ -306,22 +262,22 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modalAdd">
+    <div class="modal fade" tabindex="-1" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah Berat Sak</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formAdd" action="{{ route('tambah-bahan-baku') }}" method="POST"
+                    {{-- <form id="formAdd" action="{{ route('tambah-berat-sak') }}" method="POST"
                         class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
-                         <div class="form-control-wrap">
+                        @csrf --}}
+                        <div class="form-control-wrap">
                             <div class="input-group">
-                                <input type="text" class="form-control">
+                                <input type="number" name="berat_sak" id="berat_sak" class="form-control">
                                 <div class="input-group-append">
                                     <span class="input-group-text">Kg
                                     </span>
@@ -329,11 +285,10 @@
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
-                            <button type="reset" data-dismiss="modal"
-                                class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="reset" data-dismiss="modal" lass="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="submit" class="button-save-sack-weight btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -342,21 +297,21 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalEdit">
+    <div class="modal fade" tabindex="-1" id="modal-edit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Edit Berat Sak</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-control-wrap">
                             <div class="input-group">
-                                <input type="text" class="form-control">
+                                <input type="number" name="berat_sak" id="berat_sak_update" class="form-control">
                                 <div class="input-group-append">
                                     <span class="input-group-text">Kg
                                     </span>
@@ -366,32 +321,9 @@
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal"
                                 class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-update-sack-weight btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="modalDelete">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Hapus Berat Sak</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <label>Apakah Anda ingin menghapus data ini?</label>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
-                    </div>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -407,41 +339,198 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-        $(document).ready(function() {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
+        function reloadCountSackWeight(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-berat-sak') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-sack-weight').html();
+                },
+                success:function(data) {
+                    $('.count-total-sack-weight').html(data.count);
                 }
             });
-            $('#bbSelect').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                // $('#valPO').html($('#inPO').val());
-            });
-            $('.edit-data').on('click', function() {
-                $('#formAdd').trigger("reset");
-                $('#formEdit').trigger("reset");
+            return data;
+        }
+        $(document).ready(function() {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('all-berat-sak') }}",
+                columns: [
+                {data: 'id', name: 'sack_weights.id', orderable:true, searchable:false},
+                {data: 'sack_weight', name: 'sack_weights.sack_weight', orderable:true, searchable:true},
+                {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                {data: 'action', name: 'action', orderable:false, searchable:false}
+                ]
+            })/* .on('draw', function(){
+            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+            $('input[name="main_checkbox"]').prop('checked', false);
+            $('button#deleteAllBtn').addClass('d-none');
+            }) */;
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
-                var no_bahan_baku = $(this).data('no-bahan-baku');
-                var nama_bahan_baku = $(this).data('nama-bahan-baku');
-                var kode_bahan_baku = $(this).data('kode-bahan-baku');
-                $('#no_bahan_baku_update').val(no_bahan_baku);
-                $('#nama_bahan_baku_update').val(nama_bahan_baku);
-                $('#kode_bahan_baku_update').val(kode_bahan_baku);
-                var url = '{{ route('update-bahan-baku', ':id') }}';
+                var berat_sak = $(this).data('berat-sak');
+                $('#berat_sak_update').val(berat_sak);
+                var url = '{{ route('update-berat-sak', ':id') }}';
                 url = url.replace(':id', id);
-                $('#formEdit').attr('action', url);
+                $(document).on('click', '.button-update-sack-weight', function(e) {
+                    e.preventDefault();
+                    var berat_sak = $('#berat_sak_update').val();
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        enctype: 'multipart/form-data',
+                        _token: token,
+                        data: {
+                            id : id,
+                            berat_sak : berat_sak
+                        },
+                        async: false,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success:function(data) {
+                            if(data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSackWeight();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 5000,
+                                    toast: true
+                                });
+                            } else if (data.code == 1) {
+                                $('#berat_sak_update').val('');
+                                $('.button-close-modal').trigger('click');
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSackWeight();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            }
+                        }
+                    });
+                });
             });
-            $('.delete-data').on('click', function() {
+            $(document).on('click', '.delete-data', function() {
                 var id = $(this).data('id');
-                var url = '{{ route('hapus-bahan-baku', ':id') }}';
+                var url = '{{ route('hapus-berat-sak', ':id') }}';
                 url = url.replace(':id', id);
-                $('.delete-button').on('click', function() {
-                    location.href = url;
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus berat sak ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: false,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSackWeight();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSackWeight();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountSackWeight();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $('.button-save-sack-weight').on('click', function () {
+                var berat_sak = $('#berat_sak').val();
+                $.ajax({
+                    url: '{{ route('tambah-berat-sak') }}',
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_sak : berat_sak
+                    },
+                    async: false,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success:function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSackWeight();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('#berat_sak').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSackWeight();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    }
                 });
             });
         });

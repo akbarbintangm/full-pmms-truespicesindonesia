@@ -242,8 +242,7 @@
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody>
-                                                    </tbody>
+                                                    <tbody></tbody>
                                                 </table>
                                             </div>
                                         </div><!-- .card-preview -->
@@ -366,29 +365,6 @@
             </div>
         </div>
     </div>
-
-    {{-- <div class="modal fade" tabindex="-1" id="modalDelete">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Hapus Bahan Baku</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <label>Apakah Anda ingin menghapus data ini?</label>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
 @endsection
 
 @section('script')
@@ -456,12 +432,14 @@
                         $('.menu_accesses_role').append('<li><a><em class="icon ni ni-activity-alt"></em><span>'+list_menu_exploded[i]+'</span></a></li>');
                     }
                 }
+                var url = '{{ route('update-menu-access', ':id') }}';
+                url = url.replace(':id', id);
                 $(document).on('click', '.button-update-menu-access', function(e) {
                     e.preventDefault();
                     var role = $('#role_update').val();
                     var list_menu = $('#list_menu_update').val();
                     $.ajax({
-                        url: '{{ route('update-menu-access') }}',
+                        url: url,
                         method: 'GET',
                         enctype: 'multipart/form-data',
                         data: {

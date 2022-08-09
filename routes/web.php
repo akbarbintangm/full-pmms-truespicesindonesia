@@ -11,6 +11,7 @@ use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\LabelController;
 use App\Http\Controllers\LabelDetailController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\SackWeightController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
 use App\Http\Controllers\HistoryController;
@@ -60,7 +61,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(LabelController::class)->group(function () {
         /* Incoming Label */
         Route::get('/label-print', 'index')->name('label-print');
-        Route::post('/label-print', 'create')->name('tambah-label-print');
+        Route::post('/label-print/add', 'create')->name('tambah-label-print');
         Route::post('/label-print/update/{id}', 'update')->name('update-label-print');
         Route::get('/label-print/destroy/{id}', 'destroy')->name('hapus-label-print');
         /* Incoming Detail Label */
@@ -74,13 +75,23 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Bahan Baku */
     Route::controller(RawMaterialController::class)->group(function () {
+        /* Bahan Baku */
         Route::get('/bahan-baku', 'index')->name('bahan-baku');
-        Route::post('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
-        Route::post('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
+        Route::get('/bahan-baku/all', 'get_all_raw_material')->name('all-bahan-baku');
+        Route::get('/bahan-baku/count', 'get_count_raw_material')->name('count-bahan-baku');
+        Route::get('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
+        Route::get('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
         Route::get('/bahan-baku/destroy/{id}', 'destroy')->name('hapus-bahan-baku');
-
-        // Berat Sak
-        Route::get('/berat-sak', 'berat_sak')->name('berat-sak');
+    });
+    /* Berat Sak */
+    Route::controller(SackWeightController::class)->group(function () {
+        /* Berat Sak */
+        Route::get('/berat-sak', 'index')->name('berat-sak');
+        Route::get('/berat-sak/all', 'get_all_sack_weight')->name('all-berat-sak');
+        Route::get('/berat-sak/count', 'get_count_sack_weight')->name('count-berat-sak');
+        Route::get('/berat-sak/add', 'create')->name('tambah-berat-sak');
+        Route::get('/berat-sak/update/{id}', 'update')->name('update-berat-sak');
+        Route::get('/berat-sak/destroy/{id}', 'destroy')->name('hapus-berat-sak');
     });
     /* Supplier */
     Route::controller(SupplierController::class)->group(function () {
@@ -98,7 +109,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/user/all', 'get_all_users')->name('all-user');
         Route::get('/user/count', 'get_count_users')->name('count-user');
         Route::get('/user/add', 'create')->name('tambah-user');
-        Route::get('/user/update', 'update')->name('update-user');
+        Route::get('/user/update/{id}', 'update')->name('update-user');
         Route::get('/user/destroy/{id}', 'destroy')->name('hapus-user');
         /* Confirmations */
         Route::get('/user/konfirmasi/{id}', 'confirm')->name('konfirmasi-user');
@@ -119,7 +130,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/menu-access/all', 'get_all_menu_access')->name('all-menu-access');
         Route::get('/menu-access/count', 'get_count_menu_access')->name('count-menu-access');
         Route::get('/menu-access/add', 'create')->name('tambah-menu-access');
-        Route::get('/menu-access/update', 'update')->name('update-menu-access');
+        Route::get('/menu-access/update/{id}', 'update')->name('update-menu-access');
         Route::get('/menu-access/destroy/{id}', 'destroy')->name('hapus-menu-access');
     });
     /* Productions */
@@ -135,6 +146,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
         /* Transfer */
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
+        Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
+        Route::get('/transfer-produksi/count', 'get_count_trf_production')->name('count-transfer-produksi');
         Route::post('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
         Route::post('/transfer-produksi/update/{id}', 'update_trf_production')->name('update-transfer-produksi');
         Route::get('/transfer-produksi/destroy/{id}', 'delete_trf_production')->name('hapus-transfer-produksi');
@@ -147,10 +160,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/transfer-produksi/{id}/detail-trf-produksi/save/{sid}', 'save_all_detail_production')->name('save-transfer-produksi');
         /* Cracking */
         // Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
-        Route::get(
-        '/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
-
-        // Pre-Cracking
+        Route::get('/mesin-cracking', 'mesin_cracking')->name('mesin-cracking');
         Route::get('/pre-cracking', 'pre_cracking')->name('pre-cracking');
 
         // Share Line

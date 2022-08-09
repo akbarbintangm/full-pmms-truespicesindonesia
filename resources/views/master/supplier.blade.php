@@ -238,16 +238,7 @@
                                                             <th data-column="action">Aksi</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody>
-                                                        {{-- @if (empty($allSuppliers)) --}}
-                                                        {{-- Empty State --}}
-                                                        {{-- @else
-                                                            @foreach ($allSuppliers as $allSuppliers)
-                                                                <tr>
-                                                                </tr>
-                                                            @endforeach
-                                                        @endif --}}
-                                                    </tbody>
+                                                    <tbody></tbody>
                                                 </table>
                                             </div>
                                         </div><!-- .card-preview -->
@@ -364,29 +355,6 @@
             </div>
         </div>
     </div>
-
-    {{-- <div class="modal fade" tabindex="-1" id="modalDelete">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Hapus Supplier</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <label>Apakah Anda ingin menghapus data ini?</label>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
 @endsection
 
 @section('script')

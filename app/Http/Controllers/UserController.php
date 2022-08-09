@@ -52,7 +52,7 @@ class UserController extends Controller
             if ($countTotalUser) {
                 return json_encode(['code'=>1,'count'=>$countTotalUser]);
             } else {
-                return json_encode(['code'=>0,'count'=>'ERROR']);
+                return json_encode(['code'=>0,'count'=>'0']);
             }
         }
     }
@@ -262,7 +262,7 @@ class UserController extends Controller
         }
     }
 
-    public function update(Request $request)
+    public function update(Request $request, $id)
     {
         /* $validated = $request->validate([
             'name' => 'required|max:255',
@@ -279,6 +279,7 @@ class UserController extends Controller
             $newEmail = Str::lower($request['email_user']);
             $newName = Str::title($request['name_user']);
             $updateData = DB::table('users')
+                ->where('users.id', $id)
                 ->orWhere('users.id', $request['id'])
                 ->update(array(
                     'name' => $request['name_user'],

@@ -47,7 +47,7 @@ class SupplierController extends Controller
             if ($countTotalSupplier) {
                 return json_encode(['code'=>1,'count'=>$countTotalSupplier]);
             } else {
-                return json_encode(['code'=>0,'count'=>'ERROR']);
+                return json_encode(['code'=>0,'count'=>'0']);
             }
         }
     }
@@ -133,9 +133,9 @@ class SupplierController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if ($addSupplier) {
-                return json_encode(['code'=>1,'message'=>'Tambah Supplier berhasil. <br> Nama: '.$request['nama_supplier']]);
+                return json_encode(['code'=>1,'message'=>'Tambah Supplier berhasil. <br> Nama: '.$newName]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Supplier '.$request['nama_supplier'].' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Nama Supplier '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
         }
     }

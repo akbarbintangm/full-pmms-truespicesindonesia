@@ -134,7 +134,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modalAdd"
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
                                                             class="btn btn-primary"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 Bahan Baku</span></button>
@@ -215,7 +215,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">{{ $countTotalRawMaterial }}</div>
+                                                            <div class="amount count-total-raw-material">{{ $countTotalRawMaterial }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -229,8 +229,8 @@
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
-                                            <div class="card-inner">
-                                                <table class="datatable-init table">
+                                            <div class="card-inner table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
                                                             <th>No. Bahan Baku</th>
@@ -240,54 +240,7 @@
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody>
-                                                        @if (empty($allRawMaterials))
-                                                        {{-- Empty State --}}
-                                                        @else
-                                                            @foreach ($allRawMaterials as $allRawMaterials)
-                                                                <tr>
-                                                                    <td>{{ $allRawMaterials->no_kode_bahan_baku }}</td>
-                                                                    <td>{{ $allRawMaterials->kode_bahan_baku }}</td>
-                                                                    <td>{{ $allRawMaterials->nama_bahan_baku }}</td>
-                                                                    <td>
-                                                                        {{ $allRawMaterials->created_by }} <br>
-                                                                        <em
-                                                                            class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                            class="d-none d-md-inline">{{ date('l, d F Y - H:i:s', strtotime($allRawMaterials->created_at)) }} WIB</span>
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a href="#"
-                                                                                    class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                    data-toggle="dropdown"><em
-                                                                                        class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalEdit" class="edit-data justify" style="cursor:pointer;"
-                                                                                            data-id="{{ $allRawMaterials->id }}"
-                                                                                            data-kode-bahan-baku="{{ $allRawMaterials->kode_bahan_baku }}"
-                                                                                            data-no-bahan-baku="{{ $allRawMaterials->no_kode_bahan_baku }}"
-                                                                                            data-nama-bahan-baku="{{ $allRawMaterials->nama_bahan_baku }}"
-                                                                                            >
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a data-toggle="modal" data-target="#modalDelete" style="cursor: pointer;" class="delete-data justify" data-id="{{ $allRawMaterials->id }}">
-                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </td>
-                                                                </tr>
-                                                            @endforeach
-                                                        @endif
-                                                    </tbody>
+                                                    <tbody></tbody>
                                                 </table>
                                             </div>
                                         </div><!-- .card-preview -->
@@ -309,18 +262,18 @@
     </div>
     {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modalAdd">
+    <div class="modal fade" tabindex="-1" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah Bahan Baku</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="button-close-modal close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formAdd" action="{{ route('tambah-bahan-baku') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formAdd" action="{{ route('tambah-bahan-baku') }}" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
@@ -340,7 +293,7 @@
                                 {{-- <div class="form-group"> --}}
                                 <label class="form-label" for="default-06">Kode Bahan Baku</label>
                                 <div class="form-control-wrap ">
-                                    <input name="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
+                                    <input name="kode_bahan_baku" id="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
                                 </div>
                                 {{-- </div> --}}
                             </div>
@@ -348,14 +301,14 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Nama Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input name="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
+                                <input name="nama_bahan_baku" id="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-save-raw-material btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -364,18 +317,18 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modalEdit">
+    <div class="modal fade" tabindex="-1" id="modal-edit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Edit Bahan Baku</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="button-close-modal close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
-                        @csrf
+                    {{-- <form id="formEdit" method="POST" class="form-validate is-alter" enctype="multipart/form-data">
+                        @csrf --}}
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 {{-- <div class="form-group"> --}}
@@ -402,32 +355,9 @@
                         </div>
                         <div class="form-group text-right mt-3">
                             <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-update-raw-material btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="modalDelete">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Hapus Bahan Baku</h5>
-                    <a class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <label>Apakah Anda ingin menghapus data ini?</label>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="delete-button btn btn-lg btn-primary">Hapus</button>
-                    </div>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -443,20 +373,47 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+        function reloadCountRawMaterial(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-bahan-baku') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-raw-material').html();
+                },
+                success:function(data) {
+                    $('.count-total-raw-material').html(data.count);
+                }
+            });
+            return data;
+        }
         $(document).ready(function() {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-            $('#bbSelect').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                // $('#valPO').html($('#inPO').val());
-            });
-            $('.edit-data').on('click', function() {
-                $('#formAdd').trigger("reset");
-                $('#formEdit').trigger("reset");
+            var token = '{{ Session::token() }}';
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('all-bahan-baku') }}",
+                columns: [
+                {data: 'id', name: 'raw_materials.id', orderable:true, searchable:false},
+                {data: 'kode_bahan_baku', name: 'raw_materials.kode_bahan_baku', orderable:true, searchable:true},
+                {data: 'nama_bahan_baku', name: 'raw_materials.nama_bahan_baku', orderable:true, searchable:true},
+                {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                {data: 'action', name: 'action', orderable:false, searchable:false}
+                ]
+            })/* .on('draw', function(){
+            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
+            $('input[name="main_checkbox"]').prop('checked', false);
+            $('button#deleteAllBtn').addClass('d-none');
+            }) */;
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
                 var no_bahan_baku = $(this).data('no-bahan-baku');
                 var nama_bahan_baku = $(this).data('nama-bahan-baku');
@@ -466,14 +423,161 @@
                 $('#kode_bahan_baku_update').val(kode_bahan_baku);
                 var url = '{{ route('update-bahan-baku', ':id') }}';
                 url = url.replace(':id', id);
-                $('#formEdit').attr('action',url);
+                $(document).on('click', '.button-update-raw-material', function(e) {
+                    e.preventDefault();
+                    var no_bahan_baku = $('#no_bahan_baku_update').val();
+                    var nama_bahan_baku = $('#nama_bahan_baku_update').val();
+                    var kode_bahan_baku = $('#kode_bahan_baku_update').val();
+                    $.ajax({
+                        url: url,
+                        method: 'GET',
+                        enctype: 'multipart/form-data',
+                        _token: token,
+                        data: {
+                            id : id,
+                            nama_bahan_baku : nama_bahan_baku,
+                            kode_bahan_baku : kode_bahan_baku
+                        },
+                        async: false,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success:function(data) {
+                            if(data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountRawMaterial();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 5000,
+                                    toast: true
+                                });
+                            } else if (data.code == 1) {
+                                $('#no_bahan_baku_update').val();
+                                $('#nama_bahan_baku_update').val();
+                                $('#kode_bahan_baku_update').val();
+                                $('.button-close-modal').trigger('click');
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountRawMaterial();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            }
+                        }
+                    });
+                });
             });
-            $('.delete-data').on('click', function() {
+            $(document).on('click', '.delete-data', function() {
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-bahan-baku', ':id') }}';
                 url = url.replace(':id', id);
-                $('.delete-button').on('click', function() {
-                    location.href = url;
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus bahan baku ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: false,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success:function(data) {
+                                if(data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRawMaterial();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRawMaterial();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                }
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountRawMaterial();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $('.button-save-raw-material').on('click', function () {
+                var kode_bahan_baku = $('#kode_bahan_baku').val();
+                var nama_bahan_baku = $('#nama_bahan_baku').val();
+                $.ajax({
+                    url: '{{ route('tambah-bahan-baku') }}',
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        kode_bahan_baku : kode_bahan_baku,
+                        nama_bahan_baku : nama_bahan_baku
+                    },
+                    async: false,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success:function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRawMaterial();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('#kode_bahan_Baku').val('');
+                            $('#nama_bahan_baku').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRawMaterial();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    }
                 });
             });
         });
