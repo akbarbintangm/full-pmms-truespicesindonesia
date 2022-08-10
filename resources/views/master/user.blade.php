@@ -264,7 +264,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah User</h5>
-                    <button class="close close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -433,7 +433,6 @@
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
-            var count_total_user = parseInt($('.count-total-user').html());
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

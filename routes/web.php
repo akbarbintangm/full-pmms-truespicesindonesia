@@ -61,8 +61,10 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(LabelController::class)->group(function () {
         /* Incoming Label */
         Route::get('/label-print', 'index')->name('label-print');
-        Route::post('/label-print/add', 'create')->name('tambah-label-print');
-        Route::post('/label-print/update/{id}', 'update')->name('update-label-print');
+        Route::get('/label-print/all', 'get_all_label_print')->name('all-label-print');
+        Route::get('/label-print/count', 'get_count_label_print')->name('count-label-print');
+        Route::get('/label-print/add', 'create')->name('tambah-label-print');
+        Route::get('/label-print/update/{id}', 'update')->name('update-label-print');
         Route::get('/label-print/destroy/{id}', 'destroy')->name('hapus-label-print');
         /* Incoming Detail Label */
         Route::get('/label-print/detail-label-print/{id}', 'detail')->name('detail-label-print');
@@ -148,8 +150,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
         Route::get('/transfer-produksi/count', 'get_count_trf_production')->name('count-transfer-produksi');
-        Route::post('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
-        Route::post('/transfer-produksi/update/{id}', 'update_trf_production')->name('update-transfer-produksi');
+        Route::get('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
+        Route::get('/transfer-produksi/update/{id}', 'update_trf_production')->name('update-transfer-produksi');
         Route::get('/transfer-produksi/destroy/{id}', 'delete_trf_production')->name('hapus-transfer-produksi');
         /* Detail Transfer */
         Route::get('/transfer-produksi/{id}/{sid}/detail-trf-produksi', 'detail_trf_production')->name('detail-transfer-produksi');

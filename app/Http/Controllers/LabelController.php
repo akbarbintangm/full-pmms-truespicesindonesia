@@ -57,9 +57,72 @@ class LabelController extends Controller
         ));
     }
 
+    public function get_count_label_print(Request $request) {
+        if ($request->ajax()) {
+            $countTotalLabel = DB::table('labels')->count();
+            if ($countTotalLabel) {
+                return json_encode(['code'=>1,'count'=>$countTotalLabel]);
+            } else {
+                return json_encode(['code'=>0,'count'=>'0']);
+            }
+        }
+    }
+
+    public function get_all_label_print(Request $request) {
+        if ($request->ajax()) {
+            $dataLabel = DB::table('labels')
+                    ->join('users as users1','users1.id','labels.created_by')
+                    ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                    ->join('suppliers','suppliers.id','labels.id_supplier')
+                    ->select(
+                        'labels.id',
+                        'labels.label',
+                        'labels.label_barcode',
+                        'labels.berat_estimasi',
+                        'labels.no_po',
+                        'raw_materials.nama_bahan_baku',
+                        'raw_materials.kode_bahan_baku',
+                        'suppliers.nama_supplier',
+                        'suppliers.kode_supplier',
+                        'labels.created_at',
+                        'users1.name as created_by'
+                    );
+            return Datatables::of($dataLabel)
+                    ->addIndexColumn()
+                    ->addColumn('label', function($row){
+                        $dataLabel['label'] = $row->label;
+                        return view('components.label.label', $dataLabel);
+                    })
+                    ->addColumn('berat_estimasi', function($row){
+                        $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                        return view('components.label.berat_estimasi', $dataLabel);
+                    })
+                    ->addColumn('keterangan', function($row){
+                        $dataLabel['created_by'] = $row->created_by;
+                        $dataLabel['created_at'] = $row->created_at;
+                        return view('components.label.date', $dataLabel);
+                    })
+                    ->addColumn('action', function($row){
+                        $dataLabel['id'] = $row->id;
+                        $dataLabel['label'] = $row->label;
+                        $dataLabel['label_barcode'] = $row->label_barcode;
+                        $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                        $dataLabel['no_po'] = $row->no_po;
+                        $dataLabel['nama_bahan_baku'] = $row->nama_bahan_baku;
+                        $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
+                        $dataLabel['nama_supplier'] = $row->nama_supplier;
+                        $dataLabel['kode_supplier'] = $row->kode_supplier;
+                        return view('components.label.button-action', $dataLabel);
+                    })
+                    ->rawColumns(['label','berat_estimasi','keterangan','action'])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
     public function create(Request $request)
     {
-        $validated = $request->validate([
+        /* $validated = $request->validate([
             'berat_estimasi' => 'required|max:255',
             'no_po' => 'required|max:255',
             'bahan_baku' => 'required|max:255',
@@ -69,17 +132,18 @@ class LabelController extends Controller
             'no_po' => 'This Field is Required',
             'bahan_baku' => 'This Field is Required',
             'supplier' => 'This Field is Required',
-        ]);
-        $label = 'X' . '.' . $validated['bahan_baku'] . '.' . $validated['supplier'] . '.' . $validated['no_po'];
-        $label_barcode = 'X' . $validated['bahan_baku'] . $validated['supplier'] . $validated['no_po'];
-        $raw_material = DB::table('raw_materials')->where('kode_bahan_baku', $validated['bahan_baku'])->pluck('id')->first();
-        $supplier = DB::table('suppliers')->where('kode_supplier', $validated['supplier'])->pluck('id')->first();
-        DB::table('labels')
+        ]); */
+        if ($request->ajax()) {
+            $label = 'X' . '.' . $request['bahan_baku'] . '.' . $request['supplier'] . '.' . $request['no_po'];
+            $label_barcode = 'X' . $request['bahan_baku'] . $request['supplier'] . $request['no_po'];
+            $raw_material = DB::table('raw_materials')->where('kode_bahan_baku', $request['bahan_baku'])->pluck('id')->first();
+            $supplier = DB::table('suppliers')->where('kode_supplier', $request['supplier'])->pluck('id')->first();
+            $addLabel = DB::table('labels')
             ->insert([
                 'label' => $label,
                 'label_barcode' => $label_barcode,
-                'berat_estimasi' => $validated['berat_estimasi'],
-                'no_po' => $validated['no_po'],
+                'berat_estimasi' => $request['berat_estimasi'],
+                'no_po' => $request['no_po'],
                 'id_bahan_baku' => $raw_material,
                 'id_supplier' => $supplier,
                 'created_by' => Auth::user()->id,
@@ -87,25 +151,28 @@ class LabelController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-        $labels = DB::table('labels')->where('label', $label)->pluck('id')->first();
-        $no_bagian = 1;
-        $label_detail = $label . '/' . $no_bagian;
-        $label_detail_barcode = $label_barcode . $no_bagian;
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>'Success Register Account',
-            'content_history'=>'Not Verified',
-            'created_by'=>$newData,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>$newData,
-            'updated_at'=>Carbon::now()
-        ]); */
-        return redirect()->route('label-print')->with('success', 'Tambah Label berhasil.');
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Add Label',
+                'content_history'=>'Tambah Label Berhasil - '.$label,
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            if($addLabel) {
+                return json_encode(['code'=>1,'message'=>'Label berhasil ditambahkan. Label: '.$label]);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Label gagal ditambahkan. Label: '.$label.', mohon coba lagi.']);
+            }
+        }
     }
 
     public function update(Request $request, $id)
     {
-        $validated = $request->validate([
+        /* $validated = $request->validate([
             'berat_estimasi' => 'required',
             'no_po' => 'required',
             'bahan_baku' => 'required',
@@ -115,89 +182,91 @@ class LabelController extends Controller
             'no_po' => 'This Field is Required',
             'bahan_baku' => 'This Field is Required',
             'supplier' => 'This Field is Required',
-        ]);
-        $label = 'X' . '.' . $validated['bahan_baku'] . '.' . $validated['supplier'] . '.' . $validated['no_po'];
-        $label_barcode = 'X' . $validated['bahan_baku'] . $validated['supplier'] . $validated['no_po'];
-        $raw_material = DB::table('raw_materials')->where('kode_bahan_baku', $validated['bahan_baku'])->pluck('id')->first();
-        $supplier = DB::table('suppliers')->where('kode_supplier', $validated['supplier'])->pluck('id')->first();
-        DB::table('labels')
-            ->where('id', $id)
-            ->update(array(
-                'label' => $label,
-                'label_barcode' => $label_barcode,
-                'berat_estimasi' => $validated['berat_estimasi'],
-                'no_po' => $validated['no_po'],
-                'id_bahan_baku' => $raw_material,
-                'id_supplier' => $supplier,
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
-            ));
-        $noLabel = DB::table('label_details')->select('no_bagian')->where('id_label', $id)->get();
-        foreach($noLabel as $key => $newNoLabel) {
-            if($noLabel) {
-                $label_detail = $label.'/'.$newNoLabel->no_bagian;
-                $label_detail_barcode = $label_barcode.$newNoLabel->no_bagian;
-                $label_detail_save = DB::table('label_details')
-                ->where('id_label', $id)
-                ->where('no_bagian', $newNoLabel->no_bagian)
-                ->update(array(
-                        'label_detail'=>$label_detail,
-                        'label_detail_barcode'=>$label_detail_barcode,
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                ));
-            }
-            else {}
-        }
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>'Success Register Account',
-            'content_history'=>'Not Verified',
-            'created_by'=>$newData,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>$newData,
-            'updated_at'=>Carbon::now()
         ]); */
-
-        return redirect()->route('label-print')->with('success', 'Edit Label berhasil.');
+        if ($request->ajax()) {
+            $label = 'X' . '.' . $request['bahan_baku'] . '.' . $request['supplier'] . '.' . $request['no_po'];
+            $label_barcode = 'X' . $request['bahan_baku'] . $request['supplier'] . $request['no_po'];
+            $raw_material = DB::table('raw_materials')->where('kode_bahan_baku', $request['bahan_baku'])->pluck('id')->first();
+            $supplier = DB::table('suppliers')->where('kode_supplier', $request['supplier'])->pluck('id')->first();
+            $editLabel = DB::table('labels')
+                ->where('id', $id)
+                ->update(array(
+                    'label' => $label,
+                    'label_barcode' => $label_barcode,
+                    'berat_estimasi' => $request['berat_estimasi'],
+                    'no_po' => $request['no_po'],
+                    'id_bahan_baku' => $raw_material,
+                    'id_supplier' => $supplier,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            $noLabel = DB::table('label_details')->select('no_bagian')->where('id_label', $id)->get();
+            foreach($noLabel as $key => $newNoLabel) {
+                if($noLabel) {
+                    $label_detail = $label.'/'.$newNoLabel->no_bagian;
+                    $label_detail_barcode = $label_barcode.$newNoLabel->no_bagian;
+                    $label_detail_save = DB::table('label_details')
+                    ->where('id_label', $id)
+                    ->where('no_bagian', $newNoLabel->no_bagian)
+                    ->update(array(
+                            'label_detail'=>$label_detail,
+                            'label_detail_barcode'=>$label_detail_barcode,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                    ));
+                }
+                else {}
+            }
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Edit Label',
+                'content_history'=>'Update Label Berhasil - '.$label,
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            if($editLabel) {
+                return json_encode(['code'=>1,'message'=>'Label berhasil ditambahkan. Label: '.$label]);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Label gagal ditambahkan. Label: '.$label.', mohon coba lagi.']);
+            }
+        }
     }
 
-    public function destroy($id)
+    public function destroy(Request $request, $id)
     {
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>'Admin has changed the Products Information',
-            'content_history'=>'All product created by '.$newOldEmailProfile,
-            'created_by'=>Auth::supplier()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::supplier()->id,
-            'updated_at'=>Carbon::now()
-        ]);
-        /* DB::table('histories')
-        ->where('histories.created_by', Auth::supplier()->id)
-        ->where('histories.updated_by', Auth::supplier()->id)
-        ->delete(); */
+        if ($request->ajax()) {
+            $pluckId = DB::table('labels')->where('id',$id)->pluck('label');
+            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            DB::table('histories')
+                ->insert([
+                    'name_history'=>'Delete Label',
+                    'content_history'=>'Hapus Label '.$newDataId,
+                    'alert_history'=>'danger',
+                    'action_history'=>'trash',
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+            $deleteLabel = DB::table('labels')
+                ->where('labels.id', $id)
+                ->delete();
+            $deleteLabelDetail = DB::table('label_details')
+                ->where('label_details.id_label', $id)
+                ->delete();
 
-        DB::table('labels')
-            ->where('labels.id', $id)
-            ->delete();
-        DB::table('label_details')
-            ->where('label_details.id_label', $id)
-            ->delete();
-
-        /* DB::table('histories')
-        ->insert([
-            'name_history'=>$newOldEmailProfile.' Deleted Account',
-            'content_history'=>'History and Files has been deleted.',
-            'created_by'=>Auth::supplier()->id,
-            'created_at'=>Carbon::now(),
-            'updated_by'=>Auth::supplier()->id,
-            'updated_at'=>Carbon::now()
-        ]); */
-
-        return back()->with(['success' => 'Data Label berhasil dihapus.']);
+            if($deleteLabel) {
+                return json_encode(['code'=>1,'message'=>'Data Label berhasil dihapus']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data Label gagal dihapus, mohon coba lagi.']);
+            }
+        }
     }
 
     public function detail(Request $request, $id)

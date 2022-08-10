@@ -562,7 +562,7 @@
                                 toast: true
                             });
                         } else if (data.code == 1) {
-                            $('#kode_bahan_Baku').val('');
+                            $('#kode_bahan_baku').val('');
                             $('#nama_bahan_baku').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
