@@ -60,6 +60,10 @@ Route::middleware(['auth'])->group(function () {
     /* Label Print */
     Route::controller(LabelController::class)->group(function () {
         /* Incoming Label */
+        Route::get('/label-print/sack/get/{id}', 'get_sack_weight')->name('get-sak-label-print');
+        Route::get('/label-print/sack/add', 'add_sack_weight')->name('tambah-sak-label-print');
+        Route::get('/label-print/sack/get/count/{id}', 'get_count_sack_label')->name('get-count-label-print');
+        Route::get('/label-print/sack/get/weights/{id}', 'get_total_sack_weight')->name('get-weights-label-print');
         Route::get('/label-print', 'index')->name('label-print');
         Route::get('/label-print/all', 'get_all_label_print')->name('all-label-print');
         Route::get('/label-print/count', 'get_count_label_print')->name('count-label-print');

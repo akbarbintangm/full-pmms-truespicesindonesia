@@ -680,7 +680,6 @@
                 });
             });
             $('.button-save-label').on('click', function () {
-                console.log('ERROR');
                 var bahan_baku = $('#bbSelect').val();
                 var supplier = $('#supSelect').val();
                 var no_po = $('#inPO').val();

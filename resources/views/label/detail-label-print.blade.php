@@ -131,10 +131,8 @@
                                                                 data-toggle="modal" data-target="#print-detail"
                                                                 data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
-
                                                         </div>
                                                     </li>
-
                                                 </ul>
                                             </div>
                                         </div>
@@ -223,87 +221,25 @@
                                                                                 Sak (Kg)</label>
                                                                             <div class="input-group form-control-select">
                                                                                 @if (empty($countTotalSackWeight->berat_sak))
-                                                                                    <select
-                                                                                        class="form-control sak-select is-invalid"
-                                                                                        style="cursor: pointer;">
-                                                                                        <option value="default_option"
-                                                                                            disabled selected>- Berat Sak
-                                                                                            (Kg) -</option>
-                                                                                        <option value="0.2">0.2 Kg
-                                                                                        </option>
-                                                                                        <option value="0.5">0.5 Kg
-                                                                                        </option>
-                                                                                        <option value="1.0">1.0 Kg
-                                                                                        </option>
-
+                                                                                    <select class="form-control sak-select is-invalid" style="cursor: pointer;">
+                                                                                        <option value="default_option" disabled="disabled" selected="selected">- Berat Sak(Kg) -</option>
                                                                                     </select>
-                                                                                    <div class="input-group-append">
-                                                                                        <button
-                                                                                            class="btn btn-outline-secondary dropdown-toggle px-4"
-                                                                                            type="button"
-                                                                                            data-toggle="dropdown"
-                                                                                            aria-haspopup="true"
-                                                                                            aria-expanded="false">Action</button>
-                                                                                        <div class="dropdown-menu">
-                                                                                            <a class="dropdown-item"
-                                                                                                data-toggle="modal"
-                                                                                                data-target="#add-berat-sak"
-                                                                                                href="#"><em
-                                                                                                    class="icon ni ni-plus-round-fill mr-2"></em>Tambah
-                                                                                                Berat Sak</a>
-                                                                                            <button
-                                                                                                class="reset-all-row dropdown-item"
-                                                                                                href="#"><em
-                                                                                                    class="icon ni ni-undo mr-2"
-                                                                                                    disabled="disabled"></em>Reset</button>
-
-                                                                                        </div>
-
-                                                                                    </div>
                                                                                 @else
-                                                                                    <select
-                                                                                        class="form-control sak-select is-valid"
-                                                                                        style="cursor: pointer;"
-                                                                                        disabled="disabled">
-                                                                                        <option value="default_option"
-                                                                                            disabled>- Berat Sebelumnya -
-                                                                                        </option>
-                                                                                        <option
-                                                                                            value="{{ $countTotalSackWeight->berat_sak }}"
-                                                                                            selected>
-                                                                                            {{ $countTotalSackWeight->berat_sak }}
-                                                                                            Kg</option>
-                                                                                        <option value="default_option"
-                                                                                            disabled>- Berat Baru -</option>
-                                                                                        <option value="0.2">0.2 Kg
-                                                                                        </option>
-                                                                                        <option value="0.5">0.5 Kg
-                                                                                        </option>
-                                                                                        <option value="1.0">1.0 Kg
-                                                                                        </option>
+                                                                                    <select class="form-control sak-select is-valid" style="cursor: pointer;" disabled="disabled">
+                                                                                        <option value="{{ $countTotalSackWeight->berat_sak }}" selected="selected">{{ $countTotalSackWeight->berat_sak }} Kg</option>
                                                                                     </select>
-
-                                                                                    <div class="input-group-append">
-                                                                                        <button
-                                                                                            class="btn btn-outline-secondary dropdown-toggle px-4"
-                                                                                            type="button"
-                                                                                            data-toggle="dropdown"
-                                                                                            aria-haspopup="true"
-                                                                                            aria-expanded="false">Action</button>
-                                                                                        <div class="dropdown-menu">
-                                                                                            <a class="dropdown-item"
-                                                                                                data-toggle="modal"
-                                                                                                data-target="#add-berat-sak"
-                                                                                                href="#"><em
-                                                                                                    class="icon ni ni-plus-round-fill mr-2"></em>Tambah
-                                                                                                Berat Sak</a>
-                                                                                            <button
-                                                                                                class="reset-all-row dropdown-item"
-                                                                                                href="#"><em
-                                                                                                    class="icon ni ni-undo mr-2"></em>Reset</button>
-
-                                                                                        </div>
                                                                                 @endif
+                                                                                <div class="input-group-append">
+                                                                                    <button class="btn btn-outline-secondary dropdown-toggle px-4" type="button" data-toggle="dropdown"
+                                                                                        aria-haspopup="true" aria-expanded="false">Action</button>
+                                                                                    <div class="dropdown-menu">
+                                                                                        <a class="dropdown-item" data-toggle="modal" data-target="#add-berat-sak" href="#"><em
+                                                                                                class="icon ni ni-plus-round-fill mr-2"></em>Tambah
+                                                                                            Berat Sak</a>
+                                                                                        <button class="reset-all-row dropdown-item" href="#"><em class="icon ni ni-undo mr-2"
+                                                                                                disabled="disabled"></em>Reset</button>
+                                                                                    </div>
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -374,109 +310,111 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <table id="table" class="{{-- datatable-init --}} table">
-                                                    <thead>
-                                                        <tr>
-                                                            {{-- <th>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
-                                                                </div>
-                                                            </th> --}}
-                                                            <th>No. Karung</th>
-                                                            <th>Berat Bruto (Kg)</th>
-                                                            <th>Berat Sak (Kg)</th>
-                                                            <th>Berat Netto (Kg)</th>
-                                                            <th>Aksi</th>
-                                                            {{-- <th></th> --}}
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="table-body">
-                                                        @if (empty($dataDetailLabel))
-                                                            {{-- Tambahkan empty state --}}
-                                                        @else
-                                                            @foreach ($dataDetailLabel as $dataDetailLabel)
-                                                                <tr data-id="{{ $dataDetailLabel->no_bagian }}">
-                                                                    {{-- <td style="width: 5px;">
-                                                                        <div
-                                                                            class="custom-control custom-control-sm custom-checkbox">
-                                                                            <input
-                                                                                data-idx="{{ $dataDetailLabel->no_bagian }}"
-                                                                                id="check-{{ $dataDetailLabel->no_bagian }}"
-                                                                                name="check[]" type="checkbox"
-                                                                                class="check-{{ $dataDetailLabel->no_bagian }} checker custom-control-input form-control">
-                                                                            <label class="custom-control-label"
-                                                                                for="check-{{ $dataDetailLabel->no_bagian }}"></label>
-                                                                        </div>
-                                                                    </td> --}}
-                                                                    <td><b
-                                                                            id="number-{{ $dataDetailLabel->no_bagian }}">{{ $dataDetailLabel->no_bagian }}</b>
-                                                                        <input type="text" id="loop-delete"
-                                                                            class="loop-delete" name="loop-delete"
-                                                                            value="{{ $dataDetailLabel->no_bagian }}"
-                                                                            hidden>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
+                                                <div class="table-responsive-xl">
+                                                    <table class="{{-- datatable-init --}} table w-100">
+                                                        <thead>
+                                                            <tr>
+                                                                {{-- <th>
+                                                                    <div
+                                                                        class="custom-control custom-control-sm custom-checkbox">
+                                                                        <input type="checkbox"
+                                                                            class="custom-control-input check-all form-control"
+                                                                            id="check-all">
+                                                                        <label class="custom-control-label"
+                                                                            for="check-all"></label>
+                                                                    </div>
+                                                                </th> --}}
+                                                                <th>No. Karung</th>
+                                                                <th>Berat Bruto (Kg)</th>
+                                                                <th>Berat Sak (Kg)</th>
+                                                                <th>Berat Netto (Kg)</th>
+                                                                <th>Aksi</th>
+                                                                {{-- <th></th> --}}
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="table-body">
+                                                            @if (empty($dataDetailLabel))
+                                                                {{-- Tambahkan empty state --}}
+                                                            @else
+                                                                @foreach ($dataDetailLabel as $dataDetailLabel)
+                                                                    <tr data-id="{{ $dataDetailLabel->no_bagian }}">
+                                                                        {{-- <td style="width: 5px;">
+                                                                            <div
+                                                                                class="custom-control custom-control-sm custom-checkbox">
                                                                                 <input
                                                                                     data-idx="{{ $dataDetailLabel->no_bagian }}"
-                                                                                    id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
-                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]"
-                                                                                    type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0" readonly
-                                                                                    value="{{ $dataDetailLabel->berat_bruto }}">
+                                                                                    id="check-{{ $dataDetailLabel->no_bagian }}"
+                                                                                    name="check[]" type="checkbox"
+                                                                                    class="check-{{ $dataDetailLabel->no_bagian }} checker custom-control-input form-control">
+                                                                                <label class="custom-control-label"
+                                                                                    for="check-{{ $dataDetailLabel->no_bagian }}"></label>
                                                                             </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <input
-                                                                                    data-idx="{{ $dataDetailLabel->no_bagian }}"
-                                                                                    id="berat-sak-{{ $dataDetailLabel->no_bagian }}"
-                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][berat_sak]"
-                                                                                    type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined"
-                                                                                    readonly placeholder="0"
-                                                                                    value="{{ $dataDetailLabel->berat_sak }}">
+                                                                        </td> --}}
+                                                                        <td><b
+                                                                                id="number-{{ $dataDetailLabel->no_bagian }}">{{ $dataDetailLabel->no_bagian }}</b>
+                                                                            <input type="text" id="loop-delete"
+                                                                                class="loop-delete" name="loop-delete"
+                                                                                value="{{ $dataDetailLabel->no_bagian }}"
+                                                                                hidden>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <input
+                                                                                        data-idx="{{ $dataDetailLabel->no_bagian }}"
+                                                                                        id="berat-bruto-{{ $dataDetailLabel->no_bagian }}"
+                                                                                        name="label[{{ $dataDetailLabel->no_bagian }}][berat_bruto]"
+                                                                                        type="number"
+                                                                                        class="form-control form-control-xl form-control-outlined"
+                                                                                        placeholder="0" readonly
+                                                                                        value="{{ $dataDetailLabel->berat_bruto }}">
+                                                                                </div>
                                                                             </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <input
-                                                                                    data-idx="{{ $dataDetailLabel->no_bagian }}"
-                                                                                    id="berat-netto-{{ $dataDetailLabel->no_bagian }}"
-                                                                                    name="label[{{ $dataDetailLabel->no_bagian }}][berat_netto]"
-                                                                                    type="number"
-                                                                                    class="form-control form-control-xl form-control-outlined"
-                                                                                    readonly placeholder="0"
-                                                                                    value="{{ $dataDetailLabel->berat_netto }}">
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <input
+                                                                                        data-idx="{{ $dataDetailLabel->no_bagian }}"
+                                                                                        id="berat-sak-{{ $dataDetailLabel->no_bagian }}"
+                                                                                        name="label[{{ $dataDetailLabel->no_bagian }}][berat_sak]"
+                                                                                        type="number"
+                                                                                        class="form-control form-control-xl form-control-outlined"
+                                                                                        readonly placeholder="0"
+                                                                                        value="{{ $dataDetailLabel->berat_sak }}">
+                                                                                </div>
                                                                             </div>
-                                                                        </div>
-                                                                    </td>
-                                                                    <td>
-                                                                        <a data-idx="{{ $dataDetailLabel->no_bagian }}"
-                                                                            id="print-button-{{ $dataDetailLabel->no_bagian }}"
-                                                                            class="text-light printed btn btn-primary  text-left">
-                                                                            <em class="icon ni ni-check"></em>
-                                                                        </a>
-                                                                        <a
-                                                                            class="delete-row btn btn-danger text-white text-left"><em
-                                                                                class="icon ni ni-undo"></em></a>
-                                                                    </td>
-                                                                </tr>
-                                                            @endforeach
-                                                        @endif
-                                                    </tbody>
-                                                </table>
+                                                                        </td>
+                                                                        <td>
+                                                                            <div class="form-group">
+                                                                                <div class="form-control-wrap">
+                                                                                    <input
+                                                                                        data-idx="{{ $dataDetailLabel->no_bagian }}"
+                                                                                        id="berat-netto-{{ $dataDetailLabel->no_bagian }}"
+                                                                                        name="label[{{ $dataDetailLabel->no_bagian }}][berat_netto]"
+                                                                                        type="number"
+                                                                                        class="form-control form-control-xl form-control-outlined"
+                                                                                        readonly placeholder="0"
+                                                                                        value="{{ $dataDetailLabel->berat_netto }}">
+                                                                                </div>
+                                                                            </div>
+                                                                        </td>
+                                                                        <td>
+                                                                            <a data-idx="{{ $dataDetailLabel->no_bagian }}"
+                                                                                id="print-button-{{ $dataDetailLabel->no_bagian }}"
+                                                                                class="text-light printed btn btn-primary  text-left">
+                                                                                <em class="icon ni ni-check"></em>
+                                                                            </a>
+                                                                            <a
+                                                                                class="delete-row btn btn-danger text-white text-left"><em
+                                                                                    class="icon ni ni-undo"></em></a>
+                                                                        </td>
+                                                                    </tr>
+                                                                @endforeach
+                                                            @endif
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                                 {{-- </form> --}}
                                             </div>
                                         </div><!-- .card-preview -->
@@ -501,15 +439,15 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Berat Sak Baru</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="button-close-modal close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form class="form-validate is-alter">
+                    {{-- <form class="form-validate is-alter"> --}}
                         <div class="form-control-wrap">
                             <div class="input-group">
-                                <input type="text" class="form-control" placeholder="0.2">
+                                <input type="text" name="sak_baru" id="sak_baru" class="form-control" placeholder="0.2">
                                 <div class="input-group-append">
                                     <span class="input-group-text">Kg
                                     </span>
@@ -517,9 +455,9 @@
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-save-sak btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
+                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -533,15 +471,14 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Report Detail Incoming Bahan Baku</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="button-close-modal close" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form class="form-validate is-alter">
                         <div class="form-group">
                             <label class="form-label">Cetak Label <strong>{{ $dataLabel->label }}</strong> ini?</label>
-                            
                         </div>
                         <div class="row text-right">
                             <div class="col"></div>
@@ -578,21 +515,88 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
-        $(document).on('ready', function() {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
+        /* Count Sack */
+        function getCountLabel(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var id = '{{ $dataLabel->id }}';
+            var url = '{{ route('get-count-label-print', ':id') }}';
+            url = url.replace(':id',id);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-estimation').html();
+                },
+                success:function(data) {
+                    $('.sak-select').html(data.count_label);
                 }
             });
+            return data;
+        }
+        /* Get Sack Weight */
+        function getWeightsLabel(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var id = '{{ $dataLabel->id }}';
+            var url = '{{ route('get-weights-label-print', ':id') }}';
+            url = url.replace(':id',id);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success:function(data) {
+                    $('.sak-select').html(data.weights_label);
+                }
+            });
+            return data;
+        }
+        /* Get Sack Lists */
+        function getSackWeight(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var id = '{{ $dataLabel->id }}';
+            var url = '{{ route('get-sak-label-print', ':id') }}';
+            url = url.replace(':id',id);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.sak-select').html('<option value="default_option" disabled selected>- Loading -</option>');
+                },
+                success:function(data) {
+                    $('.sak-select').html(data.sack_weights);
+                }
+            });
+            return data;
+        }
+        /* Centered Popup Print Label */
+        function centeredPopup(url, winName, w, h, scroll) {
+            LeftPosition = (screen.width) ? (screen.width - w) / 2 : 0;
+            TopPosition = (screen.height) ? (screen.height - h) / 2 : 0;
+            settings = 'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition +
+                ',scrollbars=' + scroll + ',resizable'
+            popupWindow = window.open(url, winName, settings)
+        }
+        $(document).ready(function() {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $('.sak-select').on('click', function() { getSackWeight(); });
             var popupWindow = null;
-
-            function centeredPopup(url, winName, w, h, scroll) {
-                LeftPosition = (screen.width) ? (screen.width - w) / 2 : 0;
-                TopPosition = (screen.height) ? (screen.height - h) / 2 : 0;
-                settings = 'height=' + h + ',width=' + w + ',top=' + TopPosition + ',left=' + LeftPosition +
-                    ',scrollbars=' + scroll + ',resizable'
-                popupWindow = window.open(url, winName, settings)
-            }
             var total_estimation = parseFloat($('.total-estimation').html()) || 0;
             var total_actual = parseFloat($('.total-actual').html()) || 0;
             var total_sack = parseInt($('.total-sack').html());
@@ -603,27 +607,6 @@
             $('.print-all-row').hide().attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
             /* $('.save-all-row').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu'); */
             /* $('.reset-all-row').attr('disabled','disabled'); */
-            /* $('.form-control').each(function(e){
-                let inputStart, inputStop;
-                $('.form-control')[0].onpaste = e => e.preventDefault();
-                var lastInput;
-                let checkValidity = () => {
-                    if ($('.form-control').val().length < 1) {
-                        $('.form-control').val('');
-                    } else {}
-                    timeout = false;
-                }
-                let timeout = false
-                $('.form-control').keypress(function(e) {
-                    if (performance.now() - lastInput > 50) {
-                        $('.form-control').val('');
-                    }
-                    lastInput = performance.now();
-                    if (!timeout) {
-                        timeout = setTimeout(checkValidity, 50);
-                    }
-                });
-            }); */
             $(document).on('input', '.form-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -1012,6 +995,52 @@
                     $('.print-all-row').attr('disabled', 'disabled');
                 }
             });
+            $('.button-save-sak').on('click', function () {
+                var sak_baru = $('#sak_baru').val();
+                $.ajax({
+                    url: '{{ route('tambah-berat-sak') }}',
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_sak: sak_baru
+                    },
+                    async: false,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success:function(data) {
+                        if(data.code == 0) {
+                            //$('.table').DataTable().ajax.reload(null, false);
+                            //reloadCountLabel();
+                            //getSackWeight();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('#sak_baru').val('');
+                            $('.button-close-modal').trigger('click');
+                            //$('.table').DataTable().ajax.reload(null, false);
+                            //reloadCountLabel();
+                            getSackWeight();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    }
+                });
+            });
         }) /* .on('keyup', function() {}) */ ;
+
+
     </script>
 @endsection

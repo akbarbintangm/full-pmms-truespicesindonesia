@@ -260,7 +260,6 @@ class LabelController extends Controller
             $deleteLabelDetail = DB::table('label_details')
                 ->where('label_details.id_label', $id)
                 ->delete();
-
             if($deleteLabel) {
                 return json_encode(['code'=>1,'message'=>'Data Label berhasil dihapus']);
             } else {
@@ -275,6 +274,7 @@ class LabelController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
+        $listSackWeight = DB::table('sack_weights')->get();
         $countTotalSackWeight = DB::table('label_details')
                                 ->join('labels', 'labels.id', 'label_details.id_label')
                                 ->select('label_details.berat_sak','labels.id')
@@ -320,12 +320,115 @@ class LabelController extends Controller
         return view('label/detail-label-print', compact(
             'firstName',
             'lastName',
+            'listSackWeight',
             'countTotalSackWeight',
             'countTotalDetailLabel',
             'countTotalWeightEstimation',
             'dataLabel',
             'dataDetailLabel'
         ));
+    }
+
+    public function get_count_sack_label(Request $request, $id) {
+        if ($request->ajax()) {
+            $countTotalDetailLabel = DB::table('label_details')
+                        ->join('labels', 'labels.id', 'label_details.id_label')
+                        ->select('label_details.*','labels.*')
+                        ->where('label_details.id_label', $id)
+                        ->count();
+            if ($countTotalDetailLabel) {
+                return json_encode(['code'=>1,'count_label'=>$countTotalDetailLabel]);
+            } else {
+                return json_encode(['code'=>0,'count_label'=>'0']);
+            }
+        }
+    }
+
+    public function get_total_sack_weight(Request $request, $id) {
+        if ($request->ajax()) {
+            $countTotalWeightEstimation = DB::table('label_details')
+                                    ->join('labels', 'labels.id', 'label_details.id_label')
+                                    ->select('label_details.*','labels.id')
+                                    ->where('label_details.id_label', $id)
+                                    ->pluck('label_details.berat_netto')
+                                    ->sum();
+            if ($countTotalWeightEstimation) {
+                return json_encode(['code'=>1,'weights_label'=>$countTotalWeightEstimation]);
+            } else {
+                return json_encode(['code'=>0,'weights_label'=>'0']);
+            }
+        }
+    }
+
+    public function get_sack_weight(Request $request, $id)
+    {
+        if($request->ajax()) {
+            $getSackWeightBefore = DB::table('label_details')
+                                ->join('labels', 'labels.id', 'label_details.id_label')
+                                ->select('label_details.berat_sak','labels.id')
+                                ->where('labels.id',$id)
+                                ->first();
+            $listSackWeight = DB::table('sack_weights')->where('status','Aktif')->get();
+            $sackLists = '';
+            if(!$getSackWeightBefore) {
+                $sackLists .= '<option value="default_option" disabled="disabled" selected="selected">- Berat Sak (Kg) -</option>';
+                foreach($listSackWeight as $key => $listSackWeight) {
+                    $sackLists .= '
+                        <option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>
+                    ';
+                }
+            } else {
+                $sackLists .= '<option value="default_option" disabled="disabled">- Berat Sak Lama (Kg) -</option>';
+                $sackLists .= '<option value="'.$getSackWeightBefore->berat_sak.'" selected="selected">'.$getSackWeightBefore->berat_sak.' Kg</option>';
+                $sackLists .= '<option value="default_option" disabled="disabled">- Berat Sak Baru (Kg) -</option>';
+                foreach($listSackWeight as $key => $listSackWeight) {
+                    $sackLists .= '
+                        <option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>
+                    ';
+                }
+            }
+            $data = array(
+                'sack_weights'  => $sackLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
+
+    public function add_sack_weight(Request $request)
+    {
+        /* $request = $request->validate([
+            'berat_sak_baru' => 'required|max:255'
+        ], [
+            'berat_sak_baru' => 'The Field is required'
+        ]); */
+        if($request->ajax()) {
+            $addSackWeight = DB::table('sack_weights')
+            ->insert([
+                'sack_weight' => $request['berat_sak_baru'],
+                'status' => 'Aktif',
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
+            ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Add Sack Weight',
+                'content_history'=>'Tambah Berat Sak - '.$request['berat_sak_baru'].' Kg',
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            if ($addSackWeight) {
+                return json_encode(['code'=>1,'message'=>'Tambah Berat Sak berhasil. <br> Berat: '.$request['berat_sak_baru'].' Kg']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Nama Berat Sak '.$request['berat_sak_baru'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+            }
+        }
     }
 
     public function save_detail(Request $request, $id)
@@ -335,7 +438,7 @@ class LabelController extends Controller
 
     public function save_print_label(Request $request, $id, $sid)
     {
-        if($request->ajax()) {
+        /* if($request->ajax()) { */
             $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
             $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
             $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
@@ -353,6 +456,7 @@ class LabelController extends Controller
                     'berat_netto'=>$request['berat_netto'],
                     'label_detail'=>$label_detail,
                     'label_detail_barcode'=>$label_detail_barcode,
+                    'status'=>'Belum ditransfer',
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -373,7 +477,7 @@ class LabelController extends Controller
                 ));
                 return Response()->json($label_detail_update);
             }
-        }
+        /* } */
     }
 
     public function delete_detail(Request $request, $id, $sid)
