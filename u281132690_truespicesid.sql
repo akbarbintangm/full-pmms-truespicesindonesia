@@ -124,7 +124,7 @@ CREATE TABLE `histories` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=76 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -133,7 +133,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-check',1,1,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','check',1,1,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(3,'Register','Pendaftaran Akun berhasil','success','user-check',2,2,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','check',2,2,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(5,'Register','Pendaftaran Akun berhasil','success','user-check',3,3,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','check',3,3,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(7,'Register','Pendaftaran Akun berhasil','success','user-check',4,4,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','minus',4,4,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(9,'Register','Pendaftaran Akun berhasil','success','user-check',5,5,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','check',5,5,'2022-08-09 17:03:46','2022-08-09 17:03:46');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-check',1,1,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','check',1,1,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(3,'Register','Pendaftaran Akun berhasil','success','user-check',2,2,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','check',2,2,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(5,'Register','Pendaftaran Akun berhasil','success','user-check',3,3,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','check',3,3,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(7,'Register','Pendaftaran Akun berhasil','success','user-check',4,4,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','minus',4,4,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(9,'Register','Pendaftaran Akun berhasil','success','user-check',5,5,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','check',5,5,'2022-08-09 17:03:46','2022-08-09 17:03:46'),(11,'Add Sack Weight','Tambah Berat Sak - 1 Kg','success','plus',5,5,'2022-08-09 17:30:35','2022-08-09 17:30:35'),(12,'Deactivate Raw Material','Nonaktif Berat Sak - 1 Kg','danger','trash',5,5,'2022-08-09 17:30:39','2022-08-09 17:30:39'),(13,'Add Sack Weight','Tambah Berat Sak - 2 Kg','success','plus',5,5,'2022-08-09 17:30:46','2022-08-09 17:30:46'),(14,'Update Sack Weight','Update Berat Sak - 3 Kg','success','plus',5,5,'2022-08-09 17:30:51','2022-08-09 17:30:51'),(15,'Deactivate Raw Material','Nonaktif Berat Sak - 3 Kg','danger','trash',5,5,'2022-08-09 17:30:55','2022-08-09 17:30:55'),(16,'Login','Login berhasil','success','user-check',5,5,'2022-08-10 03:55:46','2022-08-10 03:55:46'),(17,'Add Raw Materials','Tambah Bahan Baku - Cloves Stemps','success','plus',5,5,'2022-08-10 03:58:23','2022-08-10 03:58:23'),(18,'Add Raw Materials','Tambah Bahan Baku - Kue Bolu','success','plus',5,5,'2022-08-10 04:00:13','2022-08-10 04:00:13'),(19,'Add Raw Materials','Tambah Bahan Baku - Gula','success','plus',5,5,'2022-08-10 04:01:20','2022-08-10 04:01:20'),(20,'Add Raw Materials','Tambah Bahan Baku - Beras','success','plus',5,5,'2022-08-10 04:01:27','2022-08-10 04:01:27'),(21,'Add Sack Weight','Tambah Berat Sak - 0.2 Kg','success','plus',5,5,'2022-08-10 04:01:52','2022-08-10 04:01:52'),(22,'Add Sack Weight','Tambah Berat Sak - 0.5 Kg','success','plus',5,5,'2022-08-10 04:01:58','2022-08-10 04:01:58'),(23,'Add Sack Weight','Tambah Berat Sak - 1 Kg','success','plus',5,5,'2022-08-10 04:02:02','2022-08-10 04:02:02'),(24,'Add Sack Weight','Tambah Berat Sak - 1.5 Kg','success','plus',5,5,'2022-08-10 04:02:26','2022-08-10 04:02:26'),(25,'Add Sack Weight','Tambah Berat Sak - 2 Kg','success','plus',5,5,'2022-08-10 04:02:32','2022-08-10 04:02:32'),(26,'Add Supplier','Tambah Supplier - Kadek','success','plus',5,5,'2022-08-10 04:02:51','2022-08-10 04:02:51'),(27,'Add Supplier','Tambah Supplier - Hendra','success','plus',5,5,'2022-08-10 04:03:04','2022-08-10 04:03:04'),(28,'Add Supplier','Tambah Supplier - Surya','success','plus',5,5,'2022-08-10 04:03:21','2022-08-10 04:03:21'),(29,'Add Label','Tambah Label Berhasil - X.GL.HDR.1','success','check',5,5,'2022-08-10 10:07:23','2022-08-10 10:07:23'),(30,'Add Label','Tambah Label Berhasil - X.GL.HDR.1','success','check',5,5,'2022-08-10 10:07:25','2022-08-10 10:07:25'),(31,'Delete Label','Hapus Label X.GL.HDR.1','danger','trash',5,5,'2022-08-10 10:10:58','2022-08-10 10:10:58'),(32,'Delete Label','Hapus Label X.GL.HDR.1','danger','trash',5,5,'2022-08-10 10:11:02','2022-08-10 10:11:02'),(33,'Delete Label','Hapus Label X.GL.HDR.1','danger','trash',5,5,'2022-08-10 10:11:28','2022-08-10 10:11:28'),(34,'Delete Label','Hapus Label X.GL.HDR.1','danger','trash',5,5,'2022-08-10 10:11:40','2022-08-10 10:11:40'),(35,'Add Label','Tambah Label Berhasil - X.GL.HDR.1','success','check',5,5,'2022-08-10 10:11:50','2022-08-10 10:11:50'),(36,'Add Label','Tambah Label Berhasil - X.GL.HDR.1','success','check',5,5,'2022-08-10 10:12:14','2022-08-10 10:12:14'),(37,'Add Label','Tambah Label Berhasil - X.GL.HDR.1','success','check',5,5,'2022-08-10 10:12:55','2022-08-10 10:12:55'),(38,'Add Label','Tambah Label Berhasil - X.GL.SRY.1','success','check',5,5,'2022-08-10 10:13:07','2022-08-10 10:13:07'),(39,'Edit Label','Update Label Berhasil - X.KUE.KDK.1','success','check',5,5,'2022-08-10 10:15:06','2022-08-10 10:15:06'),(40,'Edit Label','Update Label Berhasil - X.BR.HDR.1','success','check',5,5,'2022-08-10 10:16:09','2022-08-10 10:16:09'),(41,'Delete Label','Hapus Label X.KUE.KDK.1','danger','trash',5,5,'2022-08-10 10:16:39','2022-08-10 10:16:39'),(42,'Delete Label','Hapus Label X.BR.HDR.1','danger','trash',5,5,'2022-08-10 10:16:43','2022-08-10 10:16:43'),(43,'Delete Label','Hapus Label X.GL.HDR.1','danger','trash',5,5,'2022-08-10 10:16:46','2022-08-10 10:16:46'),(44,'Delete Label','Hapus Label X.GL.HDR.1','danger','trash',5,5,'2022-08-10 10:16:49','2022-08-10 10:16:49'),(45,'Add Label','Tambah Label Berhasil - X.BR.HDR.1','success','check',5,5,'2022-08-10 10:19:14','2022-08-10 10:19:14'),(46,'Delete Transfer Production','Hapus Transfer Produksi Berhasil - 2022-08-10','success','plus',1,1,'2022-08-10 13:55:24','2022-08-10 13:55:24'),(47,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 13:56:26','2022-08-10 13:56:26'),(48,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 13:56:40','2022-08-10 13:56:40'),(49,'Delete Transfer Production','Hapus Transfer Produksi Berhasil - 2022-08-10','success','plus',4,4,'2022-08-10 13:57:26','2022-08-10 13:57:26'),(50,'Delete Transfer Production','Hapus Transfer Produksi Berhasil - 2022-08-10','success','plus',2,2,'2022-08-10 13:57:31','2022-08-10 13:57:31'),(51,'Delete Transfer Production','Hapus Transfer Produksi Berhasil - 2022-08-10','success','plus',3,3,'2022-08-10 13:57:34','2022-08-10 13:57:34'),(52,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 13:57:45','2022-08-10 13:57:45'),(53,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:04:09','2022-08-10 14:04:09'),(54,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:05:25','2022-08-10 14:05:25'),(55,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:05:51','2022-08-10 14:05:51'),(56,'Delete Transfer Production','Hapus Transfer Produksi Berhasil - 2022-08-10','success','plus',8,8,'2022-08-10 14:06:26','2022-08-10 14:06:26'),(57,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:06:35','2022-08-10 14:06:35'),(58,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:07:22','2022-08-10 14:07:22'),(59,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:10:22','2022-08-10 14:10:22'),(60,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:11:54','2022-08-10 14:11:54'),(61,'Delete Transfer Production','Hapus Transfer Produksi Berhasil - 2022-08-10','success','plus',5,5,'2022-08-10 14:13:07','2022-08-10 14:13:07'),(62,'Update Transfer Production','Edit Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:16:38','2022-08-10 14:16:38'),(63,'Update Transfer Production','Edit Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:16:46','2022-08-10 14:16:46'),(64,'Update Transfer Production','Edit Transfer Produksi Berhasil','success','plus',5,5,'2022-08-10 14:16:46','2022-08-10 14:16:46'),(65,'Add Sack Weight','Tambah Berat Sak - 100 Kg','success','plus',5,5,'2022-08-10 16:27:03','2022-08-10 16:27:03'),(66,'Add Sack Weight','Tambah Berat Sak - 500 Kg','success','plus',5,5,'2022-08-10 16:27:29','2022-08-10 16:27:29'),(67,'Add Sack Weight','Tambah Berat Sak - 90 Kg','success','plus',5,5,'2022-08-10 16:28:27','2022-08-10 16:28:27'),(68,'Add Sack Weight','Tambah Berat Sak - 100 Kg','success','plus',5,5,'2022-08-10 16:41:13','2022-08-10 16:41:13'),(69,'Add Sack Weight','Tambah Berat Sak - 250 Kg','success','plus',5,5,'2022-08-10 16:41:30','2022-08-10 16:41:30'),(70,'Deactivate Raw Material','Nonaktif Berat Sak - 250 Kg','danger','trash',5,5,'2022-08-10 16:42:21','2022-08-10 16:42:21'),(71,'Deactivate Raw Material','Nonaktif Berat Sak - 100 Kg','danger','trash',5,5,'2022-08-10 16:42:29','2022-08-10 16:42:29'),(72,'Deactivate Raw Material','Nonaktif Berat Sak - 90 Kg','danger','trash',5,5,'2022-08-10 16:43:10','2022-08-10 16:43:10'),(73,'Deactivate Raw Material','Nonaktif Berat Sak - 100 Kg','danger','trash',5,5,'2022-08-10 16:43:17','2022-08-10 16:43:17'),(74,'Add Sack Weight','Tambah Berat Sak - 90 Kg','success','plus',5,5,'2022-08-10 16:43:52','2022-08-10 16:43:52'),(75,'Add Sack Weight','Tambah Berat Sak - 20000 Kg','success','plus',5,5,'2022-08-10 16:54:50','2022-08-10 16:54:50');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -159,7 +159,7 @@ CREATE TABLE `label_details` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=29 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -168,6 +168,7 @@ CREATE TABLE `label_details` (
 
 LOCK TABLES `label_details` WRITE;
 /*!40000 ALTER TABLE `label_details` DISABLE KEYS */;
+INSERT INTO `label_details` VALUES (16,10,1,90.00,2.00,88.00,'X.BR.HDR.1/1','XBRHDR11','Sudah ditransfer',5,5,'2022-08-11 06:50:08','2022-08-11 09:36:50'),(17,10,2,90.00,2.00,88.00,'X.BR.HDR.1/2','XBRHDR12','Belum ditransfer',5,5,'2022-08-11 06:50:13','2022-08-11 08:43:59'),(18,10,3,90.00,2.00,88.00,'X.BR.HDR.1/3','XBRHDR13','Belum ditransfer',5,5,'2022-08-11 06:50:16','2022-08-11 08:07:44'),(19,10,4,90.00,2.00,88.00,'X.BR.HDR.1/4','XBRHDR14','Belum ditransfer',5,5,'2022-08-11 07:15:50','2022-08-11 08:12:50');
 /*!40000 ALTER TABLE `label_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -191,7 +192,7 @@ CREATE TABLE `labels` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -200,6 +201,7 @@ CREATE TABLE `labels` (
 
 LOCK TABLES `labels` WRITE;
 /*!40000 ALTER TABLE `labels` DISABLE KEYS */;
+INSERT INTO `labels` VALUES (10,'X.BR.HDR.1','XBRHDR1',100,'1',4,2,5,5,'2022-08-10 10:19:14','2022-08-10 10:19:14');
 /*!40000 ALTER TABLE `labels` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -364,7 +366,7 @@ CREATE TABLE `productions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -373,6 +375,7 @@ CREATE TABLE `productions` (
 
 LOCK TABLES `productions` WRITE;
 /*!40000 ALTER TABLE `productions` DISABLE KEYS */;
+INSERT INTO `productions` VALUES (12,'2022-08-10',10,2,200000,5,5,'2022-08-10 14:16:46','2022-08-10 14:16:46');
 /*!40000 ALTER TABLE `productions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -394,7 +397,7 @@ CREATE TABLE `raw_materials` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -403,6 +406,7 @@ CREATE TABLE `raw_materials` (
 
 LOCK TABLES `raw_materials` WRITE;
 /*!40000 ALTER TABLE `raw_materials` DISABLE KEYS */;
+INSERT INTO `raw_materials` VALUES (1,1,'CLS','Cloves Stemps','Aktif',5,5,'2022-08-10 03:58:23','2022-08-10 03:58:23'),(2,2,'KUE','Kue Bolu','Aktif',5,5,'2022-08-10 04:00:13','2022-08-10 04:00:13'),(3,3,'GL','Gula','Aktif',5,5,'2022-08-10 04:01:20','2022-08-10 04:01:20'),(4,4,'BR','Beras','Aktif',5,5,'2022-08-10 04:01:27','2022-08-10 04:01:27');
 /*!40000 ALTER TABLE `raw_materials` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -448,7 +452,7 @@ CREATE TABLE `sack_weights` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -457,6 +461,7 @@ CREATE TABLE `sack_weights` (
 
 LOCK TABLES `sack_weights` WRITE;
 /*!40000 ALTER TABLE `sack_weights` DISABLE KEYS */;
+INSERT INTO `sack_weights` VALUES (1,1.00,'Nonaktif',5,5,'2022-08-09 17:30:35','2022-08-09 17:30:39'),(2,3.00,'Nonaktif',5,5,'2022-08-09 17:30:46','2022-08-09 17:30:55'),(3,0.20,'Aktif',5,5,'2022-08-10 04:01:52','2022-08-10 04:01:52'),(4,0.50,'Aktif',5,5,'2022-08-10 04:01:58','2022-08-10 04:01:58'),(5,1.00,'Aktif',5,5,'2022-08-10 04:02:02','2022-08-10 04:02:02'),(6,1.50,'Aktif',5,5,'2022-08-10 04:02:26','2022-08-10 04:02:26'),(7,2.00,'Aktif',5,5,'2022-08-10 04:02:32','2022-08-10 04:02:32'),(8,100.00,'Nonaktif',5,5,'2022-08-10 16:27:03','2022-08-10 16:43:17'),(9,500.00,'Aktif',5,5,'2022-08-10 16:27:29','2022-08-10 16:27:29'),(10,90.00,'Nonaktif',5,5,'2022-08-10 16:28:27','2022-08-10 16:43:10'),(11,100.00,'Nonaktif',5,5,'2022-08-10 16:41:13','2022-08-10 16:42:29'),(12,250.00,'Nonaktif',5,5,'2022-08-10 16:41:30','2022-08-10 16:42:21'),(13,90.00,'Aktif',5,5,'2022-08-10 16:43:52','2022-08-10 16:43:52'),(14,20000.00,'Aktif',5,5,'2022-08-10 16:54:50','2022-08-10 16:54:50');
 /*!40000 ALTER TABLE `sack_weights` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -478,7 +483,7 @@ CREATE TABLE `suppliers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -487,6 +492,7 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+INSERT INTO `suppliers` VALUES (1,'Kadek','KDK',1,'Aktif',5,5,'2022-08-10 04:02:50','2022-08-10 04:02:50'),(2,'Hendra','HDR',2,'Aktif',5,5,'2022-08-10 04:03:04','2022-08-10 04:03:04'),(3,'Surya','SRY',3,'Aktif',5,5,'2022-08-10 04:03:21','2022-08-10 04:03:21');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -553,7 +559,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','SA','administrator@gmail.com',NULL,'$2y$10$OqOLY/6iXXMBjG5XJ6zVr.KEkZPOSVXapeVCcPzik7qK/.k5MNnNy',NULL,NULL,NULL,1,1,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(2,'Developer',NULL,NULL,NULL,'Aktif','SA','developer@gmail.com',NULL,'$2y$10$QoI3xNThXMhGxJoqbfb/luoFNkTqADGO7FsLt2/MVRM7pTpJNERB.',NULL,NULL,NULL,2,2,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(3,'Programmer',NULL,NULL,NULL,'Aktif','SA','programmer@gmail.com',NULL,'$2y$10$cE1XsGvi5F5Y8N8lbKB4GOUTB8M5iPaMJPHtYk1/9dLmxIIaW4psi',NULL,NULL,NULL,3,3,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(4,'User',NULL,NULL,NULL,'Nonaktif','FIN','user@gmail.com',NULL,'$2y$10$gIa4VLF2GP.kdLV9.oSpxee.Se1xpYyxnmHE08IGeyObsoRANLvLq',NULL,NULL,NULL,4,4,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,'Aktif','SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$Tdo9Te9RK/HZDaf6TzuuKu2gv7ZC3Nbnp4U5wkePqGKOzK0.IuI4C',NULL,NULL,NULL,5,5,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','SA','administrator@gmail.com',NULL,'$2y$10$OqOLY/6iXXMBjG5XJ6zVr.KEkZPOSVXapeVCcPzik7qK/.k5MNnNy',NULL,NULL,NULL,1,1,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(2,'Developer',NULL,NULL,NULL,'Aktif','SA','developer@gmail.com',NULL,'$2y$10$QoI3xNThXMhGxJoqbfb/luoFNkTqADGO7FsLt2/MVRM7pTpJNERB.',NULL,NULL,NULL,2,2,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(3,'Programmer',NULL,NULL,NULL,'Aktif','SA','programmer@gmail.com',NULL,'$2y$10$cE1XsGvi5F5Y8N8lbKB4GOUTB8M5iPaMJPHtYk1/9dLmxIIaW4psi',NULL,NULL,NULL,3,3,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(4,'User',NULL,NULL,NULL,'Nonaktif','FIN','user@gmail.com',NULL,'$2y$10$gIa4VLF2GP.kdLV9.oSpxee.Se1xpYyxnmHE08IGeyObsoRANLvLq',NULL,NULL,NULL,4,4,NULL,'2022-08-09 17:03:44','2022-08-09 17:03:44'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,'Aktif','SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$Tdo9Te9RK/HZDaf6TzuuKu2gv7ZC3Nbnp4U5wkePqGKOzK0.IuI4C',NULL,NULL,NULL,5,5,'1lZiafu5VGY2pGbeFN5ng32HDHz8amQZsM7Uan59LiOMssAB7kD7MqVaLHlf','2022-08-09 17:03:44','2022-08-09 17:03:44');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -592,4 +598,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-08-10  0:05:11
+-- Dump completed on 2022-08-11 16:43:03
