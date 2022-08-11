@@ -95,7 +95,7 @@ class LabelController extends Controller
                     })
                     ->addColumn('berat_estimasi', function($row){
                         $dataLabel['berat_estimasi'] = $row->berat_estimasi;
-                        return view('components.label.berat_estimasi', $dataLabel);
+                        return view('components.label.berat-estimasi', $dataLabel);
                     })
                     ->addColumn('keterangan', function($row){
                         $dataLabel['created_by'] = $row->created_by;
@@ -314,6 +314,7 @@ class LabelController extends Controller
                 'label_details.berat_netto',
                 'label_details.label_detail',
                 'label_details.label_detail_barcode',
+                'label_details.status',
                 'labels.*')
             ->where('label_details.id_label', $id)
             ->get();
@@ -395,6 +396,69 @@ class LabelController extends Controller
         }
     }
 
+    public function get_all_detail_label(Request $request, $id) {
+        if ($request->ajax()) {
+            $dataDetailLabel = DB::table('label_details')
+                                ->join('labels', 'labels.id', 'label_details.id_label')
+                                ->select(
+                                    'label_details.id',
+                                    'label_details.id_label',
+                                    'label_details.no_bagian',
+                                    'label_details.berat_bruto',
+                                    'label_details.berat_sak',
+                                    'label_details.berat_netto',
+                                    'label_details.label_detail',
+                                    'label_details.label_detail_barcode',
+                                    'label_details.status'
+                                    /* 'labels.*' */)
+                                ->where('label_details.id_label', $id);
+            return Datatables::of($dataDetailLabel)
+                    ->addIndexColumn()
+                    ->addColumn('check', function($row){
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        return view('components.label.detail.check-button', $dataDetailLabel);
+                    })
+                    ->addColumn('no_bagian', function($row){
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        return view('components.label.detail.no-bagian', $dataDetailLabel);
+                    })
+                    ->addColumn('berat_bruto', function($row){
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        $dataDetailLabel['berat_bruto'] = $row->berat_bruto;
+                        return view('components.label.detail.berat-bruto', $dataDetailLabel);
+                    })
+                    ->addColumn('berat_sak', function($row){
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        $dataDetailLabel['berat_sak'] = $row->berat_sak;
+                        return view('components.label.detail.berat-sak', $dataDetailLabel);
+                    })
+                    ->addColumn('berat_netto', function($row){
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        $dataDetailLabel['berat_netto'] = $row->berat_netto;
+                        return view('components.label.detail.berat-netto', $dataDetailLabel);
+                    })
+                    ->addColumn('status', function($row){
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        $dataDetailLabel['status'] = $row->status;
+                        return view('components.label.detail.status', $dataDetailLabel);
+                    })
+                    /* ->addColumn('keterangan', function($row){
+                        $dataDetailLabel['created_by'] = $row->created_by;
+                        $dataDetailLabel['created_at'] = $row->created_at;
+                        return view('components.label.detail.date', $dataDetailLabel);
+                    }) */
+                    ->addColumn('action', function($row){
+                        $dataDetailLabel['id'] = $row->id;
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        $dataDetailLabel['status'] = $row->status;
+                        return view('components.label.detail.button-action', $dataDetailLabel);
+                    })
+                    ->rawColumns(['check','no_bagian','berat_bruto','berat_sak','berat_netto','status'/* ,'keterangan' */,'action'])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
     public function add_sack_weight(Request $request)
     {
         /* $request = $request->validate([
@@ -431,6 +495,58 @@ class LabelController extends Controller
         }
     }
 
+    public function add_detail(Request $request, $id) {
+        if($request->ajax()) {
+            $lastID = DB::table('label_details')->where('id_label',$id)->latest()->pluck('no_bagian')->first();
+            $newNoBagian = $lastID + 1;
+            $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
+            $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
+            $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
+            $labels_details_data = DB::table('label_details')->where('id_label',$id)->where('no_bagian',$newNoBagian)->first();
+            $label_detail = $labels.'/'.$newNoBagian;
+            $label_detail_barcode = $labels_barcodes.$newNoBagian;
+            if(!$labels_details_data) {
+                $add_label_detail = DB::table('label_details')
+                ->insert([
+                    'id_label'=>$id,
+                    'no_bagian'=>$newNoBagian,
+                    'berat_bruto'=>0,
+                    'berat_sak'=>$request['berat_sak'],
+                    'berat_netto'=>0,
+                    'label_detail'=>$label_detail,
+                    'label_detail_barcode'=>$label_detail_barcode,
+                    'status'=>'Belum ditransfer',
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                if ($add_label_detail) {
+                    return json_encode(['code'=>1,'message'=>'Tambah Data Label Incoming Berhasil']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Tambah Data Label Incoming gagal, mohon ulangi sekali lagi.']);
+                }
+            } else {
+                $update_label_detail = DB::table('label_details')
+                ->where('id_label',$id)
+                ->where('no_bagian',$newNoBagian)
+                ->update(array(
+                    'berat_bruto'=>$request['berat_bruto'],
+                    'berat_sak'=>$request['berat_sak'],
+                    'berat_netto'=>$request['berat_netto'],
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
+                if ($update_label_detail) {
+                    return json_encode(['code'=>1,'message'=>'Update Data Label Incoming Berhasil']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Update Data Label Incoming gagal, mohon ulangi sekali lagi.']);
+                }
+            }
+
+        }
+    }
+
     public function save_detail(Request $request, $id)
     {
         return redirect()->route('transfer-produksi')->with('success', 'Tambah Incoming Bahan Baku dan Print Label selesai, Silahkan isi form Transfer Produksi.');
@@ -438,7 +554,7 @@ class LabelController extends Controller
 
     public function save_print_label(Request $request, $id, $sid)
     {
-        /* if($request->ajax()) { */
+        if($request->ajax()) {
             $id_labels = DB::table('labels')->where('id',$id)->pluck('id')->first();
             $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
             $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
@@ -477,16 +593,22 @@ class LabelController extends Controller
                 ));
                 return Response()->json($label_detail_update);
             }
-        /* } */
+        }
     }
 
     public function delete_detail(Request $request, $id, $sid)
     {
-        DB::table('label_details')
-        ->where('label_details.id_label', $id)
-        ->where('label_details.no_bagian', $sid)
-        ->delete();
-        return Response()->json();
+        if($request->ajax()) {
+            $delete_label_detail = DB::table('label_details')
+            ->where('label_details.id_label', $id)
+            ->where('label_details.no_bagian', $sid)
+            ->delete();
+            if ($delete_label_detail) {
+                return json_encode(['code'=>1,'message'=>'Hapus Label Incoming berhasil. <br> Karung No. : '.$sid]);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Label Incoming gagal dihapus, mohon coba sekali lagi.']);
+            }
+        }
     }
 
     public function delete_all_detail(Request $request, $id)
@@ -519,15 +641,15 @@ class LabelController extends Controller
                 ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
                 ->select('label_details.*','raw_materials.nama_bahan_baku')
                 ->where('label_details.id_label', $id)
-                ->where('label_details.no_bagian', $request['check'])
+                ->whereIn('label_details.no_bagian', $request['check'])
                 ->get();
-            return view('label/print-semua-label', compact(
-                'printAllDetailLabel'
-            )) /* ->with('success', 'Label berhasil di Print.') */;
-            /* $data = array(
-                'check'  => $request['check']
-            );
-            return json_encode($data); */
+            if ($printAllDetailLabel) {
+                return view('label/print-semua-label', compact(
+                    'printAllDetailLabel'
+                ))->render();
+            } else {
+                return json_encode(['code'=>0,'message'=>'']);
+            }
         }
     }
 }
