@@ -447,13 +447,19 @@ class LabelController extends Controller
                         $dataDetailLabel['created_at'] = $row->created_at;
                         return view('components.label.detail.date', $dataDetailLabel);
                     }) */
-                    ->addColumn('action', function($row){
+                    ->addColumn('print', function($row){
                         $dataDetailLabel['id'] = $row->id;
                         $dataDetailLabel['no_bagian'] = $row->no_bagian;
                         $dataDetailLabel['status'] = $row->status;
-                        return view('components.label.detail.button-action', $dataDetailLabel);
+                        return view('components.label.detail.button-print', $dataDetailLabel);
                     })
-                    ->rawColumns(['check','no_bagian','berat_bruto','berat_sak','berat_netto','status'/* ,'keterangan' */,'action'])
+                    ->addColumn('delete', function($row){
+                        $dataDetailLabel['id'] = $row->id;
+                        $dataDetailLabel['no_bagian'] = $row->no_bagian;
+                        $dataDetailLabel['status'] = $row->status;
+                        return view('components.label.detail.button-delete', $dataDetailLabel);
+                    })
+                    ->rawColumns(['check','no_bagian','berat_bruto','berat_sak','berat_netto','status'/* ,'keterangan' */,'print','delete'])
                     ->escapeColumns([])
                     ->make();
         }
@@ -543,7 +549,6 @@ class LabelController extends Controller
                     return json_encode(['code'=>0,'message'=>'Update Data Label Incoming gagal, mohon ulangi sekali lagi.']);
                 }
             }
-
         }
     }
 
@@ -633,23 +638,19 @@ class LabelController extends Controller
             ))/* ->with('success', 'Label berhasil di Print.') */;
     }
 
-    public function print_all_label(Request $request, $id)
+    public function print_all_label(Request $request, $id, $data)
     {
-        if($request->ajax()) {
-            $printAllDetailLabel = DB::table('label_details')
-                ->join('labels', 'labels.id', 'label_details.id_label')
-                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                ->select('label_details.*','raw_materials.nama_bahan_baku')
-                ->where('label_details.id_label', $id)
-                ->whereIn('label_details.no_bagian', $request['check'])
-                ->get();
-            if ($printAllDetailLabel) {
-                return view('label/print-semua-label', compact(
-                    'printAllDetailLabel'
-                ))->render();
-            } else {
-                return json_encode(['code'=>0,'message'=>'']);
-            }
-        }
+        $newData = str_replace('-',',',$data);
+        $arrayData = explode(',',$newData);
+        $printAllDetailLabel = DB::table('label_details')
+            ->join('labels', 'labels.id', 'label_details.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('label_details.*','raw_materials.nama_bahan_baku')
+            ->where('label_details.id_label', $id)
+            ->whereIn('label_details.no_bagian', $arrayData)
+            ->get();
+        return view('label/print-semua-label', compact(
+                'printAllDetailLabel'
+            ));
     }
 }

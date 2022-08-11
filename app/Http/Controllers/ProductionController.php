@@ -108,10 +108,6 @@ class ProductionController extends Controller
                     /* ->join('label_details','label_details.id_label','labels.id') */
                     ->select('productions.*','labels.label as labels',/* 'label_details.*', */'users1.name as created_by')
                     ->get();
-        /* $checkLabelDetails = DB::table('label_details')
-                    ->join('labels','labels.id','label_details.id_label')
-                    ->select('label_details.*','labels.*')
-                    ->get(); */
         $listLabels1 = DB::table('labels')->get();
         $listLabels2 = DB::table('labels')->get();
         return view('produksi/transfer-produksi', compact(
@@ -119,7 +115,6 @@ class ProductionController extends Controller
             'lastName',
             'countTotalProductions',
             'allProductions',
-            /* 'checkLabelDetails', */
             'listLabels1',
             'listLabels2'
         ));
@@ -127,7 +122,7 @@ class ProductionController extends Controller
 
     public function get_count_trf_production(Request $request) {
         if ($request->ajax()) {
-            $countTotalProductions = DB::table('labels')->count();
+            $countTotalProductions = DB::table('productions')->count();
             if ($countTotalProductions) {
                 return json_encode(['code'=>1,'count'=>$countTotalProductions]);
             } else {
@@ -214,22 +209,15 @@ class ProductionController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ]);
-            /* $productionData = DB::table('productions')
-                                ->where('tanggal_permintaan',$validated['tanggal_permintaan'])
-                                ->where('id_label',$validated['label'])
-                                ->where('shift',$validated['shift'])
-                                ->where('jumlah_permintaan',$validated['jumlah_permintaan'])
-                                ->pluck('id')
-                                ->first(); */
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Add Transfer Production',
                     'content_history'=>'Tambah Transfer Produksi Berhasil',
                     'alert_history'=>'success',
                     'action_history'=>'plus',
-                    'created_by'=>$id,
+                    'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
-                    'updated_by'=>$id,
+                    'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
             if($addTransferProduction) {
@@ -383,6 +371,110 @@ class ProductionController extends Controller
         }
     }
 
+    public function get_count_dtl_trf_production(Request $request, $id, $sid) {
+        if ($request->ajax()) {
+            $countTotalDetailProduction = DB::table('production_details')
+                ->select('production_details.*')
+                ->where('production_details.id_production',$id)
+                ->where('production_details.id_label',$sid)
+                ->count();
+            if ($countTotalDetailProduction) {
+                return json_encode(['code'=>1,'count'=>$countTotalDetailProduction]);
+            } else {
+                return json_encode(['code'=>0,'count'=>'0']);
+            }
+        }
+    }
+
+    public function get_all_dtl_trf_production(Request $request, $id, $sid) {
+        if ($request->ajax()) {
+            $dataDetailTransferProductions = DB::table('production_details')
+                                ->join('users as users1','users1.id','production_details.created_by')
+                                ->join('productions','productions.id','production_details.id_production')
+                                ->join('label_details','label_details.no_bagian','production_details.no_bagian')
+                                ->select(
+                                    'production_details.id',
+                                    'production_details.id_label',
+                                    'production_details.no_bagian',
+                                    'production_details.berat_bruto_tf',
+                                    'production_details.berat_sak_tf',
+                                    'production_details.berat_netto_tf',
+                                    'production_details.berat_bersih',
+                                    'production_details.susut',
+                                    'label_details.label_detail',
+                                    'label_details.label_detail_barcode',
+                                    'production_details.created_at',
+                                    'users1.name as created_by'
+                                )
+                                ->where('productions.id',$id)
+                                ->where('production_details.id_production',$id)
+                                ->where('production_details.id_label',$sid)
+                                ->where('label_details.id_label',$sid);
+            return Datatables::of($dataDetailTransferProductions)
+                    ->addIndexColumn()
+                    ->addColumn('no_bagian', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['id_label'] = $row->id_label;
+                        return view('components.production.transfer-production.detail.no-bagian', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('label_barcode', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['label_detail'] = $row->label_detail;
+                        return view('components.production.transfer-production.detail.label-barcode', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('berat_bruto', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['berat_bruto_tf'] = $row->berat_bruto_tf;
+                        return view('components.production.transfer-production.detail.berat-bruto', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('berat_sak', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['berat_sak_tf'] = $row->berat_sak_tf;
+                        return view('components.production.transfer-production.detail.berat-sak', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('berat_netto', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['berat_netto_tf'] = $row->berat_netto_tf;
+                        return view('components.production.transfer-production.detail.berat-netto', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('berat_bersih', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['berat_bersih'] = $row->berat_bersih;
+                        return view('components.production.transfer-production.detail.berat-bersih', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('susut', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['susut'] = $row->susut;
+                        return view('components.production.transfer-production.detail.susut', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('save', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['berat_bruto_tf'] = $row->berat_bruto_tf;
+                        $dataDetailTransferProductions['berat_sak_tf'] = $row->berat_sak_tf;
+                        $dataDetailTransferProductions['berat_netto_tf'] = $row->berat_netto_tf;
+                        $dataDetailTransferProductions['berat_bersih'] = $row->berat_bersih;
+                        $dataDetailTransferProductions['susut'] = $row->susut;
+                        return view('components.production.transfer-production.detail.button-save', $dataDetailTransferProductions);
+                    })
+                    ->addColumn('reset', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        return view('components.production.transfer-production.detail.button-reset', $dataDetailTransferProductions);
+                    })
+                    /* ->addColumn('keterangan', function($row){
+                        $dataDetailTransferProductions['created_by'] = $row->created_by;
+                        $dataDetailTransferProductions['created_at'] = $row->created_at;
+                        return view('components.production.transfer-production.detail.date', $dataDetailTransferProductions);
+                    }) */
+                    /* ->addColumn('action', function($row){
+                        $dataDetailTransferProductions['id'] = $row->id;
+                        return view('components.production.transfer-production.detail.button-action', $dataDetailTransferProductions);
+                    }) */
+                    ->rawColumns(['no_bagian','label_barcode','berat_bruto','berat_sak','berat_netto','berat_bersih','susut','save','reset'/* ,'keterangan','action' */])
+                    ->escapeColumns([])
+                    ->make();
+        }
+    }
+
     public function search_data_label(Request $request, $id)
     {
         if($request->ajax()) {
@@ -439,14 +531,11 @@ class ProductionController extends Controller
                             ->get()
                             ->toArray();
             if(!$check_data) {
-                $data = array(
-                    'lost_data'  => 'Data tidak cocok dengan Form Label yang dipilih!'
-                );
-                return json_encode($data);
+                return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
             }
             else if ($check_data) {
                 if(!$get_id_detail) {
-                    DB::table('production_details')
+                    $addTransferDetail = DB::table('production_details')
                     ->insert([
                         'id_production'=>$id,
                         'id_label'=>$get_id_label,
@@ -461,83 +550,22 @@ class ProductionController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
-                    $data_label = DB::table('production_details')
-                                ->join('users as users1','users1.id','production_details.created_by')
-                                ->join('productions','productions.id','production_details.id_production')
-                                ->join('label_details','label_details.no_bagian','production_details.no_bagian')
-                                ->select(
-                                    'production_details.*',
-                                    'label_details.berat_bruto',
-                                    'label_details.berat_sak',
-                                    'label_details.berat_netto',
-                                    'label_details.label_detail',
-                                    'label_details.label_detail_barcode',
-                                    'users1.name as created_by'
-                                )
-                                ->where('productions.id',$id)
-                                ->where('production_details.id_production',$id)
-                                ->where('label_details.label_detail_barcode',$request['searchbarcode'])
-                                ->get()
-                                ->toArray();
-                    foreach($data_label as $key => $data_label) {
-                        $output .= '
-                            <tr data-id="'.$data_label->no_bagian.'">
-                                <td>
-                                    <b id="number-'.$data_label->no_bagian.'">'.$data_label->no_bagian.'</b>
-                                    <input type="number" id="loop-delete" class="loop-delete" name="loop-delete" value="'.$data_label->no_bagian.'" hidden>
-                                    <input type="number" id="id-'.$data_label->id.'" class="id-'.$data_label->id.'" name="transfer['.$data_label->id.'][id]" value="'.$data_label->id.'" hidden>
-                                    <input type="number" id="no-bagian-'.$data_label->no_bagian.'" class="no-bagian-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][no_bagian]" value="'.$data_label->no_bagian.'" hidden>
-                                    <input type="number" id="id-label-'.$data_label->id_label.'" class="id-label-'.$data_label->id_label.'" name="transfer['.$data_label->id_label.'][id_label]" value="'.$data_label->id_label.'" hidden>
-                                </td>
-                                <td>
-                                    <p>'.$data_label->label_detail.'</p>
-                                </td>
-                                <td>
-                                    <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-bruto-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_bruto]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_bruto_tf.'">
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-sak-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_sak]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_sak_tf.'" readonly>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-netto-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_netto]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_netto_tf.'" readonly>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-bersih-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_bersih]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->berat_bersih.'" readonly>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="form-group">
-                                        <input data-idx="'.$data_label->no_bagian.'" id="berat-susut-'.$data_label->no_bagian.'" name="transfer['.$data_label->no_bagian.'][berat_susut]" type="number" class="input-control form-control form-control-xl form-control-outlined" placeholder="0" value="'.$data_label->susut.'" readonly>
-                                    </div>
-                                </td>
-                                <td>
-                                    <a data-idx="'.$data_label->no_bagian.'" id="print-button-'.$data_label->no_bagian.'" class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em class="icon ni ni-printer-fill"></em></a>
-                                </td>
-                                <td>
-                                    <a class="reset-selected-row btn-block btn btn-danger">
-                                        <em class="icon ni ni-undo"></em>
-                                    </a>
-                                </td>
-                            </tr>';
+                    DB::table('label_details')
+                    ->where('id_label',$get_id_label)
+                    ->where('no_bagian',$get_no_bagian)
+                    ->update(array(
+                        'status'=>'Sudah ditransfer',
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+                    if ($addTransferDetail) {
+                        return json_encode(['code'=>1,'message'=>'Tambah Transfer Detail Berhasil: '.$request['searchbarcode']]);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Tambah gagal']);
                     }
-                    $data = array(
-                        'table_data'  => $output,
-                        'success_data'  => 'Data ditambahkan ke tabel!'
-                    );
-                    return json_encode($data);
                 }
                 else {
-                    $data = array(
-                        'warning_data'  => 'Data sudah ada di kolom tabel!'
-                    );
-                    return json_encode($data);
+                    return json_encode(['code'=>0,'message'=>'Data sudah ada di kolom tabel!']);
                 }
             }
         }
@@ -545,70 +573,97 @@ class ProductionController extends Controller
 
     public function save_detail_production(Request $request, $id, $sid, $tid)
     {
-        $production_details_data = DB::table('production_details')
+        if($request->ajax()) {
+            $production_details_data = DB::table('production_details')
                                     ->where('id_production',$id)
                                     ->where('id_label',$sid)
                                     ->where('no_bagian',$tid)
                                     ->first();
-
-        if(!$production_details_data) {
-            /* $production_details_save = DB::table('production_details')
-            ->insert([
-                'id_production'=>$id,
-                'id_label'=>$sid,
-                'no_bagian'=>$tid,
-                'berat_bruto_tf'=>$request['berat_bruto'],
-                'berat_sak_tf'=>$request['berat_sak'],
-                'berat_netto_tf'=>$request['berat_netto'],
-                'berat_bersih'=>$request['berat_bersih'],
-                'susut'=>$request['susut'],
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]); */
-            return Response()->json('Data tidak diperbolehkan masuk dalam database');
+            if(!$production_details_data) {
+                /* $production_details_save = DB::table('production_details')
+                ->insert([
+                    'id_production'=>$id,
+                    'id_label'=>$sid,
+                    'no_bagian'=>$tid,
+                    'berat_bruto_tf'=>$request['berat_bruto'],
+                    'berat_sak_tf'=>$request['berat_sak'],
+                    'berat_netto_tf'=>$request['berat_netto'],
+                    'berat_bersih'=>$request['berat_bersih'],
+                    'susut'=>$request['susut'],
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]); */
+                return Response()->json('Data tidak diperbolehkan masuk dalam database');
+                return json_encode(['code'=>0,'message'=>'Tambah gagal']);
+            }
+            else {
+                $production_details_update = DB::table('production_details')
+                ->where('id_production',$id)
+                ->where('id_label',$sid)
+                ->where('no_bagian',$tid)
+                ->update(array(
+                    'berat_bruto_tf'=>$request['berat_bruto'],
+                    'berat_sak_tf'=>$request['berat_sak'],
+                    'berat_netto_tf'=>$request['berat_netto'],
+                    'berat_bersih'=>$request['berat_bersih'],
+                    'susut'=>$request['susut'],
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
+                if ($production_details_update) {
+                    return json_encode(['code'=>1,'message'=>'Simpan Transfer Detail Berhasil: ']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                }
+            }
         }
-        else {
-            $production_details_update = DB::table('production_details')
-            ->where('id_production',$id)
+    }
+
+    public function delete_detail_production(Request $request, $id, $sid, $tid)
+    {
+        if($request->ajax()) {
+            $deleteDetailTransferProduction = DB::table('production_details')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->where('production_details.no_bagian', $tid)
+            ->delete();
+            DB::table('label_details')
             ->where('id_label',$sid)
             ->where('no_bagian',$tid)
             ->update(array(
-                'berat_bruto_tf'=>$request['berat_bruto'],
-                'berat_sak_tf'=>$request['berat_sak'],
-                'berat_netto_tf'=>$request['berat_netto'],
-                'berat_bersih'=>$request['berat_bersih'],
-                'susut'=>$request['susut'],
+                'status'=>'Belum ditransfer',
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
-            return Response()->json($production_details_update);
+            if ($deleteDetailTransferProduction) {
+                return json_encode(['code'=>1,'message'=>'Hapus Transfer Detail Berhasil: ']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Hapus gagal']);
+            }
         }
     }
 
-    public function update_detail_production(Request $request, $id, $sid)
+    public function delete_all_detail_production(Request $request, $id, $sid)
     {
-        //
-    }
-
-    public function delete_detail_production(Request $request, $id, $sid)
-    {
-        DB::table('production_details')
-        ->where('production_details.id_production', $id)
-        ->where('production_details.no_bagian', $sid)
-        ->delete();
-
-        return Response()->json();
-    }
-
-    public function delete_all_detail_production(Request $request, $id)
-    {
-        DB::table('production_details')
-        ->where('production_details.id_production', $id)
-        ->delete();
-
-        return Response()->json();
+        if($request->ajax()) {
+            $deleteAllDetailTransferProduction = DB::table('production_details')
+                ->where('production_details.id_production', $id)
+                ->delete();
+            DB::table('label_details')
+            ->where('id_label',$sid)
+            ->update(array(
+                'status'=>'Belum ditransfer',
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ));
+            if ($deleteAllDetailTransferProduction) {
+                return json_encode(['code'=>1,'message'=>'Hapus Transfer Detail Berhasil: ']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Hapus gagal']);
+            }
+        }
     }
 
     public function save_all_detail_production(Request $request, $id, $sid)

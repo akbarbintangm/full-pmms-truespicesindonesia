@@ -316,7 +316,8 @@
                                                                 <th>Berat Sak (Kg)</th>
                                                                 <th>Berat Netto (Kg)</th>
                                                                 <th>Status</th>
-                                                                <th>Aksi</th>
+                                                                <th>Print</th>
+                                                                <th>Hapus</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body"></tbody>
@@ -411,8 +412,6 @@
             </div>
         </div>
     </div>
-
-
 @endsection
 
 @section('script')
@@ -422,7 +421,6 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
-        /* Count Sack */
         function getCountLabel(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
@@ -449,6 +447,8 @@
         function getWeightsLabel(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
+            var total_estimation = parseFloat({{ $countTotalWeightEstimation }});
+            var total_actual = parseFloat({{ $dataLabel->berat_estimasi }});
             var id = '{{ $dataLabel->id }}';
             var url = '{{ route('get-weights-label-print', ':id') }}';
             url = url.replace(':id',id);
@@ -464,6 +464,11 @@
                 },
                 success:function(data) {
                     $('.total-actual').html(data.weights_label);
+                    if (data.weights_label <= total_estimation) {
+                        $('.total-actual').addClass('text-danger').removeClass('text-dark');
+                    } else {
+                        $('.total-actual').removeClass('text-danger').addClass('text-dark');
+                    }
                 }
             });
             return data;
@@ -503,6 +508,15 @@
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
+            var total_estimation = parseFloat($('.total-estimation').html()) || 0;
+            var total_actual = parseFloat($('.total-actual').html()) || 0;
+            var total_sack = parseInt($('.total-sack').html());
+            if (total_actual <= total_estimation) {
+                $('.total-actual').addClass('text-danger').removeClass('text-dark');
+            } else {
+                $('.total-actual').removeClass('text-danger').addClass('text-dark');
+            }
+            /* Tables */
             var id_table = '{{ $dataLabel->id }}';
             var url_table = '{{ route('get-detail-label-print', ':id_table') }}';
             var url_table = url_table.replace(':id_table',id_table);
@@ -519,20 +533,17 @@
                 {data: 'berat_netto', name: 'label_details.berat_netto', orderable:false, searchable:true},
                 {data: 'status', name: 'label_details.status', orderable:true, searchable:true},
                 /* {data: 'keterangan', name: 'label_details.created_by', orderable:true, searchable:false}, */
-                {data: 'action', name: 'action', orderable:false, searchable:false}
+                {data: 'print', name: 'print', orderable:false, searchable:false},
+                {data: 'delete', name: 'delete', orderable:false, searchable:false}
                 ]
             });
-
+            /* Sack Select Reload */
             $('.sak-select').on('click', function() { getSackWeight(); });
-
-            var total_estimation = parseFloat($('.total-estimation').html()) || 0;
-            var total_actual = parseFloat($('.total-actual').html()) || 0;
-            var total_sack = parseInt($('.total-sack').html());
-
+            /* For Inputs */
             var scntDiv = $('.table-body');
             var i = $('.table-body tr').length;
             var loop = 0;
-
+            /* Button */
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
             $('.print-all-row').attr('disabled','disabled').attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
             /* Reset All Row */
@@ -855,40 +866,34 @@
                 $('.add-first-row').removeAttr('disabled', 'disabled');
                 $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
             });
+            /* Save All */
+            $(document).on('click', '.save-all-row', function() {
+                location.href = '{{ route('transfer-produksi') }}';
+            });
             /* Print All (Selected) */
             $(document).on('click', '.print-all-row', function() {
-                /* var idx = $('.checker').data('idx');
-                var idxmax = 0;
-                $(".table-body tr td input[data-idx]").each(function() {
-                    var value = $(this).data("idx");
-                    idxmax = idxmax < value ? value : idxmax;
-                }); */
                 var checksackdata = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all = "{{ route('print-semua-label', ['id' => $dataLabel->id]) }}";
+                var url_print_all = "{{ route('print-semua-label', [':id', ':data']) }}";
                 var id = '{{ $dataLabel->id }}';
-                $.ajax({
-                    url: url_print_all,
-                    method: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'id_label': id,
-                        'check': checksackdata
-                    },
-                    async: false,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if(data.code == 0) {
-                        } else if (data.code == 1) {
-                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
-                        }
-                    },
-                    error: function(xhr, status, error) {}
-                });
+                separator = '-';
+                var new_checksackdata = checksackdata.join(separator);
+                url_print_all = url_print_all.replace(':id',id);
+                url_print_all = url_print_all.replace(':data',new_checksackdata);
+                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
             });
+            /* Each Checker every Row */
+            $('.table tbody').on('click', '.checker', function(){
+                if($(this).prop('checked')!=true) {
+                    $('.check-all').prop('checked',false);
+                }
+                let all_checked = $('.table tbody .checker:checked');
+                let status_print = (all_checked.length>0);
+                $('.print-all-row').prop('disabled',!status_print);
+            });
+            /* All Checker for Each Check */
             $(document).on('click', '.check-all', function() {
                 var checkAll = $('.check-all').prop('checked');
                 if (checkAll) {
@@ -896,15 +901,6 @@
                     $('.print-all-row').removeAttr('disabled', 'disabled');
                 } else {
                     $('.checker').prop('checked', false);
-                    $('.print-all-row').attr('disabled', 'disabled');
-                }
-            });
-            $(document).on('click', '.checker', function() {
-                if ($('.checker').length == $('.checker:checked').length) {
-                    $('.check-all').prop('checked', true);
-                    $('.print-all-row').attr('disabled', 'disabled');
-                } else {
-                    $('.check-all').prop('checked', false);
                     $('.print-all-row').attr('disabled', 'disabled');
                 }
             });
