@@ -1,8 +1,8 @@
 @if ($berat_bruto_tf != 0 || $berat_bruto_tf != null)
 <a data-idx="{{ $no_bagian }}" id="print-button-{{ $no_bagian }}"
-    class="text-light printed btn btn-primary mb-3 text-right"><em class="icon ni ni-check"></em></a>
+    class="text-light printed btn btn-xl btn-primary mb-3 text-right"><em class="icon ni ni-check"></em></a>
 @else
 <a data-idx="{{ $no_bagian }}" id="print-button-{{ $no_bagian }}"
-    class="text-light printed btn btn-primary mb-3 text-right disabled" disabled="disabled"><em
+    class="text-light printed btn btn-xl btn-primary mb-3 text-right disabled" disabled="disabled"><em
         class="icon ni ni-printer-fill"></em></a>
 @endif

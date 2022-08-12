@@ -1,4 +1,4 @@
-<span class="badge badge-circle {{ $status == "Belum ditransfer" ? "badge-danger"
+<span class="badge badge-circle {{ $status == 0 ? "badge-danger"
     : "badge-success text-dark" }}">
-    {{ $status == "Belum ditransfer" ? "Belum ditransfer" : "Sudah ditransfer" }}
+    {{ $status == 0 ? "Belum ditransfer" : "Sudah ditransfer" }}
 </span>

@@ -108,8 +108,9 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{-- {{ route('detail-trf-produksi') }} --}}"><em
-                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('detail-transfer-produksi', ['id' => /* $dataDetailProductions->id */1, 'sid' => /* $dataDetailProductions->id_label] */1]) }}">
+                                                <em class="icon ni ni-chevron-left-c mr-3"></em>
+                                            </a>
                                             Pre-Cracking
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
@@ -225,11 +226,11 @@
                                                             class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                             placeholder="Klik disini, untuk melakukan scan label">
                                                     </div>
-                                                    <button type="button" class="save-all-row btn btn-primary mb-4 col-2"
+                                                    <a href="{{ route('mesin-cracking', ['id' => /* $dataDetailProductions->id */1, 'sid' => /* $dataDetailProductions->id_label] */1]) }}" type="button" class="save-all-row btn btn-primary mb-4 col-2"
                                                         style="font-size: 1.2em">
                                                         <em class="icon ni ni-chevron-right-fill-c"></em>
                                                         <span>Simpan</span>
-                                                    </button>
+                                                    </a>
                                                 </div>
                                                 <form action="">
                                                     <table class=" table">
@@ -241,7 +242,6 @@
                                                                 <th>Berat Kusam (Kg)</th>
                                                                 <th>Berat Tidak Kusam (Kg)</th>
                                                                 <th>Aksi</th>
-
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -271,7 +271,6 @@
                                                                         <em class="icon ni ni-undo"></em>
                                                                     </a>
                                                                 </td>
-
                                                             </tr>
                                                         </tbody>
                                                     </table>
@@ -296,9 +295,9 @@
     </div>
     {{-- main @e --}}
 
-    
 
-    
+
+
 @endsection
 
 @section('script')

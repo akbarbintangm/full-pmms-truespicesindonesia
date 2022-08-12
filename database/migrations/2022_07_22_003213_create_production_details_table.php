@@ -23,6 +23,7 @@ return new class extends Migration
             $table->float('berat_netto_tf', 10, 2);
             $table->float('berat_bersih', 10, 2);
             $table->float('susut', 10, 2);
+            $table->string('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

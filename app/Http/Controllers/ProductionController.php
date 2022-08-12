@@ -401,6 +401,7 @@ class ProductionController extends Controller
                                     'production_details.berat_netto_tf',
                                     'production_details.berat_bersih',
                                     'production_details.susut',
+                                    'production_details.status',
                                     'label_details.label_detail',
                                     'label_details.label_detail_barcode',
                                     'production_details.created_at',
@@ -457,6 +458,7 @@ class ProductionController extends Controller
                         return view('components.production.transfer-production.detail.button-save', $dataDetailTransferProductions);
                     })
                     ->addColumn('reset', function($row){
+                        $dataDetailTransferProductions['status'] = $row->status;
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         return view('components.production.transfer-production.detail.button-reset', $dataDetailTransferProductions);
                     })
@@ -545,6 +547,7 @@ class ProductionController extends Controller
                         'berat_netto_tf'=>$get_berat_netto,
                         'berat_bersih'=>0,
                         'susut'=>0,
+                        'status'=>0,
                         'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
                         'updated_by'=>Auth::user()->id,
@@ -554,10 +557,21 @@ class ProductionController extends Controller
                     ->where('id_label',$get_id_label)
                     ->where('no_bagian',$get_no_bagian)
                     ->update(array(
-                        'status'=>'Sudah ditransfer',
+                        'status'=>1,
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ));
+                    DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Add Transfer Production',
+                        'content_history'=>'Tambah Transfer Produksi - '.$get_id_label.' - '.$get_no_bagian,
+                        'alert_history'=>'success',
+                        'action_history'=>'check',
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
                     if ($addTransferDetail) {
                         return json_encode(['code'=>1,'message'=>'Tambah Transfer Detail Berhasil: '.$request['searchbarcode']]);
                     } else {
@@ -595,7 +609,6 @@ class ProductionController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]); */
-                return Response()->json('Data tidak diperbolehkan masuk dalam database');
                 return json_encode(['code'=>0,'message'=>'Tambah gagal']);
             }
             else {
@@ -612,6 +625,17 @@ class ProductionController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
+                DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Save Transfer Production',
+                        'content_history'=>'Simpan Transfer Produksi - '.$sid.' - '.$tid,
+                        'alert_history'=>'success',
+                        'action_history'=>'check',
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
                 if ($production_details_update) {
                     return json_encode(['code'=>1,'message'=>'Simpan Transfer Detail Berhasil: ']);
                 } else {
@@ -633,10 +657,21 @@ class ProductionController extends Controller
             ->where('id_label',$sid)
             ->where('no_bagian',$tid)
             ->update(array(
-                'status'=>'Belum ditransfer',
+                'status'=>0,
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Delete Transfer Production',
+                'content_history'=>'Hapus Transfer Produksi - '.$sid.' - '.$tid,
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($deleteDetailTransferProduction) {
                 return json_encode(['code'=>1,'message'=>'Hapus Transfer Detail Berhasil: ']);
             } else {
@@ -654,10 +689,21 @@ class ProductionController extends Controller
             DB::table('label_details')
             ->where('id_label',$sid)
             ->update(array(
-                'status'=>'Belum ditransfer',
+                'status'=>0,
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Delete Transfer Production',
+                'content_history'=>'Hapus Transfer Produksi - '.$id.' - '.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($deleteAllDetailTransferProduction) {
                 return json_encode(['code'=>1,'message'=>'Hapus Transfer Detail Berhasil: ']);
             } else {
@@ -668,7 +714,7 @@ class ProductionController extends Controller
 
     public function save_all_detail_production(Request $request, $id, $sid)
     {
-        return redirect()->route('mesin-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Hapus Permintaan Produksi berhasil.');
+        return redirect()->route('pre-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
     }
 
     public function next_step2()

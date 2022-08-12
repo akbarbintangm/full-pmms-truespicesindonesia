@@ -254,8 +254,8 @@
                                                                         <th>Berat Bruto (Setelah Cracking = Kg)</th>
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Susut (Kg)</th>
+                                                                        <th>Print</th>
                                                                         <th>Aksi</th>
-
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -294,12 +294,16 @@
                                                                             </div>
                                                                         </td>
                                                                         <td>
+                                                                            <a class="printed btn-block btn btn-xl btn-primary text-white">
+                                                                                <em class="icon ni ni-printer"></em>
+                                                                            </a>
+                                                                        </td>
+                                                                        <td>
                                                                             <a
-                                                                                class="reset-selected-row btn-block btn btn-danger text-white">
+                                                                                class="reset-selected-row btn-block btn btn-xl btn-danger text-white">
                                                                                 <em class="icon ni ni-undo"></em>
                                                                             </a>
                                                                         </td>
-
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -337,7 +341,7 @@
                                                                         <th>Berat Bruto (Setelah Cracking = Kg)</th>
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Susut (Kg)</th>
-
+                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody>
@@ -375,7 +379,11 @@
                                                                                     placeholder="0" disabled>
                                                                             </div>
                                                                         </td>
-
+                                                                        <td>
+                                                                            <a class="printed btn-block btn btn-xl btn-primary text-white">
+                                                                                <em class="icon ni ni-edit"></em>
+                                                                            </a>
+                                                                        </td>
                                                                     </tr>
                                                                 </tbody>
                                                             </table>

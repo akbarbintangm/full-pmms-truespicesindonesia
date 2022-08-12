@@ -132,7 +132,7 @@
                         </a>
                     </li>{{-- .nk-menu-item --}}
                 </ul>
-                
+
             </div>
             <div class="nk-menu-content @yield('produksi-menu-content')" data-content="navMisc">
                 <h5 class="title">Produksi</h5>
@@ -148,14 +148,27 @@
                                         class="nk-menu-text">Data
                                         Transfer Produksi</span></a>
                             </li>
+                            {{-- @if(Route::is('pre-cracking'))
                             <li class="nk-menu-item @yield('pre-cracking-data-menu-item')">
-                                <a href="{{ route('pre-cracking') }}" class="nk-menu-link"><span
-                                        class="nk-menu-text">Pre-Cracking</span>
+                                <a class="nk-menu-link"><span class="nk-menu-text">Pre-Cracking</span>
+                                </a>
+                            </li>
+                            @elseif(Route::is('mesin-cracking'))
+                            <li class="nk-menu-item @yield('pre-cracking-data-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Pre-Cracking</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item @yield('cracking-data-menu-item')">
-                                <a href="{{ route('mesin-cracking') }}" class="nk-menu-link"><span
-                                        class="nk-menu-text">Cracking</span>
+                                <a class="nk-menu-link"><span class="nk-menu-text">Cracking</span>
+                                </a>
+                            </li>
+                            @endif --}}
+                            <li class="nk-menu-item @yield('pre-cracking-data-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Pre-Cracking</span>
+                                </a>
+                            </li>
+                            <li class="nk-menu-item @yield('cracking-data-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Cracking</span>
                                 </a>
                             </li>
                         </ul><!-- .nk-menu-sub -->

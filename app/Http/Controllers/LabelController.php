@@ -521,7 +521,18 @@ class LabelController extends Controller
                     'berat_netto'=>0,
                     'label_detail'=>$label_detail,
                     'label_detail_barcode'=>$label_detail_barcode,
-                    'status'=>'Belum ditransfer',
+                    'status'=>0,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Add Detail Label',
+                    'content_history'=>'Tambah Detail Label - '.$label_detail,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -543,6 +554,17 @@ class LabelController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Update Detail Label',
+                    'content_history'=>'Update Detail Label - '.$label_detail,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
                 if ($update_label_detail) {
                     return json_encode(['code'=>1,'message'=>'Update Data Label Incoming Berhasil']);
                 } else {
@@ -576,7 +598,18 @@ class LabelController extends Controller
                     'berat_netto'=>$request['berat_netto'],
                     'label_detail'=>$label_detail,
                     'label_detail_barcode'=>$label_detail_barcode,
-                    'status'=>'Belum ditransfer',
+                    'status'=>0,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Add Detail Label',
+                    'content_history'=>'Tambah Detail Label - '.$label_detail,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -599,6 +632,17 @@ class LabelController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Update Detail Label',
+                    'content_history'=>'Update Detail Label - '.$id,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
                 if ($label_detail_update) {
                     return json_encode(['code'=>1,'message'=>'Print Data Label Incoming Berhasil']);
                 } else {
@@ -615,6 +659,17 @@ class LabelController extends Controller
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $sid)
             ->delete();
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Detail Label',
+                'content_history'=>'Update Detail Label - '.$id.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($delete_label_detail) {
                 return json_encode(['code'=>1,'message'=>'Hapus Label Incoming berhasil. <br> Karung No. : '.$sid]);
             } else {
@@ -629,6 +684,17 @@ class LabelController extends Controller
             $delete_all_detail = DB::table('label_details')
             ->where('label_details.id_label', $id)
             ->delete();
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Detail Label',
+                'content_history'=>'Update Detail Label - '.$id,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($delete_all_detail) {
                 return json_encode(['code'=>1,'message'=>'Hapus Label Incoming berhasil. <br> Label Incoming. : '.$id]);
             } else {
@@ -646,6 +712,17 @@ class LabelController extends Controller
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $sid)
             ->first();
+        DB::table('histories')
+            ->insert([
+                'name_history'=>'Print Detail Label',
+                'content_history'=>'Print Detail Label - '.$id.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
         return view('label/print-label', compact(
                 'printDetailLabel'
             ))/* ->with('success', 'Label berhasil di Print.') */;
@@ -662,6 +739,17 @@ class LabelController extends Controller
             ->where('label_details.id_label', $id)
             ->whereIn('label_details.no_bagian', $arrayData)
             ->get();
+        DB::table('histories')
+            ->insert([
+                'name_history'=>'Print Detail Label',
+                'content_history'=>'Print Detail Label - '.$id.$data,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
         return view('label/print-semua-label', compact(
                 'printAllDetailLabel'
             ));

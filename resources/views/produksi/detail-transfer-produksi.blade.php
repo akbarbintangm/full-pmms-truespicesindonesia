@@ -716,7 +716,7 @@ has-sub active current-page
                 });
             });
             $(document).on('click','.save-all-row', function() {
-                var url_save_all = "{{ route('transfer-produksi') }}";
+                var url_save_all = '{{ route('pre-cracking', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
                 window.location.href = url_save_all;
             });
         });
