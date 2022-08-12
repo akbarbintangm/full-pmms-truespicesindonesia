@@ -60,6 +60,19 @@ DROP TABLE IF EXISTS `crackings`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `crackings` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `id_production` bigint(20) NOT NULL,
+  `id_detail_production` bigint(20) NOT NULL,
+  `id_label` bigint(20) NOT NULL,
+  `id_pre_cracking` bigint(20) NOT NULL,
+  `no_bagian` bigint(20) NOT NULL,
+  `berat_kusam_cracking` double(10,2) NOT NULL,
+  `berat_tidak_kusam_cracking` double(10,2) NOT NULL,
+  `berat_bruto_cracking` double(10,2) NOT NULL,
+  `berat_sak_cracking` double(10,2) NOT NULL,
+  `berat_netto_cracking` double(10,2) NOT NULL,
+  `berat_bersih_cracking` double(10,2) NOT NULL,
+  `susut_cracking` double(10,2) NOT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
   `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -124,7 +137,7 @@ CREATE TABLE `histories` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -133,7 +146,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-check',1,1,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','check',1,1,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(3,'Register','Pendaftaran Akun berhasil','success','user-check',2,2,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','check',2,2,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(5,'Register','Pendaftaran Akun berhasil','success','user-check',3,3,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','check',3,3,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(7,'Register','Pendaftaran Akun berhasil','success','user-check',4,4,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','minus',4,4,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(9,'Register','Pendaftaran Akun berhasil','success','user-check',5,5,'2022-08-11 19:20:47','2022-08-11 19:20:47'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','check',5,5,'2022-08-11 19:20:47','2022-08-11 19:20:47');
+INSERT INTO `histories` VALUES (1,'Logout','Logout berhasil','success','user-remove',5,5,'2022-08-12 18:01:22','2022-08-12 18:01:22'),(2,'Register','Pendaftaran Akun berhasil','success','user-check',1,1,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(3,'Confirm User','Akun Anda Terkonfirmasi','success','check',1,1,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(4,'Register','Pendaftaran Akun berhasil','success','user-check',2,2,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(5,'Confirm User','Akun Anda Terkonfirmasi','success','check',2,2,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(6,'Register','Pendaftaran Akun berhasil','success','user-check',3,3,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(7,'Confirm User','Akun Anda Terkonfirmasi','success','check',3,3,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(8,'Register','Pendaftaran Akun berhasil','success','user-check',4,4,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(9,'Unconfirm User','Akun Anda belum diverifikasi','danger','minus',4,4,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(10,'Register','Pendaftaran Akun berhasil','success','user-check',5,5,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(11,'Confirm User','Akun Anda Terkonfirmasi','success','check',5,5,'2022-08-12 18:01:23','2022-08-12 18:01:23'),(12,'Login','Login berhasil','success','user-check',5,5,'2022-08-12 18:01:36','2022-08-12 18:01:36'),(13,'Add Supplier','Tambah Supplier - Kadek','success','plus',5,5,'2022-08-12 18:03:07','2022-08-12 18:03:07'),(14,'Add Raw Materials','Tambah Bahan Baku - Cloves Stemps','success','plus',5,5,'2022-08-12 18:03:17','2022-08-12 18:03:17'),(15,'Add Label','Tambah Label Berhasil - X.CLS.KDK.1','success','check',5,5,'2022-08-12 18:03:36','2022-08-12 18:03:36'),(16,'Add Sack Weight','Tambah Berat Sak - 0.2 Kg','success','plus',5,5,'2022-08-12 18:04:03','2022-08-12 18:04:03'),(17,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/1','success','plus',5,5,'2022-08-12 18:04:09','2022-08-12 18:04:09'),(18,'Update Detail Label','Update Detail Label - 1','success','plus',5,5,'2022-08-12 18:04:16','2022-08-12 18:04:16'),(19,'Print Detail Label','Print Detail Label - 11','success','plus',5,5,'2022-08-12 18:04:17','2022-08-12 18:04:17'),(20,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/2','success','plus',5,5,'2022-08-12 18:04:23','2022-08-12 18:04:23'),(21,'Update Detail Label','Update Detail Label - 1','success','plus',5,5,'2022-08-12 18:04:30','2022-08-12 18:04:30'),(22,'Print Detail Label','Print Detail Label - 12','success','plus',5,5,'2022-08-12 18:04:31','2022-08-12 18:04:31'),(23,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/3','success','plus',5,5,'2022-08-12 18:04:39','2022-08-12 18:04:39'),(24,'Update Detail Label','Update Detail Label - 1','success','plus',5,5,'2022-08-12 18:04:45','2022-08-12 18:04:45'),(25,'Print Detail Label','Print Detail Label - 13','success','plus',5,5,'2022-08-12 18:04:47','2022-08-12 18:04:47'),(26,'Print Detail Label','Print Detail Label - 11-2-3','success','plus',5,5,'2022-08-12 18:06:00','2022-08-12 18:06:00'),(27,'Print Detail Label','Print Detail Label - 11-2-3','success','plus',5,5,'2022-08-12 18:06:12','2022-08-12 18:06:12'),(28,'Print Detail Label','Print Detail Label - 12-3','success','plus',5,5,'2022-08-12 18:06:21','2022-08-12 18:06:21'),(29,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',5,5,'2022-08-12 18:06:54','2022-08-12 18:06:54'),(30,'Add Transfer Production','Tambah Transfer Produksi - 1 - 1','success','check',5,5,'2022-08-12 18:07:13','2022-08-12 18:07:13'),(31,'Save Transfer Production','Simpan Transfer Produksi - 1 - 1','success','check',5,5,'2022-08-12 18:07:30','2022-08-12 18:07:30'),(32,'Add Transfer Production','Tambah Transfer Produksi - 1 - 2','success','check',5,5,'2022-08-12 18:07:39','2022-08-12 18:07:39'),(33,'Save Transfer Production','Simpan Transfer Produksi - 1 - 2','success','check',5,5,'2022-08-12 18:07:47','2022-08-12 18:07:47');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -159,7 +172,7 @@ CREATE TABLE `label_details` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -168,6 +181,7 @@ CREATE TABLE `label_details` (
 
 LOCK TABLES `label_details` WRITE;
 /*!40000 ALTER TABLE `label_details` DISABLE KEYS */;
+INSERT INTO `label_details` VALUES (1,1,1,80.00,0.20,79.80,'X.CLS.KDK.1/1','XCLSKDK11','1',5,5,'2022-08-12 18:04:09','2022-08-12 18:07:13'),(2,1,2,70.00,0.20,69.80,'X.CLS.KDK.1/2','XCLSKDK12','1',5,5,'2022-08-12 18:04:23','2022-08-12 18:07:39'),(3,1,3,60.00,0.20,59.80,'X.CLS.KDK.1/3','XCLSKDK13','0',5,5,'2022-08-12 18:04:39','2022-08-12 18:04:45');
 /*!40000 ALTER TABLE `label_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -191,7 +205,7 @@ CREATE TABLE `labels` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -200,6 +214,7 @@ CREATE TABLE `labels` (
 
 LOCK TABLES `labels` WRITE;
 /*!40000 ALTER TABLE `labels` DISABLE KEYS */;
+INSERT INTO `labels` VALUES (1,'X.CLS.KDK.1','XCLSKDK1',100,'1',1,1,5,5,'2022-08-12 18:03:36','2022-08-12 18:03:36');
 /*!40000 ALTER TABLE `labels` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -230,7 +245,7 @@ CREATE TABLE `menu_accesses` (
 
 LOCK TABLES `menu_accesses` WRITE;
 /*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
-INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking','Aktif',1,1,'2022-08-11 19:20:37','2022-08-11 19:20:37'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking','Aktif',1,1,'2022-08-11 19:20:37','2022-08-11 19:20:37'),(3,'Finance','FIN','Kedatangan Bahan Baku','Aktif',1,1,'2022-08-11 19:20:37','2022-08-11 19:20:37');
+INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking','Aktif',1,1,'2022-08-12 18:01:22','2022-08-12 18:01:22'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking','Aktif',1,1,'2022-08-12 18:01:22','2022-08-12 18:01:22'),(3,'Finance','FIN','Kedatangan Bahan Baku','Aktif',1,1,'2022-08-12 18:01:22','2022-08-12 18:01:22');
 /*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -246,7 +261,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=24 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -255,7 +270,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_resets_table',1),(3,'2014_10_12_200000_add_two_factor_columns_to_users_table',1),(4,'2019_08_19_000000_create_failed_jobs_table',1),(5,'2019_12_14_000001_create_personal_access_tokens_table',1),(6,'2022_03_30_122740_create_activity_log_table',1),(7,'2022_03_30_122741_add_event_column_to_activity_log_table',1),(8,'2022_03_30_122742_add_batch_uuid_column_to_activity_log_table',1),(9,'2022_07_17_161027_create_labels_table',1),(10,'2022_07_17_161046_create_label_details_table',1),(11,'2022_07_17_161305_create_websites_table',1),(12,'2022_07_17_161312_create_raw_materials_table',1),(13,'2022_07_17_161321_create_productions_table',1),(14,'2022_07_17_161353_create_transactions_table',1),(15,'2022_07_17_161412_create_suppliers_table',1),(16,'2022_07_17_161449_create_reports_table',1),(17,'2022_07_17_161507_create_crackings_table',1),(18,'2022_07_17_161536_create_histories_table',1),(19,'2022_07_17_161543_create_menu_accesses_table',1),(20,'2022_07_22_003213_create_production_details_table',1),(21,'2022_08_09_223450_create_sack_weights_table',1);
+INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_resets_table',1),(3,'2014_10_12_200000_add_two_factor_columns_to_users_table',1),(4,'2019_08_19_000000_create_failed_jobs_table',1),(5,'2019_12_14_000001_create_personal_access_tokens_table',1),(6,'2022_03_30_122740_create_activity_log_table',1),(7,'2022_03_30_122741_add_event_column_to_activity_log_table',1),(8,'2022_03_30_122742_add_batch_uuid_column_to_activity_log_table',1),(9,'2022_07_17_161027_create_labels_table',1),(10,'2022_07_17_161046_create_label_details_table',1),(11,'2022_07_17_161305_create_websites_table',1),(12,'2022_07_17_161312_create_raw_materials_table',1),(13,'2022_07_17_161321_create_productions_table',1),(14,'2022_07_17_161353_create_transactions_table',1),(15,'2022_07_17_161412_create_suppliers_table',1),(16,'2022_07_17_161449_create_reports_table',1),(17,'2022_07_17_161507_create_crackings_table',1),(18,'2022_07_17_161536_create_histories_table',1),(19,'2022_07_17_161543_create_menu_accesses_table',1),(20,'2022_07_22_003213_create_production_details_table',1),(21,'2022_08_09_223450_create_sack_weights_table',1),(22,'2022_08_12_220044_create_pre_crackings_table',1),(23,'2022_08_12_220136_create_share_lines_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -316,6 +331,40 @@ LOCK TABLES `personal_access_tokens` WRITE;
 UNLOCK TABLES;
 
 --
+-- Table structure for table `pre_crackings`
+--
+
+DROP TABLE IF EXISTS `pre_crackings`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `pre_crackings` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `id_production` bigint(20) NOT NULL,
+  `id_detail_production` bigint(20) NOT NULL,
+  `id_label` bigint(20) NOT NULL,
+  `no_bagian` bigint(20) NOT NULL,
+  `berat_netto_pre_crack` double(10,2) NOT NULL,
+  `berat_kusam` double(10,2) NOT NULL,
+  `berat_tidak_kusam` double(10,2) NOT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pre_crackings`
+--
+
+LOCK TABLES `pre_crackings` WRITE;
+/*!40000 ALTER TABLE `pre_crackings` DISABLE KEYS */;
+/*!40000 ALTER TABLE `pre_crackings` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `production_details`
 --
 
@@ -332,12 +381,13 @@ CREATE TABLE `production_details` (
   `berat_netto_tf` double(10,2) NOT NULL,
   `berat_bersih` double(10,2) NOT NULL,
   `susut` double(10,2) NOT NULL,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
   `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -346,6 +396,7 @@ CREATE TABLE `production_details` (
 
 LOCK TABLES `production_details` WRITE;
 /*!40000 ALTER TABLE `production_details` DISABLE KEYS */;
+INSERT INTO `production_details` VALUES (1,1,1,1,70.00,0.20,79.80,69.80,10.00,'0',5,5,'2022-08-12 18:07:13','2022-08-12 18:07:30'),(2,1,1,2,60.00,0.20,69.80,59.80,10.00,'0',5,5,'2022-08-12 18:07:39','2022-08-12 18:07:47');
 /*!40000 ALTER TABLE `production_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -367,7 +418,7 @@ CREATE TABLE `productions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -376,6 +427,7 @@ CREATE TABLE `productions` (
 
 LOCK TABLES `productions` WRITE;
 /*!40000 ALTER TABLE `productions` DISABLE KEYS */;
+INSERT INTO `productions` VALUES (1,'2022-08-13',1,1,2,5,5,'2022-08-12 18:06:54','2022-08-12 18:06:54');
 /*!40000 ALTER TABLE `productions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -397,7 +449,7 @@ CREATE TABLE `raw_materials` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -406,6 +458,7 @@ CREATE TABLE `raw_materials` (
 
 LOCK TABLES `raw_materials` WRITE;
 /*!40000 ALTER TABLE `raw_materials` DISABLE KEYS */;
+INSERT INTO `raw_materials` VALUES (1,1,'CLS','Cloves Stemps','Aktif',5,5,'2022-08-12 18:03:17','2022-08-12 18:03:17');
 /*!40000 ALTER TABLE `raw_materials` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -451,7 +504,7 @@ CREATE TABLE `sack_weights` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -460,7 +513,35 @@ CREATE TABLE `sack_weights` (
 
 LOCK TABLES `sack_weights` WRITE;
 /*!40000 ALTER TABLE `sack_weights` DISABLE KEYS */;
+INSERT INTO `sack_weights` VALUES (1,0.20,'Aktif',5,5,'2022-08-12 18:04:03','2022-08-12 18:04:03');
 /*!40000 ALTER TABLE `sack_weights` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `share_lines`
+--
+
+DROP TABLE IF EXISTS `share_lines`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8 */;
+CREATE TABLE `share_lines` (
+  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `status` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `share_lines`
+--
+
+LOCK TABLES `share_lines` WRITE;
+/*!40000 ALTER TABLE `share_lines` DISABLE KEYS */;
+/*!40000 ALTER TABLE `share_lines` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -481,7 +562,7 @@ CREATE TABLE `suppliers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -490,6 +571,7 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+INSERT INTO `suppliers` VALUES (1,'Kadek','KDK',1,'Aktif',5,5,'2022-08-12 18:03:07','2022-08-12 18:03:07');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -556,7 +638,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','SA','administrator@gmail.com',NULL,'$2y$10$rSgTJKZPn5pKiVSUnu6iLeLRCHsE5pNz0Ux2.vCyKXM.3ufqQEyrC',NULL,NULL,NULL,1,1,NULL,'2022-08-11 19:20:35','2022-08-11 19:20:35'),(2,'Developer',NULL,NULL,NULL,'Aktif','SA','developer@gmail.com',NULL,'$2y$10$BqU4OBvpacRVya0wwwDFyufqyJfNGn7l/rTpQBzWR5RqL0nnVb/uC',NULL,NULL,NULL,2,2,NULL,'2022-08-11 19:20:35','2022-08-11 19:20:35'),(3,'Programmer',NULL,NULL,NULL,'Aktif','SA','programmer@gmail.com',NULL,'$2y$10$lOZG7GlaSOReyqY/zrdcKOBMEY12AVu3sh/o3mPfnmOuuufIyvgmK',NULL,NULL,NULL,3,3,NULL,'2022-08-11 19:20:36','2022-08-11 19:20:36'),(4,'User',NULL,NULL,NULL,'Nonaktif','FIN','user@gmail.com',NULL,'$2y$10$fP..fEANXDDCNx7AAwIUzuVo8GZ.kYDM.Q7gnprMki7YyjTKuPC3K',NULL,NULL,NULL,4,4,NULL,'2022-08-11 19:20:36','2022-08-11 19:20:36'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,'Aktif','SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$5fw9d0wxSN0ia8HIfldN6usH1/yV3/q5XvCkzT9vvtEHCNJzCIFdy',NULL,NULL,NULL,5,5,NULL,'2022-08-11 19:20:36','2022-08-11 19:20:36');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,'Aktif','SA','administrator@gmail.com',NULL,'$2y$10$2HnmWeOdnT1BwkTzuLIJset5v6bHctwLt9VWMpJhkgqt10E3RtKKC',NULL,NULL,NULL,1,1,NULL,'2022-08-12 18:01:20','2022-08-12 18:01:20'),(2,'Developer',NULL,NULL,NULL,'Aktif','SA','developer@gmail.com',NULL,'$2y$10$v1xrKZKMPFvIoiAy3TKLn.lXFER0msN.L2bfs31RX08tmJJiJLb16',NULL,NULL,NULL,2,2,NULL,'2022-08-12 18:01:20','2022-08-12 18:01:20'),(3,'Programmer',NULL,NULL,NULL,'Aktif','SA','programmer@gmail.com',NULL,'$2y$10$8mQia1ZmAUQY8k24pscbMuq1f9qcbGP2BcWHQBKjECMgxEBzGDBW2',NULL,NULL,NULL,3,3,NULL,'2022-08-12 18:01:20','2022-08-12 18:01:20'),(4,'User',NULL,NULL,NULL,'Nonaktif','FIN','user@gmail.com',NULL,'$2y$10$PQD/0qxQjAnlfW61rZek8ORYnXly7.tUZLIloq0MccJHURbV3E2oi',NULL,NULL,NULL,4,4,NULL,'2022-08-12 18:01:20','2022-08-12 18:01:20'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,'Aktif','SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$PjdphJQnHCYSKVPd35HXOug0PbhBWpkAkFFJcCCU1SKkklyTX.cfq',NULL,NULL,NULL,5,5,'uXXIJeff6moEoFn5rJ3H1KeUPzL0IZGKVAWJgWEPXcHLIa8k1dxt5CdNkJwZ','2022-08-12 18:01:21','2022-08-12 18:01:21');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -595,4 +677,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-08-12  2:21:13
+-- Dump completed on 2022-08-13  1:14:02
