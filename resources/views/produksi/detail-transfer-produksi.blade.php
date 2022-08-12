@@ -230,9 +230,12 @@ has-sub active current-page
                                                 </p>
                                                 <div class="row">
                                                     <div class="form-group col-10">
-                                                        <input type="text" name="searchbarcode" id="searchbarcode"
-                                                            class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                            placeholder="Klik disini, untuk melakukan scan label">
+                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label"
+                                                            @if ($dataDetailProductions->jumlah_permintaan > $countTotalDetailProduction)
+                                                            @elseif ($dataDetailProductions->jumlah_permintaan = $countTotalDetailProduction)
+                                                                disabled="disabled"
+                                                            @endif
+                                                        >
                                                     </div>
                                                     @if (empty($countTotalDetailProduction))
                                                     <button type="button"
@@ -443,11 +446,11 @@ has-sub active current-page
             var loop = 0;
             $('.save-all-row').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
             /* $('.reset-all-row').attr('disabled','disabled'); */
-            if ((data_permintaan > total_sack )) {
+            /* if ((data_permintaan > total_sack )) {
                 $('.searchbarcode').removeAttr('disabled', 'disabled');
             } else if (data_permintaan = total_sack ){
                 $('.searchbarcode').attr('disabled', 'disabled');
-            }
+            } */
             $(document).on('input', '.input-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -503,7 +506,7 @@ has-sub active current-page
                     $('#berat-susut-' + idx).val(total_susut);
                 });
             });
-            $('.searchbarcode').on('input', function() {
+            $(document).on('input', '.searchbarcode', function() {
                 $('.searchbarcode').focus();
                 var barcode = $('.searchbarcode').val();
                 var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}';
@@ -524,7 +527,7 @@ has-sub active current-page
                             $('.searchbarcode').select().val('').focus();
                             Swal.fire({
                                 position: 'top-end',
-                                icon: 'success',
+                                icon: 'error',
                                 title: data.message,
                                 showConfirmButton: false,
                                 timer: 3000,
@@ -544,11 +547,32 @@ has-sub active current-page
                                 timer: 3000,
                                 toast: true
                             });
+                        } else if(data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountDetailTransferProduction();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
                         }
                     },
-                    error: function(err, data) {}
+                    error: function(err, data) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
                 });
-            }).on('keyup', function() {
+            }).on('keyup', '.searchbarcode', function() {
                 let inputStart, inputStop;
                 $('.searchbarcode')[0].onpaste = e => e.preventDefault();
                 var lastInput;
@@ -568,7 +592,7 @@ has-sub active current-page
                         timeout = setTimeout(checkValidity, 100);
                     }
                 });
-            }).on('click', function() {
+            }).on('click', '.searchbarcode', function() {
                 $(this).select();
             });
             $(document).on('click', '.printed', function() {
@@ -594,14 +618,14 @@ has-sub active current-page
                     dataType: 'json',
                     async: false,
                     beforeSend: function() {},
-                    success: function(response) {
+                    success: function(data) {
                         if(data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountDetailTransferProduction();
                             $('.searchbarcode').select().val('').focus();
                             Swal.fire({
                                 position: 'top-end',
-                                icon: 'success',
+                                icon: 'error',
                                 title: data.message,
                                 showConfirmButton: false,
                                 timer: 3000,
@@ -626,7 +650,16 @@ has-sub active current-page
                             });
                         }
                     },
-                    error: function(xhr, status, error) {}
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
                 });
             });
             $(document).on('click', '.reset-selected-row', function() {
@@ -670,7 +703,16 @@ has-sub active current-page
                             });
                         }
                     },
-                    error: function(xhr, status, error) {}
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
                 });
             });
             $(document).on('click','.save-all-row', function() {

@@ -439,6 +439,16 @@
                 },
                 success:function(data) {
                     $('.total-sack').html(data.count_label);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
                 }
             });
             return data;
@@ -469,6 +479,16 @@
                     } else {
                         $('.total-actual').removeClass('text-danger').addClass('text-dark');
                     }
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
                 }
             });
             return data;
@@ -492,6 +512,16 @@
                 },
                 success:function(data) {
                     $('.sak-select').html(data.sack_weights);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
                 }
             });
             return data;
@@ -575,8 +605,7 @@
                             }
                         }).then((result) => {
                             if (result.dismiss === Swal.DismissReason.timer) {
-                                var url_delete_all =
-                                    "{{ route('hapus-semua-detail-label', ['id' => $dataLabel->id]) }}";
+                                var url_delete_all = '{{ route('hapus-semua-detail-label', ['id' => $dataLabel->id]) }}';
                                 var id = {{ $dataLabel->id }};
                                 $.ajax({
                                     url: url_delete_all,
@@ -587,23 +616,57 @@
                                     },
                                     dataType: 'json',
                                     async: false,
-                                    success: function(data) {},
-                                    error: function(xhr, status, error) {}
+                                    beforeSend: function() {},
+                                    success: function(data) {
+                                        if(data.code == 0) {
+                                            $('.table').DataTable().ajax.reload(null, false);
+                                            getCountLabel();
+                                            getWeightsLabel();
+                                            Swal.fire({
+                                                position: 'top-end',
+                                                icon: 'error',
+                                                title: data.message,
+                                                showConfirmButton: false,
+                                                timer: 5000,
+                                                toast: true
+                                            });
+                                        } else if(data.code == 1) {
+                                            $('.table-body tr').remove();
+                                            $('.total-actual').html(0);
+                                            $('.total-sack').html(0);
+                                            $('.table').DataTable().ajax.reload(null, false);
+                                            getCountLabel();
+                                            getSackWeight();
+                                            reloadDotsNotifications();
+                                            $('.sak-select').removeAttr('disabled', 'disabled').addClass('is-invalid').removeClass('is-valid');
+                                            $('.add-first-row').attr('disabled', 'disabled');
+                                            $('.save-all-row').attr('disabled', 'disabled');
+                                            Swal.fire(
+                                                'Deleted!',
+                                                'Seluruh sak berhasil di reset.',
+                                                'success'
+                                            );
+                                            Swal.fire({
+                                                position: 'top-end',
+                                                icon: 'success',
+                                                title: data.message,
+                                                showConfirmButton: false,
+                                                timer: 5000,
+                                                toast: true
+                                            });
+                                        }
+                                    },
+                                    error: function(xhr, data, status, error) {
+                                        Swal.fire({
+                                            position: 'top-end',
+                                            icon: 'error',
+                                            title: data.message,
+                                            showConfirmButton: false,
+                                            timer: 5000,
+                                            toast: true
+                                        });
+                                    }
                                 });
-                                $('.table-body tr').remove();
-                                $('.total-actual').html(0);
-                                $('.total-sack').html(0);
-                                $('.sak-select').removeAttr('disabled', 'disabled')
-                                    .addClass('is-invalid')
-                                    .removeClass(
-                                        'is-valid');
-                                $('.add-first-row').attr('disabled', 'disabled');
-                                $('.save-all-row').attr('disabled', 'disabled');
-                                Swal.fire(
-                                    'Deleted!',
-                                    'Seluruh sak berhasil di reset.',
-                                    'success'
-                                );
                             }
                         });
                     }
@@ -625,7 +688,7 @@
                     success:function(data) {
                         if(data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountLabel();
+                            getCountLabel();
                             getSackWeight();
                             Swal.fire({
                                 position: 'top-end',
@@ -639,7 +702,7 @@
                             $('#sak_baru').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountLabel();
+                            getCountLabel();
                             getSackWeight();
                             reloadDotsNotifications();
                             Swal.fire({
@@ -651,6 +714,16 @@
                                 toast: true
                             });
                         }
+                    },
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
                     }
                 });
             });
@@ -737,14 +810,46 @@
                     },
                     dataType: 'json',
                     async: false,
-                    success: function(response) {
-                        centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadDotsNotifications();
-                        getCountLabel();
-                        getWeightsLabel();
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            getCountLabel();
+                            getWeightsLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if(data.code == 1) {
+                            centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadDotsNotifications();
+                            getCountLabel();
+                            getWeightsLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        }
                     },
-                    error: function(xhr, status, error) {}
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
                 });
                 $('#berat-bruto-' + id).attr('readonly', 'readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
@@ -806,6 +911,16 @@
                                 toast: true
                             });
                         }
+                    },
+                    error: function(data, xhr, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
                     }
                 });
             });
@@ -831,7 +946,7 @@
                             getWeightsLabel();
                             Swal.fire({
                                 position: 'top-end',
-                                icon: 'success',
+                                icon: 'error',
                                 title: data.message,
                                 showConfirmButton: false,
                                 timer: 3000,
@@ -852,17 +967,17 @@
                             });
                         }
                     },
-                    error: function(xhr, status, error) {}
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
                 });
-                if (id > 1) {
-                    $(this).closest('tr').remove();
-                    $(this).parent().parent().remove();
-                    i--;
-                } else if (id = 1) {
-                    $(this).closest('tr').remove();
-                    $(this).parent().parent().remove();
-                    i = 1;
-                }
                 $('.add-first-row').removeAttr('disabled', 'disabled');
                 $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
             });
@@ -883,6 +998,17 @@
                 url_print_all = url_print_all.replace(':id',id);
                 url_print_all = url_print_all.replace(':data',new_checksackdata);
                 centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadDotsNotifications();
+                getCountLabel();
+                getWeightsLabel();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Berhasil Print Beberapa Label',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
             });
             /* Each Checker every Row */
             $('.table tbody').on('click', '.checker', function(){

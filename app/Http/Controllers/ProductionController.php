@@ -565,7 +565,7 @@ class ProductionController extends Controller
                     }
                 }
                 else {
-                    return json_encode(['code'=>0,'message'=>'Data sudah ada di kolom tabel!']);
+                    return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel!']);
                 }
             }
         }

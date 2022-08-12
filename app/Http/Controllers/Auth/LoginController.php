@@ -10,7 +10,13 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use DataTables;
+use Response;
 use App\Models\User;
 
 class LoginController extends Controller
@@ -60,12 +66,12 @@ class LoginController extends Controller
         $active = DB::table('users')->where('email',$credentials['email'])->pluck('status')->first();
         $email = DB::table('users')->where('email',$credentials['email'])->pluck('email')->first();
         $password = DB::table('users')->where('email',$credentials['email'])->pluck('password')->first();
-        $passwordCheck = Hash::check($password, $request->password);
-        /* if($email != $credentials['email']) {
+        $passwordCheck = Hash::check($request->password, $password);
+        if($credentials['email'] != $email) {
             return redirect()->route('auth-login')->with('danger', 'Your Email is wrong.');
         }
         else {
-            if($passwordCheck) { */
+            if($passwordCheck) {
                 if(($active == "Nonaktif") || ($active == "nonaktif") || ($active == "Tidak Aktif") || ($active == "tidak aktif")) {
                     return redirect()->route('auth-login')->with('info', 'Akun Anda masih belum aktif, mohon hubungi Admin segera.');
                 }
@@ -106,33 +112,37 @@ class LoginController extends Controller
                         return redirect()->route('auth-login')->with('danger', 'Maaf, mungkin Email atau Password Anda salah, mohon ulangi sekali lagi.');
                     }
                 }
-            /* }
+            }
             else {
                 return redirect()->route('auth-login')->with('danger', 'Your Password is wrong.');
             }
-        } */
+        }
     }
 
     public function logout(Request $request)
     {
-        DB::table('histories')
-            ->insert([
-                'name_history'=>'Logout',
-                'content_history'=>'Logout berhasil',
-                'alert_history'=>'success',
-                'action_history'=>'user-remove',
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-        if($request->ajax()) {
-            Auth::Logout();
-            return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
-        }
-        else {
-            Auth::Logout();
+        if(!Auth::user()) {
             return redirect()->route('auth-login')->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
+        } else {
+            DB::table('histories')
+                ->insert([
+                    'name_history'=>'Logout',
+                    'content_history'=>'Logout berhasil',
+                    'alert_history'=>'success',
+                    'action_history'=>'user-remove',
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+            if($request->ajax()) {
+                Auth::Logout();
+                return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
+            }
+            else {
+                Auth::Logout();
+                return redirect()->route('auth-login')->with('success', 'Terima kasih telah menggunakan aplikasi ini!');
+            }
         }
     }
 

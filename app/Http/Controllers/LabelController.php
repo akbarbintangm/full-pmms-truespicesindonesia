@@ -564,7 +564,6 @@ class LabelController extends Controller
             $labels = DB::table('labels')->where('id',$id)->pluck('label')->first();
             $labels_barcodes = DB::table('labels')->where('id',$id)->pluck('label_barcode')->first();
             $labels_details_data = DB::table('label_details')->where('id_label',$id)->where('no_bagian',$sid)->first();
-
             if(!$labels_details_data) {
                 $label_detail = $labels.'/'.$sid;
                 $label_detail_barcode = $labels_barcodes.$sid;
@@ -583,7 +582,11 @@ class LabelController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
-                return Response()->json($label_detail_save);
+                if ($label_detail_save) {
+                    return json_encode(['code'=>1,'message'=>'Print Data Label Incoming Berhasil']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Print Data Label Incoming gagal, mohon ulangi sekali lagi.']);
+                }
             }
             else {
                 $label_detail_update = DB::table('label_details')
@@ -596,7 +599,11 @@ class LabelController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
-                return Response()->json($label_detail_update);
+                if ($label_detail_update) {
+                    return json_encode(['code'=>1,'message'=>'Print Data Label Incoming Berhasil']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Print Data Label Incoming gagal, mohon ulangi sekali lagi.']);
+                }
             }
         }
     }
@@ -618,10 +625,16 @@ class LabelController extends Controller
 
     public function delete_all_detail(Request $request, $id)
     {
-        DB::table('label_details')
-        ->where('label_details.id_label', $id)
-        ->delete();
-        return Response()->json();
+        if($request->ajax()) {
+            $delete_all_detail = DB::table('label_details')
+            ->where('label_details.id_label', $id)
+            ->delete();
+            if ($delete_all_detail) {
+                return json_encode(['code'=>1,'message'=>'Hapus Label Incoming berhasil. <br> Label Incoming. : '.$id]);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Label Incoming gagal dihapus, mohon coba sekali lagi.']);
+            }
+        }
     }
 
     public function print_label(Request $request, $id, $sid)
