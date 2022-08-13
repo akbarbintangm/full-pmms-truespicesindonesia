@@ -177,7 +177,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}', 'index')->name('detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/all', 'get_all')->name('all-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/count', 'get_count')->name('count-detail-transfer-produksi');
-        Route::get('/transfer-produksi/{id}/detail/cari-data-label', 'search')->name('cari-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/cari-data-label', 'search')->name('cari-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/save/{tid}', 'create')->name('save-detail-transfer-produksi');
         Route::post('/transfer-produksi/{id}/detail/{sid}/save', 'save_all')->name('save-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/delete/{tid}', 'destroy')->name('hapus-detail-transfer-produksi');

@@ -450,6 +450,9 @@ has-sub active current-page
     $(document).ready(function() {
         $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
         var token = '{{ Session::token() }}';
+        var keyEvent = $.Event("keydown");
+        keyEvent.which = 13;
+        keyEvent.keyCode = 13;
         var table = $('.table').DataTable({
             autoWidth: true,
             processing: true,
@@ -458,7 +461,7 @@ has-sub active current-page
             columns: [
             // {data: 'id', name: 'production_details.id', orderable:true, searchable:false},
             {data: 'no_bagian', name: 'production_details.no_bagian', orderable:true, searchable:true},
-            {data: 'label_barcode', name: 'labels.label_detail', orderable:true, searchable:true},
+            {data: 'label_barcode', name: 'label_details.label_detail', orderable:true, searchable:true},
             {data: 'berat_bruto', name: 'production_details.berat_bruto_tf', orderable:true, searchable:true},
             {data: 'berat_sak', name: 'production_details.berat_sak_tf', orderable:true, searchable:true},
             {data: 'berat_netto', name: 'production_details.berat_netto_tf', orderable:true, searchable:true},
@@ -539,7 +542,7 @@ has-sub active current-page
         $(document).on('input', '.searchbarcode', function() {
             $('.searchbarcode').focus();
             var barcode = $('.searchbarcode').val();
-            var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}';
+            var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
             $.ajax({
                 url: url_search_barcode,
                 type: 'GET',
@@ -549,7 +552,9 @@ has-sub active current-page
                 },
                 async: false,
                 dataType: 'json',
-                beforeSend: function() {},
+                beforeSend: function() {
+                    $('.searchbarcode').trigger(keyEvent);
+                },
                 success: function(data) {
                     if(data.code == 0) {
                         $('.table').DataTable().ajax.reload(null, false);
@@ -614,12 +619,12 @@ has-sub active current-page
             }
             let timeout = false;
             $('.searchbarcode').keypress(function(e) {
-                if (performance.now() - lastInput > 100) {
+                if (performance.now() - lastInput > 500) {
                     $('.searchbarcode').val('');
                 }
                 lastInput = performance.now();
                 if (!timeout) {
-                    timeout = setTimeout(checkValidity, 100);
+                    timeout = setTimeout(checkValidity, 500);
                 }
             });
         }).on('click', '.searchbarcode', function() {

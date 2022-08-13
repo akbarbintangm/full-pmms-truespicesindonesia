@@ -19,7 +19,7 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class ProductionDetailController extends Controller
 {
-    public function index(Request $request, $id, $sid)
+    public function index($id, $sid)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
@@ -192,7 +192,7 @@ class ProductionDetailController extends Controller
         }
     }
 
-    public function search(Request $request, $id)
+    public function search(Request $request, $id, $sid)
     {
         if($request->ajax()) {
             $get_id_label = DB::table('productions')
@@ -294,7 +294,7 @@ class ProductionDetailController extends Controller
                     }
                 }
                 else {
-                    return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel!']);
+                    return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                 }
             }
         }
