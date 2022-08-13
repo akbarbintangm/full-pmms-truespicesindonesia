@@ -143,7 +143,6 @@ has-sub active current-page
                                                             data-toggle="modal" data-target="#print-detail"
                                                             data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                             </em>Export</a>
-
                                                     </div>
                                                 </li>
                                             </ul>
@@ -153,6 +152,41 @@ has-sub active current-page
                             </div>{{-- .nk-block-between --}}
                         </div>{{-- .nk-block-head --}}
                         <div class="nk-block">
+                            @error('email')
+                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                    data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <strong>Error!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                            @enderror
+                            @if ($message = Session::get('success'))
+                                <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                    data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <strong>Berhasil!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                            @endif
+                            @if ($message = Session::get('warning'))
+                                <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                    data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <strong>Perhatian!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                            @endif
+                            @if ($message = Session::get('info'))
+                                <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                    data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <strong>Info!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                            @endif
+                            @if ($message = Session::get('danger'))
+                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                    data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <strong>Gagal!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                            @endif
                             <div class="row g-gs">
                                 <div class="col-xxl-12 col-sm-12">
                                     <div class="card ">
@@ -161,8 +195,7 @@ has-sub active current-page
                                             <div class="card card-bordered">
                                                 <div
                                                     class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                    <em class="icon ni ni-scan mr-2"></em>{{
-                                                    $dataDetailProductions->label }}
+                                                    <em class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
                                                 </div>
                                                 <div class="card-body">
                                                     <div class="row">
@@ -177,7 +210,8 @@ has-sub active current-page
                                                             </p>
                                                         </div>
                                                         <div class="col-xl-6 text-right">
-                                                            <h5 class="card-title">Total Karung : <b class="total-sack">
+                                                            <h5 class="card-title">Total Karung :
+                                                                <b class="total-sack">
                                                                     @if (empty($countTotalDetailProduction))
                                                                     0
                                                                     @else
@@ -186,11 +220,7 @@ has-sub active current-page
                                                                 </b>
                                                                 Bag
                                                             </h5>
-                                                            <p class="card-text">Permintaan : <span
-                                                                    class="total-demand">{{
-                                                                    $dataDetailProductions->jumlah_permintaan }}</span>
-                                                                Karung
-                                                            </p>
+                                                            <p class="card-text">Permintaan : <span class="total-demand">{{ $dataDetailProductions->jumlah_permintaan }}</span> Karung</p>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -390,335 +420,335 @@ has-sub active current-page
 <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
 <script type="text/javascript">
     window.onload = function() {
-            document.getElementById("searchbarcode").focus();
-        }
-        function reloadCountDetailTransferProduction(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-            var token = '{{ Session::token() }}';
-            var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
-            $.ajax({
-                url: '{{ route('count-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
-                method: 'GET',
-                _token: token,
-                data: {},
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {
-                    $('.total-sack').html();
-                },
-                success:function(data) {
-                    $('.total-sack').html(data.count);
-                    if ((data_permintaan > data.count )) {
-                        $('.searchbarcode').removeAttr('disabled', 'disabled');
-                    } else if (data_permintaan = data.count ){
-                        $('.searchbarcode').attr('disabled', 'disabled');
-                    }
+        document.getElementById("searchbarcode").focus();
+    }
+    function reloadCountDetailTransferProduction(data) {
+        $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        var token = '{{ Session::token() }}';
+        var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
+        $.ajax({
+            url: '{{ route('count-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
+            method: 'GET',
+            _token: token,
+            data: {},
+            async: true,
+            dataType: 'json',
+            beforeSend: function() {
+                $('.total-sack').html();
+            },
+            success:function(data) {
+                $('.total-sack').html(data.count);
+                if ((data_permintaan > data.count )) {
+                    $('.searchbarcode').removeAttr('disabled', 'disabled');
+                } else if (data_permintaan = data.count ){
+                    $('.searchbarcode').attr('disabled', 'disabled');
                 }
+            }
+        });
+        return data;
+    }
+    $(document).ready(function() {
+        $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        var token = '{{ Session::token() }}';
+        var table = $('.table').DataTable({
+            autoWidth: true,
+            processing: true,
+            serverSide: true,
+            ajax: '{{ route('all-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
+            columns: [
+            // {data: 'id', name: 'production_details.id', orderable:true, searchable:false},
+            {data: 'no_bagian', name: 'production_details.no_bagian', orderable:true, searchable:true},
+            {data: 'label_barcode', name: 'labels.label_detail', orderable:true, searchable:true},
+            {data: 'berat_bruto', name: 'production_details.berat_bruto_tf', orderable:true, searchable:true},
+            {data: 'berat_sak', name: 'production_details.berat_sak_tf', orderable:true, searchable:true},
+            {data: 'berat_netto', name: 'production_details.berat_netto_tf', orderable:true, searchable:true},
+            {data: 'berat_bersih', name: 'production_details.berat_bersih', orderable:true, searchable:true},
+            {data: 'susut', name: 'production_details.susut', orderable:true, searchable:true},
+            // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+            {data: 'save', name: 'save', orderable:false, searchable:false},
+            {data: 'reset', name: 'reset', orderable:false, searchable:false}
+            ]
+        });
+        var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
+        var total_sack = parseInt($('.total-sack').html());
+        var scntDiv = $('.table-body');
+        var i = $('.table-body tr').length;
+        var loop = 0;
+        $('.save-all-row').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+        /* $('.reset-all-row').attr('disabled','disabled'); */
+        /* if ((data_permintaan > total_sack )) {
+            $('.searchbarcode').removeAttr('disabled', 'disabled');
+        } else if (data_permintaan = total_sack ){
+            $('.searchbarcode').attr('disabled', 'disabled');
+        } */
+        $(document).on('input', '.input-control', function() {
+            var idx = $(this).data('idx');
+            var idxmax = 0;
+            $(".table-body tr td input[data-idx]").each(function() {
+                var value = $(this).attr("data-idx");
+                idxmax = idxmax < value ? value : idxmax;
             });
-            return data;
-        }
-        $(document).ready(function() {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-            var token = '{{ Session::token() }}';
-            var table = $('.table').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
-                columns: [
-                // {data: 'id', name: 'production_details.id', orderable:true, searchable:false},
-                {data: 'no_bagian', name: 'production_details.no_bagian', orderable:true, searchable:true},
-                {data: 'label_barcode', name: 'labels.label_detail', orderable:true, searchable:true},
-                {data: 'berat_bruto', name: 'production_details.berat_bruto_tf', orderable:true, searchable:true},
-                {data: 'berat_sak', name: 'production_details.berat_sak_tf', orderable:true, searchable:true},
-                {data: 'berat_netto', name: 'production_details.berat_netto_tf', orderable:true, searchable:true},
-                {data: 'berat_bersih', name: 'production_details.berat_bersih', orderable:true, searchable:true},
-                {data: 'susut', name: 'production_details.susut', orderable:true, searchable:true},
-                // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
-                {data: 'save', name: 'save', orderable:false, searchable:false},
-                {data: 'reset', name: 'reset', orderable:false, searchable:false}
-                ]
-            });
-            var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
-            var total_sack = parseInt($('.total-sack').html());
-            var scntDiv = $('.table-body');
-            var i = $('.table-body tr').length;
-            var loop = 0;
-            $('.save-all-row').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-            /* $('.reset-all-row').attr('disabled','disabled'); */
-            /* if ((data_permintaan > total_sack )) {
-                $('.searchbarcode').removeAttr('disabled', 'disabled');
-            } else if (data_permintaan = total_sack ){
-                $('.searchbarcode').attr('disabled', 'disabled');
-            } */
-            $(document).on('input', '.input-control', function() {
-                var idx = $(this).data('idx');
-                var idxmax = 0;
-                $(".table-body tr td input[data-idx]").each(function() {
-                    var value = $(this).attr("data-idx");
-                    idxmax = idxmax < value ? value : idxmax;
-                });
-                var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
-                var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
-                var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0;
-                var berat_bersih = parseFloat($('#berat-bersih-' + idx).val()) || 0;
-                var berat_susut = parseFloat($('#berat-susut-' + idx).val()) || 0;
-                var total_bersih = berat_bruto - berat_sak;
-                var total_susut = berat_netto - total_bersih;
+            var berat_bruto = parseFloat($('#berat-bruto-' + idx).val()) || 0;
+            var berat_sak = parseFloat($('#berat-sak-' + idx).val()) || 0;
+            var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0;
+            var berat_bersih = parseFloat($('#berat-bersih-' + idx).val()) || 0;
+            var berat_susut = parseFloat($('#berat-susut-' + idx).val()) || 0;
+            var total_bersih = berat_bruto - berat_sak;
+            var total_susut = berat_netto - total_bersih;
+            $('#berat-bersih-' + idx).val(total_bersih);
+            $('#berat-susut-' + idx).val(total_susut);
+            $('#berat-bruto-' + idx).on('click', function() {
+                $(this).select();
+                $(this).val('');
+            }).on('change', function() {
                 $('#berat-bersih-' + idx).val(total_bersih);
                 $('#berat-susut-' + idx).val(total_susut);
-                $('#berat-bruto-' + idx).on('click', function() {
-                    $(this).select();
-                    $(this).val('');
-                }).on('change', function() {
-                    $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut);
-                }).on('keyup', function() {
-                    let inputStart, inputStop;
-                    $('#berat-bruto-' + idx)[0].onpaste = e => e.preventDefault();
-                    var lastInput;
-                    let checkValidity = () => {
-                        if ($('#berat-bruto-' + idx).val().length < 1) {
-                            $('#berat-bruto-' + idx).val('');
-                        } else {}
-                        timeout = false;
-                    }
-                    let timeout = false;
-                    $('#berat-bruto-' + idx).keypress(function(e) {
-                        if (performance.now() - lastInput > 50) {
-                            $('#berat-bruto-' + idx).val('');
-                        }
-                        lastInput = performance.now();
-                        if (!timeout) {
-                            timeout = setTimeout(checkValidity, 50);
-                        }
-                    });
-                    $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut);
-                    if ($('#berat-bruto-' + idx).val() == 0) {
-                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    } else {
-                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    }
-                });
-                $('#berat-sak-' + idx).on('change', function() {
-                    $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut);
-                });
-            });
-            $(document).on('input', '.searchbarcode', function() {
-                $('.searchbarcode').focus();
-                var barcode = $('.searchbarcode').val();
-                var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}';
-                $.ajax({
-                    url: url_search_barcode,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'searchbarcode': barcode
-                    },
-                    async: false,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if(data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.save-all-row').removeAttr('disabled', 'disabled');
-                            $('.searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if(data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        }
-                    },
-                    error: function(err, data) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                    }
-                });
-            }).on('keyup', '.searchbarcode', function() {
+            }).on('keyup', function() {
                 let inputStart, inputStop;
-                $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+                $('#berat-bruto-' + idx)[0].onpaste = e => e.preventDefault();
                 var lastInput;
                 let checkValidity = () => {
-                    if ($('.searchbarcode').val().length < 7) {
-                        $('.searchbarcode').val('');
+                    if ($('#berat-bruto-' + idx).val().length < 1) {
+                        $('#berat-bruto-' + idx).val('');
                     } else {}
                     timeout = false;
                 }
                 let timeout = false;
-                $('.searchbarcode').keypress(function(e) {
-                    if (performance.now() - lastInput > 100) {
-                        $('.searchbarcode').val('');
+                $('#berat-bruto-' + idx).keypress(function(e) {
+                    if (performance.now() - lastInput > 50) {
+                        $('#berat-bruto-' + idx).val('');
                     }
                     lastInput = performance.now();
                     if (!timeout) {
-                        timeout = setTimeout(checkValidity, 100);
+                        timeout = setTimeout(checkValidity, 50);
                     }
                 });
-            }).on('click', '.searchbarcode', function() {
-                $(this).select();
+                $('#berat-bersih-' + idx).val(total_bersih);
+                $('#berat-susut-' + idx).val(total_susut);
+                if ($('#berat-bruto-' + idx).val() == 0) {
+                    $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                } else {
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                }
             });
-            $(document).on('click', '.printed', function() {
-                var id = $(this).closest('tr').find('#loop-delete').val();
-                var berat_bruto = $(this).closest('tr').find('.berat-bruto').val();
-                var berat_sak = $(this).closest('tr').find('.berat-sak').val();
-                var berat_netto = $(this).closest('tr').find('.berat-netto').val();
-                var total_bersih = $(this).closest('tr').find('.berat-bersih').val();
-                var total_susut = $(this).closest('tr').find('.susut').val();
-                var url_printed = '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}';
-                url_printed = url_printed.replace(':tid', id);
-                $.ajax({
-                    url: url_printed,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        berat_bruto: berat_bruto,
-                        berat_sak: berat_sak,
-                        berat_netto: berat_netto,
-                        berat_bersih: total_bersih,
-                        susut: total_susut
-                    },
-                    dataType: 'json',
-                    async: false,
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if(data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if(data.code == 1) {
-                            $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                            if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                                $('.save-all-row').attr('disabled', 'disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-                            } else {
-                                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-                            }
-                            reloadCountDetailTransferProduction();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        }
-                    },
-                    error: function(xhr, data, status, error) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                    }
-                });
-            });
-            $(document).on('click', '.reset-selected-row', function() {
-                var id = $(this).closest('tr').find('#loop-delete').val();
-                var url_delete = "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}";
-                url_delete = url_delete.replace(':tid', id);
-                $.ajax({
-                    url: url_delete,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        no_bagian: id
-                    },
-                    dataType: 'json',
-                    async: false,
-                    success: function(data) {
-                        if(data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        }
-                    },
-                    error: function(xhr, data, status, error) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                    }
-                });
-            });
-            $(document).on('click','.save-all-row', function() {
-                var url_save_all = '{{ route('pre-cracking', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
-                window.location.href = url_save_all;
+            $('#berat-sak-' + idx).on('change', function() {
+                $('#berat-bersih-' + idx).val(total_bersih);
+                $('#berat-susut-' + idx).val(total_susut);
             });
         });
+        $(document).on('input', '.searchbarcode', function() {
+            $('.searchbarcode').focus();
+            var barcode = $('.searchbarcode').val();
+            var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id]) }}';
+            $.ajax({
+                url: url_search_barcode,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    'searchbarcode': barcode
+                },
+                async: false,
+                dataType: 'json',
+                beforeSend: function() {},
+                success: function(data) {
+                    if(data.code == 0) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    } else if (data.code == 1) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.save-all-row').removeAttr('disabled', 'disabled');
+                        $('.searchbarcode').select().val('').focus();
+                        reloadDotsNotifications();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    } else if(data.code == 2) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'warning',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                },
+                error: function(err, data) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 3000,
+                        toast: true
+                    });
+                }
+            });
+        }).on('keyup', '.searchbarcode', function() {
+            let inputStart, inputStop;
+            $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+            var lastInput;
+            let checkValidity = () => {
+                if ($('.searchbarcode').val().length < 7) {
+                    $('.searchbarcode').val('');
+                } else {}
+                timeout = false;
+            }
+            let timeout = false;
+            $('.searchbarcode').keypress(function(e) {
+                if (performance.now() - lastInput > 100) {
+                    $('.searchbarcode').val('');
+                }
+                lastInput = performance.now();
+                if (!timeout) {
+                    timeout = setTimeout(checkValidity, 100);
+                }
+            });
+        }).on('click', '.searchbarcode', function() {
+            $(this).select();
+        });
+        $(document).on('click', '.printed', function() {
+            var id = $(this).closest('tr').find('#loop-delete').val();
+            var berat_bruto = $(this).closest('tr').find('.berat-bruto').val();
+            var berat_sak = $(this).closest('tr').find('.berat-sak').val();
+            var berat_netto = $(this).closest('tr').find('.berat-netto').val();
+            var total_bersih = $(this).closest('tr').find('.berat-bersih').val();
+            var total_susut = $(this).closest('tr').find('.susut').val();
+            var url_printed = '{{ route('save-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}';
+            url_printed = url_printed.replace(':tid', id);
+            $.ajax({
+                url: url_printed,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    berat_bruto: berat_bruto,
+                    berat_sak: berat_sak,
+                    berat_netto: berat_netto,
+                    berat_bersih: total_bersih,
+                    susut: total_susut
+                },
+                dataType: 'json',
+                async: false,
+                beforeSend: function() {},
+                success: function(data) {
+                    if(data.code == 0) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    } else if(data.code == 1) {
+                        $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                        if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                            $('.save-all-row').attr('disabled', 'disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        } else {
+                            $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                        }
+                        reloadCountDetailTransferProduction();
+                        reloadDotsNotifications();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                },
+                error: function(xhr, data, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 3000,
+                        toast: true
+                    });
+                }
+            });
+        });
+        $(document).on('click', '.reset-selected-row', function() {
+            var id = $(this).closest('tr').find('#loop-delete').val();
+            var url_delete = "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}";
+            url_delete = url_delete.replace(':tid', id);
+            $.ajax({
+                url: url_delete,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    no_bagian: id
+                },
+                dataType: 'json',
+                async: false,
+                success: function(data) {
+                    if(data.code == 0) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    } else if (data.code == 1) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        reloadDotsNotifications();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                },
+                error: function(xhr, data, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 3000,
+                        toast: true
+                    });
+                }
+            });
+        });
+        $(document).on('click','.save-all-row', function() {
+            var url_save_all = '{{ route('pre-cracking', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
+            window.location.href = url_save_all;
+        });
+    });
 </script>
 @endsection

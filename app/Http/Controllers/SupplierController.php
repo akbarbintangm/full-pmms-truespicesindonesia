@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-/* use App\Models\Supplier; */
-use App\Http\Requests\StoreSupplierRequest;
-use App\Http\Requests\UpdateSupplierRequest;
+use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -17,6 +15,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
+use \Kbs1\Abbreviations\HasAbbreviation;
 
 class SupplierController extends Controller
 {

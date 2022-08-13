@@ -106,8 +106,9 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{-- {{ route('detail-trf-produksi') }} --}}"><em
-                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('pre-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}">
+                                                <em class="icon ni ni-chevron-left-c mr-3"></em>
+                                            </a>
                                             Cracking
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
@@ -133,71 +134,120 @@
                                 </div>{{-- .nk-block-between --}}
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
+                                @error('email')
+                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
+                                    data-dismiss="alert" role="alert">
+                                    <strong>Error!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
+                                    data-dismiss="alert" role="alert">
+                                    <strong>Berhasil!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
+                                    data-dismiss="alert" role="alert">
+                                    <strong>Perhatian!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
+                                    data-dismiss="alert" role="alert">
+                                    <strong>Info!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
+                                    data-dismiss="alert" role="alert">
+                                    <strong>Gagal!</strong> {{ $message }}
+                                    <button type="button" class="close" data-dismiss="alert"></button>
+                                </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <!-- With Footer Header -->
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.FRD.001
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataCracking->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">CL - Cloves</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>FRD - Ferdy
+                                                                <h5 class="card-title">{{ $dataCracking->kode_bahan_baku }} - {{ $dataCracking->nama_bahan_baku }}
+                                                                </h5>
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataCracking->kode_supplier }} -
+                                                                    {{ $dataCracking->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung : 0 Bag</h5>
+                                                                <h5 class="card-title">Total Karung :
+                                                                    <b class="total-sack">
+                                                                        @if (empty($countTotalCracking))
+                                                                        0
+                                                                        @else
+                                                                        {{ $countTotalCracking }}
+                                                                        @endif
+                                                                    </b>
+                                                                    Bag
+                                                                </h5>
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-sm-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-estimation">10</b>
-                                                                            <small class="currenct currency-usd">Kg</small>
-                                                                        </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-arrow-down-left"></em>
-                                                                            Total Berat Bersih</div>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="col-sm-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data sell border-lighter rounded-lg">
-                                                                        <div class="amount text-dark">
-                                                                            <b class="total-actual">
-                                                                                19
+                                                                            <b class="total-bersih">
+                                                                                @if (empty($countTotalNetWeight))
+                                                                                0
+                                                                                @else
+                                                                                {{ $countTotalNetWeight }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-arrow-up-left"></em>
-                                                                            Total Berat Kusam</div>
+                                                                        <div class="title"><em class="icon ni ni-arrow-down-left"></em>
+                                                                            Total Berat Bersih
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-kusam">
+                                                                                @if (empty($countTotalGrossWeight))
+                                                                                0
+                                                                                @else
+                                                                                {{ $countTotalGrossWeight }}
+                                                                                @endif
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-arrow-up-left"></em>Total Berat Kusam</div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div><!-- .col -->
                                                     </div>
-
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2"
-                                                                            data-toggle="tooltip"
-                                                                            title="Berat Sak (Kg)"></em></span>0.2 Kg</p>
+                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2" data-toggle="tooltip"
+                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight->berat_sak }} Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>Elfath<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y - g:i A') }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataCracking->created_by }}<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s',
+                                                                    strtotime($dataCracking->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -210,7 +260,6 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
                                                         <a class="nav-link active" data-toggle="tab"
@@ -219,7 +268,6 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link" data-toggle="tab" href="#tabItem2">Kusam</a>
                                                     </li>
-
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tabItem1">
@@ -244,7 +292,6 @@
                                                             </button>
                                                         </div>
                                                         <form action="">
-
                                                             <table class="table">
                                                                 <thead>
                                                                     <tr>
@@ -492,20 +539,21 @@
 @endsection
 
 @section('script')
-    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
-    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            $('.dropify').dropify();
-        }); <
-        script >
-        @endsection
+{{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
+<script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
+{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+<script type="text/javascript">
+    window.onload = function() {
+        document.getElementById("searchbarcode").focus();
+    }
+    $(document).ready(function(){
+        $(document).on('click','.save-all-row', function() {
+            var url_save_all = '{{ route('share-line', ['success' => 'Simpan Cracking berhasil. Mohon isi data Share Line.']) }}';
+            window.location.href = url_save_all;
+        });
+    });
+</script>
+@endsection

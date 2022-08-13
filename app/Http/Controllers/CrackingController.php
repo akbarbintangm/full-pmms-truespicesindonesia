@@ -23,11 +23,69 @@ class CrackingController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request, $id, $sid)
     {
-        //
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ',trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array)-1];
+        $countTotalCracking = DB::table('crackings')
+                                        ->select('crackings.*')
+                                        ->where('crackings.id_production',$id)
+                                        ->where('crackings.id_label',$sid)
+                                        ->count();
+        $countTotalGrossWeight = DB::table('pre_crackings')
+                                    ->select('pre_crackings.*')
+                                    ->where('pre_crackings.id_production',$id)
+                                    ->where('pre_crackings.id_label',$sid)
+                                    ->pluck('pre_crackings.berat_kusam')
+                                    ->sum();
+        $countTotalNetWeight = DB::table('production_details')
+                                    ->join('labels', 'labels.id', 'production_details.id_label')
+                                    ->select('production_details.*','labels.id')
+                                    ->where('production_details.id_label', $sid)
+                                    ->pluck('production_details.berat_bersih')
+                                    ->sum();
+        $countTotalSackWeight = DB::table('productions')
+                                ->join('labels', 'labels.id', 'productions.id_label')
+                                ->join('label_details','label_details.id_label','labels.id')
+                                ->select('label_details.*','labels.*','productions.*')
+                                ->where('productions.id',$id)
+                                ->first();
+        $dataCracking = DB::table('productions')
+                                ->join('users as users1','users1.id','productions.created_by')
+                                ->join('labels','labels.id','productions.id_label')
+                                ->join('suppliers','suppliers.id','labels.id_supplier')
+                                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                                ->select(
+                                    'productions.*',
+                                    'labels.label',
+                                    'raw_materials.kode_bahan_baku',
+                                    'raw_materials.nama_bahan_baku',
+                                    'suppliers.nama_supplier',
+                                    'suppliers.kode_supplier',
+                                    'users1.name as created_by'
+                                )
+                                ->where('productions.id',$id)
+                                ->where('productions.id_label',$sid)
+                                ->first();
+        if(!$dataCracking) {
+            return redirect()->route('transfer-produksi')->with('danger','Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
+        } else if(!$countTotalSackWeight) {
+            return redirect()->route('label-print')->with('danger','Data Detail Incoming belum terisi.');
+        } else {
+            return view('produksi/mesin-cracking', compact(
+                'firstName',
+                'lastName',
+                'countTotalCracking',
+                'countTotalSackWeight',
+                'dataCracking',
+                'countTotalGrossWeight',
+                'countTotalNetWeight',
+            ));
+        }
     }
-
+    
     /**
      * Show the form for creating a new resource.
      *

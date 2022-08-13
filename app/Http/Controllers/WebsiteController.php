@@ -15,7 +15,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
-
+use \Kbs1\Abbreviations\HasAbbreviation;
 class WebsiteController extends Controller
 {
     /**
