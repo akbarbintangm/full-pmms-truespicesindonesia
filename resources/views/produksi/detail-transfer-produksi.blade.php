@@ -450,9 +450,6 @@ has-sub active current-page
     $(document).ready(function() {
         $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
         var token = '{{ Session::token() }}';
-        var keyEvent = $.Event("keydown");
-        keyEvent.which = 13;
-        keyEvent.keyCode = 13;
         var table = $('.table').DataTable({
             autoWidth: true,
             processing: true,

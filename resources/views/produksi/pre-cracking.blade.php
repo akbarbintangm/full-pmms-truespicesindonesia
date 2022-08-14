@@ -280,8 +280,8 @@
                                                         <span>Simpan</span>
                                                     </button>
                                                 </div>
-                                                <form action="">
-                                                    <table class=" table">
+                                                <div class="table-responsive-xl">
+                                                    <table class="{{-- datatable-init --}} table w-100">
                                                         <thead>
                                                             <tr>
                                                                 <th>No. Sak</th>
@@ -289,40 +289,13 @@
                                                                 <th>Berat Netto (Kg)</th>
                                                                 <th>Berat Kusam (Kg)</th>
                                                                 <th>Berat Tidak Kusam (Kg)</th>
+                                                                <th>Print</th>
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>1</td>
-                                                                <td>X.CL.FRD.001/01</td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="0.35" disabled>
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="0.2">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <div class="form-group">
-                                                                        <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                            placeholder="25.0">
-                                                                    </div>
-                                                                </td>
-                                                                <td>
-                                                                    <a class="reset-selected-row btn-block btn btn-danger text-white">
-                                                                        <em class="icon ni ni-undo"></em>
-                                                                    </a>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
+                                                        <tbody></tbody>
                                                     </table>
-                                                </form>
+                                                </div>
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -359,11 +332,408 @@
         window.onload = function() {
             document.getElementById("searchbarcode").focus();
         }
+        function reloadCountPreCracking(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success:function(data) {
+                    $('.total-sack').html(data.count);
+                }
+            });
+            return data;
+        }
+        function reloadNetWeightPreCracking(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('net-weight-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-bersih').html();
+                },
+                success:function(data) {
+                    $('.total-bersih').html(data.net_weights);
+                }
+            });
+            return data;
+        }
+        function reloadGrossWeightPreCracking(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('gross-weight-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-kusam').html();
+                },
+                success:function(data) {
+                    $('.total-kusam').html(data.gross_weights);
+                }
+            });
+            return data;
+        }
         $(document).ready(function(){
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var popupWindow = null;
+            var keyEvent = $.Event("keydown");
+            keyEvent.which = 13;
+            keyEvent.keyCode = 13;
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
+                columns: [
+                // {data: 'id', name: 'pre_crackings.id', orderable:true, searchable:false},
+                {data: 'no_bagian', name: 'pre_crackings.no_bagian', orderable:true, searchable:true},
+                {data: 'label_barcode', name: 'label_details.label_detail', orderable:true, searchable:true},
+                {data: 'berat_netto_pre_crack', name: 'pre_crackings.berat_netto_pre_crack', orderable:true, searchable:true},
+                {data: 'berat_kusam', name: 'pre_crackings.berat_kusam', orderable:true, searchable:true},
+                {data: 'berat_tidak_kusam', name: 'pre_crackings.berat_tidak_kusam', orderable:true, searchable:true},
+                // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                {data: 'save', name: 'save', orderable:false, searchable:false},
+                {data: 'reset', name: 'reset', orderable:false, searchable:false}
+                ]
+            });
+            $(document).on('input', '.input-control', function() {
+                var idx = $(this).data('idx');
+                var idxmax = 0;
+                $(".table-body tr td input[data-idx]").each(function() {
+                    var value = $(this).attr("data-idx");
+                    idxmax = idxmax < value ? value : idxmax;
+                });
+                var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0;
+                var berat_kusam = parseFloat($('#berat-kusam-' + idx).val()) || 0;
+                var berat_tidak_kusam = parseFloat($('#berat-tidak-kusam-' + idx).val()) || 0;
+                /* var berat_bersih = parseFloat($('#berat-bersih-' + idx).val()) || 0;
+                var berat_susut = parseFloat($('#berat-susut-' + idx).val()) || 0; */
+                /* var total_bersih = berat_bruto - berat_sak;
+                var total_susut = berat_netto - total_bersih; */
+                /* $('#berat-bersih-' + idx).val(total_bersih);
+                $('#berat-susut-' + idx).val(total_susut); */
+                $('#berat-kusam-' + idx).on('click', function() {
+                    $(this).select();
+                    $(this).val('');
+                }).on('change', function() {
+                    /* $('#berat-bersih-' + idx).val(total_bersih);
+                    $('#berat-susut-' + idx).val(total_susut); */
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#berat-kusam-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#berat-kusam-' + idx).val().length < 1) {
+                            $('#berat-kusam-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#berat-kusam-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#berat-kusam-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    /* $('#berat-bersih-' + idx).val(total_bersih);
+                    $('#berat-susut-' + idx).val(total_susut); */
+                    /* if (($('#berat-kusam-' + idx).val() == 0) || ($('#berat-tidak-kusam-' + idx).val() == 0)) {
+                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } else {
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } */
+                });
+                $('#berat-tidak-kusam-' + idx).on('click', function() {
+                    $(this).select();
+                    $(this).val('');
+                }).on('change', function() {
+                    /* $('#berat-bersih-' + idx).val(total_bersih);
+                    $('#berat-susut-' + idx).val(total_susut); */
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#berat-tidak-kusam-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#berat-tidak-kusam-' + idx).val().length < 1) {
+                            $('#berat-tidak-kusam-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#berat-tidak-kusam-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#berat-tidak-kusam-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    /* $('#berat-bersih-' + idx).val(total_bersih);
+                    $('#berat-susut-' + idx).val(total_susut); */
+                    if (($('#berat-kusam-' + idx).val() == 0) || ($('#berat-tidak-kusam-' + idx).val() == 0)) {
+                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } else {
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    }
+                });
+            });
+            $(document).on('input', '.searchbarcode', function() {
+            $('.searchbarcode').focus();
+                var barcode = $('.searchbarcode').val();
+                var url_search_barcode = '{{ route('cari-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}';
+                $.ajax({
+                    url: url_search_barcode,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        'searchbarcode': barcode
+                    },
+                    async: false,
+                    dataType: 'json',
+                    beforeSend: function() {
+                        $('.searchbarcode').trigger(keyEvent);
+                    },
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            $('.save-all-row').removeAttr('disabled', 'disabled');
+                            $('.searchbarcode').select().val('').focus();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if(data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(err, data) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                });
+            }).on('keyup', '.searchbarcode', function() {
+                let inputStart, inputStop;
+                //$('.searchbarcode')[0].onpaste = e => e.preventDefault();
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('.searchbarcode').val().length < 7) {
+                        $('.searchbarcode').val('');
+                    } else {}
+                    timeout = false;
+                }
+                let timeout = false;
+                $('.searchbarcode').keypress(function(e) {
+                    if (performance.now() - lastInput > 500) {
+                        $('.searchbarcode').val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 500);
+                    }
+                });
+            }).on('click', '.searchbarcode', function() {
+                $(this).select();
+            });
+            $(document).on('click', '.printed', function() {
+                var id = $(this).closest('tr').find('#loop-delete').val();
+                var berat_netto = $(this).closest('tr').find('.berat-netto').val();
+                var berat_kusam = $(this).closest('tr').find('.berat-kusam').val();
+                var berat_tidak_kusam = $(this).closest('tr').find('.berat-tidak-kusam').val();
+                var url_printed = '{{ route('simpan-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label, ':tid']) }}';
+                url_printed = url_printed.replace(':tid', id);
+                var url_printing = '{{ route('print-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label, ':tid']) }}';
+                url_printing = url_printing.replace(':tid', id);
+                $.ajax({
+                    url: url_printed,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_netto: berat_netto,
+                        berat_kusam: berat_kusam,
+                        berat_tidak_kusam: berat_tidak_kusam
+                    },
+                    dataType: 'json',
+                    async: false,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if(data.code == 1) {
+                            centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                            $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                            if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                                $('.save-all-row').attr('disabled', 'disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                            } else {
+                                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                            }
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $(document).on('click', '.reset-selected-row', function() {
+                var id = $(this).closest('tr').find('#loop-delete').val();
+                var url_delete = "{{ route('hapus-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label, ':tid']) }}";
+                url_delete = url_delete.replace(':tid', id);
+                $.ajax({
+                    url: url_delete,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        no_bagian: id
+                    },
+                    dataType: 'json',
+                    async: false,
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPreCracking();
+                            reloadNetWeightPreCracking();
+                            reloadGrossWeightPreCracking();
+                            reloadDotsNotifications();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                });
+            });
             $(document).on('click','.save-all-row', function() {
-                var url_save_all = '{{ route('mesin-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}';
+                var url_save_all = '{{ route('simpan-all-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}';
                 window.location.href = url_save_all;
             });
+            $(document).on('click','.card-title', function() {
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountPreCracking();
+                reloadNetWeightPreCracking();
+                reloadGrossWeightPreCracking();
+                reloadDotsNotifications();
+            });
+
         });
     </script>
 @endsection

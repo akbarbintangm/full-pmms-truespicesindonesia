@@ -437,8 +437,8 @@ class LabelDetailController extends Controller
             ->delete();
             DB::table('histories')
             ->insert([
-                'name_history'=>'Update Detail Label',
-                'content_history'=>'Update Detail Label - '.$id,
+                'name_history'=>'Delete Detail Label',
+                'content_history'=>'Delete Detail Label - '.$id,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
                 'created_by'=>Auth::user()->id,

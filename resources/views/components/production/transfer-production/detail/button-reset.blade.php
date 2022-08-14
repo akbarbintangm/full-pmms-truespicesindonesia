@@ -1,5 +1,5 @@
 @if ($status == 1)
-    <a class="btn-block btn btn-xl btn-danger btn-disabled" disabled="disabled">
+    <a class="btn-block btn btn-xl btn-danger disabled btn-disabled" disabled="disabled">
         <em class="icon ni ni-undo"></em>
     </a>
 @else

@@ -233,7 +233,6 @@ class ProductionDetailController extends Controller
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->pluck('label_details.berat_netto')
                             ->first();
-            $output = '';
             $check_data = DB::table('productions')
                             ->join('users as users1','users1.id','productions.created_by')
                             ->join('labels','labels.id','productions.id_label')
@@ -360,6 +359,11 @@ class ProductionDetailController extends Controller
         }
     }
 
+    public function save_all(Request $request, $id, $sid)
+    {
+        return redirect()->route('pre-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
+    }
+
     public function destroy(Request $request, $id, $sid, $tid)
     {
         if($request->ajax()) {
@@ -425,10 +429,5 @@ class ProductionDetailController extends Controller
                 return json_encode(['code'=>0,'message'=>'Hapus gagal']);
             }
         }
-    }
-
-    public function save_all(Request $request, $id, $sid)
-    {
-        return redirect()->route('pre-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
     }
 }

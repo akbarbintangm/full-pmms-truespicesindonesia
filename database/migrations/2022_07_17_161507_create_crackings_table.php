@@ -16,9 +16,7 @@ return new class extends Migration
         Schema::create('crackings', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('id_production');
-            $table->bigInteger('id_detail_production');
             $table->bigInteger('id_label');
-            $table->bigInteger('id_pre_cracking');
             $table->bigInteger('no_bagian');
             $table->float('berat_kusam_cracking', 10, 2);
             $table->float('berat_tidak_kusam_cracking', 10, 2);

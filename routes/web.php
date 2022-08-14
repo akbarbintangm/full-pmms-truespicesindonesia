@@ -186,17 +186,17 @@ Route::middleware(['auth'])->group(function () {
     /* Pre Cracking */
     Route::controller(PreCrackingController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking', 'index')->name('pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/all', 'get_all_pre_cracking')->name('all-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/count', 'get_count_pre_cracking')->name('count-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/net_weight', 'get_net_weight_pre_cracking')->name('net-weight-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/gross_weight', 'get_gross_weight_pre_cracking')->name('gross-weight-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/all', 'get_all')->name('all-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/count', 'get_count')->name('count-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/net_weight', 'get_net_weight')->name('net-weight-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/search', 'search')->name('cari-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save/{tid}', 'create')->name('simpan-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save', 'save_all')->name('save-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save/{tid}', 'save')->name('simpan-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/save', 'save_all')->name('simpan-all-pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print/{tid}', 'print')->name('print-pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print-all/{data}', 'print_all')->name('print-all-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/hapus/{tid}', 'destroy')->name('hapus-pre-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/hapus/', 'destroy_all')->name('destroy-all-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/{tid}', 'destroy')->name('hapus-pre-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/', 'destroy_all')->name('hapus-all-pre-cracking');
     });
     /* Cracking */
     Route::controller(CrackingController::class)->group(function () {
