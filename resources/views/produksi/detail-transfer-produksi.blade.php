@@ -294,6 +294,7 @@ has-sub active current-page
                                                                 <th>Berat Netto Bahan Baku (Kg)</th>
                                                                 <th>Berat Bersih (Kg)</th>
                                                                 <th>Susut (Kg)</th>
+                                                                <th>Status</th>
                                                                 <th>Simpan</th>
                                                                 <th>Reset</th>
                                                             </tr>
@@ -450,6 +451,9 @@ has-sub active current-page
     $(document).ready(function() {
         $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
         var token = '{{ Session::token() }}';
+        var keyEvent = $.Event("keydown");
+        keyEvent.which = 13;
+        keyEvent.keyCode = 13;
         var table = $('.table').DataTable({
             autoWidth: true,
             processing: true,
@@ -464,6 +468,7 @@ has-sub active current-page
             {data: 'berat_netto', name: 'production_details.berat_netto_tf', orderable:true, searchable:true},
             {data: 'berat_bersih', name: 'production_details.berat_bersih', orderable:true, searchable:true},
             {data: 'susut', name: 'production_details.susut', orderable:true, searchable:true},
+            {data: 'status', name: 'production_details.status', orderable:true, searchable:true},
             // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
             {data: 'save', name: 'save', orderable:false, searchable:false},
             {data: 'reset', name: 'reset', orderable:false, searchable:false}
@@ -693,6 +698,13 @@ has-sub active current-page
                     });
                 }
             });
+            $('#berat-bruto-' + id).attr('readonly', 'readonly');
+            $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+            if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+            } else {
+                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+            }
         });
         $(document).on('click', '.reset-selected-row', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();

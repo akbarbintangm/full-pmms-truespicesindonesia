@@ -163,6 +163,11 @@ class ProductionDetailController extends Controller
                         $dataDetailTransferProductions['susut'] = $row->susut;
                         return view('components.production.transfer-production.detail.susut', $dataDetailTransferProductions);
                     })
+                    ->addColumn('status', function($row){
+                        $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
+                        $dataDetailTransferProductions['status'] = $row->status;
+                        return view('components.production.transfer-production.detail.status', $dataDetailTransferProductions);
+                    })
                     ->addColumn('save', function($row){
                         $dataDetailTransferProductions['no_bagian'] = $row->no_bagian;
                         $dataDetailTransferProductions['berat_bruto_tf'] = $row->berat_bruto_tf;
@@ -186,7 +191,7 @@ class ProductionDetailController extends Controller
                         $dataDetailTransferProductions['id'] = $row->id;
                         return view('components.production.transfer-production.detail.button-action', $dataDetailTransferProductions);
                     }) */
-                    ->rawColumns(['no_bagian','label_barcode','berat_bruto','berat_sak','berat_netto','berat_bersih','susut','save','reset'/* ,'keterangan','action' */])
+                    ->rawColumns(['no_bagian','label_barcode','berat_bruto','berat_sak','berat_netto','berat_bersih','susut','status','save','reset'/* ,'keterangan','action' */])
                     ->escapeColumns([])
                     ->make();
         }
@@ -204,6 +209,7 @@ class ProductionDetailController extends Controller
                                 'label_details.label_detail_barcode'
                             )
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('label_details.status',0)
                             ->where('productions.id',$id)
                             ->pluck('labels.id')
                             ->first();
@@ -216,21 +222,25 @@ class ProductionDetailController extends Controller
                                 'label_details.no_bagian',
                             )
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('label_details.status',0)
                             ->where('productions.id',$id)
                             ->pluck('label_details.no_bagian')
                             ->first();
             $get_id_detail = DB::table('production_details')
                             ->where('production_details.no_bagian',$get_no_bagian)
+                            ->where('production_details.status',0)
                             ->pluck('production_details.no_bagian')
                             ->first();
             $get_berat_sak = DB::table('label_details')
                             ->select('label_details.*')
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('label_details.status',0)
                             ->pluck('label_details.berat_sak')
                             ->first();
             $get_berat_netto = DB::table('label_details')
                             ->select('label_details.*')
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('label_details.status',0)
                             ->pluck('label_details.berat_netto')
                             ->first();
             $check_data = DB::table('productions')
@@ -243,6 +253,7 @@ class ProductionDetailController extends Controller
                                 'users1.name as created_by'
                             )
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+                            ->where('label_details.status',0)
                             ->where('productions.id',$id)
                             ->get()
                             ->toArray();
@@ -308,21 +319,6 @@ class ProductionDetailController extends Controller
                                     ->where('no_bagian',$tid)
                                     ->first();
             if(!$production_details_data) {
-                /* $production_details_save = DB::table('production_details')
-                ->insert([
-                    'id_production'=>$id,
-                    'id_label'=>$sid,
-                    'no_bagian'=>$tid,
-                    'berat_bruto_tf'=>$request['berat_bruto'],
-                    'berat_sak_tf'=>$request['berat_sak'],
-                    'berat_netto_tf'=>$request['berat_netto'],
-                    'berat_bersih'=>$request['berat_bersih'],
-                    'susut'=>$request['susut'],
-                    'created_by'=>Auth::user()->id,
-                    'created_at'=>Carbon::now(),
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ]); */
                 return json_encode(['code'=>0,'message'=>'Tambah gagal']);
             }
             else {

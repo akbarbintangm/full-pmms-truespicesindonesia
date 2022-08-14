@@ -138,6 +138,11 @@ class PreCrackingController extends Controller
                         $dataPreCracking['berat_tidak_kusam'] = $row->berat_tidak_kusam;
                         return view('components.production.pre-cracking.berat-tidak-kusam', $dataPreCracking);
                     })
+                    ->addColumn('status', function($row){
+                        $dataPreCracking['no_bagian'] = $row->no_bagian;
+                        $dataPreCracking['status'] = $row->status;
+                        return view('components.production.pre-cracking.status', $dataPreCracking);
+                    })
                     ->addColumn('save', function($row){
                         $dataPreCracking['no_bagian'] = $row->no_bagian;
                         $dataPreCracking['berat_netto_pre_crack'] = $row->berat_netto_pre_crack;
@@ -217,8 +222,7 @@ class PreCrackingController extends Controller
 
     public function search(Request $request, $id, $sid)
     {
-        if($request->ajax()) {
-            //$request['searchbarcode'] = 'XCLSKDK13';
+        /* if($request->ajax()) { */
             $get_id_label = DB::table('production_details')
                             ->join('labels','labels.id','production_details.id_label')
                             ->join('label_details','label_details.id_label','labels.id')
@@ -230,7 +234,7 @@ class PreCrackingController extends Controller
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->where('production_details.id_production',$id)
                             ->where('production_details.id_label',$sid)
-                            ->where('production_details.status',1)
+                            ->where('production_details.status',0)
                             ->pluck('labels.id')
                             ->first();
             $get_no_bagian = DB::table('production_details')
@@ -244,11 +248,12 @@ class PreCrackingController extends Controller
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->where('production_details.id_production',$id)
                             ->where('production_details.id_label',$sid)
-                            ->where('production_details.status',1)
+                            ->where('production_details.status',0)
                             ->pluck('label_details.no_bagian')
                             ->first();
             $get_id_detail = DB::table('pre_crackings')
                             ->where('pre_crackings.no_bagian',$get_no_bagian)
+                            ->where('pre_crackings.status',0)
                             ->pluck('pre_crackings.no_bagian')
                             ->first();
             $get_berat_netto = DB::table('label_details')
@@ -269,7 +274,7 @@ class PreCrackingController extends Controller
                             )
                             ->where('production_details.id_production',$id)
                             ->where('production_details.id_label',$sid)
-                            ->where('production_details.status',1)
+                            ->where('production_details.status',0)
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->get()
                             ->toArray();
@@ -322,7 +327,7 @@ class PreCrackingController extends Controller
                     return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                 }
             }
-        }
+        /* } */
     }
 
     /**
@@ -348,60 +353,98 @@ class PreCrackingController extends Controller
 
     public function save(PreCracking $preCracking, Request $request, $id, $sid, $tid)
     {
-        if($request->ajax()) {
+        /* if($request->ajax()) { */
+            $get_label = DB::table('label_details')
+                            ->select('label_details.*')
+                            ->where('label_details.id_label',$sid)
+                            ->where('label_details.status',1)
+                            ->pluck('label_details.label_detail')
+                            ->first();
+            $get_label_barcode = DB::table('label_details')
+                            ->select('label_details.*')
+                            ->where('label_details.id_label',$sid)
+                            ->where('label_details.no_bagian',$tid)
+                            ->where('label_details.status',1)
+                            ->pluck('label_details.label_detail_barcode')
+                            ->first();
             $pre_crackings_data = DB::table('pre_crackings')
                                     ->where('id_production',$id)
                                     ->where('id_label',$sid)
                                     ->where('no_bagian',$tid)
                                     ->first();
             if(!$pre_crackings_data) {
-                /* $pre_crackings_save = DB::table('pre_crackings')
-                ->insert([
-                    'id_production'=>$id,
-                    'id_label'=>$sid,
-                    'no_bagian'=>$tid,
-                    'berat_bruto_tf'=>$request['berat_bruto'],
-                    'berat_sak_tf'=>$request['berat_sak'],
-                    'berat_netto_tf'=>$request['berat_netto'],
-                    'berat_bersih'=>$request['berat_bersih'],
-                    'susut'=>$request['susut'],
-                    'created_by'=>Auth::user()->id,
-                    'created_at'=>Carbon::now(),
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ]); */
                 return json_encode(['code'=>0,'message'=>'Tambah gagal']);
             }
             else {
-                $pre_crackings_update = DB::table('pre_crackings')
-                ->where('id_production',$id)
-                ->where('id_label',$sid)
-                ->where('no_bagian',$tid)
-                ->update(array(
-                    'berat_netto_pre_crack'=>$request['berat_netto'],
-                    'berat_kusam'=>$request['berat_kusam'],
-                    'berat_tidak_kusam'=>$request['berat_tidak_kusam'],
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
-                DB::table('histories')
-                    ->insert([
-                        'name_history'=>'Save Pre Cracking',
-                        'content_history'=>'Simpan Pre Cracking - '.$sid.' - '.$tid,
-                        'alert_history'=>'success',
-                        'action_history'=>'check',
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
+                if($request['berat_kusam'] != 0) {
+                    $label_new = $get_label.'/1';
+                    $label_barcode_new = $get_label_barcode.'1';
+                    $pre_crackings_update = DB::table('pre_crackings')
+                    ->where('id_production',$id)
+                    ->where('id_label',$sid)
+                    ->where('no_bagian',$tid)
+                    ->update(array(
+                        'berat_netto_pre_crack'=>$request['berat_netto'],
+                        'berat_kusam'=>$request['berat_kusam'],
+                        /* 'berat_tidak_kusam'=>$request['berat_tidak_kusam'], */
+                        'label_pre_crack'=>$label_new,
+                        'label_pre_crack_barcode'=>$label_barcode_new,
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
-                    ]);
-                if ($pre_crackings_update) {
-                    return json_encode(['code'=>1,'message'=>'Simpan Pre Cracking Berhasil: ']);
+                    ));
+                    DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Save Pre Cracking',
+                            'content_history'=>'Simpan Pre Cracking - '.$sid.' - '.$tid,
+                            'alert_history'=>'success',
+                            'action_history'=>'check',
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    if ($pre_crackings_update) {
+                        return json_encode(['code'=>1,'message'=>'Simpan Pre Cracking Berhasil: ']);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                    }
+                } else if($request['berat_tidak_kusam'] != 0) {
+                    $label_new = $get_label.'/0';
+                    $label_barcode_new = $get_label_barcode.'0';
+                    $pre_crackings_update = DB::table('pre_crackings')
+                    ->where('id_production',$id)
+                    ->where('id_label',$sid)
+                    ->where('no_bagian',$tid)
+                    ->update(array(
+                        'berat_netto_pre_crack'=>$request['berat_netto'],
+                        /* 'berat_kusam'=>$request['berat_kusam'], */
+                        'berat_tidak_kusam'=>$request['berat_tidak_kusam'],
+                        'label_pre_crack'=>$label_new,
+                        'label_pre_crack_barcode'=>$label_barcode_new,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+                    DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Save Pre Cracking',
+                            'content_history'=>'Simpan Pre Cracking - '.$sid.' - '.$tid,
+                            'alert_history'=>'success',
+                            'action_history'=>'check',
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    if ($pre_crackings_update) {
+                        return json_encode(['code'=>1,'message'=>'Simpan Pre Cracking Berhasil: ']);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                    }
                 } else {
-                    return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                    return json_encode(['code'=>0,'message'=>'Harus isi salah satu data Kusam atau Tidak Kusam']);
                 }
             }
-        }
+        /* } */
     }
 
     public function save_all(PreCracking $preCracking, Request $request, $id, $sid)
@@ -460,12 +503,12 @@ class PreCrackingController extends Controller
             ->where('label_details.id_label', $id)
             ->where('label_details.no_bagian', $tid)
             ->first(); */
-        $printPreCracking = DB::table('label_details')
-            ->join('labels', 'labels.id', 'label_details.id_label')
+        $printPreCracking = DB::table('pre_crackings')
+            ->join('labels', 'labels.id', 'pre_crackings.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('label_details.*','raw_materials.nama_bahan_baku')
-            ->where('label_details.id_label', $sid)
-            ->where('label_details.no_bagian', $tid)
+            ->select('pre_crackings.*','raw_materials.nama_bahan_baku')
+            ->where('pre_crackings.id_label', $sid)
+            ->where('pre_crackings.no_bagian', $tid)
             ->first();
         DB::table('histories')
             ->insert([
@@ -487,12 +530,12 @@ class PreCrackingController extends Controller
     {
         $newData = str_replace('-',',',$data);
         $arrayData = explode(',',$newData);
-        $printAllPreCracking = DB::table('label_details')
-            ->join('labels', 'labels.id', 'label_details.id_label')
+        $printAllPreCracking = DB::table('pre_crackings')
+            ->join('labels', 'labels.id', 'pre_crackings.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('label_details.*','raw_materials.nama_bahan_baku')
-            ->where('label_details.id_label', $sid)
-            ->whereIn('label_details.no_bagian', $arrayData)
+            ->select('pre_crackings.*','raw_materials.nama_bahan_baku')
+            ->where('pre_crackings.id_label', $sid)
+            ->whereIn('pre_crackings.no_bagian', $arrayData)
             ->get();
         DB::table('histories')
             ->insert([
@@ -524,6 +567,13 @@ class PreCrackingController extends Controller
             ->where('pre_crackings.id_label', $sid)
             ->where('pre_crackings.no_bagian', $tid)
             ->delete();
+            $nonactive_pre_cracking = DB::table('production_details')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->where('production_details.no_bagian', $tid)
+            ->update(array(
+                'status'=>0,
+            ));
             DB::table('histories')
             ->insert([
                 'name_history'=>'Delete Pre Cracking',
@@ -550,6 +600,12 @@ class PreCrackingController extends Controller
             ->where('pre_crackings.id_production', $id)
             ->where('pre_crackings.id_label', $sid)
             ->delete();
+            $nonactive_all_pre_cracking = DB::table('production_details')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->update(array(
+                'status'=>0,
+            ));
             DB::table('histories')
             ->insert([
                 'name_history'=>'Delete Pre Cracking',

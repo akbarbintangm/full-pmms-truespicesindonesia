@@ -38,12 +38,12 @@ class LabelController extends Controller
                         'suppliers.kode_supplier',
                         'users1.name as created_by')
                     ->get();
-        $listRawMaterial = DB::table('raw_materials')->get();
-        $listSupplier = DB::table('suppliers')->get();
-        $listRawMaterials = DB::table('raw_materials')->get();
-        $listSuppliers = DB::table('suppliers')->get();
-        $listRawMaterials2 = DB::table('raw_materials')->get();
-        $listSuppliers2 = DB::table('suppliers')->get();
+        $listRawMaterial = DB::table('raw_materials')->where('status','Aktif')->get();
+        $listSupplier = DB::table('suppliers')->where('status','Aktif')->get();
+        $listRawMaterials = DB::table('raw_materials')->where('status','Aktif')->get();
+        $listSuppliers = DB::table('suppliers')->where('status','Aktif')->get();
+        $listRawMaterials2 = DB::table('raw_materials')->where('status','Aktif')->get();
+        $listSuppliers2 = DB::table('suppliers')->where('status','Aktif')->get();
         return view('label/label-print', compact(
             'firstName',
             'lastName',

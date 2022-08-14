@@ -15,6 +15,13 @@ return new class extends Migration
     {
         Schema::create('share_lines', function (Blueprint $table) {
             $table->bigIncrements('id');
+            $table->bigInteger('id_production');
+            $table->bigInteger('id_label');
+            $table->string('line');
+            $table->bigInteger('id_leader');
+            $table->bigInteger('id_user_line');
+            $table->bigInteger('id_supervisor');
+            $table->bigInteger('shift');
             $table->string('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

@@ -131,7 +131,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print', 'index')->name('label-print');
         Route::get('/label-print/all', 'get_all_label_print')->name('all-label-print');
         Route::get('/label-print/count', 'get_count_label_print')->name('count-label-print');
-        Route::get('/label-print/{id}/sack/get', 'get_sack_weight')->name('get-sak-label-print');
         Route::get('/label-print/sack/add', 'add_sack_weight')->name('tambah-sak-label-print');
         Route::get('/label-print/add', 'create')->name('tambah-label-print');
         Route::get('/label-print/{id}/update', 'update')->name('update-label-print');
@@ -142,9 +141,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print/{id}/detail', 'index')->name('detail-label-print');
         Route::get('/label-print/{id}/detail/sack/get/count', 'get_count_sack_label')->name('get-count-label-print');
         Route::get('/label-print/{id}/detail/sack/get/weights', 'get_total_sack_weight')->name('get-weights-label-print');
+        Route::get('/label-print/{id}/detail/sack/get', 'get_sack_weight')->name('get-sak-label-print');
         Route::get('/label-print/{id}/detail/all', 'get_all_detail_label')->name('get-detail-label-print');
         Route::get('/label-print/{id}/detail/add', 'add_detail')->name('add-detail-label-print');
-        Route::post('/label-print/{id}/detail/save', 'save_detail')->name('save-detail-label-print');
+        Route::get('/label-print/{id}/detail/save', 'save_detail')->name('save-detail-label-print');
         Route::get('/label-print/{id}/detail/print/{sid}', 'save_print_label')->name('save-print-label');
         Route::get('/label-print/{id}/detail/print-label/{sid}', 'print_label')->name('print-label');
         Route::get('/label-print/{id}/detail/print-semua-label/{data}', 'print_all_label')->name('print-semua-label');
@@ -201,15 +201,15 @@ Route::middleware(['auth'])->group(function () {
     /* Cracking */
     Route::controller(CrackingController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking', 'index')->name('mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all', 'get_all_pre_cracking')->name('all-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/count', 'get_count_pre_cracking')->name('count-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/net_weight', 'get_net_weight_pre_cracking')->name('net-weight-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/gross_weight', 'get_gross_weight_pre_cracking')->name('gross-weight-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all', 'get_all')->name('all-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/count', 'get_count')->name('count-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/net_weight', 'get_net_weight')->name('net-weight-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/search', 'search')->name('cari-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save/{tid}', 'create')->name('simpan-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save', 'save_all')->name('save-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/hapus/{tid}', 'destroy')->name('hapus-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/hapus/', 'destroy_all')->name('destroy-all-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/destroy/{tid}', 'destroy')->name('hapus-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/destroy/', 'destroy_all')->name('destroy-all-mesin-cracking');
     });
     /* Share Line */
     Route::controller(ShareLineController::class)->group(function () {

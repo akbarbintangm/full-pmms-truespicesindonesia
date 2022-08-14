@@ -289,6 +289,7 @@
                                                                 <th>Berat Netto (Kg)</th>
                                                                 <th>Berat Kusam (Kg)</th>
                                                                 <th>Berat Tidak Kusam (Kg)</th>
+                                                                <th>Status</th>
                                                                 <th>Print</th>
                                                                 <th>Aksi</th>
                                                             </tr>
@@ -408,6 +409,7 @@
                 {data: 'berat_netto_pre_crack', name: 'pre_crackings.berat_netto_pre_crack', orderable:true, searchable:true},
                 {data: 'berat_kusam', name: 'pre_crackings.berat_kusam', orderable:true, searchable:true},
                 {data: 'berat_tidak_kusam', name: 'pre_crackings.berat_tidak_kusam', orderable:true, searchable:true},
+                {data: 'status', name: 'pre_crackings.status', orderable:true, searchable:true},
                 // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                 {data: 'save', name: 'save', orderable:false, searchable:false},
                 {data: 'reset', name: 'reset', orderable:false, searchable:false}
@@ -462,10 +464,10 @@
                     } else {
                         $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } */
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 $('#berat-tidak-kusam-' + idx).on('click', function() {
-                    $(this).select();
-                    $(this).val('');
+                    $(this).select().val('');
                 }).on('change', function() {
                     /* $('#berat-bersih-' + idx).val(total_bersih);
                     $('#berat-susut-' + idx).val(total_susut); */
@@ -491,11 +493,12 @@
                     });
                     /* $('#berat-bersih-' + idx).val(total_bersih);
                     $('#berat-susut-' + idx).val(total_susut); */
-                    if (($('#berat-kusam-' + idx).val() == 0) || ($('#berat-tidak-kusam-' + idx).val() == 0)) {
+                    /* if (($('#berat-kusam-' + idx).val() == 0) && ($('#berat-tidak-kusam-' + idx).val() == 0)) {
                         $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
                         $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    }
+                    } */
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
             $(document).on('input', '.searchbarcode', function() {
@@ -632,12 +635,6 @@
                             });
                         } else if(data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
-                            $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                            if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                                $('.save-all-row').attr('disabled', 'disabled').attr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-                            } else {
-                                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
-                            }
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountPreCracking();
                             reloadNetWeightPreCracking();
@@ -664,6 +661,15 @@
                         });
                     }
                 });
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                /* $('#berat-kusam-' + id).attr('readonly', 'readonly');
+                $('#berat-tidak-kusam-' + id).attr('readonly', 'readonly'); */
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                } else {
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                }
             });
             $(document).on('click', '.reset-selected-row', function() {
                 var id = $(this).closest('tr').find('#loop-delete').val();

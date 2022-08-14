@@ -24,8 +24,8 @@
         <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
             <h4 class="text-center pt-2">{{ $printPreCracking->nama_bahan_baku }}</h4>
             <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
-            <p class="h6"><b>Lot Number :</b> {{ $printPreCracking->label_detail }}</p>
-            <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printPreCracking->label_detail_barcode, 'C128', 1.5, 70) !!}</div>
+            <p class="h6"><b>Lot Number :</b> {{ $printPreCracking->label_pre_crack }}</p>
+            <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printPreCracking->label_pre_crack_barcode, 'C128', 1.5, 70) !!}</div>
         </div>
     </div>
     <script>

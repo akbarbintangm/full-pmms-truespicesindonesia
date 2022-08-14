@@ -975,7 +975,7 @@
             });
             /* Save All */
             $(document).on('click', '.save-all-row', function() {
-                location.href = '{{ route('transfer-produksi') }}';
+                location.href = '{{ route('save-detail-label-print', ['id' => $dataLabel->id]) }}';
             });
             /* Print All (Selected) */
             $(document).on('click', '.print-all-row', function() {
