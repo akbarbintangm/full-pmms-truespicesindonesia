@@ -123,7 +123,6 @@
                                                                 data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
-
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
@@ -186,13 +185,12 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount total-production">{{ $countTotalProduction }}</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>{{-- .card-inner --}}
                                             </div>{{-- .nk-ecwg --}}
@@ -201,8 +199,8 @@
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
-                                            <div class="card-inner">
-                                                <table class="datatable-init table">
+                                            <div class="card-inner table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
                                                             <th>Label</th>
@@ -211,36 +209,17 @@
                                                             <th>Shift</th>
                                                             <th>Supervisor</th>
                                                             <th>Keterangan</th>
-                                                            <th>Aksi</th>
+                                                            <th>Sortir</th>
+                                                            {{-- <th>Aksi</th> --}}
                                                         </tr>
                                                     </thead>
-                                                    <tbody>
-                                                        <tr>
-                                                            <td>X.CL.FRD.001</td>
-                                                            <td><button class="btn btn-outline-secondary">A</button></td>
-                                                            <td>Brandon</td>
-                                                            <td><span
-                                                                    class="badge badge-md bg-info text-white border-white round-lg">Shift
-                                                                    1</span></td>
-                                                            <td>Karjo</td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td><a href="#" class="btn btn-primary"><em
-                                                                        class="icon ni ni-filter-fill mr-2"></em> Sortir</a>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
+                                                    <tbody></tbody>
                                                 </table>
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
                                         <!-- nk-block -->
                                     </div>
-
                                 </div>{{-- .row --}}
                             </div>{{-- .nk-block --}}
                         </div>
@@ -250,7 +229,6 @@
             {{-- content @e --}}
             {{-- footer @s --}}
             @include('layouts.footer')
-
             {{-- footer @e --}}
         </div>
         {{-- wrap @s --}}
@@ -262,20 +240,16 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Buat Form</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button href="#" class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
                         <div class="form-group">
                             <label class="form-label" for="email-address">Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on" id="search_label">
-                                    <option value="default_option" disabled>- Cari Label -</option>
-                                    <option value="weight-1">X.CL.FRD.001</option>
-                                    <option value="weight-2">X.NMSAT.FRD.001</option>
-                                    <option value="weight-3">X.NMSHL.STV.001</option>
+                                <select class="label-select {{-- form-select --}} form-control form-control-lg" {{-- data-search="on" --}}>
+                                    <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
                             </div>
                             <div class="card card-bordered mt-2 weight-1 card-weight">
@@ -290,7 +264,6 @@
                                                     data-bs-toggle="dropdown"><em
                                                         class="d-none d-sm-inline icon ni ni-calender-date"></em>
                                                     <span class="d-none d-md-inline">{{ date('d F Y') }}</span> </a>
-
                                             </div>
                                         </div>
                                     </div>
@@ -306,14 +279,11 @@
                                                 <div class="title">Total Berat Kusam</div>
                                                 <div class="amount">14.5 Kg</div>
                                             </div>
-
                                         </div><!-- .device-status-group -->
                                     </div><!-- .device-status -->
                                 </div>
                             </div><!-- .card -->
-
                         </div>
-
                         <div class="form-group mt-3">
                             <label class="form-label" for="fv-phone">Line</label>
                             <div class="form-control-wrap">
@@ -368,12 +338,9 @@
                                 <div class="form-group">
                                     <label class="form-label" for="email-address">Leader</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on"
-                                            tabindex="-1" aria-hidden="true">
+                                        <select class="{{-- form-select --}} leader-select form-control form-control-lg" {{-- data-search="on"
+                                            tabindex="-1" aria-hidden="true" --}}>
                                             <option value="default_option" disabled>- Pilih Team Lead -</option>
-                                            <option value="x">Enrico</option>
-                                            <option value="y">Alfin</option>
-                                            <option value="z">Elfath</option>
                                         </select>
                                     </div>
                                 </div>
@@ -382,17 +349,13 @@
                                 <div class="form-group">
                                     <label class="form-label" for="default-07">Anggota Line</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-select form-control form-control-lg" data-search="on"
+                                        <select class="{{-- form-select --}} user-select form-control form-control-lg" {{-- data-search="on" --}}
                                             data-placeholder="Pilih Anggota" multiple="">
                                             <option value="option_select0" disabled>- Pilih Anggota -</option>
-                                            <option value="option_select1">Brandon</option>
-                                            <option value="option_select2">Charlie</option>
-                                            <option value="option_select2">Sugestian</option>
                                         </select>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                         <div class="form-group mt-3">
                             <label class="form-label" for="fv-phone">Jam Kerja</label>
@@ -415,22 +378,17 @@
                                 </ul>
                             </div>
                         </div>
-
                         <div class="form-group">
                             <label class="form-label" for="email-address">Supervisor</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control form-control-lg" data-search="on">
+                                <select class="{{-- form-select --}} supervisor-select form-control form-control-lg" {{-- data-search="on" --}}>
                                     <option value="default_option" disabled>- Pilih Supervisor -</option>
-                                    <option value="x">Reky</option>
-                                    <option value="x">Elmasalafi</option>
-                                    <option value="x">Maulana</option>
                                 </select>
                             </div>
                         </div>
                         <div class="form-group text-right">
                             <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
                         </div>
-                    </form>
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
@@ -446,18 +404,151 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
+    <script>
+        /* Count */
+        function reloadCountShareLine(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-production').html();
+                },
+                success:function(data) {
+                    $('.total-production').html(data.count);
                 }
             });
-        });
-
+            return data;
+        }
+        /* Get Sack Lists */
+        function getLabel(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('label-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.label-select').html('<option value="default_option" disabled selected>- Loading -</option>');
+                },
+                success:function(data) {
+                    $('.label-select').html(data.label_lists);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
+                }
+            });
+            return data;
+        }
+        /* Get Leader Lists */
+        function getLeader(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('leader-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.leader-select').html('<option value="default_option" disabled selected>- Loading -</option>');
+                },
+                success:function(data) {
+                    $('.leader-select').html(data.leader_lists);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
+                }
+            });
+            return data;
+        }
+        /* Get User Lists */
+        function getUser(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('user-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.user-select').html('<option value="default_option" disabled selected>- Loading -</option>');
+                },
+                success:function(data) {
+                    $('.user-select').html(data.user_lists);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
+                }
+            });
+            return data;
+        }
+        /* Get Supervisor Lists */
+        function getSupervisor(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('supervisor-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.supervisor-select').html('<option value="default_option" disabled selected>- Loading -</option>');
+                },
+                success:function(data) {
+                    $('.supervisor-select').html(data.supervisor_lists);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
+                }
+            });
+            return data;
+        }
         $(document).ready(function() {
-
-            $("#search_label").change(function() {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            /* $("#search_label").change(function() {
                 $(this).find("option:selected").each(function() {
                     if ($(this).attr("value") == "weight-1") {
                         $(".card-weight").not(".weight-2").hide();
@@ -469,7 +560,12 @@
                         $(".card-weight").hide();
                     }
                 });
-            }).change();
+            }).change(); */
+            /* Sack Select Reload */
+            /* $('.label-select').on('click', function() { getLabel(); });
+            $('.leader-select').on('click', function() { getLeader(); });
+            $('.user-select').on('click', function() { getUser(); });
+            $('.supervisor-select').on('click', function() { getSupervisor(); }); */
         });
     </script>
 @endsection

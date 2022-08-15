@@ -289,12 +289,13 @@
                                                                 <th>Berat Netto (Kg)</th>
                                                                 <th>Berat Kusam (Kg)</th>
                                                                 <th>Berat Tidak Kusam (Kg)</th>
+                                                                <th>Susut (Kg)</th>
                                                                 <th>Status</th>
                                                                 <th>Print</th>
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody></tbody>
+                                                        <tbody class="table-body"></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -409,6 +410,7 @@
                 {data: 'berat_netto_pre_crack', name: 'pre_crackings.berat_netto_pre_crack', orderable:true, searchable:true},
                 {data: 'berat_kusam', name: 'pre_crackings.berat_kusam', orderable:true, searchable:true},
                 {data: 'berat_tidak_kusam', name: 'pre_crackings.berat_tidak_kusam', orderable:true, searchable:true},
+                {data: 'susut_pre_crack', name: 'pre_crackings.susut_pre_crack', orderable:true, searchable:true},
                 {data: 'status', name: 'pre_crackings.status', orderable:true, searchable:true},
                 // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                 {data: 'save', name: 'save', orderable:false, searchable:false},
@@ -425,18 +427,14 @@
                 var berat_netto = parseFloat($('#berat-netto-' + idx).val()) || 0;
                 var berat_kusam = parseFloat($('#berat-kusam-' + idx).val()) || 0;
                 var berat_tidak_kusam = parseFloat($('#berat-tidak-kusam-' + idx).val()) || 0;
-                /* var berat_bersih = parseFloat($('#berat-bersih-' + idx).val()) || 0;
-                var berat_susut = parseFloat($('#berat-susut-' + idx).val()) || 0; */
-                /* var total_bersih = berat_bruto - berat_sak;
-                var total_susut = berat_netto - total_bersih; */
-                /* $('#berat-bersih-' + idx).val(total_bersih);
-                $('#berat-susut-' + idx).val(total_susut); */
+                var susut = parseFloat($('#berat-susut-' + idx).val()) || 0;
+                var total_susut = berat_netto - berat_kusam - berat_tidak_kusam;
+                $('#berat-susut-' + idx).val(total_susut);
                 $('#berat-kusam-' + idx).on('click', function() {
                     $(this).select();
                     $(this).val('');
                 }).on('change', function() {
-                    /* $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut); */
+                    $('#berat-susut-' + idx).val(total_susut);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#berat-kusam-' + idx)[0].onpaste = e => e.preventDefault();
@@ -457,8 +455,6 @@
                             timeout = setTimeout(checkValidity, 50);
                         }
                     });
-                    /* $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut); */
                     /* if (($('#berat-kusam-' + idx).val() == 0) || ($('#berat-tidak-kusam-' + idx).val() == 0)) {
                         $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
@@ -469,8 +465,8 @@
                 $('#berat-tidak-kusam-' + idx).on('click', function() {
                     $(this).select().val('');
                 }).on('change', function() {
-                    /* $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut); */
+                    /* $('#berat-bersih-' + idx).val(total_bersih); */
+                    $('#berat-susut-' + idx).val(total_susut);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#berat-tidak-kusam-' + idx)[0].onpaste = e => e.preventDefault();
@@ -491,8 +487,7 @@
                             timeout = setTimeout(checkValidity, 50);
                         }
                     });
-                    /* $('#berat-bersih-' + idx).val(total_bersih);
-                    $('#berat-susut-' + idx).val(total_susut); */
+                    $('#berat-susut-' + idx).val(total_susut);
                     /* if (($('#berat-kusam-' + idx).val() == 0) && ($('#berat-tidak-kusam-' + idx).val() == 0)) {
                         $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
@@ -502,28 +497,69 @@
                 });
             });
             $(document).on('input', '.searchbarcode', function() {
-            $('.searchbarcode').focus();
+                $('.searchbarcode').focus();
+                var delay = 500;
                 var barcode = $('.searchbarcode').val();
                 var url_search_barcode = '{{ route('cari-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}';
-                $.ajax({
-                    url: url_search_barcode,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'searchbarcode': barcode
-                    },
-                    async: false,
-                    dataType: 'json',
-                    beforeSend: function() {
-                        $('.searchbarcode').trigger(keyEvent);
-                    },
-                    success: function(data) {
-                        if(data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPreCracking();
-                            reloadNetWeightPreCracking();
-                            reloadGrossWeightPreCracking();
-                            $('.searchbarcode').select().val('').focus();
+                setTimeout(function() {
+                    $.ajax({
+                        url: url_search_barcode,
+                        type: 'GET',
+                        enctype: 'multipart/form-data',
+                        data: {
+                            'searchbarcode': barcode
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if(data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountPreCracking();
+                                reloadNetWeightPreCracking();
+                                reloadGrossWeightPreCracking();
+                                $('.searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            } else if (data.code == 1) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountPreCracking();
+                                reloadNetWeightPreCracking();
+                                reloadGrossWeightPreCracking();
+                                $('.save-all-row').removeAttr('disabled', 'disabled');
+                                $('.searchbarcode').select().val('').focus();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            } else if(data.code == 2) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountPreCracking();
+                                reloadNetWeightPreCracking();
+                                reloadGrossWeightPreCracking();
+                                $('.searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'warning',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                            }
+                        },
+                        error: function(err, data) {
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -532,52 +568,12 @@
                                 timer: 3000,
                                 toast: true
                             });
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPreCracking();
-                            reloadNetWeightPreCracking();
-                            reloadGrossWeightPreCracking();
-                            $('.save-all-row').removeAttr('disabled', 'disabled');
-                            $('.searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if(data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPreCracking();
-                            reloadNetWeightPreCracking();
-                            reloadGrossWeightPreCracking();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
                         }
-                    },
-                    error: function(err, data) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                    }
-                });
+                    });
+                }, delay);
             }).on('keyup', '.searchbarcode', function() {
-                let inputStart, inputStop;
-                //$('.searchbarcode')[0].onpaste = e => e.preventDefault();
+                $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+                /* let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
                     if ($('.searchbarcode').val().length < 7) {
@@ -594,7 +590,7 @@
                     if (!timeout) {
                         timeout = setTimeout(checkValidity, 500);
                     }
-                });
+                }); */
             }).on('click', '.searchbarcode', function() {
                 $(this).select();
             });
@@ -603,6 +599,7 @@
                 var berat_netto = $(this).closest('tr').find('.berat-netto').val();
                 var berat_kusam = $(this).closest('tr').find('.berat-kusam').val();
                 var berat_tidak_kusam = $(this).closest('tr').find('.berat-tidak-kusam').val();
+                var susut = $(this).closest('tr').find('.susut').val();
                 var url_printed = '{{ route('simpan-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label, ':tid']) }}';
                 url_printed = url_printed.replace(':tid', id);
                 var url_printing = '{{ route('print-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label, ':tid']) }}';
@@ -614,7 +611,8 @@
                     data: {
                         berat_netto: berat_netto,
                         berat_kusam: berat_kusam,
-                        berat_tidak_kusam: berat_tidak_kusam
+                        berat_tidak_kusam: berat_tidak_kusam,
+                        susut: susut
                     },
                     dataType: 'json',
                     async: false,
@@ -732,14 +730,6 @@
                 var url_save_all = '{{ route('simpan-all-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}';
                 window.location.href = url_save_all;
             });
-            $(document).on('click','.card-title', function() {
-                $('.table').DataTable().ajax.reload(null, false);
-                reloadCountPreCracking();
-                reloadNetWeightPreCracking();
-                reloadGrossWeightPreCracking();
-                reloadDotsNotifications();
-            });
-
         });
     </script>
 @endsection

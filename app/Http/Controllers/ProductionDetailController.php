@@ -211,22 +211,23 @@ class ProductionDetailController extends Controller
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->where('label_details.status',0)
                             ->where('productions.id',$id)
+                            ->where('productions.id_label',$sid)
                             ->pluck('labels.id')
                             ->first();
-            $get_no_bagian = DB::table('productions')
-                            ->join('labels','labels.id','productions.id_label')
-                            ->join('label_details','label_details.id_label','labels.id')
+            $get_no_bagian = DB::table('label_details')
+                            ->join('labels','labels.id','label_details.id_label')
                             ->select(
-                                'productions.*',
+                                'label_details.*',
                                 'labels.label',
-                                'label_details.no_bagian',
                             )
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->where('label_details.status',0)
-                            ->where('productions.id',$id)
+                            ->where('label_details.id_label',$sid)
                             ->pluck('label_details.no_bagian')
                             ->first();
             $get_id_detail = DB::table('production_details')
+                            ->where('production_details.id_production',$id)
+                            ->where('production_details.id_label',$sid)
                             ->where('production_details.no_bagian',$get_no_bagian)
                             ->where('production_details.status',0)
                             ->pluck('production_details.no_bagian')
@@ -243,18 +244,13 @@ class ProductionDetailController extends Controller
                             ->where('label_details.status',0)
                             ->pluck('label_details.berat_netto')
                             ->first();
-            $check_data = DB::table('productions')
-                            ->join('users as users1','users1.id','productions.created_by')
-                            ->join('labels','labels.id','productions.id_label')
-                            ->join('label_details','label_details.id_label','labels.id')
-                            ->select(
-                                'productions.*',
-                                'labels.label',
-                                'users1.name as created_by'
-                            )
-                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
+            $check_data = DB::table('label_details')
+                            ->join('users as users1','users1.id','label_details.created_by')
+                            ->join('labels','labels.id','label_details.id_label')
+                            ->select('label_details.*')
+                            ->where('label_details.id_label',$sid)
                             ->where('label_details.status',0)
-                            ->where('productions.id',$id)
+                            ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->get()
                             ->toArray();
             if(!$check_data) {

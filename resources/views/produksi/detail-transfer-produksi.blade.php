@@ -541,27 +541,65 @@ has-sub active current-page
                 $('#berat-susut-' + idx).val(total_susut);
             });
         });
+
         $(document).on('input', '.searchbarcode', function() {
             $('.searchbarcode').focus();
+            var delay = 500;
             var barcode = $('.searchbarcode').val();
             var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
-            $.ajax({
-                url: url_search_barcode,
-                type: 'GET',
-                enctype: 'multipart/form-data',
-                data: {
-                    'searchbarcode': barcode
-                },
-                async: false,
-                dataType: 'json',
-                beforeSend: function() {
-                    $('.searchbarcode').trigger(keyEvent);
-                },
-                success: function(data) {
-                    if(data.code == 0) {
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadCountDetailTransferProduction();
-                        $('.searchbarcode').select().val('').focus();
+            setTimeout(function() {
+                $.ajax({
+                    url: url_search_barcode,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        'searchbarcode': barcode
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountDetailTransferProduction();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountDetailTransferProduction();
+                            $('.save-all-row').removeAttr('disabled', 'disabled');
+                            $('.searchbarcode').select().val('').focus();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if(data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountDetailTransferProduction();
+                            $('.searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(err, data) {
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -570,48 +608,12 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                    } else if (data.code == 1) {
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadCountDetailTransferProduction();
-                        $('.save-all-row').removeAttr('disabled', 'disabled');
-                        $('.searchbarcode').select().val('').focus();
-                        reloadDotsNotifications();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                    } else if(data.code == 2) {
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadCountDetailTransferProduction();
-                        $('.searchbarcode').select().val('').focus();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'warning',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
                     }
-                },
-                error: function(err, data) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 3000,
-                        toast: true
-                    });
-                }
-            });
+                });
+            }, delay);
         }).on('keyup', '.searchbarcode', function() {
-            let inputStart, inputStop;
             $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+            /* let inputStart, inputStop;
             var lastInput;
             let checkValidity = () => {
                 if ($('.searchbarcode').val().length < 7) {
@@ -628,7 +630,7 @@ has-sub active current-page
                 if (!timeout) {
                     timeout = setTimeout(checkValidity, 500);
                 }
-            });
+            }); */
         }).on('click', '.searchbarcode', function() {
             $(this).select();
         });

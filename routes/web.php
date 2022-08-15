@@ -201,13 +201,16 @@ Route::middleware(['auth'])->group(function () {
     /* Cracking */
     Route::controller(CrackingController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking', 'index')->name('mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all', 'get_all')->name('all-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all-net', 'get_all_net')->name('all-net-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all-gross', 'get_all_gross')->name('all-gross-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/count', 'get_count')->name('count-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/net_weight', 'get_net_weight')->name('net-weight-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/search', 'search')->name('cari-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save/{tid}', 'create')->name('simpan-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save/{tid}/{fid}', 'save')->name('simpan-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save', 'save_all')->name('save-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/print/{tid}/{fid}', 'print')->name('print-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/print/{data}', 'print_all')->name('print-all-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/destroy/{tid}', 'destroy')->name('hapus-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/destroy/', 'destroy_all')->name('destroy-all-mesin-cracking');
     });

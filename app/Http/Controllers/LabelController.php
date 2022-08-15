@@ -261,6 +261,21 @@ class LabelController extends Controller
             $deleteLabelDetail = DB::table('label_details')
                 ->where('label_details.id_label', $id)
                 ->delete();
+            $deleteLabelDetail = DB::table('productions')
+                ->where('productions.id_label', $id)
+                ->delete();
+            $deleteLabelDetail = DB::table('production_details')
+                ->where('production_details.id_label', $id)
+                ->delete();
+            $deleteLabelDetail = DB::table('pre_crackings')
+                ->where('pre_crackings.id_label', $id)
+                ->delete();
+            $deleteLabelDetail = DB::table('crackings')
+                ->where('crackings.id_label', $id)
+                ->delete();
+            $deleteLabelDetail = DB::table('share_lines')
+                ->where('share_lines.id_label', $id)
+                ->delete();
             if($deleteLabel) {
                 return json_encode(['code'=>1,'message'=>'Data Label berhasil dihapus']);
             } else {

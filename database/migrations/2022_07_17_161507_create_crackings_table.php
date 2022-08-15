@@ -20,8 +20,9 @@ return new class extends Migration
             $table->bigInteger('no_bagian');
             $table->float('berat_kusam_cracking', 10, 2);
             $table->float('berat_tidak_kusam_cracking', 10, 2);
+            $table->float('berat_bruto_tf_cracking', 10, 2);
+            $table->float('berat_sak_tf_cracking', 10, 2);
             $table->float('berat_bruto_cracking', 10, 2);
-            $table->float('berat_sak_cracking', 10, 2);
             $table->float('berat_netto_cracking', 10, 2);
             $table->float('berat_bersih_cracking', 10, 2);
             $table->float('susut_cracking', 10, 2);

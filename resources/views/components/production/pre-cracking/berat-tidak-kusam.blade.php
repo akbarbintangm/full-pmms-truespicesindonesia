@@ -1,13 +1,13 @@
 <div class="form-group">
-    {{-- @if ($berat_tidak_kusam == '') --}}
+    @if ($berat_tidak_kusam == 0)
     <input data-idx="{{ $no_bagian }}" id="berat-tidak-kusam-{{ $no_bagian }}"
         name="pre_cracking[{{ $no_bagian }}][berat_tidak_kusam]" type="number"
         class="berat-tidak-kusam input-control form-control form-control-xl form-control-outlined" placeholder="0"
         value="{{ $berat_tidak_kusam }}">
-    {{-- @else
+    @else
     <input data-idx="{{ $no_bagian }}" id="berat-tidak-kusam-{{ $no_bagian }}"
         name="pre_cracking[{{ $no_bagian }}][berat_tidak_kusam]" type="number"
         class="berat-tidak-kusam input-control form-control form-control-xl form-control-outlined" placeholder="0"
         value="{{ $berat_tidak_kusam }}" readonly>
-    @endif --}}
+    @endif
 </div>

@@ -21,8 +21,7 @@ return new class extends Migration
             $table->float('berat_netto_pre_crack', 10, 2);
             $table->float('berat_kusam', 10, 2);
             $table->float('berat_tidak_kusam', 10, 2);
-            $table->string('label_pre_crack')->nullable();
-            $table->string('label_pre_crack_barcode')->nullable();
+            $table->float('susut_pre_crack', 10, 2);
             $table->string('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

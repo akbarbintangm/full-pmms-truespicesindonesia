@@ -30,10 +30,117 @@ class ShareLineController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
+        $countTotalProduction = DB::table('share_lines')->where('status','Aktif')->count();
         return view('produksi/share-line', compact(
             'firstName',
-            'lastName'
+            'lastName',
+            'countTotalProduction'
         ));
+    }
+
+    public function get_count(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $countTotalShareLine = DB::table('share_lines')
+                ->where('status','Aktif')
+                ->count();
+            if ($countTotalShareLine) {
+                return json_encode(['code'=>1,'count'=>$countTotalShareLine]);
+            } else {
+                return json_encode(['code'=>0,'count'=>'0']);
+            }
+        }
+    }
+
+
+    public function get_label_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $listLabels = DB::table('productions')
+            ->join('labels','labels.id','productions.id_label')
+            ->select('productions.id_label','labels.label as labels')
+            /* ->where('productions.status','Aktif') */
+            /* ->where('labels.status','Aktif') */
+            ->get();
+            $labelLists = '';
+            $labelLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
+            foreach($listLabels as $key => $listLabels) {
+                $labelLists .= '
+                    <option value="'.$listLabels->id_label.'">'.$listLabels->labels.'</option>
+                ';
+            }
+            $data = array(
+                'label_lists'  => $labelLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
+
+    public function get_leader_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $listLeaders = DB::table('users')
+            ->select('users.*')
+            ->where('users.status','Aktif')
+            ->get();
+            $leaderLists = '';
+            $leaderLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
+            foreach($listLeaders as $key => $listLeaders) {
+                $leaderLists .= '
+                    <option value="'.$listLeaders->id.'">'.$listLeaders->name.'</option>
+                ';
+            }
+            $data = array(
+                'leader_lists'  => $leaderLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
+
+    public function get_user_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $listUsers = DB::table('users')
+            ->select('users.*')
+            ->where('users.status','Aktif')
+            ->get();
+            $userLists = '';
+            $userLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
+            foreach($listUsers as $key => $listUsers) {
+                $userLists .= '
+                    <option value="'.$listUsers->id.'">'.$listUsers->name.'</option>
+                ';
+            }
+            $data = array(
+                'user_lists'  => $userLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
+
+    public function get_supervisor_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $listSupervisor = DB::table('users')
+            ->select('users.*')
+            ->where('users.status','Aktif')
+            ->get();
+            $supervisorLists = '';
+            $supervisorLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
+            foreach($listSupervisor as $key => $listSupervisor) {
+                $supervisorLists .= '
+                    <option value="'.$listSupervisor->id.'">'.$listSupervisor->name.'</option>
+                ';
+            }
+            $data = array(
+                'supervisor_lists'  => $supervisorLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
     }
 
     /**

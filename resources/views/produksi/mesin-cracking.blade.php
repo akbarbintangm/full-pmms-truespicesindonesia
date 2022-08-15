@@ -260,184 +260,99 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
+                                                <button type="button" class="save-all-row btn btn-primary mb-4 text-right" style="font-size: 1.2em">
+                                                    <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                    <span>Simpan</span>
+                                                </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active" data-toggle="tab"
-                                                            href="#tabItem1">Bersih</a>
+                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab"
+                                                            href="#tab-net">Bersih</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link" data-toggle="tab" href="#tabItem2">Kusam</a>
+                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-gross">Kusam</a>
                                                     </li>
                                                 </ul>
-                                                <div class="tab-content">
-                                                    <div class="tab-pane active" id="tabItem1">
-                                                        <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1"
-                                                                data-icon="clarity:warning-standard-solid"
-                                                                data-width="20"></span>
-                                                            Klik disini, untuk memulai scan label!
-                                                        </p>
-                                                        <div class="row">
-                                                            <div class="form-group col-10">
-                                                                <input type="text" name="searchbarcode"
-                                                                    id="searchbarcode"
-                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label">
-                                                            </div>
-                                                            <button type="button"
-                                                                class="save-all-row btn btn-primary mb-4 col-2"
-                                                                style="font-size: 1.2em">
-                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                                <span>Simpan</span>
-                                                            </button>
-                                                        </div>
-                                                        <form action="">
-                                                            <table class="table">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th>Barcode</th>
-                                                                        <th>Berat Bruto (Kg)</th>
-                                                                        <th>Berat Sak (Kg)</th>
-                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
-                                                                        <th>Susut (Kg)</th>
-                                                                        <th>Print</th>
-                                                                        <th>Aksi</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td>X.CL.FRD.001/1/0</td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0.35" disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0.2" value="0.2"
-                                                                                    disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="25.0">
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0" value="0"
-                                                                                    disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0" disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <a class="printed btn-block btn btn-xl btn-primary text-white">
-                                                                                <em class="icon ni ni-printer"></em>
-                                                                            </a>
-                                                                        </td>
-                                                                        <td>
-                                                                            <a
-                                                                                class="reset-selected-row btn-block btn btn-xl btn-danger text-white">
-                                                                                <em class="icon ni ni-undo"></em>
-                                                                            </a>
-                                                                        </td>
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                        </form>
-                                                    </div>
-                                                    <div class="tab-pane" id="tabItem2">
-                                                        <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1"
-                                                                data-icon="clarity:warning-standard-solid"
-                                                                data-width="20"></span>
-                                                            Klik disini, untuk memulai scan label!
-                                                        </p>
-                                                        <div class="row">
-                                                            <div class="form-group col-10">
-                                                                <input type="text" name="searchbarcode"
-                                                                    id="searchbarcode"
-                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label">
-                                                            </div>
-                                                            <button type="button"
-                                                                class="save-all-row btn btn-primary mb-4 col-2"
-                                                                style="font-size: 1.2em">
-                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                                <span>Simpan</span>
-                                                            </button>
-                                                        </div>
-                                                        <form action="">
 
-                                                            <table class="table">
+                                                <div class="tab-content">
+                                                    <div class="tab-pane active" id="tab-net">
+                                                        {{-- <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1"
+                                                                data-icon="clarity:warning-standard-solid"
+                                                                data-width="20"></span>
+                                                            Klik disini, untuk memulai scan label!
+                                                        </p>
+                                                        <div class="row">
+                                                            <div class="form-group col-10">
+                                                                <input type="text" name="searchbarcode"
+                                                                    id="searchbarcode"
+                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label">
+                                                            </div>
+                                                            <button type="button"
+                                                                class="save-all-row btn btn-primary mb-4 col-2"
+                                                                style="font-size: 1.2em">
+                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                                <span>Simpan</span>
+                                                            </button>
+                                                        </div> --}}
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100 table-net">
                                                                 <thead>
                                                                     <tr>
+                                                                        <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Sak (Kg)</th>
                                                                         <th>Berat Bruto (Setelah Cracking = Kg)</th>
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Susut (Kg)</th>
+                                                                        <th>Status</th>
+                                                                        <th>Simpan / Print</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody>
-                                                                    <tr>
-                                                                        <td>X.CL.FRD.001/1/1</td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0.35" disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0.2" value="0.2"
-                                                                                    disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="25.0">
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0" value="0"
-                                                                                    disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <div class="form-group">
-                                                                                <input type="text" class="form-control form-control-xl form-control-outlined"
-                                                                                    placeholder="0" disabled>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>
-                                                                            <a class="printed btn-block btn btn-xl btn-primary text-white">
-                                                                                <em class="icon ni ni-edit"></em>
-                                                                            </a>
-                                                                        </td>
-                                                                    </tr>
-                                                                </tbody>
+                                                                <tbody class="table-body"></tbody>
                                                             </table>
-                                                        </form>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab-gross">
+                                                        {{-- <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                            Klik disini, untuk memulai scan label!
+                                                        </p>
+                                                        <div class="row">
+                                                            <div class="form-group col-10">
+                                                                <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label">
+                                                            </div>
+                                                            <button type="button" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
+                                                                <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                                <span>Simpan</span>
+                                                            </button>
+                                                        </div> --}}
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100 table-gross">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>No. Sak</th>
+                                                                        <th>Barcode</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Sak (Kg)</th>
+                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                                        <th>Susut (Kg)</th>
+                                                                        <th>Status</th>
+                                                                        <th>Simpan / Print</th>
+                                                                        <th>Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="table-body"></tbody>
+                                                            </table>
+                                                        </div>
                                                     </div>
                                                 </div>
-
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -457,103 +372,371 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
-    <div class="modal fade" tabindex="-1" id="modal-add" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambahkan Foto</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="form-group">
-                            <input type="file" class="dropify" data-height="250">
-                        </div>
-                        <div class="form-group">
-                            <video autoplay></video>
-                            <canvas class="d-none"></canvas>
-                            <div class="video-options">
-                                <select name="" id="" class="custom-select">
-                                    <option value="">Select camera</option>
-                                </select>
-                            </div>
-                            <img class="screenshot-image d-none" alt="">
-                            <div class="controls">
-                                <button class="btn btn-danger play" title="Play"><i
-                                        data-feather="play-circle"></i></button>
-                                <button class="btn btn-info pause d-none" title="Pause"><i
-                                        data-feather="pause"></i></button>
-                                <button class="btn btn-outline-success screenshot d-none" title="ScreenShot"><i
-                                        data-feather="image"></i></button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" tabindex="-1" id="add-karung" role="dialog" aria-labelledby="" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Karung</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </a>
-                </div>
-                <div class="modal-body">
-                    <form action="#" class="form-validate is-alter">
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. Urut Sak (Terakhir)</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003"
-                                        disabled>
-                                </div>
-                            </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">Jumlah Karung</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @section('script')
-{{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
-<script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
-{{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-<script type="text/javascript">
-    window.onload = function() {
-        document.getElementById("searchbarcode").focus();
-    }
-    $(document).ready(function(){
-        $(document).on('click','.save-all-row', function() {
-            var url_save_all = '{{ route('share-line', ['success' => 'Simpan Cracking berhasil. Mohon isi data Share Line.']) }}';
-            window.location.href = url_save_all;
+    {{-- <script src="{{ asset('lib/js/dashlite-dashboard/charts/gd-default.js') }}"></script>
+    <script src="{{ asset('lib/js/dashlite-dashboard/charts/chart-ecommerce.js?ver=2.9.1') }}"></script> --}}
+    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript">
+        /* window.onload = function() {
+            document.getElementById("searchbarcode").focus();
+        } */
+        function reloadCountCracking(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success:function(data) {
+                    $('.total-sack').html(data.count);
+                }
+            });
+            return data;
+        }
+        function reloadNetWeightCracking(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('net-weight-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-bersih').html();
+                },
+                success:function(data) {
+                    $('.total-bersih').html(data.net_weights);
+                }
+            });
+            return data;
+        }
+        function reloadGrossWeightCracking(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('gross-weight-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-kusam').html();
+                },
+                success:function(data) {
+                    $('.total-kusam').html(data.gross_weights);
+                }
+            });
+            return data;
+        }
+        $(document).ready(function(){
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var popupWindow = null;
+            var keyEvent = $.Event("keydown");
+            keyEvent.which = 13;
+            keyEvent.keyCode = 13;
+            var table_net = $('.table-net').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-net-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                columns: [
+                    // {data: 'id', name: 'crackings.id', orderable:true, searchable:false},
+                    {data: 'no_bagian', name: 'crackings.no_bagian', orderable:true, searchable:true},
+                    {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true},
+                    {data: 'berat_bruto_tf_cracking', name: 'crackings.berat_bruto_tf_cracking', orderable:true, searchable:true},
+                    {data: 'berat_sak_tf_cracking', name: 'crackings.berat_sak_tf_cracking', orderable:true, searchable:true},
+                    {data: 'berat_bruto_cracking', name: 'crackings.berat_bruto_cracking', orderable:true, searchable:true},
+                    {data: 'berat_netto_cracking', name: 'crackings.berat_netto_cracking', orderable:true, searchable:true},
+                    {data: 'susut_cracking', name: 'crackings.susut_cracking', orderable:true, searchable:true},
+                    {data: 'status', name: 'crackings.status', orderable:true, searchable:true},
+                    // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                    {data: 'save', name: 'save', orderable:false, searchable:false},
+                    {data: 'reset', name: 'reset', orderable:false, searchable:false}
+                ]
+            });
+            var table_gross = $('.table-gross').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-gross-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                columns: [
+                    // {data: 'id', name: 'crackings.id', orderable:true, searchable:false},
+                    {data: 'no_bagian', name: 'crackings.no_bagian', orderable:true, searchable:true},
+                    {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true},
+                    {data: 'berat_bruto_tf_cracking', name: 'crackings.berat_bruto_tf_cracking', orderable:true, searchable:true},
+                    {data: 'berat_sak_tf_cracking', name: 'crackings.berat_sak_tf_cracking', orderable:true, searchable:true},
+                    {data: 'berat_bruto_cracking', name: 'crackings.berat_bruto_cracking', orderable:true, searchable:true},
+                    {data: 'berat_netto_cracking', name: 'crackings.berat_netto_cracking', orderable:true, searchable:true},
+                    {data: 'susut_cracking', name: 'crackings.susut_cracking', orderable:true, searchable:true},
+                    {data: 'status', name: 'crackings.status', orderable:true, searchable:true},
+                    // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                    {data: 'save', name: 'save', orderable:false, searchable:false},
+                    {data: 'reset', name: 'reset', orderable:false, searchable:false}
+                ]
+            });
+            $(document).on('click','.tab-net-toggler', function() {
+                $('.table-net').DataTable().ajax.reload(null, false);
+                $('.table-gross').DataTable().ajax.reload(null, false);
+                reloadCountCracking();
+                reloadNetWeightCracking();
+                reloadGrossWeightCracking();
+            });
+            $(document).on('click','.tab-gross-toggler', function() {
+            $('.table-net').DataTable().ajax.reload(null, false);
+            $('.table-gross').DataTable().ajax.reload(null, false);
+                reloadCountCracking();
+                reloadNetWeightCracking();
+                reloadGrossWeightCracking();
+            });
+            $(document).on('input', '.input-control', function() {
+                var idx = $(this).data('idx');
+                var idxmax = 0;
+                $(".table tr td input[data-idx]").each(function() {
+                    var value = $(this).attr("data-idx");
+                    idxmax = idxmax < value ? value : idxmax;
+                });
+                /* Net */
+                var net_berat_bruto_tf = parseFloat($('#net-berat-bruto-tf-'+idx).val()) || 0;
+                var net_berat_sak_tf = parseFloat($('#net-berat-sak-tf-'+idx).val()) || 0;
+                var net_berat_bruto = parseFloat($('#net-berat-bruto-cracking-'+idx).val()) || 0;
+                var net_berat_netto = parseFloat($('#net-berat-netto-cracking-'+idx).val()) || 0;
+                var net_berat_susut = parseFloat($('#net-berat-susut-cracking-'+idx).val()) || 0;
+                net_total_netto = net_berat_bruto - net_berat_sak_tf;
+                net_total_susut = net_berat_bruto - net_total_netto;
+                $('#net-berat-netto-cracking-' + idx).val(net_total_netto);
+                $('#net-berat-susut-cracking-' + idx).val(net_total_susut);
+                $('#net-berat-bruto-cracking-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#net-berat-netto-cracking-' + idx).val(net_total_netto);
+                    $('#net-berat-susut-cracking-' + idx).val(net_total_susut);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#net-berat-bruto-cracking-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#net-berat-bruto-cracking-' + idx).val().length < 1) {
+                            $('#net-berat-bruto-cracking-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#net-berat-bruto-cracking-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#net-berat-bruto-cracking-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#net-berat-netto-cracking-' + idx).val(net_total_netto);
+                    $('#net-berat-susut-cracking-' + idx).val(net_total_susut);
+                    /* if (($('#net-berat-bruto-cracking-' + idx).val() == 0) || ($('#net-berat-tidak-kusam-' + idx).val() == 0)) {
+                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } else {
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } */
+                    $('#net-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+                /* Gross */
+                var gross_berat_bruto_tf = parseFloat($('#gross-berat-bruto-tf-'+idx).val()) || 0;
+                var gross_berat_sak_tf = parseFloat($('#gross-berat-sak-tf-'+idx).val()) || 0;
+                var gross_berat_bruto = parseFloat($('#gross-berat-bruto-cracking-'+idx).val()) || 0;
+                var gross_berat_netto = parseFloat($('#gross-berat-netto-cracking-'+idx).val()) || 0;
+                var gross_berat_susut = parseFloat($('#gross-berat-susut-cracking-'+idx).val()) || 0;
+                gross_total_netto = gross_berat_bruto - gross_berat_sak_tf;
+                gross_total_susut = gross_berat_bruto - gross_total_netto;
+                $('#gross-berat-netto-cracking-' + idx).val(gross_total_netto);
+                $('#gross-berat-susut-cracking-' + idx).val(gross_total_susut);
+                $('#gross-berat-bruto-cracking-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#gross-berat-netto-cracking-' + idx).val(gross_total_netto);
+                    $('#gross-berat-susut-cracking-' + idx).val(gross_total_susut);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#gross-berat-bruto-cracking-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#gross-berat-bruto-cracking-' + idx).val().length < 1) {
+                            $('#gross-berat-bruto-cracking-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#gross-berat-bruto-cracking-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#gross-berat-bruto-cracking-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#gross-berat-netto-cracking-' + idx).val(gross_total_netto);
+                    $('#gross-berat-susut-cracking-' + idx).val(gross_total_susut);
+                    /* if (($('#gross-berat-bruto-cracking-' + idx).val() == 0) || ($('#gross-berat-tidak-kusam-' + idx).val() == 0)) {
+                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } else {
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } */
+                    $('#gross-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+            });
+            $(document).on('click', '.printed', function() {
+                var id = $(this).closest('tr').find('#loop-delete').val();
+                var fid = $(this).closest('tr').find('#fid').val();
+                var berat_bruto_tf = $(this).closest('tr').find('.berat-bruto-tf').val();
+                var berat_sak_tf = $(this).closest('tr').find('.berat-sak-tf').val();
+                var berat_bruto = $(this).closest('tr').find('.berat-bruto-cracking').val();
+                var berat_netto = $(this).closest('tr').find('.berat-netto-cracking').val();
+                var berat_susut = $(this).closest('tr').find('.berat-susut-cracking').val();
+                var url_printed = '{{ route('simpan-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid', ':fid']) }}';
+                url_printed = url_printed.replace(':tid', id);
+                url_printed = url_printed.replace(':fid', fid);
+                var url_printing = '{{ route('print-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid', ':fid']) }}';
+                url_printing = url_printing.replace(':tid', id);
+                url_printing = url_printing.replace(':fid', fid);
+                $.ajax({
+                    url: url_printed,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_bruto_tf: berat_bruto_tf,
+                        berat_sak_tf: berat_sak_tf,
+                        berat_bruto: berat_bruto,
+                        berat_netto: berat_netto,
+                        berat_susut: berat_susut
+                    },
+                    dataType: 'json',
+                    async: false,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountCracking();
+                            reloadNetWeightCracking();
+                            reloadGrossWeightCracking();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if(data.code == 1) {
+                            centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountCracking();
+                            reloadNetWeightCracking();
+                            reloadGrossWeightCracking();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                });
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                $('#berat-bruto-cracking-' + id).attr('readonly', 'readonly');
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                } else {
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                }
+            });
+            $(document).on('click', '.reset-selected-row', function() {
+                var id = $(this).closest('tr').find('#loop-delete').val();
+                var url_delete = "{{ route('hapus-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid']) }}";
+                url_delete = url_delete.replace(':tid', id);
+                $.ajax({
+                    url: url_delete,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        no_bagian: id
+                    },
+                    dataType: 'json',
+                    async: false,
+                    success: function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountCracking();
+                            reloadNetWeightCracking();
+                            reloadGrossWeightCracking();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountCracking();
+                            reloadNetWeightCracking();
+                            reloadGrossWeightCracking();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(xhr, data, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $(document).on('click','.save-all-row', function() {
+                var url_save_all = '{{ route('share-line', ['success' => 'Simpan Cracking berhasil. Mohon isi data Share Line.']) }}';
+                window.location.href = url_save_all;
+            });
         });
-    });
-</script>
+    </script>
 @endsection

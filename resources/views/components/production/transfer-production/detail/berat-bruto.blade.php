@@ -8,5 +8,4 @@
         type="number" class="berat-bruto input-control form-control form-control-xl form-control-outlined" placeholder="0"
         value="{{ $berat_bruto_tf }}" readonly>
     @endif
-
 </div>

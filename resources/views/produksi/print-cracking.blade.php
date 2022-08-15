@@ -21,12 +21,20 @@
 
 <body class="bg-white p-1" onload="printPromot()">
     <div class="row">
-        <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
-            <h4 class="text-center pt-2">{{ $printPreCracking->nama_bahan_baku }}</h4>
+        @if (empty($printCracking))
+        {{-- Empty State --}}
+        @else
+        @foreach ($printCracking as $printCracking)
+        <div class="card col-xl mx-1 my-auto px-3 py-1 text-center"
+            style="border-radius: 20px; width: 375px; height: 189px;">
+            <h4 class="text-center pt-2">{{ $printCracking->nama_bahan_baku }}</h4>
             <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
-            <p class="h6"><b>Lot Number :</b> {{ $printPreCracking->label_pre_crack }}</p>
-            <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printPreCracking->label_pre_crack_barcode, 'C128', 1.5, 70) !!}</div>
+            <p class="h6"><b>Lot Number :</b> {{ $printCracking->label_cracking }}</p>
+            <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printCracking->label_cracking_barcode, 'C128', 1.5,
+                70)!!}</div>
         </div>
+        @endforeach
+        @endif
     </div>
     <script>
         function printPromot() {window.print();}
