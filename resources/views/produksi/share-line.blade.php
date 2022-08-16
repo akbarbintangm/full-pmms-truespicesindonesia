@@ -240,17 +240,21 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Buat Form</h5>
-                    <button href="#" class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
                         <div class="form-group">
                             <label class="form-label" for="email-address">Label</label>
-                            <div class="form-control-wrap">
-                                <select class="label-select {{-- form-select --}} form-control form-control-lg" {{-- data-search="on" --}}>
+                            <div class="form-control-wrap input-group form-control-select">
+                                <select class="label-select {{-- form-select --}} form-control form-control-lg" {{-- data-search="on" --}} style="cursor: pointer;">
                                     <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
+                                <div class="input-group-append">
+                                    <button class="reset-label btn btn-outline-secondary dropdown-toggle px-4" type="button"
+                                        aria-haspopup="true" aria-expanded="false"><i class="icon ni ni-undo"></i></button>
+                                </div>
                             </div>
                             <div class="card card-bordered mt-2 weight-1 card-weight">
                                 <div class="card-inner stretch flex-column">
@@ -272,12 +276,12 @@
                                             <div class="device-status-data"> <em data-color="#798bff"
                                                     class="icon ni ni-tile-thumb"></em>
                                                 <div class="title">Total Berat Bersih</div>
-                                                <div class="amount">84.6 Kg</div>
+                                                <div class="amount"><b class="total-net">0</b> Kg</div>
                                             </div>
                                             <div class="device-status-data"> <em data-color="#baaeff"
                                                     class="icon ni ni-tile-thumb-fill"></em>
                                                 <div class="title">Total Berat Kusam</div>
-                                                <div class="amount">14.5 Kg</div>
+                                                <div class="amount"><b class="total-gross">0</b> Kg</div>
                                             </div>
                                         </div><!-- .device-status-group -->
                                     </div><!-- .device-status -->
@@ -291,42 +295,42 @@
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
                                                 type="radio" class="custom-control-input" name="fv-sex"
-                                                id="line-a" required=""><label class="custom-control-label"
+                                                id="line-a" required="required" value="A"><label class="custom-control-label"
                                                 for="line-a"><strong>A</strong></label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
                                                 type="radio" class="custom-control-input" name="fv-sex"
-                                                id="line-b" required=""><label class="custom-control-label"
+                                                id="line-b" required="required" value="B"><label class="custom-control-label"
                                                 for="line-b"><strong>B</strong> </label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
                                                 type="radio" class="custom-control-input" name="fv-sex"
-                                                id="line-c" required=""><label class="custom-control-label"
+                                                id="line-c" required="required" value="C"><label class="custom-control-label"
                                                 for="line-c"><strong>C</strong> </label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
                                                 type="radio" class="custom-control-input" name="fv-sex"
-                                                id="line-d" required=""><label class="custom-control-label"
+                                                id="line-d" required="required" value="D"><label class="custom-control-label"
                                                 for="line-d"><strong>D</strong> </label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
                                                 type="radio" class="custom-control-input" name="fv-sex"
-                                                id="line-e" required=""><label class="custom-control-label"
+                                                id="line-e" required="required" value="E"><label class="custom-control-label"
                                                 for="line-e"><strong>E</strong> </label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
                                                 type="radio" class="custom-control-input" name="fv-sex"
-                                                id="line-f" required=""><label class="custom-control-label"
+                                                id="line-f" required="required" value="F"><label class="custom-control-label"
                                                 for="line-f"><strong>F</strong> </label>
                                         </div>
                                     </li>
@@ -338,9 +342,12 @@
                                 <div class="form-group">
                                     <label class="form-label" for="email-address">Leader</label>
                                     <div class="form-control-wrap">
-                                        <select class="{{-- form-select --}} leader-select form-control form-control-lg" {{-- data-search="on"
-                                            tabindex="-1" aria-hidden="true" --}}>
+                                        <select class="form-select leader-select form-control form-control-lg" data-search="on"
+                                            tabindex="-1" aria-hidden="true">
                                             <option value="default_option" disabled>- Pilih Team Lead -</option>
+                                            @foreach ($listLeaders as $listLeaders)
+                                                <option value="{{ $listLeaders->id }}">{{ $listLeaders->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -349,9 +356,12 @@
                                 <div class="form-group">
                                     <label class="form-label" for="default-07">Anggota Line</label>
                                     <div class="form-control-wrap">
-                                        <select class="{{-- form-select --}} user-select form-control form-control-lg" {{-- data-search="on" --}}
+                                        <select class="form-select user-select form-control form-control-lg" data-search="on"
                                             data-placeholder="Pilih Anggota" multiple="">
                                             <option value="option_select0" disabled>- Pilih Anggota -</option>
+                                            @foreach ($listUsers as $listUsers)
+                                            <option value="{{ $listUsers->id }}">{{ $listUsers->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
@@ -363,15 +373,15 @@
                                 <ul class="custom-control-group">
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
-                                                type="radio" class="custom-control-input" name="fv-sex2"
-                                                id="shift-1" required=""><label class="custom-control-label"
+                                                type="radio" class="custom-control-input shift" name="fv-sex2"
+                                                id="shift-1" required="required" value="1"><label class="custom-control-label"
                                                 for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00 WIB)</label>
                                         </div>
                                     </li>
                                     <li>
                                         <div class="custom-control custom-radio custom-control-pro no-control"><input
-                                                type="radio" class="custom-control-input" name="fv-sex2"
-                                                id="shift-2" required=""><label class="custom-control-label"
+                                                type="radio" class="custom-control-input shift" name="fv-sex2"
+                                                id="shift-2" required="required" value="2"><label class="custom-control-label"
                                                 for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
                                                 WIB)</label></div>
                                     </li>
@@ -381,13 +391,16 @@
                         <div class="form-group">
                             <label class="form-label" for="email-address">Supervisor</label>
                             <div class="form-control-wrap">
-                                <select class="{{-- form-select --}} supervisor-select form-control form-control-lg" {{-- data-search="on" --}}>
+                                <select class="form-select supervisor-select form-control form-control-lg" data-search="on">
                                     <option value="default_option" disabled>- Pilih Supervisor -</option>
+                                    @foreach ($listSupervisors as $listSupervisors)
+                                    <option value="{{ $listSupervisors->id }}">{{ $listSupervisors->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
                         <div class="form-group text-right">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                            <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
                         </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -441,6 +454,41 @@
                 },
                 success:function(data) {
                     $('.label-select').html(data.label_lists);
+                    $('.total-net').html(data.net_weights);
+                    $('.total-gross').html(data.gross_weights);
+                },
+                error: function(data, xhr, status, error) {
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'error',
+                        title: data.message,
+                        showConfirmButton: false,
+                        timer: 5000,
+                        toast: true
+                    });
+                }
+            });
+            return data;
+        }
+        /* Net Gross */
+        function getNetGross(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            var id = $('.label-select').val();
+            var url = '{{ route('net-gross-share-line') }}';
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {
+                    id: id
+                },
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {},
+                success:function(data) {
+                    $('.total-net').html(data.net_weights);
+                    $('.total-gross').html(data.gross_weights);
                 },
                 error: function(data, xhr, status, error) {
                     Swal.fire({
@@ -561,11 +609,101 @@
                     }
                 });
             }).change(); */
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-share-line') }}',
+                columns: [
+                    // {data: 'id', name: 'share_lines.id', orderable:true, searchable:false},
+                    {data: 'label', name: 'labels.label', orderable:true, searchable:true},
+                    {data: 'line', name: 'share_lines.line', orderable:true, searchable:true},
+                    {data: 'leader', name: 'user_leader', orderable:true, searchable:true},
+                    {data: 'shift', name: 'share_lines.shift', orderable:true, searchable:true},
+                    {data: 'supervisor', name: 'user_supervisor', orderable:true, searchable:true},
+                    {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                    {data: 'sorting', name: 'sorting', orderable:false, searchable:false},
+                    //{data: 'action', name: 'action', orderable:false, searchable:false}
+                ]
+            });
             /* Sack Select Reload */
-            /* $('.label-select').on('click', function() { getLabel(); });
-            $('.leader-select').on('click', function() { getLeader(); });
+            $('.label-select').on('click', function() { getLabel(); });
+            /* $('.leader-select').on('click', function() { getLeader(); });
             $('.user-select').on('click', function() { getUser(); });
             $('.supervisor-select').on('click', function() { getSupervisor(); }); */
+            $('.label-select').on('change', function() {
+                $('.label-select').attr('disabled','disabled');
+                getNetGross();
+            });
+            $('.reset-label').on('click', function() {
+                getLabel();
+                $('.total-net').html(0);
+                $('.total-gross').html(0);
+                $('.label-select').removeAttr('disabled','disabled');
+            });
+            $(document).on('click', '.button-save', function() {
+                var id = $('.label-select').val();
+                var line = $('input:radio[name=fv-sex]:checked').val();
+                var id_leader = $('.leader-select').val();
+                var id_user_line = $('.user-select').val();
+                var id_supervisor = $('.supervisor-select').val();
+                var shift = $('input:radio[name=fv-sex2]:checked').val();
+                $.ajax({
+                    url: '{{ route('tambah-share-line') }}',
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        id : id,
+                        line : line,
+                        id_leader : id_leader,
+                        id_user_line : id_user_line,
+                        id_supervisor : id_supervisor,
+                        shift : shift
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success:function(data) {
+                        if(data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        } else if(data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountShareLine();
+                            getLabel();
+                            $('.total-net').html(0);
+                            $('.total-gross').html(0);
+                            $('.label-select').removeAttr('disabled','disabled');
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
         });
     </script>
 @endsection

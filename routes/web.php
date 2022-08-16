@@ -220,10 +220,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/all', 'get_share_line')->name('all-share-line');
         Route::get('/share-line/count', 'get_count_share_line')->name('count-share-line');
         Route::get('/share-line/label', 'get_label_share_line')->name('label-share-line');
+        Route::get('/share-line/net-gross', 'get_net_gross_share_line')->name('net-gross-share-line');
         Route::get('/share-line/leader', 'get_leader_share_line')->name('leader-share-line');
         Route::get('/share-line/user', 'get_user_share_line')->name('user-share-line');
         Route::get('/share-line/supervisor', 'get_supervisor_share_line')->name('supervisor-share-line');
-        Route::get('/share-line/add', 'create')->name('tambah-share-line');
+        Route::get('/share-line/add', 'store')->name('tambah-share-line');
         Route::get('/share-line/{id}/update', 'update')->name('update-share-line');
         Route::get('/share-line/{id}/destroy', 'destroy')->name('hapus-share-line');
     });

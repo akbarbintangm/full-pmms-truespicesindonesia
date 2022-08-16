@@ -44,6 +44,7 @@ class PreCrackingController extends Controller
         $countTotalNetWeight = DB::table('production_details')
                                     ->join('labels', 'labels.id', 'production_details.id_label')
                                     ->select('production_details.*','labels.id')
+                                    ->where('production_details.id_production',$id)
                                     ->where('production_details.id_label', $sid)
                                     ->pluck('production_details.berat_bersih')
                                     ->sum();

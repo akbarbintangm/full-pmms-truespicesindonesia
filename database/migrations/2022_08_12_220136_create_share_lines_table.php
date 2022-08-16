@@ -19,7 +19,7 @@ return new class extends Migration
             $table->bigInteger('id_label');
             $table->string('line');
             $table->bigInteger('id_leader');
-            $table->bigInteger('id_user_line');
+            $table->string('id_user_line');
             $table->bigInteger('id_supervisor');
             $table->bigInteger('shift');
             $table->string('status');

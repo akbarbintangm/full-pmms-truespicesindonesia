@@ -31,11 +31,99 @@ class ShareLineController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalProduction = DB::table('share_lines')->where('status','Aktif')->count();
+        $listLeaders = DB::table('users')
+            ->select('users.*')
+            ->where('users.status','Aktif')
+            ->get();
+        $listUsers = DB::table('users')
+            ->select('users.*')
+            ->where('users.status','Aktif')
+            ->get();
+        $listSupervisors = DB::table('users')
+            ->select('users.*')
+            ->where('users.status','Aktif')
+            ->get();
         return view('produksi/share-line', compact(
             'firstName',
             'lastName',
-            'countTotalProduction'
+            'countTotalProduction',
+            'listLeaders',
+            'listUsers',
+            'listSupervisors'
         ));
+    }
+
+    public function get_share_line(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataShareLine = DB::table('share_lines')
+                                ->join('productions','productions.id','share_lines.id_production')
+                                ->join('labels','labels.id','share_lines.id_label')
+                                ->join('users as users1','users1.id','share_lines.created_by')
+                                ->join('users as users_leader','users_leader.id','share_lines.id_leader')
+                                ->join('users as users_line','users_line.id','share_lines.id_user_line')
+                                ->join('users as users_supervisor','users_supervisor.id','share_lines.id_supervisor')
+                                ->select(
+                                    'share_lines.id',
+                                    'share_lines.id_production',
+                                    'labels.label',
+                                    'share_lines.line',
+                                    'users_leader.name as user_leader',
+                                    'users_line.name as user_line',
+                                    'users_supervisor.name as user_supervisor',
+                                    'share_lines.shift',
+                                    'share_lines.status',
+                                    'share_lines.created_at',
+                                    'users1.name as created_by'
+                                );
+            return Datatables::of($dataShareLine)
+                    ->addIndexColumn()
+                    /* ->addColumn('id', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        return view('components.production.share-line.id', $dataShareLine);
+                    }) */
+                    ->addColumn('label', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        $dataShareLine['label'] = $row->label;
+                        return view('components.production.share-line.label', $dataShareLine);
+                    })
+                    ->addColumn('line', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        $dataShareLine['line'] = $row->line;
+                        return view('components.production.share-line.line', $dataShareLine);
+                    })
+                    ->addColumn('leader', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        $dataShareLine['user_leader'] = $row->user_leader;
+                        return view('components.production.share-line.leader', $dataShareLine);
+                    })
+                    ->addColumn('shift', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        $dataShareLine['shift'] = $row->shift;
+                        return view('components.production.share-line.shift', $dataShareLine);
+                    })
+                    ->addColumn('supervisor', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        $dataShareLine['user_supervisor'] = $row->user_supervisor;
+                        return view('components.production.share-line.supervisor', $dataShareLine);
+                    })
+                    ->addColumn('keterangan', function($row){
+                        $dataShareLine['created_by'] = $row->created_by;
+                        $dataShareLine['created_at'] = $row->created_at;
+                        return view('components.production.share-line.date', $dataShareLine);
+                    })
+                    ->addColumn('sorting', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        return view('components.production.share-line.sorting', $dataShareLine);
+                    })
+                    /* ->addColumn('action', function($row){
+                        $dataShareLine['id'] = $row->id;
+                        return view('components.production.share-line.button-action', $dataShareLine);
+                    }) */
+                    ->rawColumns([/* 'id', */'label','line','leader','shift','supervisor','keterangan','sorting'/* ,'action' */])
+                    ->escapeColumns([])
+                    ->make();
+        }
     }
 
     public function get_count(Request $request, $id, $sid)
@@ -58,19 +146,53 @@ class ShareLineController extends Controller
         if($request->ajax()) {
             $listLabels = DB::table('productions')
             ->join('labels','labels.id','productions.id_label')
-            ->select('productions.id_label','labels.label as labels')
+            ->select('productions.id','productions.id_label','labels.label as labels')
             /* ->where('productions.status','Aktif') */
             /* ->where('labels.status','Aktif') */
             ->get();
+
             $labelLists = '';
             $labelLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
             foreach($listLabels as $key => $listLabels) {
                 $labelLists .= '
-                    <option value="'.$listLabels->id_label.'">'.$listLabels->labels.'</option>
+                    <option value="'.$listLabels->id.'-'.$listLabels->id_label.'">'.$listLabels->labels.'</option>
                 ';
             }
+
+
             $data = array(
                 'label_lists'  => $labelLists,
+                'code' => 1
+            );
+            return json_encode($data);
+        }
+    }
+
+    public function get_net_gross_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $newData = str_replace('-',',',$request['id']);
+            $idData = explode(',',$newData);
+            $netWeights = DB::table('production_details')
+                            ->join('labels', 'labels.id', 'production_details.id_label')
+                            ->select('production_details.*','labels.id')
+                            ->where('production_details.id_production',$idData[0])
+                            ->where('production_details.id_label', $idData[1])
+                            ->pluck('production_details.berat_bersih')
+                            ->sum();
+            $grossWeights = DB::table('pre_crackings')
+                            ->select('pre_crackings.*')
+                            ->where('pre_crackings.id_production',$idData[0])
+                            ->where('pre_crackings.id_label',$idData[1])
+                            ->pluck('pre_crackings.berat_kusam')
+                            ->sum();
+            $net_weights = '';
+            $net_weights .= $netWeights;
+            $gross_weights = '';
+            $gross_weights .= $grossWeights;
+            $data = array(
+                'net_weights'  => $net_weights,
+                'gross_weights'  => $gross_weights,
                 'code' => 1
             );
             return json_encode($data);
@@ -161,7 +283,43 @@ class ShareLineController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        //if($request->ajax()) {
+            $newData = str_replace('-',',',$request['id']);
+            $idData = explode(',',$newData);
+            $list_user = $request['id_user_line'];
+            $list_user = implode(',', $list_user);
+            $add_share_line = DB::table('share_lines')
+            ->insert([
+                'id_production'=>$idData[0],
+                'id_label'=>$idData[1],
+                'line'=>$request['line'],
+                'id_leader'=>$request['id_leader'],
+                'id_user_line'=>$list_user,
+                'id_supervisor'=>$request['id_supervisor'],
+                'shift'=>$request['shift'],
+                'status'=>'Aktif',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Add Share Line',
+                'content_history'=>'Tambah Share Line',
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            if($add_share_line) {
+                return json_encode(['code'=>1,'message'=>'Simpan Share Line Berhasil.']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Simpan gagal, serta gagal ditambahkan ke Share Line.']);
+            }
+        //}
     }
 
     /**
