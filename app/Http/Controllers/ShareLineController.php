@@ -283,7 +283,7 @@ class ShareLineController extends Controller
      */
     public function store(Request $request)
     {
-        //if($request->ajax()) {
+        if($request->ajax()) {
             $newData = str_replace('-',',',$request['id']);
             $idData = explode(',',$newData);
             $list_user = $request['id_user_line'];
@@ -319,7 +319,7 @@ class ShareLineController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Simpan gagal, serta gagal ditambahkan ke Share Line.']);
             }
-        //}
+        }
     }
 
     /**
