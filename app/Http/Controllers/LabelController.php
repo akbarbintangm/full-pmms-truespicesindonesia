@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Label;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -26,29 +25,16 @@ class LabelController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalLabel = DB::table('labels')->count();
-        $allLabels = DB::table('labels')
-                    ->join('users as users1','users1.id','labels.created_by')
-                    ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
-                    ->join('suppliers','suppliers.id','labels.id_supplier')
-                    ->select(
-                        'labels.*',
-                        'raw_materials.nama_bahan_baku',
-                        'raw_materials.kode_bahan_baku',
-                        'suppliers.nama_supplier',
-                        'suppliers.kode_supplier',
-                        'users1.name as created_by')
-                    ->get();
-        $listRawMaterial = DB::table('raw_materials')->where('status','Aktif')->get();
-        $listSupplier = DB::table('suppliers')->where('status','Aktif')->get();
-        $listRawMaterials = DB::table('raw_materials')->where('status','Aktif')->get();
-        $listSuppliers = DB::table('suppliers')->where('status','Aktif')->get();
-        $listRawMaterials2 = DB::table('raw_materials')->where('status','Aktif')->get();
-        $listSuppliers2 = DB::table('suppliers')->where('status','Aktif')->get();
+        $listRawMaterial = DB::table('raw_materials')->where('status',1)->get();
+        $listSupplier = DB::table('suppliers')->where('status',1)->get();
+        $listRawMaterials = DB::table('raw_materials')->where('status',1)->get();
+        $listSuppliers = DB::table('suppliers')->where('status',1)->get();
+        $listRawMaterials2 = DB::table('raw_materials')->where('status',1)->get();
+        $listSuppliers2 = DB::table('suppliers')->where('status',1)->get();
         return view('label/label-print', compact(
             'firstName',
             'lastName',
             'countTotalLabel',
-            'allLabels',
             'listRawMaterial',
             'listSupplier',
             'listRawMaterials',
@@ -60,7 +46,7 @@ class LabelController extends Controller
 
     public function get_count_label_print(Request $request) {
         if ($request->ajax()) {
-            $countTotalLabel = DB::table('labels')->count();
+            $countTotalLabel = DB::table('labels')->where('status',1)->count();
             if ($countTotalLabel) {
                 return json_encode(['code'=>1,'count'=>$countTotalLabel]);
             } else {
@@ -87,7 +73,8 @@ class LabelController extends Controller
                         'suppliers.kode_supplier',
                         'labels.created_at',
                         'users1.name as created_by'
-                    );
+                    )
+                    ->where('labels.status',1);
             return Datatables::of($dataLabel)
                     ->addIndexColumn()
                     ->addColumn('label', function($row){
@@ -123,17 +110,6 @@ class LabelController extends Controller
 
     public function create(Request $request)
     {
-        /* $validated = $request->validate([
-            'berat_estimasi' => 'required|max:255',
-            'no_po' => 'required|max:255',
-            'bahan_baku' => 'required|max:255',
-            'supplier' => 'required|max:255',
-        ],[
-            'berat_estimasi' => 'This Field is Required',
-            'no_po' => 'This Field is Required',
-            'bahan_baku' => 'This Field is Required',
-            'supplier' => 'This Field is Required',
-        ]); */
         if ($request->ajax()) {
             $label = 'X' . '.' . $request['bahan_baku'] . '.' . $request['supplier'] . '.' . $request['no_po'];
             $label_barcode = 'X' . $request['bahan_baku'] . $request['supplier'] . $request['no_po'];
@@ -141,16 +117,17 @@ class LabelController extends Controller
             $supplier = DB::table('suppliers')->where('kode_supplier', $request['supplier'])->pluck('id')->first();
             $addLabel = DB::table('labels')
             ->insert([
-                'label' => $label,
-                'label_barcode' => $label_barcode,
-                'berat_estimasi' => $request['berat_estimasi'],
-                'no_po' => $request['no_po'],
-                'id_bahan_baku' => $raw_material,
-                'id_supplier' => $supplier,
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'label'=>$label,
+                'label_barcode'=>$label_barcode,
+                'berat_estimasi'=>$request['berat_estimasi'],
+                'no_po'=>$request['no_po'],
+                'id_bahan_baku'=>$raw_material,
+                'id_supplier'=>$supplier,
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ]);
             DB::table('histories')
             ->insert([
@@ -158,6 +135,7 @@ class LabelController extends Controller
                 'content_history'=>'Tambah Label Berhasil - '.$label,
                 'alert_history'=>'success',
                 'action_history'=>'check',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -173,17 +151,6 @@ class LabelController extends Controller
 
     public function update(Request $request, $id)
     {
-        /* $validated = $request->validate([
-            'berat_estimasi' => 'required',
-            'no_po' => 'required',
-            'bahan_baku' => 'required',
-            'supplier' => 'required',
-        ],[
-            'berat_estimasi' => 'This Field is Required',
-            'no_po' => 'This Field is Required',
-            'bahan_baku' => 'This Field is Required',
-            'supplier' => 'This Field is Required',
-        ]); */
         if ($request->ajax()) {
             $label = 'X' . '.' . $request['bahan_baku'] . '.' . $request['supplier'] . '.' . $request['no_po'];
             $label_barcode = 'X' . $request['bahan_baku'] . $request['supplier'] . $request['no_po'];
@@ -192,19 +159,19 @@ class LabelController extends Controller
             $editLabel = DB::table('labels')
                 ->where('id', $id)
                 ->update(array(
-                    'label' => $label,
-                    'label_barcode' => $label_barcode,
-                    'berat_estimasi' => $request['berat_estimasi'],
-                    'no_po' => $request['no_po'],
-                    'id_bahan_baku' => $raw_material,
-                    'id_supplier' => $supplier,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'label'=>$label,
+                    'label_barcode'=>$label_barcode,
+                    'berat_estimasi'=>$request['berat_estimasi'],
+                    'no_po'=>$request['no_po'],
+                    'id_bahan_baku'=>$raw_material,
+                    'id_supplier'=>$supplier,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ));
             $noLabel = DB::table('label_details')->select('no_bagian')->where('id_label', $id)->get();
-            foreach($noLabel as $key => $newNoLabel) {
+            foreach($noLabel as $key=>$newNoLabel) {
                 if($noLabel) {
                     $label_detail = $label.'/'.$newNoLabel->no_bagian;
                     $label_detail_barcode = $label_barcode.$newNoLabel->no_bagian;
@@ -226,6 +193,7 @@ class LabelController extends Controller
                 'content_history'=>'Update Label Berhasil - '.$label,
                 'alert_history'=>'success',
                 'action_history'=>'check',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -250,6 +218,7 @@ class LabelController extends Controller
                     'content_history'=>'Hapus Label '.$newDataId,
                     'alert_history'=>'danger',
                     'action_history'=>'trash',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,

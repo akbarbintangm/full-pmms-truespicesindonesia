@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\MenuAccess;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -25,22 +24,17 @@ class MenuAccessController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalMenuAccess = DB::table('menu_accesses')->where('status','Aktif')->count();
-        $allMenuAccess = DB::table('menu_accesses')
-                    ->join('users as users1','users1.id','menu_accesses.created_by')
-                    ->select('menu_accesses.*','users1.name as created_by')
-                    ->get();
+        $countTotalMenuAccess = DB::table('menu_accesses')->where('status',1)->count();
         return view('master/menu-access', compact(
             'firstName',
             'lastName',
-            'countTotalMenuAccess',
-            'allMenuAccess'
+            'countTotalMenuAccess'
         ));
     }
 
     public function get_count_menu_access(Request $request) {
         if ($request->ajax()) {
-            $countTotalMenuAccess = DB::table('menu_accesses')->where('status','Aktif')->count();
+            $countTotalMenuAccess = DB::table('menu_accesses')->where('status',1)->count();
             if ($countTotalMenuAccess) {
                 return json_encode(['code'=>1,'count'=>$countTotalMenuAccess]);
             } else {
@@ -63,7 +57,7 @@ class MenuAccessController extends Controller
                         'menu_accesses.created_at',
                         'users1.name as created_by'
                     )
-                    ->where('menu_accesses.status','Aktif')
+                    ->where('menu_accesses.status',1)
                     ;
             return Datatables::of($dataMenuAccess)
                     ->addIndexColumn()
@@ -104,19 +98,12 @@ class MenuAccessController extends Controller
             $list_menu = $request->input('list_menu');
             $list_menu = implode(',', $list_menu);
             $kode_role = abbreviate($request->input('role'));
-            /* $validated = $request->validate([
-                'role' => 'required|max:255',
-                'list_menu' => 'required',
-            ],[
-                'role' => 'The Field is required',
-                'list_menu' => 'The Field is required',
-            ]); */
             $addMenuAccess = DB::table('menu_accesses')
             ->insert([
                 'role'=>$request['role'],
                 'kode_role'=>$kode_role,
                 'list_menu'=>$list_menu,
-                'status'=>/* $request['status'] */ 'Aktif',
+                'status'=>/* $request['status'] */ 1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -128,6 +115,7 @@ class MenuAccessController extends Controller
                     'content_history'=>'Tambah Menu Akses - '.$request['role'],
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -145,13 +133,6 @@ class MenuAccessController extends Controller
     {
         if ($request->ajax()) {
             $kode_role = abbreviate($request['role']);
-            /* $validated = $request->validate([
-                'role' => 'required|max:255',
-                'list_menu' => 'required|max:255',
-            ],[
-                'role' => 'The Field is required',
-                'list_menu' => 'The Field is required',
-            ]); */
             if($request['list_menu'] == null) {
                 $editMenuAccess = DB::table('menu_accesses')
                 ->where('id',$id)
@@ -182,6 +163,7 @@ class MenuAccessController extends Controller
                 'content_history'=>'Edit Menu Access - '.$request['role'],
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -206,6 +188,7 @@ class MenuAccessController extends Controller
                 'content_history'=>'Nonaktif Menu Access - '.$newDataId,
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -219,9 +202,9 @@ class MenuAccessController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'status' => 'Nonaktif',
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'status'=>0,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             if($editMenuAccess) {
                 return json_encode(['code'=>1,'message'=>'Hapus menu akses berhasil.']);

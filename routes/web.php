@@ -59,6 +59,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', 'index')->name('home');
         Route::get('/home', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
+        Route::get('/home/all-production', 'get_all_production')->name('all-production-home');
     });
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {

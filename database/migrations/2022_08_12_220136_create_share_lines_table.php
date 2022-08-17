@@ -22,7 +22,7 @@ return new class extends Migration
             $table->string('id_user_line');
             $table->bigInteger('id_supervisor');
             $table->bigInteger('shift');
-            $table->string('status');
+            $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

@@ -19,17 +19,12 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class PreCrackingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index(Request $request, $id, $sid)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
+        $lastName = $name_array[count($name_array)-1];
         $countTotalPreCracking = DB::table('pre_crackings')
                                         ->select('pre_crackings.*')
                                         ->where('pre_crackings.id_production',$id)
@@ -324,6 +319,7 @@ class PreCrackingController extends Controller
                         'content_history'=>'Tambah Pre Cracking - '.$get_id_label.' - '.$get_no_bagian,
                         'alert_history'=>'success',
                         'action_history'=>'check',
+                        'status'=>1,
                         'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
                         'updated_by'=>Auth::user()->id,
@@ -342,28 +338,17 @@ class PreCrackingController extends Controller
         }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
 
-    public function save(PreCracking $preCracking, Request $request, $id, $sid, $tid)
+    public function save( Request $request, $id, $sid, $tid)
     {
         if($request->ajax()) {
             $get_label = DB::table('label_details')
@@ -429,6 +414,7 @@ class PreCrackingController extends Controller
                     'content_history'=>'Simpan Pre Cracking - '.$sid.' - '.$tid,
                     'alert_history'=>'success',
                     'action_history'=>'check',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -488,6 +474,7 @@ class PreCrackingController extends Controller
                             'content_history'=>'Simpan Cracking Tidak Kusam - '.$sid.' - '.$tid,
                             'alert_history'=>'success',
                             'action_history'=>'check',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -499,6 +486,7 @@ class PreCrackingController extends Controller
                             'content_history'=>'Simpan Cracking Kusam - '.$sid.' - '.$tid,
                             'alert_history'=>'success',
                             'action_history'=>'check',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -567,6 +555,7 @@ class PreCrackingController extends Controller
                             'content_history'=>'Simpan Cracking Tidak Kusam - '.$sid.' - '.$tid,
                             'alert_history'=>'success',
                             'action_history'=>'check',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -578,6 +567,7 @@ class PreCrackingController extends Controller
                             'content_history'=>'Simpan Cracking Kusam - '.$sid.' - '.$tid,
                             'alert_history'=>'success',
                             'action_history'=>'check',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -596,46 +586,27 @@ class PreCrackingController extends Controller
         }
     }
 
-    public function save_all(PreCracking $preCracking, Request $request, $id, $sid)
+    public function save_all( Request $request, $id, $sid)
     {
-        return redirect()->route('mesin-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Simpan Pre Cracking berhasil. Mohon isi data Cracking.');
+        return redirect()->route('mesin-cracking', ['id'=>$id, 'sid'=>$sid])->with('success', 'Simpan Pre Cracking berhasil. Mohon isi data Cracking.');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\PreCracking  $preCracking
-     * @return \Illuminate\Http\Response
-     */
-    public function show(PreCracking $preCracking)
+    public function show()
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\PreCracking  $preCracking
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(PreCracking $preCracking)
+    public function edit()
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\PreCracking  $preCracking
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, PreCracking $preCracking)
+    public function update(Request $request)
     {
         //
     }
 
-    public function print(PreCracking $preCracking, Request $request, $id, $sid, $tid)
+    public function print( Request $request, $id, $sid, $tid)
     {
         $printCracking = DB::table('crackings')
             ->join('labels', 'labels.id', 'crackings.id_label')
@@ -650,6 +621,7 @@ class PreCrackingController extends Controller
                 'content_history'=>'Print Cracking - '.$id.$sid.$tid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -660,7 +632,7 @@ class PreCrackingController extends Controller
             ))/* ->with('success', 'Label berhasil di Print.') */;
     }
 
-    public function print_all(PreCracking $preCracking, Request $request, $id, $sid, $data)
+    public function print_all( Request $request, $id, $sid, $data)
     {
         $newData = str_replace('-',',',$data);
         $arrayData = explode(',',$newData);
@@ -677,6 +649,7 @@ class PreCrackingController extends Controller
                 'content_history'=>'Print Cracking - '.$id.$data,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -687,13 +660,7 @@ class PreCrackingController extends Controller
             ));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\PreCracking  $preCracking
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(PreCracking $preCracking, Request $request, $id, $sid, $tid)
+    public function destroy( Request $request, $id, $sid, $tid)
     {
         if($request->ajax()) {
             $delete_pre_cracking = DB::table('pre_crackings')
@@ -716,6 +683,7 @@ class PreCrackingController extends Controller
                 'content_history'=>'Delete Pre Cracking - '.$sid.$tid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -729,7 +697,7 @@ class PreCrackingController extends Controller
         }
     }
 
-    public function destroy_all(PreCracking $preCracking, Request $request, $id, $sid)
+    public function destroy_all( Request $request, $id, $sid)
     {
         if($request->ajax()) {
             $delete_all_pre_cracking = DB::table('pre_crackings')
@@ -750,6 +718,7 @@ class PreCrackingController extends Controller
                 'content_history'=>'Delete Pre Cracking - '.$sid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,

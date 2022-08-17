@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Supplier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -25,24 +24,19 @@ class SupplierController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalSupplier = DB::table('suppliers')->where('status','Aktif')->count();
+        $countTotalSupplier = DB::table('suppliers')->where('status',1)->count();
         $lastID = DB::table('suppliers')->latest()->first();
-        $allSuppliers = DB::table('suppliers')
-                    ->join('users as users1','users1.id','suppliers.created_by')
-                    ->select('suppliers.*','users1.name as created_by')
-                    ->get();
         return view('master/supplier', compact(
             'firstName',
             'lastName',
             'countTotalSupplier',
-            'lastID',
-            'allSuppliers'
+            'lastID'
         ));
     }
 
     public function get_count_suppliers(Request $request) {
         if ($request->ajax()) {
-            $countTotalSupplier = DB::table('suppliers')->where('status','Aktif')->count();
+            $countTotalSupplier = DB::table('suppliers')->where('status',1)->count();
             if ($countTotalSupplier) {
                 return json_encode(['code'=>1,'count'=>$countTotalSupplier]);
             } else {
@@ -63,7 +57,7 @@ class SupplierController extends Controller
                         'suppliers.created_at',
                         'users1.name as created_by'
                     )
-                    ->where('suppliers.status','Aktif')
+                    ->where('suppliers.status',1)
                     ;
             return Datatables::of($dataSuppliers)
                     ->addIndexColumn()
@@ -95,15 +89,6 @@ class SupplierController extends Controller
 
     public function create(Request $request)
     {
-        /* $validated = $request->validate([
-            'nama_supplier' => 'required|max:255',
-            'kode_supplier' => 'required|max:255',
-            'no_kode_supplier' => 'required'
-        ], [
-            'nama_supplier' => 'The Field is required',
-            'kode_supplier' => 'The Field is required',
-            'no_kode_supplier' => 'The Field is required'
-        ]); */
         if($request->ajax()) {
             $newName = Str::title($request['nama_supplier']);
             $newCode = Str::upper($request['kode_supplier']);
@@ -111,14 +96,14 @@ class SupplierController extends Controller
             $newNumCode = $lastID + 1;
             $addSupplier = DB::table('suppliers')
                 ->insert([
-                    'nama_supplier' => $newName,
-                    'kode_supplier' => $newCode,
-                    'no_kode_supplier' => $newNumCode,
-                    'status' => 'Aktif',
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'nama_supplier'=>$newName,
+                    'kode_supplier'=>$newCode,
+                    'no_kode_supplier'=>$newNumCode,
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ]);
             DB::table('histories')
                 ->insert([
@@ -126,6 +111,7 @@ class SupplierController extends Controller
                     'content_history'=>'Tambah Supplier - '.$newName,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -141,15 +127,6 @@ class SupplierController extends Controller
 
     public function update(Request $request, $id)
     {
-        /* $validated = $request->validate([
-            'nama_supplier' => 'required|max:255',
-            'kode_supplier' => 'required|max:255',
-            'no_kode_supplier' => 'required',
-        ], [
-            'nama_supplier' => 'The Field is required',
-            'kode_supplier' => 'The Field is required',
-            'no_kode_supplier' => 'The Field is required',
-        ]); */
         if($request->ajax()) {
             $newName = Str::title($request['nama_supplier']);
             $newCode = Str::upper($request['kode_supplier']);
@@ -157,14 +134,14 @@ class SupplierController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'nama_supplier' => $newName,
-                'kode_supplier' => $newCode,
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'nama_supplier'=>$newName,
+                'kode_supplier'=>$newCode,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             $getLabel = DB::table('labels')->select('labels.*')->where('id_supplier',$id)->orWhere('id',$request['id'])->get();
             if($getLabel) {
-                foreach($getLabel as $key => $newLabels) {
+                foreach($getLabel as $key=>$newLabels) {
                     $explodedLabel = explode('.', $newLabels->label);
                     $newLabel = $explodedLabel[0].'.'.$explodedLabel[1].'.'.$request['kode_supplier'].'.'.$explodedLabel[3];
                     $newLabelBarcode = $explodedLabel[0].$explodedLabel[1].$request['kode_supplier'].$explodedLabel[3];
@@ -175,8 +152,8 @@ class SupplierController extends Controller
                         ->orWhere('id',$request['id'])
                         ->where('id',$searchOldLabel)
                         ->update(array(
-                            'label' => $newLabel,
-                            'label_barcode' => $newLabelBarcode
+                            'label'=>$newLabel,
+                            'label_barcode'=>$newLabelBarcode
                         ));
                         DB::table('histories')
                         ->insert([
@@ -184,6 +161,7 @@ class SupplierController extends Controller
                             'content_history'=>'Edit Kode Supplier pada Label Incoming - '.$newLabel,
                             'alert_history'=>'success',
                             'action_history'=>'plus',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -194,7 +172,7 @@ class SupplierController extends Controller
             }
             $getLabelDetail = DB::table('label_details')->join('labels','labels.id','label_details.id_label')->select('label_details.*','labels.id_supplier')->where('labels.id_supplier',$id)->get();
             if($getLabelDetail) {
-                foreach($getLabelDetail as $key => $newLabelDetails) {
+                foreach($getLabelDetail as $key=>$newLabelDetails) {
                     $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
                     $explodedLabelDetail = explode('.', $replaceLabelDetail);
                     $newLabelDetail = $explodedLabelDetail[0].'.'.$explodedLabelDetail[1].'.'.$request['kode_supplier'].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
@@ -232,6 +210,7 @@ class SupplierController extends Controller
                             'content_history'=>'Edit Kode Supplier pada Detaail Label Incoming - '.$newLabelDetail,
                             'alert_history'=>'success',
                             'action_history'=>'plus',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -246,6 +225,7 @@ class SupplierController extends Controller
                 'content_history'=>'Edit Supplier - '.$newName,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -270,6 +250,7 @@ class SupplierController extends Controller
                 'content_history'=>'Nonaktif Supplier - '.$newDataId,
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -279,9 +260,9 @@ class SupplierController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'status' => 'Nonaktif',
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'status'=>0,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             /* $deleteData = DB::table('suppliers')
                 ->where('suppliers.id', $id)

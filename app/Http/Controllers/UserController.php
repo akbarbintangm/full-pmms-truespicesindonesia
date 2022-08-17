@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
 use Illuminate\Http\Request;
@@ -19,6 +18,15 @@ use DataTables;
 use Response;
 use \Kbs1\Abbreviations\HasAbbreviation;
 
+/* DON'T DELETE FOR FURUTE*/
+/* $validated = $request->validate([
+    'password_old'=>'required',
+    'password_new'=>'required',
+], [
+    'password_old'=>'The Field is required',
+    'password_new'=>'The Field is required',
+]); */
+
 class UserController extends Controller
 {
     public function index(Request $request)
@@ -29,17 +37,11 @@ class UserController extends Controller
         $lastName = $name_array[count($name_array)-1];
         $countTotalUser = DB::table('users')->count();
         $lastID = DB::table('users')->latest()->first();
-        $allUsers = DB::table('users')
-                    ->join('users as users1','users1.id','users.created_by')
-                    ->join('menu_accesses','menu_accesses.kode_role','users.role')
-                    ->select('users.*','users1.name as created_by','menu_accesses.role')
-                    ->get();
         $roleSelect1 = DB::table('menu_accesses')->get();
         $roleSelect2 = DB::table('menu_accesses')->get();
         return view('master/user', compact(
             'countTotalUser',
             'lastID',
-            'allUsers',
             'roleSelect1',
             'roleSelect2',
             'firstName',
@@ -115,38 +117,26 @@ class UserController extends Controller
 
     public function create(Request $request)
     {
-        /* $validated = $request->validate([
-            'name' => 'required|max:255',
-            'email' => 'required|email|unique:users',
-            'role' => 'required|max:255',
-            'phone' => 'required|max:255',
-        ], [
-            'name' => 'The Field is required',
-            'email' => 'The Field is required',
-            'role' => 'The Field is required',
-            'phone' => 'The Field is required',
-        ]); */
         if($request->ajax()) {
             $password = Hash::make('truespices');
-            $status = 'Nonaktif';
             $newEmail = Str::lower($request['email_user']);
             $newName = Str::title($request['name_user']);
             $userCheck = DB::table('users')->where('email',$newEmail)->first();
             if (!$userCheck) {
                 DB::table('users')
                     ->insert([
-                        'name' => $newName,
-                        'phone' => $request['phone_user'],
-                        'staff_code' => null,
-                        'status_sdm' => null,
-                        'status' => $status,
-                        'role' => $request['role_user'],
-                        'email' => $newEmail,
-                        'password' => $password,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
+                        'name'=>$newName,
+                        'phone'=>$request['phone_user'],
+                        'staff_code'=>null,
+                        'status_sdm'=>null,
+                        'status'=>0,
+                        'role'=>$request['role_user'],
+                        'email'=>$newEmail,
+                        'password'=>$password,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
                     ]);
                 DB::table('histories')
                 ->insert([
@@ -154,6 +144,7 @@ class UserController extends Controller
                     'content_history'=>'Tambah User '.$newEmail,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -167,6 +158,7 @@ class UserController extends Controller
                     'content_history'=>'Registrasi User oleh Admin',
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>$newDataId,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>$newDataId,
@@ -185,9 +177,9 @@ class UserController extends Controller
             $confirmData = DB::table('users')
                 ->where('id', $id)
                 ->update(array(
-                    'status' => 'Aktif',
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'status'=>1,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ));
             $pluckId = DB::table('users')->where('id',$id)->pluck('email');
             $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
@@ -197,6 +189,7 @@ class UserController extends Controller
                     'content_history'=>'Konfirmasi User '.$newDataId,
                     'alert_history'=>'success',
                     'action_history'=>'check',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -208,6 +201,7 @@ class UserController extends Controller
                     'content_history'=>'Akun Anda Terkonfirmasi',
                     'alert_history'=>'success',
                     'action_history'=>'check',
+                    'status'=>1,
                     'created_by'=>$id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>$id,
@@ -227,9 +221,9 @@ class UserController extends Controller
             $confirmData = DB::table('users')
                 ->where('id', $id)
                 ->update(array(
-                    'status' => 'Nonaktif',
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'status'=>0,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ));
             $pluckId = DB::table('users')->where('id',$id)->pluck('email');
             $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
@@ -239,6 +233,7 @@ class UserController extends Controller
                     'content_history'=>'Batal Konfirmasi User '.$newDataId,
                     'alert_history'=>'success',
                     'action_history'=>'minus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -250,6 +245,7 @@ class UserController extends Controller
                     'content_history'=>'Akun Anda tidak dikonfirmasi',
                     'alert_history'=>'warning',
                     'action_history'=>'minus',
+                    'status'=>1,
                     'created_by'=>$id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>$id,
@@ -265,17 +261,6 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        /* $validated = $request->validate([
-            'name' => 'required|max:255',
-            'email' => 'required|email',
-            'role' => 'required|max:255',
-            'phone' => 'required|max:255',
-        ], [
-            'name' => 'The Field is required',
-            'email' => 'The Field is required',
-            'role' => 'The Field is required',
-            'phone' => 'The Field is required',
-        ]); */
         if($request->ajax()) {
             $newEmail = Str::lower($request['email_user']);
             $newName = Str::title($request['name_user']);
@@ -283,16 +268,16 @@ class UserController extends Controller
                 ->where('users.id', $id)
                 ->orWhere('users.id', $request['id'])
                 ->update(array(
-                    'name' => $request['name_user'],
-                    'phone' => $request['phone_user'],
+                    'name'=>$request['name_user'],
+                    'phone'=>$request['phone_user'],
                     /* 'staff_code'=>null,
                     'status_sdm'=>null,
                     'status'=>$status, */
-                    'role' => $request['role_user'],
-                    'email' => $request['email_user'],
+                    'role'=>$request['role_user'],
+                    'email'=>$request['email_user'],
                     /* 'password'=>$password, */
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ));
             DB::table('histories')
                 ->insert([
@@ -300,6 +285,7 @@ class UserController extends Controller
                     'content_history'=>'Update User '.$newEmail,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -324,6 +310,7 @@ class UserController extends Controller
                     'content_history'=>'Hapus User '.$newDataId,
                     'alert_history'=>'danger',
                     'action_history'=>'trash',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -360,19 +347,19 @@ class UserController extends Controller
     public function update_profile(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required',
-            'phone' => 'required',
+            'name'=>'required',
+            'phone'=>'required',
         ], [
-            'name' => 'The Field is required',
-            'phone' => 'The Field is required',
+            'name'=>'The Field is required',
+            'phone'=>'The Field is required',
         ]);
         DB::table('users')
             ->where('id', Auth::user()->id)
             ->update(array(
-                'name' => $validated['name'],
-                'phone' => $validated['phone'],
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'name'=>$validated['name'],
+                'phone'=>$validated['phone'],
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
         DB::table('histories')
             ->insert([
@@ -380,6 +367,7 @@ class UserController extends Controller
                 'content_history'=>'Update Data Profil',
                 'alert_history'=>'success',
                 'action_history'=>'user-alt',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -391,13 +379,6 @@ class UserController extends Controller
     public function update_password_profile(Request $request)
     {
         if($request->ajax()) {
-            /* $validated = $request->validate([
-                'password_old' => 'required',
-                'password_new' => 'required',
-            ], [
-                'password_old' => 'The Field is required',
-                'password_new' => 'The Field is required',
-            ]); */
             $password = User::where('id',Auth::user()->id)->pluck('password')->first();
             $output = '';
             $data_return = '';
@@ -412,9 +393,9 @@ class UserController extends Controller
                 DB::table('users')
                     ->where('id', Auth::user()->id)
                     ->update(array(
-                        'password' => $request['password_new'],
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
+                        'password'=>$request['password_new'],
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
                     ));
                 DB::table('histories')
                     ->insert([
@@ -422,6 +403,7 @@ class UserController extends Controller
                         'content_history'=>'Update Password Profil',
                         'alert_history'=>'success',
                         'action_history'=>'shield',
+                        'status'=>1,
                         'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
                         'updated_by'=>Auth::user()->id,
@@ -429,8 +411,8 @@ class UserController extends Controller
                     ]);
                 $data_return .= 'CONNECTION OK';
                 $data = array(
-                    'alert_data'  => $output,
-                    'return_data' => $data_return
+                    'alert_data'=>$output,
+                    'return_data'=>$data_return
                 );
                 return json_encode($data);
             }
@@ -442,7 +424,7 @@ class UserController extends Controller
                     </div>
                 ';
                 $data = array(
-                    'alert_data'  => $output
+                    'alert_data'=>$output
                 );
                 return json_encode($data);
             }
@@ -474,6 +456,7 @@ class UserController extends Controller
                         'histories.action_history',
                         'histories.created_at'
                     )
+                    ->where('histories.status',1)
                     ->orderBy('histories.created_at','DESC');
             return Datatables::of($allActivityUsers)
                     ->addIndexColumn()
@@ -508,6 +491,7 @@ class UserController extends Controller
                         'histories.action_history',
                         'histories.created_at'
                     )
+                    ->where('histories.status',1)
                     ->orderBy('histories.created_at','DESC');
             return Datatables::of($todayActivityUsers)
                     ->addIndexColumn()
@@ -534,6 +518,7 @@ class UserController extends Controller
             $weeklyActivityUsers = DB::table('histories')
                     ->join('users','users.id','histories.created_by')
                     ->where('histories.created_by',Auth::user()->id)
+                    ->where('histories.status',1)
                     ->whereBetween('histories.created_at', [
                         Carbon::now()->startOfWeek(),
                         Carbon::now()->endOfWeek()
@@ -571,6 +556,7 @@ class UserController extends Controller
             $monthlyActivityUsers = DB::table('histories')
                     ->join('users','users.id','histories.created_by')
                     ->where('histories.created_by',Auth::user()->id)
+                    ->where('histories.status',1)
                     ->whereBetween('histories.created_at', [
                         Carbon::now()->startOfMonth(),
                         Carbon::now()->endOfMonth()

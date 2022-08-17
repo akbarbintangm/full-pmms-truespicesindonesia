@@ -439,18 +439,14 @@
                 serverSide: true,
                 ajax: "{{ route('all-user') }}",
                 columns: [
-                {data: 'id', name: 'users.id', orderable:true, searchable:false},
+                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable:false, searchable:false},
                 {data: 'profil', name: 'users.name', orderable:true, searchable:true},
                 {data: 'role', name: 'users.role', orderable:true, searchable:true},
                 {data: 'status', name: 'users.status', orderable:true, searchable:true},
                 {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
-            })/* .on('draw', function(){
-            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-            $('input[name="main_checkbox"]').prop('checked', false);
-            $('button#deleteAllBtn').addClass('d-none');
-            }) */;
+            });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');

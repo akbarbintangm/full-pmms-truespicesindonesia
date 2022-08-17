@@ -101,7 +101,7 @@ class RegisterController extends Controller
         $newName = Str::title($validated['name']);
         $validated['password'] = Hash::make($validated['password']);
         $role = 'FIN';
-        $status = 'Nonaktif';
+        $status = 0;
         $userCheck = DB::table('users')->where('email',$newEmail)->first();
         if(!$userCheck) {
             DB::table('users')
@@ -133,6 +133,7 @@ class RegisterController extends Controller
                 'content_history'=>'Pendaftaran Akun berhasil',
                 'alert_history'=>'success',
                 'action_history'=>'user-check',
+                'status'=>1,
                 'created_by'=>$newDataId,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>$newDataId,

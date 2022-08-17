@@ -19,6 +19,7 @@ return new class extends Migration
             $table->bigInteger('id_label');
             $table->integer('shift');
             $table->bigInteger('jumlah_permintaan');
+            $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

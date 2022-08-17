@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ShareLine;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -19,29 +18,24 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class ShareLineController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index(Request $request)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalProduction = DB::table('share_lines')->where('status','Aktif')->count();
+        $countTotalProduction = DB::table('share_lines')->where('status',1)->count();
         $listLeaders = DB::table('users')
             ->select('users.*')
-            ->where('users.status','Aktif')
+            ->where('users.status',1)
             ->get();
         $listUsers = DB::table('users')
             ->select('users.*')
-            ->where('users.status','Aktif')
+            ->where('users.status',1)
             ->get();
         $listSupervisors = DB::table('users')
             ->select('users.*')
-            ->where('users.status','Aktif')
+            ->where('users.status',1)
             ->get();
         return view('produksi/share-line', compact(
             'firstName',
@@ -78,10 +72,6 @@ class ShareLineController extends Controller
                                 );
             return Datatables::of($dataShareLine)
                     ->addIndexColumn()
-                    /* ->addColumn('id', function($row){
-                        $dataShareLine['id'] = $row->id;
-                        return view('components.production.share-line.id', $dataShareLine);
-                    }) */
                     ->addColumn('label', function($row){
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['label'] = $row->label;
@@ -120,7 +110,7 @@ class ShareLineController extends Controller
                         $dataShareLine['id'] = $row->id;
                         return view('components.production.share-line.button-action', $dataShareLine);
                     }) */
-                    ->rawColumns([/* 'id', */'label','line','leader','shift','supervisor','keterangan','sorting'/* ,'action' */])
+                    ->rawColumns(['label','line','leader','shift','supervisor','keterangan','sorting'/* ,'action' */])
                     ->escapeColumns([])
                     ->make();
         }
@@ -130,7 +120,7 @@ class ShareLineController extends Controller
     {
         if ($request->ajax()) {
             $countTotalShareLine = DB::table('share_lines')
-                ->where('status','Aktif')
+                ->where('status',1)
                 ->count();
             if ($countTotalShareLine) {
                 return json_encode(['code'=>1,'count'=>$countTotalShareLine]);
@@ -147,22 +137,20 @@ class ShareLineController extends Controller
             $listLabels = DB::table('productions')
             ->join('labels','labels.id','productions.id_label')
             ->select('productions.id','productions.id_label','labels.label as labels')
-            /* ->where('productions.status','Aktif') */
-            /* ->where('labels.status','Aktif') */
+            /* ->where('productions.status',1) */
+            ->where('labels.status',1)
             ->get();
 
             $labelLists = '';
             $labelLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listLabels as $key => $listLabels) {
+            foreach($listLabels as $key=>$listLabels) {
                 $labelLists .= '
                     <option value="'.$listLabels->id.'-'.$listLabels->id_label.'">'.$listLabels->labels.'</option>
                 ';
             }
-
-
             $data = array(
-                'label_lists'  => $labelLists,
-                'code' => 1
+                'label_lists'=>$labelLists,
+                'code'=>1
             );
             return json_encode($data);
         }
@@ -187,13 +175,13 @@ class ShareLineController extends Controller
                             ->pluck('pre_crackings.berat_kusam')
                             ->sum();
             $net_weights = '';
-            $net_weights .= $netWeights;
             $gross_weights = '';
+            $net_weights .= $netWeights;
             $gross_weights .= $grossWeights;
             $data = array(
-                'net_weights'  => $net_weights,
-                'gross_weights'  => $gross_weights,
-                'code' => 1
+                'net_weights'=>$net_weights,
+                'gross_weights'=>$gross_weights,
+                'code'=>1
             );
             return json_encode($data);
         }
@@ -204,18 +192,16 @@ class ShareLineController extends Controller
         if($request->ajax()) {
             $listLeaders = DB::table('users')
             ->select('users.*')
-            ->where('users.status','Aktif')
+            ->where('users.status',1)
             ->get();
             $leaderLists = '';
             $leaderLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listLeaders as $key => $listLeaders) {
-                $leaderLists .= '
-                    <option value="'.$listLeaders->id.'">'.$listLeaders->name.'</option>
-                ';
+            foreach($listLeaders as $key=>$listLeaders) {
+                $leaderLists .= '<option value="'.$listLeaders->id.'">'.$listLeaders->name.'</option>';
             }
             $data = array(
-                'leader_lists'  => $leaderLists,
-                'code' => 1
+                'leader_lists'=>$leaderLists,
+                'code'=>1
             );
             return json_encode($data);
         }
@@ -226,18 +212,16 @@ class ShareLineController extends Controller
         if($request->ajax()) {
             $listUsers = DB::table('users')
             ->select('users.*')
-            ->where('users.status','Aktif')
+            ->where('users.status',1)
             ->get();
             $userLists = '';
             $userLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listUsers as $key => $listUsers) {
-                $userLists .= '
-                    <option value="'.$listUsers->id.'">'.$listUsers->name.'</option>
-                ';
+            foreach($listUsers as $key=>$listUsers) {
+                $userLists .= '<option value="'.$listUsers->id.'">'.$listUsers->name.'</option>';
             }
             $data = array(
-                'user_lists'  => $userLists,
-                'code' => 1
+                'user_lists'=>$userLists,
+                'code'=>1
             );
             return json_encode($data);
         }
@@ -248,39 +232,25 @@ class ShareLineController extends Controller
         if($request->ajax()) {
             $listSupervisor = DB::table('users')
             ->select('users.*')
-            ->where('users.status','Aktif')
+            ->where('users.status',1)
             ->get();
             $supervisorLists = '';
             $supervisorLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listSupervisor as $key => $listSupervisor) {
-                $supervisorLists .= '
-                    <option value="'.$listSupervisor->id.'">'.$listSupervisor->name.'</option>
-                ';
+            foreach($listSupervisor as $key=>$listSupervisor) {
+                $supervisorLists .= '<option value="'.$listSupervisor->id.'">'.$listSupervisor->name.'</option>';
             }
             $data = array(
-                'supervisor_lists'  => $supervisorLists,
-                'code' => 1
+                'supervisor_lists'=>$supervisorLists,
+                'code'=>1
             );
             return json_encode($data);
         }
     }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         if($request->ajax()) {
@@ -297,7 +267,7 @@ class ShareLineController extends Controller
                 'id_user_line'=>$list_user,
                 'id_supervisor'=>$request['id_supervisor'],
                 'shift'=>$request['shift'],
-                'status'=>'Aktif',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -309,6 +279,7 @@ class ShareLineController extends Controller
                 'content_history'=>'Tambah Share Line',
                 'alert_history'=>'success',
                 'action_history'=>'check',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -322,47 +293,22 @@ class ShareLineController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\ShareLine  $shareLine
-     * @return \Illuminate\Http\Response
-     */
-    public function show(ShareLine $shareLine)
+    public function show()
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\ShareLine  $shareLine
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(ShareLine $shareLine)
+    public function edit()
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\ShareLine  $shareLine
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, ShareLine $shareLine)
+    public function update(Request $request)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\ShareLine  $shareLine
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(ShareLine $shareLine)
+    public function destroy()
     {
         //
     }

@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\SackWeight;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -19,24 +18,19 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class SackWeightController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index(Request $request)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        $countTotalSackWeight = DB::table('sack_weights')->where('status','Aktif')->count();
+        $lastName = $name_array[count($name_array)-1];
+        $countTotalSackWeight = DB::table('sack_weights')->where('status',1)->count();
         return view('master/berat-sak', compact('firstName','lastName','countTotalSackWeight'));
     }
 
     public function get_count_sack_weight(Request $request) {
         if ($request->ajax()) {
-            $countTotalSackWeight = DB::table('sack_weights')->where('status','Aktif')->count();
+            $countTotalSackWeight = DB::table('sack_weights')->where('status',1)->count();
             if ($countTotalSackWeight) {
                 return json_encode(['code'=>1,'count'=>$countTotalSackWeight]);
             } else {
@@ -57,7 +51,7 @@ class SackWeightController extends Controller
                         'sack_weights.created_at',
                         'users1.name as created_by'
                     )
-                    ->where('sack_weights.status','Aktif')
+                    ->where('sack_weights.status',1)
                     ;
             return Datatables::of($dataSackWeight)
                     ->addIndexColumn()
@@ -82,27 +76,17 @@ class SackWeightController extends Controller
         }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
-        /* $request = $request->validate([
-            'berat_sak' => 'required|max:255'
-        ], [
-            'berat_sak' => 'The Field is required'
-        ]); */
         if($request->ajax()) {
             $addSackWeight = DB::table('sack_weights')
             ->insert([
-                'sack_weight' => $request['berat_sak'],
-                'status' => 'Aktif',
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'sack_weight'=>$request['berat_sak'],
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ]);
             DB::table('histories')
             ->insert([
@@ -110,6 +94,7 @@ class SackWeightController extends Controller
                 'content_history'=>'Tambah Berat Sak - '.$request['berat_sak'].' Kg',
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -123,61 +108,31 @@ class SackWeightController extends Controller
         }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\SackWeight  $sackWeight
-     * @return \Illuminate\Http\Response
-     */
     public function show(SackWeight $sackWeight)
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\SackWeight  $sackWeight
-     * @return \Illuminate\Http\Response
-     */
     public function edit(SackWeight $sackWeight)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\SackWeight  $sackWeight
-     * @return \Illuminate\Http\Response
-     */
     public function update(Request $request, SackWeight $sackWeight, $id)
     {
-        /* $request = $request->validate([
-            'berat_sak' => 'required|max:255'
-        ], [
-            'berat_sak' => 'The Field is required'
-        ]); */
         if($request->ajax()) {
             $updateSackWeight = DB::table('sack_weights')
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'sack_weight' => $request['berat_sak'],
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'sack_weight'=>$request['berat_sak'],
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             DB::table('histories')
             ->insert([
@@ -185,6 +140,7 @@ class SackWeightController extends Controller
                 'content_history'=>'Update Berat Sak - '.$request['berat_sak'].' Kg',
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -198,12 +154,6 @@ class SackWeightController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\SackWeight  $sackWeight
-     * @return \Illuminate\Http\Response
-     */
     public function destroy(SackWeight $sackWeight, Request $request, $id)
     {
         if ($request->ajax()) {
@@ -215,6 +165,7 @@ class SackWeightController extends Controller
                 'content_history'=>'Nonaktif Berat Sak - '.$newDataId.' Kg',
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -228,9 +179,9 @@ class SackWeightController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'status' => 'Nonaktif',
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'status'=>0,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             if($editMenuAccess) {
                 return json_encode(['code'=>1,'message'=>'Hapus berat sak berhasil.']);

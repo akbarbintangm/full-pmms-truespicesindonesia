@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Cracking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -18,11 +17,6 @@ use Response;
 
 class CrackingController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index(Request $request, $id, $sid)
     {
         $initialsName = Auth::user()->name;
@@ -499,6 +493,7 @@ class CrackingController extends Controller
                             'content_history'=>'Tambah Cracking - '.$get_id_label.' - '.$get_no_bagian,
                             'alert_history'=>'success',
                             'action_history'=>'check',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -520,30 +515,19 @@ class CrackingController extends Controller
         }
     } */
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create(Request $request)
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
 
-    public function save(Cracking $cracking, Request $request, $id, $sid, $tid, $fid)
+    public function save(Request $request, $id, $sid, $tid, $fid)
     {
-        //if($request->ajax()) {
+        if($request->ajax()) {
             $crackings_data = DB::table('crackings')
                                     ->where('id_production',$id)
                                     ->where('id_label',$sid)
@@ -574,6 +558,7 @@ class CrackingController extends Controller
                         'content_history'=>'Simpan Cracking - '.$sid.' - '.$tid,
                         'alert_history'=>'success',
                         'action_history'=>'check',
+                        'status'=>1,
                         'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
                         'updated_by'=>Auth::user()->id,
@@ -585,49 +570,30 @@ class CrackingController extends Controller
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }
             }
-        //}
+        }
     }
 
-    public function save_all(Cracking $cracking, Request $request, $id, $sid)
+    public function save_all(Request $request, $id, $sid)
     {
         return redirect()->route('share-line')->with('success', 'Simpan Cracking berhasil. Mohon isi data Share Line.');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Cracking  $cracking
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Cracking $cracking)
+    public function show()
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Cracking  $cracking
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Cracking $cracking)
+    public function edit()
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Cracking  $cracking
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Cracking $cracking)
+    public function update(Request $request)
     {
         //
     }
 
-    public function print(Cracking $cracking, Request $request, $id, $sid, $tid, $fid)
+    public function print(Request $request, $id, $sid, $tid, $fid)
     {
         $printCracking = DB::table('crackings')
             ->join('labels', 'labels.id', 'crackings.id_label')
@@ -643,6 +609,7 @@ class CrackingController extends Controller
                 'content_history'=>'Print Cracking - '.$id.$sid.$tid.$fid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -653,7 +620,7 @@ class CrackingController extends Controller
             ))/* ->with('success', 'Label berhasil di Print.') */;
     }
 
-    public function print_all(Cracking $cracking, Request $request, $id, $sid, $data)
+    public function print_all(Request $request, $id, $sid, $data)
     {
         $newData = str_replace('-',',',$data);
         $arrayData = explode(',',$newData);
@@ -670,6 +637,7 @@ class CrackingController extends Controller
                 'content_history'=>'Print Cracking - '.$id.$data,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -680,13 +648,7 @@ class CrackingController extends Controller
             ));
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Cracking  $cracking
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Cracking $cracking, Request $request, $id, $sid, $tid)
+    public function destroy(Request $request, $id, $sid, $tid)
     {
         if($request->ajax()) {
             $delete_cracking = DB::table('crackings')
@@ -709,6 +671,7 @@ class CrackingController extends Controller
                 'content_history'=>'Delete Cracking - '.$sid.$tid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -722,7 +685,7 @@ class CrackingController extends Controller
         }
     }
 
-    public function destroy_all(Cracking $cracking, Request $request, $id, $sid)
+    public function destroy_all(Request $request, $id, $sid)
     {
         if($request->ajax()) {
             $delete_all_pre_cracking = DB::table('crackings')
@@ -744,6 +707,7 @@ class CrackingController extends Controller
                 'content_history'=>'Delete Cracking - '.$sid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,

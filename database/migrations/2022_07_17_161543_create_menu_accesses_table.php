@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('role');
             $table->string('kode_role');
             $table->text('list_menu');
-            $table->string('status');
+            $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

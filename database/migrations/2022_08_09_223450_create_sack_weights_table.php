@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('sack_weights', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->float('sack_weight', 10, 2);
-            $table->string('status');
+            $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

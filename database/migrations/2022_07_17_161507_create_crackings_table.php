@@ -28,7 +28,7 @@ return new class extends Migration
             $table->float('susut_cracking', 10, 2);
             $table->string('label_cracking')->nullable();
             $table->string('label_cracking_barcode')->nullable();
-            $table->string('status');
+            $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

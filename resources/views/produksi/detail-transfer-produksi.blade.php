@@ -677,6 +677,7 @@ has-sub active current-page
                         } else {
                             $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
                         }
+                        $('.table').DataTable().ajax.reload(null, false);
                         reloadCountDetailTransferProduction();
                         reloadDotsNotifications();
                         Swal.fire({

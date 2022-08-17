@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\History;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -18,78 +17,37 @@ use Response;
 
 class HistoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
         //
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\Response
-     */
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\History  $history
-     * @return \Illuminate\Http\Response
-     */
-    public function show(History $history)
+    public function show()
     {
         //
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\History  $history
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(History $history)
+    public function edit()
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\History  $history
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, History $history)
+    public function update(Request $request)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\History  $history
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(History $history)
+    public function destroy()
     {
         //
     }
@@ -110,7 +68,7 @@ class HistoryController extends Controller
                 ->orderBy('histories.created_at','DESC')
                 ->paginate(5);
             $notificationLists = '';
-            foreach($allActivityNotifBar as $key => $allActivityNotifBar) {
+            foreach($allActivityNotifBar as $key=>$allActivityNotifBar) {
                 $diffTime = Carbon::parse($allActivityNotifBar->created_at)->diffForHumans();
                 $notificationLists .= '
                     <div class="nk-notification-item dropdown-inner">
@@ -125,8 +83,8 @@ class HistoryController extends Controller
                 ';
             }
             $data = array(
-                'notifications'  => $notificationLists,
-                'code' => 1
+                'notifications'=>$notificationLists,
+                'code'=>1
             );
             return json_encode($data);
         }
@@ -154,8 +112,8 @@ class HistoryController extends Controller
                 $notificationDots .= 'icon-status-success';
             }
             $data = array(
-                'dots_notifications'  => $notificationDots,
-                'code' => 1
+                'dots_notifications'=>$notificationDots,
+                'code'=>1
             );
             return json_encode($data);
         }

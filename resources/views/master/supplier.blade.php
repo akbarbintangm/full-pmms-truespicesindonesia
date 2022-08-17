@@ -391,17 +391,13 @@
                 serverSide: true,
                 ajax: "{{ route('all-supplier') }}",
                 columns: [
-                {data: 'id', name: 'suppliers.id', orderable:true, searchable:false},
+                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable:false, searchable:false},
                 {data: 'kode_supplier', name: 'suppliers.kode_supplier', orderable:true, searchable:true},
                 {data: 'nama_supplier', name: 'suppliers.nama_supplier', orderable:true, searchable:true},
                 {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
-            })/* .on('draw', function(){
-            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-            $('input[name="main_checkbox"]').prop('checked', false);
-            $('button#deleteAllBtn').addClass('d-none');
-            }) */;
+            });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');

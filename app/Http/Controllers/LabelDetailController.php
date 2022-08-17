@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\LabelDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -120,11 +119,11 @@ class LabelDetailController extends Controller
                                 ->select('label_details.berat_sak','labels.id')
                                 ->where('labels.id',$id)
                                 ->first();
-            $listSackWeight = DB::table('sack_weights')->where('status','Aktif')->get();
+            $listSackWeight = DB::table('sack_weights')->where('status',1)->get();
             $sackLists = '';
             if(!$getSackWeightBefore) {
                 $sackLists .= '<option value="default_option" disabled="disabled" selected="selected">- Berat Sak (Kg) -</option>';
-                foreach($listSackWeight as $key => $listSackWeight) {
+                foreach($listSackWeight as $key=>$listSackWeight) {
                     $sackLists .= '
                         <option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>
                     ';
@@ -133,15 +132,13 @@ class LabelDetailController extends Controller
                 $sackLists .= '<option value="default_option" disabled="disabled">- Berat Sak Lama (Kg) -</option>';
                 $sackLists .= '<option value="'.$getSackWeightBefore->berat_sak.'" selected="selected">'.$getSackWeightBefore->berat_sak.' Kg</option>';
                 $sackLists .= '<option value="default_option" disabled="disabled">- Berat Sak Baru (Kg) -</option>';
-                foreach($listSackWeight as $key => $listSackWeight) {
-                    $sackLists .= '
-                        <option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>
-                    ';
+                foreach($listSackWeight as $key=>$listSackWeight) {
+                    $sackLists .= '<option value="'.$listSackWeight->sack_weight.'">'.$listSackWeight->sack_weight.' Kg</option>';
                 }
             }
             $data = array(
-                'sack_weights'  => $sackLists,
-                'code' => 1
+                'sack_weights'=>$sackLists,
+                'code'=>1
             );
             return json_encode($data);
         }
@@ -218,20 +215,15 @@ class LabelDetailController extends Controller
 
     public function add_sack_weight(Request $request)
     {
-        /* $request = $request->validate([
-            'berat_sak_baru' => 'required|max:255'
-        ], [
-            'berat_sak_baru' => 'The Field is required'
-        ]); */
         if($request->ajax()) {
             $addSackWeight = DB::table('sack_weights')
             ->insert([
-                'sack_weight' => $request['berat_sak_baru'],
-                'status' => 'Aktif',
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'sack_weight'=>$request['berat_sak_baru'],
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ]);
             DB::table('histories')
             ->insert([
@@ -239,6 +231,7 @@ class LabelDetailController extends Controller
                 'content_history'=>'Tambah Berat Sak - '.$request['berat_sak_baru'].' Kg',
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -284,6 +277,7 @@ class LabelDetailController extends Controller
                     'content_history'=>'Tambah Detail Label - '.$label_detail,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -311,6 +305,7 @@ class LabelDetailController extends Controller
                     'content_history'=>'Update Detail Label - '.$label_detail,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -361,6 +356,7 @@ class LabelDetailController extends Controller
                     'content_history'=>'Tambah Detail Label - '.$label_detail,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -389,6 +385,7 @@ class LabelDetailController extends Controller
                     'content_history'=>'Update Detail Label - '.$id,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -416,6 +413,7 @@ class LabelDetailController extends Controller
                 'content_history'=>'Update Detail Label - '.$id.$sid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -441,6 +439,7 @@ class LabelDetailController extends Controller
                 'content_history'=>'Delete Detail Label - '.$id,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -469,6 +468,7 @@ class LabelDetailController extends Controller
                 'content_history'=>'Print Detail Label - '.$id.$sid,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -496,6 +496,7 @@ class LabelDetailController extends Controller
                 'content_history'=>'Print Detail Label - '.$id.$data,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,

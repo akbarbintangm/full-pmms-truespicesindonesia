@@ -401,18 +401,14 @@
                 serverSide: true,
                 ajax: "{{ route('all-menu-access') }}",
                 columns: [
-                {data: 'id', name: 'menu_accesses.id', orderable:true, searchable:false},
+                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable:false, searchable:false},
                 {data: 'role', name: 'menu_accesses.role', orderable:true, searchable:true},
                 {data: 'kode_role', name: 'menu_accesses.kode_role', orderable:true, searchable:true},
                 {data: 'list_menu', name: 'menu_accesses.list_menu', orderable:true, searchable:true},
                 {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
-            })/* .on('draw', function(){
-            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-            $('input[name="main_checkbox"]').prop('checked', false);
-            $('button#deleteAllBtn').addClass('d-none');
-            }) */;
+            });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 $('.menu_accesses_role').html('');

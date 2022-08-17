@@ -254,11 +254,7 @@
             {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
             {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
             ]
-        })/* .on('draw', function(){
-        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-        $('input[name="main_checkbox"]').prop('checked', false);
-        $('button#deleteAllBtn').addClass('d-none');
-        }) */;
+        });
         var today_histories_table = $('.table-today-activity').DataTable({
             autoWidth: true,
             processing: true,
@@ -268,11 +264,7 @@
             {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
             {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
             ]
-        })/* .on('draw', function(){
-        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-        $('input[name="main_checkbox"]').prop('checked', false);
-        $('button#deleteAllBtn').addClass('d-none');
-        }) */;
+        });
         var weekly_histories_table = $('.table-weekly-activity').DataTable({
             autoWidth: true,
             processing: true,
@@ -282,11 +274,7 @@
             {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
             {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
             ]
-        })/* .on('draw', function(){
-        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-        $('input[name="main_checkbox"]').prop('checked', false);
-        $('button#deleteAllBtn').addClass('d-none');
-        }) */;
+        });
         var monthly_histories_table = $('.table-monthly-activity').DataTable({
             autoWidth: true,
             processing: true,
@@ -296,11 +284,7 @@
             {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
             {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
             ]
-        })/* .on('draw', function(){
-        $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-        $('input[name="main_checkbox"]').prop('checked', false);
-        $('button#deleteAllBtn').addClass('d-none');
-        }) */;
+        });
     });
     $(document).on('click', 'nav-item', function() {
         $('.table-all-activity').DataTable().ajax.reload(null, false);

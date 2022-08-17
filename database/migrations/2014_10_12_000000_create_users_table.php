@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('phone')->nullable();
             $table->string('staff_code')->nullable();
             $table->string('status_sdm')->nullable();
-            $table->string('status')->nullable();
+            $table->integer('status')->nullable();
             $table->string('role')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();

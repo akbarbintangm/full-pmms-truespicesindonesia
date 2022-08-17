@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ProductionDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -31,19 +30,12 @@ class ProductionController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalProductions = DB::table('productions')->count();
-        $allProductions = DB::table('productions')
-                    ->join('users as users1','users1.id','productions.created_by')
-                    ->join('labels','labels.id','productions.id_label')
-                    /* ->join('label_details','label_details.id_label','labels.id') */
-                    ->select('productions.*','labels.label as labels',/* 'label_details.*', */'users1.name as created_by')
-                    ->get();
         $listLabels1 = DB::table('labels')->get();
         $listLabels2 = DB::table('labels')->get();
         return view('produksi/transfer-produksi', compact(
             'firstName',
             'lastName',
             'countTotalProductions',
-            'allProductions',
             'listLabels1',
             'listLabels2'
         ));
@@ -115,28 +107,18 @@ class ProductionController extends Controller
 
     public function create_trf_production(Request $request)
     {
-        /* $validated = $request->validate([
-            'tanggal_permintaan' => 'required',
-            'label' => 'required',
-            'shift' => 'required',
-            'jumlah_permintaan' => 'required',
-        ],[
-            'tanggal_permintaan' => 'This Field is Required',
-            'label' => 'This Field is Required',
-            'shift' => 'This Field is Required',
-            'jumlah_permintaan' => 'This Field is Required',
-        ]); */
         if ($request->ajax()) {
             $addTransferProduction = DB::table('productions')
                 ->insert([
-                    'tanggal_permintaan' => $request['tanggal_permintaan'],
-                    'id_label' => $request['label'],
-                    'shift' => $request['shift'],
-                    'jumlah_permintaan' => $request['jumlah_permintaan'],
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'tanggal_permintaan'=>$request['tanggal_permintaan'],
+                    'id_label'=>$request['label'],
+                    'shift'=>$request['shift'],
+                    'jumlah_permintaan'=>$request['jumlah_permintaan'],
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ]);
             DB::table('histories')
                 ->insert([
@@ -144,6 +126,7 @@ class ProductionController extends Controller
                     'content_history'=>'Tambah Transfer Produksi Berhasil',
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -159,30 +142,19 @@ class ProductionController extends Controller
 
     public function update_trf_production(Request $request, $id)
     {
-        /* $validated = $request->validate([
-            'tanggal_permintaan' => 'required',
-            'label' => 'required',
-            'shift' => 'required',
-            'jumlah_permintaan' => 'required',
-        ],[
-            'tanggal_permintaan' => 'This Field is Required',
-            'label' => 'This Field is Required',
-            'shift' => 'This Field is Required',
-            'jumlah_permintaan' => 'This Field is Required',
-        ]); */
         if ($request->ajax()) {
             $editTransferProduction = DB::table('productions')
                 ->where('id', $id)
                 ->orWhere('id',$request['id'])
                 ->update(array(
-                    'tanggal_permintaan' => $request['tanggal_permintaan'],
-                    'id_label' => $request['label'],
-                    'shift' => $request['shift'],
-                    'jumlah_permintaan' => $request['jumlah_permintaan'],
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
+                    'tanggal_permintaan'=>$request['tanggal_permintaan'],
+                    'id_label'=>$request['label'],
+                    'shift'=>$request['shift'],
+                    'jumlah_permintaan'=>$request['jumlah_permintaan'],
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
                 ));
             DB::table('histories')
                 ->insert([
@@ -190,6 +162,7 @@ class ProductionController extends Controller
                     'content_history'=>'Edit Transfer Produksi Berhasil',
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,
@@ -220,6 +193,7 @@ class ProductionController extends Controller
                     'content_history'=>'Hapus Transfer Produksi Berhasil - '.$newDataId,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
+                    'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>Auth::user()->id,

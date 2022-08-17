@@ -233,7 +233,7 @@
                                                 <table class="{{-- datatable-init --}} table w-100">
                                                     <thead>
                                                         <tr>
-                                                            <th>No. Bahan Baku</th>
+                                                            <th>No. Urut</th>
                                                             <th>Kode Bahan Baku</th>
                                                             <th>Nama Bahan Baku</th>
                                                             <th>Keterangan</th>
@@ -401,17 +401,13 @@
                 serverSide: true,
                 ajax: "{{ route('all-bahan-baku') }}",
                 columns: [
-                {data: 'id', name: 'raw_materials.id', orderable:true, searchable:false},
+                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderable:false, searchable:false},
                 {data: 'kode_bahan_baku', name: 'raw_materials.kode_bahan_baku', orderable:true, searchable:true},
                 {data: 'nama_bahan_baku', name: 'raw_materials.nama_bahan_baku', orderable:true, searchable:true},
                 {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
-            })/* .on('draw', function(){
-            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-            $('input[name="main_checkbox"]').prop('checked', false);
-            $('button#deleteAllBtn').addClass('d-none');
-            }) */;
+            });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');

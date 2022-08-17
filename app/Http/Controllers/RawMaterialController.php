@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\RawMaterial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -25,24 +24,19 @@ class RawMaterialController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalRawMaterial = DB::table('raw_materials')->where('status','Aktif')->count();
+        $countTotalRawMaterial = DB::table('raw_materials')->where('status',1)->count();
         $lastID = DB::table('raw_materials')->latest()->first();
-        $allRawMaterials = DB::table('raw_materials')
-                    ->join('users as users1','users1.id','raw_materials.created_by')
-                    ->select('raw_materials.*','users1.name as created_by')
-                    ->get();
         return view('master/bahan-baku', compact(
             'firstName',
             'lastName',
             'countTotalRawMaterial',
             'lastID',
-            'allRawMaterials'
         ));
     }
 
     public function get_count_raw_material(Request $request) {
         if ($request->ajax()) {
-            $countTotalRawMaterial = DB::table('raw_materials')->where('status','Aktif')->count();
+            $countTotalRawMaterial = DB::table('raw_materials')->where('status',1)->count();
             if ($countTotalRawMaterial) {
                 return json_encode(['code'=>1,'count'=>$countTotalRawMaterial]);
             } else {
@@ -65,7 +59,7 @@ class RawMaterialController extends Controller
                         'raw_materials.created_at',
                         'users1.name as created_by'
                     )
-                    ->where('raw_materials.status','Aktif')
+                    ->where('raw_materials.status',1)
                     ;
             return Datatables::of($dataRawMaterials)
                     ->addIndexColumn()
@@ -98,15 +92,6 @@ class RawMaterialController extends Controller
 
     public function create(Request $request)
     {
-        /* $request = $request->validate([
-            'nama_bahan_baku' => 'required|max:255',
-            'kode_bahan_baku' => 'required|max:255',
-            'no_kode_bahan_baku' => 'required',
-        ], [
-            'nama_bahan_baku' => 'The Field is required',
-            'kode_bahan_baku' => 'The Field is required',
-            'no_kode_bahan_baku' => 'The Field is required',
-        ]); */
         if($request->ajax()) {
             $newName = Str::title($request['nama_bahan_baku']);
             $newCode = Str::upper($request['kode_bahan_baku']);
@@ -114,14 +99,14 @@ class RawMaterialController extends Controller
             $newNumCode = $lastID + 1;
             $addRawMaterial = DB::table('raw_materials')
             ->insert([
-                'nama_bahan_baku' => $newName,
-                'kode_bahan_baku' => $newCode,
-                'no_kode_bahan_baku' => $newNumCode,
-                'status' => 'Aktif',
-                'created_by' => Auth::user()->id,
-                'created_at' => Carbon::now(),
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'nama_bahan_baku'=>$newName,
+                'kode_bahan_baku'=>$newCode,
+                'no_kode_bahan_baku'=>$newNumCode,
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ]);
             DB::table('histories')
             ->insert([
@@ -129,6 +114,7 @@ class RawMaterialController extends Controller
                 'content_history'=>'Tambah Bahan Baku - '.$newName,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -144,15 +130,6 @@ class RawMaterialController extends Controller
 
     public function update($id, Request $request)
     {
-        /* $request = $request->validate([
-            'nama_bahan_baku' => 'required|max:255',
-            'kode_bahan_baku' => 'required|max:255',
-            'no_kode_bahan_baku' => 'required|max:255',
-        ], [
-            'nama_bahan_baku' => 'The Field is required',
-            'kode_bahan_baku' => 'The Field is required',
-            'no_kode_bahan_baku' => 'The Field is required',
-        ]); */
         if($request->ajax()) {
             $newName = Str::title($request['nama_bahan_baku']);
             $newCode = Str::upper($request['kode_bahan_baku']);
@@ -160,14 +137,14 @@ class RawMaterialController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'nama_bahan_baku' => $newName,
-                'kode_bahan_baku' => $newCode,
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'nama_bahan_baku'=>$newName,
+                'kode_bahan_baku'=>$newCode,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             $getLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->get();
             if($getLabel) {
-                foreach($getLabel as $key => $newLabels) {
+                foreach($getLabel as $key=>$newLabels) {
                     $explodedLabel = explode('.', $newLabels->label);
                     $newLabel = $explodedLabel[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
                     $newLabelBarcode = $explodedLabel[0].$request['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
@@ -177,8 +154,8 @@ class RawMaterialController extends Controller
                         ->where('id_bahan_baku',$id)
                         ->where('id',$searchOldLabel)
                         ->update(array(
-                            'label' => $newLabel,
-                            'label_barcode' => $newLabelBarcode
+                            'label'=>$newLabel,
+                            'label_barcode'=>$newLabelBarcode
                         ));
                         DB::table('histories')
                         ->insert([
@@ -186,6 +163,7 @@ class RawMaterialController extends Controller
                             'content_history'=>'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
                             'alert_history'=>'success',
                             'action_history'=>'plus',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -196,7 +174,7 @@ class RawMaterialController extends Controller
             }
             $getLabelDetail = DB::table('label_details')->join('labels','labels.id','label_details.id_label')->select('label_details.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
             if($getLabelDetail) {
-                foreach($getLabelDetail as $key => $newLabelDetails) {
+                foreach($getLabelDetail as $key=>$newLabelDetails) {
                     $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
                     $explodedLabelDetail = explode('.', $replaceLabelDetail);
                     $newLabelDetail = $explodedLabelDetail[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelDetail[2].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
@@ -234,6 +212,7 @@ class RawMaterialController extends Controller
                             'content_history'=>'Edit Kode Bahan Baku pada Detaail Label Incoming - '.$newLabelDetail,
                             'alert_history'=>'success',
                             'action_history'=>'plus',
+                            'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
@@ -248,6 +227,7 @@ class RawMaterialController extends Controller
                 'content_history'=>'Edit Bahan Baku - '.$newName,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -272,6 +252,7 @@ class RawMaterialController extends Controller
                 'content_history'=>'Nonaktif Bahan Baku - '.$newDataId,
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -285,9 +266,9 @@ class RawMaterialController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
-                'status' => 'Nonaktif',
-                'updated_by' => Auth::user()->id,
-                'updated_at' => Carbon::now()
+                'status'=>0,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
             ));
             if($editMenuAccess) {
                 return json_encode(['code'=>1,'message'=>'Hapus bahan baku berhasil.']);

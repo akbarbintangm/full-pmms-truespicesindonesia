@@ -542,11 +542,7 @@
                 {data: 'keterangan', name: 'labels.created_by', orderable:true, searchable:false},
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
-            })/* .on('draw', function(){
-            $('input[name="country_checkbox"]').each(function(){this.checked = false;});
-            $('input[name="main_checkbox"]').prop('checked', false);
-            $('button#deleteAllBtn').addClass('d-none');
-            }) */;
+            });
 
             $(document).on('click', '.edit-data', function() {
                 var id = $(this).data('id');

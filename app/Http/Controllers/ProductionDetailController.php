@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\ProductionDetail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -53,35 +52,16 @@ class ProductionDetailController extends Controller
                                 ->where('productions.id',$id)
                                 ->where('productions.id_label',$sid)
                                 ->first();
-        $allDetailProductions = DB::table('production_details')
-                                ->join('users as users1','users1.id','production_details.created_by')
-                                ->join('productions','productions.id','production_details.id_production')
-                                ->join('label_details','label_details.no_bagian','production_details.no_bagian')
-                                ->select(
-                                    'production_details.*',
-                                    'label_details.berat_bruto',
-                                    'label_details.berat_sak',
-                                    'label_details.berat_netto',
-                                    'label_details.label_detail',
-                                    'label_details.label_detail_barcode',
-                                    'users1.name as created_by'
-                                )
-                                ->where('productions.id',$id)
-                                ->where('production_details.id_production',$id)
-                                ->where('production_details.id_label',$sid)
-                                ->where('label_details.id_label',$sid)
-                                ->get();
         if(!$countTotalSackWeight) {
             return redirect()->route('transfer-produksi')->with('danger','Data Detail Incoming belum terisi.');
         }
         else {
-                return view('produksi/detail-transfer-produksi', compact(
+            return view('produksi/detail-transfer-produksi', compact(
                 'firstName',
                 'lastName',
                 'countTotalDetailProduction',
                 'countTotalSackWeight',
-                'dataDetailProductions',
-                'allDetailProductions'
+                'dataDetailProductions'
             ));
         }
     }
@@ -288,6 +268,7 @@ class ProductionDetailController extends Controller
                         'content_history'=>'Tambah Transfer Produksi - '.$get_id_label.' - '.$get_no_bagian,
                         'alert_history'=>'success',
                         'action_history'=>'check',
+                        'status'=>1,
                         'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
                         'updated_by'=>Auth::user()->id,
@@ -337,6 +318,7 @@ class ProductionDetailController extends Controller
                         'content_history'=>'Simpan Transfer Produksi - '.$sid.' - '.$tid,
                         'alert_history'=>'success',
                         'action_history'=>'check',
+                        'status'=>1,
                         'created_by'=>Auth::user()->id,
                         'created_at'=>Carbon::now(),
                         'updated_by'=>Auth::user()->id,
@@ -353,7 +335,7 @@ class ProductionDetailController extends Controller
 
     public function save_all(Request $request, $id, $sid)
     {
-        return redirect()->route('pre-cracking', ['id' => $id, 'sid' => $sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
+        return redirect()->route('pre-cracking', ['id'=>$id, 'sid'=>$sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
     }
 
     public function destroy(Request $request, $id, $sid, $tid)
@@ -378,6 +360,7 @@ class ProductionDetailController extends Controller
                 'content_history'=>'Hapus Transfer Produksi - '.$sid.' - '.$tid,
                 'alert_history'=>'success',
                 'action_history'=>'check',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
@@ -410,6 +393,7 @@ class ProductionDetailController extends Controller
                 'content_history'=>'Hapus Transfer Produksi - '.$id.' - '.$sid,
                 'alert_history'=>'success',
                 'action_history'=>'check',
+                'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,

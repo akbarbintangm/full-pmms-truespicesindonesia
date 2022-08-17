@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('content_history');
             $table->text('alert_history');
             $table->text('action_history');
+            $table->integer('status');
             $table->bigInteger('created_by');
             $table->bigInteger('updated_by');
             $table->timestamps();

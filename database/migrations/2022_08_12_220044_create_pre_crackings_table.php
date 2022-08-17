@@ -22,7 +22,7 @@ return new class extends Migration
             $table->float('berat_kusam', 10, 2);
             $table->float('berat_tidak_kusam', 10, 2);
             $table->float('susut_pre_crack', 10, 2);
-            $table->string('status');
+            $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
