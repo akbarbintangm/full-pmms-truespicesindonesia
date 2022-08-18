@@ -349,6 +349,9 @@
                 },
                 success:function(data) {
                     $('.total-sack').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
             return data;
@@ -368,6 +371,9 @@
                 },
                 success:function(data) {
                     $('.total-bersih').html(data.net_weights);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
             return data;
@@ -387,6 +393,9 @@
                 },
                 success:function(data) {
                     $('.total-kusam').html(data.gross_weights);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
             return data;
@@ -559,15 +568,8 @@
                                 });
                             }
                         },
-                        error: function(err, data) {
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
                         }
                     });
                 }, delay);
@@ -648,15 +650,8 @@
                             });
                         }
                     },
-                    error: function(xhr, data, status, error) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
                     }
                 });
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
@@ -682,6 +677,7 @@
                     },
                     dataType: 'json',
                     async: false,
+                    beforeSend: function() {},
                     success: function(data) {
                         if(data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
@@ -714,15 +710,8 @@
                             });
                         }
                     },
-                    error: function(xhr, data, status, error) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
                     }
                 });
             });

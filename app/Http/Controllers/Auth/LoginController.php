@@ -91,7 +91,7 @@ class LoginController extends Controller
                                 'updated_by'=>Auth::user()->id,
                                 'updated_at'=>Carbon::now()
                             ]);
-                        return redirect()->route('home')->with('success', 'Selamat Datang! '.Auth::user()->name);
+                        return redirect()->route('dashboard')->with('success', 'Selamat Datang! '.Auth::user()->name);
                     }
                     else if(Auth::attempt($credentials)) {
                         /* If User didn't Click Remember */
@@ -108,7 +108,7 @@ class LoginController extends Controller
                                 'updated_by'=>Auth::user()->id,
                                 'updated_at'=>Carbon::now()
                             ]);
-                        return redirect()->route('home')->with('success', 'Selamat Datang! '.Auth::user()->name);
+                        return redirect()->route('dashboard')->with('success', 'Selamat Datang! '.Auth::user()->name);
                     }
                     else {
                         return redirect()->route('auth-login')->with('danger', 'Maaf, mungkin Email atau Password Anda salah, mohon ulangi sekali lagi.');

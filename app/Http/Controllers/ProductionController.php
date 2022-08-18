@@ -49,6 +49,8 @@ class ProductionController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -102,6 +104,8 @@ class ProductionController extends Controller
                     ->rawColumns(['label','berat_estimasi','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -137,6 +141,8 @@ class ProductionController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Transfer Produksi gagal dibuat, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -173,6 +179,8 @@ class ProductionController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Transfer Produksi gagal update, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -204,6 +212,8 @@ class ProductionController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Transfer Produksi gagal dihapus, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 

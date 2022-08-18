@@ -388,6 +388,9 @@
                 },
                 success:function(data) {
                     $('.count-total-menu-access').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
             return data;
@@ -474,6 +477,9 @@
                                     toast: true
                                 });
                             }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
                         }
                     });
                 });
@@ -524,6 +530,9 @@
                                         toast: true
                                     });
                                 }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
                             }
                         });
                     } else if (result.isDenied) {
@@ -581,6 +590,9 @@
                                 toast: true
                             });
                         }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
                     }
                 });
             });

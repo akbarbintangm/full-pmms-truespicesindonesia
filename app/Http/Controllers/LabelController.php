@@ -52,6 +52,8 @@ class LabelController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -105,6 +107,8 @@ class LabelController extends Controller
                     ->rawColumns(['label','berat_estimasi','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -146,6 +150,8 @@ class LabelController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Label gagal ditambahkan. Label: '.$label.', mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -204,6 +210,8 @@ class LabelController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Label gagal ditambahkan. Label: '.$label.', mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -250,6 +258,8 @@ class LabelController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data Label gagal dihapus, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

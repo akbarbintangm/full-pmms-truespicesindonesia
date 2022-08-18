@@ -444,6 +444,9 @@ has-sub active current-page
                 } else if (data_permintaan = data.count ){
                     $('.searchbarcode').attr('disabled', 'disabled');
                 }
+            },
+            error: function(data, xhr, status, error) {
+                errorMessageToast();
             }
         });
         return data;
@@ -599,15 +602,8 @@ has-sub active current-page
                             });
                         }
                     },
-                    error: function(err, data) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
                     }
                 });
             }, delay);
@@ -690,15 +686,8 @@ has-sub active current-page
                         });
                     }
                 },
-                error: function(xhr, data, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 3000,
-                        toast: true
-                    });
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
             $('#berat-bruto-' + id).attr('readonly', 'readonly');
@@ -750,15 +739,8 @@ has-sub active current-page
                         });
                     }
                 },
-                error: function(xhr, data, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 3000,
-                        toast: true
-                    });
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
         });

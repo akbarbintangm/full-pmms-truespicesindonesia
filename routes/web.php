@@ -43,21 +43,19 @@ Route::get('/reset', function () {
 });
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
-    Route::get('/auth-login', 'index')->name('auth-login');
+    Route::get('/auth-login', 'index')->name('auth-login')->middleware('guest');
     Route::post('/auth-login', 'login')->name('auth');
     Route::get('/auth-logout', 'logout')->name('auth-logout');
-    Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
+    Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout')->middleware('guest');
 });
 /* Register */
 Route::controller(RegisterController::class)->group(function () {
-    Route::get('/auth-register', 'index')->name('auth-register');
+    Route::get('/auth-register', 'index')->name('auth-register')->middleware('guest');
     Route::post('/auth-register', 'register')->name('register');
 });
 Route::middleware(['auth'])->group(function () {
     /* Dashboard */
     Route::controller(HomeController::class)->group(function () {
-        Route::get('/', 'index')->name('home');
-        Route::get('/home', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
         Route::get('/home/all-production', 'get_all_production')->name('all-production-home');
     });

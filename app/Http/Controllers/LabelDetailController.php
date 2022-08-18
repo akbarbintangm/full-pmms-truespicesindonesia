@@ -92,6 +92,8 @@ class LabelDetailController extends Controller
             } else {
                 return json_encode(['code'=>0,'count_label'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -108,6 +110,8 @@ class LabelDetailController extends Controller
             } else {
                 return json_encode(['code'=>0,'weights_label'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -141,6 +145,8 @@ class LabelDetailController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -210,6 +216,8 @@ class LabelDetailController extends Controller
                     ->rawColumns(['check','no_bagian','berat_bruto','berat_sak','berat_netto','status'/* ,'keterangan' */,'print','delete'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -242,6 +250,8 @@ class LabelDetailController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Berat Sak '.$request['berat_sak_baru'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -317,6 +327,8 @@ class LabelDetailController extends Controller
                     return json_encode(['code'=>0,'message'=>'Update Data Label Incoming gagal, mohon ulangi sekali lagi.']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -397,6 +409,8 @@ class LabelDetailController extends Controller
                     return json_encode(['code'=>0,'message'=>'Print Data Label Incoming gagal, mohon ulangi sekali lagi.']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -424,6 +438,8 @@ class LabelDetailController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Label Incoming gagal dihapus, mohon coba sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -450,6 +466,8 @@ class LabelDetailController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Label Incoming gagal dihapus, mohon coba sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 

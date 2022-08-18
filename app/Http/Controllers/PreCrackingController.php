@@ -171,6 +171,8 @@ class PreCrackingController extends Controller
                     ->rawColumns(['no_bagian','label_barcode','berat_netto_pre_crack','berat_kusam','berat_tidak_kusam','susut','save','reset'/* ,'keterangan','action' */])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -187,6 +189,8 @@ class PreCrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -204,6 +208,8 @@ class PreCrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'net_weights'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -221,6 +227,8 @@ class PreCrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'gross_weights'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -325,6 +333,18 @@ class PreCrackingController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
+                    DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Update Detail Transfer',
+                        'content_history'=>'Update Detail Transfer - '.$get_id_label.' - '.$get_no_bagian,
+                        'alert_history'=>'success',
+                        'action_history'=>'plus',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
                     if ($addPreCracking) {
                         return json_encode(['code'=>1,'message'=>'Tambah Pre Cracking Berhasil: '.$request['searchbarcode']]);
                     } else {
@@ -335,6 +355,8 @@ class PreCrackingController extends Controller
                     return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -583,6 +605,8 @@ class PreCrackingController extends Controller
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -689,11 +713,25 @@ class PreCrackingController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Detail Transfer',
+                'content_history'=>'Update Detail Transfer - '.$sid.$tid,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($delete_pre_cracking) {
                 return json_encode(['code'=>1,'message'=>'Hapus Pre Cracking berhasil. <br> Pre Cracking. : '.$id]);
             } else {
                 return json_encode(['code'=>0,'message'=>'Pre Cracking gagal dihapus, mohon coba sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -724,11 +762,25 @@ class PreCrackingController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Detail Transfer',
+                'content_history'=>'Update Detail Transfer - '.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($delete_all_pre_cracking) {
                 return json_encode(['code'=>1,'message'=>'Hapus Pre Cracking berhasil. <br> Pre Cracking. : '.$id]);
             } else {
                 return json_encode(['code'=>0,'message'=>'Pre Cracking gagal dihapus, mohon coba sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

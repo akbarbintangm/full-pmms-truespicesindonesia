@@ -42,6 +42,8 @@ class SupplierController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -84,6 +86,8 @@ class SupplierController extends Controller
                     ->rawColumns(['kode_supplier','nama_supplier','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -122,6 +126,8 @@ class SupplierController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Supplier '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -219,6 +225,55 @@ class SupplierController extends Controller
                     }
                 }
             }
+            $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_supplier')->where('labels.id_supplier',$id)->get();
+            if($getCracking) {
+                foreach($getCracking as $key=>$newCracking) {
+                    $replaceLabelCracking = str_replace(['/'], '.', $newCracking->label_cracking);
+                    $explodedLabelCracking = explode('.', $replaceLabelCracking);
+                    $newLabelCracking = $explodedLabelCracking[0].'.'.$explodedLabelCracking[1].'.'.$request['kode_supplier'].'.'.$explodedLabelCracking[3].'/'.$newCracking->no_bagian.'/'.$explodedLabelCracking[5];
+                    $newLabelCrackingBarcode = $explodedLabelCracking[0].$explodedLabelCracking[1].$request['kode_supplier'].$explodedLabelCracking[3].$newCracking->no_bagian.$explodedLabelCracking[5];
+                    $searchOldLabelCracking = DB::table('crackings')
+                                            ->join('labels','labels.id','crackings.id_label')
+                                            ->where('crackings.id',$newCracking->id)
+                                            ->where('crackings.no_bagian',$newCracking->no_bagian)
+                                            ->where('labels.id_supplier',$id)
+                                            ->pluck('crackings.id')
+                                            ->first();
+                    $searchOldSackLabelCracking = DB::table('crackings')
+                                            ->join('labels','labels.id','crackings.id_label')
+                                            ->where('crackings.id',$newCracking->id)
+                                            ->where('crackings.no_bagian',$newCracking->no_bagian)
+                                            ->where('labels.id_supplier',$id)
+                                            ->pluck('crackings.no_bagian')
+                                            ->first();
+                    if($searchOldLabelCracking && $searchOldSackLabelCracking) {
+                        $input = DB::table('crackings')
+                        ->join('labels','labels.id','crackings.id_label')
+                        ->select('crackings.*','labels.id_supplier')
+                        ->where('crackings.id',$searchOldLabelCracking)
+                        ->where('crackings.no_bagian',$searchOldSackLabelCracking)
+                        ->where('labels.id_supplier',$id)
+                        ->update(array(
+                                'crackings.label_cracking'=>$newLabelCracking,
+                                'crackings.label_cracking_barcode'=>$newLabelCrackingBarcode,
+                                'crackings.updated_by'=>Auth::user()->id,
+                                'crackings.updated_at'=>Carbon::now()
+                        ));
+                        DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Edit Code Supplier',
+                            'content_history'=>'Edit Kode Supplier pada Cracking - '.$newLabelCracking,
+                            'alert_history'=>'success',
+                            'action_history'=>'plus',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    }
+                }
+            }
             DB::table('histories')
             ->insert([
                 'name_history'=>'Edit Supplier',
@@ -236,6 +291,8 @@ class SupplierController extends Controller
             } else if(!$$editSupplier) {
                 return json_encode(['code'=>0,'message'=>'Nama Supplier '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -273,6 +330,8 @@ class SupplierController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data supplier gagal dihapus.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

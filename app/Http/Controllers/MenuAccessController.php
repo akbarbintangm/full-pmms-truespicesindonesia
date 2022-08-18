@@ -40,6 +40,8 @@ class MenuAccessController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -89,6 +91,8 @@ class MenuAccessController extends Controller
                     ->rawColumns(['role','kode_role','list_menu','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -126,6 +130,8 @@ class MenuAccessController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Menu Akses '.$request['role'].' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -174,6 +180,8 @@ class MenuAccessController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Menu Access '.$request['role'].' gagal diedit, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -211,6 +219,8 @@ class MenuAccessController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data menu akses gagal dihapus.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

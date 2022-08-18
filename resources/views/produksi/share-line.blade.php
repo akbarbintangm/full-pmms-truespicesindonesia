@@ -434,6 +434,9 @@
                 },
                 success:function(data) {
                     $('.total-production').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                 }
             });
             return data;
@@ -458,14 +461,7 @@
                     $('.total-gross').html(data.gross_weights);
                 },
                 error: function(data, xhr, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
+                    errorMessageToast();
                 }
             });
             return data;
@@ -491,14 +487,7 @@
                     $('.total-gross').html(data.gross_weights);
                 },
                 error: function(data, xhr, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
+                    errorMessageToast();
                 }
             });
             return data;
@@ -521,14 +510,7 @@
                     $('.leader-select').html(data.leader_lists);
                 },
                 error: function(data, xhr, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
+                    errorMessageToast();
                 }
             });
             return data;
@@ -551,14 +533,7 @@
                     $('.user-select').html(data.user_lists);
                 },
                 error: function(data, xhr, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
+                    errorMessageToast();
                 }
             });
             return data;
@@ -581,14 +556,7 @@
                     $('.supervisor-select').html(data.supervisor_lists);
                 },
                 error: function(data, xhr, status, error) {
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: data.message,
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
+                    errorMessageToast();
                 }
             });
             return data;
@@ -693,14 +661,7 @@
                         }
                     },
                     error: function(data, xhr, status, error) {
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
+                        errorMessageToast();
                     }
                 });
             });

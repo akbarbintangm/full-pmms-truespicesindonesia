@@ -57,6 +57,8 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -112,6 +114,8 @@ class UserController extends Controller
                     ->rawColumns(['profil','role','status','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -168,6 +172,8 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Email '.$request['email_user'].' sudah terdaftar, mohon isikan dengan akun email yang lain.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -212,6 +218,8 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data gagal dikonfirmasi, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -256,6 +264,8 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data gagal dikonfirmasi, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -296,6 +306,8 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Email '.$request['email_user'].' tidak bisa diupdate, mohon coba lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -329,6 +341,8 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data user gagal dihapus.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -428,6 +442,8 @@ class UserController extends Controller
                 );
                 return json_encode($data);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -474,6 +490,8 @@ class UserController extends Controller
                     ->rawColumns(['date','activity'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -509,6 +527,8 @@ class UserController extends Controller
                     ->rawColumns(['date','activity'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -547,6 +567,8 @@ class UserController extends Controller
                     ->rawColumns(['date','activity'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -585,6 +607,8 @@ class UserController extends Controller
                     ->rawColumns(['date','activity'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

@@ -37,6 +37,8 @@
     <script src="{{ asset('lib/js/dashlite-dashboard/bundle.min.js?ver=2.9.1') }}" type="text/javascript"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/scripts.min.js?ver=2.9.1') }}" type="text/javascript"></script>
     {{-- <script src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js" type="text/javascript"></script> --}}
+    <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
+    {{-- <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
     @yield('script')
     <script type="text/javascript">
         /* Notifications */
@@ -68,6 +70,25 @@
                 ',scrollbars=' + scroll + ',resizable'
             popupWindow = window.open(url, winName, settings)
         }
+        /* Clear Console */
+        function clearconsole() {
+            console.log(window.console);
+            if(window.console || window.console.firebug) {
+                console.clear();
+            }
+        }
+        /* Error Message */
+        function errorMessageToast() {
+            Swal.fire({
+                position: 'top-end',
+                icon: 'error',
+                title: 'Error permintaan ke Server, mohon ulangi sekali lagi.',
+                showConfirmButton: false,
+                timer: 5000,
+                toast: true
+            });
+        }
+        /* Document Ready */
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
@@ -85,12 +106,11 @@
                     success:function(data) {
                         $('.nk-notification').html(data.notifications);
                         $('#dot-notifications').removeClass('icon-status-success').addClass('icon-status-light');
+                        clearconsole();
                     }
                 });
             });
         });
     </script>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
 </body>
 </html>

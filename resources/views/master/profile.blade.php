@@ -346,7 +346,6 @@
             var url_logout = '{{ route('reset-auth-logout') }}';
             var password_old = $('#password_old').val();
             var password_new = $('#password_new').val();
-            /* Sweet Alert disini, ajax di dalam swal jika confirmed, loading 5s */
             $.ajax({
                 url: url_update,
                 type: 'GET',
@@ -357,6 +356,7 @@
                 },
                 dataType: 'json',
                 async: false,
+                beforeSend: function() {},
                 success: function(data) {
                     if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {
                         $('.password-checker').html('');
@@ -373,7 +373,8 @@
                         }
                     }
                 },
-                error: function(xhr, status, error) {
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
                     $('.password-checker').html(data.alert_data);
                 }
             });

@@ -187,6 +187,8 @@ class CrackingController extends Controller
                     ])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -296,6 +298,8 @@ class CrackingController extends Controller
                     ])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -312,6 +316,8 @@ class CrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -329,6 +335,8 @@ class CrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'net_weights'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -352,6 +360,8 @@ class CrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'gross_weights'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -512,6 +522,8 @@ class CrackingController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data belum mengisi Pre Cracking!']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     } */
 
@@ -570,6 +582,8 @@ class CrackingController extends Controller
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -677,11 +691,25 @@ class CrackingController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Pre Cracking',
+                'content_history'=>'Update Pre Cracking - '.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($delete_cracking) {
                 return json_encode(['code'=>1,'message'=>'Hapus Cracking berhasil. <br> Cracking. : '.$tid]);
             } else {
                 return json_encode(['code'=>0,'message'=>'Cracking gagal dihapus, mohon coba sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -713,11 +741,25 @@ class CrackingController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Pre Cracking',
+                'content_history'=>'Update Pre Cracking - '.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'plus',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($delete_all_pre_cracking) {
                 return json_encode(['code'=>1,'message'=>'Hapus Cracking berhasil. <br> Cracking. : '.$tid]);
             } else {
                 return json_encode(['code'=>0,'message'=>'Cracking gagal dihapus, mohon coba sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

@@ -42,7 +42,7 @@ class HomeController extends Controller
             'countTotalSupplier'
         ));
     }
-    
+
     public function get_all_production(Request $request)
     {
         if ($request->ajax()) {
@@ -126,6 +126,8 @@ class HomeController extends Controller
                     ->rawColumns(['label','bahan_baku','supplier','line','leader','shift','supervisor','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

@@ -36,6 +36,8 @@ class SackWeightController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -73,6 +75,8 @@ class SackWeightController extends Controller
                     ->rawColumns(['sack_weight','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -105,6 +109,8 @@ class SackWeightController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Berat Sak '.$request['berat_sak'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -151,6 +157,8 @@ class SackWeightController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -188,6 +196,8 @@ class SackWeightController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Data berat sak gagal dihapus.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

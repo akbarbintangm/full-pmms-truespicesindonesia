@@ -78,6 +78,8 @@ class ProductionDetailController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -174,6 +176,8 @@ class ProductionDetailController extends Controller
                     ->rawColumns(['no_bagian','label_barcode','berat_bruto','berat_sak','berat_netto','berat_bersih','susut','status','save','reset'/* ,'keterangan','action' */])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -274,6 +278,18 @@ class ProductionDetailController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
+                    DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Update Label Detail',
+                        'content_history'=>'Update Label Detail - '.$get_id_label.' - '.$get_no_bagian,
+                        'alert_history'=>'success',
+                        'action_history'=>'check',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
                     if ($addTransferDetail) {
                         return json_encode(['code'=>1,'message'=>'Tambah Transfer Detail Berhasil: '.$request['searchbarcode']]);
                     } else {
@@ -284,6 +300,8 @@ class ProductionDetailController extends Controller
                     return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -330,6 +348,8 @@ class ProductionDetailController extends Controller
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -366,11 +386,25 @@ class ProductionDetailController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Label Detail',
+                'content_history'=>'Update Label Detail - '.$id.' - '.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($deleteDetailTransferProduction) {
                 return json_encode(['code'=>1,'message'=>'Hapus Transfer Detail Berhasil: ']);
             } else {
                 return json_encode(['code'=>0,'message'=>'Hapus gagal']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -399,11 +433,25 @@ class ProductionDetailController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Label Detail',
+                'content_history'=>'Update Label Detail - '.$id.' - '.$sid,
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
             if ($deleteAllDetailTransferProduction) {
                 return json_encode(['code'=>1,'message'=>'Hapus Transfer Detail Berhasil: ']);
             } else {
                 return json_encode(['code'=>0,'message'=>'Hapus gagal']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

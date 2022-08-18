@@ -87,6 +87,8 @@ class HistoryController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -116,6 +118,8 @@ class HistoryController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 }

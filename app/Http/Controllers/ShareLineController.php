@@ -113,6 +113,8 @@ class ShareLineController extends Controller
                     ->rawColumns(['label','line','leader','shift','supervisor','keterangan','sorting'/* ,'action' */])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -127,6 +129,8 @@ class ShareLineController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -153,6 +157,8 @@ class ShareLineController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -184,6 +190,8 @@ class ShareLineController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -204,6 +212,8 @@ class ShareLineController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -224,6 +234,8 @@ class ShareLineController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
@@ -244,6 +256,8 @@ class ShareLineController extends Controller
                 'code'=>1
             );
             return json_encode($data);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
     public function create()
@@ -290,6 +304,8 @@ class ShareLineController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Simpan gagal, serta gagal ditambahkan ke Share Line.']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
