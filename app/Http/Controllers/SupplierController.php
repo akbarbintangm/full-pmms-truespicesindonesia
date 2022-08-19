@@ -34,7 +34,7 @@ class SupplierController extends Controller
         ));
     }
 
-    public function get_last_id_raw_material(Request $request) {
+    public function get_last_id_suppliers(Request $request) {
         if ($request->ajax()) {
             $lastID = DB::table('suppliers')->latest()->pluck('no_kode_supplier')->first();
             if ($lastID) {

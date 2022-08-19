@@ -132,7 +132,7 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
+                                                            class="btn btn-primary add-data"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 User</span></button>
                                                     </li>
@@ -275,8 +275,13 @@
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. User</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control last-id" required id="inPO"
-                                    value="{{ $lastID->id + 1 }}" readonly>
+                                    <input type="text" class="form-control last-id" required id="inPO" readonly
+                                    @if (!$lastID)
+                                        value="1"
+                                    @else
+                                        value="{{ $lastID->id+1 }}"
+                                    @endif
+                                    >
                                 </div>
                             </div>
                             <div class="col-xl-6">
@@ -406,8 +411,6 @@
 @endsection
 
 @section('script')
-    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
@@ -422,10 +425,10 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.last-id').html();
+                    $('.last-id').val();
                 },
                 success:function(data) {
-                    $('.last-id').html(data.id);
+                    $('.last-id').val(data.id);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -472,6 +475,7 @@
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
             });
+            $(document).on('click', '.add-data', function(e) { lastID(); });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');

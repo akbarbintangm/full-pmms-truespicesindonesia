@@ -133,7 +133,7 @@
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
+                                                            class="btn btn-primary add-data"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah
                                                                 Supplier</span></button>
                                                     </li>
@@ -276,7 +276,7 @@
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Supplier</label>
                                 <div class="form-control-wrap ">
-                                    <input name="no_kode_supplier" type="number" class="form-control" required id="inPO" readonly
+                                    <input name="no_kode_supplier" type="number" class="form-control last-id" required id="inPO" readonly
                                     @if (!$lastID)
                                         value="1"
                                     @else
@@ -358,11 +358,31 @@
 @endsection
 
 @section('script')
-    {{-- <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script> --}}
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+        function lastID(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('last-id-supplier') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.last-id').val();
+                },
+                success:function(data) {
+                    $('.last-id').val(data.id);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                }
+            });
+            return data;
+        }
         function reloadCountSupplier(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
@@ -401,6 +421,7 @@
                 {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
             });
+            $(document).on('click', '.add-data', function(e) { lastID(); });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
