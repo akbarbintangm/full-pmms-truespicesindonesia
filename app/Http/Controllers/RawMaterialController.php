@@ -34,6 +34,19 @@ class RawMaterialController extends Controller
         ));
     }
 
+    public function get_last_id_raw_material(Request $request) {
+        if ($request->ajax()) {
+            $lastID = DB::table('raw_materials')->latest()->pluck('no_kode_bahan_baku')->first();
+            if ($lastID) {
+                return json_encode(['code'=>1,'id'=>$lastID+1]);
+            } else {
+                return json_encode(['code'=>0,'id'=>'0']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_count_raw_material(Request $request) {
         if ($request->ajax()) {
             $countTotalRawMaterial = DB::table('raw_materials')->where('status',1)->count();
@@ -115,7 +128,7 @@ class RawMaterialController extends Controller
             DB::table('histories')
             ->insert([
                 'name_history'=>'Add Raw Materials',
-                'content_history'=>'Tambah Bahan Baku - '.$newName,
+                'content_history'=>'Tambah Bahan Baku: '.$newCode.' - '.$newName,
                 'alert_history'=>'success',
                 'action_history'=>'plus',
                 'status'=>1,
@@ -125,9 +138,9 @@ class RawMaterialController extends Controller
                 'updated_at'=>Carbon::now()
             ]);
             if ($addRawMaterial) {
-                return json_encode(['code'=>1,'message'=>'Tambah Bahan Baku berhasil. <br> Nama: '.$newName]);
+                return json_encode(['code'=>1,'message'=>'Tambah Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -168,7 +181,7 @@ class RawMaterialController extends Controller
                             'name_history'=>'Edit Code Raw Material',
                             'content_history'=>'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
                             'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'action_history'=>'edit',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
@@ -215,9 +228,9 @@ class RawMaterialController extends Controller
                         DB::table('histories')
                         ->insert([
                             'name_history'=>'Edit Code Raw Material',
-                            'content_history'=>'Edit Kode Bahan Baku pada Detaail Label Incoming - '.$newLabelDetail,
+                            'content_history'=>'Edit Kode Bahan Baku pada Detail Label Incoming - '.$newLabelDetail,
                             'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'action_history'=>'edit',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
@@ -263,10 +276,10 @@ class RawMaterialController extends Controller
                         ));
                         DB::table('histories')
                         ->insert([
-                            'name_history'=>'Edit Code Bahan Baku',
+                            'name_history'=>'Edit Code Raw Material',
                             'content_history'=>'Edit Kode Bahan Baku pada Cracking - '.$newLabelCracking,
                             'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'action_history'=>'edit',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
@@ -279,19 +292,19 @@ class RawMaterialController extends Controller
             DB::table('histories')
             ->insert([
                 'name_history'=>'Edit Raw Material',
-                'content_history'=>'Edit Bahan Baku - '.$newName,
+                'content_history'=>'Edit Bahan Baku: '.$newCode.' - '.$newName,
                 'alert_history'=>'success',
-                'action_history'=>'plus',
+                'action_history'=>'edit',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-            if($editRawMaterial) {
-                return json_encode(['code'=>1,'message'=>'Edit Bahan Baku berhasil. <br> Nama: '.$newName.' <br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
-            } else if(!$$editRawMaterial) {
-                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
+            if ($editRawMaterial) {
+                return json_encode(['code'=>1,'message'=>'Edit Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -301,12 +314,14 @@ class RawMaterialController extends Controller
     public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckId = DB::table('raw_materials')->where('id',$id)->pluck('kode_bahan_baku');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckCode = DB::table('raw_materials')->where('id',$id)->pluck('kode_bahan_baku');
+            $newCode = str_replace(array('[','"',']'), '', $pluckCode[0]);
+            $pluckName = DB::table('raw_materials')->where('id',$id)->pluck('nama_bahan_baku');
+            $newName = str_replace(array('[','"',']'), '', $pluckName[0]);
             DB::table('histories')
             ->insert([
                 'name_history'=>'Deactivate Raw Material',
-                'content_history'=>'Nonaktif Bahan Baku - '.$newDataId,
+                'content_history'=>'Nonaktif Bahan Baku: '.$newCode.' - '.$newName,
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
                 'status'=>1,
@@ -319,7 +334,7 @@ class RawMaterialController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->delete(); */
-            $editMenuAccess = DB::table('raw_materials')
+            $deleteRawMaterial = DB::table('raw_materials')
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
@@ -327,10 +342,10 @@ class RawMaterialController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
-            if($editMenuAccess) {
-                return json_encode(['code'=>1,'message'=>'Hapus bahan baku berhasil.']);
+            if ($deleteRawMaterial) {
+                return json_encode(['code'=>1,'message'=>'Hapus Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data bahan baku gagal dihapus.']);
+                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal dihapus, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

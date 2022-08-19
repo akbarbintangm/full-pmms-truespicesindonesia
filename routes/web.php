@@ -56,6 +56,7 @@ Route::controller(RegisterController::class)->group(function () {
 Route::middleware(['auth'])->group(function () {
     /* Dashboard */
     Route::controller(HomeController::class)->group(function () {
+        Route::get('/', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
         Route::get('/home/all-production', 'get_all_production')->name('all-production-home');
     });
@@ -69,6 +70,7 @@ Route::middleware(['auth'])->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
         Route::get('/user/all', 'get_all_users')->name('all-user');
+        Route::get('/user/last-id', 'get_last_id_users')->name('last-id-user');
         Route::get('/user/count', 'get_count_users')->name('count-user');
         Route::get('/user/add', 'create')->name('tambah-user');
         Route::get('/user/{id}/update', 'update')->name('update-user');
@@ -110,6 +112,7 @@ Route::middleware(['auth'])->group(function () {
         /* Bahan Baku */
         Route::get('/bahan-baku', 'index')->name('bahan-baku');
         Route::get('/bahan-baku/all', 'get_all_raw_material')->name('all-bahan-baku');
+        Route::get('/bahan-baku/last-id', 'get_last_id_raw_material')->name('last-id-bahan-baku');
         Route::get('/bahan-baku/count', 'get_count_raw_material')->name('count-bahan-baku');
         Route::get('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
         Route::get('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
@@ -119,6 +122,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(SupplierController::class)->group(function () {
         Route::get('/supplier', 'index')->name('supplier');
         Route::get('/supplier/all', 'get_all_suppliers')->name('all-supplier');
+        Route::get('/supplier/last-id', 'get_last_id_suppliers')->name('last-id-supplier');
         Route::get('/supplier/count', 'get_count_suppliers')->name('count-supplier');
         Route::get('/supplier/add', 'create')->name('tambah-supplier');
         Route::get('/supplier/{id}/update', 'update')->name('update-supplier');

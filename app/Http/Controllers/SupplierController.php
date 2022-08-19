@@ -34,6 +34,19 @@ class SupplierController extends Controller
         ));
     }
 
+    public function get_last_id_raw_material(Request $request) {
+        if ($request->ajax()) {
+            $lastID = DB::table('suppliers')->latest()->pluck('no_kode_supplier')->first();
+            if ($lastID) {
+                return json_encode(['code'=>1,'id'=>$lastID+1]);
+            } else {
+                return json_encode(['code'=>0,'id'=>'0']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_count_suppliers(Request $request) {
         if ($request->ajax()) {
             $countTotalSupplier = DB::table('suppliers')->where('status',1)->count();
@@ -112,7 +125,7 @@ class SupplierController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Add Supplier',
-                    'content_history'=>'Tambah Supplier - '.$newName,
+                    'content_history'=>'Tambah Supplier: '.$newCode.' - '.$newName,
                     'alert_history'=>'success',
                     'action_history'=>'plus',
                     'status'=>1,
@@ -122,9 +135,9 @@ class SupplierController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if ($addSupplier) {
-                return json_encode(['code'=>1,'message'=>'Tambah Supplier berhasil. <br> Nama: '.$newName]);
+                return json_encode(['code'=>1,'message'=>'Tambah Supplier berhasil. <br>'.$newCode.' - '.$newName]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Supplier '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Supplier '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -166,7 +179,7 @@ class SupplierController extends Controller
                             'name_history'=>'Edit Code Supplier',
                             'content_history'=>'Edit Kode Supplier pada Label Incoming - '.$newLabel,
                             'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'action_history'=>'edit',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
@@ -215,7 +228,7 @@ class SupplierController extends Controller
                             'name_history'=>'Edit Code Supplier',
                             'content_history'=>'Edit Kode Supplier pada Detaail Label Incoming - '.$newLabelDetail,
                             'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'action_history'=>'edit',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
@@ -264,7 +277,7 @@ class SupplierController extends Controller
                             'name_history'=>'Edit Code Supplier',
                             'content_history'=>'Edit Kode Supplier pada Cracking - '.$newLabelCracking,
                             'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'action_history'=>'edit',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
@@ -277,19 +290,19 @@ class SupplierController extends Controller
             DB::table('histories')
             ->insert([
                 'name_history'=>'Edit Supplier',
-                'content_history'=>'Edit Supplier - '.$newName,
+                'content_history'=>'Edit Supplier: '.$newCode.' - '.$newName,
                 'alert_history'=>'success',
-                'action_history'=>'plus',
+                'action_history'=>'edit',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-            if($editSupplier) {
-                return json_encode(['code'=>1,'message'=>'Edit Supplier berhasil. <br> Nama: '.$newName.' <br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
-            } else if(!$$editSupplier) {
-                return json_encode(['code'=>0,'message'=>'Nama Supplier '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
+            if ($editSupplier) {
+                return json_encode(['code'=>1,'message'=>'Edit Supplier berhasil. <br>'.$newCode.' - '.$newName.'<br>Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Supplier '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -299,12 +312,14 @@ class SupplierController extends Controller
     public function destroy(Request $request, $id)
     {
         if($request->ajax()) {
-            $pluckId = DB::table('suppliers')->where('id',$id)->pluck('nama_supplier');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckCode = DB::table('suppliers')->where('id',$id)->pluck('kode_supplier');
+            $newCode = str_replace(array('[','"',']'), '', $pluckCode[0]);
+            $pluckName = DB::table('suppliers')->where('id',$id)->pluck('nama_supplier');
+            $newName = str_replace(array('[','"',']'), '', $pluckName[0]);
             DB::table('histories')
             ->insert([
                 'name_history'=>'Deactivate Supplier',
-                'content_history'=>'Nonaktif Supplier - '.$newDataId,
+                'content_history'=>'Nonaktif Supplier: '.$newCode.' - '.$newName,
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
                 'status'=>1,
@@ -313,7 +328,7 @@ class SupplierController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-            $editSupplier = DB::table('suppliers')
+            $deleteSupplier = DB::table('suppliers')
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
@@ -325,10 +340,10 @@ class SupplierController extends Controller
                 ->where('suppliers.id', $id)
                 ->orWhere('suppliers.id', $request['id'])
                 ->delete(); */
-            if($editSupplier) {
-                return json_encode(['code'=>1,'message'=>'Hapus supplier berhasil.']);
+            if ($deleteSupplier) {
+                return json_encode(['code'=>1,'message'=>'Hapus Supplier berhasil. <br>'.$newCode.' - '.$newName.'<br>Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data supplier gagal dihapus.']);
+                return json_encode(['code'=>0,'message'=>'Supplier '.$newCode.' - '.$newName.' gagal dihapus, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

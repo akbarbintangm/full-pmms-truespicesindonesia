@@ -275,7 +275,7 @@
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. User</label>
                                 <div class="form-control-wrap ">
-                                    <input type="text" class="form-control" required id="inPO"
+                                    <input type="text" class="form-control last-id" required id="inPO"
                                     value="{{ $lastID->id + 1 }}" readonly>
                                 </div>
                             </div>
@@ -411,6 +411,28 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
+        function lastID(data) {
+            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('last-id-user') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.last-id').html();
+                },
+                success:function(data) {
+                    $('.last-id').html(data.id);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                }
+            });
+            return data;
+        }
         function reloadCountUser(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';

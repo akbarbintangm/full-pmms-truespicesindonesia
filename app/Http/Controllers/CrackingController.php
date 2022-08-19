@@ -462,9 +462,7 @@ class CrackingController extends Controller
                                 ->where('pre_crackings.label_pre_crack_barcode',$request['searchbarcode'])
                                 ->get()
                                 ->toArray();
-                if(!$check_data) {
-                    return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
-                } else if (!$get_berat_bruto && !$get_berat_sak) {
+                if (!$get_berat_bruto && !$get_berat_sak) {
                     return json_encode(['code'=>0,'message'=>'Data belum mengisi Detail Transfer!']);
                 } else if (!$get_berat_kusam && !$get_berat_tidak_kusam) {
                     return json_encode(['code'=>0,'message'=>'Data belum mengisi Pre Cracking!']);
@@ -518,6 +516,8 @@ class CrackingController extends Controller
                     else {
                         return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                     }
+                } else if(!$check_data) {
+                    return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
                 }
             } else {
                 return json_encode(['code'=>0,'message'=>'Data belum mengisi Pre Cracking!']);
@@ -547,7 +547,7 @@ class CrackingController extends Controller
                                     ->where('id',$fid)
                                     ->first();
             if(!$crackings_data) {
-                return json_encode(['code'=>0,'message'=>'Tambah gagal']);
+                return json_encode(['code'=>0,'message'=>'Tambah data Cracking gagal']);
             }
             else {
                 $crackings_update = DB::table('crackings')
@@ -567,7 +567,7 @@ class CrackingController extends Controller
                 DB::table('histories')
                     ->insert([
                         'name_history'=>'Save Cracking',
-                        'content_history'=>'Simpan Cracking - '.$sid.' - '.$tid,
+                        'content_history'=>'Simpan Cracking Berhasil - '.$sid.' - '.$tid,
                         'alert_history'=>'success',
                         'action_history'=>'check',
                         'status'=>1,
@@ -577,7 +577,7 @@ class CrackingController extends Controller
                         'updated_at'=>Carbon::now()
                     ]);
                 if ($crackings_update) {
-                    return json_encode(['code'=>1,'message'=>'Simpan Cracking Berhasil: ']);
+                    return json_encode(['code'=>1,'message'=>'Simpan Cracking Berhasil: '.$crackings_data->label_cracking]);
                 } else {
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }

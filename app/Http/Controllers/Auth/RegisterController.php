@@ -124,7 +124,7 @@ class RegisterController extends Controller
                 'name_history'=>'Register',
                 'content_history'=>'Pendaftaran Akun berhasil',
                 'alert_history'=>'success',
-                'action_history'=>'user-check',
+                'action_history'=>'user-add',
                 'status'=>1,
                 'created_by'=>$newDataId,
                 'created_at'=>Carbon::now(),

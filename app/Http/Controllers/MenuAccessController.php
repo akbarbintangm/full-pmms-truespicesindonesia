@@ -116,7 +116,7 @@ class MenuAccessController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Add Menu Access',
-                    'content_history'=>'Tambah Menu Akses - '.$request['role'],
+                    'content_history'=>'Tambah Menu Akses: '.$kode_role.' - '.$request['role'],
                     'alert_history'=>'success',
                     'action_history'=>'plus',
                     'status'=>1,
@@ -126,9 +126,9 @@ class MenuAccessController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if ($addMenuAccess) {
-                return json_encode(['code'=>1,'message'=>'Tambah Menu Akses berhasil. <br> Nama: '.$request['role']]);
+                return json_encode(['code'=>1,'message'=>'Tambah Menu Akses berhasil. <br>'.$kode_role.' - '.$request['role']]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Menu Akses '.$request['role'].' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Menu Akses '.$kode_role.' - '.$request['role'].' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -166,19 +166,19 @@ class MenuAccessController extends Controller
             DB::table('histories')
             ->insert([
                 'name_history'=>'Edit Menu Access',
-                'content_history'=>'Edit Menu Access - '.$request['role'],
+                'content_history'=>'Edit Menu Akses: '.$kode_role.' - '.$request['role'],
                 'alert_history'=>'success',
-                'action_history'=>'plus',
+                'action_history'=>'edit',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-            if($editMenuAccess) {
-                return json_encode(['code'=>1,'message'=>'Edit Menu Access berhasil. <br> Nama Role: '.$request['role']]);
+            if ($editMenuAccess) {
+                return json_encode(['code'=>1,'message'=>'Edit Menu Akses berhasil. <br>'.$kode_role.' - '.$request['role']]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Menu Access '.$request['role'].' gagal diedit, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Menu Akses '.$kode_role.' - '.$request['role'].' gagal diedit, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -188,12 +188,14 @@ class MenuAccessController extends Controller
     public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckId = DB::table('menu_accesses')->where('id',$id)->pluck('role');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckRole = DB::table('menu_accesses')->where('id',$id)->pluck('kode_role');
+            $newRole = str_replace(array('[','"',']'), '', $pluckRole[0]);
+            $pluckNameRole = DB::table('menu_accesses')->where('id',$id)->pluck('role');
+            $newNameRole = str_replace(array('[','"',']'), '', $pluckNameRole[0]);
             DB::table('histories')
             ->insert([
                 'name_history'=>'Deactivate Menu Access',
-                'content_history'=>'Nonaktif Menu Access - '.$newDataId,
+                'content_history'=>'Nonaktif Menu Akses: '.$newRole.' - '.$newNameRole,
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
                 'status'=>1,
@@ -206,7 +208,7 @@ class MenuAccessController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->delete(); */
-            $editMenuAccess = DB::table('menu_accesses')
+            $deleteMenuAccess = DB::table('menu_accesses')
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
@@ -214,10 +216,10 @@ class MenuAccessController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
-            if($editMenuAccess) {
-                return json_encode(['code'=>1,'message'=>'Hapus menu akses berhasil.']);
+            if ($deleteMenuAccess) {
+                return json_encode(['code'=>1,'message'=>'Hapus Menu Akses berhasil. <br>'.$newRole.' - '.$newNameRole]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data menu akses gagal dihapus.']);
+                return json_encode(['code'=>0,'message'=>'Menu Akses '.$newRole.' - '.$newNameRole.' gagal dihapus, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

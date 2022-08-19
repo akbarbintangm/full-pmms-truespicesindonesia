@@ -107,7 +107,7 @@ class SackWeightController extends Controller
             if ($addSackWeight) {
                 return json_encode(['code'=>1,'message'=>'Tambah Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Berat Sak '.$request['berat_sak'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -119,17 +119,17 @@ class SackWeightController extends Controller
         //
     }
 
-    public function show(SackWeight $sackWeight)
+    public function show()
     {
         //
     }
 
-    public function edit(SackWeight $sackWeight)
+    public function edit()
     {
         //
     }
 
-    public function update(Request $request, SackWeight $sackWeight, $id)
+    public function update(Request $request, $id)
     {
         if($request->ajax()) {
             $updateSackWeight = DB::table('sack_weights')
@@ -142,10 +142,10 @@ class SackWeightController extends Controller
             ));
             DB::table('histories')
             ->insert([
-                'name_history'=>'Update Sack Weight',
-                'content_history'=>'Update Berat Sak - '.$request['berat_sak'].' Kg',
+                'name_history'=>'Edit Sack Weight',
+                'content_history'=>'Edit Berat Sak - '.$request['berat_sak'].' Kg',
                 'alert_history'=>'success',
-                'action_history'=>'plus',
+                'action_history'=>'edit',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -155,22 +155,22 @@ class SackWeightController extends Controller
             if ($updateSackWeight) {
                 return json_encode(['code'=>1,'message'=>'Edit Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
-    public function destroy(SackWeight $sackWeight, Request $request, $id)
+    public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckId = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
+            $newWeight = str_replace(array('[','"',']'), '', $pluckWeight[0]);
             DB::table('histories')
             ->insert([
-                'name_history'=>'Deactivate Raw Material',
-                'content_history'=>'Nonaktif Berat Sak - '.$newDataId.' Kg',
+                'name_history'=>'Deactivate Sack Weight',
+                'content_history'=>'Nonaktif Berat Sak - '.$newWeight.' Kg',
                 'alert_history'=>'danger',
                 'action_history'=>'trash',
                 'status'=>1,
@@ -183,7 +183,7 @@ class SackWeightController extends Controller
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->delete(); */
-            $editMenuAccess = DB::table('sack_weights')
+            $deleteSackWeight = DB::table('sack_weights')
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
@@ -191,10 +191,10 @@ class SackWeightController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));
-            if($editMenuAccess) {
-                return json_encode(['code'=>1,'message'=>'Hapus berat sak berhasil.']);
+            if ($deleteSackWeight) {
+                return json_encode(['code'=>1,'message'=>'Hapus Berat Sak berhasil. <br> Berat: '.$newWeight.' Kg']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data berat sak gagal dihapus.']);
+                return json_encode(['code'=>0,'message'=>'Berat Sak '.$newWeight.' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

@@ -37,8 +37,8 @@ class UserController extends Controller
         $lastName = $name_array[count($name_array)-1];
         $countTotalUser = DB::table('users')->count();
         $lastID = DB::table('users')->latest()->first();
-        $roleSelect1 = DB::table('menu_accesses')->get();
-        $roleSelect2 = DB::table('menu_accesses')->get();
+        $roleSelect1 = DB::table('menu_accesses')->where('status',1)->get();
+        $roleSelect2 = DB::table('menu_accesses')->where('status',1)->get();
         return view('master/user', compact(
             'countTotalUser',
             'lastID',
@@ -47,6 +47,19 @@ class UserController extends Controller
             'firstName',
             'lastName'
         ));
+    }
+
+    public function get_last_id_users(Request $request) {
+        if ($request->ajax()) {
+            $lastID = DB::table('users')->latest()->pluck('id')->first();
+            if ($lastID) {
+                return json_encode(['code'=>1,'id'=>$lastID+1]);
+            } else {
+                return json_encode(['code'=>0,'id'=>'0']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
     }
 
     public function get_count_users(Request $request) {
@@ -161,7 +174,7 @@ class UserController extends Controller
                     'name_history'=>'Add User',
                     'content_history'=>'Registrasi User oleh Admin',
                     'alert_history'=>'success',
-                    'action_history'=>'plus',
+                    'action_history'=>'user-add',
                     'status'=>1,
                     'created_by'=>$newDataId,
                     'created_at'=>Carbon::now(),
@@ -187,14 +200,14 @@ class UserController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
-            $pluckId = DB::table('users')->where('id',$id)->pluck('email');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckEmail = DB::table('users')->where('id',$id)->pluck('email');
+            $newEmail = str_replace(array('[','"',']'), '', $pluckEmail[0]);
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Confirm User',
-                    'content_history'=>'Konfirmasi User '.$newDataId,
+                    'content_history'=>'Konfirmasi User '.$newEmail,
                     'alert_history'=>'success',
-                    'action_history'=>'check',
+                    'action_history'=>'user-check',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -206,7 +219,7 @@ class UserController extends Controller
                     'name_history'=>'Confirm User',
                     'content_history'=>'Akun Anda Terkonfirmasi',
                     'alert_history'=>'success',
-                    'action_history'=>'check',
+                    'action_history'=>'user-check',
                     'status'=>1,
                     'created_by'=>$id,
                     'created_at'=>Carbon::now(),
@@ -214,9 +227,9 @@ class UserController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if($confirmData) {
-                return json_encode(['code'=>1,'message'=>'Data berhasil dikonfirmasi']);
+                return json_encode(['code'=>1,'message'=>'Data berhasil dikonfirmasi '.$newEmail]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data gagal dikonfirmasi, mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Data '.$newEmail.' gagal dikonfirmasi, mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -226,21 +239,21 @@ class UserController extends Controller
     public function unconfirm(Request $request, $id)
     {
         if($request->ajax()) {
-            $confirmData = DB::table('users')
+            $unconfirmData = DB::table('users')
                 ->where('id', $id)
                 ->update(array(
                     'status'=>0,
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
-            $pluckId = DB::table('users')->where('id',$id)->pluck('email');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckEmail = DB::table('users')->where('id',$id)->pluck('email');
+            $newEmail = str_replace(array('[','"',']'), '', $pluckEmail[0]);
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Unconfirm User',
-                    'content_history'=>'Batal Konfirmasi User '.$newDataId,
+                    'content_history'=>'Batal Konfirmasi User '.$newEmail,
                     'alert_history'=>'success',
-                    'action_history'=>'minus',
+                    'action_history'=>'user-remove',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -252,17 +265,17 @@ class UserController extends Controller
                     'name_history'=>'Unconfirm User',
                     'content_history'=>'Akun Anda tidak dikonfirmasi',
                     'alert_history'=>'warning',
-                    'action_history'=>'minus',
+                    'action_history'=>'user-remove',
                     'status'=>1,
                     'created_by'=>$id,
                     'created_at'=>Carbon::now(),
                     'updated_by'=>$id,
                     'updated_at'=>Carbon::now()
                 ]);
-            if($confirmData) {
-                return json_encode(['code'=>1,'message'=>'Data berhasil dibatal konfirmasi']);
+            if($unconfirmData) {
+                return json_encode(['code'=>1,'message'=>'Data berhasil dikonfirmasi '.$newEmail]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data gagal dikonfirmasi, mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Data '.$newEmail.' gagal dikonfirmasi, mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -294,7 +307,7 @@ class UserController extends Controller
                     'name_history'=>'Update User',
                     'content_history'=>'Update User '.$newEmail,
                     'alert_history'=>'success',
-                    'action_history'=>'plus',
+                    'action_history'=>'edit',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -326,14 +339,14 @@ class UserController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now(),
                 ));
-            $pluckId = DB::table('users')->where('id',$id)->pluck('email');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckEmail = DB::table('users')->where('id',$id)->pluck('email');
+            $newEmail = str_replace(array('[','"',']'), '', $pluckEmail[0]);
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Delete User',
-                    'content_history'=>'Hapus User '.$newDataId,
+                    'content_history'=>'Hapus User '.$newEmail,
                     'alert_history'=>'danger',
-                    'action_history'=>'trash',
+                    'action_history'=>'user-cross',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -349,9 +362,9 @@ class UserController extends Controller
                 ->orWhere('histories.created_by', $request['id'])
                 ->delete();
             if($deleteData) {
-                return json_encode(['code'=>1,'message'=>'Hapus user berhasil.']);
+                return json_encode(['code'=>1,'message'=>'Hapus user berhasil.<br>'.$newEmail]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data user gagal dihapus.']);
+                return json_encode(['code'=>0,'message'=>'Data '.$newEmail.' gagal dihapus.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -392,7 +405,7 @@ class UserController extends Controller
                 'name_history'=>'Update Profile',
                 'content_history'=>'Update Data Profil',
                 'alert_history'=>'success',
-                'action_history'=>'user-alt',
+                'action_history'=>'account-setting',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
