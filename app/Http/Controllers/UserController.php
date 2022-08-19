@@ -314,6 +314,18 @@ class UserController extends Controller
     public function destroy(Request $request, $id)
     {
         if($request->ajax()) {
+            $updateCreatedByData = DB::table('users')
+                ->where('users.created_by', $id)
+                ->update(array(
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                ));
+            $updateUpdatedByData = DB::table('users')
+                ->where('users.updated_by', $id)
+                ->update(array(
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now(),
+                ));
             $pluckId = DB::table('users')->where('id',$id)->pluck('email');
             $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
             DB::table('histories')
@@ -393,7 +405,7 @@ class UserController extends Controller
     public function update_password_profile(Request $request)
     {
         if($request->ajax()) {
-            $password = User::where('id',Auth::user()->id)->pluck('password')->first();
+            $password = DB::table('users')->where('id',Auth::user()->id)->pluck('password')->first();
             $output = '';
             $data_return = '';
             if(Hash::check($request['password_old'], $password)) {

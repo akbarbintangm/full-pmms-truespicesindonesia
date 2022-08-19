@@ -72,7 +72,7 @@ class LoginController extends Controller
         }
         else {
             if($passwordCheck) {
-                if(($active == "Nonaktif") || ($active == "nonaktif") || ($active == "Tidak Aktif") || ($active == "tidak aktif")) {
+                if($active == 0) {
                     return redirect()->route('auth-login')->with('info', 'Akun Anda masih belum aktif, mohon hubungi Admin segera.');
                 }
                 else {
@@ -151,7 +151,12 @@ class LoginController extends Controller
 
     public function password_reset_logout(Request $request)
     {
-        Auth::Logout();
-        return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
+        if($request->ajax()) {
+            Auth::Logout();
+            return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
+        } else {
+            Auth::Logout();
+            return redirect()->route('auth-login')->with('success', 'Mohon Login dengan password baru Anda.');
+        }
     }
 }

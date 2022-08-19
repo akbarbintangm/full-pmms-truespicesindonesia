@@ -39,14 +39,14 @@ Route::get('/reset', function () {
     $status3 = Artisan::call('cache:clear');
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
-    return redirect('/');
+    return redirect('/dashboard');
 });
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
     Route::get('/auth-login', 'index')->name('auth-login')->middleware('guest');
     Route::post('/auth-login', 'login')->name('auth');
     Route::get('/auth-logout', 'logout')->name('auth-logout');
-    Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout')->middleware('guest');
+    Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
 });
 /* Register */
 Route::controller(RegisterController::class)->group(function () {

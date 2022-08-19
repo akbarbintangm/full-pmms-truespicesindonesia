@@ -17,13 +17,13 @@
                         </a>
                     </li>
                     @else
-                        @if($status == "Nonaktif")
+                        @if($status == 0)
                         <li>
                             <a class="justify confirm-user" data-id="{{ $id }}" style="cursor: pointer;">
                                 <span><em class="icon ni ni-check mr-2"></em>Konfirmasi</span>
                             </a>
                         </li>
-                        @elseif($status == "Aktif")
+                        @elseif($status == 1)
                         <li>
                             <a class="justify unconfirm-user" data-id="{{ $id }}" style="cursor: pointer;">
                                 <span><em class="icon ni ni-user mr-2"></em>Batal Konfirmasi</span>
