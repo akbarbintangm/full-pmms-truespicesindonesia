@@ -190,8 +190,7 @@ class LabelController extends Controller
                             'updated_by'=>Auth::user()->id,
                             'updated_at'=>Carbon::now()
                     ));
-                }
-                else {}
+                } else {}
             }
             DB::table('histories')
             ->insert([

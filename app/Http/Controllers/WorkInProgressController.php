@@ -2,8 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\WorkInProgress;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use DataTables;
+use Response;
+use \Kbs1\Abbreviations\HasAbbreviation;
 
 class WorkInProgressController extends Controller
 {
@@ -44,7 +55,7 @@ class WorkInProgressController extends Controller
      * @param  \App\Models\WorkInProgress  $workInProgress
      * @return \Illuminate\Http\Response
      */
-    public function show(WorkInProgress $workInProgress)
+    public function show()
     {
         //
     }
@@ -55,7 +66,7 @@ class WorkInProgressController extends Controller
      * @param  \App\Models\WorkInProgress  $workInProgress
      * @return \Illuminate\Http\Response
      */
-    public function edit(WorkInProgress $workInProgress)
+    public function edit()
     {
         //
     }
@@ -67,7 +78,7 @@ class WorkInProgressController extends Controller
      * @param  \App\Models\WorkInProgress  $workInProgress
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, WorkInProgress $workInProgress)
+    public function update(Request $request)
     {
         //
     }
@@ -78,7 +89,7 @@ class WorkInProgressController extends Controller
      * @param  \App\Models\WorkInProgress  $workInProgress
      * @return \Illuminate\Http\Response
      */
-    public function destroy(WorkInProgress $workInProgress)
+    public function destroy()
     {
         //
     }

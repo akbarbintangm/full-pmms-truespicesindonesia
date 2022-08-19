@@ -441,8 +441,7 @@ class UserController extends Controller
                     'return_data'=>$data_return
                 );
                 return json_encode($data);
-            }
-            else {
+            } else {
                 $output .= '
                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                         <strong>Error!</strong> Maaf Password lama Anda salah! Mohon Ulangi!

@@ -2,8 +2,19 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Sorting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use DataTables;
+use Response;
+use \Kbs1\Abbreviations\HasAbbreviation;
 
 class SortingController extends Controller
 {
@@ -44,7 +55,7 @@ class SortingController extends Controller
      * @param  \App\Models\Sorting  $sorting
      * @return \Illuminate\Http\Response
      */
-    public function show(Sorting $sorting)
+    public function show()
     {
         //
     }
@@ -55,7 +66,7 @@ class SortingController extends Controller
      * @param  \App\Models\Sorting  $sorting
      * @return \Illuminate\Http\Response
      */
-    public function edit(Sorting $sorting)
+    public function edit()
     {
         //
     }
@@ -67,7 +78,7 @@ class SortingController extends Controller
      * @param  \App\Models\Sorting  $sorting
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Sorting $sorting)
+    public function update(Request $request)
     {
         //
     }
@@ -78,7 +89,7 @@ class SortingController extends Controller
      * @param  \App\Models\Sorting  $sorting
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Sorting $sorting)
+    public function destroy()
     {
         //
     }

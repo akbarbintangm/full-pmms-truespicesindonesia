@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\PreCracking;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -292,9 +291,7 @@ class PreCrackingController extends Controller
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->get()
                             ->toArray();
-            if(!$check_data) {
-                return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
-            } else if (!$get_berat_netto) {
+            if (!$get_berat_netto) {
                 return json_encode(['code'=>0,'message'=>'Data belum mengisi Detail Transfer!']);
             } else if ($check_data && $get_berat_netto) {
                 if(!$get_id_detail) {
@@ -350,10 +347,11 @@ class PreCrackingController extends Controller
                     } else {
                         return json_encode(['code'=>0,'message'=>'Tambah gagal']);
                     }
-                }
-                else {
+                } else {
                     return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                 }
+            } else if(!$check_data) {
+                return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -415,8 +413,7 @@ class PreCrackingController extends Controller
                                     ->first();
             if(!$pre_crackings_data) {
                 return json_encode(['code'=>0,'message'=>'Tambah gagal']);
-            }
-            else {
+            } else {
                 $pre_crackings_update = DB::table('pre_crackings')
                 ->where('id_production',$id)
                 ->where('id_label',$sid)

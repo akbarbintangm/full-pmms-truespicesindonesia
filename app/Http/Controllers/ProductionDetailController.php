@@ -54,8 +54,7 @@ class ProductionDetailController extends Controller
                                 ->first();
         if(!$countTotalSackWeight) {
             return redirect()->route('transfer-produksi')->with('danger','Data Detail Incoming belum terisi.');
-        }
-        else {
+        } else {
             return view('produksi/detail-transfer-produksi', compact(
                 'firstName',
                 'lastName',
@@ -237,10 +236,7 @@ class ProductionDetailController extends Controller
                             ->where('label_details.label_detail_barcode',$request['searchbarcode'])
                             ->get()
                             ->toArray();
-            if(!$check_data) {
-                return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
-            }
-            else if ($check_data) {
+            if ($check_data) {
                 if(!$get_id_detail) {
                     $addTransferDetail = DB::table('production_details')
                     ->insert([
@@ -295,10 +291,11 @@ class ProductionDetailController extends Controller
                     } else {
                         return json_encode(['code'=>0,'message'=>'Tambah gagal']);
                     }
-                }
-                else {
+                } else {
                     return json_encode(['code'=>2,'message'=>'Data sudah ada di kolom tabel atau di Form Lain!']);
                 }
+            } else if(!$check_data) {
+                return json_encode(['code'=>0,'message'=>'Data tidak cocok dengan Form Label yang dipilih!']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -315,8 +312,7 @@ class ProductionDetailController extends Controller
                                     ->first();
             if(!$production_details_data) {
                 return json_encode(['code'=>0,'message'=>'Tambah gagal']);
-            }
-            else {
+            } else {
                 $production_details_update = DB::table('production_details')
                 ->where('id_production',$id)
                 ->where('id_label',$sid)
