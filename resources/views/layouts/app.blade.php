@@ -21,6 +21,7 @@
     {{-- <link rel="stylesheet" href="https://jeremyfagis.github.io/dropify/dist/css/dropify.min.css">
     <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script> --}}
     <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
     @yield('meta-link')
@@ -42,11 +43,16 @@
     {{-- <script src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js" type="text/javascript"></script> --}}
     {{-- <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
     <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     @yield('script')
     <script type="text/javascript">
         /* Notifications */
         function reloadDotsNotifications(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('get-notifications') }}',
@@ -59,7 +65,7 @@
                     $('#dot-notifications').removeClass('icon-status-light');
                     $('#dot-notifications').removeClass('icon-status-success');
                 },
-                success:function(data) {
+                success: function(data) {
                     $('#dot-notifications').addClass(data.dots_notifications);
                 }
             });
@@ -76,7 +82,7 @@
         /* Clear Console */
         function clearconsole() {
             console.log(window.console);
-            if(window.console || window.console.firebug) {
+            if (window.console || window.console.firebug) {
                 console.clear();
             }
         }
@@ -92,10 +98,14 @@
             });
         }
         /* Document Ready */
-        $(document).ready(function () {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
-            $('.notifications').on('click', function () {
+            $('.notifications').on('click', function() {
                 $.ajax({
                     url: '{{ route('notifications') }}',
                     method: 'GET',
@@ -106,14 +116,43 @@
                     beforeSend: function() {
                         // $('.dot-notifications').addClass('icon-status-success').removeClass('icon-status-light');
                     },
-                    success:function(data) {
+                    success: function(data) {
                         $('.nk-notification').html(data.notifications);
-                        $('#dot-notifications').removeClass('icon-status-success').addClass('icon-status-light');
+                        $('#dot-notifications').removeClass('icon-status-success').addClass(
+                            'icon-status-light');
                         clearconsole();
                     }
                 });
             });
         });
+
+
+
+        var Lowl = $("#owl-demo");
+        Lowl.owlCarousel({
+            items: 4, //10 items above 1000px browser width
+            itemsDesktop: [1000, 2], //5 items between 1000px and 901px
+            itemsDesktopSmall: [991, 2], // 3 items betweem 900px and 601px
+            itemsTablet: [600, 2], //2 items between 600 and 0;
+            //  itemsMobile : false , // itemsMobile disabled - inherit from itemsTablet option
+            dots: false,
+            stagePadding: Number, //stagePadding: 50,
+            loop: false,
+            margin: 30,
+            rtl: true,
+            pagination: false,
+        })
+
+        $(".next").click(function() {
+            Lowl.trigger('owl.next');
+        });
+
+        $(".prev").click(function() {
+            Lowl.trigger('owl.prev');
+        });
+
+        Lowl.trigger('owl.play', false);
     </script>
 </body>
+
 </html>

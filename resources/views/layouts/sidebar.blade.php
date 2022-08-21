@@ -25,18 +25,19 @@
                                     <span class="nk-menu-icon"><em class="icon ni ni-label"></em></span>
                                 </a>
                             </li>
-                            <li class="nk-menu-item @yield('bahan-baku-menu-item')">
-                                <a href="#" class="nk-menu-link nk-menu-switch " data-target="navPages"
-                                    title="Bahan Baku">
-                                    <span class="nk-menu-icon"><em class="icon ni ni-cmd"></em></span>
-                                </a>
-                            </li>
+                            
                             <li class="nk-menu-item @yield('produksi-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMisc" title="Produksi">
                                     <span class="nk-menu-icon"><em class="icon ni ni-package"></em></span>
                                 </a>
                             </li>
                             <li class="nk-menu-hr"></li>
+                            <li class="nk-menu-item @yield('bahan-baku-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch " data-target="navPages"
+                                    title="Bahan Baku">
+                                    <span class="nk-menu-icon"><em class="icon ni ni-cmd"></em></span>
+                                </a>
+                            </li>
                             <li class="nk-menu-item @yield('users-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch" data-target="navUser" title="User">
                                     <span class="nk-menu-icon"><em class="icon ni ni-user"></em></span>
@@ -163,14 +164,14 @@
                                 </a>
                             </li>
                             @endif --}}
-                            <li class="nk-menu-item @yield('pre-cracking-data-menu-item')">
-                                <a class="nk-menu-link"><span class="nk-menu-text">Pre-Cracking</span>
+                            {{-- <li class="nk-menu-item @yield('pre-cracking-data-menu-item')">
+                                <a href="{{ route('pre-cracking') }}" class="nk-menu-link"><span class="nk-menu-text">Pre-Cracking</span>
                                 </a>
                             </li>
                             <li class="nk-menu-item @yield('cracking-data-menu-item')">
-                                <a class="nk-menu-link"><span class="nk-menu-text">Cracking</span>
+                                <a href="{{ route('cracking') }}" class="nk-menu-link"><span class="nk-menu-text">Cracking</span>
                                 </a>
-                            </li>
+                            </li> --}}
                         </ul><!-- .nk-menu-sub -->
                     </li>
                     <li class="nk-menu-item @yield('produksi-harian-menu-item')">
