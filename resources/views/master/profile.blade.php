@@ -277,12 +277,12 @@
                             <label class="form-label" for="default-06">Password Lama</label>
                             <div class="form-control-wrap">
                                 <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg"
-                                    data-target="password">
+                                    data-target="password_old">
                                     <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                     <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                                 </a>
                                 <input name="password_old" id="password_old" autocomplete="new-password" type="password"
-                                    class="form-control form-control-lg input-check-password" required id="password"
+                                    class="form-control form-control-lg input-check-password" required 
                                     placeholder="Enter your old password">
                             </div>
                         </div>
@@ -290,12 +290,12 @@
                             <label class="form-label" for="default-06">Password Baru</label>
                             <div class="form-control-wrap">
                                 <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg"
-                                    data-target="password">
+                                    data-target="password_new">
                                     <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                     <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                                 </a>
                                 <input name="password_new" id="password_new" autocomplete="new-password" type="password"
-                                    class="form-control form-control-lg input-check-password" required id="password"
+                                    class="form-control form-control-lg input-check-password" required 
                                     placeholder="Enter your new password">
                             </div>
                         </div>
