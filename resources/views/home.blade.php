@@ -274,8 +274,6 @@
                                                     <thead>
                                                         <tr>
                                                             <th>Label</th>
-                                                            <th>Bahan Baku</th>
-                                                            <th>Supplier</th>
                                                             <th>Line</th>
                                                             <th>Team Leader</th>
                                                             <th>Shift</th>
@@ -341,8 +339,8 @@
                 ajax: '{{ route('all-production-home') }}',
                 columns: [
                     {data: 'label', name: 'labels.label', orderable:true, searchable:true},
-                    {data: 'bahan_baku', name: 'raw_materials.kode_bahan_baku', orderable:true, searchable:true},
-                    {data: 'supplier', name: 'suppliers.kode_supplier', orderable:true, searchable:true},
+                    // {data: 'bahan_baku', name: 'raw_materials.kode_bahan_baku', orderable:true, searchable:true},
+                    // {data: 'supplier', name: 'suppliers.kode_supplier', orderable:true, searchable:true},
                     {data: 'line', name: 'share_lines.line', orderable:true, searchable:true},
                     {data: 'leader', name: 'user_leader', orderable:true, searchable:true},
                     {data: 'shift', name: 'share_lines.shift', orderable:true, searchable:true},

@@ -285,7 +285,7 @@
                             </div>
                         </div>
                         <div class="form-group text-right mt-3">
-                            <button type="reset" data-dismiss="modal" lass="btn btn-lg btn-outline-dark">Batal</button>
+                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                             <button type="submit" class="button-save-sack-weight btn btn-lg btn-primary">Simpan</button>
                         </div>
                     {{-- </form> --}}
