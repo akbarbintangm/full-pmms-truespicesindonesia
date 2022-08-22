@@ -111,7 +111,7 @@
                     <li class="nk-menu-item @yield('label-baku-menu-item')">
                         <a href="{{ route('label-print') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-ripple"></em></span>
-                            <span class="nk-menu-text">Kedatangan Bahan Baku</span>
+                            <span class="nk-menu-text">Incoming Bahan Baku</span>
                         </a>
                     </li>
 
