@@ -171,6 +171,7 @@
                                                                     </b> Bag
                                                                 </h5>
                                                             </div>
+                                                        </div>
                                                             <div class="my-3">
                                                                 <div class="row g-4">
                                                                     <div class="col-sm-6">
