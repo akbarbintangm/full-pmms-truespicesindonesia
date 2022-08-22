@@ -255,29 +255,37 @@
                 <div class="modal-body">
                     {{-- <form id="formAdd" action="{{ route('tambah-transfer-produksi') }}" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
                         @csrf --}}
-                        <div class="form-group">
-                            <label class="form-label">Tgl. Permintaan</label>
-                            <div class="form-control-wrap">
-                                <div class="form-icon form-icon-left">
-                                    <em class="icon ni ni-calendar"></em>
+                        <div class="row">
+                            <div class="col">
+                                <div class="form-group">
+                                    <label class="form-label">Tgl. Permintaan</label>
+                                    <div class="form-control-wrap">
+                                        <div class="form-icon form-icon-left">
+                                            <em class="icon ni ni-calendar"></em>
+                                        </div>
+                                        <input name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker"
+                                            data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                                    </div>
                                 </div>
-                                <input name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker"
-                                    data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+
                             </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="email-address">Label</label>
-                            <div class="form-control-wrap">
-                                <select name="label" id="label" class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled selected>- Cari Label -</option>
-                                    @if (empty($listLabels1))
-                                        {{-- Empty State --}}
-                                    @else
-                                        @foreach ($listLabels1 as $listLabels1)
-                                            <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
-                                        @endforeach
-                                    @endif
-                                </select>
+                            <div class="col">
+                                <div class="form-group">
+                                    <label class="form-label" for="email-address">Label</label>
+                                    <div class="form-control-wrap">
+                                        <select name="label" id="label" class="form-control form-control-lg" data-search="on">
+                                            <option value="default_option" disabled selected>- Cari Label -</option>
+                                            @if (empty($listLabels1))
+                                                {{-- Empty State --}}
+                                            @else
+                                                @foreach ($listLabels1 as $listLabels1)
+                                                    <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                         <div class="form-group mt-2">
@@ -479,6 +487,20 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+        $(document).ready(function() {
+            $('#label').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+        });
+        $(document).ready(function() {
+            $('#label_update').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+        });
         function reloadCountTransferProduction(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';

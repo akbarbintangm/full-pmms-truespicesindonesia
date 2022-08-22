@@ -433,19 +433,19 @@
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                         <button type="submit" class="button-update-label btn btn-lg btn-primary">Simpan</button>
                     </div>
-                    
+
                 </div>
 
                 {{-- </form> --}}
-                 <div class="modal-footer bg-light">
-        <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-    </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
             </div>
 
         </div>
     </div>
     </div>
-   
+
     </div>
     </div>
     </div>

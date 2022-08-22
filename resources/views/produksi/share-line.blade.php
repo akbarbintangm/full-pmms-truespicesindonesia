@@ -247,12 +247,12 @@
                 <div class="modal-body">
                         <div class="form-group">
                             <label class="form-label" for="email-address">Label</label>
-                            <div class="form-control-wrap input-group form-control-select">
+                            <div class="form-control-wrap input-group">
                                 <select class="label-select {{-- form-select --}} form-control form-control-lg" {{-- data-search="on" --}} style="cursor: pointer;">
                                     <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
                                 <div class="input-group-append">
-                                    <button class="reset-label btn btn-outline-secondary dropdown-toggle px-4" type="button"
+                                    <button class="reset-label btn btn-secondary text-white dropdown-toggle px-4" type="button"
                                         aria-haspopup="true" aria-expanded="false"><i class="icon ni ni-undo"></i></button>
                                 </div>
                             </div>
@@ -414,6 +414,14 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+
+        $(document).ready(function() {
+            $('.label-select').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+        });
         /* Count */
         function reloadCountShareLine(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
