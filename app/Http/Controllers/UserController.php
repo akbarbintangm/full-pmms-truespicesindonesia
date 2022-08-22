@@ -287,21 +287,39 @@ class UserController extends Controller
         if($request->ajax()) {
             $newEmail = Str::lower($request['email_user']);
             $newName = Str::title($request['name_user']);
-            $updateData = DB::table('users')
-                ->where('users.id', $id)
-                ->orWhere('users.id', $request['id'])
-                ->update(array(
-                    'name'=>$request['name_user'],
-                    'phone'=>$request['phone_user'],
-                    /* 'staff_code'=>null,
-                    'status_sdm'=>null,
-                    'status'=>$status, */
-                    'role'=>$request['role_user'],
-                    'email'=>$request['email_user'],
-                    /* 'password'=>$password, */
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
+            if($request['role_user'] == null) {
+                $updateData = DB::table('users')
+                    ->where('users.id', $id)
+                    ->orWhere('users.id', $request['id'])
+                    ->update(array(
+                        'name'=>$request['name_user'],
+                        'phone'=>$request['phone_user'],
+                        /* 'staff_code'=>null,
+                        'status_sdm'=>null,
+                        'status'=>$status, */
+                        /* 'role'=>$request['role_user'], */
+                        'email'=>$request['email_user'],
+                        /* 'password'=>$password, */
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+            } else {
+                $updateData = DB::table('users')
+                    ->where('users.id', $id)
+                    ->orWhere('users.id', $request['id'])
+                    ->update(array(
+                        'name'=>$request['name_user'],
+                        'phone'=>$request['phone_user'],
+                        /* 'staff_code'=>null,
+                        'status_sdm'=>null,
+                        'status'=>$status, */
+                        'role'=>$request['role_user'],
+                        'email'=>$request['email_user'],
+                        /* 'password'=>$password, */
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+            }
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Update User',

@@ -258,30 +258,37 @@ has-sub active current-page
                                                         data-width="20"></span>
                                                     Klik disini, untuk memulai scan label!
                                                 </p>
-                                                <div class="row">
-                                                    <div class="form-group col-10">
-                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined" placeholder="Klik disini, untuk melakukan scan label"
-                                                            @if ($dataDetailProductions->jumlah_permintaan > $countTotalDetailProduction)
-                                                            @elseif ($dataDetailProductions->jumlah_permintaan = $countTotalDetailProduction)
+                                                <div class="row form-group">
+                                                    <div class="col-10">
+                                                        <div class=" form-control-wrap">
+                                                            <div class="input-group">
+                                                                <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label" @if ($dataDetailProductions->jumlah_permintaan >
+                                                                $countTotalDetailProduction)
+                                                                @elseif ($dataDetailProductions->jumlah_permintaan = $countTotalDetailProduction)
                                                                 disabled="disabled"
-                                                            @endif
-                                                        >
+                                                                @endif
+                                                                >
+                                                                <div class="input-group-append">
+                                                                    <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true" aria-expanded="false">Cari</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                    @if (empty($countTotalDetailProduction))
-                                                    <button type="button"
-                                                        class="save-all-row btn btn-primary mb-4 col-2"
-                                                        style="font-size: 1.2em" disabled="disabled">
-                                                        <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                        <span>Simpan</span>
-                                                    </button>
-                                                    @else
-                                                    <button type="button"
-                                                        class="save-all-row btn btn-primary mb-4 col-2"
-                                                        style="font-size: 1.2em">
-                                                        <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                        <span>Simpan</span>
-                                                    </button>
-                                                    @endif
+                                                    <div class="col-2">
+                                                        @if (empty($countTotalDetailProduction))
+                                                        <button type="button" class="save-all-row btn btn-xl btn-block btn-primary" disabled="disabled">
+                                                            <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                            <span>Simpan</span>
+                                                        </button>
+                                                        @else
+                                                        <button type="button" class="save-all-row btn btn-xl btn-block btn-primary">
+                                                            <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                            <span>Simpan</span>
+                                                        </button>
+                                                        @endif
+                                                    </div>
                                                 </div>
                                                 <div class="table-responsive-xl">
                                                     <table class="{{-- datatable-init --}} table w-100">
@@ -542,72 +549,72 @@ has-sub active current-page
                 $('#berat-susut-' + idx).val(total_susut);
             });
         });
-
-        $(document).on('input', '.searchbarcode', function() {
-            $('.searchbarcode').focus();
-            var delay = 500;
+        $('.button-searchbarcode').on('click', function(e) {
+            e.preventDefault;
             var barcode = $('.searchbarcode').val();
             var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
-            setTimeout(function() {
-                $.ajax({
-                    url: url_search_barcode,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'searchbarcode': barcode
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if(data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.save-all-row').removeAttr('disabled', 'disabled');
-                            $('.searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        } else if(data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
+            $.ajax({
+                url: url_search_barcode,
+                type: 'GET',
+                enctype: 'multipart/form-data',
+                data: {
+                    'searchbarcode': barcode
+                },
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {},
+                success: function(data) {
+                    if(data.code == 0) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    } else if (data.code == 1) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.save-all-row').removeAttr('disabled', 'disabled');
+                        $('.searchbarcode').select().val('').focus();
+                        reloadDotsNotifications();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'success',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
+                    } else if(data.code == 2) {
+                        $('.table').DataTable().ajax.reload(null, false);
+                        reloadCountDetailTransferProduction();
+                        $('.searchbarcode').select().val('').focus();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'warning',
+                            title: data.message,
+                            showConfirmButton: false,
+                            timer: 3000,
+                            toast: true
+                        });
                     }
-                });
-            }, delay);
-        }).on('keyup', '.searchbarcode', function() {
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                }
+            });
+            return false;
+        });
+        $('.searchbarcode').on('input', function() {
+            $('.searchbarcode').focus();
+        }).on('keyup', function() {
             $('.searchbarcode')[0].onpaste = e => e.preventDefault();
-            /* let inputStart, inputStop;
+            let inputStart, inputStop;
             var lastInput;
             let checkValidity = () => {
                 if ($('.searchbarcode').val().length < 7) {
@@ -624,9 +631,16 @@ has-sub active current-page
                 if (!timeout) {
                     timeout = setTimeout(checkValidity, 500);
                 }
-            }); */
-        }).on('click', '.searchbarcode', function() {
-            $(this).select();
+            });
+        }).on('click', function() {
+            $(this).val('').select();
+            $('.searchbarcode').focus();
+        }).on('keypress', function(e) {
+            e.preventDefault;
+            var delay = 500;
+            if(e.keyCode == "13" || e.key == "13") {
+                $('.button-searchbarcode').click();
+            } else {}
         });
         $(document).on('click', '.printed', function() {
             var id = $(this).closest('tr').find('#loop-delete').val();
@@ -649,7 +663,7 @@ has-sub active current-page
                     susut: total_susut
                 },
                 dataType: 'json',
-                async: false,
+                async: true,
                 beforeSend: function() {},
                 success: function(data) {
                     if(data.code == 0) {
@@ -708,7 +722,7 @@ has-sub active current-page
                     no_bagian: id
                 },
                 dataType: 'json',
-                async: false,
+                async: true,
                 success: function(data) {
                     if(data.code == 0) {
                         $('.table').DataTable().ajax.reload(null, false);

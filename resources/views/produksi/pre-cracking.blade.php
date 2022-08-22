@@ -514,7 +514,7 @@
                         data: {
                             'searchbarcode': barcode
                         },
-                        async: true,
+                        async: false,
                         dataType: 'json',
                         beforeSend: function() {},
                         success: function(data) {

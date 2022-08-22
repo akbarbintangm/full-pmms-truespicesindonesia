@@ -351,7 +351,8 @@ class ProductionDetailController extends Controller
 
     public function save_all(Request $request, $id, $sid)
     {
-        return redirect()->route('pre-cracking', ['id'=>$id, 'sid'=>$sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
+        // return redirect()->route('pre-cracking', ['id'=>$id, 'sid'=>$sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data berat kusam dan tidak kusam.');
+        return redirect()->route('mesin-cracking', ['id'=>$id, 'sid'=>$sid])->with('success', 'Simpan Detail Transfer Produksi berhasil. Mohon isi data Cracking.');
     }
 
     public function destroy(Request $request, $id, $sid, $tid)
