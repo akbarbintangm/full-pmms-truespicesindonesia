@@ -209,8 +209,8 @@
                                                             <th>Shift</th>
                                                             <th>Supervisor</th>
                                                             <th>Keterangan</th>
+                                                            <th>Aksi</th>
                                                             <th>Sortir</th>
-                                                            {{-- <th>Aksi</th> --}}
                                                         </tr>
                                                     </thead>
                                                     <tbody></tbody>
@@ -587,7 +587,7 @@
                     {data: 'supervisor', name: 'user_supervisor', orderable:true, searchable:true},
                     {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                     {data: 'sorting', name: 'sorting', orderable:false, searchable:false},
-                    //{data: 'action', name: 'action', orderable:false, searchable:false}
+                    {data: 'action', name: 'action', orderable:false, searchable:false}
                 ]
             });
             /* Sack Select Reload */

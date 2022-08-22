@@ -166,6 +166,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
         Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
         Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
+
+        // Sortir
+        Route::get('/sortir', 'sortir')->name('sortir');
+        // Cutting 
+        Route::get('/cuttting', 'cuttting')->name('cuttting');
+        // UV
+        Route::get('/ultraviolet', 'ultraviolet')->name('ultraviolet');
+
         /* Transfer */
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
