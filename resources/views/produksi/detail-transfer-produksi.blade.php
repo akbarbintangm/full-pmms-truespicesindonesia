@@ -576,6 +576,7 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
+                        error.play();
                     } else if (data.code == 1) {
                         $('.table').DataTable().ajax.reload(null, false);
                         reloadCountDetailTransferProduction();
@@ -590,6 +591,7 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
+                        success.play();
                     } else if(data.code == 2) {
                         $('.table').DataTable().ajax.reload(null, false);
                         reloadCountDetailTransferProduction();
@@ -602,6 +604,7 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
+                        error.play();
                     }
                 },
                 error: function(data, xhr, status, error) {
@@ -678,6 +681,7 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
+                        error.play();
                     } else if(data.code == 1) {
                         $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                         if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
@@ -696,6 +700,7 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
+                        success.play();
                     }
                 },
                 error: function(data, xhr, status, error) {

@@ -26,7 +26,7 @@
     <!-- Latest compiled and minified CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.1.6/sumoselect.min.css">
 
-    
+
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
     @yield('meta-link')
@@ -34,6 +34,7 @@
 
 <body class="nk-body @yield('body')">
     <div class="nk-app-root">
+
         @yield('content')
     </div>
     @include('layouts.modal')
@@ -53,6 +54,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.1.6/jquery.sumoselect.min.js"></script>
     @yield('script')
     <script type="text/javascript">
+        var success = new Audio('lib/images/success.mp3');
+        var error = new Audio('lib/images/error.mp3');
         /* Notifications */
         function reloadDotsNotifications(data) {
             $.ajaxSetup({
@@ -103,6 +106,7 @@
                 timer: 5000,
                 toast: true
             });
+            error.play();
         }
         /* Document Ready */
         $(document).ready(function() {

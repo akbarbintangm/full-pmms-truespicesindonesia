@@ -601,6 +601,7 @@
                                                 timer: 5000,
                                                 toast: true
                                             });
+                                            error.play();
                                         } else if(data.code == 1) {
                                             $('.table-body tr').remove();
                                             $('.total-actual').html(0);
@@ -625,6 +626,7 @@
                                                 timer: 5000,
                                                 toast: true
                                             });
+                                            success.play();
                                         }
                                     },
                                     error: function(data, xhr, status, error) {
@@ -662,6 +664,7 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            error.play();
                         } else if (data.code == 1) {
                             $('#sak_baru').val('');
                             $('.button-close-modal').trigger('click');
@@ -677,6 +680,7 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
                         }
                     },
                     error: function(data, xhr, status, error) {
@@ -781,6 +785,7 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            error.play();
                         } else if(data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
@@ -795,6 +800,7 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            success.play();
                         }
                     },
                     error: function(data, xhr, status, error) {
@@ -844,6 +850,7 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            error.play();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -860,6 +867,7 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
                         }
                     },
                     error: function(data, xhr, status, error) {
@@ -895,6 +903,7 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            error.play();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -908,6 +917,7 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
                         }
                     },
                     error: function(data, xhr, status, error) {

@@ -205,6 +205,9 @@
     </div>
     {{-- main @e --}}
 
+    <audio id="success" src="{{ asset('lib/images/success.mp3') }}" preload="auto"></audio>
+    <audio id="error" src="{{ asset('lib/images/error.mp3') }}" preload="auto"></audio>
+
     <div class="modal fade" tabindex="-1" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -512,6 +515,9 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
+
+        var success = new Audio('lib/images/success.mp3');
+        var error = new Audio('lib/images/error.mp3');
         $(document).ready(function() {
             $('#bbSelect').SumoSelect({
                 search: true,
@@ -674,6 +680,8 @@
                                     timer: 5000,
                                     toast: true
                                 });
+                                error.play();
+
                             } else if (data.code == 1) {
                                 $('#bbSelect').val('- Pilih Bahan Baku -');
                                 $('#supSelect').val('- Pilih Supplier -');
@@ -691,10 +699,13 @@
                                     timer: 3000,
                                     toast: true
                                 });
+                                success.play();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
+                                error.play();
+
                         }
                     });
                 });
@@ -732,6 +743,7 @@
                                         timer: 5000,
                                         toast: true
                                     });
+                                    error.play();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountLabel();
@@ -744,10 +756,12 @@
                                         timer: 3000,
                                         toast: true
                                     });
+                                    success.play();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
+                                error.play();
                             }
                         });
                     } else if (result.isDenied) {
@@ -760,6 +774,7 @@
                             timer: 5000,
                             toast: true
                         });
+                        error.play();
                     }
                 });
             });
@@ -793,6 +808,7 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            error.play();
                         } else if (data.code == 1) {
                             $('#bbSelect').val('- Pilih Bahan Baku -');
                             $('#supSelect').val('- Pilih Supplier -');
@@ -810,10 +826,12 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
                     }
                 });
             });
