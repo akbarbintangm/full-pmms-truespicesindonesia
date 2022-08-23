@@ -487,20 +487,6 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-        $(document).ready(function() {
-            $('#label').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
-        });
-        $(document).ready(function() {
-            $('#label_update').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
-        });
         function reloadCountTransferProduction(data) {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
@@ -519,6 +505,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -526,6 +514,16 @@
         $(document).ready(function () {
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
+            $('#label').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+            $('#label_update').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -597,6 +595,8 @@
                                     timer: 5000,
                                     toast: true
                                 });
+                                error.play();
+                                clearconsole();
                             } else if (data.code == 1) {
                                 $('.tanggal_permintaan').val('{{ date('Y-m-d') }}');
                                 $('#label').val('');
@@ -614,10 +614,14 @@
                                     timer: 3000,
                                     toast: true
                                 });
+                                success.play();
+                                clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
+                            error.play();
+                            clearconsole();
                         }
                     });
                 });
@@ -655,6 +659,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
+                                    error.play();
+                                    clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountTransferProduction();
@@ -667,6 +673,8 @@
                                         timer: 3000,
                                         toast: true
                                     });
+                                    success.play();
+                                    clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
@@ -716,6 +724,8 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('.tanggal_permintaan').val('{{ date('Y-m-d') }}');
                             $('#label').val('');
@@ -733,10 +743,14 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
             });

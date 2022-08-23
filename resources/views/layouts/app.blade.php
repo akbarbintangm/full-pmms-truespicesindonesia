@@ -54,8 +54,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.1.6/jquery.sumoselect.min.js"></script>
     @yield('script')
     <script type="text/javascript">
-        var success = new Audio('lib/images/success.mp3');
-        var error = new Audio('lib/images/error.mp3');
+        var success = new Audio('{{ asset('lib/images/success.mp3') }}');
+        var error = new Audio('{{ asset('lib/images/error.mp3') }}');
         /* Notifications */
         function reloadDotsNotifications(data) {
             $.ajaxSetup({
@@ -77,6 +77,7 @@
                 },
                 success: function(data) {
                     $('#dot-notifications').addClass(data.dots_notifications);
+                    clearconsole();
                 }
             });
             return data;
@@ -92,9 +93,7 @@
         /* Clear Console */
         function clearconsole() {
             console.log(window.console);
-            if (window.console || window.console.firebug) {
-                console.clear();
-            }
+            if (window.console || window.console.firebug) { console.clear(); }
         }
         /* Error Message */
         function errorMessageToast() {
@@ -124,21 +123,15 @@
                     data: {},
                     async: true,
                     dataType: 'json',
-                    beforeSend: function() {
-                        // $('.dot-notifications').addClass('icon-status-success').removeClass('icon-status-light');
-                    },
+                    beforeSend: function() {},
                     success: function(data) {
                         $('.nk-notification').html(data.notifications);
-                        $('#dot-notifications').removeClass('icon-status-success').addClass(
-                            'icon-status-light');
+                        $('#dot-notifications').removeClass('icon-status-success').addClass('icon-status-light');
                         clearconsole();
                     }
                 });
             });
         });
-
-
-
         var Lowl = $("#owl-demo");
         Lowl.owlCarousel({
             items: 4, //10 items above 1000px browser width
@@ -153,15 +146,12 @@
             rtl: true,
             pagination: false,
         })
-
         $(".next").click(function() {
             Lowl.trigger('owl.next');
         });
-
         $(".prev").click(function() {
             Lowl.trigger('owl.prev');
         });
-
         Lowl.trigger('owl.play', false);
     </script>
 </body>

@@ -156,6 +156,7 @@ class ProductionDetailController extends Controller
                         $dataDetailTransferProductions['berat_netto_tf'] = $row->berat_netto_tf;
                         $dataDetailTransferProductions['berat_bersih'] = $row->berat_bersih;
                         $dataDetailTransferProductions['susut'] = $row->susut;
+                        $dataDetailTransferProductions['status'] = $row->status;
                         return view('components.production.transfer-production.detail.button-save', $dataDetailTransferProductions);
                     })
                     ->addColumn('reset', function($row){
@@ -327,19 +328,86 @@ class ProductionDetailController extends Controller
                     'updated_at'=>Carbon::now()
                 ));
                 DB::table('histories')
-                    ->insert([
-                        'name_history'=>'Save Transfer Production',
-                        'content_history'=>'Simpan Transfer Produksi - '.$sid.' - '.$tid,
-                        'alert_history'=>'success',
-                        'action_history'=>'check',
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
+                ->insert([
+                    'name_history'=>'Save Transfer Production',
+                    'content_history'=>'Simpan Transfer Produksi - '.$sid.' - '.$tid,
+                    'alert_history'=>'success',
+                    'action_history'=>'check',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
                 if ($production_details_update) {
-                    return json_encode(['code'=>1,'message'=>'Simpan Transfer Detail Berhasil: ']);
+                    /* New Features */
+                    $production_details_last = DB::table('production_details')
+                        ->where('id_production',$id)
+                        ->where('id_label',$sid)
+                        ->where('no_bagian',$tid)
+                        ->update(array(
+                            'status'=>1,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ));
+                    if($production_details_last) {
+                        $get_bruto_tf = DB::table('production_details')
+                            ->select('production_details.*')
+                            ->where('production_details.id_production',$sid)
+                            ->where('production_details.id_label',$sid)
+                            ->where('production_details.no_bagian',$tid)
+                            ->where('production_details.status',1)
+                            ->pluck('production_details.berat_bruto_tf')
+                            ->first();
+                        $get_sak_tf = DB::table('production_details')
+                            ->select('production_details.*')
+                            ->where('production_details.id_production',$sid)
+                            ->where('production_details.id_label',$sid)
+                            ->where('production_details.no_bagian',$tid)
+                            ->where('production_details.status',1)
+                            ->pluck('production_details.berat_sak_tf')
+                            ->first();
+                        $add_cracking = DB::table('crackings')
+                        ->insert([
+                            'id_production'=>$id,
+                            'id_label'=>$sid,
+                            'no_bagian'=>$tid,
+                            'berat_kusam_cracking'=>0,
+                            'berat_tidak_kusam_cracking'=>0,
+                            'berat_bruto_tf_cracking'=>$get_bruto_tf,
+                            'berat_sak_tf_cracking'=>$get_sak_tf,
+                            'berat_bruto_cracking'=>0,
+                            'berat_netto_cracking'=>0,
+                            'berat_bersih_cracking'=>0,
+                            'susut_cracking'=>0,
+                            'label_cracking'=>0,
+                            'label_cracking_barcode'=>0,
+                            'status'=>0,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                        DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Save Cracking',
+                            'content_history'=>'Simpan Cracking - '.$sid.' - '.$tid,
+                            'alert_history'=>'success',
+                            'action_history'=>'check',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                        if($add_cracking) {
+                            return json_encode(['code'=>1,'message'=>'Simpan Transfer Detail Berhasil dan Sudah Masuk Cracking']);
+                        } else {
+                            return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                        }
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                    }
                 } else {
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }

@@ -106,7 +106,10 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('pre-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}">
+                                            {{-- <a href="{{ route('pre-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}">
+                                                <em class="icon ni ni-chevron-left-c mr-3"></em>
+                                            </a> --}}
+                                            <a href="{{ route('detail-transfer-produksi', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Cracking
@@ -264,7 +267,7 @@
                                                     <em class="icon ni ni-chevron-right-fill-c"></em>
                                                     <span>Simpan</span>
                                                 </button>
-                                                <ul class="nav nav-tabs">
+                                                {{-- <ul class="nav nav-tabs">
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-net-toggler" data-toggle="tab"
                                                             href="#tab-net">Bersih</a>
@@ -272,10 +275,9 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-gross">Kusam</a>
                                                     </li>
-                                                </ul>
-
-                                                <div class="tab-content">
-                                                    <div class="tab-pane active" id="tab-net">
+                                                </ul> --}}
+                                                {{-- <div class="tab-content">
+                                                    <div class="tab-pane active" id="tab-net"> --}}
                                                         {{-- <p class="form-label text-danger blink">
                                                             <span class="iconify mr-1"
                                                                 data-icon="clarity:warning-standard-solid"
@@ -308,15 +310,15 @@
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
-                                                                        <th>Simpan / Print</th>
+                                                                        <th>Simpan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
-                                                    </div>
-                                                    <div class="tab-pane" id="tab-gross">
+                                                    {{-- </div>
+                                                    <div class="tab-pane" id="tab-gross"> --}}
                                                         {{-- <p class="form-label text-danger blink">
                                                             <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                             Klik disini, untuk memulai scan label!
@@ -332,7 +334,7 @@
                                                                 <span>Simpan</span>
                                                             </button>
                                                         </div> --}}
-                                                        <div class="table-responsive-xl">
+                                                        {{-- <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-gross">
                                                                 <thead>
                                                                     <tr>
@@ -344,7 +346,7 @@
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
-                                                                        <th>Simpan / Print</th>
+                                                                        <th>Simpan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
@@ -352,7 +354,7 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                             </div>
                                         </div><!-- .card-preview -->
                                         {{-- </div> --}}
@@ -399,6 +401,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -421,6 +425,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -443,6 +449,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -451,16 +459,12 @@
             $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
-            var keyEvent = $.Event("keydown");
-            keyEvent.which = 13;
-            keyEvent.keyCode = 13;
             var table_net = $('.table-net').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-net-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
                 columns: [
-                    // {data: 'id', name: 'crackings.id', orderable:true, searchable:false},
                     {data: 'no_bagian', name: 'crackings.no_bagian', orderable:true, searchable:true},
                     {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true},
                     {data: 'berat_bruto_tf_cracking', name: 'crackings.berat_bruto_tf_cracking', orderable:true, searchable:true},
@@ -474,13 +478,12 @@
                     {data: 'reset', name: 'reset', orderable:false, searchable:false}
                 ]
             });
-            var table_gross = $('.table-gross').DataTable({
+            /* var table_gross = $('.table-gross').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-gross-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
                 columns: [
-                    // {data: 'id', name: 'crackings.id', orderable:true, searchable:false},
                     {data: 'no_bagian', name: 'crackings.no_bagian', orderable:true, searchable:true},
                     {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true},
                     {data: 'berat_bruto_tf_cracking', name: 'crackings.berat_bruto_tf_cracking', orderable:true, searchable:true},
@@ -489,12 +492,12 @@
                     {data: 'berat_netto_cracking', name: 'crackings.berat_netto_cracking', orderable:true, searchable:true},
                     {data: 'susut_cracking', name: 'crackings.susut_cracking', orderable:true, searchable:true},
                     {data: 'status', name: 'crackings.status', orderable:true, searchable:true},
-                    // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                    {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                     {data: 'save', name: 'save', orderable:false, searchable:false},
                     {data: 'reset', name: 'reset', orderable:false, searchable:false}
                 ]
-            });
-            $(document).on('click','.tab-net-toggler', function() {
+            }); */
+            /* $(document).on('click','.tab-net-toggler', function() {
                 $('.table-net').DataTable().ajax.reload(null, false);
                 $('.table-gross').DataTable().ajax.reload(null, false);
                 reloadCountCracking();
@@ -507,7 +510,7 @@
                 reloadCountCracking();
                 reloadNetWeightCracking();
                 reloadGrossWeightCracking();
-            });
+            }); */
             $(document).on('input', '.input-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -560,7 +563,7 @@
                     $('#net-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 /* Gross */
-                var gross_berat_bruto_tf = parseFloat($('#gross-berat-bruto-tf-'+idx).val()) || 0;
+                /* var gross_berat_bruto_tf = parseFloat($('#gross-berat-bruto-tf-'+idx).val()) || 0;
                 var gross_berat_sak_tf = parseFloat($('#gross-berat-sak-tf-'+idx).val()) || 0;
                 var gross_berat_bruto = parseFloat($('#gross-berat-bruto-cracking-'+idx).val()) || 0;
                 var gross_berat_netto = parseFloat($('#gross-berat-netto-cracking-'+idx).val()) || 0;
@@ -596,13 +599,13 @@
                     });
                     $('#gross-berat-netto-cracking-' + idx).val(gross_total_netto);
                     $('#gross-berat-susut-cracking-' + idx).val(gross_total_susut);
-                    /* if (($('#gross-berat-bruto-cracking-' + idx).val() == 0) || ($('#gross-berat-tidak-kusam-' + idx).val() == 0)) {
+                    if (($('#gross-berat-bruto-cracking-' + idx).val() == 0) || ($('#gross-berat-tidak-kusam-' + idx).val() == 0)) {
                         $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
                         $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    } */
+                    }
                     $('#gross-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                });
+                }); */
             });
             $(document).on('click', '.printed', function() {
                 var id = $(this).closest('tr').find('#loop-delete').val();
@@ -646,8 +649,10 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            error.play();
+                            clearconsole();
                         } else if(data.code == 1) {
-                            centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
+                            // centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
                             reloadNetWeightCracking();
@@ -661,10 +666,14 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
@@ -704,6 +713,8 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
@@ -718,10 +729,14 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
             });

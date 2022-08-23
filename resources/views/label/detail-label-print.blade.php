@@ -437,9 +437,12 @@
                 },
                 success:function(data) {
                     $('.total-sack').html(data.count_label);
+                    clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -471,9 +474,12 @@
                     } else if ((total_actual == total_estimation) || (data.weights_label == total_estimation)) {
                         $('.total-actual').html(data.weights_label).removeClass('text-danger').addClass('text-dark');
                     }
+                    clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -497,9 +503,12 @@
                 },
                 success:function(data) {
                     $('.sak-select').html(data.sack_weights);
+                    clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -603,6 +612,7 @@
                                                 toast: true
                                             });
                                             error.play();
+                                            clearconsole();
                                         } else if(data.code == 1) {
                                             $('.table-body tr').remove();
                                             $('.total-actual').html(0);
@@ -628,10 +638,13 @@
                                                 toast: true
                                             });
                                             success.play();
+                                            clearconsole();
                                         }
                                     },
                                     error: function(data, xhr, status, error) {
                                         errorMessageToast();
+                                        error.play();
+                                        clearconsole();
                                     }
                                 });
                             }
@@ -666,6 +679,7 @@
                                 toast: true
                             });
                             error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('#sak_baru').val('');
                             $('.button-close-modal').trigger('click');
@@ -682,10 +696,13 @@
                                 toast: true
                             });
                             success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
             });
@@ -787,6 +804,7 @@
                                 toast: true
                             });
                             error.play();
+                            clearconsole();
                         } else if(data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
@@ -802,10 +820,13 @@
                                 toast: true
                             });
                             success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
                 $('#berat-bruto-' + id).attr('readonly', 'readonly');
@@ -852,6 +873,7 @@
                                 toast: true
                             });
                             error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -869,10 +891,13 @@
                                 toast: true
                             });
                             success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
             });
@@ -905,6 +930,7 @@
                                 toast: true
                             });
                             error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -919,10 +945,13 @@
                                 toast: true
                             });
                             success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
                 $('.add-first-row').removeAttr('disabled', 'disabled');

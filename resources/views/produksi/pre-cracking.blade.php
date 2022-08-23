@@ -348,6 +348,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -370,6 +372,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -392,6 +396,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -532,6 +538,8 @@
                                     timer: 3000,
                                     toast: true
                                 });
+                                error.play();
+                                clearconsole();
                             } else if (data.code == 1) {
                                 $('.table').DataTable().ajax.reload(null, false);
                                 reloadCountPreCracking();
@@ -548,6 +556,8 @@
                                     timer: 3000,
                                     toast: true
                                 });
+                                success.play();
+                                clearconsole();
                             } else if(data.code == 2) {
                                 $('.table').DataTable().ajax.reload(null, false);
                                 reloadCountPreCracking();
@@ -562,10 +572,14 @@
                                     timer: 3000,
                                     toast: true
                                 });
+                                error.play();
+                                clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
+                            error.play();
+                            clearconsole();
                         }
                     });
                 }, delay);
@@ -629,6 +643,8 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            error.play();
+                            clearconsole();
                         } else if(data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
@@ -644,10 +660,14 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
@@ -689,6 +709,8 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountPreCracking();
@@ -704,10 +726,14 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
             });

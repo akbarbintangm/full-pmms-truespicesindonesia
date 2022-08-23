@@ -106,7 +106,7 @@ class CrackingController extends Controller
                 )
                 ->where('crackings.id_production',$id)
                 ->where('crackings.id_label',$sid)
-                ->whereNotIn('crackings.berat_kusam_cracking',[0]);
+                /* ->whereNotIn('crackings.berat_kusam_cracking',[0]) */;
             return Datatables::of($dataCracking)
                     ->addIndexColumn()
                     ->addColumn('no_bagian', function($row){
@@ -670,10 +670,19 @@ class CrackingController extends Controller
             ->where('crackings.id_label', $sid)
             ->where('crackings.no_bagian', $tid)
             ->delete();
-            $delete_pre_cracking = DB::table('pre_crackings')
+            /* $delete_pre_cracking = DB::table('pre_crackings')
             ->where('pre_crackings.id_production', $id)
             ->where('pre_crackings.id_label', $sid)
             ->where('pre_crackings.no_bagian', $tid)
+            ->update(array(
+                'status'=>0,
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            )); */
+            $delete_detail_production = DB::table('production_details')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->where('production_details.no_bagian', $tid)
             ->update(array(
                 'status'=>0,
                 'updated_by'=>Auth::user()->id,

@@ -515,38 +515,6 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-
-        var success = new Audio('lib/images/success.mp3');
-        var error = new Audio('lib/images/error.mp3');
-        $(document).ready(function() {
-            $('#bbSelect').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
-        });
-        $(document).ready(function() {
-            $('#supSelect').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
-        });
-        $(document).ready(function() {
-            $('#bbSelectUpdate').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
-        });
-        $(document).ready(function() {
-            $('#supSelectUpdate').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label',
-            });
-        });
-
         function reloadCountLabel(data) {
             $.ajaxSetup({
                 headers: {
@@ -566,9 +534,12 @@
                 },
                 success: function(data) {
                     $('.count-total-label').html(data.count);
+                    clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -580,6 +551,26 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            $('#bbSelect').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+            $('#supSelect').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+            $('#bbSelectUpdate').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label'
+            });
+            $('#supSelectUpdate').SumoSelect({
+                search: true,
+                searchText: 'Search Label',
+                placeholder: 'Select Label',
+            });
             $('#bbSelect').change(function() {
                 $('#valBB').html($(this).val());
             }).change();
@@ -604,34 +595,12 @@
                 serverSide: true,
                 ajax: "{{ route('all-label-print') }}",
                 columns: [
-                    //{data: 'id', name: 'labels.id', orderable:true, searchable:false},
-                    {
-                        data: 'label',
-                        name: 'labels.label',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_estimasi',
-                        name: 'labels.berat_estimasi',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'keterangan',
-                        name: 'labels.created_by',
-                        orderable: true,
-                        searchable: false
-                    },
-                    {
-                        data: 'action',
-                        name: 'action',
-                        orderable: false,
-                        searchable: false
-                    }
+                    {data: 'label',name: 'labels.label',orderable: true,searchable: true},
+                    {data: 'berat_estimasi',name: 'labels.berat_estimasi',orderable: true,searchable: true},
+                    {data: 'keterangan',name: 'labels.created_by',orderable: true,searchable: false},
+                    {data: 'action',name: 'action',orderable: false,searchable: false}
                 ]
             });
-
             $(document).on('click', '.edit-data', function() {
                 var id = $(this).data('id');
                 var label = $(this).data('label');
@@ -681,7 +650,7 @@
                                     toast: true
                                 });
                                 error.play();
-
+                                clearconsole();
                             } else if (data.code == 1) {
                                 $('#bbSelect').val('- Pilih Bahan Baku -');
                                 $('#supSelect').val('- Pilih Supplier -');
@@ -700,12 +669,13 @@
                                     toast: true
                                 });
                                 success.play();
+                                clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
-                                error.play();
-
+                            error.play();
+                            clearconsole();
                         }
                     });
                 });
@@ -744,6 +714,7 @@
                                         toast: true
                                     });
                                     error.play();
+                                    clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountLabel();
@@ -757,11 +728,13 @@
                                         toast: true
                                     });
                                     success.play();
+                                    clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
                                 error.play();
+                                clearconsole();
                             }
                         });
                     } else if (result.isDenied) {
@@ -775,6 +748,7 @@
                             toast: true
                         });
                         error.play();
+                        clearconsole();
                     }
                 });
             });
@@ -809,6 +783,7 @@
                                 toast: true
                             });
                             error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('#bbSelect').val('- Pilih Bahan Baku -');
                             $('#supSelect').val('- Pilih Supplier -');
@@ -827,11 +802,13 @@
                                 toast: true
                             });
                             success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
                         error.play();
+                        clearconsole();
                     }
                 });
             });

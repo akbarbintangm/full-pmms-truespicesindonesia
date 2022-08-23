@@ -159,7 +159,6 @@ Route::middleware(['auth'])->group(function () {
         /* Undefined */
         Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
         Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
-        Route::get('/wip-produksi', 'wip_production')->name('wip-produksi');
         Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
         Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
         Route::get('/report-harian-produksi/report-detail-produksi/detail-line', 'detail_line')->name('detail-line');
@@ -169,10 +168,12 @@ Route::middleware(['auth'])->group(function () {
 
         // Sortir
         Route::get('/sortir', 'sortir')->name('sortir');
-        // Cutting 
-        Route::get('/cuttting', 'cuttting')->name('cuttting');
+        // Cutting
+        Route::get('/cutting', 'cutting')->name('cutting');
         // UV
         Route::get('/ultraviolet', 'ultraviolet')->name('ultraviolet');
+        // WIP
+        Route::get('/wip-produksi', 'wip_production')->name('wip-produksi');
 
         /* Transfer */
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
@@ -190,12 +191,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/count', 'get_count')->name('count-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/cari-data-label', 'search')->name('cari-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/save/{tid}', 'create')->name('save-detail-transfer-produksi');
-        Route::post('/transfer-produksi/{id}/detail/{sid}/save', 'save_all')->name('save-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/save', 'save_all')->name('save-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/delete/{tid}', 'destroy')->name('hapus-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/hapus-detail', 'destroy_all')->name('hapus-semua-transfer-produksi');
     });
     /* Pre Cracking */
-    Route::controller(PreCrackingController::class)->group(function () {
+    /* Route::controller(PreCrackingController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking', 'index')->name('pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/all', 'get_all')->name('all-pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/count', 'get_count')->name('count-pre-cracking');
@@ -208,7 +209,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/print-all/{data}', 'print_all')->name('print-all-pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/{tid}', 'destroy')->name('hapus-pre-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/pre-cracking/destroy/', 'destroy_all')->name('hapus-all-pre-cracking');
-    });
+    }); */
     /* Cracking */
     Route::controller(CrackingController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking', 'index')->name('mesin-cracking');

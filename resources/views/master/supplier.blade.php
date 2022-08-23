@@ -379,6 +379,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -401,6 +403,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
+                    error.play();
+                    clearconsole();
                 }
             });
             return data;
@@ -462,6 +466,8 @@
                                     timer: 5000,
                                     toast: true
                                 });
+                                error.play();
+                                clearconsole();
                             } else if (data.code == 1) {
                                 $('#nama_supplier').val('');
                                 $('#kode_supplier').val('');
@@ -478,10 +484,14 @@
                                     timer: 3000,
                                     toast: true
                                 });
+                                success.play();
+                                clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
+                            error.play();
+                            clearconsole();
                         }
                     });
                 });
@@ -519,6 +529,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
+                                    error.play();
+                                    clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountSupplier();
@@ -531,10 +543,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
+                                    success.play();
+                                    clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
+                                error.play();
+                                clearconsole();
                             }
                         });
                     } else if (result.isDenied) {
@@ -578,6 +594,8 @@
                                 timer: 5000,
                                 toast: true
                             });
+                            error.play();
+                            clearconsole();
                         } else if (data.code == 1) {
                             $('#nama_supplier').val('');
                             $('#kode_supplier').val('');
@@ -594,10 +612,14 @@
                                 timer: 3000,
                                 toast: true
                             });
+                            success.play();
+                            clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
+                        error.play();
+                        clearconsole();
                     }
                 });
             });
