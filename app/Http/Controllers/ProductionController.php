@@ -314,4 +314,26 @@ class ProductionController extends Controller
             'lastName'
         ));
     }
+    public function cutting()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('produksi/cutting', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
+    public function ultraviolet()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('produksi/ultraviolet', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
 }

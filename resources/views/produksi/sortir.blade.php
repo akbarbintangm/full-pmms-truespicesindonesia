@@ -209,7 +209,8 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                                <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
@@ -223,7 +224,8 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
@@ -236,7 +238,8 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-archived text-primary"></em>Total
                                                                             Berat Susut</div>
                                                                     </div>
                                                                 </div>
@@ -263,14 +266,15 @@
                                     </div>{{-- .col --}}
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
-
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button"
-                                                    class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
-                                                    <em class="icon ni ni-light-fill"></em>
-                                                    <span>Next UV</span>
-                                                </button>
+                                                <a href="{{ route('ultraviolet') }}">
+                                                    <button type="button"
+                                                        class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                        <em class="icon ni ni-light-fill"></em>
+                                                        <span>Next UV</span>
+                                                    </button>
+                                                </a>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-net-toggler" data-toggle="tab"
@@ -382,11 +386,13 @@
                                                     </div>
                                                     <div class="tab-pane" id="tab-susut">
 
-                                                        <button type="button"
-                                                            class="save-all-row btn btn-primary mb-4 text-right float-lg-right">
-                                                            <em class="icon ni ni-unfold-less"></em>
-                                                            <span>Proses Cutting</span>
-                                                        </button>
+                                                        <a href="{{ route('cutting') }}">
+                                                            <button type="button"
+                                                                class="btn btn-primary mb-4 text-right float-lg-right">
+                                                                <em class="icon ni ni-unfold-less"></em>
+                                                                <span>Proses Cutting</span>
+                                                            </button>
+                                                        </a>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-gross">
                                                                 <thead>
