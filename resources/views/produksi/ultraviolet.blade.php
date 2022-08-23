@@ -209,7 +209,8 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                                <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
@@ -223,11 +224,12 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
-                                                                
+
                                                             </div>
                                                         </div><!-- .col -->
                                                     </div>
@@ -254,17 +256,13 @@
 
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                
+
                                                 <button type="button"
                                                     class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
                                                     <em class="icon ni ni-masonry"></em>
                                                     <span>WIP Produksi</span>
                                                 </button>
-                                                <button type="button"
-                                                    class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
-                                                    <em class="icon ni ni-printer"></em>
-                                                    <span>Print</span>
-                                                </button>
+
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-net-toggler" data-toggle="tab"
@@ -274,13 +272,17 @@
                                                         <a class="nav-link tab-gross-toggler" data-toggle="tab"
                                                             href="#tab-reject">Reject</a>
                                                     </li>
-                                                    
+
                                                 </ul>
 
                                                 <div class="tab-content">
 
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        
+                                                        <button type="button"
+                                                            class="save-all-row btn mx-2 btn-success mb-4 text-right float-lg-right">
+                                                            <em class="icon ni ni-printer"></em>
+                                                            <span>Print Label (Y)</span>
+                                                        </button>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-net">
                                                                 <thead>
@@ -313,7 +315,11 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-                                                        
+                                                        <button type="button"
+                                                            class="save-all-row btn mx-2 btn-danger mb-4 text-right float-lg-right">
+                                                            <em class="icon ni ni-printer"></em>
+                                                            <span>Print Label (Z)</span>
+                                                        </button>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-gross">
                                                                 <thead>
@@ -345,7 +351,7 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    
+
                                                 </div>
                                             </div>
                                         </div><!-- .card-preview -->
