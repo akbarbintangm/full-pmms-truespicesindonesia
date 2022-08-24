@@ -119,7 +119,7 @@ class ShareLineController extends Controller
         }
     }
 
-    public function get_count(Request $request, $id, $sid)
+    public function get_count_share_line(Request $request)
     {
         if ($request->ajax()) {
             $countTotalShareLine = DB::table('share_lines')
@@ -143,22 +143,22 @@ class ShareLineController extends Controller
             if (empty($term)) {
                 $tags = DB::table('productions')
                         ->join('labels','labels.id','productions.id_label')
-                        ->select('productions.id as id','productions.id_label','labels.label as labels')
+                        ->select('productions.id as id','productions.id_label as ids','labels.label as labels')
                         ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->labels];
+                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels];
                 }
                 return response()->json($formatted_tags);
             }
             $tags = DB::table('productions')
                         ->join('labels','labels.id','productions.id_label')
-                        ->select('productions.id as id','productions.id_label','labels.label as labels')
+                        ->select('productions.id as id','productions.id_label as ids','labels.label as labels')
                         ->where('labels.label', 'LIKE', "%$term%")
                         ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->labels];
+                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels];
             }
             return response()->json($formatted_tags);
         } else {
@@ -189,7 +189,7 @@ class ShareLineController extends Controller
             $net_weights = '';
             $gross_weights = '';
             $net_weights .= $netWeights;
-            $gross_weights .= $grossWeights;
+            $gross_weights .= /* $grossWeights */'';
             $data = array(
                 'net_weights'=>$net_weights,
                 'gross_weights'=>$gross_weights,

@@ -266,10 +266,10 @@
                                             <div class="title">Total Berat Bersih</div>
                                             <div class="amount"><b class="total-net">0</b> Kg</div>
                                         </div>
-                                        <div class="device-status-data"> <em data-color="#baaeff" class="icon ni ni-tile-thumb-fill"></em>
+                                        {{-- <div class="device-status-data"> <em data-color="#baaeff" class="icon ni ni-tile-thumb-fill"></em>
                                             <div class="title">Total Berat Kusam</div>
                                             <div class="amount"><b class="total-gross">0</b> Kg</div>
-                                        </div>
+                                        </div> --}}
                                     </div><!-- .device-status-group -->
                                 </div><!-- .device-status -->
                             </div>
@@ -408,14 +408,14 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
         }
         /* Get Sack Lists */
-        function getLabel(data) {
+        /* function getLabel(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -439,12 +439,12 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
-        }
+        } */
         /* Net Gross */
         function getNetGross(data) {
             $.ajaxSetup({
@@ -471,8 +471,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -562,7 +562,7 @@
                 getNetGross();
             });
             $('.reset-label').on('click', function() {
-                getLabel();
+                //getLabel();
                 $('.total-net').html(0);
                 $('.total-gross').html(0);
                 $('.label-select').removeAttr('disabled', 'disabled');
@@ -600,12 +600,12 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountShareLine();
-                            getLabel();
+                            //getLabel();
                             $('.total-net').html(0);
                             $('.total-gross').html(0);
                             $('.label-select').removeAttr('disabled', 'disabled');
@@ -619,13 +619,13 @@
                                 toast: true
                             });
                             success.play();
-                            clearconsole();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });
@@ -653,7 +653,7 @@
                             success: function(data) {
                                 if (data.code == 0) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountTransferProduction();
+                                    reloadCountShareLine();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -662,11 +662,11 @@
                                         timer: 5000,
                                         toast: true
                                     });
-                                    error.play();
-                                    clearconsole();
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountTransferProduction();
+                                    reloadCountShareLine();
                                     reloadDotsNotifications();
                                     Swal.fire({
                                         position: 'top-end',
@@ -676,12 +676,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    success.play();
-                                    clearconsole();
+                                    //success.play();
+                                    //clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
+                                //error.play();
+                                //clearconsole();
                             }
                         });
                     } else if (result.isDenied) {

@@ -614,7 +614,6 @@ has-sub active current-page
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
                     clearconsole();
                 }
             });
@@ -714,7 +713,6 @@ has-sub active current-page
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
                     clearconsole();
                 }
             });
@@ -773,7 +771,6 @@ has-sub active current-page
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
                     clearconsole();
                 }
             });
