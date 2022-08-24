@@ -756,24 +756,7 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="customNavigation prev_next">
-                                                <a class="prev">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                        class="feather feather-chevron-left">
-                                                        <polyline points="15 18 9 12 15 6"></polyline>
-                                                    </svg>
-                                                </a>
-                                                <a class="next">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-                                                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                                                        class="feather feather-chevron-right">
-                                                        <polyline points="9 18 15 12 9 6"></polyline>
-                                                    </svg>
-                                                </a>
-                                            </div>
+                                                
                                         </div>
 
                                     </div>
@@ -912,16 +895,9 @@
             loop: false,
             margin: 30,
             pagination: true,
+            margin: 15,
+            nav: true,                    
+            navText: ['<div class="customNavigation prev_next"><a class="prev text-left float-left"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-left"><polyline points="15 18 9 12 15 6"></polyline></svg></a></div>', '<div class="customNavigation prev_next"><a class="next text-right float-right"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"> <polyline points="9 18 15 12 9 6"></polyline> </svg> </a></div>'],
         })
-
-        $(".next").click(function() {
-            Lowl.trigger('owl.next');
-        });
-
-        $(".prev").click(function() {
-            Lowl.trigger('owl.prev');
-        });
-
-        Lowl.trigger('owl.play', false);
     </script>
 @endsection
