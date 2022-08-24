@@ -418,7 +418,7 @@
     }
 
     // DataTable @1.1
-    NioApp.DataTable = function(elm, opt) {
+    /* NioApp.DataTable = function(elm, opt) {
         if ($(elm).exists()) {
             $(elm).each(function(){
                 var auto_responsive = $(this).data('auto-responsive'), has_export = (typeof(opt.buttons) !== 'undefined' && opt.buttons) ? true : false;
@@ -453,10 +453,10 @@
                 $('.dt-export-title').text(export_title);
             });
         }
-    };
+    }; */
 
     // DataTable Init @v1.0
-    NioApp.DataTable.init = function () {
+    /* NioApp.DataTable.init = function () {
         NioApp.DataTable('.datatable-init', {
             responsive: {
                 details: true
@@ -470,7 +470,7 @@
             buttons: [ 'copy', 'excel', 'csv', 'pdf' ]
         });
         $.fn.DataTable.ext.pager.numbers_length = 7;
-    }
+    } */
 
 
     // BootStrap Extended
@@ -633,7 +633,7 @@
     };
 
     NioApp.Select2.init = function() {
-        // NioApp.Select2('.select');
+        NioApp.Select2('.select');
         NioApp.Select2('.form-select');
     };
 
@@ -816,7 +816,7 @@ NioApp.Addons.Init = function() {
     NioApp.Select2.init();
     NioApp.Dropzone.init();
     NioApp.Slider.init();
-    NioApp.DataTable.init();
+    // NioApp.DataTable.init();
 };
 
 // Toggler @v1

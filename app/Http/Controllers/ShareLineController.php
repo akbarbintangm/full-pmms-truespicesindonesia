@@ -106,11 +106,12 @@ class ShareLineController extends Controller
                         $dataShareLine['id'] = $row->id;
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
-                    /* ->addColumn('action', function($row){
+                    ->addColumn('action', function($row){
                         $dataShareLine['id'] = $row->id;
+                        $dataShareLine['label'] = $row->label;
                         return view('components.production.share-line.button-action', $dataShareLine);
-                    }) */
-                    ->rawColumns(['label','line','leader','shift','supervisor','keterangan','sorting'/* ,'action' */])
+                    })
+                    ->rawColumns(['label','line','leader','shift','supervisor','keterangan','sorting','action'])
                     ->escapeColumns([])
                     ->make();
         } else {
@@ -138,25 +139,28 @@ class ShareLineController extends Controller
     public function get_label_share_line(Request $request)
     {
         if($request->ajax()) {
-            $listLabels = DB::table('productions')
-            ->join('labels','labels.id','productions.id_label')
-            ->select('productions.id','productions.id_label','labels.label as labels')
-            /* ->where('productions.status',1) */
-            ->where('labels.status',1)
-            ->get();
-
-            $labelLists = '';
-            $labelLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listLabels as $key=>$listLabels) {
-                $labelLists .= '
-                    <option value="'.$listLabels->id.'-'.$listLabels->id_label.'">'.$listLabels->labels.'</option>
-                ';
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('productions')
+                        ->join('labels','labels.id','productions.id_label')
+                        ->select('productions.id as id','productions.id_label','labels.label as labels')
+                        ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->labels];
+                }
+                return response()->json($formatted_tags);
             }
-            $data = array(
-                'label_lists'=>$labelLists,
-                'code'=>1
-            );
-            return json_encode($data);
+            $tags = DB::table('productions')
+                        ->join('labels','labels.id','productions.id_label')
+                        ->select('productions.id as id','productions.id_label','labels.label as labels')
+                        ->where('labels.label', 'LIKE', "%$term%")
+                        ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->labels];
+            }
+            return response()->json($formatted_tags);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
@@ -165,21 +169,23 @@ class ShareLineController extends Controller
     public function get_net_gross_share_line(Request $request)
     {
         if($request->ajax()) {
-            $newData = str_replace('-',',',$request['id']);
-            $idData = explode(',',$newData);
+            /* $newData = str_replace('-',',',$request['id']);
+            $idData = explode(',',$newData); */
             $netWeights = DB::table('production_details')
                             ->join('labels', 'labels.id', 'production_details.id_label')
                             ->select('production_details.*','labels.id')
-                            ->where('production_details.id_production',$idData[0])
-                            ->where('production_details.id_label', $idData[1])
+                            //->where('production_details.id_production',$idData[0])
+                            //->where('production_details.id_label', $idData[1])
+                            ->where('production_details.id_production', $request['id'])
                             ->pluck('production_details.berat_bersih')
                             ->sum();
-            $grossWeights = DB::table('pre_crackings')
+            /* $grossWeights = DB::table('pre_crackings')
                             ->select('pre_crackings.*')
-                            ->where('pre_crackings.id_production',$idData[0])
-                            ->where('pre_crackings.id_label',$idData[1])
+                            //->where('pre_crackings.id_production',$idData[0])
+                            //->where('pre_crackings.id_label',$idData[1])
+                            ->where('production_details.id_label', $request['id'])
                             ->pluck('pre_crackings.berat_kusam')
-                            ->sum();
+                            ->sum(); */
             $net_weights = '';
             $gross_weights = '';
             $net_weights .= $netWeights;
@@ -324,8 +330,36 @@ class ShareLineController extends Controller
         //
     }
 
-    public function destroy()
+    public function destroy(Request $request, $id)
     {
-        //
+        if ($request->ajax()) {
+            $pluckLine = DB::table('share_lines')->where('id',$id)->pluck('line');
+            $newDataLine = str_replace(array('[','"',']'), '', $pluckLine[0]);
+            $deleteShareLine = DB::table('share_lines')
+                ->where('share_lines.id', $id)
+                ->delete();
+            /* DB::table('sortings')
+                ->where('sortings.id_share_line', $id)
+                ->delete(); */
+            DB::table('histories')
+                ->insert([
+                    'name_history'=>'Delete Share Line',
+                    'content_history'=>'Hapus Share Line Berhasil - Line '.$newDataLine,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+            if($deleteShareLine) {
+                return json_encode(['code'=>1,'message'=>'Share Line berhasil dihapus']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Share Line gagal dihapus, mohon coba lagi.']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
     }
 }

@@ -93,7 +93,9 @@
         /* Clear Console */
         function clearconsole() {
             console.log(window.console);
-            if (window.console || window.console.firebug) { console.clear(); }
+            if (window.console || window.console.firebug) {
+                console.clear();
+            }
         }
         /* Error Message */
         function errorMessageToast() {
@@ -105,6 +107,7 @@
                 timer: 5000,
                 toast: true
             });
+            clearconsole();
             error.play();
         }
         /* Document Ready */
@@ -131,6 +134,7 @@
                     }
                 });
             });
+            clearconsole();
         });
         var Lowl = $("#owl-demo");
         Lowl.owlCarousel({

@@ -1,24 +1,29 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Hash;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\LabelController;
-use App\Http\Controllers\LabelDetailController;
-use App\Http\Controllers\ProductionController;
-use App\Http\Controllers\ProductionDetailController;
-use App\Http\Controllers\PreCrackingController;
-use App\Http\Controllers\CrackingController;
-use App\Http\Controllers\ShareLineController;
+use App\Http\Controllers\HistoryController;
+use App\Http\Controllers\WebsiteController; /* Unused */
+use App\Http\Controllers\TransactionController; /* Unused */
+use App\Http\Controllers\ReportController; /* Unused */
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SackWeightController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
-use App\Http\Controllers\HistoryController;
-use App\Http\Controllers\WebsiteController;
+use App\Http\Controllers\LabelController;
+use App\Http\Controllers\LabelDetailController;
+use App\Http\Controllers\ProductionController;
+use App\Http\Controllers\ProductionDetailController;
+use App\Http\Controllers\PreCrackingController; /* Unused */
+use App\Http\Controllers\CrackingController;
+use App\Http\Controllers\ShareLineController;
+use App\Http\Controllers\SortingController;
+use App\Http\Controllers\CuttingController;
+use App\Http\Controllers\UltravioletController;
+use App\Http\Controllers\WorkInProgressController; /* Coming Soon */
 
 /*
 |--------------------------------------------------------------------------
@@ -166,15 +171,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
         Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
 
-        // Sortir
-        Route::get('/sortir', 'sortir')->name('sortir');
-        // Cutting
-        Route::get('/cutting', 'cutting')->name('cutting');
-        // UV
-        Route::get('/ultraviolet', 'ultraviolet')->name('ultraviolet');
-        // WIP
-        Route::get('/wip-produksi', 'wip_production')->name('wip-produksi');
-
         /* Transfer */
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
@@ -239,5 +235,46 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/add', 'store')->name('tambah-share-line');
         Route::get('/share-line/{id}/update', 'update')->name('update-share-line');
         Route::get('/share-line/{id}/destroy', 'destroy')->name('hapus-share-line');
+    });
+    /* Sortir */
+    Route::controller(SortingController::class)->group(function () {
+        Route::get('/share-line/{id}/sorting', 'index')->name('sortir');
+        Route::get('/share-line/{id}/sorting/all', 'get_sorting')->name('all-sortir');
+        Route::get('/share-line/{id}/sorting/count', 'get_count_sorting')->name('count-sortir');
+        Route::get('/share-line/{id}/sorting/finish', 'get_finish_sorting')->name('finish-sortir');
+        Route::get('/share-line/{id}/sorting/reject', 'get_reject_sorting')->name('reject-sortir');
+        Route::get('/share-line/{id}/sorting/shrink', 'get_shrink_sorting')->name('shrink-sortir');
+        Route::get('/share-line/{id}/sorting/add', 'store')->name('tambah-sortir');
+        Route::get('/share-line/{id}/sorting/{sid}/update', 'update')->name('update-sortir');
+        Route::get('/share-line/{id}/sorting/{sid}/destroy', 'destroy')->name('hapus-sortir');
+    });
+    /* Cutting */
+    Route::controller(CuttingController::class)->group(function () {
+        Route::get('/cutting', 'index')->name('cutting');
+        // Route::get('/share-line/{id}/sorting/{sid}/cutting', 'index')->name('cutting');
+        /* Route::get('/share-line/{id}/sorting/{sid}/cutting/all', 'get_share_line')->name('all-cutting');
+        Route::get('/share-line/{id}/sorting/{sid}/cutting/count', 'get_count_share_line')->name('count-cutting'); */
+        Route::get('/share-line/{id}/sorting/{sid}/cutting/add', 'store')->name('tambah-cutting');
+        Route::get('/share-line/{id}/sorting/{sid}/cutting/{tid}/update', 'update')->name('update-cutting');
+        Route::get('/share-line/{id}/sorting/{sid}/cutting/{tid}/destroy', 'destroy')->name('hapus-cutting');
+    });
+    /* Ultraviolet */
+    Route::controller(UltravioletController::class)->group(function () {
+        Route::get('/ultraviolet', 'index')->name('ultraviolet');
+        //Route::get('/share-line/{id}/sorting/{sid}/ultraviolet', 'index')->name('ultraviolet');
+        Route::get('/share-line/{id}/sorting/{sid}/ultraviolet/all', 'get_share_line')->name('all-ultraviolet');
+        Route::get('/share-line/{id}/sorting/{sid}/ultraviolet/count', 'get_count_share_line')->name('count-ultraviolet');
+        Route::get('/share-line/{id}/sorting/{sid}/ultraviolet/add', 'store')->name('tambah-ultraviolet');
+        Route::get('/share-line/{id}/sorting/{sid}/ultraviolet/{tid}/update', 'update')->name('update-ultraviolet');
+        Route::get('/share-line/{id}/sorting/{sid}/ultraviolet/{tid}/destroy', 'destroy')->name('hapus-ultraviolet');
+    });
+    /* WIP */
+    Route::controller(WorkInProgressController::class)->group(function () {
+        Route::get('/wip-produksi', 'index')->name('wip-produksi');
+        Route::get('/wip-produksi/all', 'get_share_line')->name('all-wip-produksi');
+        Route::get('/wip-produksi/count', 'get_count_share_line')->name('count-wip-produksi');
+        Route::get('/wip-produksi/add', 'store')->name('tambah-wip-produksi');
+        Route::get('/wip-produksi/{tid}/update', 'update')->name('update-wip-produksi');
+        Route::get('/wip-produksi/{tid}/destroy', 'destroy')->name('hapus-wip-produksi');
     });
 });
