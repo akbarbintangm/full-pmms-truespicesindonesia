@@ -106,7 +106,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('sortir') }}">
+                                            <a href="{{-- {{ route('sortir') }} --}}">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             UV
