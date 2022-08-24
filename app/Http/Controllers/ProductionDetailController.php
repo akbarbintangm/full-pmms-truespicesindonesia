@@ -350,10 +350,9 @@ class ProductionDetailController extends Controller
                             'updated_by'=>Auth::user()->id,
                             'updated_at'=>Carbon::now()
                         ));
-                    if($production_details_last) {
                         $get_bruto_tf = DB::table('production_details')
                             ->select('production_details.*')
-                            ->where('production_details.id_production',$sid)
+                            ->where('production_details.id_production',$id)
                             ->where('production_details.id_label',$sid)
                             ->where('production_details.no_bagian',$tid)
                             ->where('production_details.status',1)
@@ -361,7 +360,7 @@ class ProductionDetailController extends Controller
                             ->first();
                         $get_sak_tf = DB::table('production_details')
                             ->select('production_details.*')
-                            ->where('production_details.id_production',$sid)
+                            ->where('production_details.id_production',$id)
                             ->where('production_details.id_label',$sid)
                             ->where('production_details.no_bagian',$tid)
                             ->where('production_details.status',1)
@@ -405,9 +404,6 @@ class ProductionDetailController extends Controller
                         } else {
                             return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                         }
-                    } else {
-                        return json_encode(['code'=>0,'message'=>'Simpan gagal']);
-                    }
                 } else {
                     return json_encode(['code'=>0,'message'=>'Simpan gagal']);
                 }

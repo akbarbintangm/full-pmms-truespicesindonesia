@@ -77,7 +77,8 @@
                 },
                 success: function(data) {
                     $('#dot-notifications').addClass(data.dots_notifications);
-                    clearconsole();
+                    ////error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -107,8 +108,8 @@
                 timer: 5000,
                 toast: true
             });
-            clearconsole();
-            error.play();
+            //clearconsole();
+            //error.play();
         }
         /* Document Ready */
         $(document).ready(function() {
@@ -130,11 +131,11 @@
                     success: function(data) {
                         $('.nk-notification').html(data.notifications);
                         $('#dot-notifications').removeClass('icon-status-success').addClass('icon-status-light');
-                        clearconsole();
+                        //clearconsole();
                     }
                 });
             });
-            clearconsole();
+            //clearconsole();
         });
         var Lowl = $("#owl-demo");
         Lowl.owlCarousel({
