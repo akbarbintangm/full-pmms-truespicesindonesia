@@ -162,14 +162,14 @@ Route::middleware(['auth'])->group(function () {
     /* Productions [With Transfer] */
     Route::controller(ProductionController::class)->group(function () {
         /* Undefined */
-        Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
-        Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
-        Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
-        Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
-        Route::get('/report-harian-produksi/report-detail-produksi/detail-line', 'detail_line')->name('detail-line');
-        Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
-        Route::get('/harian-produksi/detail-produksi/step-2', 'next_step2')->name('step-2');
-        Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
+        // Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
+        // Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
+        // Route::get('/report-harian-produksi', 'report_production')->name('report-harian-produksi');
+        // Route::get('/report-harian-produksi/report-detail-produksi', 'report_detail_production')->name('report-detail-produksi');
+        // Route::get('/report-harian-produksi/report-detail-produksi/detail-line', 'detail_line')->name('detail-line');
+        // Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
+        // Route::get('/step-2', 'next_step2')->name('step-2');
+        // Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
 
         /* Transfer */
         Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');

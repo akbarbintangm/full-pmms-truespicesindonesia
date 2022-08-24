@@ -25,7 +25,14 @@ class UltravioletController extends Controller
      */
     public function index()
     {
-        //
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('produksi/ultraviolet', compact(
+            'firstName',
+            'lastName'
+        ));
     }
 
     /**
