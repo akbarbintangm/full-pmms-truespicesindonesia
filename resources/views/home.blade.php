@@ -187,77 +187,43 @@
                                                             <div class="card-inner">
                                                                 <div class="card-title-group pb-3 g-2">
                                                                     <div class="card-title card-title-sm">
-                                                                        <h6 class="title">Audience Overview</h6>
-                                                                        <p>How have your users, sessions, bounce rate
-                                                                            metrics trended.</p>
+                                                                        <h3>X.CL.KDK.001</h3>
+                                                                        
+                                                                        <h6>CL - Cloves</h6>
+                                                                        <h6>KDK - Kadek</h6>
                                                                     </div>
                                                                     <div class="card-tools shrink-0 d-none d-sm-block">
                                                                         <ul class="nav nav-switch-s2 nav-tabs bg-white">
                                                                             <li class="nav-item"><a href="#"
-                                                                                    class="nav-link">7
-                                                                                    D</a>
+                                                                                    class="nav-link">{{ date('d M Y')}} - {{ date('d M Y') }}</a>
                                                                             </li>
-                                                                            <li class="nav-item"><a href="#"
-                                                                                    class="nav-link active">1
-                                                                                    M</a></li>
-                                                                            <li class="nav-item"><a href="#"
-                                                                                    class="nav-link">3
-                                                                                    M</a>
-                                                                            </li>
+                                                                            
                                                                         </ul>
                                                                     </div>
                                                                 </div>
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Users</div>
-                                                                            <div class="amount">2.57K</div>
-                                                                            <div class="change up"><em
-                                                                                    class="icon ni ni-arrow-long-up"></em>12.37%
-                                                                            </div>
+                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Sessions</div>
-                                                                            <div class="amount">3.98K</div>
-                                                                            <div class="change up"><em
-                                                                                    class="icon ni ni-arrow-long-up"></em>47.74%
-                                                                            </div>
+                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="amount">300.98 Kg</div>
+                                                                            
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Users</div>
-                                                                            <div class="amount">28.49%</div>
-                                                                            <div class="change down"><em
-                                                                                    class="icon ni ni-arrow-long-down"></em>12.37%
-                                                                            </div>
+                                                                            <div class="title">Total Sudah Ditransfer</div>
+                                                                            <div class="amount">28 Karung</div>
+                                                                            
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Users</div>
-                                                                            <div class="amount">7m 28s</div>
-                                                                            <div class="change down"><em
-                                                                                    class="icon ni ni-arrow-long-down"></em>0.35%
-                                                                            </div>
+                                                                            <div class="title">Total Belum Ditransfer</div>
+                                                                            <div class="amount">22 Karung</div>
+                                                                            
                                                                         </div>
                                                                     </div>
-                                                                    <div class="analytic-ov-ck">
-                                                                        <div class="chartjs-size-monitor">
-                                                                            <div class="chartjs-size-monitor-expand">
-                                                                                <div class=""></div>
-                                                                            </div>
-                                                                            <div class="chartjs-size-monitor-shrink">
-                                                                                <div class=""></div>
-                                                                            </div>
-                                                                        </div><canvas
-                                                                            class="analytics-line-large chartjs-render-monitor"
-                                                                            id="analyticOvData" width="445"
-                                                                            height="175"
-                                                                            style="display: block; width: 445px; height: 175px;"></canvas>
-                                                                    </div>
-                                                                    <div class="chart-label-group ms-5">
-                                                                        <div class="chart-label">01 Jan, 2020</div>
-                                                                        <div class="chart-label d-none d-sm-block">15 Jan,
-                                                                            2020</div>
-                                                                        <div class="chart-label">30 Jan, 2020</div>
-                                                                    </div>
+                                                                    
                                                                 </div>
                                                             </div>
                                                         </div>
