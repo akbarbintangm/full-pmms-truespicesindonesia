@@ -117,17 +117,13 @@
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -138,39 +134,34 @@
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
                                 @error('email')
-                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Error!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Berhasil!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Perhatian!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Info!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Gagal!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
@@ -194,9 +185,9 @@
                                                                 <h5 class="card-title">Total Karung :
                                                                     <b class="total-sack">
                                                                         @if (empty($countTotalCracking))
-                                                                        0
+                                                                            0
                                                                         @else
-                                                                        {{ $countTotalCracking }}
+                                                                            {{ $countTotalCracking }}
                                                                         @endif
                                                                     </b>
                                                                     Bag
@@ -210,9 +201,9 @@
                                                                         <div class="amount text-dark">
                                                                             <b class="total-bersih">
                                                                                 @if (empty($countTotalSusutWeight))
-                                                                                0
+                                                                                    0
                                                                                 @else
-                                                                                {{ $countTotalSusutWeight }}
+                                                                                    {{ $countTotalSusutWeight }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -249,8 +240,7 @@
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
                                                                     <em class="icon ni ni-user-alt mr-2"></em>{{ $dataCracking->created_by }}<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s',
-                                                                    strtotime($dataCracking->created_at)) }}
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataCracking->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -278,7 +268,7 @@
                                                 </ul> --}}
                                                 {{-- <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-net"> --}}
-                                                        {{-- <p class="form-label text-danger blink">
+                                                {{-- <p class="form-label text-danger blink">
                                                             <span class="iconify mr-1"
                                                                 data-icon="clarity:warning-standard-solid"
                                                                 data-width="20"></span>
@@ -298,28 +288,28 @@
                                                                 <span>Simpan</span>
                                                             </button>
                                                         </div> --}}
-                                                        <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
-                                                                        <th>Berat Bruto (Kg)</th>
-                                                                        <th>Berat Sak (Kg)</th>
-                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
-                                                                        <th>Susut (Kg)</th>
-                                                                        <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody class="table-body"></tbody>
-                                                            </table>
-                                                        </div>
-                                                    {{-- </div>
+                                                <div class="table-responsive-xl">
+                                                    <table class="display table w-100 table-net">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>No. Sak</th>
+                                                                <th>Barcode</th>
+                                                                <th>Berat Bruto (Kg)</th>
+                                                                <th>Berat Sak (Kg)</th>
+                                                                <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                                <th>Susut (Kg)</th>
+                                                                <th>Status</th>
+                                                                <th>Simpan</th>
+                                                                <th>Aksi</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="table-body"></tbody>
+                                                    </table>
+                                                </div>
+                                                {{-- </div>
                                                     <div class="tab-pane" id="tab-gross"> --}}
-                                                        {{-- <p class="form-label text-danger blink">
+                                                {{-- <p class="form-label text-danger blink">
                                                             <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                             Klik disini, untuk memulai scan label!
                                                         </p>
@@ -334,7 +324,7 @@
                                                                 <span>Simpan</span>
                                                             </button>
                                                         </div> --}}
-                                                        {{-- <div class="table-responsive-xl">
+                                                {{-- <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-gross">
                                                                 <thead>
                                                                     <tr>
@@ -381,10 +371,14 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         /* window.onload = function() {
-            document.getElementById("searchbarcode").focus();
-        } */
+                        document.getElementById("searchbarcode").focus();
+                    } */
         function reloadCountCracking(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('count-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
@@ -396,19 +390,24 @@
                 beforeSend: function() {
                     $('.total-sack').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-sack').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
         }
+
         function reloadNetWeightCracking(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('net-weight-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
@@ -420,19 +419,24 @@
                 beforeSend: function() {
                     $('.total-bersih').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-bersih').html(data.net_weights);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
         }
+
         function reloadGrossWeightCracking(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('gross-weight-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
@@ -444,19 +448,23 @@
                 beforeSend: function() {
                     $('.total-kusam').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-kusam').html(data.gross_weights);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
         }
-        $(document).ready(function(){
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
             var table_net = $('.table-net').DataTable({
@@ -464,18 +472,68 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-net-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
-                columns: [
-                    {data: 'no_bagian', name: 'crackings.no_bagian', orderable:true, searchable:true},
-                    {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true},
-                    {data: 'berat_bruto_tf_cracking', name: 'crackings.berat_bruto_tf_cracking', orderable:true, searchable:true},
-                    {data: 'berat_sak_tf_cracking', name: 'crackings.berat_sak_tf_cracking', orderable:true, searchable:true},
-                    {data: 'berat_bruto_cracking', name: 'crackings.berat_bruto_cracking', orderable:true, searchable:true},
-                    {data: 'berat_netto_cracking', name: 'crackings.berat_netto_cracking', orderable:true, searchable:true},
-                    {data: 'susut_cracking', name: 'crackings.susut_cracking', orderable:true, searchable:true},
-                    {data: 'status', name: 'crackings.status', orderable:true, searchable:true},
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'crackings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    /* {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true}, */
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_tf_cracking',
+                        name: 'crackings.berat_bruto_tf_cracking',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_sak_tf_cracking',
+                        name: 'crackings.berat_sak_tf_cracking',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_cracking',
+                        name: 'crackings.berat_bruto_cracking',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_cracking',
+                        name: 'crackings.berat_netto_cracking',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut_cracking',
+                        name: 'crackings.susut_cracking',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'crackings.status',
+                        orderable: true,
+                        searchable: true
+                    },
                     // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
-                    {data: 'save', name: 'save', orderable:false, searchable:false},
-                    {data: 'reset', name: 'reset', orderable:false, searchable:false}
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
                 ]
             });
             /* var table_gross = $('.table-gross').DataTable({
@@ -519,13 +577,13 @@
                     idxmax = idxmax < value ? value : idxmax;
                 });
                 /* Net */
-                var net_berat_bruto_tf = parseFloat($('#net-berat-bruto-tf-'+idx).val()) || 0;
-                var net_berat_sak_tf = parseFloat($('#net-berat-sak-tf-'+idx).val()) || 0;
-                var net_berat_bruto = parseFloat($('#net-berat-bruto-cracking-'+idx).val()) || 0;
-                var net_berat_netto = parseFloat($('#net-berat-netto-cracking-'+idx).val()) || 0;
-                var net_berat_susut = parseFloat($('#net-berat-susut-cracking-'+idx).val()) || 0;
+                var net_berat_bruto_tf = parseFloat($('#net-berat-bruto-tf-' + idx).val()) || 0;
+                var net_berat_sak_tf = parseFloat($('#net-berat-sak-tf-' + idx).val()) || 0;
+                var net_berat_bruto = parseFloat($('#net-berat-bruto-cracking-' + idx).val()) || 0;
+                var net_berat_netto = parseFloat($('#net-berat-netto-cracking-' + idx).val()) || 0;
+                var net_berat_susut = parseFloat($('#net-berat-susut-cracking-' + idx).val()) || 0;
                 net_total_netto = net_berat_bruto - net_berat_sak_tf;
-                net_total_susut = net_berat_bruto - net_total_netto;
+                net_total_susut = net_berat_bruto_tf - net_berat_bruto;
                 $('#net-berat-netto-cracking-' + idx).val(net_total_netto);
                 $('#net-berat-susut-cracking-' + idx).val(net_total_susut);
                 $('#net-berat-bruto-cracking-' + idx).on('click', function() {
@@ -560,7 +618,7 @@
                     } else {
                         $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } */
-                    $('#net-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#net-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 /* Gross */
                 /* var gross_berat_bruto_tf = parseFloat($('#gross-berat-bruto-tf-'+idx).val()) || 0;
@@ -636,7 +694,7 @@
                     async: false,
                     beforeSend: function() {},
                     success: function(data) {
-                        if(data.code == 0) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
                             reloadNetWeightCracking();
@@ -649,9 +707,9 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
-                        } else if(data.code == 1) {
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
                             // centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
@@ -666,14 +724,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
@@ -700,7 +758,7 @@
                     async: false,
                     beforeSend: function() {},
                     success: function(data) {
-                        if(data.code == 0) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
                             reloadNetWeightCracking();
@@ -713,8 +771,8 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
@@ -729,18 +787,18 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });
-            $(document).on('click','.save-all-row', function() {
+            $(document).on('click', '.save-all-row', function() {
                 var url_save_all = '{{ route('share-line', ['success' => 'Simpan Cracking berhasil. Mohon isi data Share Line.']) }}';
                 window.location.href = url_save_all;
             });

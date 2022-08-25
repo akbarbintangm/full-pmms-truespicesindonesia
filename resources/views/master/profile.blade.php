@@ -358,8 +358,8 @@
                 success: function(data) {
                     if((!data) || ($.trim(data)=='') || ($.trim(data)==null) || (data==null)) {
                         $('.password-checker').html('');
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                     else {
                         if((!data.return_data) || ($.trim(data.return_data)=='') || ($.trim(data.return_data)==null) || (data.return_data==null)) {
@@ -371,15 +371,15 @@
                                 window.location.href = url_logout;
                             /* }, 5000); */
                         }
-                        success.play();
-                        clearconsole();
+                        //success.play();
+                        //clearconsole();
                     }
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
                     $('.password-checker').html(data.alert_data);
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
         });

@@ -77,7 +77,7 @@
                 },
                 success: function(data) {
                     $('#dot-notifications').addClass(data.dots_notifications);
-                    ////error.play();
+                    //error.play();
                     //clearconsole();
                 }
             });

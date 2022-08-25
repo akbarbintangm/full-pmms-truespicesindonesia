@@ -114,17 +114,13 @@
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -135,36 +131,31 @@
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -175,23 +166,26 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <!-- With Footer Header -->
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.KDK.001
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataSorting->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">CL - CLOVES
-                                                                </h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>KDK -
-                                                                    Kadek
+                                                                <h5 class="card-title">{{ $dataSorting->kode_bahan_baku }} -
+                                                                    {{ $dataSorting->nama_bahan_baku }}</h5>
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataSorting->kode_supplier }}
+                                                                    - {{ $dataSorting->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
-                                                                    <b class="total-sack"> 10
+                                                                    <b class="total-sack">
+                                                                        @if (empty($countTotalSorting))
+                                                                            0
+                                                                        @else
+                                                                            {{ $countTotalSorting }}
+                                                                        @endif
                                                                     </b>
                                                                     Bag
                                                                 </h5>
@@ -200,46 +194,52 @@
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-sm-4">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-bersih">
-                                                                                10
+                                                                            <b class="total-finish">
+                                                                                @if (empty($sumTotalFinishSorting))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $sumTotalFinishSorting }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em
-                                                                                class="icon ni ni-archive text-success"></em>
+                                                                            <em class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-4">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-kusam">
-                                                                                10
+                                                                            <b class="total-reject">
+                                                                                @if (empty($sumTotalRejectSorting))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $sumTotalRejectSorting }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-4">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-kusam">
-                                                                                10
+                                                                            <b class="total-shrink">
+                                                                                @if (empty($sumTotalShrinkSorting))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $sumTotalShrinkSorting }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-archived text-primary"></em>Total
+                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
                                                                             Berat Susut</div>
                                                                     </div>
                                                                 </div>
@@ -253,9 +253,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em
-                                                                        class="icon ni ni-user-alt mr-2"></em>Administrator<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s') }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataSorting->created_by }}<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataSorting->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -268,60 +267,44 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <a href="{{ route('ultraviolet') }}">
-                                                    <button type="button"
-                                                        class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
-                                                        <em class="icon ni ni-light-fill"></em>
-                                                        <span>Next UV</span>
-                                                    </button>
-                                                </a>
+                                                <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                    <em class="icon ni ni-light-fill"></em>
+                                                    <span>Next UV</span>
+                                                </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab"
-                                                            href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab"
-                                                            href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab"
-                                                            href="#tab-susut">Susut</a>
+                                                        <a class="nav-link tab-susut-toggler" data-toggle="tab" href="#tab-susut">Susut</a>
                                                     </li>
                                                 </ul>
-
                                                 <div class="tab-content">
-
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1"
-                                                                data-icon="clarity:warning-standard-solid"
-                                                                data-width="20"></span>
+                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                             Klik disini, untuk memulai scan label!
                                                         </p>
-                                                        <div class="row">
+                                                        <div class="row mb-3">
                                                             <div class="form-group col-12">
-                                                                <input type="text" name="searchbarcode"
-                                                                    id="searchbarcode"
-                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label">
+                                                                <div class="input-group">
+                                                                    <input type="text" name="finish_searchbarcode" id="finish-searchbarcode"
+                                                                        class="finish-searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                        placeholder="Klik disini, untuk melakukan scan label">
+                                                                    <div class="input-group-append">
+                                                                        <button class="button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                            aria-expanded="false">Cari</button>
+                                                                    </div>
+                                                                </div>
                                                             </div>
-
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net">
+                                                            <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input check-all form-control"
-                                                                                    id="check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="check-all"></label>
-                                                                            </div>
-                                                                        </th>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         {{-- Berat Bruto Setelah Cracking input field read only --}}
@@ -340,34 +323,26 @@
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
                                                         <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1"
-                                                                data-icon="clarity:warning-standard-solid"
-                                                                data-width="20"></span>
+                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                             Klik disini, untuk memulai scan label!
                                                         </p>
-                                                        <div class="row">
+                                                        <div class="row mb-3">
                                                             <div class="form-group col-12">
-                                                                <input type="text" name="searchbarcode"
-                                                                    id="searchbarcode"
-                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label">
+                                                                <div class="input-group">
+                                                                    <input type="text" name="reject-searchbarcode" id="reject-searchbarcode"
+                                                                        class="reject-searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                                        placeholder="Klik disini, untuk melakukan scan label">
+                                                                    <div class="input-group-append">
+                                                                        <button class="button-reject-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                            aria-expanded="false">Cari</button>
+                                                                    </div>
+                                                                </div>
                                                             </div>
-
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-gross">
+                                                            <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input check-all form-control"
-                                                                                    id="check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="check-all"></label>
-                                                                            </div>
-                                                                        </th>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         {{-- Berat Bruto Setelah Cracking input field read only --}}
@@ -385,37 +360,26 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-susut">
-
-                                                        <a href="{{ route('cutting') }}">
-                                                            <button type="button"
-                                                                class="btn btn-primary mb-4 text-right float-lg-right">
+                                                        {{-- <button type="button" class="btn btn-primary mb-4 text-right float-lg-right">
                                                                 <em class="icon ni ni-unfold-less"></em>
                                                                 <span>Proses Cutting</span>
-                                                            </button>
-                                                        </a>
+                                                            </button> --}}
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-gross">
+                                                            <table class="display table w-100 table-susut">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input check-all form-control"
-                                                                                    id="check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="check-all"></label>
+                                                                        {{-- <th>
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                                                <label class="custom-control-label" for="check-all"></label>
                                                                             </div>
-                                                                        </th>
+                                                                        </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
                                                                         <th>Berat Netto (Setelah Cracking)</th>
                                                                         <th>Susut</th>
-                                                                        <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -447,4 +411,763 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script>
+        function reloadCountSorting(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success: function(data) {
+                    $('.total-sack').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumFinishSorting(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-finish').html();
+                },
+                success: function(data) {
+                    $('.total-finish').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumRejectSorting(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-reject').html();
+                },
+                success: function(data) {
+                    $('.total-reject').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumShrinkSorting(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-shrink').html();
+                },
+                success: function(data) {
+                    $('.total-shrink').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var popupWindow = null;
+            var table_finish = $('.table-finish').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_sorting',
+                        name: 'sortings.berat_bruto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_sorting',
+                        name: 'sortings.berat_keranjang_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_sorting',
+                        name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'sortings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_reject = $('.table-reject').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_sorting',
+                        name: 'sortings.berat_bruto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_sorting',
+                        name: 'sortings.berat_keranjang_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_sorting',
+                        name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'sortings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_susut = $('.table-susut').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                columns: [{
+                        data: 'no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'finish_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reject_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'cracking_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut',
+                        orderable: true,
+                        searchable: true
+                    },
+                ]
+            });
+            $(document).on('click', '.tab-finish-toggler', function() {
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false);
+                reloadCountSorting();
+                reloadSumFinishSorting();
+                reloadSumRejectSorting();
+                reloadSumShrinkSorting();
+            });
+            $(document).on('click', '.tab-reject-toggler', function() {
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false);
+                reloadCountSorting();
+                reloadSumFinishSorting();
+                reloadSumRejectSorting();
+                reloadSumShrinkSorting();
+            });
+            $(document).on('click', '.tab-susut-toggler', function() {
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false);
+                reloadCountSorting();
+                reloadSumFinishSorting();
+                reloadSumRejectSorting();
+                reloadSumShrinkSorting();
+            });
+            $('.button-finish-searchbarcode').on('click', function(e) {
+                e.preventDefault;
+                var barcode = $('.finish-searchbarcode').val();
+                var url_search_barcode = '{{ route('search-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                $.ajax({
+                    url: url_search_barcode,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        'finish_searchbarcode': barcode
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            $('.finish-searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            $('.save-all-row').removeAttr('disabled', 'disabled');
+                            $('.finish-searchbarcode').select().val('').focus();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            $('.finish-searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+                return false;
+            });
+            $('.finish-searchbarcode').on('input', function() {
+                $('.finish-searchbarcode').focus();
+            }).on('keyup', function() {
+                /* $('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
+                let inputStart, inputStop;
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('.finish-searchbarcode').val().length < 7) {
+                        $('.finish-searchbarcode').val('');
+                    } else {}
+                    timeout = false;
+                }
+                let timeout = false;
+                $('.finish-searchbarcode').keypress(function(e) {
+                    if (performance.now() - lastInput > 500) {
+                        $('.finish-searchbarcode').val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 500);
+                    }
+                }); */
+            }).on('click', function() {
+                $(this).val('').select();
+                $('.finish-searchbarcode').focus();
+            }).on('keypress', function(e) {
+                e.preventDefault;
+                var delay = 500;
+                if (e.keyCode == "13" || e.key == "13") {
+                    $('.button-finish-searchbarcode').click();
+                } else {}
+            });
+            $('.button-reject-searchbarcode').on('click', function(e) {
+                e.preventDefault;
+                var barcode = $('.reject-searchbarcode').val();
+                var url_search_barcode = '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                $.ajax({
+                    url: url_search_barcode,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        'reject_searchbarcode': barcode
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            $('.reject-searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            $('.save-all-row').removeAttr('disabled', 'disabled');
+                            $('.reject-searchbarcode').select().val('').focus();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            $('.reject-searchbarcode').select().val('').focus();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+                return false;
+            });
+            $('.reject-searchbarcode').on('input', function() {
+                $('.reject-searchbarcode').focus();
+            }).on('keyup', function() {
+                /* $('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
+                let inputStart, inputStop;
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('.reject-searchbarcode').val().length < 7) {
+                        $('.reject-searchbarcode').val('');
+                    } else {}
+                    timeout = false;
+                }
+                let timeout = false;
+                $('.reject-searchbarcode').keypress(function(e) {
+                    if (performance.now() - lastInput > 500) {
+                        $('.reject-searchbarcode').val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 500);
+                    }
+                }); */
+            }).on('click', function() {
+                $(this).val('').select();
+                $('.reject-searchbarcode').focus();
+            }).on('keypress', function(e) {
+                e.preventDefault;
+                var delay = 500;
+                if (e.keyCode == "13" || e.key == "13") {
+                    $('.button-reject-searchbarcode').click();
+                } else {}
+            });
+            $(document).on('input', '.input-control', function() {
+                var idx = $(this).data('idx');
+                var idxmax = 0;
+                $(".table tr td input[data-idx]").each(function() {
+                    var value = $(this).attr("data-idx");
+                    idxmax = idxmax < value ? value : idxmax;
+                });
+                /* Finish */
+                var finish_berat_bruto = parseFloat($('#finish-berat-bruto-sorting-' + idx).val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-sorting-' + idx).val()) || 0;
+                var finish_berat_netto = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
+                total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                $('#finish-berat-netto-sorting-' + idx).val(total_netto_finish);
+                $('#finish-berat-bruto-sorting-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#finish-berat-netto-sorting-' + idx).val(total_netto_finish);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#finish-berat-bruto-sorting-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#finish-berat-bruto-sorting-' + idx).val().length < 1) {
+                            $('#finish-berat-bruto-sorting-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#finish-berat-bruto-sorting-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#finish-berat-bruto-sorting-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#finish-berat-netto-sorting-' + idx).val(total_netto_finish);
+                    /* if (($('#finish-berat-bruto-sorting-' + idx).val() == 0)) {
+                        $('#finish-print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } else {
+                        $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } */
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+                /* Reject */
+                var reject_berat_bruto = parseFloat($('#reject-berat-bruto-sorting-' + idx).val()) || 0;
+                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-sorting-' + idx).val()) || 0;
+                var reject_berat_netto = parseFloat($('#reject-berat-netto-sorting-' + idx).val()) || 0;
+                total_netto_reject = reject_berat_bruto - reject_berat_timbangan;
+                $('#reject-berat-netto-sorting-' + idx).val(total_netto_reject);
+                $('#reject-berat-bruto-sorting-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#reject-berat-netto-sorting-' + idx).val(total_netto_reject);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#reject-berat-bruto-sorting-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#reject-berat-bruto-sorting-' + idx).val().length < 1) {
+                            $('#reject-berat-bruto-sorting-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#reject-berat-bruto-sorting-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#reject-berat-bruto-sorting-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#reject-berat-netto-sorting-' + idx).val(total_netto_reject);
+                    /* if (($('#reject-berat-bruto-sorting-' + idx).val() == 0)) {
+                        $('#reject-print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } else {
+                        $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    } */
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+            });
+            $(document).on('click', '.printed', function() {
+                var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val();
+                var berat_bruto_sorting = $(this).closest('tr').find('.berat-bruto-sorting').val();
+                var berat_keranjang_sorting = $(this).closest('tr').find('.berat-keranjang-sorting').val();
+                var berat_netto_sorting = $(this).closest('tr').find('.berat-netto-sorting').val();
+                var url_save = '{{ route('tambah-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
+                url_save = url_save.replace(':sid', sid);
+                url_save = url_save.replace(':zid', zid);
+                $.ajax({
+                    url: url_save,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_bruto_sorting: berat_bruto_sorting,
+                        berat_keranjang_sorting: berat_keranjang_sorting,
+                        berat_netto_sorting: berat_netto_sorting,
+                    },
+                    dataType: 'json',
+                    async: false,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                $(this).closest('.berat-bruto-sorting').attr('readonly', 'readonly');
+                $(this).closest('.berat-keranjang-sorting').attr('readonly', 'readonly');
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                } else {
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                }
+            });
+            $(document).on('click', '.reset-selected-row', function() {
+                var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val();
+                var url_delete = '{{ route('hapus-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
+                url_delete = url_delete.replace(':sid', sid);
+                url_delete = url_delete.replace(':zid', zid);
+                $.ajax({
+                    url: url_delete,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        no_bagian: sid,
+                        id: zid
+                    },
+                    dataType: 'json',
+                    async: false,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            reloadCountSorting();
+                            reloadSumFinishSorting();
+                            reloadSumRejectSorting();
+                            reloadSumShrinkSorting();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.save-all-row', function() {
+                var url_save_all = '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                window.location.href = url_save_all;
+            });
+        });
+    </script>
 @endsection

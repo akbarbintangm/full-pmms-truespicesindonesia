@@ -215,7 +215,7 @@
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="{{ route('detail-label-print') }}"
+                                                                                    <a href=""
                                                                                         class="justify"><span><em
                                                                                                 class="icon ni ni-eye mr-2"></em>View
                                                                                             Detail</span></a>
@@ -365,20 +365,21 @@
     </div>
 @endsection
 
-    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script type="text/javascript">
-    $(document).ready(function () {
-        $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-        $('#bbSelect').change(function() {
-            $('#valBB').html($(this).val());
-        }).change();
-        $('#supSelect').change(function() {
-            $('#valSup').html($(this).val());
-        }).change();
-        $('#inPO').keyup(function() {
-            $('#valPO').html($('#inPO').val());
-        });
+@section('script')
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+<script type="text/javascript">
+$(document).ready(function () {
+    $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+    $('#bbSelect').change(function() {
+        $('#valBB').html($(this).val());
+    }).change();
+    $('#supSelect').change(function() {
+        $('#valSup').html($(this).val());
+    }).change();
+    $('#inPO').keyup(function() {
+        $('#valPO').html($('#inPO').val());
     });
-    <script>
+});
+<script>
 @endsection

@@ -469,8 +469,8 @@ has-sub active current-page
             },
             error: function(data, xhr, status, error) {
                 errorMessageToast();
-                error.play();
-                clearconsole();
+                //error.play();
+                //clearconsole();
             }
         });
         return data;
@@ -595,8 +595,8 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     } else if (data.code == 1) {
                         $('.table').DataTable().ajax.reload(null, false);
                         reloadCountDetailTransferProduction();
@@ -611,8 +611,8 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        success.play();
-                        clearconsole();
+                        //success.play();
+                        //clearconsole();
                     } else if(data.code == 2) {
                         $('.table').DataTable().ajax.reload(null, false);
                         reloadCountDetailTransferProduction();
@@ -625,13 +625,13 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    clearconsole();
+                    //clearconsole();
                 }
             });
             return false;
@@ -704,8 +704,8 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     } else if(data.code == 1) {
                         $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                         if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
@@ -724,13 +724,13 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        success.play();
-                        clearconsole();
+                        //success.play();
+                        //clearconsole();
                     }
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    clearconsole();
+                    //clearconsole();
                 }
             });
             $('#berat-bruto-' + id).attr('readonly', 'readonly');
@@ -767,8 +767,8 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     } else if (data.code == 1) {
                         $('.table').DataTable().ajax.reload(null, false);
                         reloadCountDetailTransferProduction();
@@ -782,13 +782,13 @@ has-sub active current-page
                             timer: 3000,
                             toast: true
                         });
-                        success.play();
-                        clearconsole();
+                        //success.play();
+                        //clearconsole();
                     }
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    clearconsole();
+                    //clearconsole();
                 }
             });
         });

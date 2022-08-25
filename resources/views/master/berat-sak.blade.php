@@ -355,8 +355,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -410,8 +410,8 @@
                                     timer: 5000,
                                     toast: true
                                 });
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             } else if (data.code == 1) {
                                 $('#berat_sak_update').val('');
                                 $('.button-close-modal').trigger('click');
@@ -426,14 +426,14 @@
                                     timer: 3000,
                                     toast: true
                                 });
-                                success.play();
-                                clearconsole();
+                                //success.play();
+                                //clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         }
                     });
                 });
@@ -471,8 +471,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
-                                    error.play();
-                                    clearconsole();
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountSackWeight();
@@ -485,14 +485,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    success.play();
-                                    clearconsole();
+                                    //success.play();
+                                    //clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             }
                         });
                     } else if (result.isDenied) {
@@ -532,8 +532,8 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('#berat_sak').val('');
                             $('.button-close-modal').trigger('click');
@@ -548,14 +548,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });

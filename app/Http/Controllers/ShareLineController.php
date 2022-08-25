@@ -60,6 +60,7 @@ class ShareLineController extends Controller
                                 ->select(
                                     'share_lines.id',
                                     'share_lines.id_production',
+                                    'share_lines.id_label',
                                     'labels.label',
                                     'share_lines.line',
                                     'users_leader.name as user_leader',
@@ -104,6 +105,8 @@ class ShareLineController extends Controller
                     })
                     ->addColumn('sorting', function($row){
                         $dataShareLine['id'] = $row->id;
+                        $dataShareLine['id_production'] = $row->id_production;
+                        $dataShareLine['id_label'] = $row->id_label;
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function($row){

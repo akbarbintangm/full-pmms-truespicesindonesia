@@ -386,12 +386,12 @@
                 },
                 success:function(data) {
                     $('.last-id').val(data.id);
-                    clearconsole();
+                    //clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -411,12 +411,12 @@
                 },
                 success:function(data) {
                     $('.count-total-raw-material').html(data.count);
-                    clearconsole();
+                    //clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -479,8 +479,8 @@
                                     timer: 5000,
                                     toast: true
                                 });
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             } else if (data.code == 1) {
                                 $('#no_bahan_baku_update').val();
                                 $('#nama_bahan_baku_update').val();
@@ -497,14 +497,14 @@
                                     timer: 3000,
                                     toast: true
                                 });
-                                success.play();
-                                clearconsole();
+                                //success.play();
+                                //clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         }
                     });
                 });
@@ -542,8 +542,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
-                                    error.play();
-                                    clearconsole();
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountRawMaterial();
@@ -556,14 +556,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    success.play();
-                                    clearconsole();
+                                    //success.play();
+                                    //clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             }
                         });
                     } else if (result.isDenied) {
@@ -605,8 +605,8 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('#kode_bahan_baku').val('');
                             $('#nama_bahan_baku').val('');
@@ -622,14 +622,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });

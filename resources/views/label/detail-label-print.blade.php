@@ -437,12 +437,12 @@
                 },
                 success:function(data) {
                     $('.total-sack').html(data.count_label);
-                    clearconsole();
+                    //clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -474,12 +474,12 @@
                     } else if ((total_actual == total_estimation) || (data.weights_label == total_estimation)) {
                         $('.total-actual').html(data.weights_label).removeClass('text-danger').addClass('text-dark');
                     }
-                    clearconsole();
+                    //clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -503,12 +503,12 @@
                 },
                 success:function(data) {
                     $('.sak-select').html(data.sack_weights);
-                    clearconsole();
+                    //clearconsole();
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -611,8 +611,8 @@
                                                 timer: 5000,
                                                 toast: true
                                             });
-                                            error.play();
-                                            clearconsole();
+                                            //error.play();
+                                            //clearconsole();
                                         } else if(data.code == 1) {
                                             $('.table-body tr').remove();
                                             $('.total-actual').html(0);
@@ -637,14 +637,14 @@
                                                 timer: 5000,
                                                 toast: true
                                             });
-                                            success.play();
-                                            clearconsole();
+                                            //success.play();
+                                            //clearconsole();
                                         }
                                     },
                                     error: function(data, xhr, status, error) {
                                         errorMessageToast();
-                                        error.play();
-                                        clearconsole();
+                                        //error.play();
+                                        //clearconsole();
                                     }
                                 });
                             }
@@ -678,8 +678,8 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('#sak_baru').val('');
                             $('.button-close-modal').trigger('click');
@@ -695,14 +695,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });
@@ -803,8 +803,8 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if(data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
@@ -819,14 +819,14 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
                 $('#berat-bruto-' + id).attr('readonly', 'readonly');
@@ -872,8 +872,8 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -890,14 +890,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });
@@ -929,8 +929,8 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -944,14 +944,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
                 $('.add-first-row').removeAttr('disabled', 'disabled');

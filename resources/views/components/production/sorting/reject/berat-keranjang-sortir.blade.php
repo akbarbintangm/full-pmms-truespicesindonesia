@@ -1,0 +1,11 @@
+@if ($berat_keranjang_sorting == 0)
+    <div class="form-group">
+        <input data-idx="{{ $no_bagian }}" id="reject-berat-keranjang-sorting-{{ $no_bagian }}" name="sortir[{{ $no_bagian }}][berat_keranjang_sorting]" type="number"
+            class="berat-keranjang-sorting input-control input-reject form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_keranjang_sorting }}">
+    </div>
+@else
+    <div class="form-group">
+        <input data-idx="{{ $no_bagian }}" id="reject-berat-keranjang-sorting-{{ $no_bagian }}" name="sortir[{{ $no_bagian }}][berat_keranjang_sorting]" type="number"
+            class="berat-keranjang-sorting input-control input-reject form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_keranjang_sorting }}" readonly>
+    </div>
+@endif

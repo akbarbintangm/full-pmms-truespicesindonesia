@@ -79,7 +79,7 @@ CREATE TABLE `crackings` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -88,6 +88,7 @@ CREATE TABLE `crackings` (
 
 LOCK TABLES `crackings` WRITE;
 /*!40000 ALTER TABLE `crackings` DISABLE KEYS */;
+INSERT INTO `crackings` VALUES (1,1,1,1,0.00,0.00,18.00,0.20,17.00,16.80,0.00,1.00,'0','0',1,5,5,'2022-08-25 06:19:16','2022-08-25 16:23:39'),(2,1,1,2,0.00,0.00,27.00,0.20,25.00,24.80,0.00,2.00,'0','0',1,5,5,'2022-08-25 06:19:29','2022-08-25 16:23:35'),(3,1,1,3,0.00,0.00,19.00,0.20,19.00,18.80,0.00,0.00,'0','0',1,5,5,'2022-08-25 06:19:40','2022-08-25 16:23:32'),(4,1,1,4,0.00,0.00,31.00,0.20,30.00,29.80,0.00,1.00,'0','0',1,5,5,'2022-08-25 06:19:53','2022-08-25 16:23:28'),(5,1,1,5,0.00,0.00,40.00,0.20,35.00,34.80,0.00,5.00,'0','0',1,5,5,'2022-08-25 06:20:02','2022-08-25 16:23:24');
 /*!40000 ALTER TABLE `crackings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -163,7 +164,7 @@ CREATE TABLE `histories` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=182 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -172,7 +173,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-08-24 04:09:11','2022-08-24 04:09:11'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-08-24 04:09:11','2022-08-24 04:09:11');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-08-25 05:59:17','2022-08-25 05:59:17'),(11,'Logout','Logout berhasil','success','user-remove',1,5,5,'2022-08-25 06:03:24','2022-08-25 06:03:24'),(12,'Login','Login berhasil','success','user-check',1,5,5,'2022-08-25 06:03:46','2022-08-25 06:03:46'),(13,'Add Raw Materials','Tambah Bahan Baku: CLS - Cloves Stemps','success','plus',1,5,5,'2022-08-25 06:04:47','2022-08-25 06:04:47'),(14,'Add Sack Weight','Tambah Berat Sak - 0.2 Kg','success','plus',1,5,5,'2022-08-25 06:04:55','2022-08-25 06:04:55'),(15,'Add Supplier','Tambah Supplier: KDK - Kadek','success','plus',1,5,5,'2022-08-25 06:05:05','2022-08-25 06:05:05'),(16,'Add Label','Tambah Label Berhasil - X.CLS.KDK.1','success','check',1,5,5,'2022-08-25 06:05:15','2022-08-25 06:05:15'),(17,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/1','success','plus',1,5,5,'2022-08-25 06:05:25','2022-08-25 06:05:25'),(18,'Update Detail Label','Update Detail Label - 11','success','plus',1,5,5,'2022-08-25 06:05:37','2022-08-25 06:05:37'),(19,'Update Detail Label','Update Detail Label - 11','success','plus',1,5,5,'2022-08-25 06:05:38','2022-08-25 06:05:38'),(20,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/1','success','plus',1,5,5,'2022-08-25 06:06:12','2022-08-25 06:06:12'),(21,'Update Detail Label','Update Detail Label - 1hapus-detail','success','plus',1,5,5,'2022-08-25 06:08:21','2022-08-25 06:08:21'),(22,'Update Detail Label','Update Detail Label - 1','success','plus',1,5,5,'2022-08-25 06:16:19','2022-08-25 06:16:19'),(23,'Print Detail Label','Print Detail Label - 11','success','plus',1,5,5,'2022-08-25 06:16:20','2022-08-25 06:16:20'),(24,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/2','success','plus',1,5,5,'2022-08-25 06:16:23','2022-08-25 06:16:23'),(25,'Update Detail Label','Update Detail Label - 1','success','plus',1,5,5,'2022-08-25 06:16:28','2022-08-25 06:16:28'),(26,'Print Detail Label','Print Detail Label - 12','success','plus',1,5,5,'2022-08-25 06:16:30','2022-08-25 06:16:30'),(27,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/3','success','plus',1,5,5,'2022-08-25 06:16:32','2022-08-25 06:16:32'),(28,'Update Detail Label','Update Detail Label - 1','success','plus',1,5,5,'2022-08-25 06:16:36','2022-08-25 06:16:36'),(29,'Print Detail Label','Print Detail Label - 13','success','plus',1,5,5,'2022-08-25 06:16:38','2022-08-25 06:16:38'),(30,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/4','success','plus',1,5,5,'2022-08-25 06:16:40','2022-08-25 06:16:40'),(31,'Update Detail Label','Update Detail Label - 1','success','plus',1,5,5,'2022-08-25 06:16:44','2022-08-25 06:16:44'),(32,'Print Detail Label','Print Detail Label - 14','success','plus',1,5,5,'2022-08-25 06:16:45','2022-08-25 06:16:45'),(33,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/5','success','plus',1,5,5,'2022-08-25 06:16:51','2022-08-25 06:16:51'),(34,'Update Detail Label','Update Detail Label - 1','success','plus',1,5,5,'2022-08-25 06:16:55','2022-08-25 06:16:55'),(35,'Print Detail Label','Print Detail Label - 15','success','plus',1,5,5,'2022-08-25 06:16:57','2022-08-25 06:16:57'),(36,'Add Transfer Production','Tambah Transfer Produksi Berhasil','success','plus',1,5,5,'2022-08-25 06:17:13','2022-08-25 06:17:13'),(37,'Add Transfer Production','Tambah Transfer Produksi - 1 - 1','success','check',1,5,5,'2022-08-25 06:18:45','2022-08-25 06:18:45'),(38,'Update Label Detail','Update Label Detail - 1 - 1','success','check',1,5,5,'2022-08-25 06:18:45','2022-08-25 06:18:45'),(39,'Add Transfer Production','Tambah Transfer Produksi - 1 - 2','success','check',1,5,5,'2022-08-25 06:18:53','2022-08-25 06:18:53'),(40,'Update Label Detail','Update Label Detail - 1 - 2','success','check',1,5,5,'2022-08-25 06:18:53','2022-08-25 06:18:53'),(41,'Add Transfer Production','Tambah Transfer Produksi - 1 - 3','success','check',1,5,5,'2022-08-25 06:18:59','2022-08-25 06:18:59'),(42,'Update Label Detail','Update Label Detail - 1 - 3','success','check',1,5,5,'2022-08-25 06:18:59','2022-08-25 06:18:59'),(43,'Add Transfer Production','Tambah Transfer Produksi - 1 - 4','success','check',1,5,5,'2022-08-25 06:19:04','2022-08-25 06:19:04'),(44,'Update Label Detail','Update Label Detail - 1 - 4','success','check',1,5,5,'2022-08-25 06:19:04','2022-08-25 06:19:04'),(45,'Add Transfer Production','Tambah Transfer Produksi - 1 - 5','success','check',1,5,5,'2022-08-25 06:19:10','2022-08-25 06:19:10'),(46,'Update Label Detail','Update Label Detail - 1 - 5','success','check',1,5,5,'2022-08-25 06:19:10','2022-08-25 06:19:10'),(47,'Save Transfer Production','Simpan Transfer Produksi - 1 - 1','success','check',1,5,5,'2022-08-25 06:19:16','2022-08-25 06:19:16'),(48,'Save Cracking','Simpan Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 06:19:16','2022-08-25 06:19:16'),(49,'Save Transfer Production','Simpan Transfer Produksi - 1 - 2','success','check',1,5,5,'2022-08-25 06:19:29','2022-08-25 06:19:29'),(50,'Save Cracking','Simpan Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 06:19:29','2022-08-25 06:19:29'),(51,'Save Transfer Production','Simpan Transfer Produksi - 1 - 3','success','check',1,5,5,'2022-08-25 06:19:40','2022-08-25 06:19:40'),(52,'Save Cracking','Simpan Cracking - 1 - 3','success','check',1,5,5,'2022-08-25 06:19:40','2022-08-25 06:19:40'),(53,'Save Transfer Production','Simpan Transfer Produksi - 1 - 4','success','check',1,5,5,'2022-08-25 06:19:53','2022-08-25 06:19:53'),(54,'Save Cracking','Simpan Cracking - 1 - 4','success','check',1,5,5,'2022-08-25 06:19:53','2022-08-25 06:19:53'),(55,'Save Transfer Production','Simpan Transfer Produksi - 1 - 5','success','check',1,5,5,'2022-08-25 06:20:02','2022-08-25 06:20:02'),(56,'Save Cracking','Simpan Cracking - 1 - 5','success','check',1,5,5,'2022-08-25 06:20:02','2022-08-25 06:20:02'),(57,'Save Cracking','Simpan Cracking Berhasil - 1 - 1','success','check',1,5,5,'2022-08-25 06:22:54','2022-08-25 06:22:54'),(58,'Save Cracking','Simpan Cracking Berhasil - 1 - 2','success','check',1,5,5,'2022-08-25 06:23:03','2022-08-25 06:23:03'),(59,'Save Cracking','Simpan Cracking Berhasil - 1 - 3','success','check',1,5,5,'2022-08-25 06:23:12','2022-08-25 06:23:12'),(60,'Save Cracking','Simpan Cracking Berhasil - 1 - 4','success','check',1,5,5,'2022-08-25 06:23:17','2022-08-25 06:23:17'),(61,'Save Cracking','Simpan Cracking Berhasil - 1 - 5','success','check',1,5,5,'2022-08-25 06:23:23','2022-08-25 06:23:23'),(62,'Add Share Line','Tambah Share Line','success','check',1,5,5,'2022-08-25 06:23:44','2022-08-25 06:23:44'),(63,'Delete Share Line','Hapus Share Line Berhasil - Line B','success','plus',1,5,5,'2022-08-25 06:23:48','2022-08-25 06:23:48'),(64,'Add Share Line','Tambah Share Line','success','check',1,5,5,'2022-08-25 06:24:39','2022-08-25 06:24:39'),(65,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 13:13:58','2022-08-25 13:13:58'),(66,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 13:13:58','2022-08-25 13:13:58'),(67,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 13:14:09','2022-08-25 13:14:09'),(68,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 13:14:09','2022-08-25 13:14:09'),(69,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 13:18:09','2022-08-25 13:18:09'),(70,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 13:18:09','2022-08-25 13:18:09'),(71,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 13:19:10','2022-08-25 13:19:10'),(72,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 13:19:10','2022-08-25 13:19:10'),(73,'Add Sorting Finish','Tambah Sortir Finish - 1 - 3','success','check',1,5,5,'2022-08-25 13:25:29','2022-08-25 13:25:29'),(74,'Update Cracking','Update Cracking - 1 - 3','success','check',1,5,5,'2022-08-25 13:25:29','2022-08-25 13:25:29'),(75,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 13:26:48','2022-08-25 13:26:48'),(76,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 13:26:48','2022-08-25 13:26:48'),(77,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 13:26:57','2022-08-25 13:26:57'),(78,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 13:26:57','2022-08-25 13:26:57'),(79,'Add Sorting Finish','Tambah Sortir Finish - 1 - 3','success','check',1,5,5,'2022-08-25 13:27:01','2022-08-25 13:27:01'),(80,'Update Cracking','Update Cracking - 1 - 3','success','check',1,5,5,'2022-08-25 13:27:01','2022-08-25 13:27:01'),(81,'Add Sorting Finish','Tambah Sortir Finish - 1 - 4','success','check',1,5,5,'2022-08-25 13:27:05','2022-08-25 13:27:05'),(82,'Update Cracking','Update Cracking - 1 - 4','success','check',1,5,5,'2022-08-25 13:27:05','2022-08-25 13:27:05'),(83,'Add Sorting Finish','Tambah Sortir Finish - 1 - 5','success','check',1,5,5,'2022-08-25 13:27:09','2022-08-25 13:27:09'),(84,'Update Cracking','Update Cracking - 1 - 5','success','check',1,5,5,'2022-08-25 13:27:09','2022-08-25 13:27:09'),(85,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 13:33:37','2022-08-25 13:33:37'),(86,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 13:33:37','2022-08-25 13:33:37'),(87,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 14:24:34','2022-08-25 14:24:34'),(88,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 14:24:34','2022-08-25 14:24:34'),(89,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 14:27:45','2022-08-25 14:27:45'),(90,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 14:27:45','2022-08-25 14:27:45'),(91,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:02:26','2022-08-25 15:02:26'),(92,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:10:17','2022-08-25 15:10:17'),(93,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:10:40','2022-08-25 15:10:40'),(94,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:11:02','2022-08-25 15:11:02'),(95,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:11:11','2022-08-25 15:11:11'),(96,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:18:57','2022-08-25 15:18:57'),(97,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:19:03','2022-08-25 15:19:03'),(98,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 15:19:57','2022-08-25 15:19:57'),(99,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 15:19:57','2022-08-25 15:19:57'),(100,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:20:15','2022-08-25 15:20:15'),(101,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 15:50:34','2022-08-25 15:50:34'),(102,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 15:50:34','2022-08-25 15:50:34'),(103,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 15:50:38','2022-08-25 15:50:38'),(104,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 15:50:38','2022-08-25 15:50:38'),(105,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:52:35','2022-08-25 15:52:35'),(106,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 15:52:35','2022-08-25 15:52:35'),(107,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:54:38','2022-08-25 15:54:38'),(108,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 15:54:38','2022-08-25 15:54:38'),(109,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 15:57:49','2022-08-25 15:57:49'),(110,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 15:57:49','2022-08-25 15:57:49'),(111,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 15:57:55','2022-08-25 15:57:55'),(112,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 15:57:55','2022-08-25 15:57:55'),(113,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:06:21','2022-08-25 16:06:21'),(114,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:06:21','2022-08-25 16:06:21'),(115,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:14:28','2022-08-25 16:14:28'),(116,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:14:41','2022-08-25 16:14:41'),(117,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 16:16:09','2022-08-25 16:16:09'),(118,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:16:09','2022-08-25 16:16:09'),(119,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 16:16:16','2022-08-25 16:16:16'),(120,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:16:16','2022-08-25 16:16:16'),(121,'Update Cracking','Update Cracking - 1','success','plus',1,5,5,'2022-08-25 16:16:28','2022-08-25 16:16:28'),(122,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:16:28','2022-08-25 16:16:28'),(123,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 16:18:21','2022-08-25 16:18:21'),(124,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:18:21','2022-08-25 16:18:21'),(125,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:18:42','2022-08-25 16:18:42'),(126,'Update Cracking','Update Cracking - 1','success','plus',1,5,5,'2022-08-25 16:18:54','2022-08-25 16:18:54'),(127,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:18:54','2022-08-25 16:18:54'),(128,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 16:18:59','2022-08-25 16:18:59'),(129,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:18:59','2022-08-25 16:18:59'),(130,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 16:19:07','2022-08-25 16:19:07'),(131,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:19:07','2022-08-25 16:19:07'),(132,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:19:16','2022-08-25 16:19:16'),(133,'Update Cracking','Update Cracking - 1','success','plus',1,5,5,'2022-08-25 16:20:51','2022-08-25 16:20:51'),(134,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:20:51','2022-08-25 16:20:51'),(135,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 16:20:58','2022-08-25 16:20:58'),(136,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:20:58','2022-08-25 16:20:58'),(137,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 16:21:02','2022-08-25 16:21:02'),(138,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:21:02','2022-08-25 16:21:02'),(139,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:21:15','2022-08-25 16:21:15'),(140,'Update Cracking','Update Cracking - 1','success','plus',1,5,5,'2022-08-25 16:21:22','2022-08-25 16:21:22'),(141,'Delete Sortir','Delete Sortir','success','plus',1,5,5,'2022-08-25 16:21:22','2022-08-25 16:21:22'),(142,'Add Sorting Finish','Tambah Sortir Finish - 1 - 1','success','check',1,5,5,'2022-08-25 16:23:04','2022-08-25 16:23:04'),(143,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:23:04','2022-08-25 16:23:04'),(144,'Add Sorting Finish','Tambah Sortir Finish - 1 - 2','success','check',1,5,5,'2022-08-25 16:23:08','2022-08-25 16:23:08'),(145,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 16:23:08','2022-08-25 16:23:08'),(146,'Add Sorting Finish','Tambah Sortir Finish - 1 - 3','success','check',1,5,5,'2022-08-25 16:23:12','2022-08-25 16:23:12'),(147,'Update Cracking','Update Cracking - 1 - 3','success','check',1,5,5,'2022-08-25 16:23:12','2022-08-25 16:23:12'),(148,'Add Sorting Finish','Tambah Sortir Finish - 1 - 4','success','check',1,5,5,'2022-08-25 16:23:16','2022-08-25 16:23:16'),(149,'Update Cracking','Update Cracking - 1 - 4','success','check',1,5,5,'2022-08-25 16:23:16','2022-08-25 16:23:16'),(150,'Add Sorting Finish','Tambah Sortir Finish - 1 - 5','success','check',1,5,5,'2022-08-25 16:23:20','2022-08-25 16:23:20'),(151,'Update Cracking','Update Cracking - 1 - 5','success','check',1,5,5,'2022-08-25 16:23:20','2022-08-25 16:23:20'),(152,'Add Sorting Reject','Tambah Sortir Reject - 1 - 5','success','check',1,5,5,'2022-08-25 16:23:24','2022-08-25 16:23:24'),(153,'Update Cracking','Update Cracking - 1 - 5','success','check',1,5,5,'2022-08-25 16:23:24','2022-08-25 16:23:24'),(154,'Add Sorting Reject','Tambah Sortir Reject - 1 - 4','success','check',1,5,5,'2022-08-25 16:23:28','2022-08-25 16:23:28'),(155,'Update Cracking','Update Cracking - 1 - 4','success','check',1,5,5,'2022-08-25 16:23:28','2022-08-25 16:23:28'),(156,'Add Sorting Reject','Tambah Sortir Reject - 1 - 3','success','check',1,5,5,'2022-08-25 16:23:32','2022-08-25 16:23:32'),(157,'Update Cracking','Update Cracking - 1 - 3','success','check',1,5,5,'2022-08-25 16:23:32','2022-08-25 16:23:32'),(158,'Add Sorting Reject','Tambah Sortir Reject - 1 - 2','success','check',1,5,5,'2022-08-25 16:23:35','2022-08-25 16:23:35'),(159,'Update Cracking','Update Cracking - 1 - 2','success','check',1,5,5,'2022-08-25 16:23:35','2022-08-25 16:23:35'),(160,'Add Sorting Reject','Tambah Sortir Reject - 1 - 1','success','check',1,5,5,'2022-08-25 16:23:39','2022-08-25 16:23:39'),(161,'Update Cracking','Update Cracking - 1 - 1','success','check',1,5,5,'2022-08-25 16:23:39','2022-08-25 16:23:39'),(162,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:24:50','2022-08-25 16:24:50'),(163,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:24:50','2022-08-25 16:24:50'),(164,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:24:58','2022-08-25 16:24:58'),(165,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:24:58','2022-08-25 16:24:58'),(166,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:25:14','2022-08-25 16:25:14'),(167,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:25:14','2022-08-25 16:25:14'),(168,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:26:26','2022-08-25 16:26:26'),(169,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:26:26','2022-08-25 16:26:26'),(170,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:26:41','2022-08-25 16:26:41'),(171,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:26:41','2022-08-25 16:26:41'),(172,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:27:35','2022-08-25 16:27:35'),(173,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:27:35','2022-08-25 16:27:35'),(174,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:27:47','2022-08-25 16:27:47'),(175,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:27:47','2022-08-25 16:27:47'),(176,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:28:00','2022-08-25 16:28:00'),(177,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:28:00','2022-08-25 16:28:00'),(178,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:28:07','2022-08-25 16:28:07'),(179,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:28:07','2022-08-25 16:28:07'),(180,'Save Sorting','Simpan Sorting Berhasil - ','success','check',1,5,5,'2022-08-25 16:28:13','2022-08-25 16:28:13'),(181,'Save Ultraviolet','Simpan Ultraviolet Berhasil - ','success','check',1,5,5,'2022-08-25 16:28:13','2022-08-25 16:28:13');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -198,7 +199,7 @@ CREATE TABLE `label_details` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -207,6 +208,7 @@ CREATE TABLE `label_details` (
 
 LOCK TABLES `label_details` WRITE;
 /*!40000 ALTER TABLE `label_details` DISABLE KEYS */;
+INSERT INTO `label_details` VALUES (2,1,1,20.00,0.20,19.80,'X.CLS.KDK.1/1','XCLSKDK11',1,5,5,'2022-08-25 06:06:12','2022-08-25 06:18:45'),(3,1,2,30.00,0.20,29.80,'X.CLS.KDK.1/2','XCLSKDK12',1,5,5,'2022-08-25 06:16:23','2022-08-25 06:18:53'),(4,1,3,20.00,0.20,19.80,'X.CLS.KDK.1/3','XCLSKDK13',1,5,5,'2022-08-25 06:16:32','2022-08-25 06:18:59'),(5,1,4,40.00,0.20,39.80,'X.CLS.KDK.1/4','XCLSKDK14',1,5,5,'2022-08-25 06:16:40','2022-08-25 06:19:04'),(6,1,5,50.00,0.20,49.80,'X.CLS.KDK.1/5','XCLSKDK15',1,5,5,'2022-08-25 06:16:51','2022-08-25 06:19:10');
 /*!40000 ALTER TABLE `label_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -231,7 +233,7 @@ CREATE TABLE `labels` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -240,6 +242,7 @@ CREATE TABLE `labels` (
 
 LOCK TABLES `labels` WRITE;
 /*!40000 ALTER TABLE `labels` DISABLE KEYS */;
+INSERT INTO `labels` VALUES (1,'X.CLS.KDK.1','XCLSKDK1',100,'1',1,1,1,5,5,'2022-08-25 06:05:15','2022-08-25 06:05:15');
 /*!40000 ALTER TABLE `labels` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -270,7 +273,7 @@ CREATE TABLE `menu_accesses` (
 
 LOCK TABLES `menu_accesses` WRITE;
 /*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
-INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-08-24 04:09:10','2022-08-24 04:09:10'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-08-24 04:09:10','2022-08-24 04:09:10'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-08-24 04:09:10','2022-08-24 04:09:10');
+INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-08-25 05:59:16','2022-08-25 05:59:16'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-08-25 05:59:16','2022-08-25 05:59:16'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-08-25 05:59:16','2022-08-25 05:59:16');
 /*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -412,7 +415,7 @@ CREATE TABLE `production_details` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -421,6 +424,7 @@ CREATE TABLE `production_details` (
 
 LOCK TABLES `production_details` WRITE;
 /*!40000 ALTER TABLE `production_details` DISABLE KEYS */;
+INSERT INTO `production_details` VALUES (1,1,1,1,18.00,0.20,19.80,17.80,2.00,1,5,5,'2022-08-25 06:18:45','2022-08-25 06:19:16'),(2,1,1,2,27.00,0.20,29.80,26.80,3.00,1,5,5,'2022-08-25 06:18:53','2022-08-25 06:19:29'),(3,1,1,3,19.00,0.20,19.80,18.80,1.00,1,5,5,'2022-08-25 06:18:59','2022-08-25 06:19:40'),(4,1,1,4,31.00,0.20,39.80,30.80,9.00,1,5,5,'2022-08-25 06:19:04','2022-08-25 06:19:53'),(5,1,1,5,40.00,0.20,49.80,39.80,10.00,1,5,5,'2022-08-25 06:19:10','2022-08-25 06:20:02');
 /*!40000 ALTER TABLE `production_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -443,7 +447,7 @@ CREATE TABLE `productions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -452,6 +456,7 @@ CREATE TABLE `productions` (
 
 LOCK TABLES `productions` WRITE;
 /*!40000 ALTER TABLE `productions` DISABLE KEYS */;
+INSERT INTO `productions` VALUES (1,'2022-08-25',1,1,10,1,5,5,'2022-08-25 06:17:13','2022-08-25 06:17:13');
 /*!40000 ALTER TABLE `productions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -497,7 +502,7 @@ CREATE TABLE `raw_materials` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -506,6 +511,7 @@ CREATE TABLE `raw_materials` (
 
 LOCK TABLES `raw_materials` WRITE;
 /*!40000 ALTER TABLE `raw_materials` DISABLE KEYS */;
+INSERT INTO `raw_materials` VALUES (1,1,'CLS','Cloves Stemps',1,5,5,'2022-08-25 06:04:47','2022-08-25 06:04:47');
 /*!40000 ALTER TABLE `raw_materials` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -552,7 +558,7 @@ CREATE TABLE `sack_weights` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -561,6 +567,7 @@ CREATE TABLE `sack_weights` (
 
 LOCK TABLES `sack_weights` WRITE;
 /*!40000 ALTER TABLE `sack_weights` DISABLE KEYS */;
+INSERT INTO `sack_weights` VALUES (1,0.20,1,5,5,'2022-08-25 06:04:55','2022-08-25 06:04:55');
 /*!40000 ALTER TABLE `sack_weights` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -586,7 +593,7 @@ CREATE TABLE `share_lines` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -595,6 +602,7 @@ CREATE TABLE `share_lines` (
 
 LOCK TABLES `share_lines` WRITE;
 /*!40000 ALTER TABLE `share_lines` DISABLE KEYS */;
+INSERT INTO `share_lines` VALUES (2,1,1,'B',2,'1,3',5,1,1,5,5,'2022-08-25 06:24:39','2022-08-25 06:24:39');
 /*!40000 ALTER TABLE `share_lines` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -611,9 +619,10 @@ CREATE TABLE `sortings` (
   `id_label` bigint(20) NOT NULL,
   `id_share_line` bigint(20) NOT NULL,
   `no_bagian` bigint(20) NOT NULL,
-  `berat_bruto_cracking` double(10,2) NOT NULL,
-  `berat_keranjang` double(10,2) NOT NULL,
-  `berat_netto_cracking` double(10,2) NOT NULL,
+  `berat_bruto_sorting` double(10,2) NOT NULL,
+  `berat_keranjang_sorting` double(10,2) NOT NULL,
+  `berat_netto_sorting` double(10,2) NOT NULL,
+  `susut_sorting` double(10,2) DEFAULT NULL,
   `status_sorting` int(11) NOT NULL,
   `status` int(11) NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
@@ -621,7 +630,7 @@ CREATE TABLE `sortings` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=37 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -630,6 +639,7 @@ CREATE TABLE `sortings` (
 
 LOCK TABLES `sortings` WRITE;
 /*!40000 ALTER TABLE `sortings` DISABLE KEYS */;
+INSERT INTO `sortings` VALUES (27,1,1,2,1,12.00,1.00,11.00,4.80,1,1,5,5,'2022-08-25 16:23:04','2022-08-25 16:28:13'),(28,1,1,2,2,19.00,1.00,18.00,3.80,1,1,5,5,'2022-08-25 16:23:08','2022-08-25 16:28:07'),(29,1,1,2,3,13.00,1.00,12.00,2.80,1,1,5,5,'2022-08-25 16:23:12','2022-08-25 16:28:00'),(30,1,1,2,4,24.00,1.00,23.00,3.80,1,1,5,5,'2022-08-25 16:23:16','2022-08-25 16:27:47'),(31,1,1,2,5,27.00,1.00,26.00,3.80,1,1,5,5,'2022-08-25 16:23:20','2022-08-25 16:27:35'),(32,1,1,2,5,6.00,1.00,5.00,3.80,0,1,5,5,'2022-08-25 16:23:24','2022-08-25 16:27:35'),(33,1,1,2,4,4.00,1.00,3.00,3.80,0,1,5,5,'2022-08-25 16:23:28','2022-08-25 16:27:47'),(34,1,1,2,3,5.00,1.00,4.00,2.80,0,1,5,5,'2022-08-25 16:23:32','2022-08-25 16:28:00'),(35,1,1,2,2,4.00,1.00,3.00,3.80,0,1,5,5,'2022-08-25 16:23:35','2022-08-25 16:28:07'),(36,1,1,2,1,2.00,1.00,1.00,4.80,0,1,5,5,'2022-08-25 16:23:39','2022-08-25 16:28:13');
 /*!40000 ALTER TABLE `sortings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -651,7 +661,7 @@ CREATE TABLE `suppliers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -660,6 +670,7 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+INSERT INTO `suppliers` VALUES (1,'Kadek','KDK',1,1,5,5,'2022-08-25 06:05:05','2022-08-25 06:05:05');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -699,10 +710,25 @@ DROP TABLE IF EXISTS `ultraviolets`;
 /*!40101 SET character_set_client = utf8 */;
 CREATE TABLE `ultraviolets` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+  `id_production` bigint(20) NOT NULL,
+  `id_label` bigint(20) NOT NULL,
+  `id_share_line` bigint(20) NOT NULL,
+  `no_bagian` bigint(20) NOT NULL,
+  `berat_netto_sorting` double(10,2) NOT NULL,
+  `berat_bruto_ultraviolet` double(10,2) NOT NULL,
+  `berat_keranjang_ultraviolet` double(10,2) NOT NULL,
+  `berat_netto_ultraviolet` double(10,2) NOT NULL,
+  `susut_ultraviolet` double(10,2) NOT NULL,
+  `status_sorting` int(11) NOT NULL,
+  `label_ultraviolet` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `label_ultraviolet_barcode` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` int(11) NOT NULL,
+  `created_by` bigint(20) DEFAULT NULL,
+  `updated_by` bigint(20) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -711,6 +737,7 @@ CREATE TABLE `ultraviolets` (
 
 LOCK TABLES `ultraviolets` WRITE;
 /*!40000 ALTER TABLE `ultraviolets` DISABLE KEYS */;
+INSERT INTO `ultraviolets` VALUES (5,1,1,2,1,11.00,0.00,0.00,0.00,0.00,1,NULL,NULL,0,5,5,'2022-08-25 16:24:50','2022-08-25 16:24:50'),(6,1,1,2,2,18.00,0.00,0.00,0.00,0.00,1,NULL,NULL,0,5,5,'2022-08-25 16:24:58','2022-08-25 16:24:58'),(7,1,1,2,3,12.00,0.00,0.00,0.00,0.00,1,NULL,NULL,0,5,5,'2022-08-25 16:25:14','2022-08-25 16:25:14'),(8,1,1,2,4,23.00,0.00,0.00,0.00,0.00,1,NULL,NULL,0,5,5,'2022-08-25 16:26:26','2022-08-25 16:26:26'),(9,1,1,2,5,26.00,0.00,0.00,0.00,0.00,1,NULL,NULL,0,5,5,'2022-08-25 16:26:41','2022-08-25 16:26:41'),(10,1,1,2,5,5.00,0.00,0.00,0.00,0.00,0,NULL,NULL,0,5,5,'2022-08-25 16:27:35','2022-08-25 16:27:35'),(11,1,1,2,4,3.00,0.00,0.00,0.00,0.00,0,NULL,NULL,0,5,5,'2022-08-25 16:27:47','2022-08-25 16:27:47'),(12,1,1,2,3,4.00,0.00,0.00,0.00,0.00,0,NULL,NULL,0,5,5,'2022-08-25 16:28:00','2022-08-25 16:28:00'),(13,1,1,2,2,3.00,0.00,0.00,0.00,0.00,0,NULL,NULL,0,5,5,'2022-08-25 16:28:07','2022-08-25 16:28:07'),(14,1,1,2,1,1.00,0.00,0.00,0.00,0.00,0,NULL,NULL,0,5,5,'2022-08-25 16:28:13','2022-08-25 16:28:13');
 /*!40000 ALTER TABLE `ultraviolets` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -751,7 +778,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$RBjBH5JH4hFwq14TRE0bZu6thuVvuBS9E/FER7c.7br46wwnYYqyO',NULL,NULL,NULL,1,1,NULL,'2022-08-24 04:09:08','2022-08-24 04:09:08'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$pnbfJEUXOVPOs.87W4CJsukfmghDQmknbhi9h8l.n./agA1thn/Ii',NULL,NULL,NULL,2,2,NULL,'2022-08-24 04:09:09','2022-08-24 04:09:09'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$dYUQc39PHMENnTW1VLyTEOkZMLVdmIQs6DqHQ9VZie4n.gm8EETgq',NULL,NULL,NULL,3,3,NULL,'2022-08-24 04:09:09','2022-08-24 04:09:09'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$3MXxOPNO06/OtXvY5p.PW.yRbn8RyYwq/rEE.iYHnsUT7DvRlAS42',NULL,NULL,NULL,4,4,NULL,'2022-08-24 04:09:09','2022-08-24 04:09:09'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$ZZZ4J0gR8fJb5z3StewYSuJnQSvyvLgDkY5ZsgpNrdjg1WiZE/Bz2',NULL,NULL,NULL,5,5,NULL,'2022-08-24 04:09:09','2022-08-24 04:09:09');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$/fr1PQZCKFC0YkR9X3q7x.TDwZ9rl1tj5acyCu5fYPjt8mlM1Pl52',NULL,NULL,NULL,1,1,NULL,'2022-08-25 05:59:15','2022-08-25 05:59:15'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$YpcbXcFK/JXVnJ0BhCU8uen1qAA97Kd6.4E/WEyvpcXqGzDomS38y',NULL,NULL,NULL,2,2,NULL,'2022-08-25 05:59:15','2022-08-25 05:59:15'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$hF/QQEK87RzrRXWaOZ58UOg9PCPaPfEUzn3K45d.1Pceql8d0PkCO',NULL,NULL,NULL,3,3,NULL,'2022-08-25 05:59:15','2022-08-25 05:59:15'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$Yec.AWbIDZ8iQliEH/O2Z.AXdMGg4ceFwUWnz9sepTumFf/Te6njK',NULL,NULL,NULL,4,4,NULL,'2022-08-25 05:59:15','2022-08-25 05:59:15'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$Y4/mJDMTpLFHH22NstYJc.F7Vh5yg5pLRPM45VL31HVfrAOptB7hi',NULL,NULL,NULL,5,5,'aGHHbfpQGaZuCV50IhYFRNzzaAIOFvOQ2zgwmRSFyYd14rVA8Tihl93mRG3Y','2022-08-25 05:59:15','2022-08-25 05:59:15');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -815,4 +842,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-08-24 11:11:48
+-- Dump completed on 2022-08-25 23:33:31

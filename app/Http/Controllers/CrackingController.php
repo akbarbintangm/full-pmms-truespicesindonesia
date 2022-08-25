@@ -93,6 +93,8 @@ class CrackingController extends Controller
         if ($request->ajax()) {
             $dataCracking = DB::table('crackings')
                 ->join('users as users1', 'users1.id', 'crackings.created_by')
+                /* New Features */
+                ->join('label_details', 'label_details.no_bagian', 'crackings.no_bagian')
                 ->select(
                     'crackings.id',
                     'crackings.id_production',
@@ -108,6 +110,8 @@ class CrackingController extends Controller
                     'crackings.status',
                     'crackings.label_cracking',
                     'crackings.label_cracking_barcode',
+                    'label_details.label_detail',
+                    'label_details.label_detail_barcode',
                     'crackings.created_at',
                     'users1.name as created_by'
                 )
@@ -124,8 +128,10 @@ class CrackingController extends Controller
                 })
                 ->addColumn('label_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
-                    $dataCracking['label_cracking'] = $row->label_cracking;
-                    $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode;
+                    /* $dataCracking['label_cracking'] = $row->label_cracking;
+                    $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode; */
+                    $dataCracking['label_detail'] = $row->label_detail;
+                    $dataCracking['label_detail_barcode'] = $row->label_detail_barcode;
                     return view('components.production.cracking.net.label-cracking', $dataCracking);
                 })
                 ->addColumn('berat_bruto_tf_cracking', function ($row) {

@@ -242,19 +242,7 @@ class ProductionController extends Controller
             'lastName'
         ));
     }
-
-    public function wip_production()
-    {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ',trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array)-1];
-        return view('produksi/wip-produksi', compact(
-            'firstName',
-            'lastName'
-        ));
-    }
-
+    
     public function report_production()
     {
         $initialsName = Auth::user()->name;

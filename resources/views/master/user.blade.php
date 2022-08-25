@@ -432,8 +432,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -456,8 +456,8 @@
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
-                    error.play();
-                    clearconsole();
+                    //error.play();
+                    //clearconsole();
                 }
             });
             return data;
@@ -530,8 +530,8 @@
                                     timer: 5000,
                                     toast: true
                                 });
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             } else if (data.code == 1) {
                                 $('#role_user_update').val('- Pilih Role -');
                                 $('#name_user_update').val('');
@@ -549,14 +549,14 @@
                                     timer: 3000,
                                     toast: true
                                 });
-                                success.play();
-                                clearconsole();
+                                //success.play();
+                                //clearconsole();
                             }
                         },
                         error: function(data, xhr, status, error) {
                             errorMessageToast();
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         }
                     });
                 });
@@ -594,8 +594,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
-                                    error.play();
-                                    clearconsole();
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountUser();
@@ -608,14 +608,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    success.play();
-                                    clearconsole();
+                                    //success.play();
+                                    //clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             }
                         });
                     } else if (result.isDenied) {
@@ -664,8 +664,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
-                                    error.play();
-                                    clearconsole();
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountUser();
@@ -678,8 +678,8 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    success.play();
-                                    clearconsole();
+                                    //success.play();
+                                    //clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
@@ -732,8 +732,8 @@
                                         timer: 5000,
                                         toast: true
                                     });
-                                    error.play();
-                                    clearconsole();
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountUser();
@@ -746,14 +746,14 @@
                                         timer: 3000,
                                         toast: true
                                     });
-                                    success.play();
-                                    clearconsole();
+                                    //success.play();
+                                    //clearconsole();
                                 }
                             },
                             error: function(data, xhr, status, error) {
                                 errorMessageToast();
-                                error.play();
-                                clearconsole();
+                                //error.play();
+                                //clearconsole();
                             }
                         });
                     } else if (result.isDenied) {
@@ -799,8 +799,8 @@
                                 timer: 5000,
                                 toast: true
                             });
-                            error.play();
-                            clearconsole();
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('#role_user').val('- Pilih Role -');
                             $('#name_user').val('');
@@ -818,14 +818,14 @@
                                 timer: 3000,
                                 toast: true
                             });
-                            success.play();
-                            clearconsole();
+                            //success.play();
+                            //clearconsole();
                         }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        error.play();
-                        clearconsole();
+                        //error.play();
+                        //clearconsole();
                     }
                 });
             });
