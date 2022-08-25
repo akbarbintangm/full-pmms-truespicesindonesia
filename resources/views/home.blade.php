@@ -180,6 +180,7 @@
                                 <div class="row g-gs">
                                     <div class="col-xxl-12">
                                         <div class="container">
+                                            <h4 class="mb-2">Incoming Bahan Baku</h4>
                                             <div id="owl-demo" class="owl-carousel owl-theme">
                                                 <div class="item">
                                                     <div class="img-box">
@@ -190,10 +191,13 @@
                                                                         <h3>X.CL.KDK.001</h3>
                                                                         <div class="row">
                                                                             <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
+                                                                                <h6><em class="icon ni ni-bag mr-2"></em>CL
+                                                                                    - Cloves</h6>
                                                                             </span>
                                                                             <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
+                                                                                <h6><em
+                                                                                        class="icon ni ni-users mr-2"></em>KDK
+                                                                                    - Kadek</h6>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -210,22 +214,34 @@
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-archived mr-1"></em>Total
+                                                                                Karung</div>
                                                                             <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-card-view mr-1"></em>Total
+                                                                                Berat Aktual</div>
                                                                             <div class="amount">300.98 Kg</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer</div>
-                                                                            <div class="amount">28 Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-wallet-out mr-1"></em>Total
+                                                                                Sudah Ditransfer</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-success">28</span> Karung
+                                                                            </div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer</div>
-                                                                            <div class="amount">22 Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-wallet-in mr-1"></em>Total
+                                                                                Belum Ditransfer</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-danger">22</span> Karung
+                                                                            </div>
 
                                                                         </div>
                                                                     </div>
@@ -244,10 +260,13 @@
                                                                         <h3>X.CL.KDK.001</h3>
                                                                         <div class="row">
                                                                             <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
+                                                                                <h6><em class="icon ni ni-bag mr-2"></em>CL
+                                                                                    - Cloves</h6>
                                                                             </span>
                                                                             <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
+                                                                                <h6><em
+                                                                                        class="icon ni ni-users mr-2"></em>KDK
+                                                                                    - Kadek</h6>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -264,24 +283,34 @@
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-archived mr-1"></em>Total
+                                                                                Karung</div>
                                                                             <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-card-view mr-1"></em>Total
+                                                                                Berat Aktual</div>
                                                                             <div class="amount">300.98 Kg</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-wallet-out mr-1"></em>Total
+                                                                                Sudah Ditransfer</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-success">28</span> Karung
                                                                             </div>
-                                                                            <div class="amount">28 Karung</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-wallet-in mr-1"></em>Total
+                                                                                Belum Ditransfer</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-danger">22</span> Karung
                                                                             </div>
-                                                                            <div class="amount">22 Karung</div>
 
                                                                         </div>
                                                                     </div>
@@ -300,10 +329,13 @@
                                                                         <h3>X.CL.KDK.001</h3>
                                                                         <div class="row">
                                                                             <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
+                                                                                <h6><em class="icon ni ni-bag mr-2"></em>CL
+                                                                                    - Cloves</h6>
                                                                             </span>
                                                                             <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
+                                                                                <h6><em
+                                                                                        class="icon ni ni-users mr-2"></em>KDK
+                                                                                    - Kadek</h6>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -320,139 +352,35 @@
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-archived mr-1"></em>Total
+                                                                                Karung</div>
                                                                             <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-card-view mr-1"></em>Total
+                                                                                Berat Aktual</div>
                                                                             <div class="amount">300.98 Kg</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-wallet-out mr-1"></em>Total
+                                                                                Sudah Ditransfer</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-success">28</span> Karung
                                                                             </div>
-                                                                            <div class="amount">28 Karung</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-wallet-in mr-1"></em>Total
+                                                                                Belum Ditransfer</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-danger">22</span> Karung
                                                                             </div>
-                                                                            <div class="amount">22 Karung</div>
 
-                                                                        </div>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="img-box">
-                                                        <div class="card card-bordered h-100">
-                                                            <div class="card-inner">
-                                                                <div class="card-title-group pb-3 g-2">
-                                                                    <div class="card-title card-title-sm">
-                                                                        <h3>X.CL.KDK.001</h3>
-                                                                        <div class="row">
-                                                                            <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
-                                                                            </span>
-                                                                            <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="card-tools shrink-0 d-none d-sm-block">
-                                                                        <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                            <li class="nav-item"><a href="#"
-                                                                                    class="nav-link">{{ date('d M Y') }} -
-                                                                                    {{ date('d M Y') }}</a>
-                                                                            </li>
-
-                                                                        </ul>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="analytic-ov">
-                                                                    <div class="analytic-data-group analytic-ov-group g-3">
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
-                                                                            <div class="amount">50 Karung</div>
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
-                                                                            <div class="amount">300.98 Kg</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
-                                                                            </div>
-                                                                            <div class="amount">28 Karung</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
-                                                                            </div>
-                                                                            <div class="amount">22 Karung</div>
-
-                                                                        </div>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="img-box">
-                                                        <div class="card card-bordered h-100">
-                                                            <div class="card-inner">
-                                                                <div class="card-title-group pb-3 g-2">
-                                                                    <div class="card-title card-title-sm">
-                                                                        <h3>X.CL.KDK.001</h3>
-                                                                        <div class="row">
-                                                                            <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
-                                                                            </span>
-                                                                            <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="card-tools shrink-0 d-none d-sm-block">
-                                                                        <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                            <li class="nav-item"><a href="#"
-                                                                                    class="nav-link">{{ date('d M Y') }} -
-                                                                                    {{ date('d M Y') }}</a>
-                                                                            </li>
-
-                                                                        </ul>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="analytic-ov">
-                                                                    <div class="analytic-data-group analytic-ov-group g-3">
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
-                                                                            <div class="amount">50 Karung</div>
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
-                                                                            <div class="amount">300.98 Kg</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Finish Goods
-                                                                            </div>
-                                                                            <div class="amount">28 Karung</div>
-                                                                            {{-- Kasih accordion atau modal--}}
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Reject
-                                                                            </div>
-                                                                            <div class="amount">22 Karung</div>
-                                                                            {{-- kasih accordion atau modal --}}
-                                                                        
                                                                         </div>
                                                                     </div>
 
@@ -462,15 +390,13 @@
                                                     </div>
                                                 </div>
                                             </div>
-
                                         </div>
-
                                     </div>
-
                                     <div class="col-xxl-12">
                                         <div class="container">
+                                            <h4 class="mb-2">Produktivitas</h4>
                                             <div id="owl-demo2" class="owl-carousel owl-theme">
-                                                <div class="item">
+                                               <div class="item">
                                                     <div class="img-box">
                                                         <div class="card card-bordered h-100">
                                                             <div class="card-inner">
@@ -479,10 +405,13 @@
                                                                         <h3>X.CL.KDK.001</h3>
                                                                         <div class="row">
                                                                             <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
+                                                                                <h6><em class="icon ni ni-bag mr-2"></em>CL
+                                                                                    - Cloves</h6>
                                                                             </span>
                                                                             <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
+                                                                                <h6><em
+                                                                                        class="icon ni ni-users mr-2"></em>KDK
+                                                                                    - Kadek</h6>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -499,24 +428,34 @@
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-archived mr-1"></em>Total
+                                                                                Karung</div>
                                                                             <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-card-view mr-1"></em>Total
+                                                                                Berat Aktual</div>
                                                                             <div class="amount">300.98 Kg</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-check-circle-cut mr-1"></em>Total
+                                                                                Berat Finish Goods (Y)</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-success">28</span> Karung
                                                                             </div>
-                                                                            <div class="amount">28 Karung</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-na mr-1"></em>Total
+                                                                                Berat Reject (Z)</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-danger">22</span> Karung
                                                                             </div>
-                                                                            <div class="amount">22 Karung</div>
 
                                                                         </div>
                                                                     </div>
@@ -535,10 +474,13 @@
                                                                         <h3>X.CL.KDK.001</h3>
                                                                         <div class="row">
                                                                             <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
+                                                                                <h6><em class="icon ni ni-bag mr-2"></em>CL
+                                                                                    - Cloves</h6>
                                                                             </span>
                                                                             <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
+                                                                                <h6><em
+                                                                                        class="icon ni ni-users mr-2"></em>KDK
+                                                                                    - Kadek</h6>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -555,24 +497,34 @@
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-archived mr-1"></em>Total
+                                                                                Karung</div>
                                                                             <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-card-view mr-1"></em>Total
+                                                                                Berat Aktual</div>
                                                                             <div class="amount">300.98 Kg</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-check-circle-cut mr-1"></em>Total
+                                                                                Berat Finish Goods (Y)</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-success">28</span> Karung
                                                                             </div>
-                                                                            <div class="amount">28 Karung</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-na mr-1"></em>Total
+                                                                                Berat Reject (Z)</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-danger">22</span> Karung
                                                                             </div>
-                                                                            <div class="amount">22 Karung</div>
 
                                                                         </div>
                                                                     </div>
@@ -591,10 +543,13 @@
                                                                         <h3>X.CL.KDK.001</h3>
                                                                         <div class="row">
                                                                             <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
+                                                                                <h6><em class="icon ni ni-bag mr-2"></em>CL
+                                                                                    - Cloves</h6>
                                                                             </span>
                                                                             <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
+                                                                                <h6><em
+                                                                                        class="icon ni ni-users mr-2"></em>KDK
+                                                                                    - Kadek</h6>
                                                                             </span>
                                                                         </div>
                                                                     </div>
@@ -611,136 +566,34 @@
                                                                 <div class="analytic-ov">
                                                                     <div class="analytic-data-group analytic-ov-group g-3">
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-archived mr-1"></em>Total
+                                                                                Karung</div>
                                                                             <div class="amount">50 Karung</div>
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-card-view mr-1"></em>Total
+                                                                                Berat Aktual</div>
                                                                             <div class="amount">300.98 Kg</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-check-circle-cut mr-1"></em>Total
+                                                                                Berat Finish Goods (Y)</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-success">28</span> Karung
                                                                             </div>
-                                                                            <div class="amount">28 Karung</div>
 
                                                                         </div>
                                                                         <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
+                                                                            <div class="title"><em
+                                                                                    class="icon ni ni-na mr-1"></em>Total
+                                                                                Berat Reject (Z)</div>
+                                                                            <div class="amount"><span
+                                                                                    class="text-danger">22</span> Karung
                                                                             </div>
-                                                                            <div class="amount">22 Karung</div>
-
-                                                                        </div>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="img-box">
-                                                        <div class="card card-bordered h-100">
-                                                            <div class="card-inner">
-                                                                <div class="card-title-group pb-3 g-2">
-                                                                    <div class="card-title card-title-sm">
-                                                                        <h3>X.CL.KDK.001</h3>
-                                                                        <div class="row">
-                                                                            <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
-                                                                            </span>
-                                                                            <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="card-tools shrink-0 d-none d-sm-block">
-                                                                        <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                            <li class="nav-item"><a href="#"
-                                                                                    class="nav-link">{{ date('d M Y') }} -
-                                                                                    {{ date('d M Y') }}</a>
-                                                                            </li>
-
-                                                                        </ul>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="analytic-ov">
-                                                                    <div class="analytic-data-group analytic-ov-group g-3">
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
-                                                                            <div class="amount">50 Karung</div>
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
-                                                                            <div class="amount">300.98 Kg</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
-                                                                            </div>
-                                                                            <div class="amount">28 Karung</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
-                                                                            </div>
-                                                                            <div class="amount">22 Karung</div>
-
-                                                                        </div>
-                                                                    </div>
-
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="item">
-                                                    <div class="img-box">
-                                                        <div class="card card-bordered h-100">
-                                                            <div class="card-inner">
-                                                                <div class="card-title-group pb-3 g-2">
-                                                                    <div class="card-title card-title-sm">
-                                                                        <h3>X.CL.KDK.001</h3>
-                                                                        <div class="row">
-                                                                            <span class="ml-3">
-                                                                                <h6>CL - Cloves</h6>
-                                                                            </span>
-                                                                            <span class="mx-5">
-                                                                                <h6>KDK - Kadek</h6>
-                                                                            </span>
-                                                                        </div>
-                                                                    </div>
-                                                                    <div class="card-tools shrink-0 d-none d-sm-block">
-                                                                        <ul class="nav nav-switch-s2 nav-tabs bg-white">
-                                                                            <li class="nav-item"><a href="#"
-                                                                                    class="nav-link">{{ date('d M Y') }} -
-                                                                                    {{ date('d M Y') }}</a>
-                                                                            </li>
-
-                                                                        </ul>
-                                                                    </div>
-                                                                </div>
-                                                                <div class="analytic-ov">
-                                                                    <div class="analytic-data-group analytic-ov-group g-3">
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Karung</div>
-                                                                            <div class="amount">50 Karung</div>
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Berat Aktual</div>
-                                                                            <div class="amount">300.98 Kg</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Sudah Ditransfer
-                                                                            </div>
-                                                                            <div class="amount">28 Karung</div>
-
-                                                                        </div>
-                                                                        <div class="analytic-data analytic-ov-data">
-                                                                            <div class="title">Total Belum Ditransfer
-                                                                            </div>
-                                                                            <div class="amount">22 Karung</div>
 
                                                                         </div>
                                                                     </div>
