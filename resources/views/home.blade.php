@@ -396,7 +396,7 @@
                                         <div class="container">
                                             <h4 class="mb-2">Produktivitas</h4>
                                             <div id="owl-demo2" class="owl-carousel owl-theme">
-                                               <div class="item">
+                                                <div class="item">
                                                     <div class="img-box">
                                                         <div class="card card-bordered h-100">
                                                             <div class="card-inner">
@@ -445,7 +445,10 @@
                                                                                     class="icon ni ni-check-circle-cut mr-1"></em>Total
                                                                                 Berat Finish Goods (Y)</div>
                                                                             <div class="amount"><span
-                                                                                    class="text-success">28</span> Karung
+                                                                                    class="text-success">28</span>
+                                                                                Karung<span><button
+                                                                                        class="btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"><em
+                                                                                            class="icon ni ni-search"></em></button></span>
                                                                             </div>
 
                                                                         </div>
@@ -455,6 +458,9 @@
                                                                                 Berat Reject (Z)</div>
                                                                             <div class="amount"><span
                                                                                     class="text-danger">22</span> Karung
+                                                                                <span><button
+                                                                                        class="btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"><em
+                                                                                            class="icon ni ni-search"></em></button></span>
                                                                             </div>
 
                                                                         </div>
@@ -515,6 +521,9 @@
                                                                                 Berat Finish Goods (Y)</div>
                                                                             <div class="amount"><span
                                                                                     class="text-success">28</span> Karung
+                                                                                <span><button
+                                                                                        class="btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"><em
+                                                                                            class="icon ni ni-search"></em></button></span>
                                                                             </div>
 
                                                                         </div>
@@ -523,7 +532,10 @@
                                                                                     class="icon ni ni-na mr-1"></em>Total
                                                                                 Berat Reject (Z)</div>
                                                                             <div class="amount"><span
-                                                                                    class="text-danger">22</span> Karung
+                                                                                    class="text-danger">22</span>
+                                                                                Karung<span><button
+                                                                                        class="btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"><em
+                                                                                            class="icon ni ni-search"></em></button></span>
                                                                             </div>
 
                                                                         </div>
@@ -583,7 +595,10 @@
                                                                                     class="icon ni ni-check-circle-cut mr-1"></em>Total
                                                                                 Berat Finish Goods (Y)</div>
                                                                             <div class="amount"><span
-                                                                                    class="text-success">28</span> Karung
+                                                                                    class="text-success">28</span>
+                                                                                Karung<span><button
+                                                                                        class="btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"><em
+                                                                                            class="icon ni ni-search"></em></button></span>
                                                                             </div>
 
                                                                         </div>
@@ -592,7 +607,10 @@
                                                                                     class="icon ni ni-na mr-1"></em>Total
                                                                                 Berat Reject (Z)</div>
                                                                             <div class="amount"><span
-                                                                                    class="text-danger">22</span> Karung
+                                                                                    class="text-danger">22</span>
+                                                                                Karung<span><button
+                                                                                        class="btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"><em
+                                                                                            class="icon ni ni-search"></em></button></span>
                                                                             </div>
 
                                                                         </div>
@@ -663,6 +681,92 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
+    <div class="modal fade" tabindex="-1" id="view-table">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content"> <a href="#" class="close" data-dismiss="modal" aria-label="Close"> <em
+                        class="icon ni ni-cross"></em> </a>
+                <div class="modal-header">
+                    <h5 class="modal-title">Data Produktivitas Bahan Baku</h5>
+                    </h5>
+                </div>
+                <div class="modal-body">
+                    <div class="card card-preview">
+                        <div class="card-inner">
+                            <ul class="nav nav-tabs">
+                                <li class="nav-item">
+                                    <a class="nav-link active tab-net-toggler" data-toggle="tab"
+                                        href="#tab-finish">Finish Goods</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="tab-finish">
+                                    <button type="button" class=" btn mx-2 btn-success mb-4 text-right float-lg-right">
+                                        <em class="icon ni ni-printer"></em>
+                                        <span>Print Label (Y)</span>
+                                    </button>
+                                    <div class="table-responsive-xl">
+                                        <table class="display table w-100 table-net">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </th>
+                                                    <th>No. Sak</th>
+                                                    <th>Barcode</th>
+                                                    <th>Berat Netto (Kg)</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="table-body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-reject">
+                                    <button type="button" class=" btn mx-2 btn-danger mb-4 text-right float-lg-right">
+                                        <em class="icon ni ni-printer"></em>
+                                        <span>Print Label (Z)</span>
+                                    </button>
+                                    <div class="table-responsive-xl">
+                                        <table class="display table w-100 table-gross">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </th>
+                                                    <th>No. Sak</th>
+                                                    <th>Barcode</th>
+                                                    <th>Berat Netto (Kg)</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="table-body"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- .card-preview -->
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
+
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
