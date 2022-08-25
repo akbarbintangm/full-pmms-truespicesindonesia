@@ -122,8 +122,8 @@ class SortingController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->where('sortings.status_sorting',1)
-                ->select('sortings.berat_bruto_sorting')
-                ->pluck('sortings.berat_bruto_sorting')
+                ->select('sortings.berat_netto_sorting')
+                ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             if ($sumTotalFinishSorting) {
                 return json_encode(['code' => 1, 'count' => $sumTotalFinishSorting]);
@@ -144,8 +144,8 @@ class SortingController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->where('sortings.status_sorting',0)
-                ->select('sortings.berat_bruto_sorting')
-                ->pluck('sortings.berat_bruto_sorting')
+                ->select('sortings.berat_netto_sorting')
+                ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             if ($sumTotalRejectSorting) {
                 return json_encode(['code' => 1, 'count' => $sumTotalRejectSorting]);
@@ -748,11 +748,6 @@ class SortingController extends Controller
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
-    }
-
-    public function create()
-    {
-        //
     }
 
     public function store(Request $request, $id, $idp, $idl, $sid, $zid)

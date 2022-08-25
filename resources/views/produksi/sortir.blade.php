@@ -795,7 +795,7 @@
             $('.finish-searchbarcode').on('input', function() {
                 $('.finish-searchbarcode').focus();
             }).on('keyup', function() {
-                /* $('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
+                $('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
@@ -813,7 +813,7 @@
                     if (!timeout) {
                         timeout = setTimeout(checkValidity, 500);
                     }
-                }); */
+                });
             }).on('click', function() {
                 $(this).val('').select();
                 $('.finish-searchbarcode').focus();
@@ -910,7 +910,7 @@
             $('.reject-searchbarcode').on('input', function() {
                 $('.reject-searchbarcode').focus();
             }).on('keyup', function() {
-                /* $('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
+                $('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
@@ -928,7 +928,7 @@
                     if (!timeout) {
                         timeout = setTimeout(checkValidity, 500);
                     }
-                }); */
+                });
             }).on('click', function() {
                 $(this).val('').select();
                 $('.reject-searchbarcode').focus();

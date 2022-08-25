@@ -94,6 +94,7 @@ class CrackingController extends Controller
             $dataCracking = DB::table('crackings')
                 ->join('users as users1', 'users1.id', 'crackings.created_by')
                 /* New Features */
+                ->join('productions', 'productions.id', 'crackings.id_production')
                 ->join('label_details', 'label_details.no_bagian', 'crackings.no_bagian')
                 ->select(
                     'crackings.id',
@@ -116,7 +117,9 @@ class CrackingController extends Controller
                     'users1.name as created_by'
                 )
                 ->where('crackings.id_production', $id)
+                ->where('productions.id', $id)
                 ->where('crackings.id_label', $sid)
+                ->where('label_details.id_label', $sid);
                 /* ->whereNotIn('crackings.berat_kusam_cracking',[0]) */;
             return Datatables::of($dataCracking)
                 ->addIndexColumn()
