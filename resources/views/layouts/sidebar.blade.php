@@ -184,11 +184,14 @@
                                 <a href="{{ route('share-line') }}" class="nk-menu-link"><span
                                         class="nk-menu-text">Share Line</span></a>
                             </li>
-                            {{-- <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
-                                <a href="{{ route('report-harian-produksi') }}" class="nk-menu-link"><span
-                                        class="nk-menu-text">Laporan Harian
-                                        Produksi</span></a>
-                            </li> --}}
+                            <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
+                                <a href="#" class="nk-menu-link"><span
+                                        class="nk-menu-text">Sortir</span></a>
+                            </li>
+                            <li class="nk-menu-item @yield('produksi-harian-report-menu-item')">
+                                <a href="#" class="nk-menu-link"><span
+                                        class="nk-menu-text">Ultraviolet</span></a>
+                            </li>
                         </ul><!-- .nk-menu-sub -->
                     </li>
                     {{-- <li class="nk-menu-item @yield('produksi-wip-menu-item')">
