@@ -223,6 +223,23 @@ has-sub active current-page
                                                             <p class="card-text">Permintaan : <span class="total-demand">{{ $dataDetailProductions->jumlah_permintaan }}</span> Karung</p>
                                                         </div>
                                                     </div>
+                                                    <div class="mt-3">
+                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-bersih">
+                                                                                @if (empty($countTotalSusutWeight))
+                                                                                0
+                                                                                @else
+                                                                                {{ $countTotalSusutWeight }}
+                                                                                @endif
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>
+                                                                            Total Berat Susut
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                 </div>
                                                 <div class="card-footer border-top text-muted">
                                                     <div class="row">

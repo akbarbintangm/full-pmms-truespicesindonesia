@@ -20,54 +20,61 @@ class CrackingController extends Controller
     public function index(Request $request, $id, $sid)
     {
         $initialsName = Auth::user()->name;
-        $name_array = explode(' ',trim($initialsName));
+        $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array)-1];
+        $lastName = $name_array[count($name_array) - 1];
         $countTotalCracking = DB::table('crackings')
-                                        ->select('crackings.*')
-                                        ->where('crackings.id_production',$id)
-                                        ->where('crackings.id_label',$sid)
-                                        ->count();
+            ->select('crackings.*')
+            ->where('crackings.id_production', $id)
+            ->where('crackings.id_label', $sid)
+            ->count();
         $countTotalGrossWeight = DB::table('pre_crackings')
-                                    ->select('pre_crackings.*')
-                                    ->where('pre_crackings.id_production',$id)
-                                    ->where('pre_crackings.id_label',$sid)
-                                    ->pluck('pre_crackings.berat_kusam')
-                                    ->sum();
+            ->select('pre_crackings.*')
+            ->where('pre_crackings.id_production', $id)
+            ->where('pre_crackings.id_label', $sid)
+            ->pluck('pre_crackings.berat_kusam')
+            ->sum();
         $countTotalNetWeight = DB::table('production_details')
-                                    ->join('labels', 'labels.id', 'production_details.id_label')
-                                    ->select('production_details.*','labels.id')
-                                    ->where('production_details.id_production', $id)
-                                    ->where('production_details.id_label', $sid)
-                                    ->pluck('production_details.berat_bersih')
-                                    ->sum();
+            ->join('labels', 'labels.id', 'production_details.id_label')
+            ->select('production_details.*', 'labels.id')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->pluck('production_details.berat_bersih')
+            ->sum();
+        $countTotalSusutWeight = DB::table('production_details')
+            ->join('labels', 'labels.id', 'production_details.id_label')
+            ->select('production_details.*', 'labels.id')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->pluck('production_details.berat_bersih')
+            ->sum();
         $countTotalSackWeight = DB::table('productions')
-                                ->join('labels', 'labels.id', 'productions.id_label')
-                                ->join('label_details','label_details.id_label','labels.id')
-                                ->select('label_details.*','labels.*','productions.*')
-                                ->where('productions.id',$id)
-                                ->first();
+            ->join('labels', 'labels.id', 'productions.id_label')
+            ->join('label_details', 'label_details.id_label', 'labels.id')
+            ->select('label_details.*', 'labels.*', 'productions.*')
+            ->where('productions.id', $id)
+            ->first();
         $dataCracking = DB::table('productions')
-                                ->join('users as users1','users1.id','productions.created_by')
-                                ->join('labels','labels.id','productions.id_label')
-                                ->join('suppliers','suppliers.id','labels.id_supplier')
-                                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
-                                ->select(
-                                    'productions.*',
-                                    'labels.label',
-                                    'raw_materials.kode_bahan_baku',
-                                    'raw_materials.nama_bahan_baku',
-                                    'suppliers.nama_supplier',
-                                    'suppliers.kode_supplier',
-                                    'users1.name as created_by'
-                                )
-                                ->where('productions.id',$id)
-                                ->where('productions.id_label',$sid)
-                                ->first();
-        if(!$dataCracking) {
-            return redirect()->route('transfer-produksi')->with('danger','Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-        } else if(!$countTotalSackWeight) {
-            return redirect()->route('label-print')->with('danger','Data Detail Incoming belum terisi.');
+            ->join('users as users1', 'users1.id', 'productions.created_by')
+            ->join('labels', 'labels.id', 'productions.id_label')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select(
+                'productions.*',
+                'labels.label',
+                'raw_materials.kode_bahan_baku',
+                'raw_materials.nama_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+                'users1.name as created_by'
+            )
+            ->where('productions.id', $id)
+            ->where('productions.id_label', $sid)
+            ->first();
+        if (!$dataCracking) {
+            return redirect()->route('transfer-produksi')->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
+        } else if (!$countTotalSackWeight) {
+            return redirect()->route('label-print')->with('danger', 'Data Detail Incoming belum terisi.');
         } else {
             return view('produksi/mesin-cracking', compact(
                 'firstName',
@@ -85,7 +92,7 @@ class CrackingController extends Controller
     {
         if ($request->ajax()) {
             $dataCracking = DB::table('crackings')
-                ->join('users as users1','users1.id','crackings.created_by')
+                ->join('users as users1', 'users1.id', 'crackings.created_by')
                 ->select(
                     'crackings.id',
                     'crackings.id_production',
@@ -104,91 +111,91 @@ class CrackingController extends Controller
                     'crackings.created_at',
                     'users1.name as created_by'
                 )
-                ->where('crackings.id_production',$id)
-                ->where('crackings.id_label',$sid)
+                ->where('crackings.id_production', $id)
+                ->where('crackings.id_label', $sid)
                 /* ->whereNotIn('crackings.berat_kusam_cracking',[0]) */;
             return Datatables::of($dataCracking)
-                    ->addIndexColumn()
-                    ->addColumn('no_bagian', function($row){
-                        $dataCracking['id'] = $row->id;
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['id_label'] = $row->id_label;
-                        return view('components.production.cracking.net.no-bagian', $dataCracking);
-                    })
-                    ->addColumn('label_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['label_cracking'] = $row->label_cracking;
-                        $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode;
-                        return view('components.production.cracking.net.label-cracking', $dataCracking);
-                    })
-                    ->addColumn('berat_bruto_tf_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_bruto_tf_cracking'] = $row->berat_bruto_tf_cracking;
-                        return view('components.production.cracking.net.berat-bruto-tf', $dataCracking);
-                    })
-                    ->addColumn('berat_sak_tf_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
-                        return view('components.production.cracking.net.berat-sak-tf', $dataCracking);
-                    })
-                    ->addColumn('berat_bruto_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
-                        return view('components.production.cracking.net.berat-bruto-cracking', $dataCracking);
-                    })
-                    ->addColumn('berat_netto_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
-                        return view('components.production.cracking.net.berat-netto-cracking', $dataCracking);
-                    })
-                    ->addColumn('susut_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['susut_cracking'] = $row->susut_cracking;
-                        return view('components.production.cracking.net.susut-cracking', $dataCracking);
-                    })
-                    ->addColumn('status', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['status'] = $row->status;
-                        return view('components.production.cracking.net.status', $dataCracking);
-                    })
-                    ->addColumn('save', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['status'] = $row->status;
-                        $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
-                        return view('components.production.cracking.net.button-save', $dataCracking);
-                    })
-                    ->addColumn('reset', function($row){
-                        $dataCracking['status'] = $row->status;
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        return view('components.production.cracking.net.button-reset', $dataCracking);
-                    })
-                    /* ->addColumn('keterangan', function($row){
+                ->addIndexColumn()
+                ->addColumn('no_bagian', function ($row) {
+                    $dataCracking['id'] = $row->id;
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['id_label'] = $row->id_label;
+                    return view('components.production.cracking.net.no-bagian', $dataCracking);
+                })
+                ->addColumn('label_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['label_cracking'] = $row->label_cracking;
+                    $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode;
+                    return view('components.production.cracking.net.label-cracking', $dataCracking);
+                })
+                ->addColumn('berat_bruto_tf_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_bruto_tf_cracking'] = $row->berat_bruto_tf_cracking;
+                    return view('components.production.cracking.net.berat-bruto-tf', $dataCracking);
+                })
+                ->addColumn('berat_sak_tf_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
+                    return view('components.production.cracking.net.berat-sak-tf', $dataCracking);
+                })
+                ->addColumn('berat_bruto_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+                    return view('components.production.cracking.net.berat-bruto-cracking', $dataCracking);
+                })
+                ->addColumn('berat_netto_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
+                    return view('components.production.cracking.net.berat-netto-cracking', $dataCracking);
+                })
+                ->addColumn('susut_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['susut_cracking'] = $row->susut_cracking;
+                    return view('components.production.cracking.net.susut-cracking', $dataCracking);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['status'] = $row->status;
+                    return view('components.production.cracking.net.status', $dataCracking);
+                })
+                ->addColumn('save', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['status'] = $row->status;
+                    $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+                    return view('components.production.cracking.net.button-save', $dataCracking);
+                })
+                ->addColumn('reset', function ($row) {
+                    $dataCracking['status'] = $row->status;
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    return view('components.production.cracking.net.button-reset', $dataCracking);
+                })
+                /* ->addColumn('keterangan', function($row){
                         $dataCracking['created_by'] = $row->created_by;
                         $dataCracking['created_at'] = $row->created_at;
                         return view('components.production.cracking.net.date', $dataCracking);
                     }) */
-                    /* ->addColumn('action', function($row){
+                /* ->addColumn('action', function($row){
                         $dataCracking['id'] = $row->id;
                         return view('components.production.cracking.net.button-action', $dataCracking);
                     }) */
-                    ->rawColumns([
-                        'no_bagian',
-                        'label_cracking',
-                        'berat_bruto_tf_cracking',
-                        'berat_sak_tf_cracking',
-                        'berat_bruto_cracking',
-                        'berat_netto_cracking',
-                        'susut_cracking',
-                        'status',
-                        'save',
-                        'reset'
-                        /* ,'keterangan',
+                ->rawColumns([
+                    'no_bagian',
+                    'label_cracking',
+                    'berat_bruto_tf_cracking',
+                    'berat_sak_tf_cracking',
+                    'berat_bruto_cracking',
+                    'berat_netto_cracking',
+                    'susut_cracking',
+                    'status',
+                    'save',
+                    'reset'
+                    /* ,'keterangan',
                         'action' */
-                    ])
-                    ->escapeColumns([])
-                    ->make();
+                ])
+                ->escapeColumns([])
+                ->make();
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -196,7 +203,7 @@ class CrackingController extends Controller
     {
         if ($request->ajax()) {
             $dataCracking = DB::table('crackings')
-                ->join('users as users1','users1.id','crackings.created_by')
+                ->join('users as users1', 'users1.id', 'crackings.created_by')
                 ->select(
                     'crackings.id',
                     'crackings.id_production',
@@ -215,91 +222,91 @@ class CrackingController extends Controller
                     'crackings.created_at',
                     'users1.name as created_by'
                 )
-                ->where('crackings.id_production',$id)
-                ->where('crackings.id_label',$sid)
-                ->whereNotIn('crackings.berat_tidak_kusam_cracking',[0]);
+                ->where('crackings.id_production', $id)
+                ->where('crackings.id_label', $sid)
+                ->whereNotIn('crackings.berat_tidak_kusam_cracking', [0]);
             return Datatables::of($dataCracking)
-                    ->addIndexColumn()
-                    ->addColumn('no_bagian', function($row){
-                        $dataCracking['id'] = $row->id;
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['id_label'] = $row->id_label;
-                        return view('components.production.cracking.gross.no-bagian', $dataCracking);
-                    })
-                    ->addColumn('label_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['label_cracking'] = $row->label_cracking;
-                        $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode;
-                        return view('components.production.cracking.gross.label-cracking', $dataCracking);
-                    })
-                    ->addColumn('berat_bruto_tf_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_bruto_tf_cracking'] = $row->berat_bruto_tf_cracking;
-                        return view('components.production.cracking.gross.berat-bruto-tf', $dataCracking);
-                    })
-                    ->addColumn('berat_sak_tf_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
-                        return view('components.production.cracking.gross.berat-sak-tf', $dataCracking);
-                    })
-                    ->addColumn('berat_bruto_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
-                        return view('components.production.cracking.gross.berat-bruto-cracking', $dataCracking);
-                    })
-                    ->addColumn('berat_netto_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
-                        return view('components.production.cracking.gross.berat-netto-cracking', $dataCracking);
-                    })
-                    ->addColumn('susut_cracking', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['susut_cracking'] = $row->susut_cracking;
-                        return view('components.production.cracking.gross.susut-cracking', $dataCracking);
-                    })
-                    ->addColumn('status', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['status'] = $row->status;
-                        return view('components.production.cracking.gross.status', $dataCracking);
-                    })
-                    ->addColumn('save', function($row){
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        $dataCracking['status'] = $row->status;
-                        $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
-                        return view('components.production.cracking.gross.button-save', $dataCracking);
-                    })
-                    ->addColumn('reset', function($row){
-                        $dataCracking['status'] = $row->status;
-                        $dataCracking['no_bagian'] = $row->no_bagian;
-                        return view('components.production.cracking.gross.button-reset', $dataCracking);
-                    })
-                    /* ->addColumn('keterangan', function($row){
+                ->addIndexColumn()
+                ->addColumn('no_bagian', function ($row) {
+                    $dataCracking['id'] = $row->id;
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['id_label'] = $row->id_label;
+                    return view('components.production.cracking.gross.no-bagian', $dataCracking);
+                })
+                ->addColumn('label_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['label_cracking'] = $row->label_cracking;
+                    $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode;
+                    return view('components.production.cracking.gross.label-cracking', $dataCracking);
+                })
+                ->addColumn('berat_bruto_tf_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_bruto_tf_cracking'] = $row->berat_bruto_tf_cracking;
+                    return view('components.production.cracking.gross.berat-bruto-tf', $dataCracking);
+                })
+                ->addColumn('berat_sak_tf_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
+                    return view('components.production.cracking.gross.berat-sak-tf', $dataCracking);
+                })
+                ->addColumn('berat_bruto_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+                    return view('components.production.cracking.gross.berat-bruto-cracking', $dataCracking);
+                })
+                ->addColumn('berat_netto_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
+                    return view('components.production.cracking.gross.berat-netto-cracking', $dataCracking);
+                })
+                ->addColumn('susut_cracking', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['susut_cracking'] = $row->susut_cracking;
+                    return view('components.production.cracking.gross.susut-cracking', $dataCracking);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['status'] = $row->status;
+                    return view('components.production.cracking.gross.status', $dataCracking);
+                })
+                ->addColumn('save', function ($row) {
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['status'] = $row->status;
+                    $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+                    return view('components.production.cracking.gross.button-save', $dataCracking);
+                })
+                ->addColumn('reset', function ($row) {
+                    $dataCracking['status'] = $row->status;
+                    $dataCracking['no_bagian'] = $row->no_bagian;
+                    return view('components.production.cracking.gross.button-reset', $dataCracking);
+                })
+                /* ->addColumn('keterangan', function($row){
                         $dataCracking['created_by'] = $row->created_by;
                         $dataCracking['created_at'] = $row->created_at;
                         return view('components.production.cracking.gross.date', $dataCracking);
                     }) */
-                    /* ->addColumn('action', function($row){
+                /* ->addColumn('action', function($row){
                         $dataCracking['id'] = $row->id;
                         return view('components.production.cracking.gross.button-action', $dataCracking);
                     }) */
-                    ->rawColumns([
-                        'no_bagian',
-                        'label_cracking',
-                        'berat_bruto_tf_cracking',
-                        'berat_sak_tf_cracking',
-                        'berat_bruto_cracking',
-                        'berat_netto_cracking',
-                        'susut_cracking',
-                        'status',
-                        'save',
-                        'reset'
-                        /* ,'keterangan',
+                ->rawColumns([
+                    'no_bagian',
+                    'label_cracking',
+                    'berat_bruto_tf_cracking',
+                    'berat_sak_tf_cracking',
+                    'berat_bruto_cracking',
+                    'berat_netto_cracking',
+                    'susut_cracking',
+                    'status',
+                    'save',
+                    'reset'
+                    /* ,'keterangan',
                         'action' */
-                    ])
-                    ->escapeColumns([])
-                    ->make();
+                ])
+                ->escapeColumns([])
+                ->make();
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -308,16 +315,16 @@ class CrackingController extends Controller
         if ($request->ajax()) {
             $countTotalCracking = DB::table('crackings')
                 ->select('crackings.*')
-                ->where('crackings.id_production',$id)
-                ->where('crackings.id_label',$sid)
+                ->where('crackings.id_production', $id)
+                ->where('crackings.id_label', $sid)
                 ->count();
             if ($countTotalCracking) {
-                return json_encode(['code'=>1,'count'=>$countTotalCracking]);
+                return json_encode(['code' => 1, 'count' => $countTotalCracking]);
             } else {
-                return json_encode(['code'=>0,'count'=>'0']);
+                return json_encode(['code' => 0, 'count' => '0']);
             }
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -325,18 +332,18 @@ class CrackingController extends Controller
     {
         if ($request->ajax()) {
             $countTotalNetWeight = DB::table('production_details')
-                                    ->select('production_details.*')
-                                    ->where('production_details.id_production', $id)
-                                    ->where('production_details.id_label', $sid)
-                                    ->pluck('production_details.berat_bersih')
-                                    ->sum();
+                ->select('production_details.*')
+                ->where('production_details.id_production', $id)
+                ->where('production_details.id_label', $sid)
+                ->pluck('production_details.berat_bersih')
+                ->sum();
             if ($countTotalNetWeight) {
-                return json_encode(['code'=>1,'net_weights'=>$countTotalNetWeight]);
+                return json_encode(['code' => 1, 'net_weights' => $countTotalNetWeight]);
             } else {
-                return json_encode(['code'=>0,'net_weights'=>'0']);
+                return json_encode(['code' => 0, 'net_weights' => '0']);
             }
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -350,18 +357,18 @@ class CrackingController extends Controller
                                     ->pluck('crackings.berat_kusam_cracking')
                                     ->sum(); */
             $countTotalGrossWeight = DB::table('pre_crackings')
-                                    ->select('pre_crackings.*')
-                                    ->where('pre_crackings.id_production',$id)
-                                    ->where('pre_crackings.id_label',$sid)
-                                    ->pluck('pre_crackings.berat_kusam')
-                                    ->sum();
+                ->select('pre_crackings.*')
+                ->where('pre_crackings.id_production', $id)
+                ->where('pre_crackings.id_label', $sid)
+                ->pluck('pre_crackings.berat_kusam')
+                ->sum();
             if ($countTotalGrossWeight) {
-                return json_encode(['code'=>1,'gross_weights'=>$countTotalGrossWeight]);
+                return json_encode(['code' => 1, 'gross_weights' => $countTotalGrossWeight]);
             } else {
-                return json_encode(['code'=>0,'gross_weights'=>'0']);
+                return json_encode(['code' => 0, 'gross_weights' => '0']);
             }
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -539,51 +546,50 @@ class CrackingController extends Controller
 
     public function save(Request $request, $id, $sid, $tid, $fid)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $crackings_data = DB::table('crackings')
-                                    ->where('id_production',$id)
-                                    ->where('id_label',$sid)
-                                    ->where('no_bagian',$tid)
-                                    ->where('id',$fid)
-                                    ->first();
-            if(!$crackings_data) {
-                return json_encode(['code'=>0,'message'=>'Tambah data Cracking gagal']);
-            }
-            else {
+                ->where('id_production', $id)
+                ->where('id_label', $sid)
+                ->where('no_bagian', $tid)
+                ->where('id', $fid)
+                ->first();
+            if (!$crackings_data) {
+                return json_encode(['code' => 0, 'message' => 'Tambah data Cracking gagal']);
+            } else {
                 $crackings_update = DB::table('crackings')
-                ->where('id_production',$id)
-                ->where('id_label',$sid)
-                ->where('no_bagian',$tid)
-                ->where('id',$fid)
-                ->update(array(
-                    'berat_bruto_tf_cracking'=>$request['berat_bruto_tf'],
-                    'berat_sak_tf_cracking'=>$request['berat_sak_tf'],
-                    'berat_bruto_cracking'=>$request['berat_bruto'],
-                    'berat_netto_cracking'=>$request['berat_netto'],
-                    'susut_cracking'=>$request['berat_susut'],
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
+                    ->where('id_production', $id)
+                    ->where('id_label', $sid)
+                    ->where('no_bagian', $tid)
+                    ->where('id', $fid)
+                    ->update(array(
+                        'berat_bruto_tf_cracking' => $request['berat_bruto_tf'],
+                        'berat_sak_tf_cracking' => $request['berat_sak_tf'],
+                        'berat_bruto_cracking' => $request['berat_bruto'],
+                        'berat_netto_cracking' => $request['berat_netto'],
+                        'susut_cracking' => $request['berat_susut'],
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
                 DB::table('histories')
                     ->insert([
-                        'name_history'=>'Save Cracking',
-                        'content_history'=>'Simpan Cracking Berhasil - '.$sid.' - '.$tid,
-                        'alert_history'=>'success',
-                        'action_history'=>'check',
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
+                        'name_history' => 'Save Cracking',
+                        'content_history' => 'Simpan Cracking Berhasil - ' . $sid . ' - ' . $tid,
+                        'alert_history' => 'success',
+                        'action_history' => 'check',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
                     ]);
                 if ($crackings_update) {
-                    return json_encode(['code'=>1,'message'=>'Simpan Cracking Berhasil: '.$crackings_data->label_cracking]);
+                    return json_encode(['code' => 1, 'message' => 'Simpan Cracking Berhasil: ' . $crackings_data->label_cracking]);
                 } else {
-                    return json_encode(['code'=>0,'message'=>'Simpan gagal']);
+                    return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                 }
             }
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -612,64 +618,64 @@ class CrackingController extends Controller
         $printCracking = DB::table('crackings')
             ->join('labels', 'labels.id', 'crackings.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('crackings.*','raw_materials.nama_bahan_baku')
+            ->select('crackings.*', 'raw_materials.nama_bahan_baku')
             ->where('crackings.id_label', $sid)
             ->where('crackings.no_bagian', $tid)
             ->where('crackings.id', $fid)
             ->get();
         DB::table('histories')
             ->insert([
-                'name_history'=>'Print Cracking',
-                'content_history'=>'Print Cracking - '.$id.$sid.$tid.$fid,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
+                'name_history' => 'Print Cracking',
+                'content_history' => 'Print Cracking - ' . $id . $sid . $tid . $fid,
+                'alert_history' => 'success',
+                'action_history' => 'plus',
+                'status' => 1,
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
             ]);
         return view('produksi/print-cracking', compact(
-                'printCracking'
-            ))/* ->with('success', 'Label berhasil di Print.') */;
+            'printCracking'
+        ))/* ->with('success', 'Label berhasil di Print.') */;
     }
 
     public function print_all(Request $request, $id, $sid, $data)
     {
-        $newData = str_replace('-',',',$data);
-        $arrayData = explode(',',$newData);
+        $newData = str_replace('-', ',', $data);
+        $arrayData = explode(',', $newData);
         $printAllCracking = DB::table('crackings')
             ->join('labels', 'labels.id', 'crackings.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('crackings.*','raw_materials.nama_bahan_baku')
+            ->select('crackings.*', 'raw_materials.nama_bahan_baku')
             ->where('crackings.id_label', $sid)
             ->whereIn('crackings.no_bagian', $arrayData)
             ->get();
         DB::table('histories')
             ->insert([
-                'name_history'=>'Print Cracking',
-                'content_history'=>'Print Cracking - '.$id.$data,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
+                'name_history' => 'Print Cracking',
+                'content_history' => 'Print Cracking - ' . $id . $data,
+                'alert_history' => 'success',
+                'action_history' => 'plus',
+                'status' => 1,
+                'created_by' => Auth::user()->id,
+                'created_at' => Carbon::now(),
+                'updated_by' => Auth::user()->id,
+                'updated_at' => Carbon::now()
             ]);
         return view('label/print-semua-cracking', compact(
-                'printAllCracking'
-            ));
+            'printAllCracking'
+        ));
     }
 
     public function destroy(Request $request, $id, $sid, $tid)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $delete_cracking = DB::table('crackings')
-            ->where('crackings.id_production', $id)
-            ->where('crackings.id_label', $sid)
-            ->where('crackings.no_bagian', $tid)
-            ->delete();
+                ->where('crackings.id_production', $id)
+                ->where('crackings.id_label', $sid)
+                ->where('crackings.no_bagian', $tid)
+                ->delete();
             /* $delete_pre_cracking = DB::table('pre_crackings')
             ->where('pre_crackings.id_production', $id)
             ->where('pre_crackings.id_label', $sid)
@@ -680,95 +686,95 @@ class CrackingController extends Controller
                 'updated_at'=>Carbon::now()
             )); */
             $delete_detail_production = DB::table('production_details')
-            ->where('production_details.id_production', $id)
-            ->where('production_details.id_label', $sid)
-            ->where('production_details.no_bagian', $tid)
-            ->update(array(
-                'status'=>0,
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
+                ->where('production_details.id_production', $id)
+                ->where('production_details.id_label', $sid)
+                ->where('production_details.no_bagian', $tid)
+                ->update(array(
+                    'status' => 0,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
             DB::table('histories')
-            ->insert([
-                'name_history'=>'Delete Cracking',
-                'content_history'=>'Delete Cracking - '.$sid.$tid,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
+                ->insert([
+                    'name_history' => 'Delete Cracking',
+                    'content_history' => 'Delete Cracking - ' . $sid . $tid,
+                    'alert_history' => 'success',
+                    'action_history' => 'plus',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
             DB::table('histories')
-            ->insert([
-                'name_history'=>'Update Pre Cracking',
-                'content_history'=>'Update Pre Cracking - '.$sid,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
+                ->insert([
+                    'name_history' => 'Update Pre Cracking',
+                    'content_history' => 'Update Pre Cracking - ' . $sid,
+                    'alert_history' => 'success',
+                    'action_history' => 'plus',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
             if ($delete_cracking) {
-                return json_encode(['code'=>1,'message'=>'Hapus Cracking berhasil. <br> Cracking. : '.$tid]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : ' . $tid]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Cracking gagal dihapus, mohon coba sekali lagi.']);
+                return json_encode(['code' => 0, 'message' => 'Cracking gagal dihapus, mohon coba sekali lagi.']);
             }
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function destroy_all(Request $request, $id, $sid)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $delete_all_pre_cracking = DB::table('crackings')
-            ->where('crackings.id_production', $id)
-            ->where('crackings.id_label', $sid)
-            ->delete();
+                ->where('crackings.id_production', $id)
+                ->where('crackings.id_label', $sid)
+                ->delete();
             $delete_pre_cracking = DB::table('pre_crackings')
-            ->where('pre_crackings.id_production', $id)
-            ->where('pre_crackings.id_label', $sid)
-            ->where('pre_crackings.no_bagian', $tid)
-            ->update(array(
-                'status'=>0,
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
+                ->where('pre_crackings.id_production', $id)
+                ->where('pre_crackings.id_label', $sid)
+                ->where('pre_crackings.no_bagian', $tid)
+                ->update(array(
+                    'status' => 0,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
             DB::table('histories')
-            ->insert([
-                'name_history'=>'Delete Cracking',
-                'content_history'=>'Delete Cracking - '.$sid,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
+                ->insert([
+                    'name_history' => 'Delete Cracking',
+                    'content_history' => 'Delete Cracking - ' . $sid,
+                    'alert_history' => 'success',
+                    'action_history' => 'plus',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
             DB::table('histories')
-            ->insert([
-                'name_history'=>'Update Pre Cracking',
-                'content_history'=>'Update Pre Cracking - '.$sid,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
+                ->insert([
+                    'name_history' => 'Update Pre Cracking',
+                    'content_history' => 'Update Pre Cracking - ' . $sid,
+                    'alert_history' => 'success',
+                    'action_history' => 'plus',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
             if ($delete_all_pre_cracking) {
-                return json_encode(['code'=>1,'message'=>'Hapus Cracking berhasil. <br> Cracking. : '.$tid]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : ' . $tid]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Cracking gagal dihapus, mohon coba sekali lagi.']);
+                return json_encode(['code' => 0, 'message' => 'Cracking gagal dihapus, mohon coba sekali lagi.']);
             }
         } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 }

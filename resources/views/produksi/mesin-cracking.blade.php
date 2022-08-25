@@ -205,24 +205,24 @@
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-sm-6">
+                                                                <div class="col-sm-12">
                                                                     <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-bersih">
-                                                                                @if (empty($countTotalNetWeight))
+                                                                                @if (empty($countTotalSusutWeight))
                                                                                 0
                                                                                 @else
-                                                                                {{ $countTotalNetWeight }}
+                                                                                {{ $countTotalSusutWeight }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-arrow-down-left"></em>
-                                                                            Total Berat Bersih
+                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>
+                                                                            Total Berat Susut
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-6">
+                                                                {{-- <div class="col-sm-6">
                                                                     <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-kusam">
@@ -236,7 +236,7 @@
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-arrow-up-left"></em>Total Berat Kusam</div>
                                                                     </div>
-                                                                </div>
+                                                                </div> --}}
                                                             </div>
                                                         </div><!-- .col -->
                                                     </div>
