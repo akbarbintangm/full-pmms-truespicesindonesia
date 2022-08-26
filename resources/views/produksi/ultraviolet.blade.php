@@ -106,21 +106,27 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{-- {{ route('sortir') }} --}}">
+                                            {{-- <a href="#"> --}}
+                                            <a style="cursor: pointer;" onclick="history.back()">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
+                                            {{-- </a> --}}
                                             UV
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -131,31 +137,36 @@
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -166,15 +177,18 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <!-- With Footer Header -->
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataUltraviolet->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">{{ $dataUltraviolet->kode_bahan_baku }} -
+                                                                <h5 class="card-title">
+                                                                    {{ $dataUltraviolet->kode_bahan_baku }} -
                                                                     {{ $dataUltraviolet->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
                                                                     - {{ $dataUltraviolet->nama_supplier }}
                                                                 </p>
                                                             </div>
@@ -194,7 +208,8 @@
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-xl-6">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">
                                                                                 @if (empty($sumTotalFinishUltraviolet))
@@ -206,13 +221,15 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-6">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">
                                                                                 @if (empty($sumTotalRejectUltraviolet))
@@ -223,7 +240,8 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
@@ -237,7 +255,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataUltraviolet->created_at)) }}
                                                                 </p>
                                                             </div>
@@ -251,21 +270,25 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                <button type="button"
+                                                    class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
                                                     <em class="icon ni ni-masonry"></em>
                                                     <span>WIP Produksi</span>
                                                 </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab"
+                                                            href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab"
+                                                            href="#tab-reject">Reject</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        <button type="button" class="print-all-finish btn mx-2 btn-success mb-4 text-right float-lg-right">
+                                                        <button type="button"
+                                                            class="print-all-finish btn mx-2 btn-success mb-4 text-right float-lg-right">
                                                             <em class="icon ni ni-printer"></em>
                                                             <span>Print Label (Y)</span>
                                                         </button>
@@ -274,9 +297,13 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                                                <label class="custom-control-label" for="finish-check-all"></label>
+                                                                            <div
+                                                                                class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input type="checkbox"
+                                                                                    class="custom-control-input finish-check-all form-control"
+                                                                                    id="finish-check-all">
+                                                                                <label class="custom-control-label"
+                                                                                    for="finish-check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No. Sak</th>
@@ -297,7 +324,8 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-                                                        <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4 text-right float-lg-right">
+                                                        <button type="button"
+                                                            class="print-all-reject btn mx-2 btn-danger mb-4 text-right float-lg-right">
                                                             <em class="icon ni ni-printer"></em>
                                                             <span>Print Label (Z)</span>
                                                         </button>
@@ -306,9 +334,13 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
-                                                                                <label class="custom-control-label" for="reject-check-all"></label>
+                                                                            <div
+                                                                                class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input type="checkbox"
+                                                                                    class="custom-control-input reject-check-all form-control"
+                                                                                    id="reject-check-all">
+                                                                                <label class="custom-control-label"
+                                                                                    for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No. Sak</th>
@@ -643,7 +675,8 @@
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_print_all =
+                    "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
@@ -666,7 +699,8 @@
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_print_all =
+                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
@@ -692,9 +726,11 @@
                     idxmax = idxmax < value ? value : idxmax;
                 });
                 /* Finish */
-                var finish_berat_netto_sorting = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
+                var finish_berat_netto_sorting = parseFloat($('#finish-berat-netto-sorting-' + idx)
+                .val()) || 0;
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-ultraviolet-' + idx).val()) || 0;
-                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx).val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx)
+                .val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
                 total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
                 $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
@@ -704,7 +740,8 @@
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
-                    $('#finish-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e.preventDefault();
+                    $('#finish-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e
+                .preventDefault();
                     var lastInput;
                     let checkValidity = () => {
                         if ($('#finish-berat-bruto-ultraviolet-' + idx).val().length < 1) {
@@ -728,12 +765,15 @@
                     } else {
                         $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } */
-                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 /* Reject */
-                var reject_berat_netto_sorting = parseFloat($('#reject-berat-netto-sorting-' + idx).val()) || 0;
+                var reject_berat_netto_sorting = parseFloat($('#reject-berat-netto-sorting-' + idx)
+                .val()) || 0;
                 var reject_berat_bruto = parseFloat($('#reject-berat-bruto-ultraviolet-' + idx).val()) || 0;
-                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-ultraviolet-' + idx).val()) || 0;
+                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-ultraviolet-' + idx)
+                .val()) || 0;
                 var reject_berat_netto = parseFloat($('#reject-berat-netto-ultraviolet-' + idx).val()) || 0;
                 total_netto_reject = reject_berat_bruto - reject_berat_timbangan;
                 $('#reject-berat-netto-ultraviolet-' + idx).val(total_netto_reject);
@@ -743,7 +783,8 @@
                     $('#reject-berat-netto-ultraviolet-' + idx).val(total_netto_reject);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
-                    $('#reject-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e.preventDefault();
+                    $('#reject-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e
+                .preventDefault();
                     var lastInput;
                     let checkValidity = () => {
                         if ($('#reject-berat-bruto-ultraviolet-' + idx).val().length < 1) {
@@ -767,7 +808,8 @@
                     } else {
                         $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } */
-                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
             $(document).on('click', '.printed', function() {
@@ -775,9 +817,11 @@
                 var zid = $(this).closest('tr').find('#zid').val();
                 var berat_netto_sorting = $(this).closest('tr').find('.berat-netto-sorting').val();
                 var berat_bruto_ultraviolet = $(this).closest('tr').find('.berat-bruto-ultraviolet').val();
-                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
+                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet')
+                    .val();
                 var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
-                var url_save = '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid', ':zid']) }}';
+                var url_save =
+                    '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid', ':zid']) }}';
                 url_save = url_save.replace(':sid', sid);
                 url_save = url_save.replace(':zid', zid);
                 $.ajax({
@@ -840,15 +884,18 @@
                 $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                    $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 } else {
-                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
             });
             $(document).on('click', '.reset-selected-row', function() {
                 var sid = $(this).closest('tr').find('#loop-delete').val();
                 var zid = $(this).closest('tr').find('#zid').val();
-                var url_delete = '{{ route('hapus-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid', ':zid']) }}';
+                var url_delete =
+                    '{{ route('hapus-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid', ':zid']) }}';
                 url_delete = url_delete.replace(':sid', sid);
                 url_delete = url_delete.replace(':zid', zid);
                 $.ajax({

@@ -106,7 +106,8 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('transfer-produksi') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a style="cursor: pointer;" onclick="history.back()">
+                                                <em class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Transfer Produksi
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
@@ -254,7 +255,7 @@
                                                     Klik disini, untuk memulai scan label!
                                                 </p>
                                                 <div class="row form-group">
-                                                    <div class="col-10">
+                                                    <div class="col-8">
                                                         <div class=" form-control-wrap">
                                                             <div class="input-group">
                                                                 <input type="text" name="searchbarcode" id="searchbarcode"
@@ -269,16 +270,16 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-2">
+                                                    <div class="col-4">
                                                         @if (empty($countTotalDetailProduction))
-                                                            <button type="button" class="save-all-row btn btn-xl btn-block btn-primary" disabled="disabled">
+                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary" disabled="disabled">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                                <span>Simpan</span>
+                                                                <span>Next Cracking</span>
                                                             </button>
                                                         @else
-                                                            <button type="button" class="save-all-row btn btn-xl btn-block btn-primary">
+                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                                <span>Simpan</span>
+                                                                <span>Next Cracking</span>
                                                             </button>
                                                         @endif
                                                     </div>
