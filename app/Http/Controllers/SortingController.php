@@ -184,6 +184,8 @@ class SortingController extends Controller
             $dataFinishSorting = DB::table('sortings')
                 ->join('users as users1', 'users1.id', 'sortings.created_by')
                 ->join('label_details','label_details.no_bagian', 'sortings.no_bagian')
+                ->join('productions', 'productions.id', 'sortings.id_production')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                 ->select(
                     'sortings.id',
                     'sortings.id_share_line',
@@ -203,7 +205,10 @@ class SortingController extends Controller
                 ->where('sortings.status_sorting',1)
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
-                ->where('sortings.id_label', $idl);
+                ->where('sortings.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id);
             return Datatables::of($dataFinishSorting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
@@ -281,6 +286,8 @@ class SortingController extends Controller
             $dataRejectSorting = DB::table('sortings')
                 ->join('users as users1', 'users1.id', 'sortings.created_by')
                 ->join('label_details','label_details.no_bagian', 'sortings.no_bagian')
+                ->join('productions', 'productions.id', 'sortings.id_production')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                 ->select(
                     'sortings.id',
                     'sortings.id_share_line',
@@ -300,7 +307,10 @@ class SortingController extends Controller
                 ->where('sortings.status_sorting',0)
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
-                ->where('sortings.id_label', $idl);
+                ->where('sortings.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id);
             return Datatables::of($dataRejectSorting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
@@ -378,6 +388,8 @@ class SortingController extends Controller
             $dataShrinkSorting = DB::table('sortings')
                 ->join('users as users1', 'users1.id', 'sortings.created_by')
                 ->join('label_details','label_details.no_bagian', 'sortings.no_bagian')
+                ->join('productions', 'productions.id', 'sortings.id_production')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                 ->select(
                     'sortings.id',
                     'sortings.id_share_line',
@@ -397,6 +409,9 @@ class SortingController extends Controller
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id)
                 ->groupBy('sortings.no_bagian');
             return Datatables::of($dataShrinkSorting)
                 ->addIndexColumn()

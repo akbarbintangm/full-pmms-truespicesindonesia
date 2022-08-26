@@ -521,7 +521,7 @@
                     },
                     {
                         data: 'leader',
-                        name: 'user_leader',
+                        name: 'users_leader.name',
                         orderable: true,
                         searchable: true
                     },
@@ -533,7 +533,7 @@
                     },
                     {
                         data: 'supervisor',
-                        name: 'user_supervisor',
+                        name: 'users_supervisor.name',
                         orderable: true,
                         searchable: true
                     },

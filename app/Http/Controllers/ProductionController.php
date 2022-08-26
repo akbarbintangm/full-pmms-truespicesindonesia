@@ -242,7 +242,7 @@ class ProductionController extends Controller
             'lastName'
         ));
     }
-    
+
     public function report_production()
     {
         $initialsName = Auth::user()->name;

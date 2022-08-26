@@ -40,7 +40,7 @@ class ProductionDetailController extends Controller
             ->select('production_details.*', 'labels.id')
             ->where('production_details.id_production', $id)
             ->where('production_details.id_label', $sid)
-            ->pluck('production_details.berat_bersih')
+            ->pluck('production_details.susut')
             ->sum();
         $dataDetailProductions = DB::table('productions')
             ->join('users as users1', 'users1.id', 'productions.created_by')
@@ -67,12 +67,33 @@ class ProductionDetailController extends Controller
                 'lastName',
                 'countTotalDetailProduction',
                 'countTotalSackWeight',
+                'countTotalSusutWeight',
                 'dataDetailProductions'
             ));
         }
     }
 
     public function get_count(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $countTotalSusutWeight = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->select('production_details.*', 'labels.id')
+                ->where('production_details.id_production', $id)
+                ->where('production_details.id_label', $sid)
+                ->pluck('production_details.susut')
+                ->sum();
+            if ($countTotalSusutWeight) {
+                return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_total_susut(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
             $countTotalDetailProduction = DB::table('production_details')

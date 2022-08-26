@@ -113,30 +113,24 @@
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat Form</span>
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                                Form</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="modal" data-target="#print"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print" data-toggle="dropdown"><em
+                                                                    class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
 
                                                         </div>
@@ -149,36 +143,31 @@
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -197,8 +186,7 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-transfer-produksi">{{ $countTotalProductions }}</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrder"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrder"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -255,59 +243,59 @@
                 <div class="modal-body">
                     {{-- <form id="formAdd" action="{{ route('tambah-transfer-produksi') }}" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
                         @csrf --}}
-                        <div class="row">
-                            <div class="col">
-                                <div class="form-group">
-                                    <label class="form-label">Tgl. Permintaan</label>
-                                    <div class="form-control-wrap">
-                                        <div class="form-icon form-icon-left">
-                                            <em class="icon ni ni-calendar"></em>
-                                        </div>
-                                        <input name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker"
-                                            data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                    <div class="row">
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Permintaan</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-icon form-icon-left">
+                                        <em class="icon ni ni-calendar"></em>
                                     </div>
+                                    <input name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker" data-date-format="dd-mm-yyyy"
+                                        value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
-
                             </div>
-                            <div class="col">
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Label</label>
-                                    <div class="form-control-wrap">
-                                        <select name="label" id="label" class="form-control form-control-lg" data-search="on">
-                                            <option value="default_option" disabled selected>- Cari Label -</option>
-                                            @if (empty($listLabels1))
-                                                {{-- Empty State --}}
-                                            @else
-                                                @foreach ($listLabels1 as $listLabels1)
-                                                    <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
-                                                @endforeach
-                                            @endif
-                                        </select>
-                                    </div>
+
+                        </div>
+                        <div class="col">
+                            <div class="form-group">
+                                <label class="form-label" for="email-address">Label</label>
+                                <div class="form-control-wrap">
+                                    <select name="label" id="label" class="form-control form-control-lg" data-search="on">
+                                        <option value="default_option" disabled selected>- Cari Label -</option>
+                                        @if (empty($listLabels1))
+                                            {{-- Empty State --}}
+                                        @else
+                                            @foreach ($listLabels1 as $listLabels1)
+                                                <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
+                                            @endforeach
+                                        @endif
+                                    </select>
                                 </div>
+                            </div>
 
-                            </div>
                         </div>
-                        <div class="form-group mt-2">
-                            <label class="form-label" for="email-address">Shift</label>
-                            <div class="form-control-wrap">
-                                <select name="shift" id="shift" class="form-select form-control form-control-lg" data-search="on">
-                                    <option value="default_option" disabled selected>- Pilih Shift -</option>
-                                    <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
-                                    <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
-                                </select>
-                            </div>
+                    </div>
+                    <div class="form-group mt-2">
+                        <label class="form-label" for="email-address">Shift</label>
+                        <div class="form-control-wrap">
+                            <select name="shift" id="shift" class="form-select form-control form-control-lg" data-search="on">
+                                <option value="default_option" disabled selected>- Pilih Shift -</option>
+                                <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
+                                <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
+                            </select>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Jumlah Permintaan Karung</label>
-                            <div class="form-control-wrap">
-                                <input name="jumlah_permintaan" id="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
-                            </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Jumlah Permintaan Karung</label>
+                        <div class="form-control-wrap">
+                            <input name="jumlah_permintaan" id="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
                         </div>
-                        <div class="form-group text-right">
-                            <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                            <button type="submit" class="button-save-transfer btn btn-lg btn-primary">Kirim</button>
-                        </div>
+                    </div>
+                    <div class="form-group text-right">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button type="submit" class="button-save-transfer btn btn-lg btn-primary">Kirim</button>
+                    </div>
                     {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
@@ -356,8 +344,7 @@
                             <div class="form-group">
                                 <label class="form-label">Jumlah Permintaan Karung</label>
                                 <div class="form-control-wrap">
-                                    <input disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="text" class="jumlah_permintaan_disabled form-control"
-                                        placeholder="Cth: 21">
+                                    <input disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="text" class="jumlah_permintaan_disabled form-control" placeholder="Cth: 21">
                                 </div>
                             </div>
                         </div>
@@ -366,53 +353,51 @@
                             <div class="dropdown-divier"></div>
                             {{-- <form id="formEdit" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
                                 @csrf --}}
-                                <div class="form-group">
-                                    <label class="form-label">Tgl. Permintaan</label>
-                                    <div class="form-control-wrap">
-                                        <div class="form-icon form-icon-left">
-                                            <em class="icon ni ni-calendar"></em>
-                                        </div>
-                                        <input name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker"
-                                            id="datepicker3" data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly
-                                            onclick="this.val({{ date('Y-m-d') }})">
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Permintaan</label>
+                                <div class="form-control-wrap">
+                                    <div class="form-icon form-icon-left">
+                                        <em class="icon ni ni-calendar"></em>
                                     </div>
+                                    <input name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker" id="datepicker3" data-date-format="dd-mm-yyyy"
+                                        value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
-                                <div class="form-group">
-                                    <label class="form-label" for="email-address">Label</label>
-                                    <div class="form-control-wrap">
-                                        <select id="label_update" name="label" class="form-control" data-search="on">
-                                            <option value="default_option" disabled selected>- Cari Label -</option>
-                                            @if (empty($listLabels2))
-                                                {{-- Empty State --}}
-                                            @else
-                                                @foreach ($listLabels2 as $listLabels2)
-                                                    <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
-                                                @endforeach
-                                            @endif
-                                        </select>
-                                    </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email-address">Label</label>
+                                <div class="form-control-wrap">
+                                    <select id="label_update" name="label" class="form-control" data-search="on">
+                                        <option value="default_option" disabled selected>- Cari Label -</option>
+                                        @if (empty($listLabels2))
+                                            {{-- Empty State --}}
+                                        @else
+                                            @foreach ($listLabels2 as $listLabels2)
+                                                <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
+                                            @endforeach
+                                        @endif
+                                    </select>
                                 </div>
-                                <div class="form-group mt-2">
-                                    <label class="form-label" for="email-address">Shift</label>
-                                    <div class="form-control-wrap">
-                                        <select id="shift_update" name="shift" class="form-control" data-search="on">
-                                            <option value="default_option" disabled selected>- Pilih Shift -</option>
-                                            <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
-                                            <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
-                                        </select>
-                                    </div>
+                            </div>
+                            <div class="form-group mt-2">
+                                <label class="form-label" for="email-address">Shift</label>
+                                <div class="form-control-wrap">
+                                    <select id="shift_update" name="shift" class="form-control" data-search="on">
+                                        <option value="default_option" disabled selected>- Pilih Shift -</option>
+                                        <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
+                                        <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
+                                    </select>
                                 </div>
-                                <div class="form-group">
-                                    <label class="form-label">Jumlah Permintaan Karung</label>
-                                    <div class="form-control-wrap">
-                                        <input id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control"
-                                            placeholder="Cth: 21">
-                                    </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jumlah Permintaan Karung</label>
+                                <div class="form-control-wrap">
+                                    <input id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
                                 </div>
-                                <div class="form-group text-right">
-                                    <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                                    <button type="submit" class="button-update-transfer btn btn-lg btn-primary">Update</button>
-                                </div>
+                            </div>
+                            <div class="form-group text-right">
+                                <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                                <button type="submit" class="button-update-transfer btn btn-lg btn-primary">Update</button>
+                            </div>
                             </form>
                         </div>
                     </div>
@@ -438,8 +423,7 @@
                         <div class="form-group">
                             <label class="form-label">Tanggal Kedatangan</label>
                             <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group"> <input type="text"
-                                        class="form-control" />
+                                <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
                                     <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
                                 </div>
                             </div>
@@ -461,14 +445,12 @@
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -488,7 +470,11 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
         function reloadCountTransferProduction(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('count-transfer-produksi') }}',
@@ -500,7 +486,7 @@
                 beforeSend: function() {
                     $('.count-total-transfer-produksi').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.count-total-transfer-produksi').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
@@ -511,8 +497,12 @@
             });
             return data;
         }
-        $(document).ready(function () {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $('#label').SumoSelect({
                 search: true,
@@ -530,13 +520,43 @@
                 serverSide: true,
                 ajax: "{{ route('all-transfer-produksi') }}",
                 columns: [
-                // {data: 'id', name: 'productions.id', orderable:true, searchable:false},
-                {data: 'tanggal_permintaan', name: 'productions.tanggal_permintaan', orderable:true, searchable:true},
-                {data: 'label', name: 'labels', orderable:true, searchable:true},
-                {data: 'shift', name: 'productions.shift', orderable:true, searchable:true},
-                {data: 'jumlah_permintaan', name: 'productions.jumlah_permintaan', orderable:true, searchable:true},
-                {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
-                {data: 'action', name: 'action', orderable:false, searchable:false}
+                    // {data: 'id', name: 'productions.id', orderable:true, searchable:false},
+                    {
+                        data: 'tanggal_permintaan',
+                        name: 'productions.tanggal_permintaan',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label',
+                        name: 'labels.label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'shift',
+                        name: 'productions.shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'jumlah_permintaan',
+                        name: 'productions.jumlah_permintaan',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'created_by',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
                 ]
             });
             /* $(".form-select").select2(); */
@@ -553,19 +573,17 @@
                 var jumlah_permintaan = $(this).data('jumlah-permintaan');
                 $('.tanggal_permintaan_disabled').val(tanggal_permintaan);
                 $('.label_disabled').val(label);
-                if(shift = 1) {
+                if (shift = 1) {
                     $('.shift_disabled').val('Shift 1 (08.00 - 16.00 WIB)');
-                }
-                else if(shift = 2) {
+                } else if (shift = 2) {
                     $('.shift_disabled').val('Shift 2 (15.00 - 20.00 WIB)');
-                }
-                else {
+                } else {
                     $('.shift_disabled').val(shift);
                 }
                 $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
                 var url = '{{ route('update-transfer-produksi', ':id') }}';
                 url = url.replace(':id', id);
-                $('.button-update-transfer').on('click', function () {
+                $('.button-update-transfer').on('click', function() {
                     var tanggal_permintaan = $('.tanggal_permintaan_update').val();
                     var label = $('#label_update').val();
                     var shift = $('#shift_update').val();
@@ -583,8 +601,8 @@
                         async: false,
                         dataType: 'json',
                         beforeSend: function() {},
-                        success:function(data) {
-                            if(data.code == 0) {
+                        success: function(data) {
+                            if (data.code == 0) {
                                 $('.table').DataTable().ajax.reload(null, false);
                                 reloadCountTransferProduction();
                                 Swal.fire({
@@ -647,8 +665,8 @@
                             async: false,
                             dataType: 'json',
                             beforeSend: function() {},
-                            success:function(data) {
-                                if(data.code == 0) {
+                            success: function(data) {
+                                if (data.code == 0) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountTransferProduction();
                                     Swal.fire({
@@ -694,7 +712,7 @@
                     }
                 });
             });
-            $('.button-save-transfer').on('click', function () {
+            $('.button-save-transfer').on('click', function() {
                 var tanggal_permintaan = $('.tanggal_permintaan').val();
                 var label = $('#label').val();
                 var shift = $('#shift').val();
@@ -712,8 +730,8 @@
                     async: false,
                     dataType: 'json',
                     beforeSend: function() {},
-                    success:function(data) {
-                        if(data.code == 0) {
+                    success: function(data) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountTransferProduction();
                             Swal.fire({

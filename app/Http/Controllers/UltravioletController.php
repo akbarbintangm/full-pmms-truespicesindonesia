@@ -163,6 +163,8 @@ class UltravioletController extends Controller
             $dataFinishUltraviolet = DB::table('ultraviolets')
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select(
                     'ultraviolets.id',
                     'ultraviolets.id_share_line',
@@ -183,7 +185,9 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl);
+                ->where('ultraviolets.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('share_lines.id', $id);
             return Datatables::of($dataFinishUltraviolet)
                 ->addIndexColumn()
                 ->addColumn('check', function ($row) {
@@ -272,6 +276,8 @@ class UltravioletController extends Controller
             $dataRejectUltraviolet = DB::table('ultraviolets')
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select(
                     'ultraviolets.id',
                     'ultraviolets.id_share_line',
@@ -292,7 +298,9 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl);
+                ->where('ultraviolets.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('share_lines.id', $id);
             return Datatables::of($dataRejectUltraviolet)
                 ->addIndexColumn()
                 ->addColumn('check', function ($row) {
