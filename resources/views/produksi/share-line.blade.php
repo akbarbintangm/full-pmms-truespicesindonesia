@@ -247,7 +247,7 @@
                                         class="icon ni ni-undo"></i></button>
                             </div>
                         </div> --}}
-                        <div class="card card-bordered mt-2 weight-1 card-weight">
+                        {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
                             <div class="card-inner stretch flex-column">
                                 <div class="card-title-group">
                                     <div class="card-title card-title-sm">
@@ -266,14 +266,14 @@
                                             <div class="title">Total Berat Bersih</div>
                                             <div class="amount"><b class="total-net">0</b> Kg</div>
                                         </div>
-                                        {{-- <div class="device-status-data"> <em data-color="#baaeff" class="icon ni ni-tile-thumb-fill"></em>
+                                        <div class="device-status-data"> <em data-color="#baaeff" class="icon ni ni-tile-thumb-fill"></em>
                                             <div class="title">Total Berat Kusam</div>
                                             <div class="amount"><b class="total-gross">0</b> Kg</div>
-                                        </div> --}}
-                                    </div><!-- .device-status-group -->
-                                </div><!-- .device-status -->
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                        </div><!-- .card -->
+                        </div> --}}
                     </div>
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Line</label>
