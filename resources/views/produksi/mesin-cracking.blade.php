@@ -110,6 +110,7 @@
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a> --}}
                                             <a href="{{ route('detail-transfer-produksi', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}">
+                                                {{-- <a style="cursor: pointer;" onclick="history.back()"> --}}
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Cracking
