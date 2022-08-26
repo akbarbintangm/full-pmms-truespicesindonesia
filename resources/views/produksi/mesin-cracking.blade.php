@@ -199,7 +199,7 @@
                                                                 <div class="col-sm-12">
                                                                     <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-bersih">
+                                                                            <b class="total-susut">
                                                                                 @if (empty($countTotalSusutWeight))
                                                                                     0
                                                                                 @else
@@ -371,8 +371,8 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         /* window.onload = function() {
-                        document.getElementById("searchbarcode").focus();
-                    } */
+                                            document.getElementById("searchbarcode").focus();
+                                        } */
         function reloadCountCracking(data) {
             $.ajaxSetup({
                 headers: {
@@ -392,6 +392,35 @@
                 },
                 success: function(data) {
                     $('.total-sack').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumShrinkCracking(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('susut-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-susut').html();
+                },
+                success: function(data) {
+                    $('.total-susut').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -559,6 +588,7 @@
                 $('.table-net').DataTable().ajax.reload(null, false);
                 $('.table-gross').DataTable().ajax.reload(null, false);
                 reloadCountCracking();
+                reloadSumShrinkCracking();
                 reloadNetWeightCracking();
                 reloadGrossWeightCracking();
             });
@@ -566,6 +596,7 @@
             $('.table-net').DataTable().ajax.reload(null, false);
             $('.table-gross').DataTable().ajax.reload(null, false);
                 reloadCountCracking();
+                reloadSumShrinkCracking();
                 reloadNetWeightCracking();
                 reloadGrossWeightCracking();
             }); */
@@ -697,6 +728,7 @@
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
+                            reloadSumShrinkCracking();
                             reloadNetWeightCracking();
                             reloadGrossWeightCracking();
                             Swal.fire({
@@ -713,6 +745,7 @@
                             // centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
+                            reloadSumShrinkCracking();
                             reloadNetWeightCracking();
                             reloadGrossWeightCracking();
                             reloadDotsNotifications();
@@ -761,6 +794,7 @@
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
+                            reloadSumShrinkCracking();
                             reloadNetWeightCracking();
                             reloadGrossWeightCracking();
                             Swal.fire({
@@ -776,6 +810,7 @@
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountCracking();
+                            reloadSumShrinkCracking();
                             reloadNetWeightCracking();
                             reloadGrossWeightCracking();
                             reloadDotsNotifications();

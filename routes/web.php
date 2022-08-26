@@ -213,6 +213,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all-net', 'get_all_net')->name('all-net-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all-gross', 'get_all_gross')->name('all-gross-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/count', 'get_count')->name('count-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/susut', 'get_susut')->name('susut-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/net_weight', 'get_net_weight')->name('net-weight-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/search', 'search')->name('cari-mesin-cracking');

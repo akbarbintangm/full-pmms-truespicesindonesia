@@ -46,7 +46,7 @@ class CrackingController extends Controller
             ->select('production_details.*', 'labels.id')
             ->where('production_details.id_production', $id)
             ->where('production_details.id_label', $sid)
-            ->pluck('production_details.berat_bersih')
+            ->pluck('production_details.susut')
             ->sum();
         $countTotalSackWeight = DB::table('productions')
             ->join('labels', 'labels.id', 'productions.id_label')
@@ -329,6 +329,26 @@ class CrackingController extends Controller
                 ->count();
             if ($countTotalCracking) {
                 return json_encode(['code' => 1, 'count' => $countTotalCracking]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_susut(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $countTotalSusutWeight = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->select('production_details.*', 'labels.id')
+                ->where('production_details.id_production', $id)
+                ->where('production_details.id_label', $sid)
+                ->pluck('production_details.susut')
+                ->sum();
+            if ($countTotalSusutWeight) {
+                return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
