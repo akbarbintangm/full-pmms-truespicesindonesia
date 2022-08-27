@@ -124,8 +124,8 @@
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" data-toggle="modal" data-target="#add-karung" class="dropdown-toggle btn btn-primary " data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-plus-c"></em><span><span class="d-none d-md-inline">Tambah Karung</span></a>
+                                                            <button data-toggle="modal" data-target="#add-karung" class="add-karung dropdown-toggle btn btn-primary " data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-plus-c"></em><span><span class="d-none d-md-inline">Tambah Karung</span></button>
                                                         </div>
                                                     </li>
                                                     <li>
@@ -235,7 +235,7 @@
                                                                     <em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date(
                                                                             'l, d
-                                                                                                                                                                                                                                                                                                                                                                F Y H:i:s',
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                F Y H:i:s',
                                                                             strtotime($dataDetailProductions->created_at),
                                                                         ) }}
                                                                 </p>
@@ -323,45 +323,38 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
     <div class="modal fade" tabindex="-1" id="add-karung">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah Karung</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="row">
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">No. Karung (Terakhir)</label>
-                                    <input type="number" class="form-control" id="pay-amount" placeholder="0003" disabled>
-                                </div>
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="form-group">
+                                <label class="form-label">No. Karung (Terakhir)</label>
+                                <input type="number" class="form-control get-demand" id="get-demand" placeholder="0" disabled>
                             </div>
-                            <div class="col-xl-6">
-                                <div class="form-group">
-                                    <label class="form-label">Jumlah Karung</label>
-                                    {{-- <input type="number" class="form-control" id="pay-amount" placeholder="Cth: 10"> --}}
-                                    <div class="form-group"> <label class="form-label">Number Spinner Basic</label>
-                                        <div class="form-control-wrap number-spinner-wrap">
-                                            <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus" data-number="minus"><em class="icon ni ni-minus"></em>
-                                            </button>
-                                            <input type="number" class="form-control number-spinner" value="0">
-                                            <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus" data-number="plus"><em class="icon ni ni-plus"></em>
-                                            </button>
-                                        </div>
+                        </div>
+                        <div class="col-xl-6">
+                            <div class="form-group">
+                                <div class="form-group"> <label class="form-label">Jumlah Karung</label>
+                                    <div class="form-control-wrap number-spinner-wrap">
+                                        <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus" data-number="minus"><em class="icon ni ni-minus"></em></button>
+                                        <input type="number" class="form-control number-spinner add-demand" value="0">
+                                        <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus" data-number="plus"><em class="icon ni ni-plus"></em></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
-                        </div>
-                    </form>
+                    </div>
+                    <div class="form-group text-right mt-3">
+                        <button type="submit" class="button-add-demand btn btn-lg btn-primary">Simpan</button>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -369,15 +362,14 @@
             </div>
         </div>
     </div>
-
     <div class="modal fade" tabindex="-1" id="print-detail">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Report Detail Transfer Produksi</h5>
-                    <a href="#" class="close" data-dismiss="modal" aria-label="Close">
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
-                    </a>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <form class="form-validate is-alter">
@@ -424,7 +416,6 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
             $.ajax({
                 url: '{{ route('count-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
                 method: 'GET',
@@ -437,9 +428,9 @@
                 },
                 success: function(data) {
                     $('.total-sack').html(data.count);
-                    if ((data_permintaan > data.count)) {
+                    if ((data.demand > data.count)) {
                         $('.searchbarcode').removeAttr('disabled', 'disabled');
-                    } else if (data_permintaan = data.count) {
+                    } else if (data.demand = data.count) {
                         $('.searchbarcode').attr('disabled', 'disabled');
                     }
                 },
@@ -459,7 +450,6 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
             $.ajax({
                 url: '{{ route('susut-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
                 method: 'GET',
@@ -472,6 +462,37 @@
                 },
                 success: function(data) {
                     $('.total-susut').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadTotalDemand(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('demand-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-demand').html();
+                    $('.get-demand').val();
+                },
+                success: function(data) {
+                    $('.total-demand').html(data.count);
+                    $('.get-demand').val(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -632,10 +653,12 @@
             $('.button-searchbarcode').on('click', function(e) {
                 e.preventDefault;
                 var barcode = $('.searchbarcode').val();
+                console.log(barcode);
                 var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
                 $.ajax({
                     url: url_search_barcode,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         'searchbarcode': barcode
@@ -646,8 +669,9 @@
                     success: function(data) {
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             $('.searchbarcode').select().val('').focus();
                             Swal.fire({
                                 position: 'top-end',
@@ -661,8 +685,9 @@
                             //clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             $('.save-all-row').removeAttr('disabled', 'disabled');
                             $('.searchbarcode').select().val('').focus();
                             reloadDotsNotifications();
@@ -678,8 +703,9 @@
                             //clearconsole();
                         } else if (data.code == 2) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             $('.searchbarcode').select().val('').focus();
                             Swal.fire({
                                 position: 'top-end',
@@ -698,13 +724,15 @@
                         //clearconsole();
                     }
                 });
-                return false;
             });
             $('.searchbarcode').on('input', function() {
                 $('.searchbarcode').focus();
+            }).on('click', function() {
+                $(this).val('').select();
+                $('.searchbarcode').focus();
             }).on('keyup', function() {
                 $('.searchbarcode')[0].onpaste = e => e.preventDefault();
-                let inputStart, inputStop;
+                /* let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
                     if ($('.searchbarcode').val().length < 7) {
@@ -721,16 +749,38 @@
                     if (!timeout) {
                         timeout = setTimeout(checkValidity, 500);
                     }
-                });
-            }).on('click', function() {
-                $(this).val('').select();
-                $('.searchbarcode').focus();
-            }).on('keypress', function(e) {
+                }); */
+            })/* .on('keydown', function(e) {
                 e.preventDefault;
-                var delay = 500;
+                var barcode = '';
+                var interval;
+                if (interval)
+                    clearInterval(interval);
+                if (e.code == 'Enter') {
+                    if (barcode) {
+                        handleBarcode(barcode);
+                    }
+                    barcode = '';
+                    return;
+                }
+                if (e.key != 'Shift') {
+                    barcode += e.key;
+                }
+                interval = setInterval(() => barcode = '', 20);
+            }) */.on('keypress', function(e) {
+                e.preventDefault;
+                /* if ($('.searchbarcode').val().length >= 5) {
+                    setTimeout(() => {
+                        $('.button-searchbarcode').click();
+                    }, 250);
+                } */
                 if (e.keyCode == "13" || e.key == "13") {
                     $('.button-searchbarcode').click();
-                } else {}
+                }
+            }).on('change', function() {
+                setTimeout(() => {
+                    $('.button-searchbarcode').click();
+                }, 250);
             });
             $(document).on('click', '.printed', function() {
                 var id = $(this).closest('tr').find('#loop-delete').val();
@@ -758,8 +808,9 @@
                     success: function(data) {
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             $('.searchbarcode').select().val('').focus();
                             Swal.fire({
                                 position: 'top-end',
@@ -779,8 +830,9 @@
                                 $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
                             }
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -823,8 +875,9 @@
                     success: function(data) {
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             $('.searchbarcode').select().val('').focus();
                             Swal.fire({
                                 position: 'top-end',
@@ -838,10 +891,70 @@
                             //clearconsole();
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountDetailTransferProduction();
                             reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
                             $('.searchbarcode').select().val('').focus();
                             reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.add-karung', function() {
+                reloadTotalDemand();
+            });
+            $(document).on('click', '.button-add-demand', function() {
+                var url_update_demand = '{{ route('update-demand-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
+                var get_demand = $('.get-demand').val();
+                var add_demand = $('.add-demand').val();
+                reloadTotalDemand();
+                $.ajax({
+                    url: url_update_demand,
+                    type: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        total_demand: add_demand
+                    },
+                    dataType: 'json',
+                    async: true,
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadSumTotalSusut();
+                            reloadTotalDemand();
+                            reloadCountDetailTransferProduction();
+                            reloadDotsNotifications();
+                            $('.add-demand').val(0);
+                            $('.button-close-modal').trigger('click');
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',

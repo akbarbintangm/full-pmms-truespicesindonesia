@@ -188,9 +188,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/susut', 'get_susut')->name('susut-detail-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/cari-data-label', 'search')->name('cari-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/save/{tid}', 'create')->name('save-detail-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/demand/view', 'view_demand')->name('demand-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/demand/update', 'update_demand')->name('update-demand-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/save', 'save_all')->name('save-transfer-produksi');
         Route::get('/transfer-produksi/{id}/detail/{sid}/delete/{tid}', 'destroy')->name('hapus-detail-transfer-produksi');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/hapus-detail', 'destroy_all')->name('hapus-semua-transfer-produksi');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/delete/all', 'destroy_all')->name('hapus-semua-transfer-produksi');
     });
     /* Pre Cracking */
     /* Route::controller(PreCrackingController::class)->group(function () {

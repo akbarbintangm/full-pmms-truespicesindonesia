@@ -31,22 +31,20 @@ class SortingController extends Controller
                                         ->where('sortings.id_label',$idl)
                                         ->count();
         $sumTotalFinishSorting = DB::table('sortings')
-                                    ->select('sortings.*')
                                     ->where('sortings.id_share_line',$id)
                                     ->where('sortings.id_production',$idp)
                                     ->where('sortings.id_label',$idl)
                                     ->where('sortings.status_sorting',1)
-                                    ->select('sortings.berat_bruto_sorting')
-                                    ->pluck('sortings.berat_bruto_sorting')
+                                    ->select('sortings.berat_netto_sorting')
+                                    ->pluck('sortings.berat_netto_sorting')
                                     ->sum();
         $sumTotalRejectSorting = DB::table('sortings')
-                                    ->select('sortings.*')
                                     ->where('sortings.id_share_line',$id)
                                     ->where('sortings.id_production',$idp)
                                     ->where('sortings.id_label',$idl)
                                     ->where('sortings.status_sorting',0)
-                                    ->select('sortings.berat_bruto_sorting')
-                                    ->pluck('sortings.berat_bruto_sorting')
+                                    ->select('sortings.berat_netto_sorting')
+                                    ->pluck('sortings.berat_netto_sorting')
                                     ->sum();
         $sumTotalShrinkSorting = DB::table('sortings')
                                     ->select('sortings.*')
@@ -117,7 +115,6 @@ class SortingController extends Controller
     {
         if ($request->ajax()) {
             $sumTotalFinishSorting = DB::table('sortings')
-                ->select('sortings.*')
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
@@ -139,7 +136,6 @@ class SortingController extends Controller
     {
         if ($request->ajax()) {
             $sumTotalRejectSorting = DB::table('sortings')
-                ->select('sortings.*')
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)

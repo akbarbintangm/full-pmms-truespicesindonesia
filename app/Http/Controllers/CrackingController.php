@@ -41,12 +41,12 @@ class CrackingController extends Controller
             ->where('production_details.id_label', $sid)
             ->pluck('production_details.berat_bersih')
             ->sum();
-        $countTotalSusutWeight = DB::table('production_details')
-            ->join('labels', 'labels.id', 'production_details.id_label')
-            ->select('production_details.*', 'labels.id')
-            ->where('production_details.id_production', $id)
-            ->where('production_details.id_label', $sid)
-            ->pluck('production_details.susut')
+        $countTotalSusutWeight = DB::table('crackings')
+            ->join('labels', 'labels.id', 'crackings.id_label')
+            ->select('crackings.*', 'labels.id')
+            ->where('crackings.id_production', $id)
+            ->where('crackings.id_label', $sid)
+            ->pluck('crackings.susut_cracking')
             ->sum();
         $countTotalSackWeight = DB::table('productions')
             ->join('labels', 'labels.id', 'productions.id_label')
@@ -81,6 +81,7 @@ class CrackingController extends Controller
                 'lastName',
                 'countTotalCracking',
                 'countTotalSackWeight',
+                'countTotalSusutWeight',
                 'dataCracking',
                 'countTotalGrossWeight',
                 'countTotalNetWeight',

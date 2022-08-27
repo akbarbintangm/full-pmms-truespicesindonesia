@@ -25,25 +25,10 @@ class ShareLineController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalProduction = DB::table('share_lines')->where('status',1)->count();
-        $listLeaders = DB::table('users')
-            ->select('users.*')
-            ->where('users.status',1)
-            ->get();
-        $listUsers = DB::table('users')
-            ->select('users.*')
-            ->where('users.status',1)
-            ->get();
-        $listSupervisors = DB::table('users')
-            ->select('users.*')
-            ->where('users.status',1)
-            ->get();
         return view('produksi/share-line', compact(
             'firstName',
             'lastName',
-            'countTotalProduction',
-            'listLeaders',
-            'listUsers',
-            'listSupervisors'
+            'countTotalProduction'
         ));
     }
 
@@ -64,7 +49,7 @@ class ShareLineController extends Controller
                                     'labels.label',
                                     'share_lines.line',
                                     'users_leader.name as user_leader',
-                                    'users_line.name as user_line',
+                                    'share_lines.id_user_line as user_line',
                                     'users_supervisor.name as user_supervisor',
                                     'share_lines.shift',
                                     'share_lines.status',
@@ -111,7 +96,13 @@ class ShareLineController extends Controller
                     })
                     ->addColumn('action', function($row){
                         $dataShareLine['id'] = $row->id;
+                        $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['label'] = $row->label;
+                        $dataShareLine['shift'] = $row->shift;
+                        $dataShareLine['line'] = $row->line;
+                        $dataShareLine['user_line'] = $row->user_line;
+                        $dataShareLine['user_leader'] = $row->user_leader;
+                        $dataShareLine['user_supervisor'] = $row->user_supervisor;
                         return view('components.production.share-line.button-action', $dataShareLine);
                     })
                     ->rawColumns(['label','line','leader','shift','supervisor','keterangan','sorting','action'])
@@ -169,8 +160,98 @@ class ShareLineController extends Controller
         }
     }
 
-    public function get_net_gross_share_line(Request $request)
+    public function get_leader_share_line(Request $request)
     {
+        if($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('users')
+                        ->select('users.*')
+                        ->where('users.status',1)
+                        ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('users')
+                        ->select('users.*')
+                        ->where('users.status',1)
+                        ->where('users.name', 'LIKE', "%$term%")
+                        ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_user_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('users')
+                        ->select('users.*')
+                        ->where('users.status',1)
+                        ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('users')
+                        ->select('users.*')
+                        ->where('users.status',1)
+                        ->where('users.name', 'LIKE', "%$term%")
+                        ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_supervisor_share_line(Request $request)
+    {
+        if($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('users')
+                        ->select('users.*')
+                        ->where('users.status',1)
+                        ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('users')
+                        ->select('users.*')
+                        ->where('users.status',1)
+                        ->where('users.name', 'LIKE', "%$term%")
+                        ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_net_gross_share_line(Request $request)
+    {   /* UNUSED */
         if($request->ajax()) {
             /* $newData = str_replace('-',',',$request['id']);
             $idData = explode(',',$newData); */
@@ -204,71 +285,6 @@ class ShareLineController extends Controller
         }
     }
 
-    public function get_leader_share_line(Request $request)
-    {
-        if($request->ajax()) {
-            $listLeaders = DB::table('users')
-            ->select('users.*')
-            ->where('users.status',1)
-            ->get();
-            $leaderLists = '';
-            $leaderLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listLeaders as $key=>$listLeaders) {
-                $leaderLists .= '<option value="'.$listLeaders->id.'">'.$listLeaders->name.'</option>';
-            }
-            $data = array(
-                'leader_lists'=>$leaderLists,
-                'code'=>1
-            );
-            return json_encode($data);
-        } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
-    }
-
-    public function get_user_share_line(Request $request)
-    {
-        if($request->ajax()) {
-            $listUsers = DB::table('users')
-            ->select('users.*')
-            ->where('users.status',1)
-            ->get();
-            $userLists = '';
-            $userLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listUsers as $key=>$listUsers) {
-                $userLists .= '<option value="'.$listUsers->id.'">'.$listUsers->name.'</option>';
-            }
-            $data = array(
-                'user_lists'=>$userLists,
-                'code'=>1
-            );
-            return json_encode($data);
-        } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
-    }
-
-    public function get_supervisor_share_line(Request $request)
-    {
-        if($request->ajax()) {
-            $listSupervisor = DB::table('users')
-            ->select('users.*')
-            ->where('users.status',1)
-            ->get();
-            $supervisorLists = '';
-            $supervisorLists .= '<option value="default_option" disabled="disabled" selected="selected">- Pilih Label -</option>';
-            foreach($listSupervisor as $key=>$listSupervisor) {
-                $supervisorLists .= '<option value="'.$listSupervisor->id.'">'.$listSupervisor->name.'</option>';
-            }
-            $data = array(
-                'supervisor_lists'=>$supervisorLists,
-                'code'=>1
-            );
-            return json_encode($data);
-        } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
-    }
     public function create()
     {
         //
@@ -277,7 +293,7 @@ class ShareLineController extends Controller
     public function store(Request $request)
     {
         if($request->ajax()) {
-            $newData = str_replace('-',',',$request['id']);
+            $newData = str_replace('-',',',$request['id_label']);
             $idData = explode(',',$newData);
             $list_user = $request['id_user_line'];
             $list_user = implode(',', $list_user);
@@ -328,9 +344,46 @@ class ShareLineController extends Controller
         //
     }
 
-    public function update(Request $request)
+    public function update(Request $request, $id)
     {
-        //
+        //if($request->ajax()) {
+            $newData = str_replace('-',',',$request['id_label']);
+            $idData = explode(',',$newData);
+            $list_user = $request['id_user_line'];
+            $list_user = implode(',', $list_user);
+            $update_share_line = DB::table('share_lines')
+            ->where('share_lines.id',$id)
+            ->update(array(
+                'id_production'=>$idData[0],
+                'id_label'=>$idData[1],
+                'line'=>$request['line'],
+                'id_leader'=>$request['id_leader'],
+                'id_user_line'=>$list_user,
+                'id_supervisor'=>$request['id_supervisor'],
+                'shift'=>$request['shift'],
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ));
+            DB::table('histories')
+            ->insert([
+                'name_history'=>'Update Share Line',
+                'content_history'=>'Update Share Line',
+                'alert_history'=>'success',
+                'action_history'=>'check',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+            if($update_share_line) {
+                return json_encode(['code'=>1,'message'=>'Simpan Share Line Berhasil.']);
+            } else {
+                return json_encode(['code'=>0,'message'=>'Simpan gagal.']);
+            }
+        /* } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        } */
     }
 
     public function destroy(Request $request, $id)

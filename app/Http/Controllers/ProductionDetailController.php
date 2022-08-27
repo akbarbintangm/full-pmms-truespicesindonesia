@@ -25,9 +25,13 @@ class ProductionDetailController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
         $countTotalDetailProduction = DB::table('production_details')
+            ->join('labels', 'labels.id', 'production_details.id_label')
+            ->join('productions', 'productions.id', 'production_details.id_production')
             ->select('production_details.*')
             ->where('production_details.id_production', $id)
             ->where('production_details.id_label', $sid)
+            ->where('productions.id', $id)
+            ->where('labels.id', $sid)
             ->count();
         $countTotalSackWeight = DB::table('productions')
             ->join('labels', 'labels.id', 'productions.id_label')
@@ -37,9 +41,12 @@ class ProductionDetailController extends Controller
             ->first();
         $countTotalSusutWeight = DB::table('production_details')
             ->join('labels', 'labels.id', 'production_details.id_label')
+            ->join('productions', 'productions.id', 'production_details.id_production')
             ->select('production_details.*', 'labels.id')
             ->where('production_details.id_production', $id)
             ->where('production_details.id_label', $sid)
+            ->where('productions.id', $id)
+            ->where('labels.id', $sid)
             ->pluck('production_details.susut')
             ->sum();
         $dataDetailProductions = DB::table('productions')
@@ -76,15 +83,40 @@ class ProductionDetailController extends Controller
     public function get_count(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
-            $countTotalSusutWeight = DB::table('production_details')
+            $viewDemand = DB::table('productions')
+                ->where('id', $id)
+                ->where('id_label', $sid)
+                ->pluck('jumlah_permintaan')
+                ->first();
+            $countTotalDetailProduction = DB::table('production_details')
                 ->join('labels', 'labels.id', 'production_details.id_label')
-                ->select('production_details.*', 'labels.id')
+                ->join('productions', 'productions.id', 'production_details.id_production')
+                ->select('production_details.*')
                 ->where('production_details.id_production', $id)
                 ->where('production_details.id_label', $sid)
-                ->pluck('production_details.susut')
-                ->sum();
-            if ($countTotalSusutWeight) {
-                return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
+                ->where('productions.id', $id)
+                ->where('labels.id', $sid)
+                ->count();
+            if ($countTotalDetailProduction && $viewDemand) {
+                return json_encode(['code' => 1, 'count' => $countTotalDetailProduction, 'demand' => $viewDemand]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0', 'demand' => 0]);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function view_demand(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $viewDemand = DB::table('productions')
+                ->where('id', $id)
+                ->where('id_label', $sid)
+                ->pluck('jumlah_permintaan')
+                ->first();
+            if ($viewDemand) {
+                return json_encode(['code' => 1, 'count' => $viewDemand]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -93,16 +125,21 @@ class ProductionDetailController extends Controller
         }
     }
 
-    public function get_total_susut(Request $request, $id, $sid)
+    public function get_susut(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
-            $countTotalDetailProduction = DB::table('production_details')
-                ->select('production_details.*')
+            $countTotalSusutWeight = DB::table('production_details')
+                ->join('labels', 'labels.id', 'production_details.id_label')
+                ->join('productions', 'productions.id', 'production_details.id_production')
+                ->select('production_details.*', 'labels.id')
                 ->where('production_details.id_production', $id)
                 ->where('production_details.id_label', $sid)
-                ->count();
-            if ($countTotalDetailProduction) {
-                return json_encode(['code' => 1, 'count' => $countTotalDetailProduction]);
+                ->where('productions.id', $id)
+                ->where('labels.id', $sid)
+                ->pluck('production_details.susut')
+                ->sum();
+            if ($countTotalSusutWeight) {
+                return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -133,9 +170,9 @@ class ProductionDetailController extends Controller
                     'production_details.created_at',
                     'users1.name as created_by'
                 )
-                ->where('productions.id', $id)
                 ->where('production_details.id_production', $id)
                 ->where('production_details.id_label', $sid)
+                ->where('productions.id', $id)
                 ->where('label_details.id_label', $sid);
             return Datatables::of($dataDetailTransferProductions)
                 ->addIndexColumn()
@@ -213,7 +250,7 @@ class ProductionDetailController extends Controller
 
     public function search(Request $request, $id, $sid)
     {
-        if ($request->ajax()) {
+        //if ($request->ajax()) {
             $get_id_label = DB::table('productions')
                 ->join('labels', 'labels.id', 'productions.id_label')
                 ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -328,9 +365,9 @@ class ProductionDetailController extends Controller
             } else if (!$check_data) {
                 return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih!']);
             }
-        } else {
+        /* } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        }
+        } */
     }
 
     public function create(Request $request, $id, $sid, $tid)
@@ -437,6 +474,33 @@ class ProductionDetailController extends Controller
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                 }
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function update_demand(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $viewDemand = DB::table('productions')
+                ->where('id', $id)
+                ->where('id_label', $sid)
+                ->pluck('jumlah_permintaan')
+                ->first();
+            $totalDemand = $viewDemand + $request['total_demand'];
+            $production_details_demand = DB::table('productions')
+                ->where('id', $id)
+                ->where('id_label', $sid)
+                ->update(array(
+                    'jumlah_permintaan' => $totalDemand,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            if ($production_details_demand) {
+                return json_encode(['code' => 1, 'message' => 'Tambah Permintaan Berhasil']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Tambah Permintaan gagal']);
             }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');

@@ -31,25 +31,22 @@ class UltravioletController extends Controller
                                         ->where('ultraviolets.id_label',$idl)
                                         ->count();
         $sumTotalFinishUltraviolet = DB::table('ultraviolets')
-                                    ->select('ultraviolets.*')
                                     ->where('ultraviolets.id_share_line',$id)
                                     ->where('ultraviolets.id_production',$idp)
                                     ->where('ultraviolets.id_label',$idl)
                                     ->where('ultraviolets.status_sorting',1)
-                                    ->select('ultraviolets.berat_bruto_ultraviolet')
-                                    ->pluck('ultraviolets.berat_bruto_ultraviolet')
+                                    ->select('ultraviolets.berat_netto_ultraviolet')
+                                    ->pluck('ultraviolets.berat_netto_ultraviolet')
                                     ->sum();
         $sumTotalRejectUltraviolet = DB::table('ultraviolets')
-                                    ->select('ultraviolets.*')
                                     ->where('ultraviolets.id_share_line',$id)
                                     ->where('ultraviolets.id_production',$idp)
                                     ->where('ultraviolets.id_label',$idl)
                                     ->where('ultraviolets.status_sorting',0)
-                                    ->select('ultraviolets.berat_bruto_ultraviolet')
-                                    ->pluck('ultraviolets.berat_bruto_ultraviolet')
+                                    ->select('ultraviolets.berat_netto_ultraviolet')
+                                    ->pluck('ultraviolets.berat_netto_ultraviolet')
                                     ->sum();
         $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
-                                    ->select('ultraviolets.*')
                                     ->where('ultraviolets.id_share_line',$id)
                                     ->where('ultraviolets.id_production',$idp)
                                     ->where('ultraviolets.id_label',$idl)
@@ -117,7 +114,6 @@ class UltravioletController extends Controller
     {
         if ($request->ajax()) {
             $sumTotalFinishSorting = DB::table('ultraviolets')
-                ->select('ultraviolets.*')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)

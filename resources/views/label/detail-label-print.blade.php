@@ -105,31 +105,25 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('label-print') }}"><em
-                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('label-print') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Incoming Bahan Baku
                                         </h3>
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="modal" data-target="#print-detail"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print-detail" data-toggle="dropdown"><em
+                                                                    class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -146,8 +140,7 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <!-- With Footer Header -->
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataLabel->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -155,8 +148,7 @@
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                                                 <h5 class="card-title">{{ $dataLabel->kode_bahan_baku }} -
                                                                     {{ $dataLabel->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }}
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->kode_supplier }}
                                                                     - {{ $dataLabel->nama_supplier }}
                                                                 </p>
                                                             </div>
@@ -172,174 +164,170 @@
                                                                 </h5>
                                                             </div>
                                                         </div>
-                                                            <div class="my-3">
-                                                                <div class="row g-4">
-                                                                    <div class="col-sm-6">
-                                                                        <div
-                                                                            class="nk-order-ovwg-data buy border-lighter rounded-lg">
-                                                                            <div class="amount text-dark">
-                                                                                <b
-                                                                                    class="total-estimation">{{ $dataLabel->berat_estimasi }}</b>
-                                                                                <small
-                                                                                    class="currenct currency-usd">Kg</small>
-                                                                            </div>
-                                                                            <div class="title"><em
-                                                                                    class="icon ni ni-arrow-down-left"></em>
-                                                                                Total Berat Estimasi</div>
+                                                        <div class="my-3">
+                                                            <div class="row g-4">
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-estimation">{{ $dataLabel->berat_estimasi }}</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-sm-6">
-                                                                        <div
-                                                                            class="nk-order-ovwg-data sell border-lighter rounded-lg">
-                                                                            <div class="amount text-dark">
-                                                                                <b class="total-actual">
-                                                                                    @if (empty($countTotalWeightEstimation))
-                                                                                        0
-                                                                                    @else
-                                                                                        {{ $countTotalWeightEstimation }}
-                                                                                    @endif
-                                                                                </b>
-                                                                                <small
-                                                                                    class="currenct currency-usd">Kg</small>
-                                                                            </div>
-                                                                            <div class="title"><em
-                                                                                    class="icon ni ni-arrow-up-left"></em>
-                                                                                Total Berat Aktual</div>
-                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-arrow-down-left"></em>
+                                                                            Total Berat Estimasi</div>
                                                                     </div>
                                                                 </div>
-                                                            </div><!-- .col -->
-                                                        </div>
-                                                    </div>
-                                                    <div class="card-footer border-top text-muted">
-                                                        <div class="row">
-                                                            <div class="col-xl-4">
-                                                                <div class="row">
-                                                                    <div class="col-xl-12">
-                                                                        <div class="form-control-wrap">
-                                                                            <label for=""><span class="iconify mr-1"
-                                                                                    data-icon="healthicons:weight-outline"></span>Berat
-                                                                                Sak (Kg)</label>
-                                                                            <div class="input-group form-control-select">
-                                                                                @if (empty($countTotalSackWeight->berat_sak))
-                                                                                    <select class="form-control sak-select is-invalid" style="cursor: pointer;">
-                                                                                        <option value="default_option" disabled="disabled" selected="selected">- Berat Sak(Kg) -</option>
-                                                                                    </select>
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-actual text-danger">
+                                                                                @if (empty($countTotalWeightEstimation))
+                                                                                    0
                                                                                 @else
-                                                                                    <select class="form-control sak-select is-valid" style="cursor: pointer;" disabled="disabled">
-                                                                                        <option value="{{ $countTotalSackWeight->berat_sak }}" selected="selected">{{ $countTotalSackWeight->berat_sak }} Kg</option>
-                                                                                    </select>
+                                                                                    {{ $countTotalWeightEstimation }}
                                                                                 @endif
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-arrow-up-left"></em>
+                                                                            Total Berat Aktual</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div><!-- .col -->
+                                                    </div>
+                                                </div>
+                                                <div class="card-footer border-top text-muted">
+                                                    <div class="row">
+                                                        <div class="col-xl-4">
+                                                            <div class="row">
+                                                                <div class="col-xl-12">
+                                                                    <div class="form-control-wrap">
+                                                                        <label for=""><span class="iconify mr-1" data-icon="healthicons:weight-outline"></span>Berat
+                                                                            Sak (Kg)</label>
+                                                                        <div class="input-group form-control-select">
+                                                                            @if (empty($countTotalSackWeight->berat_sak))
+                                                                                <select class="form-control sak-select is-invalid" style="cursor: pointer;">
+                                                                                    <option value="default_option" disabled="disabled" selected="selected">- Berat Sak(Kg) -</option>
+                                                                                </select>
                                                                                 <div class="input-group-append">
                                                                                     <button class="btn btn-outline-secondary dropdown-toggle px-4" type="button" data-toggle="dropdown"
                                                                                         aria-haspopup="true" aria-expanded="false">Action</button>
                                                                                     <div class="dropdown-menu">
-                                                                                        <a class="dropdown-item" data-toggle="modal" data-target="#add-berat-sak" href="#"><em
+                                                                                        <button class="dropdown-item add-sack" data-toggle="modal" data-target="#add-berat-sak"><em
                                                                                                 class="icon ni ni-plus-round-fill mr-2"></em>Tambah
-                                                                                            Berat Sak</a>
-                                                                                        <button class="reset-all-row dropdown-item" href="#"><em class="icon ni ni-undo mr-2"
-                                                                                                disabled="disabled"></em>Reset</button>
+                                                                                            Berat Sak</button>
+                                                                                        <button class="reset-all-row dropdown-item"><em class="icon ni ni-undo mr-2" disabled="disabled"></em>Reset</button>
                                                                                     </div>
                                                                                 </div>
-                                                                            </div>
+                                                                            @else
+                                                                                <select class="form-control sak-select is-valid" style="cursor: pointer;" disabled="disabled">
+                                                                                    <option value="{{ $countTotalSackWeight->berat_sak }}" selected="selected">{{ $countTotalSackWeight->berat_sak }} Kg
+                                                                                    </option>
+                                                                                </select>
+                                                                                <div class="input-group-append">
+                                                                                    <button class="btn btn-outline-secondary dropdown-toggle px-4" type="button" data-toggle="dropdown"
+                                                                                        aria-haspopup="true" aria-expanded="false">Action</button>
+                                                                                    <div class="dropdown-menu">
+                                                                                        <button class="dropdown-item add-sack" data-toggle="modal" data-target="#add-berat-sak" disabled="disabled"><em
+                                                                                                class="icon ni ni-plus-round-fill mr-2"></em>Tambah
+                                                                                            Berat Sak</button>
+                                                                                        <button class="reset-all-row dropdown-item"><em class="icon ni ni-undo mr-2"></em>Reset</button>
+                                                                                    </div>
+                                                                                </div>
+                                                                            @endif
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="col-xl-8">
-                                                                <p class="card-text text-right my-3">
-                                                                    <em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }}
-                                                                    <br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }}
-                                                                    WIB
-                                                                </p>
-                                                            </div>
+                                                        </div>
+                                                        <div class="col-xl-8">
+                                                            <p class="card-text text-right my-3">
+                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataLabel->created_by }}
+                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataLabel->created_at)) }}
+                                                                WIB
+                                                            </p>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
-                                    <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
-                                        <div class="card card-preview">
-                                            <div class="card-inner">
-                                                {{-- <form
+                                            </div>
+                                        </div>{{-- .nk-ecwg --}}
+                                    </div>{{-- .card --}}
+                                </div>{{-- .col --}}
+                                <div class="col-xxl-12">
+                                    {{-- <div class="nk-block nk-block-lg"> --}}
+                                    <div class="card card-preview">
+                                        <div class="card-inner">
+                                            {{-- <form
                                                     action="{{ route('save-detail-label-print', ['id' => $dataLabel->id]) }}"
                                                     method="POST" enctype="multipart/form-data">
                                                     @csrf --}}
-                                                <div class="row">
-                                                    <div class="col">
-                                                        <div class="alert alert-pro alert-danger mb-3" role="alert">
-                                                            <div class="alert-text">
-                                                                <h6>Attention</h6>
-                                                                <small class="text-secondary"><em
-                                                                        class="icon ni ni-bullet-fill mr-1"></em> Hapus
-                                                                    setiap label harus dimulai dari bawah.</small><br>
-                                                                <small class="text-secondary"><em
-                                                                        class="icon ni ni-bullet-fill mr-1"></em> Gunakan
-                                                                    tombol reset di <strong>Berat Sak</strong> untuk
-                                                                    menghapus semua label.</small>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col">
-                                                        <div class="text-right">
-                                                            @if (empty($countTotalSackWeight->berat_sak) || $countTotalSackWeight->berat_sak == null)
-                                                                <button class="add-first-row btn btn-info mb-3 text-right" disabled="disabled"><em class="icon ni ni-plus mr-2"></em>Tambah Label</button>
-                                                                <button class="print-all-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print Label</span></button>
-                                                                <button class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
-                                                            @else
-                                                                <button class="add-first-row btn btn-info mb-3 text-right"><em class="icon ni ni-plus mr-2"></em>Tambah Label</button>
-                                                                <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print Label</span></button>
-                                                                <button class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
-                                                            @endif
+                                            <div class="row">
+                                                <div class="col">
+                                                    <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                        <div class="alert-text">
+                                                            <h6>Attention</h6>
+                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Hapus
+                                                                setiap label harus dimulai dari bawah.</small><br>
+                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Gunakan
+                                                                tombol reset di <strong>Berat Sak</strong> untuk
+                                                                menghapus semua label.</small>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="table-responsive-xl">
-                                                    <table class="{{-- datatable-init --}} table w-100">
-                                                        <thead>
-                                                            <tr>
-                                                                <th>
-                                                                    <div
-                                                                        class="custom-control custom-control-sm custom-checkbox">
-                                                                        <input type="checkbox"
-                                                                            class="custom-control-input check-all form-control"
-                                                                            id="check-all">
-                                                                        <label class="custom-control-label"
-                                                                            for="check-all"></label>
-                                                                    </div>
-                                                                </th>
-                                                                <th>No. Karung</th>
-                                                                <th>Berat Bruto (Kg)</th>
-                                                                <th>Berat Sak (Kg)</th>
-                                                                <th>Berat Netto (Kg)</th>
-                                                                <th>Status</th>
-                                                                <th>Print</th>
-                                                                <th>Hapus</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody class="table-body"></tbody>
-                                                    </table>
+                                                <div class="col">
+                                                    <div class="text-right">
+                                                        @if (empty($countTotalSackWeight->berat_sak) || $countTotalSackWeight->berat_sak == null)
+                                                            <button class="add-first-row btn btn-info mb-3 text-right" disabled="disabled"><em class="icon ni ni-plus mr-2"></em>Tambah Label</button>
+                                                            <button class="print-all-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
+                                                                    Label</span></button>
+                                                            <button class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em
+                                                                    class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                        @else
+                                                            <button class="add-first-row btn btn-info mb-3 text-right"><em class="icon ni ni-plus mr-2"></em>Tambah Label</button>
+                                                            <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print Label</span></button>
+                                                            <button class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
+                                                        @endif
+                                                    </div>
                                                 </div>
-                                                {{-- </form> --}}
                                             </div>
-                                        </div><!-- .card-preview -->
-                                    </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
-                        </div>
+                                            <div class="table-responsive-xl">
+                                                <table class="{{-- datatable-init --}} table w-100">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>
+                                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                                    <label class="custom-control-label" for="check-all"></label>
+                                                                </div>
+                                                            </th>
+                                                            <th>No. Karung</th>
+                                                            <th>Berat Bruto (Kg)</th>
+                                                            <th>Berat Sak (Kg)</th>
+                                                            <th>Berat Netto (Kg)</th>
+                                                            <th>Status</th>
+                                                            <th>Print</th>
+                                                            <th>Hapus</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody class="table-body"></tbody>
+                                                </table>
+                                            </div>
+                                            {{-- </form> --}}
+                                        </div>
+                                    </div><!-- .card-preview -->
+                                </div>
+                            </div>{{-- .row --}}
+                        </div>{{-- .nk-block --}}
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
-            @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
+        {{-- content @e --}}
+        {{-- footer @s --}}
+        @include('layouts.footer')
+        {{-- footer @e --}}
+    </div>
+    {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
 
@@ -354,18 +342,18 @@
                 </div>
                 <div class="modal-body">
                     {{-- <form class="form-validate is-alter"> --}}
-                        <div class="form-control-wrap">
-                            <div class="input-group">
-                                <input type="text" name="sak_baru" id="sak_baru" class="form-control" placeholder="0.2">
-                                <div class="input-group-append">
-                                    <span class="input-group-text">Kg
-                                    </span>
-                                </div>
+                    <div class="form-control-wrap">
+                        <div class="input-group">
+                            <input type="text" name="sak_baru" id="sak_baru" class="form-control" placeholder="0.2">
+                            <div class="input-group-append">
+                                <span class="input-group-text">Kg
+                                </span>
                             </div>
                         </div>
-                        <div class="form-group text-right mt-3">
-                            <button type="submit" class="button-save-sak btn btn-lg btn-primary">Simpan</button>
-                        </div>
+                    </div>
+                    <div class="form-group text-right mt-3">
+                        <button type="submit" class="button-save-sak btn btn-lg btn-primary">Simpan</button>
+                    </div>
                     {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
@@ -394,14 +382,12 @@
                             <div class="col"></div>
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -420,11 +406,15 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         function getCountLabel(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             var id = '{{ $dataLabel->id }}';
             var url = '{{ route('get-count-label-print', ':id') }}';
-            url = url.replace(':id',id);
+            url = url.replace(':id', id);
             $.ajax({
                 url: url,
                 method: 'GET',
@@ -435,7 +425,7 @@
                 beforeSend: function() {
                     $('.total-sack').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-sack').html(data.count_label);
                     //clearconsole();
                 },
@@ -449,13 +439,15 @@
         }
         /* Get Sack Weight */
         function getWeightsLabel(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
-            var total_estimation = parseFloat({{ $countTotalWeightEstimation }});
-            var total_actual = parseFloat({{ $dataLabel->berat_estimasi }});
             var id = '{{ $dataLabel->id }}';
             var url = '{{ route('get-weights-label-print', ':id') }}';
-            url = url.replace(':id',id);
+            url = url.replace(':id', id);
             $.ajax({
                 url: url,
                 method: 'GET',
@@ -466,13 +458,16 @@
                 beforeSend: function() {
                     $('.total-actual').html();
                 },
-                success:function(data) {
-                    if ((total_actual >= total_estimation) || (data.weights_label >= total_estimation)) {
-                        $('.total-actual').html(data.weights_label).removeClass('text-danger').addClass('text-dark');
-                    } else if ((total_actual <= total_estimation) || (data.weights_label <= total_estimation)) {
-                        $('.total-actual').html(data.weights_label).addClass('text-danger').removeClass('text-dark');
-                    } else if ((total_actual == total_estimation) || (data.weights_label == total_estimation)) {
-                        $('.total-actual').html(data.weights_label).removeClass('text-danger').addClass('text-dark');
+                success: function(data) {
+                    $('.total-actual').html(data.weights_label);
+                    var total_estimation = parseFloat($('.total-estimation').html()) || 0;
+                    var total_actual = parseFloat($('.total-actual').html()) || 0;
+                    if (total_actual >= total_estimation) {
+                        $('.total-actual').removeClass('text-danger').addClass('text-dark');
+                    } else if (total_actual <= total_estimation) {
+                        $('.total-actual').addClass('text-danger').removeClass('text-dark');
+                    } else if (total_actual == total_estimation) {
+                        $('.total-actual').removeClass('text-danger').addClass('text-dark');
                     }
                     //clearconsole();
                 },
@@ -486,11 +481,15 @@
         }
         /* Get Sack Lists */
         function getSackWeight(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             var id = '{{ $dataLabel->id }}';
             var url = '{{ route('get-sak-label-print', ':id') }}';
-            url = url.replace(':id',id);
+            url = url.replace(':id', id);
             $.ajax({
                 url: url,
                 method: 'GET',
@@ -501,7 +500,7 @@
                 beforeSend: function() {
                     $('.sak-select').html('<option value="default_option" disabled selected>- Loading -</option>');
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.sak-select').html(data.sack_weights);
                     //clearconsole();
                 },
@@ -514,12 +513,16 @@
             return data;
         }
         $(document).ready(function() {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
+            var total_sack = parseInt($('.total-sack').html());
             var total_estimation = parseFloat($('.total-estimation').html()) || 0;
             var total_actual = parseFloat($('.total-actual').html()) || 0;
-            var total_sack = parseInt($('.total-sack').html());
             if (total_actual >= total_estimation) {
                 $('.total-actual').removeClass('text-danger').addClass('text-dark');
             } else if (total_actual <= total_estimation) {
@@ -530,33 +533,74 @@
             /* Tables */
             var id_table = '{{ $dataLabel->id }}';
             var url_table = '{{ route('get-detail-label-print', ':id_table') }}';
-            var url_table = url_table.replace(':id_table',id_table);
+            var url_table = url_table.replace(':id_table', id_table);
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
                 ajax: url_table,
-                columns: [
-                {data: 'check', name: 'label_details.no_bagian', orderable:false, searchable:false},
-                {data: 'no_bagian', name: 'label_details.no_bagian', orderable:true, searchable:true},
-                {data: 'berat_bruto', name: 'label_details.berat_bruto', orderable:false, searchable:true},
-                {data: 'berat_sak', name: 'label_details.berat_sak', orderable:false, searchable:true},
-                {data: 'berat_netto', name: 'label_details.berat_netto', orderable:false, searchable:true},
-                {data: 'status', name: 'label_details.status', orderable:true, searchable:true},
-                /* {data: 'keterangan', name: 'label_details.created_by', orderable:true, searchable:false}, */
-                {data: 'print', name: 'print', orderable:false, searchable:false},
-                {data: 'delete', name: 'delete', orderable:false, searchable:false}
+                columns: [{
+                        data: 'check',
+                        name: 'label_details.no_bagian',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'no_bagian',
+                        name: 'label_details.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto',
+                        name: 'label_details.berat_bruto',
+                        orderable: false,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_sak',
+                        name: 'label_details.berat_sak',
+                        orderable: false,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto',
+                        name: 'label_details.berat_netto',
+                        orderable: false,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'label_details.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    /* {data: 'keterangan', name: 'label_details.created_by', orderable:true, searchable:false}, */
+                    {
+                        data: 'print',
+                        name: 'print',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'delete',
+                        name: 'delete',
+                        orderable: false,
+                        searchable: false
+                    }
                 ]
             });
             /* Sack Select Reload */
-            $('.sak-select').on('click', function() { getSackWeight(); });
+            $('.sak-select').on('click', function() {
+                getSackWeight();
+            });
             /* For Inputs */
             var scntDiv = $('.table-body');
             var i = $('.table-body tr').length;
             var loop = 0;
             /* Button */
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
-            $('.print-all-row').attr('disabled','disabled').attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
+            $('.print-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus pilih beberapa label terlebih dahulu');
             /* Reset All Row */
             $('.reset-all-row').on('click', function() {
                 Swal.fire({
@@ -599,7 +643,7 @@
                                     async: false,
                                     beforeSend: function() {},
                                     success: function(data) {
-                                        if(data.code == 0) {
+                                        if (data.code == 0) {
                                             $('.table').DataTable().ajax.reload(null, false);
                                             getCountLabel();
                                             getWeightsLabel();
@@ -613,7 +657,7 @@
                                             });
                                             //error.play();
                                             //clearconsole();
-                                        } else if(data.code == 1) {
+                                        } else if (data.code == 1) {
                                             $('.table-body tr').remove();
                                             $('.total-actual').html(0);
                                             $('.total-sack').html(0);
@@ -621,6 +665,7 @@
                                             getCountLabel();
                                             getSackWeight();
                                             reloadDotsNotifications();
+                                            $('.add-sack').removeAttr('disabled', 'disabled');
                                             $('.sak-select').removeAttr('disabled', 'disabled').addClass('is-invalid').removeClass('is-valid');
                                             $('.add-first-row').attr('disabled', 'disabled');
                                             $('.save-all-row').attr('disabled', 'disabled');
@@ -653,7 +698,7 @@
                 });
             });
             /* Add New Sack */
-            $('.button-save-sak').on('click', function () {
+            $('.button-save-sak').on('click', function() {
                 var sak_baru = $('#sak_baru').val();
                 $.ajax({
                     url: '{{ route('tambah-berat-sak') }}',
@@ -665,8 +710,8 @@
                     async: false,
                     dataType: 'json',
                     beforeSend: function() {},
-                    success:function(data) {
-                        if(data.code == 0) {
+                    success: function(data) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             getCountLabel();
                             getSackWeight();
@@ -722,12 +767,14 @@
                 $('.sak-select').on('change', function() {
                     $('#berat-sak-' + idx).val($('.sak-select').val());
                     $('#berat-netto-' + idx).val(total_netto);
-                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus pilih Berat Sak terlebih dahulu');
-                    $('.sak-select').attr('disabled', 'disabled');
-                    $(".sak-select").removeClass('is-invalid').addClass('is-valid');
+                    $('.add-first-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
+                    $('.sak-select').attr('disabled', 'disabled').removeClass('is-invalid').addClass('is-valid');
+                    $('.add-sack').attr('disabled', 'disabled');
                     $('.reset-all-row').removeAttr('disabled', 'disabled');
                 });
-                $('#berat-bruto-' + idx).on('click', function() { $(this).select(); }).on('keyup', function() {
+                $('#berat-bruto-' + idx).on('click', function() {
+                    $(this).select();
+                }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#berat-bruto-' + idx)[0].onpaste = e => e.preventDefault();
                     var lastInput;
@@ -749,12 +796,9 @@
                     });
                     $('#berat-netto-' + idx).val(total_netto);
                     if ($('#berat-bruto-' + idx).val() == 0) {
-                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled')
-                            .html('<em class="icon ni ni-printer-fill"></em>');
+                        $('#print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } else {
-                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled',
-                                'disabled')
-                            .html('<em class="icon ni ni-printer-fill"></em>');
+                        $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     }
                     return false;
                 });
@@ -791,7 +835,7 @@
                     async: false,
                     beforeSend: function() {},
                     success: function(data) {
-                        if(data.code == 0) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             getCountLabel();
                             getWeightsLabel();
@@ -805,7 +849,7 @@
                             });
                             //error.play();
                             //clearconsole();
-                        } else if(data.code == 1) {
+                        } else if (data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadDotsNotifications();
@@ -856,13 +900,13 @@
                     async: false,
                     dataType: 'json',
                     beforeSend: function() {},
-                    success:function(data) {
-                        if(data.code == 0) {
+                    success: function(data) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             getCountLabel();
                             getWeightsLabel();
                             $('.add-first-row').attr('disabled', 'disabled');
-                            $(".sak-select").removeClass('is-invalid').addClass('is-valid');
+                            $('.sak-select').removeClass('is-invalid').addClass('is-valid');
                             $('.save-all-row').attr('disabled', 'disabled');
                             Swal.fire({
                                 position: 'top-end',
@@ -880,7 +924,7 @@
                             getCountLabel();
                             getWeightsLabel();
                             $('.add-first-row').attr('disabled', 'disabled');
-                            $(".sak-select").removeClass('is-invalid').addClass('is-valid');
+                            $('.sak-select').removeClass('is-invalid').addClass('is-valid');
                             $('.save-all-row').attr('disabled', 'disabled');
                             Swal.fire({
                                 position: 'top-end',
@@ -917,7 +961,7 @@
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {
-                        if(data.code == 0) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             getCountLabel();
                             getWeightsLabel();
@@ -955,7 +999,7 @@
                     }
                 });
                 $('.add-first-row').removeAttr('disabled', 'disabled');
-                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title','Anda harus mengisi dan print beberapa label terlebih dahulu');
+                $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
             });
             /* Save All */
             $(document).on('click', '.save-all-row', function() {
@@ -971,8 +1015,8 @@
                 var id = '{{ $dataLabel->id }}';
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
-                url_print_all = url_print_all.replace(':id',id);
-                url_print_all = url_print_all.replace(':data',new_checksackdata);
+                url_print_all = url_print_all.replace(':id', id);
+                url_print_all = url_print_all.replace(':data', new_checksackdata);
                 centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                 reloadDotsNotifications();
                 getCountLabel();
@@ -987,13 +1031,13 @@
                 });
             });
             /* Each Checker every Row */
-            $('.table tbody').on('click', '.checker', function(){
-                if($(this).prop('checked')!=true) {
-                    $('.check-all').prop('checked',false);
+            $('.table tbody').on('click', '.checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.check-all').prop('checked', false);
                 }
                 let all_checked = $('.table tbody .checker:checked');
-                let status_print = (all_checked.length>0);
-                $('.print-all-row').prop('disabled',!status_print);
+                let status_print = (all_checked.length > 0);
+                $('.print-all-row').prop('disabled', !status_print);
             });
             /* All Checker for Each Check */
             $(document).on('click', '.check-all', function() {

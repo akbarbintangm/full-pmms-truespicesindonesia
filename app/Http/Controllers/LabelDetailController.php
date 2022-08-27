@@ -28,17 +28,20 @@ class LabelDetailController extends Controller
         $countTotalSackWeight = DB::table('label_details')
                                 ->join('labels', 'labels.id', 'label_details.id_label')
                                 ->select('label_details.berat_sak','labels.id')
+                                ->where('label_details.id_label',$id)
                                 ->where('labels.id',$id)
                                 ->first();
         $countTotalDetailLabel = DB::table('label_details')
                         ->join('labels', 'labels.id', 'label_details.id_label')
                         ->select('label_details.*','labels.*')
                         ->where('label_details.id_label', $id)
+                        ->where('labels.id',$id)
                         ->count();
         $countTotalWeightEstimation = DB::table('label_details')
                                     ->join('labels', 'labels.id', 'label_details.id_label')
                                     ->select('label_details.*','labels.id')
                                     ->where('label_details.id_label', $id)
+                                    ->where('labels.id',$id)
                                     ->pluck('label_details.berat_netto')
                                     ->sum();
         $dataLabel = DB::table('labels')
@@ -67,6 +70,7 @@ class LabelDetailController extends Controller
                 'label_details.status',
                 'labels.*')
             ->where('label_details.id_label', $id)
+            ->where('labels.id',$id)
             ->get();
         return view('label/detail-label-print', compact(
             'firstName',
@@ -86,6 +90,7 @@ class LabelDetailController extends Controller
                         ->join('labels', 'labels.id', 'label_details.id_label')
                         ->select('label_details.*','labels.*')
                         ->where('label_details.id_label', $id)
+                        ->where('labels.id',$id)
                         ->count();
             if ($countTotalDetailLabel) {
                 return json_encode(['code'=>1,'count_label'=>$countTotalDetailLabel]);
@@ -103,6 +108,7 @@ class LabelDetailController extends Controller
                                     ->join('labels', 'labels.id', 'label_details.id_label')
                                     ->select('label_details.*','labels.id')
                                     ->where('label_details.id_label', $id)
+                                    ->where('labels.id',$id)
                                     ->pluck('label_details.berat_netto')
                                     ->sum();
             if ($countTotalWeightEstimation) {
@@ -121,6 +127,7 @@ class LabelDetailController extends Controller
             $getSackWeightBefore = DB::table('label_details')
                                 ->join('labels', 'labels.id', 'label_details.id_label')
                                 ->select('label_details.berat_sak','labels.id')
+                                ->where('label_details.id_label',$id)
                                 ->where('labels.id',$id)
                                 ->first();
             $listSackWeight = DB::table('sack_weights')->where('status',1)->get();
@@ -165,7 +172,8 @@ class LabelDetailController extends Controller
                                     'label_details.label_detail_barcode',
                                     'label_details.status'
                                     /* 'labels.*' */)
-                                ->where('label_details.id_label', $id);
+                                ->where('label_details.id_label', $id)
+                                ->where('labels.id',$id);
             return Datatables::of($dataDetailLabel)
                     ->addIndexColumn()
                     ->addColumn('check', function($row){
@@ -447,8 +455,8 @@ class LabelDetailController extends Controller
     {
         if($request->ajax()) {
             $delete_all_detail = DB::table('label_details')
-            ->where('label_details.id_label', $id)
-            ->delete();
+                ->where('label_details.id_label', $id)
+                ->delete();
             DB::table('histories')
             ->insert([
                 'name_history'=>'Delete Detail Label',
@@ -461,11 +469,7 @@ class LabelDetailController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-            if ($delete_all_detail) {
-                return json_encode(['code'=>1,'message'=>'Hapus Label Incoming berhasil. <br> Label Incoming. : '.$id]);
-            } else {
-                return json_encode(['code'=>0,'message'=>'Label Incoming gagal dihapus, mohon coba sekali lagi.']);
-            }
+            return json_encode(['code'=>1,'message'=>'Hapus Label Incoming berhasil. <br> Label Incoming. : '.$id]);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
@@ -494,7 +498,7 @@ class LabelDetailController extends Controller
             ]);
         return view('label/print-label', compact(
                 'printDetailLabel'
-            ))/* ->with('success', 'Label berhasil di Print.') */;
+            ));
     }
 
     public function print_all_label(Request $request, $id, $data)
