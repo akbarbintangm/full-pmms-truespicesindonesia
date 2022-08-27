@@ -1,4 +1,3 @@
-{{-- main header @s --}}
 <div class="nk-header nk-header-fixed nk-header-fluid is-light">
     <div class="container-fluid">
         <div class="nk-header-wrap">
@@ -13,12 +12,12 @@
                     <img class="logo-dark logo-img" src="{{ asset('lib/images/logo-dark.png') }}"
                         srcset="{{ asset('lib/images/logo-dark2x.png') }} 2x" alt="logo-dark">
                 </a>
-            </div>{{-- .nk-header-brand --}}
+            </div>
             <div class="nk-header-search ml-3 ml-xl-0">
                 <em class="icon ni ni-search"></em>
                 <input type="text" class="form-control border-transparent form-focus-none"
                     placeholder="Search anything">
-            </div>{{-- .nk-header-news --}}
+            </div>
             <div class="nk-header-tools">
                 <ul class="nk-quick-nav">
                     <li class="dropdown notification-dropdown">
@@ -28,13 +27,11 @@
                         <div class="dropdown-menu dropdown-menu-xl dropdown-menu-right">
                             <div class="dropdown-head">
                                 <span class="sub-title nk-dropdown-title">Notifications</span>
-                                {{-- <a href="#">Mark All as Read</a> --}}
                             </div>
                             <div class="dropdown-body">
                                 <div class="nk-notification">
-
-                                </div>{{-- .nk-notification --}}
-                            </div>{{-- .nk-dropdown-body --}}
+                                </div>
+                            </div>
                             <div class="dropdown-foot center">
                                 <a href="{{ route('account-activity') }}">View All</a>
                             </div>
@@ -86,7 +83,6 @@
                     </li>
                 </ul>
             </div>
-        </div>{{-- .nk-header-wrap --}}
-    </div>{{-- .container-fliud --}}
+        </div>
+    </div>
 </div>
-{{-- main header @e --}}

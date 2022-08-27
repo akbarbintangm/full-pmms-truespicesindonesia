@@ -8,33 +8,6 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-
 @section('produksi-menu-item')
     active current-page
 @endsection
@@ -54,50 +27,22 @@
 @endsection
 @section('produksi-harian-menu-item')
 @endsection
-@section('produksi-harian-data-menu-item')
+@section('share-line-menu-item')
 @endsection
-@section('produksi-harian-report-menu-item')
+@section('sortir-menu-item')
 @endsection
-@section('produksi-wip-menu-item')
-@endsection
-
-@section('users-menu-item')
-@endsection
-@section('user-menu-content')
-@endsection
-@section('user-menu')
-@endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
-
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
+@section('ultraviolet-menu-item')
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -110,7 +55,7 @@
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Transfer Produksi
                                         </h3>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
                                             <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
@@ -138,9 +83,9 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
@@ -176,7 +121,6 @@
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <!-- With Footer Header -->
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
@@ -235,7 +179,7 @@
                                                                     <em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date(
                                                                             'l, d
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                F Y H:i:s',
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                F Y H:i:s',
                                                                             strtotime($dataDetailProductions->created_at),
                                                                         ) }}
                                                                 </p>
@@ -243,9 +187,9 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
@@ -285,7 +229,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="table-responsive-xl">
-                                                    <table class="{{-- datatable-init --}} table w-100">
+                                                    <table class="table w-100">
                                                         <thead>
                                                             <tr>
                                                                 <th>No. Sak</th>
@@ -303,27 +247,21 @@
                                                         <tbody class="table-body"></tbody>
                                                     </table>
                                                 </div>
-                                                {{-- </form> --}}
                                             </div>
-                                        </div><!-- .card-preview -->
+                                        </div>
                                         {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
-    <div class="modal fade" tabindex="-1" id="add-karung">
+
+    <div class="modal fade" id="add-karung">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -362,7 +300,8 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" tabindex="-1" id="print-detail">
+
+    <div class="modal fade" id="print-detail">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -519,7 +458,6 @@
                 serverSide: true,
                 ajax: '{{ route('all-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
                 columns: [
-                    // {data: 'id', name: 'production_details.id', orderable:true, searchable:false},
                     {
                         data: 'no_bagian',
                         name: 'production_details.no_bagian',
@@ -568,7 +506,6 @@
                         orderable: true,
                         searchable: true
                     },
-                    // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                     {
                         data: 'save',
                         name: 'save',
@@ -589,12 +526,6 @@
             var i = $('.table-body tr').length;
             var loop = 0;
             $('.save-all-row').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
-            /* $('.reset-all-row').attr('disabled','disabled'); */
-            /* if ((data_permintaan > total_sack )) {
-                $('.searchbarcode').removeAttr('disabled', 'disabled');
-            } else if (data_permintaan = total_sack ){
-                $('.searchbarcode').attr('disabled', 'disabled');
-            } */
             $(document).on('input', '.input-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -726,63 +657,66 @@
                 });
             });
             $('.searchbarcode').on('input', function() {
-                $('.searchbarcode').focus();
-            }).on('click', function() {
-                $(this).val('').select();
-                $('.searchbarcode').focus();
-            }).on('keyup', function() {
-                $('.searchbarcode')[0].onpaste = e => e.preventDefault();
-                /* let inputStart, inputStop;
-                var lastInput;
-                let checkValidity = () => {
-                    if ($('.searchbarcode').val().length < 7) {
-                        $('.searchbarcode').val('');
-                    } else {}
-                    timeout = false;
-                }
-                let timeout = false;
-                $('.searchbarcode').keypress(function(e) {
-                    if (performance.now() - lastInput > 500) {
-                        $('.searchbarcode').val('');
+                    $('.searchbarcode').focus();
+                }).on('click', function() {
+                    $(this).val('').select();
+                    $('.searchbarcode').focus();
+                }).on('keyup', function() {
+                    $('.searchbarcode')[0].onpaste = e => e.preventDefault();
+                    /* let inputStart, inputStop;
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('.searchbarcode').val().length < 7) {
+                            $('.searchbarcode').val('');
+                        } else {}
+                        timeout = false;
                     }
-                    lastInput = performance.now();
-                    if (!timeout) {
-                        timeout = setTimeout(checkValidity, 500);
+                    let timeout = false;
+                    $('.searchbarcode').keypress(function(e) {
+                        if (performance.now() - lastInput > 500) {
+                            $('.searchbarcode').val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 500);
+                        }
+                    }); */
+                })
+                /* .on('keydown', function(e) {
+                                e.preventDefault;
+                                var barcode = '';
+                                var interval;
+                                if (interval)
+                                    clearInterval(interval);
+                                if (e.code == 'Enter') {
+                                    if (barcode) {
+                                        handleBarcode(barcode);
+                                    }
+                                    barcode = '';
+                                    return;
+                                }
+                                if (e.key != 'Shift') {
+                                    barcode += e.key;
+                                }
+                                interval = setInterval(() => barcode = '', 20);
+                            }) */
+                .on('keypress', function(e) {
+                    e.preventDefault;
+                    /* if ($('.searchbarcode').val().length >= 5) {
+                        setTimeout(() => {
+                            $('.button-searchbarcode').click();
+                        }, 250);
+                    } */
+                    if (e.keyCode == "13" || e.key == "13") {
+                        $('.button-searchbarcode').click();
                     }
-                }); */
-            })/* .on('keydown', function(e) {
-                e.preventDefault;
-                var barcode = '';
-                var interval;
-                if (interval)
-                    clearInterval(interval);
-                if (e.code == 'Enter') {
-                    if (barcode) {
-                        handleBarcode(barcode);
-                    }
-                    barcode = '';
-                    return;
-                }
-                if (e.key != 'Shift') {
-                    barcode += e.key;
-                }
-                interval = setInterval(() => barcode = '', 20);
-            }) */.on('keypress', function(e) {
-                e.preventDefault;
-                /* if ($('.searchbarcode').val().length >= 5) {
+                }).on('change', function() {
                     setTimeout(() => {
                         $('.button-searchbarcode').click();
                     }, 250);
-                } */
-                if (e.keyCode == "13" || e.key == "13") {
-                    $('.button-searchbarcode').click();
-                }
-            }).on('change', function() {
-                setTimeout(() => {
-                    $('.button-searchbarcode').click();
-                }, 250);
-            });
-            $(document).on('click', '.printed', function() {
+                });
+            $(document).on('click', '.printed', function(e) {
+                e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
                 var berat_bruto = $(this).closest('tr').find('.berat-bruto').val();
                 var berat_sak = $(this).closest('tr').find('.berat-sak').val();
@@ -859,7 +793,8 @@
                     $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
             });
-            $(document).on('click', '.reset-selected-row', function() {
+            $(document).on('click', '.reset-selected-row', function(e) {
+                e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
                 var url_delete = "{{ route('hapus-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, ':tid']) }}";
                 url_delete = url_delete.replace(':tid', id);
@@ -914,10 +849,12 @@
                     }
                 });
             });
-            $(document).on('click', '.add-karung', function() {
+            $(document).on('click', '.add-karung', function(e) {
+                e.preventDefault();
                 reloadTotalDemand();
             });
-            $(document).on('click', '.button-add-demand', function() {
+            $(document).on('click', '.button-add-demand', function(e) {
+                e.preventDefault();
                 var url_update_demand = '{{ route('update-demand-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
                 var get_demand = $('.get-demand').val();
                 var add_demand = $('.add-demand').val();
@@ -973,7 +910,8 @@
                     }
                 });
             });
-            $(document).on('click', '.save-all-row', function() {
+            $(document).on('click', '.save-all-row', function(e) {
+                e.preventDefault();
                 var url_save_all = '{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
                 window.location.href = url_save_all;
             });

@@ -22,11 +22,6 @@
     <script src="https://rawgit.com/schmich/instascan-builds/master/instascan.min.js"></script> --}}
     <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-
-    <!-- Latest compiled and minified CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.1.6/sumoselect.min.css">
-
-
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
     @yield('meta-link')
@@ -34,11 +29,8 @@
 
 <body class="nk-body @yield('body')">
     <div class="nk-app-root">
-
         @yield('content')
     </div>
-    @include('layouts.modal')
-    {{-- app-root @e --}}
     {{-- JavaScript --}}
     <script src="{{ asset('lib/js/dashlite-dashboard/bundle.min.js?ver=2.9.1') }}" type="text/javascript"></script>
     <script src="{{ asset('lib/js/dashlite-dashboard/scripts.min.js?ver=2.9.1') }}" type="text/javascript"></script>
@@ -47,11 +39,8 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js"></script> --}}
     {{-- <script src="https://code.iconify.design/2/2.2.1/iconify.min.js"></script> --}}
     {{-- <script src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js" type="text/javascript"></script> --}}
-    {{-- <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
     <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
-    <!-- Latest compiled and minified JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.sumoselect/3.1.6/jquery.sumoselect.min.js"></script>
     @yield('script')
     <script type="text/javascript">
         var success = new Audio('{{ asset('lib/images/success.mp3') }}');

@@ -8,33 +8,6 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-
 @section('produksi-menu-item')
     active current-page
 @endsection
@@ -53,53 +26,23 @@
 @section('produksi-harian-menu-item')
     has-sub active current-page
 @endsection
-@section('produksi-harian-data-menu-item')
+@section('share-line-menu-item')
     active current-page
 @endsection
-@section('produksi-harian-report-menu-item')
+@section('sortir-menu-item')
 @endsection
-@section('produksi-wip-menu-item')
-@endsection
-
-@section('users-menu-item')
-@endsection
-@section('user-menu-content')
-@endsection
-@section('user-menu')
-@endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
-
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
+@section('ultraviolet-menu-item')
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
-    {{-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2-bootstrap-theme/0.1.0-beta.10/select2-bootstrap.min.css"> --}}
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -111,7 +54,7 @@
                                         <div class="nk-block-des text-soft">
                                             {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
                                             <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
@@ -131,9 +74,9 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
@@ -183,15 +126,15 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>{{-- .card-inner --}}
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
-                                                <table class="{{-- datatable-init --}} table w-100">
+                                                <table class="table w-100">
                                                     <thead>
                                                         <tr>
                                                             <th>Label</th>
@@ -207,24 +150,18 @@
                                                     <tbody></tbody>
                                                 </table>
                                             </div>
-                                        </div><!-- .card-preview -->
+                                        </div>
                                         {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 
     <div class="modal fade" id="modal-add">
         <div class="modal-dialog" role="document">
@@ -238,15 +175,9 @@
                 <div class="modal-body">
                     <div class="form-group">
                         <label class="form-label" for="email-address">Label</label>
-                        {{-- <div class="input-group"> --}}
                         <select class="label-select form-control form-control-lg" style="cursor: pointer;">
                             <option value="default_option" disabled selected>- Cari Label -</option>
                         </select>
-                        {{-- <div class="input-group-append">
-                                <button class="reset-label btn btn-secondary text-white dropdown-toggle px-4" type="button" aria-haspopup="true" aria-expanded="false"><i
-                                        class="icon ni ni-undo"></i></button>
-                            </div>
-                        </div> --}}
                         {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
                             <div class="card-inner stretch flex-column">
                                 <div class="card-title-group">
@@ -317,7 +248,7 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Leader</label>
                                 <div class="form-control-wrap">
-                                    <select class="leader-select form-control form-control-lg" tabindex="-1" aria-hidden="true" data-search="on">
+                                    <select class="leader-select form-control form-control-lg" aria-hidden="true" data-search="on">
                                         <option value="default_option" disabled>- Pilih Team Lead -</option>
                                     </select>
                                 </div>
@@ -409,17 +340,13 @@
                         </div>
                         <div class="col-lg-8">
                             <h4>Data Baru</h4>
+                            <input type="number" name="id" id="id" class="form-control" hidden>
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
-                                {{-- <div class="input-group"> --}}
                                 <select class="label-select label-select-update form-control form-control-lg" style="cursor: pointer;">
                                     <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
-                                {{-- <div class="input-group-append">
-                                    <button class="reset-label btn btn-secondary text-white dropdown-toggle px-4" type="button" aria-haspopup="true" aria-expanded="false"><i
-                                            class="icon ni ni-undo"></i></button>
-                                </div>
-                            </div> --}}
+                            </div>
                                 {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
                                 <div class="card-inner stretch flex-column">
                                     <div class="card-title-group">
@@ -445,8 +372,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div> --}}
+                                </div> --}}
                             </div>
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Line</label>
@@ -490,7 +416,7 @@
                                     <div class="form-group">
                                         <label class="form-label" for="email-address">Leader</label>
                                         <div class="form-control-wrap">
-                                            <select class="leader-select leader-select-update form-control form-control-lg" tabindex="-1" aria-hidden="true" data-search="on">
+                                            <select class="leader-select leader-select-update form-control form-control-lg" aria-hidden="true" data-search="on">
                                                 <option value="default_option" disabled>- Pilih Team Lead -</option>
                                             </select>
                                         </div>
@@ -554,7 +480,6 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-        /* Count */
         function reloadCountShareLine(data) {
             $.ajaxSetup({
                 headers: {
@@ -756,7 +681,8 @@
             $('.label-select').on('change', function() {
                 //getNetGross();
             });
-            $(document).on('click', '.button-save', function() {
+            $(document).on('click', '.button-save', function(e) {
+                e.preventDefault();
                 var id_label = $('.label-select').val();
                 var line = $('input:radio[name=lines]:checked').val();
                 var id_leader = $('.leader-select').val();
@@ -815,7 +741,8 @@
                     }
                 });
             });
-            $(document).on('click', '.edit-data', function() {
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
                 var id_label = $(this).data('label');
                 var line = $(this).data('line');
@@ -828,6 +755,7 @@
                 $('.old-leader-update').val(id_leader);
                 $('.old-lines-update').val(id_user_line);
                 $('.old-supervisor-update').val(id_supervisor);
+                $('#id').val(id);
                 if (shift == 1) {
                     var shift_morning = 'Shift 1 (08.00 - 16.00 WIB)';
                     $('.old-work-update').val(shift_morning);
@@ -835,70 +763,73 @@
                     var shift_evening = 'Shift 2 (15.00 - 20.00 WIB)';
                     $('.old-work-update').val(shift_evening);
                 }
-                $(document).on('click', '.button-update', function() {
-                    var id_label_update = $('.label-select-update').val();
-                    var line_update = $('input:radio[name=lines_update]:checked').val();
-                    var id_leader_update = $('.leader-select-update').val();
-                    var id_user_line_update = $('.user-select-update').val();
-                    var id_supervisor_update = $('.supervisor-select-update').val();
-                    var shift_update = $('input:radio[name=shifts_update]:checked').val();
-                    var url_update = '{{ route('update-share-line', ':id') }}';
-                    url_update = url_update.replace(':id', id);
-                    $.ajax({
-                        url: url_update,
-                        method: 'GET',
-                        data: {
-                            id: id,
-                            id_label: id_label_update,
-                            line: line_update,
-                            id_leader: id_leader_update,
-                            id_user_line: id_user_line_update,
-                            id_supervisor: id_supervisor_update,
-                            shift: shift_update
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountShareLine();
-                                //$('.total-net').html(0);
-                                //$('.total-gross').html(0);
-                                $('.button-close-modal').trigger('click');
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
+            });
+            $(document).on('click', '.button-update', function(e) {
+                e.preventDefault();
+                var id = $('#id').val();
+                var id_label_update = $('.label-select-update').val();
+                var line_update = $('input:radio[name=lines_update]:checked').val();
+                var id_leader_update = $('.leader-select-update').val();
+                var id_user_line_update = $('.user-select-update').val();
+                var id_supervisor_update = $('.supervisor-select-update').val();
+                var shift_update = $('input:radio[name=shifts_update]:checked').val();
+                var url_update = '{{ route('update-share-line', ':id') }}';
+                url_update = url_update.replace(':id', id);
+                $.ajax({
+                    url: url_update,
+                    method: 'GET',
+                    data: {
+                        id: id,
+                        id_label: id_label_update,
+                        line: line_update,
+                        id_leader: id_leader_update,
+                        id_user_line: id_user_line_update,
+                        id_supervisor: id_supervisor_update,
+                        shift: shift_update
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
                             //error.play();
                             //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountShareLine();
+                            //$('.total-net').html(0);
+                            //$('.total-gross').html(0);
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
                         }
-                    });
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
                 });
             });
-            $(document).on('click', '.delete-data', function() {
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-share-line', ':id') }}';
                 url = url.replace(':id', id);

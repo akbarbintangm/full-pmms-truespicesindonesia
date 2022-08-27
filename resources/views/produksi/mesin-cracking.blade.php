@@ -8,33 +8,6 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-
 @section('produksi-menu-item')
     active current-page
 @endsection
@@ -54,50 +27,22 @@
 @endsection
 @section('produksi-harian-menu-item')
 @endsection
-@section('produksi-harian-data-menu-item')
+@section('share-line-menu-item')
 @endsection
-@section('produksi-harian-report-menu-item')
+@section('sortir-menu-item')
 @endsection
-@section('produksi-wip-menu-item')
-@endsection
-
-@section('users-menu-item')
-@endsection
-@section('user-menu-content')
-@endsection
-@section('user-menu')
-@endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
-
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
+@section('ultraviolet-menu-item')
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -110,12 +55,11 @@
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a> --}}
                                             <a href="{{ route('detail-transfer-produksi', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}">
-                                                {{-- <a style="cursor: pointer;" onclick="history.back()"> --}}
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Cracking
                                         </h3>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
                                             <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
@@ -130,9 +74,9 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
@@ -168,7 +112,6 @@
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <!-- With Footer Header -->
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataCracking->label }}
@@ -230,7 +173,7 @@
                                                                     </div>
                                                                 </div> --}}
                                                             </div>
-                                                        </div><!-- .col -->
+                                                        </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
@@ -247,9 +190,9 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
@@ -347,24 +290,18 @@
                                                     </div>
                                                 </div> --}}
                                             </div>
-                                        </div><!-- .card-preview -->
+                                        </div>
                                         {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 @endsection
 
 @section('script')
@@ -372,8 +309,8 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         /* window.onload = function() {
-                                            document.getElementById("searchbarcode").focus();
-                                        } */
+                document.getElementById("searchbarcode").focus();
+            } */
         function reloadCountCracking(data) {
             $.ajaxSetup({
                 headers: {
@@ -508,7 +445,6 @@
                         orderable: true,
                         searchable: true
                     },
-                    /* {data: 'label_cracking', name: 'crackings.label_cracking', orderable:true, searchable:true}, */
                     {
                         data: 'label_detail',
                         name: 'label_details.label_detail',
@@ -551,7 +487,6 @@
                         orderable: true,
                         searchable: true
                     },
-                    // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
                     {
                         data: 'save',
                         name: 'save',
@@ -608,7 +543,6 @@
                     var value = $(this).attr("data-idx");
                     idxmax = idxmax < value ? value : idxmax;
                 });
-                /* Net */
                 var net_berat_bruto_tf = parseFloat($('#net-berat-bruto-tf-' + idx).val()) || 0;
                 var net_berat_sak_tf = parseFloat($('#net-berat-sak-tf-' + idx).val()) || 0;
                 var net_berat_bruto = parseFloat($('#net-berat-bruto-cracking-' + idx).val()) || 0;
@@ -697,7 +631,8 @@
                     $('#gross-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 }); */
             });
-            $(document).on('click', '.printed', function() {
+            $(document).on('click', '.printed', function(e) {
+                e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
                 var fid = $(this).closest('tr').find('#fid').val();
                 var berat_bruto_tf = $(this).closest('tr').find('.berat-bruto-tf').val();
@@ -708,9 +643,9 @@
                 var url_printed = '{{ route('simpan-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid', ':fid']) }}';
                 url_printed = url_printed.replace(':tid', id);
                 url_printed = url_printed.replace(':fid', fid);
-                var url_printing = '{{ route('print-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid', ':fid']) }}';
+                /* var url_printing = '{{ route('print-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid', ':fid']) }}';
                 url_printing = url_printing.replace(':tid', id);
-                url_printing = url_printing.replace(':fid', fid);
+                url_printing = url_printing.replace(':fid', fid); */
                 $.ajax({
                     url: url_printed,
                     type: 'GET',
@@ -777,7 +712,8 @@
                     $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
             });
-            $(document).on('click', '.reset-selected-row', function() {
+            $(document).on('click', '.reset-selected-row', function(e) {
+                e.preventDefault();
                 var id = $(this).closest('tr').find('#loop-delete').val();
                 var url_delete = "{{ route('hapus-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, ':tid']) }}";
                 url_delete = url_delete.replace(':tid', id);
@@ -834,7 +770,8 @@
                     }
                 });
             });
-            $(document).on('click', '.save-all-row', function() {
+            $(document).on('click', '.save-all-row', function(e) {
+                e.preventDefault();
                 var url_save_all = '{{ route('share-line', ['success' => 'Simpan Cracking berhasil. Mohon isi data Share Line.']) }}';
                 window.location.href = url_save_all;
             });

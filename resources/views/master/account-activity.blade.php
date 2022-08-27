@@ -8,54 +8,6 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-
-@section('produksi-menu-item')
-@endsection
-@section('produksi-menu-content')
-@endsection
-@section('produksi-menu')
-@endsection
-@section('produksi-transfer-menu-item')
-@endsection
-@section('produksi-trasfer-data-menu-item')
-@endsection
-@section('cracking-data-menu-item')
-@endsection
-@section('produksi-harian-menu-item')
-@endsection
-@section('produksi-harian-data-menu-item')
-@endsection
-@section('produksi-harian-report-menu-item')
-@endsection
-@section('produksi-wip-menu-item')
-@endsection
-
 @section('users-menu-item')
     active current-page
 @endsection
@@ -70,32 +22,15 @@
 @section('user-supplier-menu-item')
 @endsection
 
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
-@endsection
-
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -118,7 +53,7 @@
                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                     </div>
                                                 </div>
-                                            </div><!-- .nk-block-head -->
+                                            </div>
                                             <div class="nk-block">
                                                 <div class="card card-preview">
                                                     <div class="card-inner">
@@ -142,7 +77,7 @@
                                                         </ul>
                                                         <div class="tab-content">
                                                             <div class="tab-pane table-responsive-lg active" id="all_history">
-                                                                <table class="{{-- datatable-init --}} table w-100 table-all-activity">
+                                                                <table class="table w-100 table-all-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
@@ -153,7 +88,7 @@
                                                                 </table>
                                                             </div>
                                                             <div class="tab-pane table-responsive-lg" id="today_history">
-                                                                <table class="{{-- datatable-init --}} table w-100 table-today-activity">
+                                                                <table class="table w-100 table-today-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
@@ -164,7 +99,7 @@
                                                                 </table>
                                                             </div>
                                                             <div class="tab-pane table-responsive-lg" id="weekly_history">
-                                                                <table class="{{-- datatable-init --}} table w-100 table-weekly-activity">
+                                                                <table class="table w-100 table-weekly-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
@@ -175,7 +110,7 @@
                                                                 </table>
                                                             </div>
                                                             <div class="tab-pane table-responsive-lg" id="monthly_history">
-                                                                <table class="{{-- datatable-init --}} table w-100 table-monthly-activity">
+                                                                <table class="table w-100 table-monthly-activity">
                                                                     <thead>
                                                                         <tr>
                                                                             <th>Date & Time</th>
@@ -187,8 +122,8 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div><!-- .card-preview -->
-                                            </div><!-- .nk-block -->
+                                                </div>
+                                            </div>
                                         </div>
                                         <div class="card-aside card-aside-left user-aside toggle-slide toggle-slide-left toggle-break-lg"
                                             data-content="userAside" data-toggle-screen="lg" data-toggle-overlay="true">
@@ -204,8 +139,8 @@
                                                             <span class="lead-text">{{ Auth::user()->name; }}</span>
                                                             <span class="sub-text">{{ Auth::user()->role; }}</span>
                                                         </div>
-                                                    </div><!-- .user-card -->
-                                                </div><!-- .card-inner -->
+                                                    </div>
+                                                </div>
                                                 <div class="card-inner p-0">
                                                     <ul class="link-list-menu">
                                                         <li><a href="{{ route('view-profile') }}"><em
@@ -215,25 +150,19 @@
                                                                     class="icon ni ni-activity-round-fill"></em><span>Account
                                                                     Activity</span></a></li>
                                                     </ul>
-                                                </div><!-- .card-inner -->
-                                            </div><!-- .card-inner-group -->
-                                        </div><!-- card-aside -->
-                                    </div><!-- .card-aside-wrap -->
-                                </div><!-- .card -->
-                            </div><!-- .nk-block -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <!-- content @e -->
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 @endsection
 
 @section('script')

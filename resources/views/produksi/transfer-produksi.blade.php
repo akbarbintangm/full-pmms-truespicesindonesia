@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/css/select2.min.css">
 @extends('layouts.app')
 
 @section('title-page')
@@ -7,33 +6,6 @@
 
 @section('body')
     ui-rounder npc-default has-sidebar
-@endsection
-
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
 @endsection
 
 @section('produksi-menu-item')
@@ -55,50 +27,22 @@
 @endsection
 @section('produksi-harian-menu-item')
 @endsection
-@section('produksi-harian-data-menu-item')
+@section('share-line-menu-item')
 @endsection
-@section('produksi-harian-report-menu-item')
+@section('sortir-menu-item')
 @endsection
-@section('produksi-wip-menu-item')
-@endsection
-
-@section('users-menu-item')
-@endsection
-@section('user-menu-content')
-@endsection
-@section('user-menu')
-@endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
-
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
+@section('ultraviolet-menu-item')
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -108,9 +52,8 @@
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Transfer Produksi</h3>
                                         <div class="nk-block-des text-soft">
-                                            {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
                                             <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
@@ -132,15 +75,14 @@
                                                             <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print" data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
-
                                                         </div>
                                                     </li>
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
@@ -190,15 +132,15 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>{{-- .card-inner --}}
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
-                                                <table class="{{-- datatable-init --}} table w-100 text-left">
+                                                <table class="table w-100 text-left">
                                                     <thead>
                                                         <tr>
                                                             <th>Tgl. Permintaan</th>
@@ -212,26 +154,20 @@
                                                     <tbody></tbody>
                                                 </table>
                                             </div>
-                                        </div><!-- .card-preview -->
+                                        </div>
                                         {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 
-    <div class="modal fade" tabindex="-1" id="modal-add">
+    <div class="modal fade" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -241,8 +177,6 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    {{-- <form id="formAdd" action="{{ route('tambah-transfer-produksi') }}" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
-                        @csrf --}}
                     <div class="row">
                         <div class="col">
                             <div class="form-group">
@@ -255,16 +189,14 @@
                                         value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
-
                         </div>
                         <div class="col">
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <select name="label" id="label" class="form-control form-control-lg" data-search="on">
+                                    <select name="label" id="label" class="form-select form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Cari Label -</option>
                                         @if (empty($listLabels1))
-                                            {{-- Empty State --}}
                                         @else
                                             @foreach ($listLabels1 as $listLabels1)
                                                 <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
@@ -273,7 +205,6 @@
                                     </select>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                     <div class="form-group mt-2">
@@ -296,7 +227,6 @@
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
                         <button type="submit" class="button-save-transfer btn btn-lg btn-primary">Kirim</button>
                     </div>
-                    {{-- </form> --}}
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -305,7 +235,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modal-edit">
+    <div class="modal fade" id="modal-edit">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -351,8 +281,7 @@
                         <div class="col">
                             <label class="form-label">Data Baru</label>
                             <div class="dropdown-divier"></div>
-                            {{-- <form id="formEdit" method="POST" enctype="multipart/form-data" class="form-validate is-alter">
-                                @csrf --}}
+                            <input type="number" name="id" id="id" class="form-control" hidden>
                             <div class="form-group">
                                 <label class="form-label">Tgl. Permintaan</label>
                                 <div class="form-control-wrap">
@@ -366,10 +295,9 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <select id="label_update" name="label" class="form-control" data-search="on">
+                                    <select id="label_update" name="label" class="form-select form-control" data-search="on">
                                         <option value="default_option" disabled selected>- Cari Label -</option>
                                         @if (empty($listLabels2))
-                                            {{-- Empty State --}}
                                         @else
                                             @foreach ($listLabels2 as $listLabels2)
                                                 <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
@@ -381,7 +309,7 @@
                             <div class="form-group mt-2">
                                 <label class="form-label" for="email-address">Shift</label>
                                 <div class="form-control-wrap">
-                                    <select id="shift_update" name="shift" class="form-control" data-search="on">
+                                    <select id="shift_update" name="shift" class="form-select form-control" data-search="on">
                                         <option value="default_option" disabled selected>- Pilih Shift -</option>
                                         <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
                                         <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
@@ -409,7 +337,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="print">
+    <div class="modal fade" id="print">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -431,7 +359,7 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-control" data-search="on">
+                                <select class="form-select form-control" data-search="on">
                                     <option value="" selected disabled>- Pilih Label -</option>
                                     <option value="">Label 1</option>
                                     <option value="">Label 2</option>
@@ -504,24 +432,12 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            $('#label').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
-            $('#label_update').SumoSelect({
-                search: true,
-                searchText: 'Search Label',
-                placeholder: 'Select Label'
-            });
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-transfer-produksi') }}",
-                columns: [
-                    // {data: 'id', name: 'productions.id', orderable:true, searchable:false},
-                    {
+                columns: [{
                         data: 'tanggal_permintaan',
                         name: 'productions.tanggal_permintaan',
                         orderable: true,
@@ -559,13 +475,8 @@
                     }
                 ]
             });
-            /* $(".form-select").select2(); */
-            /* $('#datepicker').datepicker({
-                minDate: '+1d',
-                todayHighlight: true,
-                autoClose: true
-            }); */
-            $(document).on('click', '.edit-data', function() {
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
                 var tanggal_permintaan = $(this).data('tanggal-permintaan');
                 var label = $(this).data('label');
@@ -581,70 +492,74 @@
                     $('.shift_disabled').val(shift);
                 }
                 $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
+                $('#id').val(id);
+            });
+            $('.button-update-transfer').on('click', function(e) {
+                e.preventDefault();
+                var id = $('#id').val();
+                var tanggal_permintaan = $('.tanggal_permintaan_update').val();
+                var label = $('#label_update').val();
+                var shift = $('#shift_update').val();
+                var jumlah_permintaan = $('#jumlah_permintaan_update').val();
                 var url = '{{ route('update-transfer-produksi', ':id') }}';
                 url = url.replace(':id', id);
-                $('.button-update-transfer').on('click', function() {
-                    var tanggal_permintaan = $('.tanggal_permintaan_update').val();
-                    var label = $('#label_update').val();
-                    var shift = $('#shift_update').val();
-                    var jumlah_permintaan = $('#jumlah_permintaan_update').val();
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        enctype: 'multipart/form-data',
-                        data: {
-                            tanggal_permintaan: tanggal_permintaan,
-                            label: label,
-                            shift: shift,
-                            jumlah_permintaan: jumlah_permintaan
-                        },
-                        async: false,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountTransferProduction();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.tanggal_permintaan').val('{{ date('Y-m-d') }}');
-                                $('#label').val('');
-                                $('#shift').val('');
-                                $('#jumlah_permintaan').val('');
-                                $('.button-close-modal').trigger('click');
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountTransferProduction();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    enctype: 'multipart/form-data',
+                    data: {
+                        tanggal_permintaan: tanggal_permintaan,
+                        label: label,
+                        shift: shift,
+                        jumlah_permintaan: jumlah_permintaan
+                    },
+                    async: false,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountTransferProduction();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
                             //error.play();
                             //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.tanggal_permintaan').val('{{ date('Y-m-d') }}');
+                            $('#label').val('');
+                            $('#shift').val('');
+                            $('#jumlah_permintaan').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountTransferProduction();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
                         }
-                    });
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
                 });
             });
-            $(document).on('click', '.delete-data', function() {
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
                 var id = $(this).data('id');
                 var url = '{{ route('hapus-transfer-produksi', ':id') }}';
                 url = url.replace(':id', id);
@@ -712,7 +627,8 @@
                     }
                 });
             });
-            $('.button-save-transfer').on('click', function() {
+            $('.button-save-transfer').on('click', function(e) {
+                e.preventDefault();
                 var tanggal_permintaan = $('.tanggal_permintaan').val();
                 var label = $('#label').val();
                 var shift = $('#shift').val();

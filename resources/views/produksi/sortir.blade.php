@@ -8,33 +8,6 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-
 @section('produksi-menu-item')
     active current-page
 @endsection
@@ -45,59 +18,31 @@
     active
 @endsection
 @section('produksi-transfer-menu-item')
-    active current-page
 @endsection
 @section('produksi-trasfer-data-menu-item')
 @endsection
 @section('cracking-data-menu-item')
-    has-sub active current-page
 @endsection
 @section('produksi-harian-menu-item')
+    has-sub active current-page
 @endsection
-@section('produksi-harian-data-menu-item')
+@section('share-line-menu-item')
 @endsection
-@section('produksi-harian-report-menu-item')
+@section('sortir-menu-item')
+    active current-page
 @endsection
-@section('produksi-wip-menu-item')
-@endsection
-
-@section('users-menu-item')
-@endsection
-@section('user-menu-content')
-@endsection
-@section('user-menu')
-@endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
-
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
+@section('ultraviolet-menu-item')
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -106,12 +51,12 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a onclick="history.back()" style="cursor: pointer;">
+                                            <a href="{{ route('share-line') }}" style="cursor: pointer;">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Sortir
                                         </h3>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
                                             <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
@@ -126,9 +71,9 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
@@ -164,7 +109,6 @@
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <!-- With Footer Header -->
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataSorting->label }}
@@ -244,7 +188,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div><!-- .col -->
+                                                        </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
@@ -260,9 +204,9 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
@@ -307,9 +251,7 @@
                                                                     <tr>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        {{-- Berat Bruto Setelah Cracking input field read only --}}
                                                                         <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                                        {{-- Berat Keranjang input field type=text --}}
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Status</th>
@@ -345,9 +287,7 @@
                                                                     <tr>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        {{-- Berat Bruto Setelah Cracking input field read only --}}
                                                                         <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                                        {{-- Berat Keranjang input field type=text --}}
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                         <th>Status</th>
@@ -388,24 +328,18 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div><!-- .card-preview -->
+                                        </div>
                                         {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 @endsection
 
 @section('script')
@@ -682,7 +616,8 @@
                     },
                 ]
             });
-            $(document).on('click', '.tab-finish-toggler', function() {
+            $(document).on('click', '.tab-finish-toggler', function(e) {
+                e.preventDefault();
                 $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
@@ -691,7 +626,8 @@
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
             });
-            $(document).on('click', '.tab-reject-toggler', function() {
+            $(document).on('click', '.tab-reject-toggler', function(e) {
+                e.preventDefault();
                 $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
@@ -700,7 +636,8 @@
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
             });
-            $(document).on('click', '.tab-susut-toggler', function() {
+            $(document).on('click', '.tab-susut-toggler', function(e) {
+                e.preventDefault();
                 $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
@@ -946,7 +883,6 @@
                     var value = $(this).attr("data-idx");
                     idxmax = idxmax < value ? value : idxmax;
                 });
-                /* Finish */
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-sorting-' + idx).val()) || 0;
                 var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-sorting-' + idx).val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
@@ -977,14 +913,8 @@
                         }
                     });
                     $('#finish-berat-netto-sorting-' + idx).val(total_netto_finish);
-                    /* if (($('#finish-berat-bruto-sorting-' + idx).val() == 0)) {
-                        $('#finish-print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    } else {
-                        $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    } */
                     $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
-                /* Reject */
                 var reject_berat_bruto = parseFloat($('#reject-berat-bruto-sorting-' + idx).val()) || 0;
                 var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-sorting-' + idx).val()) || 0;
                 var reject_berat_netto = parseFloat($('#reject-berat-netto-sorting-' + idx).val()) || 0;
@@ -1015,15 +945,11 @@
                         }
                     });
                     $('#reject-berat-netto-sorting-' + idx).val(total_netto_reject);
-                    /* if (($('#reject-berat-bruto-sorting-' + idx).val() == 0)) {
-                        $('#reject-print-button-' + idx).addClass('disabled').attr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    } else {
-                        $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                    } */
                     $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
-            $(document).on('click', '.printed', function() {
+            $(document).on('click', '.printed', function(e) {
+                e.preventDefault();
                 var sid = $(this).closest('tr').find('#loop-delete').val();
                 var zid = $(this).closest('tr').find('#zid').val();
                 var berat_bruto_sorting = $(this).closest('tr').find('.berat-bruto-sorting').val();
@@ -1100,7 +1026,8 @@
                     $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
             });
-            $(document).on('click', '.reset-selected-row', function() {
+            $(document).on('click', '.reset-selected-row', function(e) {
+                e.preventDefault();
                 var sid = $(this).closest('tr').find('#loop-delete').val();
                 var zid = $(this).closest('tr').find('#zid').val();
                 var url_delete = '{{ route('hapus-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
@@ -1164,7 +1091,8 @@
                     }
                 });
             });
-            $(document).on('click', '.save-all-row', function() {
+            $(document).on('click', '.save-all-row', function(e) {
+                e.preventDefault();
                 var url_save_all = '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                 window.location.href = url_save_all;
             });

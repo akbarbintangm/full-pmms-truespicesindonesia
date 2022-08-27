@@ -150,8 +150,8 @@ class SupplierController extends Controller
             $newName = Str::title($request['nama_supplier']);
             $newCode = Str::upper($request['kode_supplier']);
             $editSupplier = DB::table('suppliers')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
+            ->where('suppliers.id', $id)
+            /* ->orWhere('suppliers.id', $request['id']) */
             ->update(array(
                 'nama_supplier'=>$newName,
                 'kode_supplier'=>$newCode,
