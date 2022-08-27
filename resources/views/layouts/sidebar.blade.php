@@ -80,7 +80,8 @@
                         </div>
                         <div class="dropdown-inner">
                             <ul class="link-list">
-                                <li><a onClick="window.location.href='{{ route('auth-logout') }}';" style="cursor: pointer;"><em class="icon ni ni-signout"></em><span>Sign out</span></a></li>
+                                <li><a onClick="window.location.href='{{ route('auth-logout') }}';" style="cursor: pointer;"><em class="icon ni ni-signout"></em><span>Sign
+                                            out</span></a></li>
                             </ul>
                         </div>
                     </div>
@@ -157,6 +158,17 @@
                             <span class="nk-menu-icon"><em class="icon ni ni-repeat-fill"></em></span>
                             <span class="nk-menu-text">Harian Produksi</span>
                         </a>
+                        <ul class="nk-menu-sub">
+                            <li class="nk-menu-item @yield('share-line-menu-item')">
+                                <a href="{{ route('share-line') }}" class="nk-menu-link"><span class="nk-menu-text">Share Line</span></a>
+                            </li>
+                            <li class="nk-menu-item @yield('sortir-report-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Sortir</span></a>
+                            </li>
+                            <li class="nk-menu-item @yield('ultraviolet-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Ultraviolet</span></a>
+                            </li>
+                        </ul>
                     </li>
                 </ul>
             </div>
