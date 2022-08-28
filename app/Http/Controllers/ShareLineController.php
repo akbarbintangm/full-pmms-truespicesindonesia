@@ -285,11 +285,6 @@ class ShareLineController extends Controller
         }
     }
 
-    public function create()
-    {
-        //
-    }
-
     public function store(Request $request)
     {
         if($request->ajax()) {
@@ -297,6 +292,7 @@ class ShareLineController extends Controller
             $idData = explode(',',$newData);
             $list_user = $request['id_user_line'];
             $list_user = implode(',', $list_user);
+            $pluck_label = DB::table('labels')->where('labels.id', $idData[1])->pluck('labels.label')->first();
             $add_share_line = DB::table('share_lines')
             ->insert([
                 'id_production'=>$idData[0],
@@ -315,9 +311,9 @@ class ShareLineController extends Controller
             DB::table('histories')
             ->insert([
                 'name_history'=>'Add Share Line',
-                'content_history'=>'Tambah Share Line',
+                'content_history'=>'Tambah Share Line - '.$pluck_label,
                 'alert_history'=>'success',
-                'action_history'=>'check',
+                'action_history'=>'plus',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -325,32 +321,23 @@ class ShareLineController extends Controller
                 'updated_at'=>Carbon::now()
             ]);
             if($add_share_line) {
-                return json_encode(['code'=>1,'message'=>'Simpan Share Line Berhasil.']);
+                return json_encode(['code'=>1,'message'=>'Simpan Share Line Berhasil. '.$pluck_label]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Simpan gagal, serta gagal ditambahkan ke Share Line.']);
+                return json_encode(['code'=>0,'message'=>'Simpan Share Line '.$pluck_label.' gagal']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
 
-    public function show()
-    {
-        //
-    }
-
-    public function edit()
-    {
-        //
-    }
-
     public function update(Request $request, $id)
     {
-        //if($request->ajax()) {
+        if($request->ajax()) {
             $newData = str_replace('-',',',$request['id_label']);
             $idData = explode(',',$newData);
             $list_user = $request['id_user_line'];
             $list_user = implode(',', $list_user);
+            $pluck_label = DB::table('labels')->where('labels.id', $idData[1])->pluck('labels.label')->first();
             $update_share_line = DB::table('share_lines')
             ->where('share_lines.id',$id)
             ->update(array(
@@ -367,9 +354,9 @@ class ShareLineController extends Controller
             DB::table('histories')
             ->insert([
                 'name_history'=>'Update Share Line',
-                'content_history'=>'Update Share Line',
-                'alert_history'=>'success',
-                'action_history'=>'check',
+                'content_history'=>'Update Share Line - '.$pluck_label,
+                'alert_history'=>'warning',
+                'action_history'=>'edit',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -377,13 +364,13 @@ class ShareLineController extends Controller
                 'updated_at'=>Carbon::now()
             ]);
             if($update_share_line) {
-                return json_encode(['code'=>1,'message'=>'Simpan Share Line Berhasil.']);
+                return json_encode(['code'=>1,'message'=>'Update Share Line '.$pluck_label.' berhasil.']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Simpan gagal.']);
+                return json_encode(['code'=>0,'message'=>'Update Share Line '.$pluck_label.' gagal.']);
             }
-        /* } else {
+        } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function destroy(Request $request, $id)
@@ -391,18 +378,24 @@ class ShareLineController extends Controller
         if ($request->ajax()) {
             $pluckLine = DB::table('share_lines')->where('id',$id)->pluck('line');
             $newDataLine = str_replace(array('[','"',']'), '', $pluckLine[0]);
+            $pluckIdLabel = DB::table('share_lines')->where('id',$id)->pluck('id_label');
+            $newDataLabel = str_replace(array('[','"',']'), '', $pluckIdLabel[0]);
+            $pluck_label = DB::table('labels')->where('labels.id', $newDataLabel)->pluck('labels.label')->first();
             $deleteShareLine = DB::table('share_lines')
                 ->where('share_lines.id', $id)
                 ->delete();
-            /* DB::table('sortings')
+            DB::table('sortings')
                 ->where('sortings.id_share_line', $id)
-                ->delete(); */
+                ->delete();
+            DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->delete();
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Delete Share Line',
-                    'content_history'=>'Hapus Share Line Berhasil - Line '.$newDataLine,
-                    'alert_history'=>'success',
-                    'action_history'=>'plus',
+                    'content_history'=>'Hapus Share Line Berhasil - Line '.$newDataLine.', Label '.$pluck_label,
+                    'alert_history'=>'danger',
+                    'action_history'=>'trash',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -410,7 +403,7 @@ class ShareLineController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if($deleteShareLine) {
-                return json_encode(['code'=>1,'message'=>'Share Line berhasil dihapus']);
+                return json_encode(['code'=>1,'message'=>'Share Line berhasil dihapus - Line '.$newDataLine.', Label '.$pluck_label]);
             } else {
                 return json_encode(['code'=>0,'message'=>'Share Line gagal dihapus, mohon coba lagi.']);
             }

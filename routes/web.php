@@ -141,6 +141,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print/count', 'get_count_label_print')->name('count-label-print');
         Route::get('/label-print/sack/add', 'add_sack_weight')->name('tambah-sak-label-print');
         Route::get('/label-print/add', 'create')->name('tambah-label-print');
+        Route::get('/label-print/raw-material/view', 'get_raw_material')->name('raw-material-label-print');
+        Route::get('/label-print/supplier/view', 'get_supplier')->name('supplier-label-print');
         Route::get('/label-print/{id}/update', 'update')->name('update-label-print');
         Route::get('/label-print/{id}/destroy', 'destroy')->name('hapus-label-print');
     });
@@ -172,10 +174,11 @@ Route::middleware(['auth'])->group(function () {
         // Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
 
         /* Transfer */
-        Route::get('/transfer-produksi', 'trf_production')->name('transfer-produksi');
+        Route::get('/transfer-produksi', 'index')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
         Route::get('/transfer-produksi/count', 'get_count_trf_production')->name('count-transfer-produksi');
         Route::get('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
+        Route::get('/transfer-produksi/label/view', 'get_label')->name('label-transfer-produksi');
         Route::get('/transfer-produksi/{id}/update', 'update_trf_production')->name('update-transfer-produksi');
         Route::get('/transfer-produksi/{id}/destroy', 'delete_trf_production')->name('hapus-transfer-produksi');
 

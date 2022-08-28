@@ -494,6 +494,7 @@ class SortingController extends Controller
     public function search_finish_sorting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $get_no_bagian = DB::table('label_details')
                 ->where('label_details.label_detail_barcode', $request['finish_searchbarcode'])
                 ->where('label_details.id_label', $idl)
@@ -587,9 +588,9 @@ class SortingController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Add Sorting Finish',
-                                    'content_history' => 'Tambah Sortir Finish - ' . $idl . ' - ' . $get_no_bagian,
+                                    'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian,
                                     'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'action_history' => 'plus',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -599,9 +600,9 @@ class SortingController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Update Cracking',
-                                    'content_history' => 'Update Cracking - ' . $idl . ' - ' . $get_no_bagian,
-                                    'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                    'alert_history' => 'warning',
+                                    'action_history' => 'edit',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -629,6 +630,7 @@ class SortingController extends Controller
     public function search_reject_sorting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $get_no_bagian = DB::table('label_details')
                 ->where('label_details.label_detail_barcode', $request['reject_searchbarcode'])
                 ->where('label_details.id_label', $idl)
@@ -721,10 +723,10 @@ class SortingController extends Controller
                         if($calcShrinkSorting) {
                             DB::table('histories')
                                 ->insert([
-                                    'name_history' => 'Add Sorting Reject',
-                                    'content_history' => 'Tambah Sortir Reject - ' . $idl . ' - ' . $get_no_bagian,
+                                    'name_history' => 'Add Sorting Finish',
+                                    'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian,
                                     'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'action_history' => 'plus',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -734,9 +736,9 @@ class SortingController extends Controller
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Update Cracking',
-                                    'content_history' => 'Update Cracking - ' . $idl . ' - ' . $get_no_bagian,
-                                    'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                    'alert_history' => 'warning',
+                                    'action_history' => 'edit',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -764,6 +766,7 @@ class SortingController extends Controller
     public function store(Request $request, $id, $idp, $idl, $sid, $zid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $sorting_data = DB::table('sortings')
                 ->where('id', $zid)
                 ->where('id_share_line', $id)
@@ -866,10 +869,10 @@ class SortingController extends Controller
                                 ));
                                 DB::table('histories')
                                 ->insert([
-                                    'name_history' => 'Save Sorting',
-                                    'content_history' => 'Simpan Sorting Berhasil - ',
-                                    'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'name_history' => 'Save Sorting Finish',
+                                    'content_history' => 'Simpan Sorting Finish Berhasil - '.$pluck_label.' - '.$sid,
+                                    'alert_history' => 'warning',
+                                    'action_history' => 'edit',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -878,17 +881,17 @@ class SortingController extends Controller
                                 ]);
                                 DB::table('histories')
                                 ->insert([
-                                    'name_history' => 'Save Ultraviolet',
-                                    'content_history' => 'Simpan Ultraviolet Berhasil - ',
+                                    'name_history' => 'Save Ultraviolet Finish',
+                                    'content_history' => 'Simpan Ultraviolet Finish Berhasil - '.$pluck_label.' - '.$sid,
                                     'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'action_history' => 'plus',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                                return json_encode(['code' => 1, 'message' => 'Simpan Sorting Berhasil: ']);
+                                return json_encode(['code' => 1, 'message' => 'Simpan Sorting Finish Berhasil, dan sudah masuk ke UV']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                             }
@@ -924,10 +927,10 @@ class SortingController extends Controller
                                 ));
                                 DB::table('histories')
                                 ->insert([
-                                    'name_history' => 'Save Sorting',
-                                    'content_history' => 'Simpan Sorting Berhasil - ',
-                                    'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'name_history' => 'Save  Reject',
+                                    'content_history' => 'Simpan  Reject Berhasil - '.$pluck_label.' - '.$sid,
+                                    'alert_history' => 'warning',
+                                    'action_history' => 'edit',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
@@ -936,17 +939,17 @@ class SortingController extends Controller
                                 ]);
                                 DB::table('histories')
                                 ->insert([
-                                    'name_history' => 'Save Ultraviolet',
-                                    'content_history' => 'Simpan Ultraviolet Berhasil - ',
+                                    'name_history' => 'Save Ultraviolet Reject',
+                                    'content_history' => 'Simpan Ultraviolet Reject Berhasil - '.$pluck_label.' - '.$sid,
                                     'alert_history' => 'success',
-                                    'action_history' => 'check',
+                                    'action_history' => 'plus',
                                     'status' => 1,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                                return json_encode(['code' => 1, 'message' => 'Simpan Sorting Berhasil: ']);
+                                return json_encode(['code' => 1, 'message' => 'Simpan Reject Berhasil, dan sudah masuk ke UV']);
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                             }
@@ -968,6 +971,7 @@ class SortingController extends Controller
     public function destroy(Request $request, $id, $idp, $idl, $sid, $zid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $delete_sorting = DB::table('sortings')
                 ->where('sortings.id', $zid)
                 ->where('sortings.id_production', $idp)
@@ -993,9 +997,9 @@ class SortingController extends Controller
                 DB::table('histories')
                 ->insert([
                     'name_history' => 'Update Cracking',
-                    'content_history' => 'Update Cracking - ' . $sid,
-                    'alert_history' => 'success',
-                    'action_history' => 'plus',
+                    'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $sid,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -1006,16 +1010,16 @@ class SortingController extends Controller
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Delete Sortir',
-                        'content_history' => 'Delete Sortir',
-                        'alert_history' => 'success',
-                        'action_history' => 'plus',
+                        'content_history' => 'Delete Sortir - ' . $pluck_label . ' - ' . $sid,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
                         'status' => 1,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. <br> Cracking. : ' . $sid]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : ' . $pluck_label . ' - ' . $sid]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
                 }
@@ -1024,16 +1028,16 @@ class SortingController extends Controller
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Delete Sortir',
-                        'content_history' => 'Delete Sortir',
-                        'alert_history' => 'success',
-                        'action_history' => 'plus',
+                        'content_history' => 'Delete Sortir - ' . $pluck_label . ' - ' . $sid,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
                         'status' => 1,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. <br> Cracking. : ' . $sid]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : ' . $pluck_label . ' - ' . $sid]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
                 }

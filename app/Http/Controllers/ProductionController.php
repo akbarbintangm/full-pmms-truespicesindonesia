@@ -20,24 +20,15 @@ class ProductionController extends Controller
 {
     public function index()
     {
-        //
-    }
-
-    public function trf_production()
-    {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalProductions = DB::table('productions')->count();
-        $listLabels1 = DB::table('labels')->get();
-        $listLabels2 = DB::table('labels')->get();
         return view('produksi/transfer-produksi', compact(
             'firstName',
             'lastName',
-            'countTotalProductions',
-            'listLabels1',
-            'listLabels2'
+            'countTotalProductions'
         ));
     }
 
@@ -49,6 +40,32 @@ class ProductionController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_label(Request $request) {
+        if ($request->ajax()) {
+            $listRawMaterial =
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('labels')->select('labels.*')->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('labels')->select('labels.*')
+                ->where('labels.label', 'LIKE', "%$term%")
+                ->orWhere('labels.label_barcode', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+            }
+            return response()->json($formatted_tags);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
@@ -112,6 +129,10 @@ class ProductionController extends Controller
     public function create_trf_production(Request $request)
     {
         if ($request->ajax()) {
+            $label = DB::table('labels')
+                ->where('labels.id', $request['label'])
+                ->pluck('labels.label')
+                ->first();
             $addTransferProduction = DB::table('productions')
                 ->insert([
                     'tanggal_permintaan'=>$request['tanggal_permintaan'],
@@ -127,7 +148,7 @@ class ProductionController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Add Transfer Production',
-                    'content_history'=>'Tambah Transfer Produksi Berhasil',
+                    'content_history'=>'Tambah Transfer Produksi. '.$label.' - '.$request['tanggal_permintaan'],
                     'alert_history'=>'success',
                     'action_history'=>'plus',
                     'status'=>1,
@@ -137,9 +158,9 @@ class ProductionController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if($addTransferProduction) {
-                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil dibuat']);
+                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil dibuat. '.$label.' - '.$request['tanggal_permintaan']]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Transfer Produksi gagal dibuat, mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Transfer Produksi '.$label.' - '.$request['tanggal_permintaan'].' gagal dibuat, mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -149,6 +170,10 @@ class ProductionController extends Controller
     public function update_trf_production(Request $request, $id)
     {
         if ($request->ajax()) {
+            $label = DB::table('labels')
+                ->where('labels.id', $request['label'])
+                ->pluck('labels.label')
+                ->first();
             $editTransferProduction = DB::table('productions')
                 ->where('id', $id)
                 ->orWhere('id',$request['id'])
@@ -165,9 +190,9 @@ class ProductionController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Update Transfer Production',
-                    'content_history'=>'Edit Transfer Produksi Berhasil',
-                    'alert_history'=>'success',
-                    'action_history'=>'plus',
+                    'content_history'=>'Edit Transfer Produksi Berhasil '.$label.' - '.$request['tanggal_permintaan'],
+                    'alert_history'=>'warning',
+                    'action_history'=>'edit',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -175,9 +200,9 @@ class ProductionController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if($editTransferProduction) {
-                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil update']);
+                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil diupdate. '.$label.' - '.$request['tanggal_permintaan']]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Transfer Produksi gagal update, mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Transfer Produksi '.$label.' - '.$request['tanggal_permintaan'].' gagal diupdate, mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -195,12 +220,24 @@ class ProductionController extends Controller
             DB::table('production_details')
                 ->where('production_details.id_production', $id)
                 ->delete();
+            DB::table('crackings')
+                ->where('crackings.id_production', $id)
+                ->delete();
+            DB::table('share_lines')
+                ->where('share_lines.id_production', $id)
+                ->delete();
+            DB::table('sortings')
+                ->where('sortings.id_production', $id)
+                ->delete();
+            DB::table('ultraviolets')
+                ->where('ultraviolets.id_production', $id)
+                ->delete();
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Delete Transfer Production',
                     'content_history'=>'Hapus Transfer Produksi Berhasil - '.$newDataId,
-                    'alert_history'=>'success',
-                    'action_history'=>'plus',
+                    'alert_history'=>'danger',
+                    'action_history'=>'trash',
                     'status'=>1,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -208,9 +245,9 @@ class ProductionController extends Controller
                     'updated_at'=>Carbon::now()
                 ]);
             if($deleteTransferProduction) {
-                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil dihapus']);
+                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil dihapus. '.$newDataId]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Transfer Produksi gagal dihapus, mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Transfer Produksi '.$newDataId.' gagal dihapus, mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

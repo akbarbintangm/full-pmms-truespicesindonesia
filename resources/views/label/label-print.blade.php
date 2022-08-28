@@ -137,30 +137,16 @@
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label" for="email-address">Bahan Baku</label>
                             <div class="form-control-wrap">
-                                <select name="bahan_baku" class="form-select form-control" id="bbSelect" data-search="on">
-                                    <option value="default_option" disabled>- Pilih Bahan Baku -</option>
-                                    @if (empty($listRawMaterial))
-                                    @else
-                                        @foreach ($listRawMaterial as $listRawMaterial)
-                                            <option value="{{ $listRawMaterial->kode_bahan_baku }}">
-                                                {{ $listRawMaterial->nama_bahan_baku }}</option>
-                                        @endforeach
-                                    @endif
+                                <select name="bahan_baku" class="form-control" id="bbSelect" data-search="on">
+                                    <option value="default_option" disabled selected>- Pilih Bahan Baku -</option>
                                 </select>
                             </div>
                         </div>
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label">Supplier</label>
                             <div class="form-control-wrap">
-                                <select name="supplier" class="form-select form-control" data-search="on" id="supSelect">
-                                    <option value="default_option" disabled>- Pilih Supplier -</option>
-                                    @if (empty($listSupplier))
-                                    @else
-                                        @foreach ($listSupplier as $listSupplier)
-                                            <option value="{{ $listSupplier->kode_supplier }}">
-                                                {{ $listSupplier->nama_supplier }}</option>
-                                        @endforeach
-                                    @endif
+                                <select name="supplier" class="form-control" id="supSelect" data-search="on">
+                                    <option value="default_option" disabled selected>- Pilih Supplier -</option>
                                 </select>
                             </div>
                         </div>
@@ -263,32 +249,18 @@
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
                                         <input type="number" name="id" id="id" class="form-control" hidden>
-                                        <select name="bahan_baku" class="form-select form-control" id="bbSelectUpdate" data-search="on">
+                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate" data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Bahan Baku -
                                             </option>
-                                            @if (empty($listRawMaterials2))
-                                            @else
-                                                @foreach ($listRawMaterials2 as $listRawMaterials2)
-                                                    <option value="{{ $listRawMaterials2->kode_bahan_baku }}">
-                                                        {{ $listRawMaterials2->nama_bahan_baku }}</option>
-                                                @endforeach
-                                            @endif
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Supplier</label>
                                     <div class="form-control-wrap">
-                                        <select name="supplier" class="form-select form-control" data-search="on" id="supSelectUpdate">
+                                        <select name="supplier" class="form-control" id="supSelectUpdate" data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Supplier -
                                             </option>
-                                            @if (empty($listSuppliers2))
-                                            @else
-                                                @foreach ($listSuppliers2 as $listSuppliers2)
-                                                    <option value="{{ $listSuppliers2->kode_supplier }}">
-                                                        {{ $listSuppliers2->nama_supplier }}</option>
-                                                @endforeach
-                                            @endif
                                         </select>
                                     </div>
                                 </div>
@@ -353,7 +325,7 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-select form-control" data-search="on">
+                                <select class="form-control" data-search="on">
                                     <option value="" selected disabled>- Pilih Label -</option>
                                     <option value="">Label 1</option>
                                     <option value="">Label 2</option>
@@ -389,7 +361,19 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
+        function resetInputForm() {
+            $('#bbSelect').val('');
+            $('#supSelect').val('');
+            $('#inPO').val('');
+            $('#berat_estimasi').val('');
+            $('#bbSelectUpdate').val('');
+            $('#supSelectUpdate').val('');
+            $('#inPOUpdate').val('');
+            $('#berat_estimasi_update').val('');
+        }
+
         function reloadCountLabel(data) {
             $.ajaxSetup({
                 headers: {
@@ -426,22 +410,98 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            $('#bbSelect').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
+            $('#bbSelect').select2({
+                placeholder: 'Pilih Bahan Baku',
+                ajax: {
+                    url: '{{ route('raw-material-label-print') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('#supSelect').select2({
+                placeholder: 'Pilih Supplier',
+                ajax: {
+                    url: '{{ route('supplier-label-print') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('#bbSelectUpdate').select2({
+                placeholder: 'Pilih Bahan Baku',
+                ajax: {
+                    url: '{{ route('raw-material-label-print') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('#supSelectUpdate').select2({
+                placeholder: 'Pilih Supplier',
+                ajax: {
+                    url: '{{ route('supplier-label-print') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('#bbSelect').on('change', function() {
+                $('#valBB').html($('#bbSelect').val());
+            });
+            $('#supSelect').on('change', function() {
+                $('#valSup').html($('#supSelect').val());
+            });
+            $('#inPO').on('keyup', function() {
                 $('#valPO').html($('#inPO').val());
             });
-            $('#bbSelectUpdate').change(function() {
-                $('#valBBUpdate').html($(this).val());
-            }).change();
-            $('#supSelectUpdate').change(function() {
-                $('#valSupUpdate').html($(this).val());
-            }).change();
-            $('#inPOUpdate').keyup(function() {
+            $('#bbSelectUpdate').on('change', function() {
+                $('#valBBUpdate').html($('#bbSelectUpdate').val());
+            });
+            $('#supSelectUpdate').on('change', function() {
+                $('#valSupUpdate').html($('#supSelectUpdate').val());
+            });
+            $('#inPOUpdate').on('keyup', function() {
                 $('#valPOUpdate').html($('#inPOUpdate').val());
             });
             var table = $('.table').DataTable({
@@ -531,14 +591,11 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('#bbSelect').val('- Pilih Bahan Baku -');
-                            $('#supSelect').val('- Pilih Supplier -');
-                            $('#inPO').val('');
-                            $('#berat_estimasi').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountLabel();
                             reloadDotsNotifications();
+                            resetInputForm();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',
@@ -599,6 +656,7 @@
                                 $('.table').DataTable().ajax.reload(null, false);
                                 reloadCountLabel();
                                 reloadDotsNotifications();
+                                resetInputForm();
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',
@@ -666,14 +724,11 @@
                         //error.play();
                         //clearconsole();
                     } else if (data.code == 1) {
-                        $('#bbSelect').val('- Pilih Bahan Baku -');
-                        $('#supSelect').val('- Pilih Supplier -');
-                        $('#inPO').val('');
-                        $('#berat_estimasi').val('');
                         $('.button-close-modal').trigger('click');
                         $('.table').DataTable().ajax.reload(null, false);
                         reloadCountLabel();
                         reloadDotsNotifications();
+                        resetInputForm();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'success',

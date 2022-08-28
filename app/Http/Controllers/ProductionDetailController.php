@@ -250,7 +250,7 @@ class ProductionDetailController extends Controller
 
     public function search(Request $request, $id, $sid)
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
             $get_id_label = DB::table('productions')
                 ->join('labels', 'labels.id', 'productions.id_label')
                 ->join('label_details', 'label_details.id_label', 'labels.id')
@@ -265,6 +265,7 @@ class ProductionDetailController extends Controller
                 ->where('productions.id_label', $sid)
                 ->pluck('labels.id')
                 ->first();
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $get_no_bagian = DB::table('label_details')
                 ->join('labels', 'labels.id', 'label_details.id_label')
                 ->select(
@@ -333,9 +334,9 @@ class ProductionDetailController extends Controller
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Add Transfer Production',
-                            'content_history' => 'Tambah Transfer Produksi - ' . $get_id_label . ' - ' . $get_no_bagian,
+                            'content_history' => 'Tambah Transfer Produksi - ' . $pluck_label . ' - ' . $get_no_bagian,
                             'alert_history' => 'success',
-                            'action_history' => 'check',
+                            'action_history' => 'plus',
                             'status' => 1,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
@@ -345,9 +346,9 @@ class ProductionDetailController extends Controller
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Update Label Detail',
-                            'content_history' => 'Update Label Detail - ' . $get_id_label . ' - ' . $get_no_bagian,
-                            'alert_history' => 'success',
-                            'action_history' => 'check',
+                            'content_history' => 'Update Label Detail - ' . $pluck_label . ' - ' . $get_no_bagian,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
                             'status' => 1,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
@@ -365,14 +366,15 @@ class ProductionDetailController extends Controller
             } else if (!$check_data) {
                 return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih!']);
             }
-        /* } else {
+        } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function create(Request $request, $id, $sid, $tid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $production_details_data = DB::table('production_details')
                 ->where('id_production', $id)
                 ->where('id_label', $sid)
@@ -396,10 +398,10 @@ class ProductionDetailController extends Controller
                     ));
                 DB::table('histories')
                     ->insert([
-                        'name_history' => 'Save Transfer Production',
-                        'content_history' => 'Simpan Transfer Produksi - ' . $sid . ' - ' . $tid,
-                        'alert_history' => 'success',
-                        'action_history' => 'check',
+                        'name_history' => 'Update Transfer Production',
+                        'content_history' => 'Update Transfer Produksi - ' . $pluck_label . ' - ' . $tid,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
                         'status' => 1,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
@@ -457,9 +459,9 @@ class ProductionDetailController extends Controller
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Save Cracking',
-                            'content_history' => 'Simpan Cracking - ' . $sid . ' - ' . $tid,
+                            'content_history' => 'Simpan Cracking - ' . $pluck_label . ' - ' . $tid,
                             'alert_history' => 'success',
-                            'action_history' => 'check',
+                            'action_history' => 'plus',
                             'status' => 1,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
@@ -483,6 +485,7 @@ class ProductionDetailController extends Controller
     public function update_demand(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $viewDemand = DB::table('productions')
                 ->where('id', $id)
                 ->where('id_label', $sid)
@@ -497,10 +500,22 @@ class ProductionDetailController extends Controller
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
+            DB::table('histories')
+                ->insert([
+                    'name_history' => 'Add Demand',
+                    'content_history' => 'Tambah Permintaan '.$request['total_demand'].' karung pada '.$pluck_label,
+                    'alert_history' => 'success',
+                    'action_history' => 'plus',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
             if ($production_details_demand) {
-                return json_encode(['code' => 1, 'message' => 'Tambah Permintaan Berhasil']);
+                return json_encode(['code' => 1, 'message' => 'Tambah Permintaan '.$request['total_demand'].' Karung Berhasil']);
             } else {
-                return json_encode(['code' => 0, 'message' => 'Tambah Permintaan gagal']);
+                return json_encode(['code' => 0, 'message' => 'Tambah Permintaan '.$request['total_demand'].' gagal']);
             }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
@@ -516,6 +531,7 @@ class ProductionDetailController extends Controller
     public function destroy(Request $request, $id, $sid, $tid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $deleteDetailTransferProduction = DB::table('production_details')
                 ->where('production_details.id_production', $id)
                 ->where('production_details.id_label', $sid)
@@ -532,9 +548,9 @@ class ProductionDetailController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history' => 'Delete Transfer Production',
-                    'content_history' => 'Hapus Transfer Produksi - ' . $sid . ' - ' . $tid,
-                    'alert_history' => 'success',
-                    'action_history' => 'check',
+                    'content_history' => 'Hapus Transfer Produksi - '.$pluck_label.' - '.$tid,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -544,9 +560,9 @@ class ProductionDetailController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history' => 'Update Label Detail',
-                    'content_history' => 'Update Label Detail - ' . $id . ' - ' . $sid,
-                    'alert_history' => 'success',
-                    'action_history' => 'check',
+                    'content_history' => 'Update Label Detail - '.$pluck_label,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -554,7 +570,7 @@ class ProductionDetailController extends Controller
                     'updated_at' => Carbon::now()
                 ]);
             if ($deleteDetailTransferProduction) {
-                return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil: ']);
+                return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil '.$pluck_label.'-'.$tid]);
             } else {
                 return json_encode(['code' => 0, 'message' => 'Hapus gagal']);
             }
@@ -566,6 +582,7 @@ class ProductionDetailController extends Controller
     public function destroy_all(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $deleteAllDetailTransferProduction = DB::table('production_details')
                 ->where('production_details.id_production', $id)
                 ->delete();
@@ -579,9 +596,9 @@ class ProductionDetailController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history' => 'Delete Transfer Production',
-                    'content_history' => 'Hapus Transfer Produksi - ' . $id . ' - ' . $sid,
-                    'alert_history' => 'success',
-                    'action_history' => 'check',
+                    'content_history' => 'Hapus Transfer Produksi - '.$pluck_label,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -591,9 +608,9 @@ class ProductionDetailController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history' => 'Update Label Detail',
-                    'content_history' => 'Update Label Detail - ' . $id . ' - ' . $sid,
-                    'alert_history' => 'success',
-                    'action_history' => 'check',
+                    'content_history' => 'Update Label Detail - '.$pluck_label,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -601,7 +618,7 @@ class ProductionDetailController extends Controller
                     'updated_at' => Carbon::now()
                 ]);
             if ($deleteAllDetailTransferProduction) {
-                return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil: ']);
+                return json_encode(['code' => 1, 'message' => 'Hapus Transfer Detail Berhasil '.$pluck_label]);
             } else {
                 return json_encode(['code' => 0, 'message' => 'Hapus gagal']);
             }

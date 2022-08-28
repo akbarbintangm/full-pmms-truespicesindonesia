@@ -25,22 +25,10 @@ class LabelController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalLabel = DB::table('labels')->count();
-        $listRawMaterial = DB::table('raw_materials')->where('status',1)->get();
-        $listSupplier = DB::table('suppliers')->where('status',1)->get();
-        $listRawMaterials = DB::table('raw_materials')->where('status',1)->get();
-        $listSuppliers = DB::table('suppliers')->where('status',1)->get();
-        $listRawMaterials2 = DB::table('raw_materials')->where('status',1)->get();
-        $listSuppliers2 = DB::table('suppliers')->where('status',1)->get();
         return view('label/label-print', compact(
             'firstName',
             'lastName',
-            'countTotalLabel',
-            'listRawMaterial',
-            'listSupplier',
-            'listRawMaterials',
-            'listSuppliers',
-            'listRawMaterials2',
-            'listSuppliers2'
+            'countTotalLabel'
         ));
     }
 
@@ -52,6 +40,62 @@ class LabelController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_raw_material(Request $request) {
+        if ($request->ajax()) {
+            $listRawMaterial =
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('raw_materials')->select('raw_materials.*')->where('raw_materials.status',1)->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->kode_bahan_baku, 'text' => $tag->kode_bahan_baku.' - '.$tag->nama_bahan_baku];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('raw_materials')
+                ->select('raw_materials.*')
+                ->where('raw_materials.status',1)
+                ->where('raw_materials.nama_bahan_baku', 'LIKE', "%$term%")
+                ->orWhere('raw_materials.kode_bahan_baku', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->kode_bahan_baku, 'text' => $tag->kode_bahan_baku.' - '.$tag->nama_bahan_baku];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_supplier(Request $request) {
+        if ($request->ajax()) {
+            $listRawMaterial =
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('suppliers')->select('suppliers.*')->where('suppliers.status',1)->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->kode_supplier, 'text' => $tag->kode_supplier.' - '.$tag->nama_supplier];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('suppliers')
+                ->select('suppliers.*')
+                ->where('suppliers.status',1)
+                ->where('suppliers.nama_supplier', 'LIKE', "%$term%")
+                ->orWhere('suppliers.kode_supplier', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->kode_supplier, 'text' => $tag->kode_supplier.' - '.$tag->nama_supplier];
+            }
+            return response()->json($formatted_tags);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
@@ -138,7 +182,7 @@ class LabelController extends Controller
                 'name_history'=>'Add Label',
                 'content_history'=>'Tambah Label Berhasil - '.$label,
                 'alert_history'=>'success',
-                'action_history'=>'check',
+                'action_history'=>'plus',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -148,7 +192,7 @@ class LabelController extends Controller
             if($addLabel) {
                 return json_encode(['code'=>1,'message'=>'Label berhasil ditambahkan. Label: '.$label]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Label gagal ditambahkan. Label: '.$label.', mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Label '.$label.' gagal ditambahkan. Mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -196,8 +240,8 @@ class LabelController extends Controller
             ->insert([
                 'name_history'=>'Edit Label',
                 'content_history'=>'Update Label Berhasil - '.$label,
-                'alert_history'=>'success',
-                'action_history'=>'check',
+                'alert_history'=>'warning',
+                'action_history'=>'edit',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -205,9 +249,9 @@ class LabelController extends Controller
                 'updated_at'=>Carbon::now()
             ]);
             if($editLabel) {
-                return json_encode(['code'=>1,'message'=>'Label berhasil ditambahkan. Label: '.$label]);
+                return json_encode(['code'=>1,'message'=>'Label berhasil diupdate. Label: '.$label]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Label gagal ditambahkan. Label: '.$label.', mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Label '.$label.' gagal diupdate. Mohon coba ulang.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -217,12 +261,12 @@ class LabelController extends Controller
     public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckId = DB::table('labels')->where('id',$id)->pluck('label');
-            $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+            $pluckLabel = DB::table('labels')->where('id',$id)->pluck('label');
+            $newDataLabel = str_replace(array('[','"',']'), '', $pluckLabel[0]);
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Delete Label',
-                    'content_history'=>'Hapus Label '.$newDataId,
+                    'content_history'=>'Hapus Label '.$newDataLabel,
                     'alert_history'=>'danger',
                     'action_history'=>'trash',
                     'status'=>1,
@@ -253,9 +297,9 @@ class LabelController extends Controller
                 ->where('share_lines.id_label', $id)
                 ->delete();
             if($deleteLabel) {
-                return json_encode(['code'=>1,'message'=>'Data Label berhasil dihapus']);
+                return json_encode(['code'=>1,'message'=>'Data Label berhasil dihapus. Label: '.$newDataLabel]);
             } else {
-                return json_encode(['code'=>0,'message'=>'Data Label gagal dihapus, mohon coba lagi.']);
+                return json_encode(['code'=>0,'message'=>'Data Label '.$newDataLabel.' gagal dihapus, mohon coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

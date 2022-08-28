@@ -194,14 +194,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <select name="label" id="label" class="form-select form-control form-control-lg" data-search="on">
+                                    <select name="label" id="label" class="label-select form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Cari Label -</option>
-                                        @if (empty($listLabels1))
-                                        @else
-                                            @foreach ($listLabels1 as $listLabels1)
-                                                <option value="{{ $listLabels1->id }}">{{ $listLabels1->label }}</option>
-                                            @endforeach
-                                        @endif
                                     </select>
                                 </div>
                             </div>
@@ -295,14 +289,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <select id="label_update" name="label" class="form-select form-control" data-search="on">
+                                    <select name="label" id="label_update" class="label-select form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Cari Label -</option>
-                                        @if (empty($listLabels2))
-                                        @else
-                                            @foreach ($listLabels2 as $listLabels2)
-                                                <option value="{{ $listLabels2->id }}">{{ $listLabels2->label }}</option>
-                                            @endforeach
-                                        @endif
                                     </select>
                                 </div>
                             </div>
@@ -396,7 +384,16 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/datepicker/1.0.10/datepicker.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>s
     <script>
+        function resetInputForm() {
+            $('.label-select').val('');
+            $('#shift').val('');
+            $('#shift_update').val('');
+            $('#jumlah_permintaan_update').val('');
+            $('#jumlah_permintaan').val('');
+        }
+
         function reloadCountTransferProduction(data) {
             $.ajaxSetup({
                 headers: {
@@ -432,6 +429,25 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            $('.label-select').select2({
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('label-transfer-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -531,14 +547,11 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('.tanggal_permintaan').val('{{ date('Y-m-d') }}');
-                            $('#label').val('');
-                            $('#shift').val('');
-                            $('#jumlah_permintaan').val('');
-                            $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
+                            $('.button-close-modal').trigger('click');
                             reloadCountTransferProduction();
                             reloadDotsNotifications();
+                            resetInputForm();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',
@@ -598,6 +611,7 @@
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountTransferProduction();
                                     reloadDotsNotifications();
+                                    resetInputForm();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
@@ -661,14 +675,11 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('.tanggal_permintaan').val('{{ date('Y-m-d') }}');
-                            $('#label').val('');
-                            $('#shift').val('');
-                            $('#jumlah_permintaan').val('');
-                            $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
+                            $('.button-close-modal').trigger('click');
                             reloadCountTransferProduction();
                             reloadDotsNotifications();
+                            resetInputForm();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',

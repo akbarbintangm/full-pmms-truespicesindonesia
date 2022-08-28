@@ -382,6 +382,7 @@ class UltravioletController extends Controller
     public function store(Request $request, $id, $idp, $idl, $sid, $zid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $ultraviolet_data = DB::table('ultraviolets')
                 ->where('id', $zid)
                 ->where('id_share_line', $id)
@@ -410,9 +411,9 @@ class UltravioletController extends Controller
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Update Ultraviolet',
-                            'content_history' => 'Update Ultraviolet - ' . $idl . ' - ' . $sid,
-                            'alert_history' => 'success',
-                            'action_history' => 'check',
+                            'content_history' => 'Update Ultraviolet - ' . $pluck_label . ' - ' . $sid,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
                             'status' => 1,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
@@ -478,8 +479,8 @@ class UltravioletController extends Controller
                             ->insert([
                                 'name_history' => 'Update Ultraviolet',
                                 'content_history' => 'Update Ultraviolet - ' . $newLabelUltraviolet,
-                                'alert_history' => 'success',
-                                'action_history' => 'check',
+                                'alert_history' => 'warning',
+                                'action_history' => 'edit',
                                 'status' => 1,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
@@ -508,8 +509,8 @@ class UltravioletController extends Controller
                             ->insert([
                                 'name_history' => 'Update Ultraviolet',
                                 'content_history' => 'Update Ultraviolet - ' . $newLabelUltraviolet,
-                                'alert_history' => 'success',
-                                'action_history' => 'check',
+                                'alert_history' => 'warning',
+                                'action_history' => 'edit',
                                 'status' => 1,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
@@ -531,6 +532,7 @@ class UltravioletController extends Controller
 
     public function print_finish_ultraviolet(Request $request, $id, $idp, $idl, $data)
     {
+        $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
         $newData = str_replace('-',',',$data);
         $arrayData = explode(',',$newData);
         $printAllFinishLabel = DB::table('ultraviolets')
@@ -546,9 +548,9 @@ class UltravioletController extends Controller
         DB::table('histories')
             ->insert([
                 'name_history'=>'Print Finish Ultraviolet',
-                'content_history'=>'Print Finish Ultraviolet - '.$id.$data,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
+                'content_history'=>'Print Finish Ultraviolet - Label '.$pluck_label.', No Karung '.$data,
+                'alert_history'=>'info',
+                'action_history'=>'printer-fill',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -562,6 +564,7 @@ class UltravioletController extends Controller
 
     public function print_reject_ultraviolet(Request $request, $id, $idp, $idl, $data)
     {
+        $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
         $newData = str_replace('-',',',$data);
         $arrayData = explode(',',$newData);
         $printAllRejectLabel = DB::table('ultraviolets')
@@ -577,9 +580,9 @@ class UltravioletController extends Controller
         DB::table('histories')
             ->insert([
                 'name_history'=>'Print Reject Ultraviolet',
-                'content_history'=>'Print Reject Ultraviolet - '.$id.$data,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
+                'content_history'=>'Print Reject Ultraviolet - Label '.$pluck_label.', No Karung '.$data,
+                'alert_history'=>'info',
+                'action_history'=>'printer-fill',
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -594,6 +597,7 @@ class UltravioletController extends Controller
     public function destroy(Request $request, $id, $idp, $idl, $sid, $zid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $pluck_ultraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id', $zid)
                 ->where('ultraviolets.id_production', $idp)
@@ -614,10 +618,10 @@ class UltravioletController extends Controller
                 ));
             DB::table('histories')
             ->insert([
-                'name_history' => 'Update Sortir',
-                'content_history' => 'Update Sortir - ' . $sid,
-                'alert_history' => 'success',
-                'action_history' => 'plus',
+                'name_history' => 'Update Sorting',
+                'content_history' => 'Update Sortir - ' . $pluck_label . ' - ' . $sid,
+                'alert_history' => 'warning',
+                'action_history' => 'edit',
                 'status' => 1,
                 'created_by' => Auth::user()->id,
                 'created_at' => Carbon::now(),
@@ -634,16 +638,16 @@ class UltravioletController extends Controller
                 DB::table('histories')
                 ->insert([
                     'name_history' => 'Delete Ultraviolet',
-                    'content_history' => 'Delete Ultraviolet',
-                    'alert_history' => 'success',
-                    'action_history' => 'plus',
+                    'content_history' => 'Delete Ultraviolet - ' . $pluck_label . ' - ' . $sid,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ]);
-                return json_encode(['code' => 1, 'message' => 'Hapus Ultraviolet berhasil. <br> Label. : ' . $sid]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Ultraviolet berhasil. Label. : ' . $pluck_label . ' - ' . $sid]);
             } else {
                 return json_encode(['code' => 0, 'message' => 'Ultraviolet gagal dihapus, mohon coba sekali lagi.']);
             }

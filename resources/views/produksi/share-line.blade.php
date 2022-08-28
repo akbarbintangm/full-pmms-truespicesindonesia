@@ -347,7 +347,7 @@
                                     <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
                             </div>
-                                {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
+                            {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
                                 <div class="card-inner stretch flex-column">
                                     <div class="card-title-group">
                                         <div class="card-title card-title-sm">
@@ -373,7 +373,6 @@
                                         </div>
                                     </div>
                                 </div> --}}
-                            </div>
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Line</label>
                                 <div class="form-control-wrap">
@@ -480,6 +479,17 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
+        function resetInputForm() {
+            $('.label-select').val('');
+            $('.leader-select').val('');
+            $('.user-select').val('');
+            $('.supervisor-select').val('');
+            /* $('input:radio[name=lines]').val('');
+            $('input:radio[name=shifts]').val('');
+            $('input:radio[name=lines_update]').val('');
+            $('input:radio[name=shifts_update]').val(''); */
+        }
+
         function reloadCountShareLine(data) {
             $.ajaxSetup({
                 headers: {
@@ -720,6 +730,7 @@
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountShareLine();
+                            reloadDotsNotifications();
                             //getLabel();
                             $('.button-close-modal').trigger('click');
                             Swal.fire({
@@ -743,6 +754,7 @@
             });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
+                resetInputForm();
                 var id = $(this).data('id');
                 var id_label = $(this).data('label');
                 var line = $(this).data('line');
@@ -806,6 +818,8 @@
                         } else if (data.code == 1) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountShareLine();
+                            reloadDotsNotifications();
+                            resetInputForm();
                             //$('.total-net').html(0);
                             //$('.total-gross').html(0);
                             $('.button-close-modal').trigger('click');
@@ -868,6 +882,7 @@
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountShareLine();
                                     reloadDotsNotifications();
+                                    resetInputForm();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',

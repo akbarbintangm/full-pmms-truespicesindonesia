@@ -211,6 +211,7 @@ class CrackingController extends Controller
 
     public function get_all_gross(Request $request, $id, $sid)
     {
+        /* UNUSED */
         if ($request->ajax()) {
             $dataCracking = DB::table('crackings')
                 ->join('users as users1', 'users1.id', 'crackings.created_by')
@@ -341,12 +342,12 @@ class CrackingController extends Controller
     public function get_susut(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
-            $countTotalSusutWeight = DB::table('production_details')
-                ->join('labels', 'labels.id', 'production_details.id_label')
-                ->select('production_details.*', 'labels.id')
-                ->where('production_details.id_production', $id)
-                ->where('production_details.id_label', $sid)
-                ->pluck('production_details.susut')
+            $countTotalSusutWeight = DB::table('crackings')
+                ->join('labels', 'labels.id', 'crackings.id_label')
+                ->select('crackings.*', 'labels.id')
+                ->where('crackings.id_production', $id)
+                ->where('crackings.id_label', $sid)
+                ->pluck('crackings.susut_cracking')
                 ->sum();
             if ($countTotalSusutWeight) {
                 return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
@@ -360,6 +361,7 @@ class CrackingController extends Controller
 
     public function get_net_weight(Request $request, $id, $sid)
     {
+        /* UNUSED */
         if ($request->ajax()) {
             $countTotalNetWeight = DB::table('production_details')
                 ->select('production_details.*')
@@ -379,6 +381,7 @@ class CrackingController extends Controller
 
     public function get_gross_weight(Request $request, $id, $sid)
     {
+        /* UNUSED */
         if ($request->ajax()) {
             /* $countTotalGrossWeight = DB::table('crackings')
                                     ->select('crackings.*')
@@ -564,19 +567,10 @@ class CrackingController extends Controller
         }
     } */
 
-    public function create(Request $request)
-    {
-        //
-    }
-
-    public function store(Request $request)
-    {
-        //
-    }
-
     public function save(Request $request, $id, $sid, $tid, $fid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $crackings_data = DB::table('crackings')
                 ->where('id_production', $id)
                 ->where('id_label', $sid)
@@ -603,9 +597,9 @@ class CrackingController extends Controller
                 DB::table('histories')
                     ->insert([
                         'name_history' => 'Save Cracking',
-                        'content_history' => 'Simpan Cracking Berhasil - ' . $sid . ' - ' . $tid,
-                        'alert_history' => 'success',
-                        'action_history' => 'check',
+                        'content_history' => 'Simpan Cracking Berhasil - '.$pluck_label.' - '.$tid,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
                         'status' => 1,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
@@ -613,7 +607,7 @@ class CrackingController extends Controller
                         'updated_at' => Carbon::now()
                     ]);
                 if ($crackings_update) {
-                    return json_encode(['code' => 1, 'message' => 'Simpan Cracking Berhasil: ' . $crackings_data->label_cracking]);
+                    return json_encode(['code' => 1, 'message' => 'Simpan Cracking Berhasil '.$pluck_label.'-'.$tid]);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                 }
@@ -628,23 +622,10 @@ class CrackingController extends Controller
         return redirect()->route('share-line')->with('success', 'Simpan Cracking berhasil. Mohon isi data Share Line.');
     }
 
-    public function show()
-    {
-        //
-    }
-
-    public function edit()
-    {
-        //
-    }
-
-    public function update(Request $request)
-    {
-        //
-    }
-
     public function print(Request $request, $id, $sid, $tid, $fid)
     {
+        /* UNUSED */
+        $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
         $printCracking = DB::table('crackings')
             ->join('labels', 'labels.id', 'crackings.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
@@ -672,6 +653,8 @@ class CrackingController extends Controller
 
     public function print_all(Request $request, $id, $sid, $data)
     {
+        /* UNUSED */
+        $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
         $newData = str_replace('-', ',', $data);
         $arrayData = explode(',', $newData);
         $printAllCracking = DB::table('crackings')
@@ -701,6 +684,7 @@ class CrackingController extends Controller
     public function destroy(Request $request, $id, $sid, $tid)
     {
         if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
             $delete_cracking = DB::table('crackings')
                 ->where('crackings.id_production', $id)
                 ->where('crackings.id_label', $sid)
@@ -727,9 +711,9 @@ class CrackingController extends Controller
             DB::table('histories')
                 ->insert([
                     'name_history' => 'Delete Cracking',
-                    'content_history' => 'Delete Cracking - ' . $sid . $tid,
-                    'alert_history' => 'success',
-                    'action_history' => 'plus',
+                    'content_history' => 'Delete Cracking - '.$pluck_label.' - '.$tid,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -738,8 +722,20 @@ class CrackingController extends Controller
                 ]);
             DB::table('histories')
                 ->insert([
+                    'name_history' => 'Update Production Detail Cracking',
+                    'content_history' => 'Update Detail Produksi - '.$pluck_label.' - '.$tid,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
+            /* DB::table('histories')
+                ->insert([
                     'name_history' => 'Update Pre Cracking',
-                    'content_history' => 'Update Pre Cracking - ' . $sid,
+                    'content_history' => 'Update Pre Cracking - ' . $pluck_label,
                     'alert_history' => 'success',
                     'action_history' => 'plus',
                     'status' => 1,
@@ -747,11 +743,11 @@ class CrackingController extends Controller
                     'created_at' => Carbon::now(),
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
-                ]);
+                ]); */
             if ($delete_cracking) {
-                return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : ' . $tid]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. Cracking. : '.$pluck_label.' - '.$tid]);
             } else {
-                return json_encode(['code' => 0, 'message' => 'Cracking gagal dihapus, mohon coba sekali lagi.']);
+                return json_encode(['code' => 0, 'message' => 'Cracking '.$pluck_label.' - '.$tid.' gagal dihapus, mohon coba ulang.']);
             }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
@@ -761,11 +757,20 @@ class CrackingController extends Controller
     public function destroy_all(Request $request, $id, $sid)
     {
         if ($request->ajax()) {
-            $delete_all_pre_cracking = DB::table('crackings')
+            $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
+            $delete_all_cracking = DB::table('crackings')
                 ->where('crackings.id_production', $id)
                 ->where('crackings.id_label', $sid)
                 ->delete();
-            $delete_pre_cracking = DB::table('pre_crackings')
+            $delete_all_detail_production = DB::table('production_details')
+                ->where('production_details.id_production', $id)
+                ->where('production_details.id_label', $sid)
+                ->update(array(
+                    'status' => 0,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            /* $delete_pre_cracking = DB::table('pre_crackings')
                 ->where('pre_crackings.id_production', $id)
                 ->where('pre_crackings.id_label', $sid)
                 ->where('pre_crackings.no_bagian', $tid)
@@ -773,13 +778,13 @@ class CrackingController extends Controller
                     'status' => 0,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
-                ));
+                )); */
             DB::table('histories')
                 ->insert([
                     'name_history' => 'Delete Cracking',
-                    'content_history' => 'Delete Cracking - ' . $sid,
-                    'alert_history' => 'success',
-                    'action_history' => 'plus',
+                    'content_history' => 'Delete Cracking - ' . $pluck_label,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
                     'status' => 1,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -787,6 +792,18 @@ class CrackingController extends Controller
                     'updated_at' => Carbon::now()
                 ]);
             DB::table('histories')
+                ->insert([
+                    'name_history' => 'Update Production Detail Cracking',
+                    'content_history' => 'Update Detail Produksi - '.$pluck_label,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
+            /* DB::table('histories')
                 ->insert([
                     'name_history' => 'Update Pre Cracking',
                     'content_history' => 'Update Pre Cracking - ' . $sid,
@@ -797,11 +814,11 @@ class CrackingController extends Controller
                     'created_at' => Carbon::now(),
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
-                ]);
+                ]); */
             if ($delete_all_pre_cracking) {
-                return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : ' . $tid]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Cracking berhasil. <br> Cracking. : '.$pluck_label]);
             } else {
-                return json_encode(['code' => 0, 'message' => 'Cracking gagal dihapus, mohon coba sekali lagi.']);
+                return json_encode(['code' => 0, 'message' => 'Cracking '.$pluck_label.' gagal dihapus, mohon coba sekali lagi.']);
             }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
