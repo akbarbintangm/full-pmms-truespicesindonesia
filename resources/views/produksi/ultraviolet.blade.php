@@ -18,11 +18,12 @@
     active
 @endsection
 @section('produksi-transfer-menu-item')
-    active current-page
 @endsection
 @section('produksi-trasfer-data-menu-item')
 @endsection
 @section('cracking-data-menu-item')
+@endsection
+@section('produksi-harian-menu-item')
     has-sub active current-page
 @endsection
 @section('share-line-menu-item')
@@ -209,10 +210,14 @@
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        <button type="button" class="print-all-finish btn mx-2 btn-success mb-4 text-right float-lg-right">
-                                                            <em class="icon ni ni-printer"></em>
-                                                            <span>Print Label (Y)</span>
-                                                        </button>
+                                                        <div class="row">
+                                                            <div class="col text-right">
+                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Y)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
@@ -239,10 +244,14 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-                                                        <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4 text-right float-lg-right">
-                                                            <em class="icon ni ni-printer"></em>
-                                                            <span>Print Label (Z)</span>
-                                                        </button>
+                                                        <div class="row">
+                                                            <div class="col-lg text-right">
+                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Z)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-reject">
                                                                 <thead>

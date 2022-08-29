@@ -25,18 +25,16 @@ class RawMaterialController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalRawMaterial = DB::table('raw_materials')->where('status',1)->count();
-        $lastID = DB::table('raw_materials')->latest()->first();
         return view('master/bahan-baku', compact(
             'firstName',
             'lastName',
-            'countTotalRawMaterial',
-            'lastID',
+            'countTotalRawMaterial'
         ));
     }
 
     public function get_last_id_raw_material(Request $request) {
         if ($request->ajax()) {
-            $lastID = DB::table('raw_materials')->latest()->pluck('no_kode_bahan_baku')->first();
+            $lastID = DB::table('raw_materials')->max('id');
             if ($lastID) {
                 return json_encode(['code'=>1,'id'=>$lastID+1]);
             } else {

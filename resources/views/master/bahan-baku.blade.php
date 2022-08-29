@@ -180,10 +180,7 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input type="number" name="no_kode_bahan_baku" class="form-control last-id" required id="inPO" readonly
-                                    @if (!$lastID) value="1"
-                                    @else
-                                        value="{{ $lastID->no_kode_bahan_baku + 1 }}" @endif>
+                                <input type="number" name="no_kode_bahan_baku" class="form-control last-id" required id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -267,14 +264,14 @@
             });
             var token = '{{ Session::token() }}';
             $.ajax({
-                url: '{{ route('last-id-user') }}',
+                url: '{{ route('last-id-bahan-baku') }}',
                 method: 'GET',
                 _token: token,
                 data: {},
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.last-id').val();
+                    $('.last-id').val(0);
                 },
                 success: function(data) {
                     $('.last-id').val(data.id);

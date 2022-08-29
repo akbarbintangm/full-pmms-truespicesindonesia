@@ -25,18 +25,16 @@ class SupplierController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalSupplier = DB::table('suppliers')->where('status',1)->count();
-        $lastID = DB::table('suppliers')->latest()->first();
         return view('master/supplier', compact(
             'firstName',
             'lastName',
-            'countTotalSupplier',
-            'lastID'
+            'countTotalSupplier'
         ));
     }
 
     public function get_last_id_suppliers(Request $request) {
         if ($request->ajax()) {
-            $lastID = DB::table('suppliers')->latest()->pluck('no_kode_supplier')->first();
+            $lastID = DB::table('suppliers')->max('id');
             if ($lastID) {
                 return json_encode(['code'=>1,'id'=>$lastID+1]);
             } else {

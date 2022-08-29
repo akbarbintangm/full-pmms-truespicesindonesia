@@ -180,10 +180,7 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Supplier</label>
                             <div class="form-control-wrap ">
-                                <input name="no_kode_supplier" type="number" class="form-control last-id" required id="inPO" readonly
-                                    @if (!$lastID) value="1"
-                                    @else
-                                        value="{{ $lastID->no_kode_supplier + 1 }}" @endif>
+                                <input name="no_kode_supplier" type="number" class="form-control last-id" required id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -274,7 +271,7 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.last-id').val();
+                    $('.last-id').val(0);
                 },
                 success: function(data) {
                     $('.last-id').val(data.id);

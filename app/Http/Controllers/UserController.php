@@ -36,14 +36,8 @@ class UserController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalUser = DB::table('users')->count();
-        $lastID = DB::table('users')->latest()->first();
-        $roleSelect1 = DB::table('menu_accesses')->where('status',1)->get();
-        $roleSelect2 = DB::table('menu_accesses')->where('status',1)->get();
         return view('master/user', compact(
             'countTotalUser',
-            'lastID',
-            'roleSelect1',
-            'roleSelect2',
             'firstName',
             'lastName'
         ));
@@ -51,7 +45,7 @@ class UserController extends Controller
 
     public function get_last_id_users(Request $request) {
         if ($request->ajax()) {
-            $lastID = DB::table('users')->latest()->pluck('id')->first();
+            $lastID = DB::table('users')->max('id');
             if ($lastID) {
                 return json_encode(['code'=>1,'id'=>$lastID+1]);
             } else {
@@ -70,6 +64,32 @@ class UserController extends Controller
             } else {
                 return json_encode(['code'=>0,'count'=>'0']);
             }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_role(Request $request) {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('menu_accesses')->where('status',1)->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->kode_role, 'text' => $tag->kode_role.' - '.$tag->role];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('menu_accesses')
+                ->where('menu_accesses.status',1)
+                ->where('menu_accesses.role', 'LIKE', "%$term%")
+                ->orWhere('menu_accesses.kole_role', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->kode_role, 'text' => $tag->kode_role.' - '.$tag->role];
+            }
+            return response()->json($formatted_tags);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }

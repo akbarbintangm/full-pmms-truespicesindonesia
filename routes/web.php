@@ -64,6 +64,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
         Route::get('/home/all-production', 'get_all_production')->name('all-production-home');
+        Route::get('/home/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_uv_home')->name('all-finish-uv-home');
+        Route::get('/home/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_uv_home')->name('all-reject-uv-home');
     });
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {
@@ -78,6 +80,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/user/last-id', 'get_last_id_users')->name('last-id-user');
         Route::get('/user/count', 'get_count_users')->name('count-user');
         Route::get('/user/add', 'create')->name('tambah-user');
+        Route::get('/user/role/view', 'get_role')->name('role-user');
         Route::get('/user/{id}/update', 'update')->name('update-user');
         Route::get('/user/{id}/destroy', 'destroy')->name('hapus-user');
         /* Confirmations */

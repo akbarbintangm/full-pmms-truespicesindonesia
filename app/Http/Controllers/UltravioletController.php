@@ -247,6 +247,7 @@ class UltravioletController extends Controller
                         return view('components.production.ultraviolet.finish.button-action', $dataFinishUltraviolet);
                     }) */
                 ->rawColumns([
+                    'check',
                     'no_bagian',
                     'label_detail',
                     'berat_netto_sorting',
@@ -360,6 +361,7 @@ class UltravioletController extends Controller
                         return view('components.production.ultraviolet.reject.button-action', $dataRejectUltraviolet);
                     }) */
                 ->rawColumns([
+                    'check',
                     'no_bagian',
                     'label_detail',
                     'berat_netto_sorting',

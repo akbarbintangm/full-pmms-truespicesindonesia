@@ -586,11 +586,13 @@
                 ajax: '{{ route('all-shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
                 columns: [{
                         data: 'no_bagian',
+                        name: 'sortings.no_bagian',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'label_detail',
+                        name: 'label_details.label_detail',
                         orderable: true,
                         searchable: true
                     },

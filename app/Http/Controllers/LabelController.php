@@ -47,7 +47,6 @@ class LabelController extends Controller
 
     public function get_raw_material(Request $request) {
         if ($request->ajax()) {
-            $listRawMaterial =
             $term = trim($request->q);
             if (empty($term)) {
                 $tags = DB::table('raw_materials')->select('raw_materials.*')->where('raw_materials.status',1)->get();
@@ -75,7 +74,6 @@ class LabelController extends Controller
 
     public function get_supplier(Request $request) {
         if ($request->ajax()) {
-            $listRawMaterial =
             $term = trim($request->q);
             if (empty($term)) {
                 $tags = DB::table('suppliers')->select('suppliers.*')->where('suppliers.status',1)->get();

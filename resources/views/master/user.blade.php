@@ -181,21 +181,15 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. User</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control last-id" required id="inPO" readonly
-                                    @if (!$lastID) value="1"
-                                    @else
-                                        value="{{ $lastID->id + 1 }}" @endif>
+                                <input type="text" class="form-control last-id" required id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="email-address">Role</label>
                             <div class="form-control-wrap">
                                 <div class="form-control-select">
-                                    <select name="role" class="form-select form-control" id="role_user" data-search="on">
-                                        <option value="default_option" disabled>- Pilih Role -</option>
-                                        @foreach ($roleSelect1 as $roleSelect1)
-                                            <option value="{{ $roleSelect1->kode_role }}">{{ $roleSelect1->role }}</option>
-                                        @endforeach
+                                    <select name="role" class="role-select form-control" id="role_user" data-search="on">
+                                        <option value="default_option" disabled selected>- Pilih Role -</option>
                                     </select>
                                 </div>
                             </div>
@@ -254,11 +248,8 @@
                             <label class="form-label" for="email-address">Role</label>
                             <div class="form-control-wrap">
                                 <div class="form-control-select">
-                                    <select name="role" class="form-select form-control" id="role_user_update" data-search="on">
-                                        <option value="default_option" disabled>- Pilih Role -</option>
-                                        @foreach ($roleSelect2 as $roleSelect2)
-                                            <option value="{{ $roleSelect2->kode_role }}">{{ $roleSelect2->role }}</option>
-                                        @endforeach
+                                    <select name="role" class="role-select form-control" id="role_user_update" data-search="on">
+                                        <option value="default_option" disabled selected>- Pilih Role -</option>
                                     </select>
                                 </div>
                             </div>
@@ -300,6 +291,7 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script type="text/javascript">
         function lastID(data) {
             $.ajaxSetup({
@@ -316,7 +308,7 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.last-id').val();
+                    $('.last-id').val(0);
                 },
                 success: function(data) {
                     $('.last-id').val(data.id);
@@ -365,6 +357,25 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            $('.role-select').select2({
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('role-user') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

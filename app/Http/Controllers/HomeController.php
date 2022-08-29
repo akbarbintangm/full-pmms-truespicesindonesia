@@ -29,17 +29,46 @@ class HomeController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalProductions = DB::table('productions')->where('status',1)->count();
-        $countTotalLabel = DB::table('labels')->where('status',1)->count();
-        $countTotalRawMaterial = DB::table('raw_materials')->where('status',1)->count();
-        $countTotalSupplier = DB::table('suppliers')->where('status',1)->count();
+        $incomingCarousel = DB::table('labels')
+        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+        ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+        ->select(
+            'labels.*',
+            'raw_materials.nama_bahan_baku',
+            'raw_materials.kode_bahan_baku',
+            'suppliers.nama_supplier',
+            'suppliers.kode_supplier',
+            DB::raw("(SELECT COUNT(label_details.id_label) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_karung"),
+            DB::raw("(SELECT SUM(label_details.berat_netto) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_aktual"),
+            DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"),
+            DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer")
+        )
+        ->where('labels.created_at', '>=', Carbon::now()->today())
+        ->get();
+        $productivityCarousel = DB::table('share_lines')
+        ->join('labels', 'labels.id', 'share_lines.id_label')
+        ->join('productions', 'productions.id', 'share_lines.id_production')
+        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+        ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+        ->select(
+            'labels.label',
+            'share_lines.*',
+            'raw_materials.nama_bahan_baku',
+            'raw_materials.kode_bahan_baku',
+            'suppliers.nama_supplier',
+            'suppliers.kode_supplier',
+            DB::raw("(SELECT COUNT(sortings.id_label) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_karung"),
+            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_aktual"),
+            DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"),
+            DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject")
+        )
+        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+        ->get();
         return view('home', compact(
             'firstName',
             'lastName',
-            'countTotalProductions',
-            'countTotalLabel',
-            'countTotalRawMaterial',
-            'countTotalSupplier'
+            'incomingCarousel',
+            'productivityCarousel'
         ));
     }
 
@@ -72,7 +101,9 @@ class HomeController extends Controller
                                     'share_lines.status',
                                     'share_lines.created_at',
                                     'users1.name as created_by'
-                                );
+                                )
+                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                ;
             return Datatables::of($dataHome)
                     ->addIndexColumn()
                     ->addColumn('label', function($row){
@@ -128,6 +159,150 @@ class HomeController extends Controller
                     ->make();
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_finish_uv_home(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataFinishUltraviolet = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select(
+                    'ultraviolets.id',
+                    'ultraviolets.id_share_line',
+                    'ultraviolets.id_production',
+                    'ultraviolets.id_label',
+                    'ultraviolets.no_bagian',
+                    'label_details.label_detail',
+                    'ultraviolets.berat_netto_sorting',
+                    'ultraviolets.berat_keranjang_ultraviolet',
+                    'ultraviolets.berat_bruto_ultraviolet',
+                    'ultraviolets.berat_netto_ultraviolet',
+                    'ultraviolets.susut_ultraviolet',
+                    'ultraviolets.status_sorting',
+                    'ultraviolets.status',
+                    'ultraviolets.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('share_lines.id', $id);
+            return Datatables::of($dataFinishUltraviolet)
+                ->addIndexColumn()
+                ->addColumn('check', function ($row) {
+                    $dataFinishUltraviolet['id'] = $row->id;
+                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    return view('components.home.finish.check-button', $dataFinishUltraviolet);
+                })
+                ->addColumn('no_bagian', function ($row) {
+                    $dataFinishUltraviolet['id'] = $row->id;
+                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    return view('components.home.finish.no-bagian', $dataFinishUltraviolet);
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataFinishUltraviolet['label_detail'] = $row->label_detail;
+                    return view('components.home.finish.label-detail', $dataFinishUltraviolet);
+                })
+                ->addColumn('berat_netto_ultraviolet', function ($row) {
+                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataFinishUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
+                    return view('components.home.finish.berat-netto-ultraviolet', $dataFinishUltraviolet);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataFinishUltraviolet['status'] = $row->status;
+                    return view('components.home.finish.status', $dataFinishUltraviolet);
+                })
+                ->rawColumns([
+                    'check',
+                    'no_bagian',
+                    'label_detail',
+                    'berat_netto_ultraviolet',
+                    'status'
+                ])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_reject_uv_home(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataRejectUltraviolet = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select(
+                    'ultraviolets.id',
+                    'ultraviolets.id_share_line',
+                    'ultraviolets.id_production',
+                    'ultraviolets.id_label',
+                    'ultraviolets.no_bagian',
+                    'label_details.label_detail',
+                    'ultraviolets.berat_netto_sorting',
+                    'ultraviolets.berat_keranjang_ultraviolet',
+                    'ultraviolets.berat_bruto_ultraviolet',
+                    'ultraviolets.berat_netto_ultraviolet',
+                    'ultraviolets.susut_ultraviolet',
+                    'ultraviolets.status_sorting',
+                    'ultraviolets.status',
+                    'ultraviolets.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('share_lines.id', $id);
+            return Datatables::of($dataRejectUltraviolet)
+                ->addIndexColumn()
+                ->addColumn('check', function ($row) {
+                    $dataRejectUltraviolet['id'] = $row->id;
+                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    return view('components.home.reject.check-button', $dataRejectUltraviolet);
+                })
+                ->addColumn('no_bagian', function ($row) {
+                    $dataRejectUltraviolet['id'] = $row->id;
+                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    return view('components.home.reject.no-bagian', $dataRejectUltraviolet);
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataRejectUltraviolet['label_detail'] = $row->label_detail;
+                    return view('components.home.reject.label-detail', $dataRejectUltraviolet);
+                })
+                ->addColumn('berat_netto_ultraviolet', function ($row) {
+                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataRejectUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
+                    return view('components.home.reject.berat-netto-ultraviolet', $dataRejectUltraviolet);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataRejectUltraviolet['status'] = $row->status;
+                    return view('components.home.reject.status', $dataRejectUltraviolet);
+                })
+                ->rawColumns([
+                    'check',
+                    'no_bagian',
+                    'label_detail',
+                    'berat_netto_ultraviolet',
+                    'status',
+                ])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
 }

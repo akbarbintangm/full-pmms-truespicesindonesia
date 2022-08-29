@@ -162,7 +162,7 @@
                             <li class="nk-menu-item @yield('share-line-menu-item')">
                                 <a href="{{ route('share-line') }}" class="nk-menu-link"><span class="nk-menu-text">Share Line</span></a>
                             </li>
-                            <li class="nk-menu-item @yield('sortir-report-menu-item')">
+                            <li class="nk-menu-item @yield('sortir-menu-item')">
                                 <a class="nk-menu-link"><span class="nk-menu-text">Sortir</span></a>
                             </li>
                             <li class="nk-menu-item @yield('ultraviolet-menu-item')">
