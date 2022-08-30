@@ -44,3 +44,7 @@
 .customNavigation .next {
     right: -15px;
 }
+
+.bootstrap-tagsinput .badge{
+    margin: 0 1em;
+}

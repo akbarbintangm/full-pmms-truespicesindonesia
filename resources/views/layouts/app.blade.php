@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     {{-- Custom CSS --}}
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap4-tagsinput@4.1.3/tagsinput.css">
     @yield('meta-link')
 </head>
 
@@ -41,6 +42,7 @@
     {{-- <script src="https://jeremyfagis.github.io/dropify/dist/js/dropify.min.js" type="text/javascript"></script> --}}
     <script src="{{ asset('lib/js/main.min.js') }}" type="text/javascript"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap4-tagsinput@4.1.3/tagsinput.js"></script>
     @yield('script')
     <script type="text/javascript">
         var success = new Audio('{{ asset('lib/images/success.mp3') }}');

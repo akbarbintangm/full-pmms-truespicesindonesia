@@ -46,31 +46,41 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary add-data"><em class="icon ni ni-plus-c"></em><span>Tambah
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="btn btn-primary add-data"><em
+                                                                class="icon ni ni-plus-c"></em><span>Tambah
                                                                 Bahan Baku</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a href="#" class="justify"><span><em class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
+                                                                        <a href="#" class="justify"><span><em
+                                                                                    class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a href="#" class="justify">
-                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                            <span><em
+                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>
@@ -85,31 +95,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -126,9 +141,11 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-raw-material">{{ $countTotalRawMaterial }}</div>
+                                                            <div class="amount count-total-raw-material">
+                                                                {{ $countTotalRawMaterial }}</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -146,6 +163,7 @@
                                                             <th>No. Urut</th>
                                                             <th>Kode Bahan Baku</th>
                                                             <th>Nama Bahan Baku</th>
+                                                            <th>By Product</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
@@ -180,21 +198,29 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input type="number" name="no_kode_bahan_baku" class="form-control last-id" required id="inPO" readonly>
+                                <input type="number" name="no_kode_bahan_baku" class="form-control last-id" required
+                                    id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input name="kode_bahan_baku" id="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
+                                <input name="kode_bahan_baku" id="kode_bahan_baku" style="text-transform: uppercase"
+                                    type="text" class="form-control" required placeholder="Cth: CL">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Bahan Baku</label>
                         <div class="form-control-wrap ">
-                            <input name="nama_bahan_baku" id="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            <input name="nama_bahan_baku" id="nama_bahan_baku" style="text-transform: capitalize"
+                                type="text" class="form-control" required placeholder="Cth: Cloves">
                         </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="city_tag" class="form-label">By Product</label>
+                        <input type="text" value="Istanbul, Adana, Adiyaman, Afyon, Agri, Aksaray, Ankara"
+                            data-role="tagsinput" class="form-control" />
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
@@ -223,20 +249,23 @@
                             <label class="form-label" for="default-06">No. Bahan Baku</label>
                             <div class="form-control-wrap ">
                                 <input type="number" name="id" id="id" class="form-control" hidden>
-                                <input type="number" name="no_kode_bahan_baku" class="form-control" required id="no_bahan_baku_update" readonly>
+                                <input type="number" name="no_kode_bahan_baku" class="form-control" required
+                                    id="no_bahan_baku_update" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input id="kode_bahan_baku_update" name="kode_bahan_baku" type="text" class="form-control" required placeholder="Cth: CL">
+                                <input id="kode_bahan_baku_update" name="kode_bahan_baku" type="text"
+                                    class="form-control" required placeholder="Cth: CL">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Bahan Baku</label>
                         <div class="form-control-wrap ">
-                            <input id="nama_bahan_baku_update" name="nama_bahan_baku" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            <input id="nama_bahan_baku_update" name="nama_bahan_baku" type="text"
+                                class="form-control" required placeholder="Cth: Cloves">
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
