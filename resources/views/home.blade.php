@@ -167,22 +167,22 @@
                                         <div class="container">
                                             <h4 class="mb-2">Incoming Bahan Baku</h4>
                                             <div id="owl-demo" class="owl-carousel owl-theme">
-                                                @foreach ($incomingCarousel as $incomingCarousel)
-                                                    @if (empty($incomingCarousel))
-                                                        <div class="item">
-                                                            <div class="img-box">
-                                                                <div class="card card-bordered h-100">
-                                                                    <div class="card-inner">
-                                                                        <div class="card-title-group pb-3 g-2">
-                                                                            <div class="card-title card-title-sm">
-                                                                                <h3>Belum ada Aktivitas</h3>
-                                                                            </div>
+                                                @if (empty($checkIncomingCarousel))
+                                                    <div class="item">
+                                                        <div class="img-box">
+                                                            <div class="card card-bordered h-100">
+                                                                <div class="card-inner">
+                                                                    <div class="card-title-group pb-3 g-2">
+                                                                        <div class="card-title card-title-sm">
+                                                                            <h3>Belum ada Aktivitas</h3>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    @else
+                                                    </div>
+                                                @else
+                                                    @foreach ($incomingCarousel as $incomingCarousel)
                                                         <div class="item">
                                                             <div class="img-box">
                                                                 <div class="card card-bordered h-100">
@@ -249,8 +249,8 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    @endif
-                                                @endforeach
+                                                    @endforeach
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
@@ -258,9 +258,22 @@
                                         <div class="container">
                                             <h4 class="mb-2">Produktivitas</h4>
                                             <div id="owl-demo2" class="owl-carousel owl-theme">
-                                                @foreach ($productivityCarousel as $productivityCarousel)
-                                                    @if (empty($productivityCarousel))
-                                                    @else
+                                                @if (empty($checkProductivityCarousel))
+                                                    <div class="item">
+                                                        <div class="img-box">
+                                                            <div class="card card-bordered h-100">
+                                                                <div class="card-inner">
+                                                                    <div class="card-title-group pb-3 g-2">
+                                                                        <div class="card-title card-title-sm">
+                                                                            <h3>Belum ada Aktivitas</h3>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @else
+                                                    @foreach ($productivityCarousel as $productivityCarousel)
                                                         <div class="item">
                                                             <div class="img-box">
                                                                 <div class="card card-bordered h-100">
@@ -335,8 +348,8 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    @endif
-                                                @endforeach
+                                                    @endforeach
+                                                @endif
                                             </div>
                                         </div>
                                     </div>
