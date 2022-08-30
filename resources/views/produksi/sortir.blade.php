@@ -651,87 +651,92 @@
             $('.button-finish-searchbarcode').on('click', function(e) {
                 e.preventDefault;
                 var barcode = $('.finish-searchbarcode').val();
+                var barcode_length = $('.finish-searchbarcode').val().length;
                 var url_search_barcode = '{{ route('search-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
-                $.ajax({
-                    url: url_search_barcode,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'finish_searchbarcode': barcode
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            $('.finish-searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            $('.save-all-row').removeAttr('disabled', 'disabled');
-                            $('.finish-searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            $('.finish-searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
+                if (barcode != '' || barcode_length != 0) {
+                    $.ajax({
+                        url: url_search_barcode,
+                        type: 'GET',
+                        enctype: 'multipart/form-data',
+                        data: {
+                            'finish_searchbarcode': barcode
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if (data.code == 0) {
+                                $('.table-finish').DataTable().ajax.reload(null, false);
+                                $('.table-reject').DataTable().ajax.reload(null, false);
+                                $('.table-susut').DataTable().ajax.reload(null, false);
+                                reloadCountSorting();
+                                reloadSumFinishSorting();
+                                reloadSumRejectSorting();
+                                reloadSumShrinkSorting();
+                                $('.finish-searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            } else if (data.code == 1) {
+                                $('.table-finish').DataTable().ajax.reload(null, false);
+                                $('.table-reject').DataTable().ajax.reload(null, false);
+                                $('.table-susut').DataTable().ajax.reload(null, false);
+                                reloadCountSorting();
+                                reloadSumFinishSorting();
+                                reloadSumRejectSorting();
+                                reloadSumShrinkSorting();
+                                $('.save-all-row').removeAttr('disabled', 'disabled');
+                                $('.finish-searchbarcode').select().val('').focus();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //success.play();
+                                //clearconsole();
+                            } else if (data.code == 2) {
+                                $('.table-finish').DataTable().ajax.reload(null, false);
+                                $('.table-reject').DataTable().ajax.reload(null, false);
+                                $('.table-susut').DataTable().ajax.reload(null, false);
+                                reloadCountSorting();
+                                reloadSumFinishSorting();
+                                reloadSumRejectSorting();
+                                reloadSumShrinkSorting();
+                                $('.finish-searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'warning',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
                             //clearconsole();
                         }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
-                    }
-                });
-                return false;
+                    });
+                }
             });
             $('.finish-searchbarcode').on('input', function() {
+                $('.finish-searchbarcode').focus();
+            }).on('click', function() {
+                $(this).val('').select();
                 $('.finish-searchbarcode').focus();
             }).on('keyup', function() {
                 $('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
@@ -758,95 +763,103 @@
                 $('.finish-searchbarcode').focus();
             }).on('keypress', function(e) {
                 e.preventDefault;
-                var delay = 500;
+                setTimeout(() => {
+                    $('.button-finish-searchbarcode').click();
+                    $('.finish-searchbarcode').val('');
+                }, 250);
                 if (e.keyCode == "13" || e.key == "13") {
                     $('.button-finish-searchbarcode').click();
-                } else {}
+                }
             });
             $('.button-reject-searchbarcode').on('click', function(e) {
                 e.preventDefault;
                 var barcode = $('.reject-searchbarcode').val();
-                var url_search_barcode = '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
-                $.ajax({
-                    url: url_search_barcode,
-                    type: 'GET',
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'reject_searchbarcode': barcode
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            $('.reject-searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            $('.save-all-row').removeAttr('disabled', 'disabled');
-                            $('.reject-searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            $('.reject-searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
+                var barcode_length = $('.reject-searchbarcode').val().length;
+                if (barcode != '' || barcode_length != 0) {
+                    var url_search_barcode = '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                    $.ajax({
+                        url: url_search_barcode,
+                        type: 'GET',
+                        enctype: 'multipart/form-data',
+                        data: {
+                            'reject_searchbarcode': barcode
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if (data.code == 0) {
+                                $('.table-finish').DataTable().ajax.reload(null, false);
+                                $('.table-reject').DataTable().ajax.reload(null, false);
+                                $('.table-susut').DataTable().ajax.reload(null, false);
+                                reloadCountSorting();
+                                reloadSumFinishSorting();
+                                reloadSumRejectSorting();
+                                reloadSumShrinkSorting();
+                                $('.reject-searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            } else if (data.code == 1) {
+                                $('.table-finish').DataTable().ajax.reload(null, false);
+                                $('.table-reject').DataTable().ajax.reload(null, false);
+                                $('.table-susut').DataTable().ajax.reload(null, false);
+                                reloadCountSorting();
+                                reloadSumFinishSorting();
+                                reloadSumRejectSorting();
+                                reloadSumShrinkSorting();
+                                $('.save-all-row').removeAttr('disabled', 'disabled');
+                                $('.reject-searchbarcode').select().val('').focus();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //success.play();
+                                //clearconsole();
+                            } else if (data.code == 2) {
+                                $('.table-finish').DataTable().ajax.reload(null, false);
+                                $('.table-reject').DataTable().ajax.reload(null, false);
+                                $('.table-susut').DataTable().ajax.reload(null, false);
+                                reloadCountSorting();
+                                reloadSumFinishSorting();
+                                reloadSumRejectSorting();
+                                reloadSumShrinkSorting();
+                                $('.reject-searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'warning',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
                             //clearconsole();
                         }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
-                    }
-                });
-                return false;
+                    });
+                }
             });
             $('.reject-searchbarcode').on('input', function() {
+                $('.reject-searchbarcode').focus();
+            }).on('click', function() {
+                $(this).val('').select();
                 $('.reject-searchbarcode').focus();
             }).on('keyup', function() {
                 $('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
@@ -868,15 +881,15 @@
                         timeout = setTimeout(checkValidity, 500);
                     }
                 });
-            }).on('click', function() {
-                $(this).val('').select();
-                $('.reject-searchbarcode').focus();
             }).on('keypress', function(e) {
                 e.preventDefault;
-                var delay = 500;
+                setTimeout(() => {
+                    $('.button-reject-searchbarcode').click();
+                    $('.reject-searchbarcode').val('');
+                }, 250);
                 if (e.keyCode == "13" || e.key == "13") {
                     $('.button-reject-searchbarcode').click();
-                } else {}
+                }
             });
             $(document).on('input', '.input-control', function() {
                 var idx = $(this).data('idx');

@@ -363,9 +363,13 @@
                 },
                 success: function(data) {
                     $('.total-sack').html(data.count);
-                    if ((data.demand > data.count)) {
+                    var data_permintaan = parseInt($('.total-demand').html());
+                    var total_sack = parseInt($('.total-sack').html());
+                    if ((total_sack >= data_permintaan)) {
+                        $('.searchbarcode').attr('disabled', 'disabled');
+                    } else if ((total_sack <= data_permintaan)) {
                         $('.searchbarcode').removeAttr('disabled', 'disabled');
-                    } else if (data.demand = data.count) {
+                    } else if (total_sack == data_permintaan) {
                         $('.searchbarcode').attr('disabled', 'disabled');
                     }
                 },
@@ -445,9 +449,6 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            var keyEvent = $.Event("keydown");
-            keyEvent.which = 13;
-            keyEvent.keyCode = 13;
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -515,8 +516,15 @@
                     }
                 ]
             });
-            var data_permintaan = parseInt({{ $dataDetailProductions->jumlah_permintaan }});
+            var data_permintaan = parseInt($('.total-demand').html());
             var total_sack = parseInt($('.total-sack').html());
+            if ((total_sack >= data_permintaan)) {
+                $('.searchbarcode').attr('disabled', 'disabled');
+            } else if ((total_sack <= data_permintaan)) {
+                $('.searchbarcode').removeAttr('disabled', 'disabled');
+            } else if (total_sack == data_permintaan) {
+                $('.searchbarcode').attr('disabled', 'disabled');
+            }
             var scntDiv = $('.table-body');
             var i = $('.table-body tr').length;
             var loop = 0;
@@ -579,77 +587,79 @@
             $('.button-searchbarcode').on('click', function(e) {
                 e.preventDefault;
                 var barcode = $('.searchbarcode').val();
-                console.log(barcode);
-                var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
-                $.ajax({
-                    url: url_search_barcode,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        'searchbarcode': barcode
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadSumTotalSusut();
-                            reloadTotalDemand();
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadSumTotalSusut();
-                            reloadTotalDemand();
-                            reloadCountDetailTransferProduction();
-                            $('.save-all-row').removeAttr('disabled', 'disabled');
-                            $('.searchbarcode').select().val('').focus();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadSumTotalSusut();
-                            reloadTotalDemand();
-                            reloadCountDetailTransferProduction();
-                            $('.searchbarcode').select().val('').focus();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
+                var barcode_length = $('.searchbarcode').val().length;
+                if (barcode != '' || barcode_length != 0) {
+                    var url_search_barcode = '{{ route('cari-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
+                    $.ajax({
+                        url: url_search_barcode,
+                        type: 'GET',
+                        _token: token,
+                        enctype: 'multipart/form-data',
+                        data: {
+                            'searchbarcode': barcode
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if (data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadSumTotalSusut();
+                                reloadTotalDemand();
+                                reloadCountDetailTransferProduction();
+                                $('.searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            } else if (data.code == 1) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadSumTotalSusut();
+                                reloadTotalDemand();
+                                reloadCountDetailTransferProduction();
+                                $('.save-all-row').removeAttr('disabled', 'disabled');
+                                $('.searchbarcode').select().val('').focus();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //success.play();
+                                //clearconsole();
+                            } else if (data.code == 2) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadSumTotalSusut();
+                                reloadTotalDemand();
+                                reloadCountDetailTransferProduction();
+                                $('.searchbarcode').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'warning',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
                             //clearconsole();
                         }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //clearconsole();
-                    }
-                });
+                    });
+                }
             });
             $('.searchbarcode').on('input', function() {
                     $('.searchbarcode').focus();
@@ -658,7 +668,7 @@
                     $('.searchbarcode').focus();
                 }).on('keyup', function() {
                     $('.searchbarcode')[0].onpaste = e => e.preventDefault();
-                    /* let inputStart, inputStop;
+                    let inputStart, inputStop;
                     var lastInput;
                     let checkValidity = () => {
                         if ($('.searchbarcode').val().length < 7) {
@@ -675,40 +685,17 @@
                         if (!timeout) {
                             timeout = setTimeout(checkValidity, 500);
                         }
-                    }); */
+                    });
                 })
-                /* .on('keydown', function(e) {
-                                e.preventDefault;
-                                var barcode = '';
-                                var interval;
-                                if (interval)
-                                    clearInterval(interval);
-                                if (e.code == 'Enter') {
-                                    if (barcode) {
-                                        handleBarcode(barcode);
-                                    }
-                                    barcode = '';
-                                    return;
-                                }
-                                if (e.key != 'Shift') {
-                                    barcode += e.key;
-                                }
-                                interval = setInterval(() => barcode = '', 20);
-                            }) */
                 .on('keypress', function(e) {
                     e.preventDefault;
-                    /* if ($('.searchbarcode').val().length >= 5) {
-                        setTimeout(() => {
-                            $('.button-searchbarcode').click();
-                        }, 250);
-                    } */
+                    setTimeout(() => {
+                        $('.button-searchbarcode').click();
+                        $('.searchbarcode').val('');
+                    }, 250);
                     if (e.keyCode == "13" || e.key == "13") {
                         $('.button-searchbarcode').click();
                     }
-                }).on('change', function() {
-                    /* setTimeout(() => {
-                        $('.button-searchbarcode').click();
-                    }, 250); */
                 });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
