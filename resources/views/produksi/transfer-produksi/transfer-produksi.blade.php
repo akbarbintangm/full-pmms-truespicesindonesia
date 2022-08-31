@@ -529,7 +529,7 @@
                         shift: shift,
                         jumlah_permintaan: jumlah_permintaan
                     },
-                    async: false,
+                    async: true,
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {
@@ -590,7 +590,7 @@
                             data: {
                                 id: id,
                             },
-                            async: false,
+                            async: true,
                             dataType: 'json',
                             beforeSend: function() {},
                             success: function(data) {
@@ -657,7 +657,7 @@
                         shift: shift,
                         jumlah_permintaan: jumlah_permintaan
                     },
-                    async: false,
+                    async: true,
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {

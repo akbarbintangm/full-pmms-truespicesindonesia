@@ -78,7 +78,7 @@ class UltravioletController extends Controller
         } else if (!$dataShareLine) {
             return redirect()->route('share-line')->with('danger','Data Share Line belum terisi.');
         } else {
-            return view('produksi/ultraviolet', compact(
+            return view('produksi/share-line/ultraviolet', compact(
                 'firstName',
                 'lastName',
                 'countTotalUltraviolet',
@@ -559,7 +559,7 @@ class UltravioletController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-        return view('produksi/print-semua-finish-ultraviolet', compact(
+        return view('produksi/share-line/print-semua-finish-ultraviolet', compact(
                 'printAllFinishLabel'
             ));
     }
@@ -591,7 +591,7 @@ class UltravioletController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-        return view('produksi/print-semua-reject-ultraviolet', compact(
+        return view('produksi/share-line/print-semua-reject-ultraviolet', compact(
                 'printAllRejectLabel'
             ));
     }

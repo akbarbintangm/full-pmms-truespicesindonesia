@@ -25,7 +25,7 @@ class ShareLineController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $countTotalProduction = DB::table('share_lines')->where('status',1)->count();
-        return view('produksi/share-line', compact(
+        return view('produksi/share-line/share-line', compact(
             'firstName',
             'lastName',
             'countTotalProduction'

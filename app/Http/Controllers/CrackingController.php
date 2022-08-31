@@ -76,7 +76,7 @@ class CrackingController extends Controller
         } else if (!$countTotalSackWeight) {
             return redirect()->route('label-print')->with('danger', 'Data Detail Incoming belum terisi.');
         } else {
-            return view('produksi/mesin-cracking', compact(
+            return view('produksi/transfer-produksi/mesin-cracking', compact(
                 'firstName',
                 'lastName',
                 'countTotalCracking',
@@ -646,9 +646,9 @@ class CrackingController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-        return view('produksi/print-cracking', compact(
+        return view('produksi/transfer-produksi/print-cracking', compact(
             'printCracking'
-        ))/* ->with('success', 'Label berhasil di Print.') */;
+        ));
     }
 
     public function print_all(Request $request, $id, $sid, $data)
@@ -676,7 +676,7 @@ class CrackingController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ]);
-        return view('label/print-semua-cracking', compact(
+        return view('produksi/transfer-produksi/print-semua-cracking', compact(
             'printAllCracking'
         ));
     }

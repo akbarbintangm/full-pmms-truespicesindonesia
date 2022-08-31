@@ -69,7 +69,7 @@ class ProductionDetailController extends Controller
         if (!$countTotalSackWeight) {
             return redirect()->route('transfer-produksi')->with('danger', 'Data Detail Incoming belum terisi.');
         } else {
-            return view('produksi/detail-transfer-produksi', compact(
+            return view('produksi/transfer-produksi/detail-transfer-produksi', compact(
                 'firstName',
                 'lastName',
                 'countTotalDetailProduction',

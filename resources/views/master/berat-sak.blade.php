@@ -317,6 +317,7 @@
                 $.ajax({
                     url: url,
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     _token: token,
                     data: {
@@ -381,6 +382,7 @@
                     $.ajax({
                         url: url,
                         method: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             id: id,
@@ -443,6 +445,7 @@
             $.ajax({
                 url: '{{ route('tambah-berat-sak') }}',
                 method: 'GET',
+                _token: token,
                 enctype: 'multipart/form-data',
                 data: {
                     berat_sak: berat_sak

@@ -565,6 +565,7 @@
                 $.ajax({
                     url: url,
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         id: id,
@@ -573,7 +574,7 @@
                         no_po: no_po,
                         berat_estimasi: berat_estimasi
                     },
-                    async: false,
+                    async: true,
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {
@@ -631,11 +632,12 @@
                     $.ajax({
                         url: url,
                         method: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             id: id,
                         },
-                        async: false,
+                        async: true,
                         dataType: 'json',
                         beforeSend: function() {},
                         success: function(data) {
@@ -699,6 +701,7 @@
             $.ajax({
                 url: '{{ route('tambah-label-print') }}',
                 method: 'GET',
+                _token: token,
                 enctype: 'multipart/form-data',
                 data: {
                     bahan_baku: bahan_baku,
@@ -706,7 +709,7 @@
                     no_po: no_po,
                     berat_estimasi: berat_estimasi
                 },
-                async: false,
+                async: true,
                 dataType: 'json',
                 beforeSend: function() {},
                 success: function(data) {

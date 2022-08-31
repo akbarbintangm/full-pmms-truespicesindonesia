@@ -31,6 +31,10 @@
 @endsection
 @section('sortir-menu-item')
 @endsection
+@section('cutting-menu-item')
+@endsection
+@section('reproses-menu-item')
+@endsection
 @section('ultraviolet-menu-item')
 @endsection
 
@@ -790,6 +794,7 @@
                 $.ajax({
                     url: url_update,
                     method: 'GET',
+                    _token: token,
                     data: {
                         id: id,
                         id_label: id_label_update,
@@ -857,11 +862,12 @@
                         $.ajax({
                             url: url,
                             method: 'GET',
+                            _token: token,
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
                             },
-                            async: false,
+                            async: true,
                             dataType: 'json',
                             beforeSend: function() {},
                             success: function(data) {

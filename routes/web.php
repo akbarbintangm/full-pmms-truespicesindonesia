@@ -17,13 +17,18 @@ use App\Http\Controllers\LabelController;
 use App\Http\Controllers\LabelDetailController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\ProductionDetailController;
-use App\Http\Controllers\PreCrackingController; /* Unused */
+use App\Http\Controllers\PreCrackingController; /* Unused, Backlog */
 use App\Http\Controllers\CrackingController;
 use App\Http\Controllers\ShareLineController;
 use App\Http\Controllers\SortingController;
 use App\Http\Controllers\CuttingController;
+use App\Http\Controllers\ReprocessController;
 use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\WorkInProgressController; /* Coming Soon */
+use App\Http\Controllers\PalletProductionController; /* Coming Soon */
+use App\Http\Controllers\PalletWarehouseController; /* Coming Soon */
+use App\Http\Controllers\RapidTestController; /* Coming Soon */
+//use App\Http\Controllers\MethalDetectorController; /* Coming Soon */
 
 /*
 |--------------------------------------------------------------------------
@@ -63,9 +68,9 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(HomeController::class)->group(function () {
         Route::get('/', 'index')->name('home');
         Route::get('/dashboard', 'index')->name('dashboard');
-        Route::get('/home/all-production', 'get_all_production')->name('all-production-home');
-        Route::get('/home/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_uv_home')->name('all-finish-uv-home');
-        Route::get('/home/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_uv_home')->name('all-reject-uv-home');
+        Route::get('/dashboard/all-production', 'get_all_production')->name('all-production-home');
+        Route::get('/dashboard/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_uv_home')->name('all-finish-uv-home');
+        Route::get('/dashboard/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_uv_home')->name('all-reject-uv-home');
     });
     /* Log Activity */
     Route::controller(HistoryController::class)->group(function () {
@@ -269,6 +274,15 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/count', 'get_count_share_line')->name('count-cutting'); */
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{tid}/add', 'store')->name('tambah-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{tid}/destroy', 'destroy')->name('hapus-cutting');
+    });
+    /* Reprocess */
+    Route::controller(ReprocessController::class)->group(function () {
+        Route::get('/reproses', 'index')->name('reproses');
+        // Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses', 'index')->name('reproses');
+        /* Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all', 'get_share_line')->name('all-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_share_line')->name('count-reproses'); */
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{tid}/add', 'store')->name('tambah-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{tid}/destroy', 'destroy')->name('hapus-reproses');
     });
     /* Ultraviolet */
     Route::controller(UltravioletController::class)->group(function () {

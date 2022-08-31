@@ -30,6 +30,10 @@
 @endsection
 @section('sortir-menu-item')
 @endsection
+@section('cutting-menu-item')
+@endsection
+@section('reproses-menu-item')
+@endsection
 @section('ultraviolet-menu-item')
     active current-page
 @endsection
@@ -731,6 +735,7 @@
                 $.ajax({
                     url: url_save,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         berat_netto_sorting: berat_netto_sorting,
@@ -739,7 +744,7 @@
                         berat_netto_ultraviolet: berat_netto_ultraviolet,
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
@@ -806,13 +811,14 @@
                 $.ajax({
                     url: url_delete,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         no_bagian: sid,
                         id: zid
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {

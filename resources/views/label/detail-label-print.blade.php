@@ -338,13 +338,13 @@
                 url: url,
                 method: 'GET',
                 _token: token,
-                data: {},
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
                     $('.total-sack').html();
                 },
-                success: function(data) {
+
+                : function(data) {
                     $('.total-sack').html(data.count_label);
                     //clearconsole();
                 },
@@ -550,12 +550,13 @@
                                 $.ajax({
                                     url: url_delete_all,
                                     type: 'GET',
+                                    _token: token,
                                     enctype: 'multipart/form-data',
                                     data: {
                                         id_label: id
                                     },
                                     dataType: 'json',
-                                    async: false,
+                                    async: true,
                                     beforeSend: function() {},
                                     success: function(data) {
                                         if (data.code == 0) {
@@ -618,11 +619,12 @@
                 $.ajax({
                     url: '{{ route('tambah-berat-sak') }}',
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         berat_sak: sak_baru
                     },
-                    async: false,
+                    async: true,
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {
@@ -739,6 +741,7 @@
                 $.ajax({
                     url: url_printed,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         berat_bruto: berat_bruto,
@@ -746,7 +749,7 @@
                         berat_netto: total_netto
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
@@ -806,12 +809,13 @@
                 $.ajax({
                     url: url_add,
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         id: idp,
                         berat_sak: berat_sak
                     },
-                    async: false,
+                    async: true,
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {
@@ -867,11 +871,12 @@
                 $.ajax({
                     url: url_delete,
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         no_bagian: id
                     },
-                    async: false,
+                    async: true,
                     dataType: 'json',
                     beforeSend: function() {},
                     success: function(data) {

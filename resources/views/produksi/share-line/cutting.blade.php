@@ -8,33 +8,6 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('dashboard-menu-item')
-@endsection
-@section('dashboard-menu-content')
-@endsection
-@section('dashboard-menu')
-@endsection
-@section('dashboard-primary-menu-item')
-@endsection
-
-@section('label-menu-item')
-@endsection
-@section('label-menu-content')
-@endsection
-@section('label-menu')
-@endsection
-@section('label-baku-menu-item')
-@endsection
-
-@section('bahan-baku-menu-item')
-@endsection
-@section('bahan-baku-menu-content')
-@endsection
-@section('bahan-baku-menu')
-@endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-
 @section('produksi-menu-item')
     active current-page
 @endsection
@@ -45,59 +18,35 @@
     active
 @endsection
 @section('produksi-transfer-menu-item')
-    active current-page
 @endsection
 @section('produksi-trasfer-data-menu-item')
 @endsection
 @section('cracking-data-menu-item')
-    has-sub active current-page
 @endsection
 @section('produksi-harian-menu-item')
+    has-sub active current-page
 @endsection
-@section('produksi-harian-data-menu-item')
+@section('share-line-menu-item')
 @endsection
-@section('produksi-harian-report-menu-item')
+@section('sortir-menu-item')
 @endsection
-@section('produksi-wip-menu-item')
+@section('cutting-menu-item')
+    active current-page
 @endsection
-
-@section('users-menu-item')
+@section('reproses-menu-item')
 @endsection
-@section('user-menu-content')
-@endsection
-@section('user-menu')
-@endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
-
-@section('menu-akses-menu-item')
-@endsection
-@section('menu-akses-content')
-@endsection
-@section('menu-akses')
-@endsection
-@section('menu-akses-primary-menu-item')
+@section('ultraviolet-menu-item')
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -106,65 +55,56 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('cutting') }}">
+                                            <a href="">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Cutting
                                         </h3>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -173,10 +113,8 @@
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <!-- With Footer Header -->
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>X.CL.KDK.001
                                                     </div>
                                                     <div class="card-body">
@@ -184,8 +122,7 @@
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title">CL - CLOVES
                                                                 </h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>KDK -
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>KDK -
                                                                     Kadek
                                                                 </p>
                                                             </div>
@@ -200,8 +137,7 @@
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-xl-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-bersih">
                                                                                 10
@@ -209,29 +145,25 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em
-                                                                                class="icon ni ni-archive text-success"></em>
+                                                                            <em class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-kusam">
                                                                                 10
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
-
                                                             </div>
-                                                        </div><!-- .col -->
+                                                        </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
@@ -240,70 +172,52 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em
-                                                                        class="icon ni ni-user-alt mr-2"></em>Administrator<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s') }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>Administrator<br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s') }}
                                                                 </p>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
-
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <a href="{{ route('ultraviolet') }}">
-                                                    <button type="button"
-                                                        class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                <a href="">
+                                                    <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
                                                         <em class="icon ni ni-light-fill"></em>
                                                         <span>Next UV</span>
                                                     </button>
                                                 </a>
-                                                <button type="button" data-target="#modal-add-karung"
-                                                    data-toggle="modal"
-                                                    class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
+                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
                                                     <em class="icon ni ni-plus"></em>
                                                     <span>Tambah Karung</span>
                                                 </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab"
-                                                            href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab"
-                                                            href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
                                                     </li>
-
                                                 </ul>
-
                                                 <div class="tab-content">
-
                                                     <div class="tab-pane active" id="tab-finish">
-
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-net">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input check-all form-control"
-                                                                                    id="check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="check-all"></label>
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                                                <label class="custom-control-label" for="check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        {{-- Berat Bruto Setelah Cracking input field read only --}}
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        {{-- Berat Keranjang input field type=text --}}
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
@@ -317,26 +231,19 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-gross">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input check-all form-control"
-                                                                                    id="check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="check-all"></label>
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                                                <label class="custom-control-label" for="check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        {{-- Berat Bruto Setelah Cracking input field read only --}}
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        {{-- Berat Keranjang input field type=text --}}
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
@@ -349,27 +256,20 @@
                                                             </table>
                                                         </div>
                                                     </div>
-
                                                 </div>
                                             </div>
-                                        </div><!-- .card-preview -->
+                                        </div>
                                         {{-- </div> --}}
-                                        <!-- nk-block -->
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 
     <div class="modal fade" tabindex="-1" id="modal-add-karung">
         <div class="modal-dialog modal-xl" role="document">
@@ -383,30 +283,23 @@
                 <div class="modal-body">
                     <div class="card card-preview">
                         <div class="card-inner">
-
                             <ul class="nav nav-tabs">
                                 <li class="nav-item">
-                                    <a class="nav-link active tab-net-toggler" data-toggle="tab"
-                                        href="#tab-finish">Finish Goods</a>
+                                    <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
                                 </li>
                             </ul>
-
                             <div class="tab-content">
-
                                 <div class="tab-pane active" id="tab-finish">
-
                                     <div class="table-responsive-xl">
                                         <table class="display table w-100 table-net">
                                             <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox"
-                                                                class="custom-control-input check-all form-control"
-                                                                id="check-all">
+                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
                                                             <label class="custom-control-label" for="check-all"></label>
                                                         </div>
                                                     </th>
@@ -427,16 +320,13 @@
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-reject">
-
                                     <div class="table-responsive-xl">
                                         <table class="display table w-100 table-gross">
                                             <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox"
-                                                                class="custom-control-input check-all form-control"
-                                                                id="check-all">
+                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
                                                             <label class="custom-control-label" for="check-all"></label>
                                                         </div>
                                                     </th>
@@ -456,13 +346,11 @@
                                         </table>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div><!-- .card-preview -->
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal"
-                            class="btn btn-lg btn-outline-light">Batal</button>
+                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
                         <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
                     </div>
                 </div>

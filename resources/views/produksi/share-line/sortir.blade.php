@@ -31,6 +31,10 @@
 @section('sortir-menu-item')
     active current-page
 @endsection
+@section('cutting-menu-item')
+@endsection
+@section('reproses-menu-item')
+@endsection
 @section('ultraviolet-menu-item')
 @endsection
 
@@ -657,6 +661,7 @@
                     $.ajax({
                         url: url_search_barcode,
                         type: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             'finish_searchbarcode': barcode
@@ -780,6 +785,7 @@
                     $.ajax({
                         url: url_search_barcode,
                         type: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             'reject_searchbarcode': barcode
@@ -976,6 +982,7 @@
                 $.ajax({
                     url: url_save,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         berat_bruto_sorting: berat_bruto_sorting,
@@ -983,7 +990,7 @@
                         berat_netto_sorting: berat_netto_sorting,
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
@@ -1051,13 +1058,14 @@
                 $.ajax({
                     url: url_delete,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         no_bagian: sid,
                         id: zid
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {

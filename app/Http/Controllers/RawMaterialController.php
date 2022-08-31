@@ -68,6 +68,7 @@ class RawMaterialController extends Controller
                         'raw_materials.no_kode_bahan_baku',
                         'raw_materials.kode_bahan_baku',
                         'raw_materials.nama_bahan_baku',
+                        'raw_materials.produk_bahan_baku',
                         'raw_materials.status',
                         'raw_materials.created_at',
                         'users1.name as created_by'
@@ -84,6 +85,10 @@ class RawMaterialController extends Controller
                         $dataRawMaterials['nama_bahan_baku'] = $row->nama_bahan_baku;
                         return view('components.master.raw-material.nama-bahan-baku', $dataRawMaterials);
                     })
+                    ->addColumn('produk_bahan_baku', function($row){
+                        $dataRawMaterials['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        return view('components.master.raw-material.produk-bahan-baku', $dataRawMaterials);
+                    })
                     ->addColumn('keterangan', function($row){
                         $dataRawMaterials['created_by'] = $row->created_by;
                         $dataRawMaterials['created_at'] = $row->created_at;
@@ -94,10 +99,11 @@ class RawMaterialController extends Controller
                         $dataRawMaterials['no_kode_bahan_baku'] = $row->no_kode_bahan_baku;
                         $dataRawMaterials['kode_bahan_baku'] = $row->kode_bahan_baku;
                         $dataRawMaterials['nama_bahan_baku'] = $row->nama_bahan_baku;
+                        $dataRawMaterials['produk_bahan_baku'] = $row->produk_bahan_baku;
                         $dataRawMaterials['status'] = $row->status;
                         return view('components.master.raw-material.button-action', $dataRawMaterials);
                     })
-                    ->rawColumns(['kode_bahan_baku','nama_bahan_baku','keterangan','action'])
+                    ->rawColumns(['kode_bahan_baku','nama_bahan_baku','produk_bahan_baku','keterangan','action'])
                     ->escapeColumns([])
                     ->make();
         } else {
@@ -110,6 +116,7 @@ class RawMaterialController extends Controller
         if($request->ajax()) {
             $newName = Str::title($request['nama_bahan_baku']);
             $newCode = Str::upper($request['kode_bahan_baku']);
+            $newProduct = Str::title($request['produk_bahan_baku']);
             $lastID = DB::table('raw_materials')->latest()->pluck('no_kode_bahan_baku')->first();
             $newNumCode = $lastID + 1;
             $addRawMaterial = DB::table('raw_materials')
@@ -117,6 +124,7 @@ class RawMaterialController extends Controller
                 'nama_bahan_baku'=>$newName,
                 'kode_bahan_baku'=>$newCode,
                 'no_kode_bahan_baku'=>$newNumCode,
+                'produk_bahan_baku'=>$newProduct,
                 'status'=>1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -150,12 +158,14 @@ class RawMaterialController extends Controller
         if($request->ajax()) {
             $newName = Str::title($request['nama_bahan_baku']);
             $newCode = Str::upper($request['kode_bahan_baku']);
+            $newProduct = Str::title($request['produk_bahan_baku']);
             $editRawMaterial = DB::table('raw_materials')
             ->where('id', $id)
             ->orWhere('id', $request['id'])
             ->update(array(
                 'nama_bahan_baku'=>$newName,
                 'kode_bahan_baku'=>$newCode,
+                'produk_bahan_baku'=>$newProduct,
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ));

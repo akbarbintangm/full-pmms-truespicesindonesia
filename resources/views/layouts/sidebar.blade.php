@@ -165,6 +165,12 @@
                             <li class="nk-menu-item @yield('sortir-menu-item')">
                                 <a class="nk-menu-link"><span class="nk-menu-text">Sortir</span></a>
                             </li>
+                            <li class="nk-menu-item @yield('cutting-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Cutting</span></a>
+                            </li>
+                            <li class="nk-menu-item @yield('reproses-menu-item')">
+                                <a class="nk-menu-link"><span class="nk-menu-text">Reproses</span></a>
+                            </li>
                             <li class="nk-menu-item @yield('ultraviolet-menu-item')">
                                 <a class="nk-menu-link"><span class="nk-menu-text">Ultraviolet</span></a>
                             </li>

@@ -658,7 +658,7 @@
                         berat_susut: berat_susut
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
@@ -725,7 +725,7 @@
                         no_bagian: id
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {

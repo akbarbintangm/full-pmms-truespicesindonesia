@@ -512,6 +512,7 @@
                 $.ajax({
                     url: '{{ route('tambah-supplier') }}',
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         nama_supplier: nama_supplier,

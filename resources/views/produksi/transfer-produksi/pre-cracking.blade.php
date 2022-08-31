@@ -520,7 +520,7 @@
                         data: {
                             'searchbarcode': barcode
                         },
-                        async: false,
+                        async: true,
                         dataType: 'json',
                         beforeSend: function() {},
                         success: function(data) {
@@ -627,7 +627,7 @@
                         susut: susut
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if(data.code == 0) {
@@ -692,7 +692,7 @@
                         no_bagian: id
                     },
                     dataType: 'json',
-                    async: false,
+                    async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if(data.code == 0) {

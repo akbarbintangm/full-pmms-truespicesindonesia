@@ -261,6 +261,7 @@
                 $.ajax({
                     url: url_update,
                     type: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         password_old: password_old,

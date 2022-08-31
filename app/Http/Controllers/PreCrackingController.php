@@ -70,7 +70,7 @@ class PreCrackingController extends Controller
         } else if(!$countTotalSackWeight) {
             return redirect()->route('label-print')->with('danger','Data Detail Incoming belum terisi.');
         } else {
-            return view('produksi/pre-cracking', compact(
+            return view('produksi/transfer-produksi/pre-cracking', compact(
                 'firstName',
                 'lastName',
                 'countTotalPreCracking',
@@ -629,6 +629,7 @@ class PreCrackingController extends Controller
 
     public function print( Request $request, $id, $sid, $tid)
     {
+        /* UNUSED */
         $printCracking = DB::table('crackings')
             ->join('labels', 'labels.id', 'crackings.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
@@ -648,13 +649,14 @@ class PreCrackingController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-        return view('produksi/print-cracking', compact(
+        return view('produksi/transfer-produksi/print-cracking', compact(
                 'printCracking'
-            ))/* ->with('success', 'Label berhasil di Print.') */;
+            ));
     }
 
     public function print_all( Request $request, $id, $sid, $data)
     {
+        /* UNUSED */
         $newData = str_replace('-',',',$data);
         $arrayData = explode(',',$newData);
         $printAllCracking = DB::table('crackings')
@@ -676,7 +678,7 @@ class PreCrackingController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-        return view('label/print-semua-cracking', compact(
+        return view('produksi/transfer-produksi/print-semua-cracking', compact(
                 'printAllCracking'
             ));
     }

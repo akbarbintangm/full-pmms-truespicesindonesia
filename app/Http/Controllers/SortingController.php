@@ -79,7 +79,7 @@ class SortingController extends Controller
         } else if (!$dataShareLine) {
             return redirect()->route('share-line')->with('danger','Data Share Line belum terisi.');
         } else {
-            return view('produksi/sortir', compact(
+            return view('produksi/share-line/sortir', compact(
                 'firstName',
                 'lastName',
                 'countTotalSorting',

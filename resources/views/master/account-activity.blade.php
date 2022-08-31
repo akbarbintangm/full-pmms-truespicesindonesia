@@ -48,9 +48,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="nk-block-head-content align-self-start d-lg-none">
-                                                        <a href="#" class="toggle btn btn-icon btn-trigger mt-n1"
-                                                            data-target="userAside"><em
-                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                        <a href="#" class="toggle btn btn-icon btn-trigger mt-n1" data-target="userAside"><em class="icon ni ni-menu-alt-r"></em></a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -59,20 +57,16 @@
                                                     <div class="card-inner">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
-                                                                <a class="nav-link active all_history" data-toggle="tab"
-                                                                    href="#all_history">All</a>
+                                                                <a class="nav-link active all_history" data-toggle="tab" href="#all_history">All</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link today_history" data-toggle="tab"
-                                                                    href="#today_history">Today</a>
+                                                                <a class="nav-link today_history" data-toggle="tab" href="#today_history">Today</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link weekly_history" data-toggle="tab"
-                                                                    href="#weekly_history">Weekly</a>
+                                                                <a class="nav-link weekly_history" data-toggle="tab" href="#weekly_history">Weekly</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link monthly_history" data-toggle="tab"
-                                                                    href="#monthly_history">Monthly</a>
+                                                                <a class="nav-link monthly_history" data-toggle="tab" href="#monthly_history">Monthly</a>
                                                             </li>
                                                         </ul>
                                                         <div class="tab-content">
@@ -125,29 +119,27 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="card-aside card-aside-left user-aside toggle-slide toggle-slide-left toggle-break-lg"
-                                            data-content="userAside" data-toggle-screen="lg" data-toggle-overlay="true">
+                                        <div class="card-aside card-aside-left user-aside toggle-slide toggle-slide-left toggle-break-lg" data-content="userAside" data-toggle-screen="lg"
+                                            data-toggle-overlay="true">
                                             <div class="card-inner-group" data-simplebar>
                                                 <div class="card-inner">
                                                     <div class="user-card">
                                                         <div class="user-avatar bg-primary">
                                                             <span>
-                                                                {{ $firstName[0]."".$lastName[0] }}
+                                                                {{ $firstName[0] . '' . $lastName[0] }}
                                                             </span>
                                                         </div>
                                                         <div class="user-info">
-                                                            <span class="lead-text">{{ Auth::user()->name; }}</span>
-                                                            <span class="sub-text">{{ Auth::user()->role; }}</span>
+                                                            <span class="lead-text">{{ Auth::user()->name }}</span>
+                                                            <span class="sub-text">{{ Auth::user()->role }}</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <div class="card-inner p-0">
                                                     <ul class="link-list-menu">
-                                                        <li><a href="{{ route('view-profile') }}"><em
-                                                                    class="icon ni ni-user-fill-c"></em><span>Personal
+                                                        <li><a href="{{ route('view-profile') }}"><em class="icon ni ni-user-fill-c"></em><span>Personal
                                                                     Infomation</span></a></li>
-                                                        <li><a class="active" href="{{ route('account-activity') }}"><em
-                                                                    class="icon ni ni-activity-round-fill"></em><span>Account
+                                                        <li><a class="active" href="{{ route('account-activity') }}"><em class="icon ni ni-activity-round-fill"></em><span>Account
                                                                     Activity</span></a></li>
                                                     </ul>
                                                 </div>
@@ -169,55 +161,95 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-    $(document).ready(function() {
-        $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
-        var token = '{{ Session::token() }}';
-        var all_histories_table = $('.table-all-activity').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('all-account-activity') }}",
-            columns: [
-            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
-            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
-            ]
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var all_histories_table = $('.table-all-activity').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('all-account-activity') }}",
+                columns: [{
+                        data: 'date',
+                        name: 'histories.created_at',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'activity',
+                        name: 'histories.content_history',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
+            });
+            var today_histories_table = $('.table-today-activity').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('today-account-activity') }}",
+                columns: [{
+                        data: 'date',
+                        name: 'histories.created_at',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'activity',
+                        name: 'histories.content_history',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
+            });
+            var weekly_histories_table = $('.table-weekly-activity').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('weekly-account-activity') }}",
+                columns: [{
+                        data: 'date',
+                        name: 'histories.created_at',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'activity',
+                        name: 'histories.content_history',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
+            });
+            var monthly_histories_table = $('.table-monthly-activity').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('monthly-account-activity') }}",
+                columns: [{
+                        data: 'date',
+                        name: 'histories.created_at',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'activity',
+                        name: 'histories.content_history',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
+            });
         });
-        var today_histories_table = $('.table-today-activity').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('today-account-activity') }}",
-            columns: [
-            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
-            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
-            ]
-        });
-        var weekly_histories_table = $('.table-weekly-activity').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('weekly-account-activity') }}",
-            columns: [
-            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
-            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
-            ]
-        });
-        var monthly_histories_table = $('.table-monthly-activity').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: "{{ route('monthly-account-activity') }}",
-            columns: [
-            {data: 'date', name: 'histories.created_at', orderable:true, searchable:false},
-            {data: 'activity', name: 'histories.content_history', orderable:true, searchable:true}
-            ]
-        });
-    });
-    $(document).on('click', 'nav-item', function() {
-        $('.table-all-activity').DataTable().ajax.reload(null, false);
-        $('.table-today-activity').DataTable().ajax.reload(null, false);
-        $('.table-weekly-activity').DataTable().ajax.reload(null, false);
-        $('.table-monthly-activity').DataTable().ajax.reload(null, false);
-    })
+        $(document).on('click', 'nav-item', function() {
+            $('.table-all-activity').DataTable().ajax.reload(null, false);
+            $('.table-today-activity').DataTable().ajax.reload(null, false);
+            $('.table-weekly-activity').DataTable().ajax.reload(null, false);
+            $('.table-monthly-activity').DataTable().ajax.reload(null, false);
+        })
     </script>
 @endsection

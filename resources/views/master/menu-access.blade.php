@@ -373,6 +373,7 @@
                 $.ajax({
                     url: url,
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         id: id,
@@ -437,6 +438,7 @@
                         $.ajax({
                             url: url,
                             method: 'GET',
+                            _token: token,
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
@@ -500,6 +502,7 @@
                 $.ajax({
                     url: '{{ route('tambah-menu-access') }}',
                     method: 'GET',
+                    _token: token,
                     enctype: 'multipart/form-data',
                     data: {
                         role: role,

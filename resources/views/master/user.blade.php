@@ -521,6 +521,7 @@
                     $.ajax({
                         url: url,
                         method: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             id: id,
@@ -592,6 +593,7 @@
                     $.ajax({
                         url: url,
                         method: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             id: id,
@@ -661,6 +663,7 @@
                     $.ajax({
                         url: url,
                         method: 'GET',
+                        _token: token,
                         enctype: 'multipart/form-data',
                         data: {
                             id: id,
@@ -726,6 +729,7 @@
             $.ajax({
                 url: '{{ route('tambah-user') }}',
                 method: 'GET',
+                _token: token,
                 enctype: 'multipart/form-data',
                 data: {
                     role_user: role_user,
