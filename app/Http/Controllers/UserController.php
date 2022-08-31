@@ -365,6 +365,7 @@ class UserController extends Controller
     public function destroy(Request $request, $id)
     {
         if($request->ajax()) {
+            /* Tambah State jika User tidak jadi terhapus jika ada id_user di table lain */
             $updateCreatedByData = DB::table('users')
                 ->where('users.created_by', $id)
                 ->update(array(

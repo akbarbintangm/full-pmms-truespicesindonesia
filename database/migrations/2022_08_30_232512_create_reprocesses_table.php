@@ -14,7 +14,19 @@ return new class extends Migration
     public function up()
     {
         Schema::create('reprocesses', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->bigInteger('id_production');
+            $table->bigInteger('id_label');
+            $table->bigInteger('id_share_line');
+            $table->bigInteger('no_bagian');
+            /* $table->float('berat_bruto_sorting', 10, 2);
+            $table->float('berat_keranjang_sorting', 10, 2);
+            $table->float('berat_netto_sorting', 10, 2);
+            $table->float('susut_sorting', 10, 2)->nullable(); */
+            $table->integer('status_sorting');
+            $table->integer('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

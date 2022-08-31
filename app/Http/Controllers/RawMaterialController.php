@@ -119,34 +119,43 @@ class RawMaterialController extends Controller
             $newProduct = Str::title($request['produk_bahan_baku']);
             $lastID = DB::table('raw_materials')->latest()->pluck('no_kode_bahan_baku')->first();
             $newNumCode = $lastID + 1;
-            $addRawMaterial = DB::table('raw_materials')
-            ->insert([
-                'nama_bahan_baku'=>$newName,
-                'kode_bahan_baku'=>$newCode,
-                'no_kode_bahan_baku'=>$newNumCode,
-                'produk_bahan_baku'=>$newProduct,
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            DB::table('histories')
-            ->insert([
-                'name_history'=>'Add Raw Materials',
-                'content_history'=>'Tambah Bahan Baku: '.$newCode.' - '.$newName,
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            if ($addRawMaterial) {
-                return json_encode(['code'=>1,'message'=>'Tambah Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
+            $checkData = DB::table('raw_materials')
+            ->select('raw_materials.*')
+            ->where('raw_materials.nama_bahan_baku',$newName)
+            ->orWhere('raw_materials.kode_bahan_baku',$newCode)
+            ->first();
+            if(!$checkData) {
+                $addRawMaterial = DB::table('raw_materials')
+                ->insert([
+                    'nama_bahan_baku'=>$newName,
+                    'kode_bahan_baku'=>$newCode,
+                    'no_kode_bahan_baku'=>$newNumCode,
+                    'produk_bahan_baku'=>$newProduct,
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Add Raw Materials',
+                    'content_history'=>'Tambah Bahan Baku: '.$newCode.' - '.$newName,
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                if ($addRawMaterial) {
+                    return json_encode(['code'=>1,'message'=>'Tambah Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                }
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>2,'message'=>'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -159,160 +168,169 @@ class RawMaterialController extends Controller
             $newName = Str::title($request['nama_bahan_baku']);
             $newCode = Str::upper($request['kode_bahan_baku']);
             $newProduct = Str::title($request['produk_bahan_baku']);
-            $editRawMaterial = DB::table('raw_materials')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->update(array(
-                'nama_bahan_baku'=>$newName,
-                'kode_bahan_baku'=>$newCode,
-                'produk_bahan_baku'=>$newProduct,
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
-            $getLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->get();
-            if($getLabel) {
-                foreach($getLabel as $key=>$newLabels) {
-                    $explodedLabel = explode('.', $newLabels->label);
-                    $newLabel = $explodedLabel[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
-                    $newLabelBarcode = $explodedLabel[0].$request['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
-                    $searchOldLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->where('id',$newLabels->id)->pluck('id')->first();
-                    if($searchOldLabel) {
-                        DB::table('labels')
-                        ->where('id_bahan_baku',$id)
-                        ->where('id',$searchOldLabel)
-                        ->update(array(
-                            'label'=>$newLabel,
-                            'label_barcode'=>$newLabelBarcode
-                        ));
-                        DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Edit Code Raw Material',
-                            'content_history'=>'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
-                            'alert_history'=>'success',
-                            'action_history'=>'edit',
-                            'status'=>1,
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]);
+            $checkData = DB::table('raw_materials')
+            ->select('raw_materials.*')
+            ->where('raw_materials.nama_bahan_baku',$newName)
+            ->orWhere('raw_materials.kode_bahan_baku',$newCode)
+            ->first();
+            if(!$checkData) {
+                $editRawMaterial = DB::table('raw_materials')
+                ->where('id', $id)
+                ->orWhere('id', $request['id'])
+                ->update(array(
+                    'nama_bahan_baku'=>$newName,
+                    'kode_bahan_baku'=>$newCode,
+                    'produk_bahan_baku'=>$newProduct,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
+                $getLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->get();
+                if($getLabel) {
+                    foreach($getLabel as $key=>$newLabels) {
+                        $explodedLabel = explode('.', $newLabels->label);
+                        $newLabel = $explodedLabel[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabel[2].'.'.$explodedLabel[3];
+                        $newLabelBarcode = $explodedLabel[0].$request['kode_bahan_baku'].$explodedLabel[2].$explodedLabel[3];
+                        $searchOldLabel = DB::table('labels')->select('labels.*')->where('id_bahan_baku',$id)->where('id',$newLabels->id)->pluck('id')->first();
+                        if($searchOldLabel) {
+                            DB::table('labels')
+                            ->where('id_bahan_baku',$id)
+                            ->where('id',$searchOldLabel)
+                            ->update(array(
+                                'label'=>$newLabel,
+                                'label_barcode'=>$newLabelBarcode
+                            ));
+                            DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Edit Code Raw Material',
+                                'content_history'=>'Edit Kode Bahan Baku pada Label Incoming - '.$newLabel,
+                                'alert_history'=>'success',
+                                'action_history'=>'edit',
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        }
                     }
                 }
-            }
-            $getLabelDetail = DB::table('label_details')->join('labels','labels.id','label_details.id_label')->select('label_details.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
-            if($getLabelDetail) {
-                foreach($getLabelDetail as $key=>$newLabelDetails) {
-                    $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
-                    $explodedLabelDetail = explode('.', $replaceLabelDetail);
-                    $newLabelDetail = $explodedLabelDetail[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelDetail[2].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
-                    $newLabelDetailBarcode = $explodedLabelDetail[0].$request['kode_bahan_baku'].$explodedLabelDetail[2].$explodedLabelDetail[3].$newLabelDetails->no_bagian;
-                    $searchOldLabelDetail = DB::table('label_details')
-                                            ->join('labels','labels.id','label_details.id_label')
-                                            ->where('label_details.id',$newLabelDetails->id)
-                                            ->where('label_details.no_bagian',$newLabelDetails->no_bagian)
-                                            ->where('labels.id_bahan_baku',$id)
-                                            ->pluck('label_details.id')
-                                            ->first();
-                    $searchOldSackLabelDetail = DB::table('label_details')
-                                            ->join('labels','labels.id','label_details.id_label')
-                                            ->where('label_details.id',$newLabelDetails->id)
-                                            ->where('label_details.no_bagian',$newLabelDetails->no_bagian)
-                                            ->where('labels.id_bahan_baku',$id)
-                                            ->pluck('label_details.no_bagian')
-                                            ->first();
-                    if($searchOldLabelDetail && $searchOldSackLabelDetail) {
-                        $input = DB::table('label_details')
-                        ->join('labels','labels.id','label_details.id_label')
-                        ->select('label_details.*','labels.id_bahan_baku')
-                        ->where('label_details.id',$searchOldLabelDetail)
-                        ->where('label_details.no_bagian',$searchOldSackLabelDetail)
-                        ->where('labels.id_bahan_baku',$id)
-                        ->update(array(
-                                'label_details.label_detail'=>$newLabelDetail,
-                                'label_details.label_detail_barcode'=>$newLabelDetailBarcode,
-                                'label_details.updated_by'=>Auth::user()->id,
-                                'label_details.updated_at'=>Carbon::now()
-                        ));
-                        DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Edit Code Raw Material',
-                            'content_history'=>'Edit Kode Bahan Baku pada Detail Label Incoming - '.$newLabelDetail,
-                            'alert_history'=>'success',
-                            'action_history'=>'edit',
-                            'status'=>1,
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]);
+                $getLabelDetail = DB::table('label_details')->join('labels','labels.id','label_details.id_label')->select('label_details.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
+                if($getLabelDetail) {
+                    foreach($getLabelDetail as $key=>$newLabelDetails) {
+                        $replaceLabelDetail = str_replace(['/'], '.', $newLabelDetails->label_detail);
+                        $explodedLabelDetail = explode('.', $replaceLabelDetail);
+                        $newLabelDetail = $explodedLabelDetail[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelDetail[2].'.'.$explodedLabelDetail[3].'/'.$newLabelDetails->no_bagian;
+                        $newLabelDetailBarcode = $explodedLabelDetail[0].$request['kode_bahan_baku'].$explodedLabelDetail[2].$explodedLabelDetail[3].$newLabelDetails->no_bagian;
+                        $searchOldLabelDetail = DB::table('label_details')
+                                                ->join('labels','labels.id','label_details.id_label')
+                                                ->where('label_details.id',$newLabelDetails->id)
+                                                ->where('label_details.no_bagian',$newLabelDetails->no_bagian)
+                                                ->where('labels.id_bahan_baku',$id)
+                                                ->pluck('label_details.id')
+                                                ->first();
+                        $searchOldSackLabelDetail = DB::table('label_details')
+                                                ->join('labels','labels.id','label_details.id_label')
+                                                ->where('label_details.id',$newLabelDetails->id)
+                                                ->where('label_details.no_bagian',$newLabelDetails->no_bagian)
+                                                ->where('labels.id_bahan_baku',$id)
+                                                ->pluck('label_details.no_bagian')
+                                                ->first();
+                        if($searchOldLabelDetail && $searchOldSackLabelDetail) {
+                            $input = DB::table('label_details')
+                            ->join('labels','labels.id','label_details.id_label')
+                            ->select('label_details.*','labels.id_bahan_baku')
+                            ->where('label_details.id',$searchOldLabelDetail)
+                            ->where('label_details.no_bagian',$searchOldSackLabelDetail)
+                            ->where('labels.id_bahan_baku',$id)
+                            ->update(array(
+                                    'label_details.label_detail'=>$newLabelDetail,
+                                    'label_details.label_detail_barcode'=>$newLabelDetailBarcode,
+                                    'label_details.updated_by'=>Auth::user()->id,
+                                    'label_details.updated_at'=>Carbon::now()
+                            ));
+                            DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Edit Code Raw Material',
+                                'content_history'=>'Edit Kode Bahan Baku pada Detail Label Incoming - '.$newLabelDetail,
+                                'alert_history'=>'success',
+                                'action_history'=>'edit',
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        }
                     }
                 }
-            }
-            $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
-            if($getCracking) {
-                foreach($getCracking as $key=>$newCracking) {
-                    $replaceLabelCracking = str_replace(['/'], '.', $newCracking->label_cracking);
-                    $explodedLabelCracking = explode('.', $replaceLabelCracking);
-                    $newLabelCracking = $explodedLabelCracking[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelCracking[2].'.'.$explodedLabelCracking[3].'/'.$newCracking->no_bagian.'/'.$explodedLabelCracking[5];
-                    $newLabelCrackingBarcode = $explodedLabelCracking[0].$request['kode_bahan_baku'].$explodedLabelCracking[2].$explodedLabelCracking[3].$newCracking->no_bagian.$explodedLabelCracking[5];
-                    $searchOldLabelCracking = DB::table('crackings')
-                                            ->join('labels','labels.id','crackings.id_label')
-                                            ->where('crackings.id',$newCracking->id)
-                                            ->where('crackings.no_bagian',$newCracking->no_bagian)
-                                            ->where('labels.id_bahan_baku',$id)
-                                            ->pluck('crackings.id')
-                                            ->first();
-                    $searchOldSackLabelCracking = DB::table('crackings')
-                                            ->join('labels','labels.id','crackings.id_label')
-                                            ->where('crackings.id',$newCracking->id)
-                                            ->where('crackings.no_bagian',$newCracking->no_bagian)
-                                            ->where('labels.id_bahan_baku',$id)
-                                            ->pluck('crackings.no_bagian')
-                                            ->first();
-                    if($searchOldLabelCracking && $searchOldSackLabelCracking) {
-                        $input = DB::table('crackings')
-                        ->join('labels','labels.id','crackings.id_label')
-                        ->select('crackings.*','labels.id_bahan_baku')
-                        ->where('crackings.id',$searchOldLabelCracking)
-                        ->where('crackings.no_bagian',$searchOldSackLabelCracking)
-                        ->where('labels.id_bahan_baku',$id)
-                        ->update(array(
-                                'crackings.label_cracking'=>$newLabelCracking,
-                                'crackings.label_cracking_barcode'=>$newLabelCrackingBarcode,
-                                'crackings.updated_by'=>Auth::user()->id,
-                                'crackings.updated_at'=>Carbon::now()
-                        ));
-                        DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Edit Code Raw Material',
-                            'content_history'=>'Edit Kode Bahan Baku pada Cracking - '.$newLabelCracking,
-                            'alert_history'=>'success',
-                            'action_history'=>'edit',
-                            'status'=>1,
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]);
+                $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
+                if($getCracking) {
+                    foreach($getCracking as $key=>$newCracking) {
+                        $replaceLabelCracking = str_replace(['/'], '.', $newCracking->label_cracking);
+                        $explodedLabelCracking = explode('.', $replaceLabelCracking);
+                        $newLabelCracking = $explodedLabelCracking[0].'.'.$request['kode_bahan_baku'].'.'.$explodedLabelCracking[2].'.'.$explodedLabelCracking[3].'/'.$newCracking->no_bagian.'/'.$explodedLabelCracking[5];
+                        $newLabelCrackingBarcode = $explodedLabelCracking[0].$request['kode_bahan_baku'].$explodedLabelCracking[2].$explodedLabelCracking[3].$newCracking->no_bagian.$explodedLabelCracking[5];
+                        $searchOldLabelCracking = DB::table('crackings')
+                                                ->join('labels','labels.id','crackings.id_label')
+                                                ->where('crackings.id',$newCracking->id)
+                                                ->where('crackings.no_bagian',$newCracking->no_bagian)
+                                                ->where('labels.id_bahan_baku',$id)
+                                                ->pluck('crackings.id')
+                                                ->first();
+                        $searchOldSackLabelCracking = DB::table('crackings')
+                                                ->join('labels','labels.id','crackings.id_label')
+                                                ->where('crackings.id',$newCracking->id)
+                                                ->where('crackings.no_bagian',$newCracking->no_bagian)
+                                                ->where('labels.id_bahan_baku',$id)
+                                                ->pluck('crackings.no_bagian')
+                                                ->first();
+                        if($searchOldLabelCracking && $searchOldSackLabelCracking) {
+                            $input = DB::table('crackings')
+                            ->join('labels','labels.id','crackings.id_label')
+                            ->select('crackings.*','labels.id_bahan_baku')
+                            ->where('crackings.id',$searchOldLabelCracking)
+                            ->where('crackings.no_bagian',$searchOldSackLabelCracking)
+                            ->where('labels.id_bahan_baku',$id)
+                            ->update(array(
+                                    'crackings.label_cracking'=>$newLabelCracking,
+                                    'crackings.label_cracking_barcode'=>$newLabelCrackingBarcode,
+                                    'crackings.updated_by'=>Auth::user()->id,
+                                    'crackings.updated_at'=>Carbon::now()
+                            ));
+                            DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Edit Code Raw Material',
+                                'content_history'=>'Edit Kode Bahan Baku pada Cracking - '.$newLabelCracking,
+                                'alert_history'=>'success',
+                                'action_history'=>'edit',
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        }
                     }
                 }
-            }
-            DB::table('histories')
-            ->insert([
-                'name_history'=>'Edit Raw Material',
-                'content_history'=>'Edit Bahan Baku: '.$newCode.' - '.$newName,
-                'alert_history'=>'success',
-                'action_history'=>'edit',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            if ($editRawMaterial) {
-                return json_encode(['code'=>1,'message'=>'Edit Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Edit Raw Material',
+                    'content_history'=>'Edit Bahan Baku: '.$newCode.' - '.$newName,
+                    'alert_history'=>'success',
+                    'action_history'=>'edit',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                if ($editRawMaterial) {
+                    return json_encode(['code'=>1,'message'=>'Edit Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
+                }
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal diedit, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>2,'message'=>'Data Nama/Kode sudah ada di Database. <br>'.$newCode.' - '.$newName]);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -326,34 +344,39 @@ class RawMaterialController extends Controller
             $newCode = str_replace(array('[','"',']'), '', $pluckCode[0]);
             $pluckName = DB::table('raw_materials')->where('id',$id)->pluck('nama_bahan_baku');
             $newName = str_replace(array('[','"',']'), '', $pluckName[0]);
-            DB::table('histories')
-            ->insert([
-                'name_history'=>'Deactivate Raw Material',
-                'content_history'=>'Nonaktif Bahan Baku: '.$newCode.' - '.$newName,
-                'alert_history'=>'danger',
-                'action_history'=>'trash',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            /* DB::table('raw_materials')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->delete(); */
-            $deleteRawMaterial = DB::table('raw_materials')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->update(array(
-                'status'=>0,
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
-            if ($deleteRawMaterial) {
-                return json_encode(['code'=>1,'message'=>'Hapus Bahan Baku berhasil.<br>'.$newCode.' - '.$newName.'<br> Anda harus print ulang semua detail print yang sudah didata sebelumnya.']);
+            $checkDataLabel = DB::table('labels')->where('id_bahan_baku',$id)->first();
+            if(!$checkDataLabel) {
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Deactivate Raw Material',
+                    'content_history'=>'Nonaktif Bahan Baku: '.$newCode.' - '.$newName,
+                    'alert_history'=>'danger',
+                    'action_history'=>'trash',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                /* DB::table('raw_materials')
+                ->where('id', $id)
+                ->orWhere('id', $request['id'])
+                ->delete(); */
+                $deleteRawMaterial = DB::table('raw_materials')
+                ->where('id', $id)
+                ->orWhere('id', $request['id'])
+                ->update(array(
+                    'status'=>0,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
+                if ($deleteRawMaterial) {
+                    return json_encode(['code'=>1,'message'=>'Hapus Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                }
             } else {
-                return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal dihapus, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>2,'message'=>'Data Terhubung dalam Label Incoming. <br>'.$newCode.' - '.$newName]);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

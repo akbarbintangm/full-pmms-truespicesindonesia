@@ -436,6 +436,19 @@
                             });
                             //error.play();
                             //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRawMaterial();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('#no_bahan_baku_update').val();
                             $('#nama_bahan_baku_update').val();
@@ -466,138 +479,164 @@
                     }
                 });
             });
-        });
-        $(document).on('click', '.delete-data', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('hapus-bahan-baku', ':id') }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin menghapus bahan baku ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Hapus',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountRawMaterial();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('hapus-bahan-baku', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus bahan baku ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRawMaterial();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRawMaterial();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRawMaterial();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
                                 //error.play();
                                 //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountRawMaterial();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
                             }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //error.play();
-                            //clearconsole();
-                        }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountRawMaterial();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data tidak dihapus',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                }
-            });
-        });
-        $('.button-save-raw-material').on('click', function(e) {
-            e.preventDefault();
-            var kode_bahan_baku = $('#kode_bahan_baku').val();
-            var nama_bahan_baku = $('#nama_bahan_baku').val();
-            var produk_bahan_baku = $('#produk_bahan_baku').val();
-            $.ajax({
-                url: '{{ route('tambah-bahan-baku') }}',
-                method: 'GET',
-                _token: token,
-                enctype: 'multipart/form-data',
-                data: {
-                    kode_bahan_baku: kode_bahan_baku,
-                    nama_bahan_baku: nama_bahan_baku,
-                    produk_bahan_baku: produk_bahan_baku
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    if (data.code == 0) {
-                        $('.table').DataTable().ajax.reload(null, false);
+                        });
+                    } else if (result.isDenied) {
                         reloadCountRawMaterial();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
-                            title: data.message,
+                            title: 'Data tidak dihapus',
                             showConfirmButton: false,
                             timer: 5000,
                             toast: true
                         });
+                    }
+                });
+            });
+            $(document).on('click', '.button-save-raw-material', function(e) {
+                e.preventDefault();
+                var kode_bahan_baku = $('#kode_bahan_baku').val();
+                var nama_bahan_baku = $('#nama_bahan_baku').val();
+                var produk_bahan_baku = $('#produk_bahan_baku').val();
+                $.ajax({
+                    url: '{{ route('tambah-bahan-baku') }}',
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        kode_bahan_baku: kode_bahan_baku,
+                        nama_bahan_baku: nama_bahan_baku,
+                        produk_bahan_baku: produk_bahan_baku
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRawMaterial();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRawMaterial();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('#kode_bahan_baku').val('');
+                            $('#nama_bahan_baku').val('');
+                            $('#produk_bahan_baku').val('');
+                            $('.form-tags').tagsinput('refresh');
+                            $('.form-tags').tagsinput('removeAll');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRawMaterial();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
                         //error.play();
                         //clearconsole();
-                    } else if (data.code == 1) {
-                        $('#kode_bahan_baku').val('');
-                        $('#nama_bahan_baku').val('');
-                        $('#produk_bahan_baku').val('');
-                        $('.form-tags').tagsinput('refresh');
-                        $('.form-tags').tagsinput('removeAll');
-                        $('.button-close-modal').trigger('click');
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadCountRawMaterial();
-                        reloadDotsNotifications();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                        //success.play();
-                        //clearconsole();
                     }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
+                });
             });
         });
     </script>

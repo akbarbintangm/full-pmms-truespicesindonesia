@@ -179,7 +179,7 @@
                 <div class="modal-body">
                     <div class="form-control-wrap">
                         <div class="input-group">
-                            <input type="number" name="berat_sak" id="berat_sak" class="form-control">
+                            <input type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="Contoh: 0,2">
                             <div class="input-group-append">
                                 <span class="input-group-text">Kg
                                 </span>
@@ -211,7 +211,7 @@
                     <div class="form-control-wrap">
                         <div class="input-group">
                             <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control">
+                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control" placeholder="Contoh: 0,2">
                             <div class="input-group-append">
                                 <span class="input-group-text">Kg
                                 </span>
@@ -319,7 +319,6 @@
                     method: 'GET',
                     _token: token,
                     enctype: 'multipart/form-data',
-                    _token: token,
                     data: {
                         id: id,
                         berat_sak: berat_sak
@@ -334,6 +333,19 @@
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSackWeight();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
                                 title: data.message,
                                 showConfirmButton: false,
                                 timer: 5000,
@@ -366,130 +378,156 @@
                     }
                 });
             });
-        });
-        $(document).on('click', '.delete-data', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('hapus-berat-sak', ':id') }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin menghapus berat sak ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Hapus',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountSackWeight();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('hapus-berat-sak', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus berat sak ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSackWeight();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSackWeight();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSackWeight();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
                                 //error.play();
                                 //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountSackWeight();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
                             }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //error.play();
-                            //clearconsole();
-                        }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountSackWeight();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data tidak dihapus',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                }
-            });
-        });
-        $('.button-save-sack-weight').on('click', function(e) {
-            e.preventDefault();
-            var berat_sak = $('#berat_sak').val();
-            $.ajax({
-                url: '{{ route('tambah-berat-sak') }}',
-                method: 'GET',
-                _token: token,
-                enctype: 'multipart/form-data',
-                data: {
-                    berat_sak: berat_sak
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    if (data.code == 0) {
-                        $('.table').DataTable().ajax.reload(null, false);
+                        });
+                    } else if (result.isDenied) {
                         reloadCountSackWeight();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
-                            title: data.message,
+                            title: 'Data tidak dihapus',
                             showConfirmButton: false,
                             timer: 5000,
                             toast: true
                         });
+                    }
+                });
+            });
+            $(document).on('click', '.button-save-sack-weight', function(e) {
+                e.preventDefault();
+                var berat_sak = $('#berat_sak').val();
+                $.ajax({
+                    url: '{{ route('tambah-berat-sak') }}',
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_sak: berat_sak
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSackWeight();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSackWeight();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('#berat_sak').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSackWeight();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
                         //error.play();
                         //clearconsole();
-                    } else if (data.code == 1) {
-                        $('#berat_sak').val('');
-                        $('.button-close-modal').trigger('click');
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadCountSackWeight();
-                        reloadDotsNotifications();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                        //success.play();
-                        //clearconsole();
                     }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
+                });
             });
         });
     </script>

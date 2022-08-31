@@ -406,6 +406,19 @@
                             });
                             //error.play();
                             //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSupplier();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('#nama_supplier').val('');
                             $('#kode_supplier').val('');
@@ -448,6 +461,7 @@
                         $.ajax({
                             url: url,
                             method: 'GET',
+                            _token: token,
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
@@ -462,6 +476,19 @@
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountSupplier();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
                                         title: data.message,
                                         showConfirmButton: false,
                                         timer: 5000,
@@ -504,7 +531,7 @@
                     }
                 });
             });
-            $('.button-save-user').on('click', function(e) {
+            $(document).on('click', '.button-save-user', function(e) {
                 e.preventDefault();
                 var nama_supplier = $('#nama_supplier').val();
                 var kode_supplier = $('#kode_supplier').val();
@@ -529,6 +556,19 @@
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSupplier();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
                                 title: data.message,
                                 showConfirmButton: false,
                                 timer: 5000,

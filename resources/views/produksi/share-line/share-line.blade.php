@@ -884,6 +884,19 @@
                                     });
                                     //error.play();
                                     //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountShareLine();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountShareLine();

@@ -505,281 +505,294 @@
                     }
                 });
             });
-        });
-        $(document).on('click', '.delete-data', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('hapus-user', ':id') }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin menghapus data ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Hapus',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountUser();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('hapus-user', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus data ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
                                 //error.play();
                                 //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountUser();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
                             }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //error.play();
-                            //clearconsole();
-                        }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountUser();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data tidak dihapus',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                }
-            });
-        });
-        $(document).on('click', '.confirm-user', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('konfirmasi-user', ':id') }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin konfirmasi user ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Konfirmasi',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountUser();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountUser();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                        }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountUser();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data batal dikonfirmasi',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                }
-            });
-        });
-        $(document).on('click', '.unconfirm-user', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('batal-konfirmasi-user', ':id') }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin batal konfirmasi user ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Batal Konfirmasi',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountUser();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountUser();
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //error.play();
-                            //clearconsole();
-                        }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountUser();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data batal dikonfirmasi',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                }
-            });
-        });
-        $('.button-save-user').on('click', function(e) {
-            e.preventDefault();
-            var role_user = $('#role_user').val();
-            var name_user = $('#name_user').val();
-            var email_user = $('#email_user').val();
-            var phone_user = $('#phone_user').val();
-            $.ajax({
-                url: '{{ route('tambah-user') }}',
-                method: 'GET',
-                _token: token,
-                enctype: 'multipart/form-data',
-                data: {
-                    role_user: role_user,
-                    name_user: name_user,
-                    email_user: email_user,
-                    phone_user: phone_user
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    if (data.code == 0) {
-                        $('.table').DataTable().ajax.reload(null, false);
+                        });
+                    } else if (result.isDenied) {
                         reloadCountUser();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
-                            title: data.message,
+                            title: 'Data tidak dihapus',
                             showConfirmButton: false,
                             timer: 5000,
                             toast: true
                         });
-                        //error.play();
-                        //clearconsole();
-                    } else if (data.code == 1) {
-                        $('#role_user').val('- Pilih Role -');
-                        $('#name_user').val('');
-                        $('#email_user').val('');
-                        $('#phone_user').val('');
-                        $('.button-close-modal').trigger('click');
-                        $('.table').DataTable().ajax.reload(null, false);
+                    }
+                });
+            });
+            $(document).on('click', '.confirm-user', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('konfirmasi-user', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin konfirmasi user ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Konfirmasi',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                            }
+                        });
+                    } else if (result.isDenied) {
                         reloadCountUser();
-                        reloadDotsNotifications();
                         Swal.fire({
                             position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
+                            icon: 'error',
+                            title: 'Data batal dikonfirmasi',
                             showConfirmButton: false,
-                            timer: 3000,
+                            timer: 5000,
                             toast: true
                         });
-                        //success.play();
+                    }
+                });
+            });
+            $(document).on('click', '.unconfirm-user', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('batal-konfirmasi-user', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin batal konfirmasi user ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Batal Konfirmasi',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountUser();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountUser();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data batal dikonfirmasi',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $(document).on('click', '.button-save-user', function(e) {
+                e.preventDefault();
+                var role_user = $('#role_user').val();
+                var name_user = $('#name_user').val();
+                var email_user = $('#email_user').val();
+                var phone_user = $('#phone_user').val();
+                $.ajax({
+                    url: '{{ route('tambah-user') }}',
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        role_user: role_user,
+                        name_user: name_user,
+                        email_user: email_user,
+                        phone_user: phone_user
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountUser();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('#role_user').val('- Pilih Role -');
+                            $('#name_user').val('');
+                            $('#email_user').val('');
+                            $('#phone_user').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountUser();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
                         //clearconsole();
                     }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
+                });
             });
         });
     </script>

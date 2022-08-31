@@ -214,40 +214,56 @@ class ProductionController extends Controller
         if ($request->ajax()) {
             $pluckId = DB::table('productions')->where('id',$id)->pluck('tanggal_permintaan');
             $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
-            $deleteTransferProduction = DB::table('productions')
-                ->where('productions.id', $id)
-                ->delete();
-            DB::table('production_details')
-                ->where('production_details.id_production', $id)
-                ->delete();
-            DB::table('crackings')
-                ->where('crackings.id_production', $id)
-                ->delete();
-            DB::table('share_lines')
-                ->where('share_lines.id_production', $id)
-                ->delete();
-            DB::table('sortings')
-                ->where('sortings.id_production', $id)
-                ->delete();
-            DB::table('ultraviolets')
-                ->where('ultraviolets.id_production', $id)
-                ->delete();
-            DB::table('histories')
-                ->insert([
-                    'name_history'=>'Delete Transfer Production',
-                    'content_history'=>'Hapus Transfer Produksi Berhasil - '.$newDataId,
-                    'alert_history'=>'danger',
-                    'action_history'=>'trash',
-                    'status'=>1,
-                    'created_by'=>Auth::user()->id,
-                    'created_at'=>Carbon::now(),
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ]);
-            if($deleteTransferProduction) {
-                return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil dihapus. '.$newDataId]);
+            $pluckIdLabel = DB::table('productions')->where('id',$id)->pluck('id_label');
+            $newDataLabel = str_replace(array('[','"',']'), '', $pluckIdLabel[0]);
+            $pluck_label = DB::table('labels')->where('labels.id', $newDataLabel)->pluck('labels.label')->first();
+            $checkDataDetailProduction = DB::table('production_details')->where('id_production',$id)->first();
+            $checkDataPreCracking = DB::table('pre_crackings')->where('id_production',$id)->first();
+            $checkDataCracking = DB::table('crackings')->where('id_production',$id)->first();
+            $checkDataShareLine = DB::table('share_lines')->where('id_production',$id)->first();
+            $checkDataSorting = DB::table('sortings')->where('id_production',$id)->first();
+            $checkDataCutting = DB::table('cuttings')->where('id_production',$id)->first();
+            $checkDataReprocess = DB::table('reprocesses')->where('id_production',$id)->first();
+            $checkDataUV = DB::table('ultraviolets')->where('id_production',$id)->first();
+            if((!$checkDataDetailProduction) && (!$checkDataPreCracking) && (!$checkDataCracking) && (!$checkDataShareLine) && (!$checkDataSorting) && (!$checkDataCutting) && (!$checkDataReprocess) && (!$checkDataUV)) {
+                $deleteTransferProduction = DB::table('productions')
+                    ->where('productions.id', $id)
+                    ->delete();
+                DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Delete Transfer Production',
+                        'content_history'=>'Hapus Transfer Produksi Berhasil - '.$newDataId,
+                        'alert_history'=>'danger',
+                        'action_history'=>'trash',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                if($deleteTransferProduction) {
+                    return json_encode(['code'=>1,'message'=>'Transfer Produksi berhasil dihapus. '.$newDataId]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Transfer Produksi '.$newDataId.' gagal dihapus, mohon coba lagi.']);
+                }
+            } else if($checkDataDetailProduction) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Detail Produksi.']);
+            } else if($checkDataPreCracking) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Pre Cracking.']);
+            } else if($checkDataCracking) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Cracking.']);
+            } else if($checkDataShareLine) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Share Line.']);
+            } else if($checkDataSorting) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Sortir.']);
+            } else if($checkDataCutting) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Cutting.']);
+            } else if($checkDataReprocess) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Reproses.']);
+            } else if($checkDataUV) {
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Ultraviolet.']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Transfer Produksi '.$newDataId.' gagal dihapus, mohon coba lagi.']);
+                return json_encode(['code'=>2,'message'=>'Produksi '.$newDataId.' dengan Label '.$pluck_label.' <br> Terhubung di Data Lain.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

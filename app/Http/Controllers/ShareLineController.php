@@ -381,31 +381,47 @@ class ShareLineController extends Controller
             $pluckIdLabel = DB::table('share_lines')->where('id',$id)->pluck('id_label');
             $newDataLabel = str_replace(array('[','"',']'), '', $pluckIdLabel[0]);
             $pluck_label = DB::table('labels')->where('labels.id', $newDataLabel)->pluck('labels.label')->first();
-            $deleteShareLine = DB::table('share_lines')
-                ->where('share_lines.id', $id)
-                ->delete();
-            DB::table('sortings')
-                ->where('sortings.id_share_line', $id)
-                ->delete();
-            DB::table('ultraviolets')
-                ->where('ultraviolets.id_share_line', $id)
-                ->delete();
-            DB::table('histories')
-                ->insert([
-                    'name_history'=>'Delete Share Line',
-                    'content_history'=>'Hapus Share Line Berhasil - Line '.$newDataLine.', Label '.$pluck_label,
-                    'alert_history'=>'danger',
-                    'action_history'=>'trash',
-                    'status'=>1,
-                    'created_by'=>Auth::user()->id,
-                    'created_at'=>Carbon::now(),
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ]);
-            if($deleteShareLine) {
-                return json_encode(['code'=>1,'message'=>'Share Line berhasil dihapus - Line '.$newDataLine.', Label '.$pluck_label]);
+            $checkDataSorting = DB::table('sortings')->where('id_share_line',$id)->first();
+            $checkDataCutting = DB::table('cuttings')->where('id_share_line',$id)->first();
+            $checkDataReprocess = DB::table('reprocesses')->where('id_share_line',$id)->first();
+            $checkDataUV = DB::table('ultraviolets')->where('id_share_line',$id)->first();
+            if((!$checkDataSorting) && (!$checkDataCutting) && (!$checkDataReprocess) && (!$checkDataUV)) {
+                $deleteShareLine = DB::table('share_lines')
+                    ->where('share_lines.id', $id)
+                    ->delete();
+                /* DB::table('sortings')
+                    ->where('sortings.id_share_line', $id)
+                    ->delete();
+                DB::table('ultraviolets')
+                    ->where('ultraviolets.id_share_line', $id)
+                    ->delete(); */
+                DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Delete Share Line',
+                        'content_history'=>'Hapus Share Line Berhasil - Line '.$newDataLine.', Label '.$pluck_label,
+                        'alert_history'=>'danger',
+                        'action_history'=>'trash',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                if($deleteShareLine) {
+                    return json_encode(['code'=>1,'message'=>'Share Line berhasil dihapus - Line '.$newDataLine.', Label '.$pluck_label]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Share Line gagal dihapus, mohon coba lagi.']);
+                }
+            } else if($checkDataSorting) {
+                return json_encode(['code'=>2,'message'=>'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Sortir']);
+            } else if($checkDataCutting) {
+                return json_encode(['code'=>2,'message'=>'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Cutting.']);
+            } else if($checkDataReprocess) {
+                return json_encode(['code'=>2,'message'=>'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Reproses.']);
+            } else if($checkDataUV) {
+                return json_encode(['code'=>2,'message'=>'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Ultraviolet.']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Share Line gagal dihapus, mohon coba lagi.']);
+                return json_encode(['code'=>2,'message'=>'Share Line '.$newDataLine.' dengan Label '.$pluck_label.' <br> Terhubung di Data Lain.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

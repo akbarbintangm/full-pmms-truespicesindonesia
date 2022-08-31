@@ -343,8 +343,7 @@
                 beforeSend: function() {
                     $('.total-sack').html();
                 },
-
-                : function(data) {
+                success: function(data) {
                     $('.total-sack').html(data.count_label);
                     //clearconsole();
                 },

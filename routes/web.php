@@ -25,6 +25,7 @@ use App\Http\Controllers\CuttingController;
 use App\Http\Controllers\ReprocessController;
 use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\WorkInProgressController; /* Coming Soon */
+use App\Http\Controllers\ManagamentController;
 use App\Http\Controllers\PalletProductionController; /* Coming Soon */
 use App\Http\Controllers\PalletWarehouseController; /* Coming Soon */
 use App\Http\Controllers\RapidTestController; /* Coming Soon */
@@ -180,7 +181,6 @@ Route::middleware(['auth'])->group(function () {
         // Route::get('/harian-produksi/detail-produksi', 'detail_production')->name('detail-produksi');
         // Route::get('/step-2', 'next_step2')->name('step-2');
         // Route::get('/harian-produksi/detail-produksi/step-2/proses-kemas', 'proses_kemas')->name('proses-kemas');
-
         /* Transfer */
         Route::get('/transfer-produksi', 'index')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
@@ -189,7 +189,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/label/view', 'get_label')->name('label-transfer-produksi');
         Route::get('/transfer-produksi/{id}/update', 'update_trf_production')->name('update-transfer-produksi');
         Route::get('/transfer-produksi/{id}/destroy', 'delete_trf_production')->name('hapus-transfer-produksi');
-
         });
     /* Detail Transfer Production */
     Route::controller(ProductionDetailController::class)->group(function () {
@@ -297,7 +296,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/add/{zid}', 'store')->name('tambah-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/try/{zid}', 'tryCatch')->name('try-ultraviolet');
-
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {

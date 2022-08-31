@@ -510,7 +510,7 @@
                 $('.jumlah_permintaan_disabled').val(jumlah_permintaan);
                 $('#id').val(id);
             });
-            $('.button-update-transfer').on('click', function(e) {
+            $(document).on('click', '.button-update-transfer', function(e) {
                 e.preventDefault();
                 var id = $('#id').val();
                 var tanggal_permintaan = $('.tanggal_permintaan_update').val();
@@ -607,6 +607,19 @@
                                     });
                                     //error.play();
                                     //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountTransferProduction();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
                                     reloadCountTransferProduction();
@@ -641,7 +654,7 @@
                     }
                 });
             });
-            $('.button-save-transfer').on('click', function(e) {
+            $(document).on('click', '.button-save-transfer', function(e) {
                 e.preventDefault();
                 var tanggal_permintaan = $('.tanggal_permintaan').val();
                 var label = $('#label').val();

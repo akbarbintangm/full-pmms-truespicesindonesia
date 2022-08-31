@@ -83,31 +83,36 @@ class SackWeightController extends Controller
     public function create(Request $request)
     {
         if($request->ajax()) {
-            $addSackWeight = DB::table('sack_weights')
-            ->insert([
-                'sack_weight'=>$request['berat_sak'],
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            DB::table('histories')
-            ->insert([
-                'name_history'=>'Add Sack Weight',
-                'content_history'=>'Tambah Berat Sak - '.$request['berat_sak'].' Kg',
-                'alert_history'=>'success',
-                'action_history'=>'plus',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            if ($addSackWeight) {
-                return json_encode(['code'=>1,'message'=>'Tambah Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
+            $checkData = DB::table('sack_weights')->select('sack_weights.*')->where('sack_weight',$request['berat_sak'])->first();
+            if(!$checkData) {
+                $addSackWeight = DB::table('sack_weights')
+                ->insert([
+                    'sack_weight'=>$request['berat_sak'],
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Add Sack Weight',
+                    'content_history'=>'Tambah Berat Sak - '.$request['berat_sak'].' Kg',
+                    'alert_history'=>'success',
+                    'action_history'=>'plus',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                if ($addSackWeight) {
+                    return json_encode(['code'=>1,'message'=>'Tambah Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                }
             } else {
-                return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>2,'message'=>'Data Sak sudah ada di Database. <br>'.$request['berat_sak'].' Kg']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -132,30 +137,35 @@ class SackWeightController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $updateSackWeight = DB::table('sack_weights')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->update(array(
-                'sack_weight'=>$request['berat_sak'],
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
-            DB::table('histories')
-            ->insert([
-                'name_history'=>'Edit Sack Weight',
-                'content_history'=>'Edit Berat Sak - '.$request['berat_sak'].' Kg',
-                'alert_history'=>'success',
-                'action_history'=>'edit',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            if ($updateSackWeight) {
-                return json_encode(['code'=>1,'message'=>'Edit Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
+            $checkData = DB::table('sack_weights')->select('sack_weights.*')->where('sack_weight',$request['berat_sak'])->first();
+            if(!$checkData) {
+                $updateSackWeight = DB::table('sack_weights')
+                ->where('id', $id)
+                //->orWhere('id', $request['id'])
+                ->update(array(
+                    'sack_weight'=>$request['berat_sak'],
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Edit Sack Weight',
+                    'content_history'=>'Edit Berat Sak - '.$request['berat_sak'].' Kg',
+                    'alert_history'=>'success',
+                    'action_history'=>'edit',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                if ($updateSackWeight) {
+                    return json_encode(['code'=>1,'message'=>'Edit Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                }
             } else {
-                return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>2,'message'=>'Data Sak sudah ada di Database. <br>'.$request['berat_sak'].' Kg']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -167,34 +177,47 @@ class SackWeightController extends Controller
         if ($request->ajax()) {
             $pluckWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
             $newWeight = str_replace(array('[','"',']'), '', $pluckWeight[0]);
-            DB::table('histories')
-            ->insert([
-                'name_history'=>'Deactivate Sack Weight',
-                'content_history'=>'Nonaktif Berat Sak - '.$newWeight.' Kg',
-                'alert_history'=>'danger',
-                'action_history'=>'trash',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ]);
-            /* DB::table('raw_materials')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->delete(); */
-            $deleteSackWeight = DB::table('sack_weights')
-            ->where('id', $id)
-            ->orWhere('id', $request['id'])
-            ->update(array(
-                'status'=>0,
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ));
-            if ($deleteSackWeight) {
-                return json_encode(['code'=>1,'message'=>'Hapus Berat Sak berhasil. <br> Berat: '.$newWeight.' Kg']);
+            $checkDataDetailLabel = DB::table('label_details')->where('berat_sak',$newWeight)->first();
+            $checkDataDetailProduction = DB::table('production_details')->where('berat_sak_tf',$newWeight)->first();
+            $checkDataCracking = DB::table('crackings')->where('berat_sak_tf_cracking',$newWeight)->first();
+            if((!$checkDataDetailLabel) && (!$checkDataDetailProduction) && (!$checkDataCracking)) {
+                DB::table('histories')
+                ->insert([
+                    'name_history'=>'Deactivate Sack Weight',
+                    'content_history'=>'Nonaktif Berat Sak - '.$newWeight.' Kg',
+                    'alert_history'=>'danger',
+                    'action_history'=>'trash',
+                    'status'=>1,
+                    'created_by'=>Auth::user()->id,
+                    'created_at'=>Carbon::now(),
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ]);
+                /* DB::table('raw_materials')
+                ->where('id', $id)
+                ->orWhere('id', $request['id'])
+                ->delete(); */
+                $deleteSackWeight = DB::table('sack_weights')
+                ->where('id', $id)
+                //->orWhere('id', $request['id'])
+                ->update(array(
+                    'status'=>0,
+                    'updated_by'=>Auth::user()->id,
+                    'updated_at'=>Carbon::now()
+                ));
+                if ($deleteSackWeight) {
+                    return json_encode(['code'=>1,'message'=>'Hapus Berat Sak berhasil. <br> Berat: '.$newWeight.' Kg']);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Berat Sak '.$newWeight.' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                }
+            } else if ($checkDataDetailLabel) {
+                return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Detail Label.']);
+            } else if ($checkDataDetailProduction) {
+                return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Detail Transfer.']);
+            } else if ($checkDataCracking) {
+                return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Cracking.']);
             } else {
-                return json_encode(['code'=>0,'message'=>'Berat Sak '.$newWeight.' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Data Lain.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

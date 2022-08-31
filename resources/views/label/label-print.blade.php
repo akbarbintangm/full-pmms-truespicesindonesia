@@ -553,7 +553,7 @@
                 $('#estimasiDisabled').val(berat_estimasi + ' Kg');
                 $('#id').val(id);
             });
-            $('.button-update-label').on('click', function(e) {
+            $(document).on('click', '.button-update-label', function(e) {
                 e.preventDefault();
                 var id = $('#id').val();
                 var url = '{{ route('update-label-print', ':id') }}';
@@ -591,6 +591,19 @@
                             });
                             //error.play();
                             //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
                         } else if (data.code == 1) {
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
@@ -616,139 +629,165 @@
                     }
                 });
             });
-        });
-        $(document).on('click', '.delete-data', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('hapus-label-print', ':id') }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin menghapus label ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Hapus',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountLabel();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('hapus-label-print', ':id') }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus label ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id,
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountLabel();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 2) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountLabel();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'warning',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountLabel();
+                                    reloadDotsNotifications();
+                                    resetInputForm();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
                                 //error.play();
                                 //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table').DataTable().ajax.reload(null, false);
-                                reloadCountLabel();
-                                reloadDotsNotifications();
-                                resetInputForm();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
                             }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //error.play();
-                            //clearconsole();
-                        }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountLabel();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data tidak dihapus',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-        });
-        $('.button-save-label').on('click', function(e) {
-            e.preventDefault();
-            var bahan_baku = $('#bbSelect').val();
-            var supplier = $('#supSelect').val();
-            var no_po = $('#inPO').val();
-            var berat_estimasi = $('#berat_estimasi').val();
-            $.ajax({
-                url: '{{ route('tambah-label-print') }}',
-                method: 'GET',
-                _token: token,
-                enctype: 'multipart/form-data',
-                data: {
-                    bahan_baku: bahan_baku,
-                    supplier: supplier,
-                    no_po: no_po,
-                    berat_estimasi: berat_estimasi
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    if (data.code == 0) {
-                        $('.table').DataTable().ajax.reload(null, false);
+                        });
+                    } else if (result.isDenied) {
                         reloadCountLabel();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
-                            title: data.message,
+                            title: 'Data tidak dihapus',
                             showConfirmButton: false,
                             timer: 5000,
                             toast: true
                         });
                         //error.play();
                         //clearconsole();
-                    } else if (data.code == 1) {
-                        $('.button-close-modal').trigger('click');
-                        $('.table').DataTable().ajax.reload(null, false);
-                        reloadCountLabel();
-                        reloadDotsNotifications();
-                        resetInputForm();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 3000,
-                            toast: true
-                        });
-                        //success.play();
+                    }
+                });
+            });
+            $(document).on('click', '.button-save-label', function(e) {
+                e.preventDefault();
+                var bahan_baku = $('#bbSelect').val();
+                var supplier = $('#supSelect').val();
+                var no_po = $('#inPO').val();
+                var berat_estimasi = $('#berat_estimasi').val();
+                $.ajax({
+                    url: '{{ route('tambah-label-print') }}',
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        bahan_baku: bahan_baku,
+                        supplier: supplier,
+                        no_po: no_po,
+                        berat_estimasi: berat_estimasi
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            reloadDotsNotifications();
+                            resetInputForm();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
                         //clearconsole();
                     }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
+                });
             });
         });
     </script>
