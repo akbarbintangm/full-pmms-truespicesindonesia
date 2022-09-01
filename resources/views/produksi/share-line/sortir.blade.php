@@ -242,13 +242,12 @@
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a class="justify cutting-all">
-                                                                            <span><em class="icon ni ni-unfold-less mr-2"></em>Cutting
-                                                                            </span>
+                                                                        <a class="justify cutting-all" style="cursor: pointer;">
+                                                                            <span><em class="icon ni ni-unfold-less mr-2"></em>Cutting</span>
                                                                         </a>
                                                                     </li>
                                                                     <li>
-                                                                        <a class="justify reprocess-all">
+                                                                        <a class="justify reprocess-all" style="cursor: pointer;">
                                                                             <span><em class="icon ni ni-reload-alt mr-2"></em>Re-Proses</span>
                                                                         </a>
                                                                     </li>
@@ -265,28 +264,18 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="form-select form-control form-control-xl" data-size="5" data-style="btn-outline-warning" multiple
-                                                                    data-actions-box="true" data-selected-text-format="count">
-                                                                    <optgroup label="Condiments">
-                                                                        <option>Mustard</option>
-                                                                        <option>Ketchup</option>
-                                                                        <option>Relish</option>
-                                                                    </optgroup>
-                                                                    <optgroup label="Breads">
-                                                                        <option>Plain</option>
-                                                                        <option>Steamed</option>
-                                                                        <option>Toasted</option>
-                                                                    </optgroup>
+                                                                <select class="product-select product-finish-select form-control" multiple data-actions-box="true" data-selected-text-format="count">
                                                                 </select>
                                                             </div>
                                                             <div class="col-6">
-                                                                <div class=" form-control-wrap">
+                                                                <div class="form-control-wrap">
                                                                     <div class="input-group">
-                                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-outlined outlined"
-                                                                            placeholder="Klik disini, untuk melakukan scan label" disabled="disabled">
+                                                                        <input type="text" name="finish_searchbarcode" id="finish-searchbarcode"
+                                                                            class="finish-searchbarcode form-control form-control-outlined outlined form-control-xl"
+                                                                            placeholder="Klik disini, untuk melakukan scan label">
                                                                         <div class="input-group-append">
-                                                                            <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
-                                                                                aria-expanded="false">Cari</button>
+                                                                            <button class="button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button"
+                                                                                aria-haspopup="true" aria-expanded="false">Cari</button>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -307,98 +296,7 @@
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">
-                                                                    <tr>
-                                                                        <td rowspan="3">1</td>
-                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td rowspan="3">2</td>
-                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
-                                                                        <td>Cloves Stemps</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves B</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves C</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                </tbody>
+                                                                <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -409,33 +307,22 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="form-select form-control form-control-xl" data-size="5" data-style="btn-outline-warning" multiple
-                                                                    data-actions-box="true" data-selected-text-format="count">
-                                                                    <optgroup label="Condiments">
-                                                                        <option>Mustard</option>
-                                                                        <option>Ketchup</option>
-                                                                        <option>Relish</option>
-                                                                    </optgroup>
-                                                                    <optgroup label="Breads">
-                                                                        <option>Plain</option>
-                                                                        <option>Steamed</option>
-                                                                        <option>Toasted</option>
-                                                                    </optgroup>
+                                                                <select class="product-select product-reject-select form-control" multiple data-actions-box="true" data-selected-text-format="count">
                                                                 </select>
                                                             </div>
                                                             <div class="col-6">
-                                                                <div class=" form-control-wrap">
+                                                                <div class="form-control-wrap">
                                                                     <div class="input-group">
-                                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control  form-control-outlined outlined"
-                                                                            placeholder="Klik disini, untuk melakukan scan label" disabled="disabled">
+                                                                        <input type="text" name="reject_searchbarcode" id="reject-searchbarcode"
+                                                                            class="reject-searchbarcode form-control form-control-outlined outlined form-control-xl"
+                                                                            placeholder="Klik disini, untuk melakukan scan label">
                                                                         <div class="input-group-append">
-                                                                            <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
-                                                                                aria-expanded="false">Cari</button>
+                                                                            <button class="button-reject-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button"
+                                                                                aria-haspopup="true" aria-expanded="false">Cari</button>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
-
                                                         </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
@@ -452,113 +339,15 @@
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">
-                                                                    <tr>
-                                                                        <td rowspan="3">1</td>
-                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td rowspan="3">2</td>
-                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
-                                                                        <td>Cloves Stemps</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves B</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves C</td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                </tbody>
+                                                                <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-susut">
-
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-susut">
                                                                 <thead>
                                                                     <tr>
-                                                                        {{-- <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                                                <label class="custom-control-label" for="check-all"></label>
-                                                                            </div>
-                                                                        </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>By Product</th>
@@ -568,62 +357,7 @@
                                                                         <th>Susut</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">
-                                                                    <tr>
-                                                                        <td rowspan="3">1</td>
-                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td rowspan="3">2</td>
-                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
-                                                                        <td>Cloves Stemps</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves B</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves C</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-
-                                                                    </tr>
-                                                                </tbody>
+                                                                <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -646,16 +380,9 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="//cdn.rawgit.com/ashl1/datatables-rowsgroup/v1.0.0/dataTables.rowsGroup.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-        $(".js-select2").select2({
-            closeOnSelect: false,
-            placeholder: "Placeholder",
-            allowHtml: true,
-            allowClear: true,
-            tags: true // создает новые опции на лету
-        });
-
         function reloadCountSorting(data) {
             $.ajaxSetup({
                 headers: {
@@ -779,166 +506,205 @@
             });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
-            // var table_finish = $('.table-finish').DataTable({
-            //     autoWidth: true,
-            //     processing: true,
-            //     serverSide: true,
-            //     ajax: '{{ route('all-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-            // headers: {
-            //        'CSRFToken': token
-            //    },
-            //     columns: [{
-            //             data: 'no_bagian',
-            //             name: 'sortings.no_bagian',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'label_detail',
-            //             name: 'label_details.label_detail',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'berat_bruto_sorting',
-            //             name: 'sortings.berat_bruto_sorting',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'berat_keranjang_sorting',
-            //             name: 'sortings.berat_keranjang_sorting',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'berat_netto_sorting',
-            //             name: 'sortings.berat_netto_sorting',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'status',
-            //             name: 'sortings.status',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'save',
-            //             name: 'save',
-            //             orderable: false,
-            //             searchable: false
-            //         },
-            //         {
-            //             data: 'reset',
-            //             name: 'reset',
-            //             orderable: false,
-            //             searchable: false
-            //         }
-            //     ]
-            // });
-            // var table_reject = $('.table-reject').DataTable({
-            //     autoWidth: true,
-            //     processing: true,
-            //     serverSide: true,
-            //     ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-            // headers: {
-            //      'CSRFToken': token
-            //},
-            //columns: [{
-            //             data: 'no_bagian',
-            //             name: 'sortings.no_bagian',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'label_detail',
-            //             name: 'label_details.label_detail',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'berat_bruto_sorting',
-            //             name: 'sortings.berat_bruto_sorting',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'berat_keranjang_sorting',
-            //             name: 'sortings.berat_keranjang_sorting',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'berat_netto_sorting',
-            //             name: 'sortings.berat_netto_sorting',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'status',
-            //             name: 'sortings.status',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'save',
-            //             name: 'save',
-            //             orderable: false,
-            //             searchable: false
-            //         },
-            //         {
-            //             data: 'reset',
-            //             name: 'reset',
-            //             orderable: false,
-            //             searchable: false
-            //         }
-            //     ]
-            // });
-            // var table_susut = $('.table-susut').DataTable({
-            //     autoWidth: true,
-            //     processing: true,
-            //     serverSide: true,
-            //     ajax: '{{ route('all-shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-            //     columns: [{
-            //             data: 'no_bagian',
-            //             name: 'sortings.no_bagian',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'label_detail',
-            //             name: 'label_details.label_detail',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'finish_netto',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'reject_netto',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'cracking_netto',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'susut',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //     ]
-            // });
+            $('.product-select').select2({
+                placeholder: 'Pilih Produk Label',
+                ajax: {
+                    url: '{{ route('product-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_finish = $('.table-finish').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'sortings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_sorting',
+                        name: 'sortings.berat_bruto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_sorting',
+                        name: 'sortings.berat_keranjang_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_sorting',
+                        name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'sortings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                rowsGroup: [0, 1]
+            });
+            var table_reject = $('.table-reject').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'sortings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_sorting',
+                        name: 'sortings.berat_bruto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_sorting',
+                        name: 'sortings.berat_keranjang_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_sorting',
+                        name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'sortings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                rowsGroup: [0, 1]
+            });
+            var table_susut = $('.table-susut').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'sortings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'finish_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reject_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'cracking_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut',
+                        orderable: true,
+                        searchable: true
+                    },
+                ]
+            });
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
@@ -946,9 +712,9 @@
             });
             $(document).on('click', '.tab-reject-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
@@ -956,9 +722,9 @@
             });
             $(document).on('click', '.tab-susut-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
@@ -968,16 +734,18 @@
                 e.preventDefault;
                 var barcode = $('.finish-searchbarcode').val();
                 var barcode_length = $('.finish-searchbarcode').val().length;
+                var product_list = $('.product-finish-select').val();
                 var url_search_barcode =
                     '{{ route('search-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
-                if (barcode != '' || barcode_length != 0) {
+                if (barcode != '' || barcode_length != 0 || product_list != '' || product_list != null) {
                     $.ajax({
                         url: url_search_barcode,
                         type: 'GET',
                         _token: token,
                         enctype: 'multipart/form-data',
                         data: {
-                            'finish_searchbarcode': barcode
+                            'finish_searchbarcode': barcode,
+                            'finish_product_lists': product_list,
                         },
                         async: true,
                         dataType: 'json',
@@ -1093,7 +861,8 @@
                 e.preventDefault;
                 var barcode = $('.reject-searchbarcode').val();
                 var barcode_length = $('.reject-searchbarcode').val().length;
-                if (barcode != '' || barcode_length != 0) {
+                var product_list = $('.reject-finish-select').val();
+                if (barcode != '' || barcode_length != 0 || product_list != '' || product_list != null) {
                     var url_search_barcode =
                         '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                     $.ajax({
@@ -1102,7 +871,8 @@
                         _token: token,
                         enctype: 'multipart/form-data',
                         data: {
-                            'reject_searchbarcode': barcode
+                            'reject_searchbarcode': barcode,
+                            'reject_product_lists': product_list,
                         },
                         async: true,
                         dataType: 'json',

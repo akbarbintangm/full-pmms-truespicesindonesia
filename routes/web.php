@@ -253,6 +253,7 @@ Route::middleware(['auth'])->group(function () {
     /* Sortir */
     Route::controller(SortingController::class)->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting', 'index')->name('sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/product/', 'get_product_raw_material')->name('product-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-finish', 'get_all_finish_sorting')->name('all-finish-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-reject', 'get_all_reject_sorting')->name('all-reject-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-shrink', 'get_all_shrink_sorting')->name('all-shrink-sortir');
@@ -269,7 +270,6 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(CuttingController::class)->group(function () {
         //Route::get('/cutting', 'index')->name('cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting', 'index')->name('cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/product/', 'get_product_raw_material')->name('produk-cutting');
         /* Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all', 'get_share_line')->name('all-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/count', 'get_count_share_line')->name('count-cutting'); */
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{tid}/add', 'store')->name('tambah-cutting');

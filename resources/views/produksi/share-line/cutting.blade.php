@@ -410,25 +410,6 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            $('.product-select').select2({
-                placeholder: 'Pilih Produk Label',
-                ajax: {
-                    url: '{{ route('produk-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
-                    method: 'GET',
-                    dataType: 'json',
-                    data: function(params) {
-                        return {
-                            q: $.trim(params.term)
-                        };
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data
-                        };
-                    },
-                    cache: true
-                }
-            });
         });
     </script>
 @endsection
