@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Reproses
+    Re-Proses
 @endsection
 
 @section('body')
@@ -55,21 +55,25 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="">
+                                            <a onclick="history.back()">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
-                                            Reproses
+                                            Re-Proses
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -80,31 +84,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -114,7 +123,8 @@
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>X.CL.KDK.001
                                                     </div>
                                                     <div class="card-body">
@@ -122,7 +132,8 @@
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title">CL - CLOVES
                                                                 </h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>KDK -
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>KDK -
                                                                     Kadek
                                                                 </p>
                                                             </div>
@@ -136,8 +147,9 @@
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-xl-6">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                <div class="col-xl-4">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-bersih">
                                                                                 10
@@ -145,21 +157,38 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-xl-6">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                <div class="col-xl-4">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-kusam">
                                                                                 10
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xl-4">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-kusam">
+                                                                                10
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-archived  text-primary"></em>Total
+                                                                            Berat Susut</div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -172,7 +201,9 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>Administrator<br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s') }}
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>Administrator<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s') }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -186,47 +217,157 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <a href="">
-                                                    <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                    <button type="button"
+                                                        class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
                                                         <em class="icon ni ni-light-fill"></em>
                                                         <span>Next UV</span>
                                                     </button>
                                                 </a>
-                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
-                                                    <em class="icon ni ni-plus"></em>
-                                                    <span>Tambah Karung</span>
+                                                <button type="button" data-target="#modal-add-karung"
+                                                    data-toggle="modal"
+                                                    class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
+                                                    <em class="icon ni ni-search"></em>
+                                                    <span>Cari By Product</span>
                                                 </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab"
+                                                            href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab"
+                                                            href="#tab-reject">Reject</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net">
+                                                            <table class="display table w-100 table-net text-center">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                                                <label class="custom-control-label" for="check-all"></label>
-                                                                            </div>
-                                                                        </th>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        <th>No.</th>
+                                                                        <th>Label</th>
+                                                                        <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
+                                                                        <th>Re-Proses</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body"></tbody>
+                                                                <tbody class="table-body">
+                                                                     <tr>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">R2.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                        <td rowspan="3"><button class="btn btn-secondary btn-md"><em class="icon ni ni-reload-alt"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">R1.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                        <td rowspan="3"><button class="btn btn-secondary btn-md"><em class="icon ni ni-reload-alt"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -236,9 +377,13 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                                                <label class="custom-control-label" for="check-all"></label>
+                                                                            <div
+                                                                                class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input type="checkbox"
+                                                                                    class="custom-control-input check-all form-control"
+                                                                                    id="check-all">
+                                                                                <label class="custom-control-label"
+                                                                                    for="check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No. Sak</th>
@@ -285,7 +430,8 @@
                         <div class="card-inner">
                             <ul class="nav nav-tabs">
                                 <li class="nav-item">
-                                    <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                    <a class="nav-link active tab-net-toggler" data-toggle="tab"
+                                        href="#tab-finish">Finish Goods</a>
                                 </li>
                                 <li class="nav-item">
                                     <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
@@ -294,65 +440,303 @@
                             <div class="tab-content">
                                 <div class="tab-pane active" id="tab-finish">
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-net">
-                                            <thead>
+                                        <table class="display table w-100 table-finish">
+                                            <thead class="text-center">
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
                                                             <label class="custom-control-label" for="check-all"></label>
                                                         </div>
                                                     </th>
-                                                    <th>No. Sak</th>
                                                     <th>Barcode</th>
-                                                    {{-- Berat Bruto Setelah Cracking input field read only --}}
-                                                    <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                    {{-- Berat Keranjang input field type=text --}}
+                                                    <th>By Product</th>
+                                                    <th>Berat Bruto</th>
                                                     <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                    <th>Berat Netto</th>
                                                     <th>Status</th>
-                                                    <th>Simpan</th>
-                                                    <th>Aksi</th>
+
                                                 </tr>
                                             </thead>
-                                            <tbody class="table-body"></tbody>
+                                            <tbody class="table-body text-center">
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/2</td>
+                                                    <td>Cloves Stemps</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/2</td>
+                                                    <td>Cloves B</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/2</td>
+                                                    <td>Cloves C</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                            </tbody>
                                         </table>
+                                    </div>
+                                    <div class="form-group text-right mt-3">
+                                        
+                                        <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-reject">
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-gross">
-                                            <thead>
+                                        <table class="display table w-100 table-finish">
+                                            <thead class="text-center">
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
                                                             <label class="custom-control-label" for="check-all"></label>
                                                         </div>
                                                     </th>
-                                                    <th>No. Sak</th>
                                                     <th>Barcode</th>
-                                                    {{-- Berat Bruto Setelah Cracking input field read only --}}
-                                                    <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                    {{-- Berat Keranjang input field type=text --}}
+                                                    <th>By Product</th>
+                                                    <th>Berat Bruto</th>
                                                     <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                    <th>Berat Netto</th>
                                                     <th>Status</th>
-                                                    <th>Simpan</th>
-                                                    <th>Aksi</th>
+
                                                 </tr>
                                             </thead>
-                                            <tbody class="table-body"></tbody>
+                                            <tbody class="table-body text-center">
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/2</td>
+                                                    <td>Cloves Stemps</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/2</td>
+                                                    <td>Cloves B</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input check-all form-control"
+                                                                id="check-all">
+                                                            <label class="custom-control-label" for="check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>X.CL.KDK.1/2</td>
+                                                    <td>Cloves C</td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>10 Kg
+                                                    </td>
+                                                    <td>15 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+
+                                                </tr>
+                                            </tbody>
                                         </table>
+                                    </div>
+                                    <div class="form-group text-right mt-3">
+                                        
+                                        <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
                             </div>
+
                         </div>
                     </div><!-- .card-preview -->
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
-                    </div>
+
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>

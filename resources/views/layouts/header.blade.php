@@ -10,10 +10,10 @@
                     <img class="logo-dark logo-img" src="{{ asset('lib/images/logo-dark.png') }}" srcset="{{ asset('lib/images/logo-dark2x.png') }} 2x" alt="logo-dark">
                 </a>
             </div>
-            <div class="nk-header-search ml-3 ml-xl-0">
+            {{-- <div class="nk-header-search ml-3 ml-xl-0">
                 <em class="icon ni ni-search"></em>
                 <input type="text" class="form-control border-transparent form-focus-none" placeholder="Search anything">
-            </div>
+            </div> --}}
             <div class="nk-header-tools">
                 <ul class="nk-quick-nav">
                     <li class="dropdown notification-dropdown">

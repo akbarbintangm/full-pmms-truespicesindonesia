@@ -136,7 +136,7 @@
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-xl-6">
+                                                                <div class="col-xl-4">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-bersih">
@@ -150,7 +150,7 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-xl-6">
+                                                                <div class="col-xl-4">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-kusam">
@@ -160,6 +160,20 @@
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xl-4">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-kusam">
+                                                                                10
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-archived  text-primary"></em>Total
+                                                                            Berat Susut</div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -186,7 +200,7 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="row">
-                                                    <div class="col-lg-5 text-left">
+                                                    <div class="col-lg-6 text-left">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
                                                                 <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
@@ -194,23 +208,26 @@
                                                             <li class="nav-item">
                                                                 <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
                                                             </li>
+                                                             <li class="nav-item">
+                                                                <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-susut">Susut</a>
+                                                            </li>
                                                         </ul>
                                                     </div>
-                                                    <div class="col-lg-7 text-right">
+                                                    <div class="col-lg-6 text-right">
                                                         <div class="row">
-                                                            <div class="col-lg">
+                                                            <div class="col-6">
                                                                 <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="add-sack mt-3 btn btn-primary btn-block">
                                                                     <em class="icon ni ni-plus"></em>
                                                                     <span>Tambah Karung</span>
                                                                 </button>
                                                             </div>
-                                                            <div class="col-lg">
-                                                                <button type="button" class="reprocess-all-row mt-3 btn btn-secondary btn-block">
-                                                                    <em class="icon ni ni-light-fill"></em>
-                                                                    <span>Reproses</span>
+                                                            <div class="col-3">
+                                                                <button type="button" class="reprocess-all-row mt-3 btn btn-outline-secondary btn-block">
+                                                                    <em class="icon ni ni-reload-alt"></em>
+                                                                    <span>Re-Proses</span>
                                                                 </button>
                                                             </div>
-                                                            <div class="col-lg">
+                                                            <div class="col-3">
                                                                 <button type="button" class="save-all-row mt-3 btn btn-secondary btn-block">
                                                                     <em class="icon ni ni-light-fill"></em>
                                                                     <span>Next UV</span>
@@ -221,34 +238,298 @@
                                                 </div>
                                                 <div class="tab-content mt-2 ">
                                                     <div class="tab-pane active" id="tab-finish">
+                                                        <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                            Gunakan dropdown untuk mencari by product
+                                                        </p>
+                                                        <div class="row mb-2 mt-2">
+                                                            <div class="col-6">
+                                                                <select class="form-select form-control form-control-xl" data-size="5" data-style="btn-outline-warning" multiple
+                                                                    data-actions-box="true" data-selected-text-format="count">
+                                                                    <optgroup label="Condiments">
+                                                                        <option>Mustard</option>
+                                                                        <option>Ketchup</option>
+                                                                        <option>Relish</option>
+                                                                    </optgroup>
+                                                                    <optgroup label="Breads">
+                                                                        <option>Plain</option>
+                                                                        <option>Steamed</option>
+                                                                        <option>Toasted</option>
+                                                                    </optgroup>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class=" form-control-wrap">
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-outlined outlined"
+                                                                            placeholder="Klik disini, untuk melakukan scan label" disabled="disabled">
+                                                                        <div class="input-group-append">
+                                                                            <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                                aria-expanded="false">Cari</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
-                                                                        {{-- <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                                                <label class="custom-control-label" for="check-all"></label>
-                                                                            </div>
-                                                                        </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        <th>Berat Netto (Sortir)</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Bruto</th>
                                                                         <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Bruto (Kg)</th>
-                                                                        <th>Berat Netto (Kg)</th>
+                                                                        <th>Berat Netto</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body"></tbody>
+                                                                <tbody class="table-body">
+                                                                    <tr>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
+                                                        <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                            Gunakan dropdown untuk mencari by product
+                                                        </p>
+                                                        <div class="row mb-2 mt-2">
+                                                            <div class="col-6">
+                                                                <select class="form-select form-control form-control-xl" data-size="5" data-style="btn-outline-warning" multiple
+                                                                    data-actions-box="true" data-selected-text-format="count">
+                                                                    <optgroup label="Condiments">
+                                                                        <option>Mustard</option>
+                                                                        <option>Ketchup</option>
+                                                                        <option>Relish</option>
+                                                                    </optgroup>
+                                                                    <optgroup label="Breads">
+                                                                        <option>Plain</option>
+                                                                        <option>Steamed</option>
+                                                                        <option>Toasted</option>
+                                                                    </optgroup>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <div class=" form-control-wrap">
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control  form-control-outlined outlined"
+                                                                            placeholder="Klik disini, untuk melakukan scan label" disabled="disabled">
+                                                                        <div class="input-group-append">
+                                                                            <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                                aria-expanded="false">Cari</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-reject">
+                                                            <table class="display table w-100 table-finish">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>No. Sak</th>
+                                                                        <th>Barcode</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Bruto</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto</th>
+                                                                        <th>Status</th>
+                                                                        <th>Simpan</th>
+                                                                        <th>Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="table-body">
+                                                                    <tr>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab-susut">
+
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100 table-susut">
                                                                 <thead>
                                                                     <tr>
                                                                         {{-- <th>
@@ -259,16 +540,69 @@
                                                                         </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Bruto (Kg)</th>
-                                                                        <th>Berat Netto (Kg)</th>
-                                                                        <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Netto (Finish Goods)</th>
+                                                                        <th>Berat Netto (Reject)</th>
+                                                                        <th>Berat Netto (Cracking)</th>
+                                                                        <th>Susut</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body"></tbody>
+                                                                <tbody class="table-body">
+                                                                    <tr>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
