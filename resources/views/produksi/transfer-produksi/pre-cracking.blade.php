@@ -414,6 +414,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [
                 // {data: 'id', name: 'pre_crackings.id', orderable:true, searchable:false},
                 {data: 'no_bagian', name: 'pre_crackings.no_bagian', orderable:true, searchable:true},

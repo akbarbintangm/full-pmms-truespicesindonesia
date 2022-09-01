@@ -402,6 +402,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'check',
                         name: 'check',

@@ -381,10 +381,13 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-user') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
-                        orderable: false,
+                        orderable: true,
                         searchable: false
                     },
                     {

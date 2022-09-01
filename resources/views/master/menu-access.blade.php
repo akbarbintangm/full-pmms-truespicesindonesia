@@ -305,6 +305,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-menu-access') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',

@@ -453,6 +453,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-transfer-produksi') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'tanggal_permintaan',
                         name: 'productions.tanggal_permintaan',

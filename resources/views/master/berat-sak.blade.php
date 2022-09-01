@@ -275,6 +275,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-berat-sak') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',

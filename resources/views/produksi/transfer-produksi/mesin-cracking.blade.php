@@ -444,6 +444,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-net-mesin-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'no_bagian',
                         name: 'crackings.no_bagian',

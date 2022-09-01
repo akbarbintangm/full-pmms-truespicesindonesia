@@ -456,6 +456,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: url_table,
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'check',
                         name: 'label_details.no_bagian',

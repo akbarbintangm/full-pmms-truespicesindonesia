@@ -850,6 +850,9 @@
             //     processing: true,
             //     serverSide: true,
             //     ajax: '{{ route('all-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+            // headers: {
+            //        'CSRFToken': token
+            //    },
             //     columns: [{
             //             data: 'no_bagian',
             //             name: 'sortings.no_bagian',
@@ -905,7 +908,10 @@
             //     processing: true,
             //     serverSide: true,
             //     ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-            //     columns: [{
+            // headers: {
+              //      'CSRFToken': token
+                //},
+            //columns: [{
             //             data: 'no_bagian',
             //             name: 'sortings.no_bagian',
             //             orderable: true,
@@ -996,9 +1002,9 @@
             // });
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
-                $('.table-finish').DataTable().ajax.reload(null, false);
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
                 reloadCountSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
@@ -1006,9 +1012,9 @@
             });
             $(document).on('click', '.tab-reject-toggler', function(e) {
                 e.preventDefault();
-                $('.table-finish').DataTable().ajax.reload(null, false);
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
                 reloadCountSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
@@ -1016,9 +1022,9 @@
             });
             $(document).on('click', '.tab-susut-toggler', function(e) {
                 e.preventDefault();
-                $('.table-finish').DataTable().ajax.reload(null, false);
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
                 reloadCountSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
