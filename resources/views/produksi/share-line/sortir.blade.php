@@ -242,15 +242,15 @@
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a href="" class="justify cutting-all">
+                                                                        <a class="justify cutting-all">
                                                                             <span><em class="icon ni ni-unfold-less mr-2"></em>Cutting
-                                                                            </span></a>
-                                                                        </button>
+                                                                            </span>
+                                                                        </a>
                                                                     </li>
                                                                     <li>
-                                                                        <a href="" class="justify">
+                                                                        <a class="justify reprocess-all">
                                                                             <span><em class="icon ni ni-reload-alt mr-2"></em>Re-Proses</span>
-                                                                            </button></a>
+                                                                        </a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -1447,6 +1447,12 @@
                 var url_cutting =
                     '{{ route('cutting', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                 window.location.href = url_cutting;
+            });
+            $(document).on('click', '.reprocess-all', function(e) {
+                e.preventDefault();
+                var url_reprocess =
+                    '{{ route('reproses', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                window.location.href = url_reprocess;
             });
         });
     </script>
