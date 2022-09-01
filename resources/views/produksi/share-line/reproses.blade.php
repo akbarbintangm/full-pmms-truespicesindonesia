@@ -749,4 +749,13 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+
+    <script>
+        $(document).on('click', '.save-all-row', function(e) {
+                e.preventDefault();
+                var url_save_all =
+                    '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                window.location.href = url_save_all;
+            });
+    </script>
 @endsection
