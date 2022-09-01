@@ -19,10 +19,12 @@ return new class extends Migration
             $table->bigInteger('id_label');
             $table->bigInteger('id_share_line');
             $table->bigInteger('no_bagian');
-            /* $table->float('berat_bruto_sorting', 10, 2);
-            $table->float('berat_keranjang_sorting', 10, 2);
-            $table->float('berat_netto_sorting', 10, 2);
-            $table->float('susut_sorting', 10, 2)->nullable(); */
+            $table->string('produk_bahan_baku_cutting');
+            $table->float('berat_bruto_reproses', 10, 2);
+            $table->float('berat_keranjang_reproses', 10, 2);
+            $table->float('berat_netto_reproses', 10, 2);
+            $table->float('susut_reproses', 10, 2)->nullable();
+            $table->integer('total_reproses')->nullable();
             $table->integer('status_sorting');
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();

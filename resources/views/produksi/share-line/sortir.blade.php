@@ -215,22 +215,28 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
-                                                    <em class="icon ni ni-light-fill"></em>
-                                                    <span>Next UV</span>
-                                                </button>
-                                                <ul class="nav nav-tabs">
-                                                    <li class="nav-item">
-                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
-                                                    </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
-                                                    </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link tab-susut-toggler" data-toggle="tab" href="#tab-susut">Susut</a>
-                                                    </li>
-                                                </ul>
-                                                <div class="tab-content">
+                                                <div class="row">
+                                                    <div class="col-lg-9 text-left">
+                                                        <ul class="nav nav-tabs">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link tab-susut-toggler" data-toggle="tab" href="#tab-susut">Susut</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-lg-3 text-right">
+                                                        <button type="button" class="save-all-row btn btn-secondary mt-3 btn-block">
+                                                            <em class="icon ni ni-light-fill"></em>
+                                                            <span>Next UV</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="tab-content mt-2">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <p class="form-label text-danger blink">
                                                             <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
@@ -304,10 +310,14 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-susut">
-                                                        {{-- <button type="button" class="btn btn-primary mb-4 text-right float-lg-right">
-                                                                <em class="icon ni ni-unfold-less"></em>
-                                                                <span>Proses Cutting</span>
-                                                            </button> --}}
+                                                        <div class="row">
+                                                            <div class="col-lg text-right">
+                                                                <button type="button" class="cutting-all btn btn-primary mb-4">
+                                                                    <em class="icon ni ni-unfold-less"></em>
+                                                                    <span>Proses Cutting</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-susut">
                                                                 <thead>
@@ -1118,6 +1128,11 @@
                 e.preventDefault();
                 var url_save_all = '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                 window.location.href = url_save_all;
+            });
+            $(document).on('click', '.cutting-all', function(e) {
+                e.preventDefault();
+                var url_cutting = '{{ route('cutting', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                window.location.href = url_cutting;
             });
         });
     </script>

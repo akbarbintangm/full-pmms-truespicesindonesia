@@ -25,7 +25,7 @@ return new class extends Migration
             $table->float('berat_netto_ultraviolet', 10, 2);
             $table->float('susut_ultraviolet', 10, 2);
             $table->integer('status_sorting');
-            /* $table->integer('status_sekarang'); */
+            $table->integer('status_sekarang')->nullable();
             $table->string('label_ultraviolet')->nullable();
             $table->string('label_ultraviolet_barcode')->nullable();
             $table->integer('status');

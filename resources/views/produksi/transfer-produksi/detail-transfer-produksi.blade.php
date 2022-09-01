@@ -195,7 +195,7 @@
                                                     Klik disini, untuk memulai scan label!
                                                 </p>
                                                 <div class="row form-group">
-                                                    <div class="col-8">
+                                                    <div class="col-9 col-lg-9">
                                                         <div class=" form-control-wrap">
                                                             <div class="input-group">
                                                                 <input type="text" name="searchbarcode" id="searchbarcode"
@@ -210,14 +210,14 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <div class="col-4">
+                                                    <div class="col-3 col-lg-3">
                                                         @if (empty($countTotalDetailProduction))
-                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary" disabled="disabled">
+                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary btn-block" disabled="disabled">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Next Cracking</span>
                                                             </button>
                                                         @else
-                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary">
+                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary btn-block">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Next Cracking</span>
                                                             </button>

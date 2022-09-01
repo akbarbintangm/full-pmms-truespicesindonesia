@@ -837,7 +837,7 @@ class SortingController extends Controller
                             ->pluck('status_sorting')
                             ->first();
                         if ($dataSelectedSorting == 1) {
-                            $addUltraviolet = DB::table('ultraviolets')
+                            /* $addUltraviolet = DB::table('ultraviolets')
                             ->insert([
                                 'id_share_line' => $id,
                                 'id_production' => $idp,
@@ -854,9 +854,9 @@ class SortingController extends Controller
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
-                            ]);
-                            if($addUltraviolet) {
-                                $updateFinalSorting = DB::table('sortings')
+                            ]); */
+                            /* if($addUltraviolet) { */
+                                /* $updateFinalSorting = DB::table('sortings')
                                 ->where('sortings.id',$zid)
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
@@ -866,7 +866,7 @@ class SortingController extends Controller
                                     'status' => 1,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
-                                ));
+                                )); */
                                 DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Sorting Finish',
@@ -879,7 +879,7 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                                DB::table('histories')
+                                /* DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Ultraviolet Finish',
                                     'content_history' => 'Simpan Ultraviolet Finish Berhasil - '.$pluck_label.' - '.$sid,
@@ -890,13 +890,13 @@ class SortingController extends Controller
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
-                                ]);
+                                ]); */
                                 return json_encode(['code' => 1, 'message' => 'Simpan Sorting Finish Berhasil, dan sudah masuk ke UV']);
-                            } else {
+                            /* } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
-                            }
+                            } */
                         } else if ($dataSelectedSorting == 0) {
-                            $addUltraviolet = DB::table('ultraviolets')
+                            /* $addUltraviolet = DB::table('ultraviolets')
                             ->insert([
                                 'id_share_line' => $id,
                                 'id_production' => $idp,
@@ -913,9 +913,9 @@ class SortingController extends Controller
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
-                            ]);
-                            if($addUltraviolet) {
-                                $updateFinalSorting = DB::table('sortings')
+                            ]); */
+                            /* if($addUltraviolet) { */
+                                /* $updateFinalSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
@@ -924,7 +924,7 @@ class SortingController extends Controller
                                     'status' => 1,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
-                                ));
+                                )); */
                                 DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save  Reject',
@@ -937,7 +937,7 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                                DB::table('histories')
+                                /* DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Ultraviolet Reject',
                                     'content_history' => 'Simpan Ultraviolet Reject Berhasil - '.$pluck_label.' - '.$sid,
@@ -948,11 +948,11 @@ class SortingController extends Controller
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
-                                ]);
+                                ]); */
                                 return json_encode(['code' => 1, 'message' => 'Simpan Reject Berhasil, dan sudah masuk ke UV']);
-                            } else {
+                            /* } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
-                            }
+                            } */
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                         }

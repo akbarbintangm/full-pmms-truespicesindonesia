@@ -185,36 +185,52 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <a href="">
-                                                    <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
-                                                        <em class="icon ni ni-light-fill"></em>
-                                                        <span>Next UV</span>
-                                                    </button>
-                                                </a>
-                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
-                                                    <em class="icon ni ni-plus"></em>
-                                                    <span>Tambah Karung</span>
-                                                </button>
-                                                <ul class="nav nav-tabs">
-                                                    <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
-                                                    </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
-                                                    </li>
-                                                </ul>
-                                                <div class="tab-content">
+                                                <div class="row">
+                                                    <div class="col-lg-5 text-left">
+                                                        <ul class="nav nav-tabs">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-lg-7 text-right">
+                                                        <div class="row">
+                                                            <div class="col-lg">
+                                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="add-sack mt-3 btn btn-primary btn-block">
+                                                                    <em class="icon ni ni-plus"></em>
+                                                                    <span>Tambah Karung</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col-lg">
+                                                                <button type="button" class="reprocess-all-row mt-3 btn btn-secondary btn-block">
+                                                                    <em class="icon ni ni-light-fill"></em>
+                                                                    <span>Reproses</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col-lg">
+                                                                <button type="button" class="save-all-row mt-3 btn btn-secondary btn-block">
+                                                                    <em class="icon ni ni-light-fill"></em>
+                                                                    <span>Next UV</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="tab-content mt-2 ">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net">
+                                                            <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
+                                                                        {{-- <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
                                                                                 <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
                                                                                 <label class="custom-control-label" for="check-all"></label>
                                                                             </div>
-                                                                        </th>
+                                                                        </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>Berat Netto (Sortir)</th>
@@ -232,15 +248,15 @@
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-gross">
+                                                            <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
+                                                                        {{-- <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
                                                                                 <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
                                                                                 <label class="custom-control-label" for="check-all"></label>
                                                                             </div>
-                                                                        </th>
+                                                                        </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>Berat Netto (Sortir)</th>
@@ -271,7 +287,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modal-add-karung">
+    <div class="modal fade" id="modal-add-karung">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -283,63 +299,83 @@
                 <div class="modal-body">
                     <div class="card card-preview">
                         <div class="card-inner">
-                            <ul class="nav nav-tabs">
-                                <li class="nav-item">
-                                    <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
-                                </li>
-                            </ul>
+                            <div class="row">
+                                <div class="col-lg">
+                                    <ul class="nav nav-tabs">
+                                        <li class="nav-item">
+                                            <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish-sorting">Finish Goods</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject-sorting">Reject</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tab-content">
-                                <div class="tab-pane active" id="tab-finish">
+                                <div class="tab-pane active" id="tab-finish-sorting">
+                                    <div class="row mt-2 mb-2">
+                                        <div class="col-lg text-left">
+                                            <select class="label-finish-select form-control" disabled="disabled" style="cursor: pointer;">
+                                                <option value="default_option" disabled selected>{{ $dataRawMaterial->kode_bahan_baku }} - {{ $dataRawMaterial->nama_bahan_baku }}</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-lg text-left">
+                                            <select class="product-finish-select product-select form-control" style="cursor: pointer;">
+                                                <option value="default_option" disabled selected>- Pilih Produk Bahan Baku -</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-net">
+                                        <table class="display table w-100 table-finish-sorting">
                                             <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
+                                                            <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
+                                                            <label class="custom-control-label" for="finish-check-all"></label>
                                                         </div>
                                                     </th>
                                                     <th>No. Sak</th>
                                                     <th>Barcode</th>
-                                                    {{-- Berat Bruto Setelah Cracking input field read only --}}
                                                     <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                    {{-- Berat Keranjang input field type=text --}}
                                                     <th>Berat Keranjang (Kg)</th>
                                                     <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                     <th>Status</th>
-                                                    <th>Simpan</th>
-                                                    <th>Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody class="table-body"></tbody>
                                         </table>
                                     </div>
                                 </div>
-                                <div class="tab-pane" id="tab-reject">
+                                <div class="tab-pane" id="tab-reject-sorting">
+                                    <div class="row mt-2 mb-2">
+                                        <div class="col-lg text-left">
+                                            <select class="label-reject-select form-control" disabled="disabled" style="cursor: pointer;">
+                                                <option value="default_option" disabled selected>{{ $dataRawMaterial->kode_bahan_baku }} - {{ $dataRawMaterial->nama_bahan_baku }}</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-lg text-left">
+                                            <select class="product-reject-select product-select form-control" style="cursor: pointer;">
+                                                <option value="default_option" disabled selected>- Pilih Produk Bahan Baku -</option>
+                                            </select>
+                                        </div>
+                                    </div>
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-gross">
+                                        <table class="display table w-100 table-reject-sorting">
                                             <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
+                                                            <input type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
+                                                            <label class="custom-control-label" for="reject-check-all"></label>
                                                         </div>
                                                     </th>
                                                     <th>No. Sak</th>
                                                     <th>Barcode</th>
-                                                    {{-- Berat Bruto Setelah Cracking input field read only --}}
                                                     <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                    {{-- Berat Keranjang input field type=text --}}
                                                     <th>Berat Keranjang (Kg)</th>
                                                     <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                     <th>Status</th>
-                                                    <th>Simpan</th>
-                                                    <th>Aksi</th>
                                                 </tr>
                                             </thead>
                                             <tbody class="table-body"></tbody>
@@ -348,7 +384,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div><!-- .card-preview -->
+                    </div>=
                     <div class="form-group text-right mt-3">
                         <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
                         <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
@@ -365,4 +401,34 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $('.product-select').select2({
+                placeholder: 'Pilih Produk Label',
+                ajax: {
+                    url: '{{ route('produk-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+        });
+    </script>
 @endsection

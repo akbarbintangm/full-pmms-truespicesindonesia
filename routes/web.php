@@ -267,8 +267,9 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Cutting */
     Route::controller(CuttingController::class)->group(function () {
-        Route::get('/cutting', 'index')->name('cutting');
-        // Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting', 'index')->name('cutting');
+        //Route::get('/cutting', 'index')->name('cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting', 'index')->name('cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/product/', 'get_product_raw_material')->name('produk-cutting');
         /* Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all', 'get_share_line')->name('all-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/count', 'get_count_share_line')->name('count-cutting'); */
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{tid}/add', 'store')->name('tambah-cutting');

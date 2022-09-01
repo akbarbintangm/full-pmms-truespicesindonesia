@@ -197,19 +197,24 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button" class="save-all-row btn btn-primary mb-4 text-right" style="font-size: 1.2em">
-                                                    <em class="icon ni ni-chevron-right-fill-c"></em>
-                                                    <span>Simpan</span>
-                                                </button>
-                                                {{-- <ul class="nav nav-tabs">
-                                                    <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab"
-                                                            href="#tab-net">Bersih</a>
-                                                    </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-gross">Kusam</a>
-                                                    </li>
-                                                </ul> --}}
+                                                <div class="row">
+                                                    {{-- <div class="col-lg text-left">
+                                                        <ul class="nav nav-tabs">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-net">Bersih</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-gross">Kusam</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div> --}}
+                                                    <div class="col-lg text-right">
+                                                        <button type="button" class="save-all-row btn btn-primary mb-4 btn-xl" style="font-size: 1.2em">
+                                                            <em class="icon ni ni-chevron-right-fill-c"></em>
+                                                            <span>Simpan</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
                                                 {{-- <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-net"> --}}
                                                 {{-- <p class="form-label text-danger blink">
@@ -309,8 +314,8 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script type="text/javascript">
         /* window.onload = function() {
-                document.getElementById("searchbarcode").focus();
-            } */
+                                        document.getElementById("searchbarcode").focus();
+                                    } */
         function reloadCountCracking(data) {
             $.ajaxSetup({
                 headers: {
