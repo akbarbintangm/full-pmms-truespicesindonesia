@@ -268,7 +268,7 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="form-select form-control" data-size="5"
+                                                                <select class="form-select form-control form-control-xl" data-size="5"
                                                                     data-style="btn-outline-warning" multiple
                                                                     data-actions-box="true"
                                                                     data-selected-text-format="count">
@@ -285,7 +285,19 @@
                                                                 </select>
                                                             </div>
                                                             <div class="col-6">
-                                                                <input type="text" class="form-control" placeholder="Klik Disini, untuk Scan Barcode">
+                                                                <div class=" form-control-wrap">
+                                                            <div class="input-group">
+                                                                <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                    class="searchbarcode form-control form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label"
+                                                                   
+                                                                disabled="disabled" >
+                                                                <div class="input-group-append">
+                                                                    <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                        aria-expanded="false">Cari</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
@@ -425,7 +437,7 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="form-select form-control" data-size="5"
+                                                                <select class="form-select form-control form-control-xl" data-size="5"
                                                                     data-style="btn-outline-warning" multiple
                                                                     data-actions-box="true"
                                                                     data-selected-text-format="count">
@@ -442,7 +454,19 @@
                                                                 </select>
                                                             </div>
                                                             <div class="col-6">
-                                                                <input type="text" class="form-control" placeholder="Klik Disini, untuk Scan Barcode">
+                                                                <div class=" form-control-wrap">
+                                                            <div class="input-group">
+                                                                <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                    class="searchbarcode form-control  form-control-outlined outlined"
+                                                                    placeholder="Klik disini, untuk melakukan scan label"
+                                                                    
+                                                                disabled="disabled" >
+                                                                <div class="input-group-append">
+                                                                    <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                        aria-expanded="false">Cari</button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                             </div>
                                                             
                                                         </div>

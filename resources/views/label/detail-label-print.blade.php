@@ -194,8 +194,6 @@
                                                     <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                         <div class="alert-text">
                                                             <h6>Attention</h6>
-                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Hapus
-                                                                setiap label harus dimulai dari bawah.</small><br>
                                                             <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Gunakan
                                                                 tombol reset di <strong>Berat Sak</strong> untuk
                                                                 menghapus semua label.</small>
