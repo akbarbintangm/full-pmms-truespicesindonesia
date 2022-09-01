@@ -63,13 +63,17 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -80,31 +84,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -114,7 +123,8 @@
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataSorting->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -122,7 +132,8 @@
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title">{{ $dataSorting->kode_bahan_baku }} -
                                                                     {{ $dataSorting->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataSorting->kode_supplier }}
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataSorting->kode_supplier }}
                                                                     - {{ $dataSorting->nama_supplier }}
                                                                 </p>
                                                             </div>
@@ -142,7 +153,8 @@
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-sm-4">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">
                                                                                 @if (empty($sumTotalFinishSorting))
@@ -154,13 +166,15 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-4">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">
                                                                                 @if (empty($sumTotalRejectSorting))
@@ -171,12 +185,14 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-4">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">
                                                                                 @if (empty($sumTotalShrinkSorting))
@@ -187,7 +203,8 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-archived text-primary"></em>Total
                                                                             Berat Susut</div>
                                                                     </div>
                                                                 </div>
@@ -201,7 +218,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataSorting->created_by }}<br><em
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataSorting->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataSorting->created_at)) }}
                                                                 </p>
                                                             </div>
@@ -219,18 +237,22 @@
                                                     <div class="col-lg-9 text-left">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
-                                                                <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                                <a class="nav-link active tab-finish-toggler"
+                                                                    data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                                <a class="nav-link tab-reject-toggler" data-toggle="tab"
+                                                                    href="#tab-reject">Reject</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link tab-susut-toggler" data-toggle="tab" href="#tab-susut">Susut</a>
+                                                                <a class="nav-link tab-susut-toggler" data-toggle="tab"
+                                                                    href="#tab-susut">Susut</a>
                                                             </li>
                                                         </ul>
                                                     </div>
                                                     <div class="col-lg-3 text-right">
-                                                        <button type="button" class="save-all-row btn btn-secondary mt-3 btn-block">
+                                                        <button type="button"
+                                                            class="save-all-row btn btn-secondary mt-3 btn-block">
                                                             <em class="icon ni ni-light-fill"></em>
                                                             <span>Next UV</span>
                                                         </button>
@@ -239,12 +261,16 @@
                                                 <div class="tab-content mt-2">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                            <span class="iconify mr-1"
+                                                                data-icon="clarity:warning-standard-solid"
+                                                                data-width="20"></span>
                                                             Gunakan dropdown untuk mencari by product
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-10">
-                                                                <select class="form-select form-control" data-size="5" data-style="btn-outline-warning" multiple data-actions-box="true"
+                                                                <select class="form-select form-control" data-size="5"
+                                                                    data-style="btn-outline-warning" multiple
+                                                                    data-actions-box="true"
                                                                     data-selected-text-format="count">
                                                                     <optgroup label="Condiments">
                                                                         <option>Mustard</option>
@@ -259,7 +285,9 @@
                                                                 </select>
                                                             </div>
                                                             <div class="col-2">
-                                                                <button class=" ml-3 button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                <button
+                                                                    class=" ml-3 button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
+                                                                    type="button" aria-haspopup="true"
                                                                     aria-expanded="false">Tambah</button>
                                                             </div>
                                                         </div>
@@ -287,12 +315,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -301,12 +332,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
 
                                                                     </tr>
@@ -316,12 +350,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -332,12 +369,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -346,12 +386,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
 
                                                                     </tr>
@@ -361,12 +404,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -375,19 +421,34 @@
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
                                                         <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                            <span class="iconify mr-1"
+                                                                data-icon="clarity:warning-standard-solid"
+                                                                data-width="20"></span>
                                                             Gunakan dropdown untuk mencari by product
                                                         </p>
-                                                        <div class="row mb-3">
-                                                            <div class="form-group col-12">
-                                                                <div class="input-group">
-                                                                    <input type="text" name="reject-searchbarcode" id="reject-searchbarcode"
-                                                                        class="reject-searchbarcode form-control form-control-xl form-control-outlined outlined">
-                                                                    <div class="input-group-append">
-                                                                        <button class="button-reject-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
-                                                                            aria-expanded="false">Cari</button>
-                                                                    </div>
-                                                                </div>
+                                                        <div class="row mb-2 mt-2">
+                                                            <div class="col-10">
+                                                                <select class="form-select form-control" data-size="5"
+                                                                    data-style="btn-outline-warning" multiple
+                                                                    data-actions-box="true"
+                                                                    data-selected-text-format="count">
+                                                                    <optgroup label="Condiments">
+                                                                        <option>Mustard</option>
+                                                                        <option>Ketchup</option>
+                                                                        <option>Relish</option>
+                                                                    </optgroup>
+                                                                    <optgroup label="Breads">
+                                                                        <option>Plain</option>
+                                                                        <option>Steamed</option>
+                                                                        <option>Toasted</option>
+                                                                    </optgroup>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-2">
+                                                                <button
+                                                                    class=" ml-3 button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
+                                                                    type="button" aria-haspopup="true"
+                                                                    aria-expanded="false">Tambah</button>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
@@ -414,12 +475,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -428,12 +492,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
 
                                                                     </tr>
@@ -443,12 +510,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -459,12 +529,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -473,12 +546,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
 
                                                                     </tr>
@@ -488,12 +564,15 @@
                                                                         </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
                                                                         <td><span class="badge badge-primary">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary btn-md"><em
+                                                                                    class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        <td><button class="btn btn-danger btn-md"><em
+                                                                                    class="icon ni ni-delete"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -503,7 +582,8 @@
                                                     <div class="tab-pane" id="tab-susut">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button type="button" class="cutting-all btn btn-primary mb-4">
+                                                                <button type="button"
+                                                                    class="cutting-all btn btn-primary mb-4">
                                                                     <em class="icon ni ni-unfold-less"></em>
                                                                     <span>Proses Cutting</span>
                                                                 </button>
@@ -533,54 +613,78 @@
                                                                         <td rowspan="3">1</td>
                                                                         <td rowspan="3">X.CL.KDK.1/1</td>
                                                                         <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
 
                                                                     </tr>
                                                                     <tr>
                                                                         <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
 
 
                                                                     </tr>
                                                                     <tr>
                                                                         <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
 
                                                                     </tr>
                                                                     <tr>
                                                                         <td rowspan="3">2</td>
                                                                         <td rowspan="3">X.CL.KDK.1/2</td>
                                                                         <td>Cloves Stemps</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
 
                                                                     </tr>
                                                                     <tr>
                                                                         <td>Cloves B</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
 
 
                                                                     </tr>
                                                                     <tr>
                                                                         <td>Cloves C</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
+                                                                        <td><input type="number" class="form-control"
+                                                                                disabled></td>
 
                                                                     </tr>
                                                                 </tbody>
@@ -1398,7 +1502,8 @@
             });
             $(document).on('click', '.cutting-all', function(e) {
                 e.preventDefault();
-                var url_cutting = '{{ route('cutting', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                var url_cutting =
+                    '{{ route('cutting', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                 window.location.href = url_cutting;
             });
         });
