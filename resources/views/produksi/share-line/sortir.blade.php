@@ -240,16 +240,151 @@
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <p class="form-label text-danger blink">
                                                             <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
-                                                            Klik disini, untuk memulai scan label!
+                                                            Gunakan dropdown untuk mencari by product
+                                                        </p>
+                                                        <div class="row mb-2 mt-2">
+                                                            <div class="col-10">
+                                                                <select class="form-select form-control" data-size="5" data-style="btn-outline-warning" multiple data-actions-box="true"
+                                                                    data-selected-text-format="count">
+                                                                    <optgroup label="Condiments">
+                                                                        <option>Mustard</option>
+                                                                        <option>Ketchup</option>
+                                                                        <option>Relish</option>
+                                                                    </optgroup>
+                                                                    <optgroup label="Breads">
+                                                                        <option>Plain</option>
+                                                                        <option>Steamed</option>
+                                                                        <option>Toasted</option>
+                                                                    </optgroup>
+                                                                </select>
+                                                            </div>
+                                                            <div class="col-2">
+                                                                <button class=" ml-3 button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                    aria-expanded="false">Tambah</button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100 table-finish">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>No. Sak</th>
+                                                                        <th>Barcode</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Bruto</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto</th>
+                                                                        <th>Status</th>
+                                                                        <th>Simpan</th>
+                                                                        <th>Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="table-body">
+                                                                    <tr>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab-reject">
+                                                        <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
+                                                            Gunakan dropdown untuk mencari by product
                                                         </p>
                                                         <div class="row mb-3">
                                                             <div class="form-group col-12">
                                                                 <div class="input-group">
-                                                                    <input type="text" name="finish_searchbarcode" id="finish-searchbarcode"
-                                                                        class="finish-searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                        placeholder="Klik disini, untuk melakukan scan label">
+                                                                    <input type="text" name="reject-searchbarcode" id="reject-searchbarcode"
+                                                                        class="reject-searchbarcode form-control form-control-xl form-control-outlined outlined">
                                                                     <div class="input-group-append">
-                                                                        <button class="button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
+                                                                        <button class="button-reject-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
                                                                             aria-expanded="false">Cari</button>
                                                                     </div>
                                                                 </div>
@@ -261,51 +396,107 @@
                                                                     <tr>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
-                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Bruto</th>
                                                                         <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                                        <th>Berat Netto</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body"></tbody>
-                                                            </table>
-                                                        </div>
-                                                    </div>
-                                                    <div class="tab-pane" id="tab-reject">
-                                                        <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
-                                                            Klik disini, untuk memulai scan label!
-                                                        </p>
-                                                        <div class="row mb-3">
-                                                            <div class="form-group col-12">
-                                                                <div class="input-group">
-                                                                    <input type="text" name="reject-searchbarcode" id="reject-searchbarcode"
-                                                                        class="reject-searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                        placeholder="Klik disini, untuk melakukan scan label">
-                                                                    <div class="input-group-append">
-                                                                        <button class="button-reject-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
-                                                                            aria-expanded="false">Cari</button>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-reject">
-                                                                <thead>
+                                                                <tbody class="table-body">
                                                                     <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
-                                                                        <th>Berat Bruto (Setelah Cracking = Kg)</th>
-                                                                        <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Netto (Setelah Cracking = Kg)</th>
-                                                                        <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
                                                                     </tr>
-                                                                </thead>
-                                                                <tbody class="table-body"></tbody>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control">
+                                                                        </td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><span class="badge badge-primary">UV</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
+                                                                        </td>
+                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
+                                                                        </td>
+                                                                    </tr>
+                                                                </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -330,13 +521,69 @@
                                                                         </th> --}}
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
+                                                                        <th>By Product</th>
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
-                                                                        <th>Berat Netto (Setelah Cracking)</th>
+                                                                        <th>Berat Netto (Cracking)</th>
                                                                         <th>Susut</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body"></tbody>
+                                                                <tbody class="table-body">
+                                                                    <tr>
+                                                                        <td rowspan="3">1</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/1</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td rowspan="3">2</td>
+                                                                        <td rowspan="3">X.CL.KDK.1/2</td>
+                                                                        <td>Cloves Stemps</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves B</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>Cloves C</td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+                                                                        <td><input type="number" class="form-control" disabled></td>
+
+                                                                    </tr>
+                                                                </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -359,7 +606,16 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
+        $(".js-select2").select2({
+            closeOnSelect: false,
+            placeholder: "Placeholder",
+            allowHtml: true,
+            allowClear: true,
+            tags: true // создает новые опции на лету
+        });
+
         function reloadCountSorting(data) {
             $.ajaxSetup({
                 headers: {
@@ -483,155 +739,155 @@
             });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
-            var table_finish = $('.table-finish').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'sortings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_bruto_sorting',
-                        name: 'sortings.berat_bruto_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_keranjang_sorting',
-                        name: 'sortings.berat_keranjang_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_netto_sorting',
-                        name: 'sortings.berat_netto_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'sortings.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'save',
-                        name: 'save',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'reset',
-                        name: 'reset',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-            var table_reject = $('.table-reject').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'sortings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_bruto_sorting',
-                        name: 'sortings.berat_bruto_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_keranjang_sorting',
-                        name: 'sortings.berat_keranjang_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_netto_sorting',
-                        name: 'sortings.berat_netto_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'sortings.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'save',
-                        name: 'save',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'reset',
-                        name: 'reset',
-                        orderable: false,
-                        searchable: false
-                    }
-                ]
-            });
-            var table_susut = $('.table-susut').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'sortings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'finish_netto',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'reject_netto',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'cracking_netto',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'susut',
-                        orderable: true,
-                        searchable: true
-                    },
-                ]
-            });
+            // var table_finish = $('.table-finish').DataTable({
+            //     autoWidth: true,
+            //     processing: true,
+            //     serverSide: true,
+            //     ajax: '{{ route('all-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+            //     columns: [{
+            //             data: 'no_bagian',
+            //             name: 'sortings.no_bagian',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'label_detail',
+            //             name: 'label_details.label_detail',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'berat_bruto_sorting',
+            //             name: 'sortings.berat_bruto_sorting',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'berat_keranjang_sorting',
+            //             name: 'sortings.berat_keranjang_sorting',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'berat_netto_sorting',
+            //             name: 'sortings.berat_netto_sorting',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'status',
+            //             name: 'sortings.status',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'save',
+            //             name: 'save',
+            //             orderable: false,
+            //             searchable: false
+            //         },
+            //         {
+            //             data: 'reset',
+            //             name: 'reset',
+            //             orderable: false,
+            //             searchable: false
+            //         }
+            //     ]
+            // });
+            // var table_reject = $('.table-reject').DataTable({
+            //     autoWidth: true,
+            //     processing: true,
+            //     serverSide: true,
+            //     ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+            //     columns: [{
+            //             data: 'no_bagian',
+            //             name: 'sortings.no_bagian',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'label_detail',
+            //             name: 'label_details.label_detail',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'berat_bruto_sorting',
+            //             name: 'sortings.berat_bruto_sorting',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'berat_keranjang_sorting',
+            //             name: 'sortings.berat_keranjang_sorting',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'berat_netto_sorting',
+            //             name: 'sortings.berat_netto_sorting',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'status',
+            //             name: 'sortings.status',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'save',
+            //             name: 'save',
+            //             orderable: false,
+            //             searchable: false
+            //         },
+            //         {
+            //             data: 'reset',
+            //             name: 'reset',
+            //             orderable: false,
+            //             searchable: false
+            //         }
+            //     ]
+            // });
+            // var table_susut = $('.table-susut').DataTable({
+            //     autoWidth: true,
+            //     processing: true,
+            //     serverSide: true,
+            //     ajax: '{{ route('all-shrink-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+            //     columns: [{
+            //             data: 'no_bagian',
+            //             name: 'sortings.no_bagian',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'label_detail',
+            //             name: 'label_details.label_detail',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'finish_netto',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'reject_netto',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'cracking_netto',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //         {
+            //             data: 'susut',
+            //             orderable: true,
+            //             searchable: true
+            //         },
+            //     ]
+            // });
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
                 $('.table-finish').DataTable().ajax.reload(null, false);
@@ -666,7 +922,8 @@
                 e.preventDefault;
                 var barcode = $('.finish-searchbarcode').val();
                 var barcode_length = $('.finish-searchbarcode').val().length;
-                var url_search_barcode = '{{ route('search-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                var url_search_barcode =
+                    '{{ route('search-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                 if (barcode != '' || barcode_length != 0) {
                     $.ajax({
                         url: url_search_barcode,
@@ -791,7 +1048,8 @@
                 var barcode = $('.reject-searchbarcode').val();
                 var barcode_length = $('.reject-searchbarcode').val().length;
                 if (barcode != '' || barcode_length != 0) {
-                    var url_search_barcode = '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                    var url_search_barcode =
+                        '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                     $.ajax({
                         url: url_search_barcode,
                         type: 'GET',
@@ -915,7 +1173,8 @@
                     idxmax = idxmax < value ? value : idxmax;
                 });
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-sorting-' + idx).val()) || 0;
-                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-sorting-' + idx).val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-sorting-' + idx)
+                    .val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
                 total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
                 $('#finish-berat-netto-sorting-' + idx).val(total_netto_finish);
@@ -944,10 +1203,12 @@
                         }
                     });
                     $('#finish-berat-netto-sorting-' + idx).val(total_netto_finish);
-                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 var reject_berat_bruto = parseFloat($('#reject-berat-bruto-sorting-' + idx).val()) || 0;
-                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-sorting-' + idx).val()) || 0;
+                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-sorting-' + idx)
+                    .val()) || 0;
                 var reject_berat_netto = parseFloat($('#reject-berat-netto-sorting-' + idx).val()) || 0;
                 total_netto_reject = reject_berat_bruto - reject_berat_timbangan;
                 $('#reject-berat-netto-sorting-' + idx).val(total_netto_reject);
@@ -976,7 +1237,8 @@
                         }
                     });
                     $('#reject-berat-netto-sorting-' + idx).val(total_netto_reject);
-                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
             $(document).on('click', '.printed', function(e) {
@@ -986,7 +1248,8 @@
                 var berat_bruto_sorting = $(this).closest('tr').find('.berat-bruto-sorting').val();
                 var berat_keranjang_sorting = $(this).closest('tr').find('.berat-keranjang-sorting').val();
                 var berat_netto_sorting = $(this).closest('tr').find('.berat-netto-sorting').val();
-                var url_save = '{{ route('tambah-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
+                var url_save =
+                    '{{ route('tambah-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
                 url_save = url_save.replace(':sid', sid);
                 url_save = url_save.replace(':zid', zid);
                 $.ajax({
@@ -1053,16 +1316,19 @@
                 $(this).closest('.berat-keranjang-sorting').attr('readonly', 'readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                    $('.save-all-row').attr('disabled', 'disabled').attr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 } else {
-                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title', 'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
             });
             $(document).on('click', '.reset-selected-row', function(e) {
                 e.preventDefault();
                 var sid = $(this).closest('tr').find('#loop-delete').val();
                 var zid = $(this).closest('tr').find('#zid').val();
-                var url_delete = '{{ route('hapus-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
+                var url_delete =
+                    '{{ route('hapus-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
                 url_delete = url_delete.replace(':sid', sid);
                 url_delete = url_delete.replace(':zid', zid);
                 $.ajax({
@@ -1126,7 +1392,8 @@
             });
             $(document).on('click', '.save-all-row', function(e) {
                 e.preventDefault();
-                var url_save_all = '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
+                var url_save_all =
+                    '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                 window.location.href = url_save_all;
             });
             $(document).on('click', '.cutting-all', function(e) {

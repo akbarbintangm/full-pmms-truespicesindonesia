@@ -19,7 +19,7 @@ return new class extends Migration
             $table->bigInteger('id_label');
             $table->bigInteger('id_share_line');
             $table->bigInteger('no_bagian');
-            $table->string('produk_bahan_baku_cutting');
+            $table->string('produk_bahan_baku');
             $table->float('berat_bruto_reproses', 10, 2);
             $table->float('berat_keranjang_reproses', 10, 2);
             $table->float('berat_netto_reproses', 10, 2);
