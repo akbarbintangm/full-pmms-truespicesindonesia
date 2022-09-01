@@ -170,10 +170,15 @@ class RawMaterialController extends Controller
             $newProduct = Str::title($request['produk_bahan_baku']);
             $checkData = DB::table('raw_materials')
             ->select('raw_materials.*')
+            ->whereNot('raw_materials.id',$id)
             ->where('raw_materials.nama_bahan_baku',$newName)
-            ->orWhere('raw_materials.kode_bahan_baku',$newCode)
             ->first();
-            if(!$checkData) {
+            $checkDataLast = DB::table('raw_materials')
+            ->select('raw_materials.*')
+            ->whereNot('raw_materials.id',$id)
+            ->where('raw_materials.kode_bahan_baku',$newCode)
+            ->first();
+            if(!$checkData && !$checkDataLast) {
                 $editRawMaterial = DB::table('raw_materials')
                 ->where('id', $id)
                 ->orWhere('id', $request['id'])
@@ -263,7 +268,7 @@ class RawMaterialController extends Controller
                         }
                     }
                 }
-                $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
+                /* $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_bahan_baku')->where('labels.id_bahan_baku',$id)->get();
                 if($getCracking) {
                     foreach($getCracking as $key=>$newCracking) {
                         $replaceLabelCracking = str_replace(['/'], '.', $newCracking->label_cracking);
@@ -311,7 +316,7 @@ class RawMaterialController extends Controller
                             ]);
                         }
                     }
-                }
+                } */
                 DB::table('histories')
                 ->insert([
                     'name_history'=>'Edit Raw Material',

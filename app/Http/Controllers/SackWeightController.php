@@ -137,32 +137,47 @@ class SackWeightController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $checkData = DB::table('sack_weights')->select('sack_weights.*')->where('sack_weight',$request['berat_sak'])->first();
+            $checkData = DB::table('sack_weights')->select('sack_weights.*')->whereNot('sack_weights.id',$id)->where('sack_weight',$request['berat_sak'])->first();
+            $pluckWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
+            $newWeight = str_replace(array('[','"',']'), '', $pluckWeight[0]);
+            $checkDataDetailLabel = DB::table('label_details')->where('berat_sak',$newWeight)->first();
+            $checkDataDetailProduction = DB::table('production_details')->where('berat_sak_tf',$newWeight)->first();
+            $checkDataCracking = DB::table('crackings')->where('berat_sak_tf_cracking',$newWeight)->first();
             if(!$checkData) {
-                $updateSackWeight = DB::table('sack_weights')
-                ->where('id', $id)
-                //->orWhere('id', $request['id'])
-                ->update(array(
-                    'sack_weight'=>$request['berat_sak'],
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
-                DB::table('histories')
-                ->insert([
-                    'name_history'=>'Edit Sack Weight',
-                    'content_history'=>'Edit Berat Sak - '.$request['berat_sak'].' Kg',
-                    'alert_history'=>'success',
-                    'action_history'=>'edit',
-                    'status'=>1,
-                    'created_by'=>Auth::user()->id,
-                    'created_at'=>Carbon::now(),
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ]);
-                if ($updateSackWeight) {
-                    return json_encode(['code'=>1,'message'=>'Edit Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
+                if((!$checkDataDetailLabel) && (!$checkDataDetailProduction) && (!$checkDataCracking)) {
+                    $updateSackWeight = DB::table('sack_weights')
+                    ->where('id', $id)
+                    //->orWhere('id', $request['id'])
+                    ->update(array(
+                        'sack_weight'=>$request['berat_sak'],
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+                    DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Edit Sack Weight',
+                        'content_history'=>'Edit Berat Sak - '.$request['berat_sak'].' Kg',
+                        'alert_history'=>'success',
+                        'action_history'=>'edit',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                    if ($updateSackWeight) {
+                        return json_encode(['code'=>1,'message'=>'Edit Berat Sak berhasil. <br> Berat: '.$request['berat_sak'].' Kg']);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                    }
+                } else if ($checkDataDetailLabel) {
+                    return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Detail Label.']);
+                } else if ($checkDataDetailProduction) {
+                    return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Detail Transfer.']);
+                } else if ($checkDataCracking) {
+                    return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Cracking.']);
                 } else {
-                    return json_encode(['code'=>0,'message'=>'Berat Sak '.$request['berat_sak'].' Kg gagal diupdate, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code'=>2,'message'=>'Berat Sak '.$newWeight.' Kg sedang digunakan di Data Lain.']);
                 }
             } else {
                 return json_encode(['code'=>2,'message'=>'Data Sak sudah ada di Database. <br>'.$request['berat_sak'].' Kg']);

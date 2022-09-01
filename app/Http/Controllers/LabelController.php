@@ -215,8 +215,9 @@ class LabelController extends Controller
             $supplier = DB::table('suppliers')->where('kode_supplier', $request['supplier'])->pluck('id')->first();
             $checkData = DB::table('labels')
             ->select('labels.*')
+            ->whereNot('labels.id',$id)
             ->where('labels.label',$label)
-            ->orWhere('labels.label_barcode',$label_barcode)
+            //->orWhere('labels.label_barcode',$label_barcode)
             ->first();
             if(!$checkData) {
                 $editLabel = DB::table('labels')

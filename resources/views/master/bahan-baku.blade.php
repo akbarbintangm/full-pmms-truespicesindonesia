@@ -236,14 +236,14 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input id="kode_bahan_baku_update" name="kode_bahan_baku" type="text" class="form-control" required placeholder="Cth: CL">
+                                <input id="kode_bahan_baku_update" name="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Bahan Baku</label>
                         <div class="form-control-wrap ">
-                            <input id="nama_bahan_baku_update" name="nama_bahan_baku" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            <input id="nama_bahan_baku_update" name="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
                         </div>
                     </div>
                     <div class="form-group">

@@ -158,11 +158,16 @@ class SupplierController extends Controller
             $newCode = Str::upper($request['kode_supplier']);
             $checkData = DB::table('suppliers')
             ->select('suppliers.*')
+            ->whereNot('suppliers.id',$id)
             ->where('suppliers.nama_supplier',$newName)
-            ->orWhere('suppliers.kode_supplier',$newCode)
             ->first();
-            if(!$checkData) {
-                    $editSupplier = DB::table('suppliers')
+            $checkDataLast = DB::table('suppliers')
+            ->select('suppliers.*')
+            ->whereNot('suppliers.id',$id)
+            ->where('suppliers.kode_supplier',$newCode)
+            ->first();
+            if(!$checkData && !$checkDataLast) {
+                $editSupplier = DB::table('suppliers')
                 ->where('suppliers.id', $id)
                 /* ->orWhere('suppliers.id', $request['id']) */
                 ->update(array(
@@ -251,7 +256,7 @@ class SupplierController extends Controller
                         }
                     }
                 }
-                $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_supplier')->where('labels.id_supplier',$id)->get();
+                /* $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_supplier')->where('labels.id_supplier',$id)->get();
                 if($getCracking) {
                     foreach($getCracking as $key=>$newCracking) {
                         $replaceLabelCracking = str_replace(['/'], '.', $newCracking->label_cracking);
@@ -299,7 +304,7 @@ class SupplierController extends Controller
                             ]);
                         }
                     }
-                }
+                } */
                 DB::table('histories')
                 ->insert([
                     'name_history'=>'Edit Supplier',
