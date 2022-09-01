@@ -173,6 +173,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-account-activity') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'date',
                         name: 'histories.created_at',
@@ -192,6 +195,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('today-account-activity') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'date',
                         name: 'histories.created_at',
@@ -211,6 +217,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('weekly-account-activity') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'date',
                         name: 'histories.created_at',
@@ -230,6 +239,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('monthly-account-activity') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'date',
                         name: 'histories.created_at',

@@ -325,6 +325,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-supplier') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',

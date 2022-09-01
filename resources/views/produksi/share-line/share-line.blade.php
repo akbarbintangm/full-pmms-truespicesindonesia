@@ -642,6 +642,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-share-line') }}',
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'label',
                         name: 'labels.label',

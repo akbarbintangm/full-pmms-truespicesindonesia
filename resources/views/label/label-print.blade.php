@@ -509,6 +509,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-label-print') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'label',
                         name: 'labels.label',

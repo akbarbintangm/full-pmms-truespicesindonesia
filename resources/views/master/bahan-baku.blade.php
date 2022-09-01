@@ -342,6 +342,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-bahan-baku') }}",
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',

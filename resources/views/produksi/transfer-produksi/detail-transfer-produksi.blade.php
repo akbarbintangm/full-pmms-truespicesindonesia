@@ -454,6 +454,9 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
                 columns: [{
                         data: 'no_bagian',
                         name: 'production_details.no_bagian',
