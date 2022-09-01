@@ -233,8 +233,40 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
+                                                <div class="row col-md-12 float-right w-25">
+                                                    <div class="col-10">
+                                                        <button type="button"
+                                                            class="save-all-row btn btn-secondary btn-block">
+                                                            <em class="icon ni ni-light-fill"></em>
+                                                            <span>Next UV</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="drodown col-2">
+                                                        <a href="#"
+                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                            data-toggle="dropdown"><em
+                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                            <ul class="link-list-opt no-bdr">
+                                                                <li>
+                                                                    <a href=""  class="justify cutting-all">
+                                                                        <span><em class="icon ni ni-unfold-less mr-2"></em>Cutting
+                                                                        </span></a>
+                                                                    </button>
+                                                                </li>
+                                                                <li>
+                                                                    <a href="" class="justify">
+                                                                        <span><em class="icon ni ni-reload-alt mr-2"></em>Re-Proses</span>
+                                                                        </button></a>
+                                                                </li>
+                                                                
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
                                                 <div class="row">
-                                                    <div class="col-lg-9 text-left">
+                                                    <div class="col-lg-12 text-left">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
                                                                 <a class="nav-link active tab-finish-toggler"
@@ -250,13 +282,7 @@
                                                             </li>
                                                         </ul>
                                                     </div>
-                                                    <div class="col-lg-3 text-right">
-                                                        <button type="button"
-                                                            class="save-all-row btn btn-secondary mt-3 btn-block">
-                                                            <em class="icon ni ni-light-fill"></em>
-                                                            <span>Next UV</span>
-                                                        </button>
-                                                    </div>
+
                                                 </div>
                                                 <div class="tab-content mt-2">
                                                     <div class="tab-pane active" id="tab-finish">
@@ -268,9 +294,9 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="form-select form-control form-control-xl" data-size="5"
-                                                                    data-style="btn-outline-warning" multiple
-                                                                    data-actions-box="true"
+                                                                <select class="form-select form-control form-control-xl"
+                                                                    data-size="5" data-style="btn-outline-warning"
+                                                                    multiple data-actions-box="true"
                                                                     data-selected-text-format="count">
                                                                     <optgroup label="Condiments">
                                                                         <option>Mustard</option>
@@ -286,18 +312,20 @@
                                                             </div>
                                                             <div class="col-6">
                                                                 <div class=" form-control-wrap">
-                                                            <div class="input-group">
-                                                                <input type="text" name="searchbarcode" id="searchbarcode"
-                                                                    class="searchbarcode form-control form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label"
-                                                                   
-                                                                disabled="disabled" >
-                                                                <div class="input-group-append">
-                                                                    <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
-                                                                        aria-expanded="false">Cari</button>
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="searchbarcode"
+                                                                            id="searchbarcode"
+                                                                            class="searchbarcode form-control form-control-outlined outlined"
+                                                                            placeholder="Klik disini, untuk melakukan scan label"
+                                                                            disabled="disabled">
+                                                                        <div class="input-group-append">
+                                                                            <button
+                                                                                class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
+                                                                                type="button" aria-haspopup="true"
+                                                                                aria-expanded="false">Cari</button>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
-                                                            </div>
-                                                        </div>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
@@ -437,9 +465,9 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="form-select form-control form-control-xl" data-size="5"
-                                                                    data-style="btn-outline-warning" multiple
-                                                                    data-actions-box="true"
+                                                                <select class="form-select form-control form-control-xl"
+                                                                    data-size="5" data-style="btn-outline-warning"
+                                                                    multiple data-actions-box="true"
                                                                     data-selected-text-format="count">
                                                                     <optgroup label="Condiments">
                                                                         <option>Mustard</option>
@@ -455,20 +483,22 @@
                                                             </div>
                                                             <div class="col-6">
                                                                 <div class=" form-control-wrap">
-                                                            <div class="input-group">
-                                                                <input type="text" name="searchbarcode" id="searchbarcode"
-                                                                    class="searchbarcode form-control  form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label"
-                                                                    
-                                                                disabled="disabled" >
-                                                                <div class="input-group-append">
-                                                                    <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
-                                                                        aria-expanded="false">Cari</button>
+                                                                    <div class="input-group">
+                                                                        <input type="text" name="searchbarcode"
+                                                                            id="searchbarcode"
+                                                                            class="searchbarcode form-control  form-control-outlined outlined"
+                                                                            placeholder="Klik disini, untuk melakukan scan label"
+                                                                            disabled="disabled">
+                                                                        <div class="input-group-append">
+                                                                            <button
+                                                                                class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
+                                                                                type="button" aria-haspopup="true"
+                                                                                aria-expanded="false">Cari</button>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
-                                                        </div>
-                                                            </div>
-                                                            
+
                                                         </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
@@ -599,22 +629,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-susut">
-                                                        <div class="row">
-                                                            <div class="text-right">
-                                                                <button type="button"
-                                                                    class="cutting-all btn btn-primary mb-4">
-                                                                    <em class="icon ni ni-unfold-less"></em>
-                                                                    <span>Proses Cutting</span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="text-right">
-                                                                <button type="button"
-                                                                    class="cutting-all btn btn-primary mb-4">
-                                                                    <em class="icon ni ni-unfold-less"></em>
-                                                                    <span>Reproses</span>
-                                                                </button>
-                                                            </div>
-                                                        </div>
+
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-susut">
                                                                 <thead>
@@ -933,8 +948,8 @@
             //     serverSide: true,
             //     ajax: '{{ route('all-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
             // headers: {
-              //      'CSRFToken': token
-                //},
+            //      'CSRFToken': token
+            //},
             //columns: [{
             //             data: 'no_bagian',
             //             name: 'sortings.no_bagian',
