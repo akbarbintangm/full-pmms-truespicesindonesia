@@ -267,7 +267,7 @@
                                                             Gunakan dropdown untuk mencari by product
                                                         </p>
                                                         <div class="row mb-2 mt-2">
-                                                            <div class="col-10">
+                                                            <div class="col-6">
                                                                 <select class="form-select form-control" data-size="5"
                                                                     data-style="btn-outline-warning" multiple
                                                                     data-actions-box="true"
@@ -284,11 +284,8 @@
                                                                     </optgroup>
                                                                 </select>
                                                             </div>
-                                                            <div class="col-2">
-                                                                <button
-                                                                    class=" ml-3 button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
-                                                                    type="button" aria-haspopup="true"
-                                                                    aria-expanded="false">Tambah</button>
+                                                            <div class="col-6">
+                                                                <input type="text" class="form-control" placeholder="Klik Disini, untuk Scan Barcode">
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
@@ -427,7 +424,7 @@
                                                             Gunakan dropdown untuk mencari by product
                                                         </p>
                                                         <div class="row mb-2 mt-2">
-                                                            <div class="col-10">
+                                                            <div class="col-6">
                                                                 <select class="form-select form-control" data-size="5"
                                                                     data-style="btn-outline-warning" multiple
                                                                     data-actions-box="true"
@@ -444,12 +441,10 @@
                                                                     </optgroup>
                                                                 </select>
                                                             </div>
-                                                            <div class="col-2">
-                                                                <button
-                                                                    class=" ml-3 button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
-                                                                    type="button" aria-haspopup="true"
-                                                                    aria-expanded="false">Tambah</button>
+                                                            <div class="col-6">
+                                                                <input type="text" class="form-control" placeholder="Klik Disini, untuk Scan Barcode">
                                                             </div>
+                                                            
                                                         </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
@@ -581,11 +576,18 @@
                                                     </div>
                                                     <div class="tab-pane" id="tab-susut">
                                                         <div class="row">
-                                                            <div class="col-lg text-right">
+                                                            <div class="text-right">
                                                                 <button type="button"
                                                                     class="cutting-all btn btn-primary mb-4">
                                                                     <em class="icon ni ni-unfold-less"></em>
                                                                     <span>Proses Cutting</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="text-right">
+                                                                <button type="button"
+                                                                    class="cutting-all btn btn-primary mb-4">
+                                                                    <em class="icon ni ni-unfold-less"></em>
+                                                                    <span>Reproses</span>
                                                                 </button>
                                                             </div>
                                                         </div>
