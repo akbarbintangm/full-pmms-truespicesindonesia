@@ -114,18 +114,36 @@
                 </ul>
             </div>
             <div class="nk-menu-content @yield('bahan-baku-menu-content')" data-content="navPages">
-                <h5 class="title">Bahan Baku</h5>
+                <h5 class="title">Master Data</h5>
                 <ul class="nk-menu @yield('bahan-baku-menu')">
                     <li class="nk-menu-item has-sub @yield('bahan-baku-data-menu-item')">
                         <a href="{{ route('bahan-baku') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
-                            <span class="nk-menu-text">Data Bahan Baku</span>
+                            <span class="nk-menu-text">Bahan Baku</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('berat-sak-data-menu-item')">
                         <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill-c"></em></span>
-                            <span class="nk-menu-text">Data Berat Sak</span>
+                            <span class="nk-menu-text">Berat Sak</span>
+                        </a>
+                    </li>
+                    <li class="nk-menu-item has-sub @yield('berat-sak-data-menu-item')">
+                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                            <span class="nk-menu-icon"><em class="icon ni ni-layer-fill"></em></span>
+                            <span class="nk-menu-text">Pallet</span>
+                        </a>
+                    </li>
+                    <li class="nk-menu-item has-sub @yield('berat-sak-data-menu-item')">
+                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                            <span class="nk-menu-icon"><em class="icon ni ni-clock"></em></span>
+                            <span class="nk-menu-text">Shift</span>
+                        </a>
+                    </li>
+                    <li class="nk-menu-item has-sub @yield('berat-sak-data-menu-item')">
+                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                            <span class="nk-menu-icon"><em class="icon ni ni-panel"></em></span>
+                            <span class="nk-menu-text">Line</span>
                         </a>
                     </li>
                 </ul>
