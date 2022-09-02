@@ -268,12 +268,22 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Cutting */
     Route::controller(CuttingController::class)->group(function () {
-        //Route::get('/cutting', 'index')->name('cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting', 'index')->name('cutting');
-        /* Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all', 'get_share_line')->name('all-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/count', 'get_count_share_line')->name('count-cutting'); */
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{tid}/add', 'store')->name('tambah-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{tid}/destroy', 'destroy')->name('hapus-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/product/', 'get_product_raw_material')->name('product-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all-finish', 'get_all_finish_cutting')->name('all-finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all-reject', 'get_all_reject_cutting')->name('all-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all-shrink', 'get_all_shrink_cutting')->name('all-shrink-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/count', 'get_count_cutting')->name('count-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/finish', 'get_finish_cutting')->name('finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/reject', 'get_reject_cutting')->name('reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/shrink', 'get_shrink_cutting')->name('shrink-cutting');
+
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
     });
     /* Reprocess */
     Route::controller(ReprocessController::class)->group(function () {

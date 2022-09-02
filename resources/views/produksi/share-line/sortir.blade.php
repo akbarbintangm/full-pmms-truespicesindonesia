@@ -264,7 +264,8 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="product-select product-finish-select form-control" multiple data-actions-box="true" data-selected-text-format="count">
+                                                                <select name="product_finish_select[]" class="product-select product-finish-select form-control" multiple data-actions-box="true"
+                                                                    data-selected-text-format="count">
                                                                 </select>
                                                             </div>
                                                             <div class="col-6">
@@ -307,7 +308,8 @@
                                                         </p>
                                                         <div class="row mb-2 mt-2">
                                                             <div class="col-6">
-                                                                <select class="product-select product-reject-select form-control" multiple data-actions-box="true" data-selected-text-format="count">
+                                                                <select name="product_reject_select[]" class="product-select product-reject-select form-control" multiple data-actions-box="true"
+                                                                    data-selected-text-format="count">
                                                                 </select>
                                                             </div>
                                                             <div class="col-6">
@@ -325,7 +327,7 @@
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-finish">
+                                                            <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No. Sak</th>
@@ -380,7 +382,7 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script src="//cdn.rawgit.com/ashl1/datatables-rowsgroup/v1.0.0/dataTables.rowsGroup.js"></script>
+    <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         function reloadCountSorting(data) {
@@ -698,7 +700,8 @@
                         orderable: true,
                         searchable: true
                     },
-                ]
+                ],
+                rowsGroup: [0, 1, 2, 3, 4, 5, 6]
             });
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
@@ -737,7 +740,7 @@
                 var product_list = $('.product-finish-select').val();
                 var url_search_barcode =
                     '{{ route('search-finish-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
-                if (barcode != '' || barcode_length != 0 || product_list != '' || product_list != null) {
+                if (barcode != '' || barcode_length != 0) {
                     $.ajax({
                         url: url_search_barcode,
                         type: 'GET',
@@ -760,6 +763,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.finish-searchbarcode').select().val('').focus();
+                                $('.product-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
@@ -780,6 +784,7 @@
                                 reloadSumShrinkSorting();
                                 $('.save-all-row').removeAttr('disabled', 'disabled');
                                 $('.finish-searchbarcode').select().val('').focus();
+                                $('.product-finish-select').val('');
                                 reloadDotsNotifications();
                                 Swal.fire({
                                     position: 'top-end',
@@ -800,6 +805,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.finish-searchbarcode').select().val('').focus();
+                                $('.product-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'warning',
@@ -861,8 +867,8 @@
                 e.preventDefault;
                 var barcode = $('.reject-searchbarcode').val();
                 var barcode_length = $('.reject-searchbarcode').val().length;
-                var product_list = $('.reject-finish-select').val();
-                if (barcode != '' || barcode_length != 0 || product_list != '' || product_list != null) {
+                var product_list = $('.product-reject-select').val();
+                if (barcode != '' || barcode_length != 0) {
                     var url_search_barcode =
                         '{{ route('search-reject-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}';
                     $.ajax({
@@ -887,6 +893,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.reject-searchbarcode').select().val('').focus();
+                                $('.reject-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
@@ -907,6 +914,7 @@
                                 reloadSumShrinkSorting();
                                 $('.save-all-row').removeAttr('disabled', 'disabled');
                                 $('.reject-searchbarcode').select().val('').focus();
+                                $('.reject-finish-select').val('');
                                 reloadDotsNotifications();
                                 Swal.fire({
                                     position: 'top-end',
@@ -927,6 +935,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.reject-searchbarcode').select().val('').focus();
+                                $('.reject-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'warning',
@@ -982,10 +991,16 @@
                 }
             });
             $(document).on('input', '.input-control', function() {
-                var idx = $(this).data('idx');
+                /* var idx = $(this).data('idx');
                 var idxmax = 0;
                 $(".table tr td input[data-idx]").each(function() {
                     var value = $(this).attr("data-idx");
+                    idxmax = idxmax < value ? value : idxmax;
+                }); */
+                var idx = $(this).data('id');
+                var idxmax = 0;
+                $(".table tr td input[data-id]").each(function() {
+                    var value = $(this).attr("data-id");
                     idxmax = idxmax < value ? value : idxmax;
                 });
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-sorting-' + idx).val()) || 0;
@@ -1059,8 +1074,10 @@
             });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('tr').find('#loop-delete').val();
-                var zid = $(this).closest('tr').find('#zid').val();
+                /* var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val(); */
+                var sid = $(this).data('idx');
+                var zid = $(this).data('id');
                 var berat_bruto_sorting = $(this).closest('tr').find('.berat-bruto-sorting').val();
                 var berat_keranjang_sorting = $(this).closest('tr').find('.berat-keranjang-sorting').val();
                 var berat_netto_sorting = $(this).closest('tr').find('.berat-netto-sorting').val();
@@ -1141,8 +1158,10 @@
             });
             $(document).on('click', '.reset-selected-row', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('tr').find('#loop-delete').val();
-                var zid = $(this).closest('tr').find('#zid').val();
+                /* var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val(); */
+                var sid = $(this).data('idx');
+                var zid = $(this).data('id');
                 var url_delete =
                     '{{ route('hapus-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
                 url_delete = url_delete.replace(':sid', sid);

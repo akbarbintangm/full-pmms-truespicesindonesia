@@ -244,6 +244,21 @@ class SortingController extends Controller
             return Datatables::of($dataFinishSorting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
+                    $data = '';
+                    $data .= $row->no_bagian;
+                    return $data;
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $data = '';
+                    $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $data = '';
+                    $data .= $row->produk_bahan_baku;
+                    return $data;
+                })
+                /* ->addColumn('no_bagian', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     return view('components.production.sorting.finish.no-bagian', $dataFinishSorting);
@@ -257,36 +272,42 @@ class SortingController extends Controller
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
                     return view('components.production.sorting.finish.produk', $dataFinishSorting);
-                })
+                }) */
                 ->addColumn('berat_bruto_sorting', function ($row) {
+                    $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
                     return view('components.production.sorting.finish.berat-bruto-sortir', $dataFinishSorting);
                 })
                 ->addColumn('berat_keranjang_sorting', function ($row) {
+                    $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
                     return view('components.production.sorting.finish.berat-keranjang-sortir', $dataFinishSorting);
                 })
                 ->addColumn('berat_netto_sorting', function ($row) {
+                    $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
                     return view('components.production.sorting.finish.berat-netto-sortir', $dataFinishSorting);
                 })
                 ->addColumn('status', function ($row) {
+                    $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['status'] = $row->status;
                     return view('components.production.sorting.finish.status', $dataFinishSorting);
                 })
                 ->addColumn('save', function ($row) {
+                    $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['status'] = $row->status;
                     $dataFinishSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
                     return view('components.production.sorting.finish.button-save', $dataFinishSorting);
                 })
                 ->addColumn('reset', function ($row) {
-                    $dataFinishSorting['status'] = $row->status;
+                    $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
+                    $dataFinishSorting['status'] = $row->status;
                     return view('components.production.sorting.finish.button-reset', $dataFinishSorting);
                 })
                 ->rawColumns([
@@ -342,6 +363,21 @@ class SortingController extends Controller
             return Datatables::of($dataRejectSorting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
+                    $data = '';
+                    $data .= $row->no_bagian;
+                    return $data;
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $data = '';
+                    $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $data = '';
+                    $data .= $row->produk_bahan_baku;
+                    return $data;
+                })
+                /* ->addColumn('no_bagian', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     return view('components.production.sorting.reject.no-bagian', $dataRejectSorting);
@@ -352,39 +388,45 @@ class SortingController extends Controller
                     return view('components.production.sorting.reject.label-detail', $dataRejectSorting);
                 })
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $dataFinishSorting['no_bagian'] = $row->no_bagian;
-                    $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
-                    return view('components.production.sorting.finish.produk', $dataFinishSorting);
-                })
+                    $dataRejectSorting['no_bagian'] = $row->no_bagian;
+                    $dataRejectSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    return view('components.production.sorting.reject.produk', $dataRejectSorting);
+                }) */
                 ->addColumn('berat_bruto_sorting', function ($row) {
+                    $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $dataRejectSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
                     return view('components.production.sorting.reject.berat-bruto-sortir', $dataRejectSorting);
                 })
                 ->addColumn('berat_keranjang_sorting', function ($row) {
+                    $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $dataRejectSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
                     return view('components.production.sorting.reject.berat-keranjang-sortir', $dataRejectSorting);
                 })
                 ->addColumn('berat_netto_sorting', function ($row) {
+                    $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $dataRejectSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
                     return view('components.production.sorting.reject.berat-netto-sortir', $dataRejectSorting);
                 })
                 ->addColumn('status', function ($row) {
+                    $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $dataRejectSorting['status'] = $row->status;
                     return view('components.production.sorting.reject.status', $dataRejectSorting);
                 })
                 ->addColumn('save', function ($row) {
+                    $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $dataRejectSorting['status'] = $row->status;
                     $dataRejectSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
                     return view('components.production.sorting.reject.button-save', $dataRejectSorting);
                 })
                 ->addColumn('reset', function ($row) {
-                    $dataRejectSorting['status'] = $row->status;
+                    $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
+                    $dataRejectSorting['status'] = $row->status;
                     return view('components.production.sorting.reject.button-reset', $dataRejectSorting);
                 })
                 ->rawColumns([
@@ -436,7 +478,7 @@ class SortingController extends Controller
                 ->where('label_details.id_label', $idl)
                 ->where('productions.id', $idp)
                 ->where('share_lines.id', $id)
-                ->groupBy('sortings.no_bagian');
+                /* ->groupBy('label_details.label_detail') */;
             return Datatables::of($dataShrinkSorting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
@@ -528,6 +570,8 @@ class SortingController extends Controller
     public function search_finish_sorting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
+            $products = $request['finish_product_lists'];
+            $productLists = implode(',',$products);
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $get_no_bagian = DB::table('label_details')
                 ->where('label_details.label_detail_barcode', $request['finish_searchbarcode'])
@@ -549,7 +593,8 @@ class SortingController extends Controller
                 ->where('sortings.no_bagian', $get_no_bagian)
                 ->where('sortings.status_sorting', 1)
                 ->where('sortings.status', 0)
-                ->pluck('sortings.no_bagian')
+                ->whereIn('sortings.produk_bahan_baku', $products)
+                ->pluck('sortings.produk_bahan_baku')
                 ->first();
             $check_data = DB::table('label_details')
                 ->join('users as users1', 'users1.id', 'label_details.created_by')
@@ -562,96 +607,99 @@ class SortingController extends Controller
                 ->toArray();
             if($check_data) {
                 if(!$get_id_sorting) {
-                    $addSorting = DB::table('sortings')
-                        ->insert([
-                            'id_share_line' => $id,
-                            'id_production' => $idp,
-                            'id_label' => $idl,
-                            'no_bagian' => $get_no_bagian,
-                            'berat_bruto_sorting' => 0,
-                            'berat_keranjang_sorting' => 0,
-                            'berat_netto_sorting' => 0,
-                            'susut_sorting' => 0,
-                            'status_sorting' => 1,
-                            'status' => 0,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ]);
-                    if($addSorting) {
-                        DB::table('crackings')
-                            ->where('crackings.id_production', $idp)
-                            ->where('crackings.id_label', $idl)
-                            ->where('crackings.no_bagian', $get_no_bagian)
-                            ->update(array(
-                                'status' => 1,
+                    foreach ($products as $product) {
+                        $addSorting = DB::table('sortings')
+                            ->insert([
+                                'id_share_line' => $id,
+                                'id_production' => $idp,
+                                'id_label' => $idl,
+                                'no_bagian' => $get_no_bagian,
+                                'produk_bahan_baku' => $product,
+                                'berat_bruto_sorting' => 0,
+                                'berat_keranjang_sorting' => 0,
+                                'berat_netto_sorting' => 0,
+                                'susut_sorting' => 0,
+                                'status_sorting' => 1,
+                                'status' => 0,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
+                            ]);
+                        if($addSorting) {
+                            DB::table('crackings')
+                                ->where('crackings.id_production', $idp)
+                                ->where('crackings.id_label', $idl)
+                                ->where('crackings.no_bagian', $get_no_bagian)
+                                ->update(array(
+                                    'status' => 1,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ));
+                            $getFinishSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->where('sortings.status_sorting',1)
+                                ->pluck('sortings.berat_bruto_sorting')
+                                ->first();
+                            $getRejectSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->where('sortings.status_sorting',0)
+                                ->pluck('sortings.berat_bruto_sorting')
+                                ->first();
+                            $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                            $calcShrinkSorting = DB::table('sortings')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->update(array(
+                                    'susut_sorting' => $shrinkSorting,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
                             ));
-                        $getFinishSorting = DB::table('sortings')
-                            ->select('sortings.*')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian',$get_no_bagian)
-                            ->where('sortings.status_sorting',1)
-                            ->pluck('sortings.berat_bruto_sorting')
-                            ->first();
-                        $getRejectSorting = DB::table('sortings')
-                            ->select('sortings.*')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian',$get_no_bagian)
-                            ->where('sortings.status_sorting',0)
-                            ->pluck('sortings.berat_bruto_sorting')
-                            ->first();
-                        $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
-                        $calcShrinkSorting = DB::table('sortings')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian',$get_no_bagian)
-                            ->update(array(
-                                'susut_sorting' => $shrinkSorting,
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                        ));
-                        if($calcShrinkSorting) {
-                            DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Add Sorting Finish',
-                                    'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian,
-                                    'alert_history' => 'success',
-                                    'action_history' => 'plus',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ]);
-                            DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Update Cracking',
-                                    'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah Sortir Finish Berhasil: ' . $request['finish_searchbarcode']]);
+                            if($calcShrinkSorting) {
+                                DB::table('histories')
+                                    ->insert([
+                                        'name_history' => 'Add Sorting Finish',
+                                        'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'alert_history' => 'success',
+                                        'action_history' => 'plus',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now()
+                                    ]);
+                                DB::table('histories')
+                                    ->insert([
+                                        'name_history' => 'Update Cracking',
+                                        'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'alert_history' => 'warning',
+                                        'action_history' => 'edit',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now()
+                                    ]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah Sortir Finish Berhasil: ' . $request['finish_searchbarcode']]);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $request['finish_searchbarcode']]);
+                            }
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $request['finish_searchbarcode']]);
                         }
-                    } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $request['finish_searchbarcode']]);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Sortir Sudah Ada : ' . $request['finish_searchbarcode']]);
+                    return json_encode(['code' => 2, 'message' => 'Sortir Produk Sudah Ada : ' . $productLists .' - '. $request['finish_searchbarcode']]);
                 }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih! ' . $request['finish_searchbarcode']]);
@@ -664,6 +712,8 @@ class SortingController extends Controller
     public function search_reject_sorting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
+            $products = $request['reject_product_lists'];
+            $productLists = implode(',',$products);
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $get_no_bagian = DB::table('label_details')
                 ->where('label_details.label_detail_barcode', $request['reject_searchbarcode'])
@@ -685,7 +735,8 @@ class SortingController extends Controller
                 ->where('sortings.no_bagian', $get_no_bagian)
                 ->where('sortings.status_sorting', 0)
                 ->where('sortings.status', 0)
-                ->pluck('sortings.no_bagian')
+                ->whereIn('sortings.produk_bahan_baku', $products)
+                ->pluck('sortings.produk_bahan_baku')
                 ->first();
             $check_data = DB::table('label_details')
                 ->join('users as users1', 'users1.id', 'label_details.created_by')
@@ -698,96 +749,99 @@ class SortingController extends Controller
                 ->toArray();
             if($check_data) {
                 if(!$get_id_sorting) {
-                    $addSorting = DB::table('sortings')
-                        ->insert([
-                            'id_share_line' => $id,
-                            'id_production' => $idp,
-                            'id_label' => $idl,
-                            'no_bagian' => $get_no_bagian,
-                            'berat_bruto_sorting' => 0,
-                            'berat_keranjang_sorting' => 0,
-                            'berat_netto_sorting' => 0,
-                            'susut_sorting' => 0,
-                            'status_sorting' => 0,
-                            'status' => 0,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ]);
-                    if($addSorting) {
-                        DB::table('crackings')
-                            ->where('crackings.id_production', $idp)
-                            ->where('crackings.id_label', $idl)
-                            ->where('crackings.no_bagian', $get_no_bagian)
-                            ->update(array(
-                                'status' => 1,
+                    foreach ($products as $product) {
+                        $addSorting = DB::table('sortings')
+                            ->insert([
+                                'id_share_line' => $id,
+                                'id_production' => $idp,
+                                'id_label' => $idl,
+                                'no_bagian' => $get_no_bagian,
+                                'produk_bahan_baku' => $product,
+                                'berat_bruto_sorting' => 0,
+                                'berat_keranjang_sorting' => 0,
+                                'berat_netto_sorting' => 0,
+                                'susut_sorting' => 0,
+                                'status_sorting' => 0,
+                                'status' => 0,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
+                            ]);
+                        if($addSorting) {
+                            DB::table('crackings')
+                                ->where('crackings.id_production', $idp)
+                                ->where('crackings.id_label', $idl)
+                                ->where('crackings.no_bagian', $get_no_bagian)
+                                ->update(array(
+                                    'status' => 1,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ));
+                            $getFinishSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->where('sortings.status_sorting',1)
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->first();
+                            $getRejectSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->where('sortings.status_sorting',0)
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->first();
+                            $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                            $calcShrinkSorting = DB::table('sortings')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->update(array(
+                                    'susut_sorting' => $shrinkSorting,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
                             ));
-                        $getFinishSorting = DB::table('sortings')
-                            ->select('sortings.*')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian',$get_no_bagian)
-                            ->where('sortings.status_sorting',1)
-                            ->pluck('sortings.berat_netto_sorting')
-                            ->first();
-                        $getRejectSorting = DB::table('sortings')
-                            ->select('sortings.*')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian',$get_no_bagian)
-                            ->where('sortings.status_sorting',0)
-                            ->pluck('sortings.berat_netto_sorting')
-                            ->first();
-                        $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
-                        $calcShrinkSorting = DB::table('sortings')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian',$get_no_bagian)
-                            ->update(array(
-                                'susut_sorting' => $shrinkSorting,
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                        ));
-                        if($calcShrinkSorting) {
-                            DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Add Sorting Finish',
-                                    'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian,
-                                    'alert_history' => 'success',
-                                    'action_history' => 'plus',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ]);
-                            DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Update Cracking',
-                                    'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
-                                    'alert_history' => 'warning',
-                                    'action_history' => 'edit',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: ' . $request['reject_searchbarcode']]);
+                            if($calcShrinkSorting) {
+                                DB::table('histories')
+                                    ->insert([
+                                        'name_history' => 'Add Sorting Finish',
+                                        'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'alert_history' => 'success',
+                                        'action_history' => 'plus',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now()
+                                    ]);
+                                DB::table('histories')
+                                    ->insert([
+                                        'name_history' => 'Update Cracking',
+                                        'content_history' => 'Update Cracking - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'alert_history' => 'warning',
+                                        'action_history' => 'edit',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now()
+                                    ]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: ' . $request['reject_searchbarcode']]);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $request['reject_searchbarcode']]);
+                            }
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $request['reject_searchbarcode']]);
                         }
-                    } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $request['reject_searchbarcode']]);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Sortir Sudah Ada : ' . $request['reject_searchbarcode']]);
+                    return json_encode(['code' => 2, 'message' => 'Sortir Sudah Ada : ' . $productLists . ' - ' . $request['reject_searchbarcode']]);
                 }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih! ' . $request['reject_searchbarcode']]);
