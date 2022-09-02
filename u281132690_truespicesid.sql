@@ -79,7 +79,7 @@ CREATE TABLE `crackings` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -88,6 +88,7 @@ CREATE TABLE `crackings` (
 
 LOCK TABLES `crackings` WRITE;
 /*!40000 ALTER TABLE `crackings` DISABLE KEYS */;
+INSERT INTO `crackings` VALUES (1,1,2,1,0.00,0.00,17.00,1.00,16.00,15.00,0.00,1.00,'0','0',0,5,5,'2022-09-01 15:33:01','2022-09-01 15:33:38'),(3,1,2,3,0.00,0.00,23.00,1.00,21.00,20.00,0.00,2.00,'0','0',0,5,5,'2022-09-01 15:33:20','2022-09-01 15:34:16'),(4,1,2,4,0.00,0.00,28.00,1.00,27.00,26.00,0.00,1.00,'0','0',0,5,5,'2022-09-01 15:33:27','2022-09-01 15:34:21'),(5,1,2,2,0.00,0.00,28.00,1.00,27.00,26.00,0.00,1.00,'0','0',0,5,5,'2022-09-01 15:33:58','2022-09-01 15:34:10');
 /*!40000 ALTER TABLE `crackings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -176,7 +177,7 @@ CREATE TABLE `histories` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=40 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=81 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -185,7 +186,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(11,'Add Raw Materials','Tambah Bahan Baku: CLS - Cloves Stemps','success','plus',1,5,5,'2022-09-01 13:49:48','2022-09-01 13:49:48'),(12,'Edit Raw Material','Edit Bahan Baku: CLS - Cloves Stemps','success','edit',1,5,5,'2022-09-01 13:53:02','2022-09-01 13:53:02'),(13,'Add Raw Materials','Tambah Bahan Baku: KAY - Kayu','success','plus',1,5,5,'2022-09-01 13:53:40','2022-09-01 13:53:40'),(14,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 13:53:48','2022-09-01 13:53:48'),(15,'Edit Raw Material','Edit Bahan Baku: CLS - Kayu','success','edit',1,5,5,'2022-09-01 13:53:58','2022-09-01 13:53:58'),(16,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 13:54:10','2022-09-01 13:54:10'),(17,'Edit Raw Material','Edit Bahan Baku: CLS - Kayu','success','edit',1,5,5,'2022-09-01 13:55:21','2022-09-01 13:55:21'),(18,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 13:55:29','2022-09-01 13:55:29'),(19,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:06:11','2022-09-01 14:06:11'),(20,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:06:13','2022-09-01 14:06:13'),(21,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:06:27','2022-09-01 14:06:27'),(22,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:07:01','2022-09-01 14:07:01'),(23,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:07:34','2022-09-01 14:07:34'),(24,'Add Supplier','Tambah Supplier: KDK - Kadek','success','plus',1,5,5,'2022-09-01 14:12:15','2022-09-01 14:12:15'),(25,'Add Supplier','Tambah Supplier: HDR - Hendra','success','plus',1,5,5,'2022-09-01 14:12:25','2022-09-01 14:12:25'),(26,'Edit Supplier','Edit Supplier: KDK - Kadek','success','edit',1,5,5,'2022-09-01 14:12:47','2022-09-01 14:12:47'),(27,'Add Sack Weight','Tambah Berat Sak - 0.2 Kg','success','plus',1,5,5,'2022-09-01 14:13:00','2022-09-01 14:13:00'),(28,'Add Sack Weight','Tambah Berat Sak - 0.5 Kg','success','plus',1,5,5,'2022-09-01 14:13:06','2022-09-01 14:13:06'),(29,'Edit Sack Weight','Edit Berat Sak - 0.2 Kg','success','edit',1,5,5,'2022-09-01 14:13:20','2022-09-01 14:13:20'),(30,'Edit Sack Weight','Edit Berat Sak - 0.75 Kg','success','edit',1,5,5,'2022-09-01 14:16:03','2022-09-01 14:16:03'),(31,'Add Label','Tambah Label Berhasil - X.CLS.KDK.1','success','plus',1,5,5,'2022-09-01 14:16:23','2022-09-01 14:16:23'),(32,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/1','success','plus',1,5,5,'2022-09-01 14:16:30','2022-09-01 14:16:30'),(33,'Add Sack Weight','Tambah Berat Sak - 1 Kg','success','plus',1,5,5,'2022-09-01 14:26:36','2022-09-01 14:26:36'),(34,'Add User','Tambah User contoh@gmail.com','success','plus',1,5,5,'2022-09-01 14:43:51','2022-09-01 14:43:51'),(35,'Add User','Registrasi User oleh Admin','success','user-add',1,6,6,'2022-09-01 14:43:51','2022-09-01 14:43:51'),(36,'Add User','Tambah User contoh2@gmail.com','success','plus',1,5,5,'2022-09-01 14:44:19','2022-09-01 14:44:19'),(37,'Add User','Registrasi User oleh Admin','success','user-add',1,7,7,'2022-09-01 14:44:19','2022-09-01 14:44:19'),(38,'Add User','Tambah User kadek@gmail.com','success','plus',1,5,5,'2022-09-01 14:45:47','2022-09-01 14:45:47'),(39,'Add User','Registrasi User oleh Admin','success','user-add',1,8,8,'2022-09-01 14:45:47','2022-09-01 14:45:47');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-09-01 13:10:35','2022-09-01 13:10:35'),(11,'Add Raw Materials','Tambah Bahan Baku: CLS - Cloves Stemps','success','plus',1,5,5,'2022-09-01 13:49:48','2022-09-01 13:49:48'),(12,'Edit Raw Material','Edit Bahan Baku: CLS - Cloves Stemps','success','edit',1,5,5,'2022-09-01 13:53:02','2022-09-01 13:53:02'),(13,'Add Raw Materials','Tambah Bahan Baku: KAY - Kayu','success','plus',1,5,5,'2022-09-01 13:53:40','2022-09-01 13:53:40'),(14,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 13:53:48','2022-09-01 13:53:48'),(15,'Edit Raw Material','Edit Bahan Baku: CLS - Kayu','success','edit',1,5,5,'2022-09-01 13:53:58','2022-09-01 13:53:58'),(16,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 13:54:10','2022-09-01 13:54:10'),(17,'Edit Raw Material','Edit Bahan Baku: CLS - Kayu','success','edit',1,5,5,'2022-09-01 13:55:21','2022-09-01 13:55:21'),(18,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 13:55:29','2022-09-01 13:55:29'),(19,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:06:11','2022-09-01 14:06:11'),(20,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:06:13','2022-09-01 14:06:13'),(21,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:06:27','2022-09-01 14:06:27'),(22,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:07:01','2022-09-01 14:07:01'),(23,'Edit Raw Material','Edit Bahan Baku: KAY - Kayu','success','edit',1,5,5,'2022-09-01 14:07:34','2022-09-01 14:07:34'),(24,'Add Supplier','Tambah Supplier: KDK - Kadek','success','plus',1,5,5,'2022-09-01 14:12:15','2022-09-01 14:12:15'),(25,'Add Supplier','Tambah Supplier: HDR - Hendra','success','plus',1,5,5,'2022-09-01 14:12:25','2022-09-01 14:12:25'),(26,'Edit Supplier','Edit Supplier: KDK - Kadek','success','edit',1,5,5,'2022-09-01 14:12:47','2022-09-01 14:12:47'),(27,'Add Sack Weight','Tambah Berat Sak - 0.2 Kg','success','plus',1,5,5,'2022-09-01 14:13:00','2022-09-01 14:13:00'),(28,'Add Sack Weight','Tambah Berat Sak - 0.5 Kg','success','plus',1,5,5,'2022-09-01 14:13:06','2022-09-01 14:13:06'),(29,'Edit Sack Weight','Edit Berat Sak - 0.2 Kg','success','edit',1,5,5,'2022-09-01 14:13:20','2022-09-01 14:13:20'),(30,'Edit Sack Weight','Edit Berat Sak - 0.75 Kg','success','edit',1,5,5,'2022-09-01 14:16:03','2022-09-01 14:16:03'),(31,'Add Label','Tambah Label Berhasil - X.CLS.KDK.1','success','plus',1,5,5,'2022-09-01 14:16:23','2022-09-01 14:16:23'),(32,'Add Detail Label','Tambah Detail Label - X.CLS.KDK.1/1','success','plus',1,5,5,'2022-09-01 14:16:30','2022-09-01 14:16:30'),(33,'Add Sack Weight','Tambah Berat Sak - 1 Kg','success','plus',1,5,5,'2022-09-01 14:26:36','2022-09-01 14:26:36'),(34,'Add User','Tambah User contoh@gmail.com','success','plus',1,5,5,'2022-09-01 14:43:51','2022-09-01 14:43:51'),(35,'Add User','Registrasi User oleh Admin','success','user-add',1,6,6,'2022-09-01 14:43:51','2022-09-01 14:43:51'),(36,'Add User','Tambah User contoh2@gmail.com','success','plus',1,5,5,'2022-09-01 14:44:19','2022-09-01 14:44:19'),(37,'Add User','Registrasi User oleh Admin','success','user-add',1,7,7,'2022-09-01 14:44:19','2022-09-01 14:44:19'),(38,'Add User','Tambah User kadek@gmail.com','success','plus',1,5,5,'2022-09-01 14:45:47','2022-09-01 14:45:47'),(39,'Add User','Registrasi User oleh Admin','success','user-add',1,8,8,'2022-09-01 14:45:47','2022-09-01 14:45:47'),(40,'Add Supplier','Tambah Supplier: EFT - Elfath','success','plus',1,5,5,'2022-09-01 15:30:41','2022-09-01 15:30:41'),(41,'Add Label','Tambah Label Berhasil - X.KAY.EFT.1','success','plus',1,5,5,'2022-09-01 15:30:57','2022-09-01 15:30:57'),(42,'Add Detail Label','Tambah Detail Label - X.KAY.EFT.1/1','success','plus',1,5,5,'2022-09-01 15:31:06','2022-09-01 15:31:06'),(43,'Update Detail Label','Update Detail Label - X.KAY.EFT.1/1','warning','edit',1,5,5,'2022-09-01 15:31:14','2022-09-01 15:31:14'),(44,'Print Detail Label','Print Detail Label - X.KAY.EFT.1/1','info','printer-fill',1,5,5,'2022-09-01 15:31:16','2022-09-01 15:31:16'),(45,'Add Detail Label','Tambah Detail Label - X.KAY.EFT.1/2','success','plus',1,5,5,'2022-09-01 15:31:17','2022-09-01 15:31:17'),(46,'Update Detail Label','Update Detail Label - X.KAY.EFT.1/2','warning','edit',1,5,5,'2022-09-01 15:31:22','2022-09-01 15:31:22'),(47,'Print Detail Label','Print Detail Label - X.KAY.EFT.1/2','info','printer-fill',1,5,5,'2022-09-01 15:31:25','2022-09-01 15:31:25'),(48,'Add Detail Label','Tambah Detail Label - X.KAY.EFT.1/3','success','plus',1,5,5,'2022-09-01 15:31:26','2022-09-01 15:31:26'),(49,'Update Detail Label','Update Detail Label - X.KAY.EFT.1/3','warning','edit',1,5,5,'2022-09-01 15:31:30','2022-09-01 15:31:30'),(50,'Print Detail Label','Print Detail Label - X.KAY.EFT.1/3','info','printer-fill',1,5,5,'2022-09-01 15:31:32','2022-09-01 15:31:32'),(51,'Add Detail Label','Tambah Detail Label - X.KAY.EFT.1/4','success','plus',1,5,5,'2022-09-01 15:31:34','2022-09-01 15:31:34'),(52,'Update Detail Label','Update Detail Label - X.KAY.EFT.1/4','warning','edit',1,5,5,'2022-09-01 15:32:08','2022-09-01 15:32:08'),(53,'Print Detail Label','Print Detail Label - X.KAY.EFT.1/4','info','printer-fill',1,5,5,'2022-09-01 15:32:11','2022-09-01 15:32:11'),(54,'Add Transfer Production','Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-01','success','plus',1,5,5,'2022-09-01 15:32:32','2022-09-01 15:32:32'),(55,'Add Transfer Production','Tambah Transfer Produksi - X.KAY.EFT.1 - 1','success','plus',1,5,5,'2022-09-01 15:32:41','2022-09-01 15:32:41'),(56,'Update Label Detail','Update Label Detail - X.KAY.EFT.1 - 1','warning','edit',1,5,5,'2022-09-01 15:32:41','2022-09-01 15:32:41'),(57,'Add Transfer Production','Tambah Transfer Produksi - X.KAY.EFT.1 - 2','success','plus',1,5,5,'2022-09-01 15:32:43','2022-09-01 15:32:43'),(58,'Update Label Detail','Update Label Detail - X.KAY.EFT.1 - 2','warning','edit',1,5,5,'2022-09-01 15:32:43','2022-09-01 15:32:43'),(59,'Add Transfer Production','Tambah Transfer Produksi - X.KAY.EFT.1 - 3','success','plus',1,5,5,'2022-09-01 15:32:45','2022-09-01 15:32:45'),(60,'Update Label Detail','Update Label Detail - X.KAY.EFT.1 - 3','warning','edit',1,5,5,'2022-09-01 15:32:45','2022-09-01 15:32:45'),(61,'Add Transfer Production','Tambah Transfer Produksi - X.KAY.EFT.1 - 4','success','plus',1,5,5,'2022-09-01 15:32:50','2022-09-01 15:32:50'),(62,'Update Label Detail','Update Label Detail - X.KAY.EFT.1 - 4','warning','edit',1,5,5,'2022-09-01 15:32:50','2022-09-01 15:32:50'),(63,'Update Transfer Production','Update Transfer Produksi - X.KAY.EFT.1 - 1','warning','edit',1,5,5,'2022-09-01 15:33:01','2022-09-01 15:33:01'),(64,'Save Cracking','Simpan Cracking - X.KAY.EFT.1 - 1','success','plus',1,5,5,'2022-09-01 15:33:01','2022-09-01 15:33:01'),(65,'Update Transfer Production','Update Transfer Produksi - X.KAY.EFT.1 - 2','warning','edit',1,5,5,'2022-09-01 15:33:14','2022-09-01 15:33:14'),(66,'Save Cracking','Simpan Cracking - X.KAY.EFT.1 - 2','success','plus',1,5,5,'2022-09-01 15:33:14','2022-09-01 15:33:14'),(67,'Update Transfer Production','Update Transfer Produksi - X.KAY.EFT.1 - 3','warning','edit',1,5,5,'2022-09-01 15:33:20','2022-09-01 15:33:20'),(68,'Save Cracking','Simpan Cracking - X.KAY.EFT.1 - 3','success','plus',1,5,5,'2022-09-01 15:33:20','2022-09-01 15:33:20'),(69,'Update Transfer Production','Update Transfer Produksi - X.KAY.EFT.1 - 4','warning','edit',1,5,5,'2022-09-01 15:33:27','2022-09-01 15:33:27'),(70,'Save Cracking','Simpan Cracking - X.KAY.EFT.1 - 4','success','plus',1,5,5,'2022-09-01 15:33:27','2022-09-01 15:33:27'),(71,'Save Cracking','Simpan Cracking Berhasil - X.KAY.EFT.1 - 1','warning','edit',1,5,5,'2022-09-01 15:33:38','2022-09-01 15:33:38'),(72,'Save Cracking','Simpan Cracking Berhasil - X.KAY.EFT.1 - 2','warning','edit',1,5,5,'2022-09-01 15:33:44','2022-09-01 15:33:44'),(73,'Delete Cracking','Delete Cracking - X.KAY.EFT.1 - 2','danger','trash',1,5,5,'2022-09-01 15:33:48','2022-09-01 15:33:48'),(74,'Update Production Detail Cracking','Update Detail Produksi - X.KAY.EFT.1 - 2','warning','edit',1,5,5,'2022-09-01 15:33:48','2022-09-01 15:33:48'),(75,'Update Transfer Production','Update Transfer Produksi - X.KAY.EFT.1 - 2','warning','edit',1,5,5,'2022-09-01 15:33:58','2022-09-01 15:33:58'),(76,'Save Cracking','Simpan Cracking - X.KAY.EFT.1 - 2','success','plus',1,5,5,'2022-09-01 15:33:58','2022-09-01 15:33:58'),(77,'Save Cracking','Simpan Cracking Berhasil - X.KAY.EFT.1 - 2','warning','edit',1,5,5,'2022-09-01 15:34:10','2022-09-01 15:34:10'),(78,'Save Cracking','Simpan Cracking Berhasil - X.KAY.EFT.1 - 3','warning','edit',1,5,5,'2022-09-01 15:34:16','2022-09-01 15:34:16'),(79,'Save Cracking','Simpan Cracking Berhasil - X.KAY.EFT.1 - 4','warning','edit',1,5,5,'2022-09-01 15:34:21','2022-09-01 15:34:21'),(80,'Add Share Line','Tambah Share Line - X.KAY.EFT.1','success','plus',1,5,5,'2022-09-01 15:34:44','2022-09-01 15:34:44');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -211,7 +212,7 @@ CREATE TABLE `label_details` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -220,7 +221,7 @@ CREATE TABLE `label_details` (
 
 LOCK TABLES `label_details` WRITE;
 /*!40000 ALTER TABLE `label_details` DISABLE KEYS */;
-INSERT INTO `label_details` VALUES (1,1,1,0.00,0.75,0.00,'X.CLS.KDK.1/1','XCLSKDK11',0,5,5,'2022-09-01 14:16:30','2022-09-01 14:16:30');
+INSERT INTO `label_details` VALUES (1,1,1,0.00,0.75,0.00,'X.CLS.KDK.1/1','XCLSKDK11',0,5,5,'2022-09-01 14:16:30','2022-09-01 14:16:30'),(2,2,1,20.00,1.00,19.00,'X.KAY.EFT.1/1','XKAYEFT11',1,5,5,'2022-09-01 15:31:06','2022-09-01 15:32:41'),(3,2,2,30.00,1.00,29.00,'X.KAY.EFT.1/2','XKAYEFT12',1,5,5,'2022-09-01 15:31:17','2022-09-01 15:32:43'),(4,2,3,25.00,1.00,24.00,'X.KAY.EFT.1/3','XKAYEFT13',1,5,5,'2022-09-01 15:31:26','2022-09-01 15:32:45'),(5,2,4,30.00,1.00,29.00,'X.KAY.EFT.1/4','XKAYEFT14',1,5,5,'2022-09-01 15:31:34','2022-09-01 15:32:50');
 /*!40000 ALTER TABLE `label_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -245,7 +246,7 @@ CREATE TABLE `labels` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -254,7 +255,7 @@ CREATE TABLE `labels` (
 
 LOCK TABLES `labels` WRITE;
 /*!40000 ALTER TABLE `labels` DISABLE KEYS */;
-INSERT INTO `labels` VALUES (1,'X.CLS.KDK.1','XCLSKDK1',100,'1',1,1,1,5,5,'2022-09-01 14:16:23','2022-09-01 14:16:23');
+INSERT INTO `labels` VALUES (1,'X.CLS.KDK.1','XCLSKDK1',100,'1',1,1,1,5,5,'2022-09-01 14:16:23','2022-09-01 14:16:23'),(2,'X.KAY.EFT.1','XKAYEFT1',50,'1',2,3,1,5,5,'2022-09-01 15:30:57','2022-09-01 15:30:57');
 /*!40000 ALTER TABLE `labels` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -499,7 +500,7 @@ CREATE TABLE `production_details` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -508,6 +509,7 @@ CREATE TABLE `production_details` (
 
 LOCK TABLES `production_details` WRITE;
 /*!40000 ALTER TABLE `production_details` DISABLE KEYS */;
+INSERT INTO `production_details` VALUES (1,1,2,1,17.00,1.00,19.00,16.00,3.00,1,5,5,'2022-09-01 15:32:41','2022-09-01 15:33:01'),(2,1,2,2,28.00,1.00,29.00,27.00,2.00,1,5,5,'2022-09-01 15:32:43','2022-09-01 15:33:58'),(3,1,2,3,23.00,1.00,24.00,22.00,2.00,1,5,5,'2022-09-01 15:32:45','2022-09-01 15:33:20'),(4,1,2,4,28.00,1.00,29.00,27.00,2.00,1,5,5,'2022-09-01 15:32:50','2022-09-01 15:33:27');
 /*!40000 ALTER TABLE `production_details` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -530,7 +532,7 @@ CREATE TABLE `productions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -539,6 +541,7 @@ CREATE TABLE `productions` (
 
 LOCK TABLES `productions` WRITE;
 /*!40000 ALTER TABLE `productions` DISABLE KEYS */;
+INSERT INTO `productions` VALUES (1,'2022-09-01',2,1,4,1,5,5,'2022-09-01 15:32:32','2022-09-01 15:32:32');
 /*!40000 ALTER TABLE `productions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -716,7 +719,7 @@ CREATE TABLE `share_lines` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -725,6 +728,7 @@ CREATE TABLE `share_lines` (
 
 LOCK TABLES `share_lines` WRITE;
 /*!40000 ALTER TABLE `share_lines` DISABLE KEYS */;
+INSERT INTO `share_lines` VALUES (1,1,2,'A',1,'3,5',3,1,1,5,5,'2022-09-01 15:34:44','2022-09-01 15:34:44');
 /*!40000 ALTER TABLE `share_lines` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -783,7 +787,7 @@ CREATE TABLE `suppliers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -792,7 +796,7 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
-INSERT INTO `suppliers` VALUES (1,'Kadek','KDK',1,1,5,5,'2022-09-01 14:12:15','2022-09-01 14:12:47'),(2,'Hendra','HDR',2,1,5,5,'2022-09-01 14:12:25','2022-09-01 14:12:25');
+INSERT INTO `suppliers` VALUES (1,'Kadek','KDK',1,1,5,5,'2022-09-01 14:12:15','2022-09-01 14:12:47'),(2,'Hendra','HDR',2,1,5,5,'2022-09-01 14:12:25','2022-09-01 14:12:25'),(3,'Elfath','EFT',3,1,5,5,'2022-09-01 15:30:41','2022-09-01 15:30:41');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -965,4 +969,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-09-01 21:49:26
+-- Dump completed on 2022-09-02  0:19:08

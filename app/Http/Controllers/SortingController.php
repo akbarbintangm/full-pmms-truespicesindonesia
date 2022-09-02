@@ -111,6 +111,41 @@ class SortingController extends Controller
         }
     }
 
+    public function get_product_raw_material(Request $request, $id, $idp, $idl) {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $fetch_db = DB::table('labels')
+                            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                            ->select('labels.id', 'raw_materials.*')
+                            ->where('labels.id', $idl)
+                            ->where('raw_materials.status',1)
+                            ->first();
+                $tags = explode(',',$fetch_db->produk_bahan_baku);
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+                }
+                return response()->json($formatted_tags);
+            }
+            $fetch_db = DB::table('labels')
+                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                        ->select('labels.id', 'raw_materials.*')
+                        ->where('labels.id', $idl)
+                        ->where('raw_materials.status',1)
+                        ->where('raw_materials.produk_bahan_baku', 'LIKE', "%$term%")
+                        ->first();
+            $tags = explode(',',$fetch_db->produk_bahan_baku);
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_finish_sorting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -189,6 +224,7 @@ class SortingController extends Controller
                     'sortings.id_label',
                     'sortings.no_bagian',
                     'label_details.label_detail',
+                    'sortings.produk_bahan_baku',
                     'sortings.berat_bruto_sorting',
                     'sortings.berat_keranjang_sorting',
                     'sortings.berat_netto_sorting',
@@ -216,6 +252,11 @@ class SortingController extends Controller
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['label_detail'] = $row->label_detail;
                     return view('components.production.sorting.finish.label-detail', $dataFinishSorting);
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $dataFinishSorting['no_bagian'] = $row->no_bagian;
+                    $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    return view('components.production.sorting.finish.produk', $dataFinishSorting);
                 })
                 ->addColumn('berat_bruto_sorting', function ($row) {
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
@@ -248,26 +289,16 @@ class SortingController extends Controller
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     return view('components.production.sorting.finish.button-reset', $dataFinishSorting);
                 })
-                /* ->addColumn('keterangan', function($row){
-                        $dataFinishSorting['created_by'] = $row->created_by;
-                        $dataFinishSorting['created_at'] = $row->created_at;
-                        return view('components.production.sorting.finish.date', $dataFinishSorting);
-                    }) */
-                /* ->addColumn('action', function($row){
-                        $dataFinishSorting['id'] = $row->id;
-                        return view('components.production.sorting.finish.button-action', $dataFinishSorting);
-                    }) */
                 ->rawColumns([
                     'no_bagian',
                     'label_detail',
+                    'produk_bahan_baku',
                     'berat_bruto_sorting',
                     'berat_keranjang_sorting',
                     'berat_netto_sorting',
                     'status',
                     'save',
                     'reset'
-                    /* ,'keterangan',
-                        'action' */
                 ])
                 ->escapeColumns([])
                 ->make();
@@ -291,6 +322,7 @@ class SortingController extends Controller
                     'sortings.id_label',
                     'sortings.no_bagian',
                     'label_details.label_detail',
+                    'sortings.produk_bahan_baku',
                     'sortings.berat_bruto_sorting',
                     'sortings.berat_keranjang_sorting',
                     'sortings.berat_netto_sorting',
@@ -318,6 +350,11 @@ class SortingController extends Controller
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $dataRejectSorting['label_detail'] = $row->label_detail;
                     return view('components.production.sorting.reject.label-detail', $dataRejectSorting);
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $dataFinishSorting['no_bagian'] = $row->no_bagian;
+                    $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    return view('components.production.sorting.finish.produk', $dataFinishSorting);
                 })
                 ->addColumn('berat_bruto_sorting', function ($row) {
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
@@ -350,26 +387,16 @@ class SortingController extends Controller
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     return view('components.production.sorting.reject.button-reset', $dataRejectSorting);
                 })
-                /* ->addColumn('keterangan', function($row){
-                        $dataRejectSorting['created_by'] = $row->created_by;
-                        $dataRejectSorting['created_at'] = $row->created_at;
-                        return view('components.production.sorting.reject.date', $dataRejectSorting);
-                    }) */
-                /* ->addColumn('action', function($row){
-                        $dataRejectSorting['id'] = $row->id;
-                        return view('components.production.sorting.reject.button-action', $dataRejectSorting);
-                    }) */
                 ->rawColumns([
                     'no_bagian',
                     'label_detail',
+                    'produk_bahan_baku',
                     'berat_bruto_sorting',
                     'berat_keranjang_sorting',
                     'berat_netto_sorting',
                     'status',
                     'save',
                     'reset'
-                    /* ,'keterangan',
-                        'action' */
                 ])
                 ->escapeColumns([])
                 ->make();
@@ -393,6 +420,7 @@ class SortingController extends Controller
                     'sortings.id_label',
                     'sortings.no_bagian',
                     'label_details.label_detail',
+                    'sortings.produk_bahan_baku',
                     'sortings.berat_bruto_sorting',
                     'sortings.berat_keranjang_sorting',
                     'sortings.berat_netto_sorting',
@@ -419,6 +447,11 @@ class SortingController extends Controller
                 ->addColumn('label_detail', function ($row) {
                     $data = '';
                     $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $data = '';
+                    $data .= $row->produk_bahan_baku;
                     return $data;
                 })
                 ->addColumn('finish_netto', function ($row) {
@@ -479,6 +512,7 @@ class SortingController extends Controller
                 ->rawColumns([
                     'no_bagian',
                     'label_detail',
+                    'produk_bahan_baku',
                     'finish_netto',
                     'reject_netto',
                     'cracking_netto',
