@@ -206,8 +206,7 @@
                         </a>
                         <ul class="nk-menu-sub">
                             <li class="nk-menu-item @yield('wip-data-menu-item')">
-                                <a href="{{ route('wip-produksi') }}" class="nk-menu-link"><span class="nk-menu-text">Data
-                                        WIP</span></a>
+                                <a href="{{ route('wip-produksi') }}" class="nk-menu-link"><span class="nk-menu-text">Work In Progress</span></a>
                             </li>
                         </ul>
                     </li>

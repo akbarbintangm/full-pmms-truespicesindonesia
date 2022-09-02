@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Bahan Baku
+    WIP
 @endsection
 
 @section('body')
@@ -37,29 +37,37 @@
                             <div class="nk-block-head nk-block-head-sm">
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
-                                        <h3 class="nk-block-title page-title">WIP Produksi</h3>
+                                        <h3 class="nk-block-title page-title">Work In Progress</h3>
                                         <div class="nk-block-des text-soft">
                                             {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat WIP
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat WIP
                                                                 Produksi</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-warning"><em class="icon ni ni-printer"></em><span>Export</span>
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="btn btn-secondary"><em
+                                                                class="icon ni ni-printer"></em><span>Export</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -83,7 +91,8 @@
                                                         <div class="data-group">
                                                             <div class="amount">100</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -98,46 +107,109 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-                                                            <th>Nama Produk</th>
-                                                            <th>Kode</th>
-                                                            <th>Tgl. Produksi</th>
-                                                            <th>Berat Bruto (Kg)</th>
-                                                            <th>Berat Sak (Kg)</th>
-                                                            <th>Berat Netto (Kg)</th>
+                                                        
+                                                            <th>Label (Y)</th>
+                                                            <th>Kode Pallet</th>
+                                                            <th>Total Karung</th>
+                                                            <th>Finish Goods (By Product)</th>
                                                             <th>Keterangan</th>
                                                             <th>Aksi</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>Nutmeg ABCD</td>
                                                             <td>Y.NMAB.VSS.001/160522/Ai.1/001</td>
-                                                            <td>{{ date('d M Y') }}</td>
-                                                            <td>25,2 Kg</td>
-                                                            <td>0,2 Kg</td>
-                                                            <td>25,0 Kg</td>
+                                                            <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
+
+                                                            <td>
+                                                                <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-caution mr-1"></em>Belum Ada data</span>
+                                                            </td>
+                                                            <td>
+                                                                <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-caution mr-1"></em>Belum Ada data</span>
+
+                                                            </td>
                                                             <td>
                                                                 Elfath <br>
-                                                                <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                <em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
                                                                     <div class="drodown">
-                                                                        <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
                                                                                 <li>
-                                                                                    <a href="" class="justify"><span><em class="icon ni ni-eye mr-2"></em>View
+                                                                                    <a href=""
+                                                                                        class="justify"><span><em
+                                                                                                class="icon ni ni-eye mr-2"></em>View
                                                                                             Detail</span></a>
                                                                                 </li>
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
-                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
                                                                                 </li>
                                                                                 <li>
                                                                                     <a href="#" class="justify">
-                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Y.NMAB.VSS.002/160522/Ai.1/001</td>
+                                                            <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
+                                                            <td>
+                                                                100 Karung
+                                                            </td>
+                                                            <td>
+                                                                <button class="btn btn-primary"><em class="icon ni ni-dot-box-fill mr-1"></em>Lihat Detail</button>
+
+                                                            </td>
+                                                            <td>
+                                                                Elfath <br>
+                                                                <em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                            </td>
+                                                            <td>
+                                                                <li>
+                                                                    <div class="drodown">
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
+                                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <ul class="link-list-opt no-bdr">
+                                                                                <li>
+                                                                                    <a href=""
+                                                                                        class="justify"><span><em
+                                                                                                class="icon ni ni-eye mr-2"></em>View
+                                                                                            Detail</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="#" class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
                                                                             </ul>
@@ -208,7 +280,8 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. PO</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                <input type="text" class="form-control" required id="inPO"
+                                    placeholder="Cth: 0001">
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -218,10 +291,12 @@
                             </div>
                         </div>
                     </div>
-                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                title="001 sebagai awal untuk penomoran PO"></em></span></label>
                     <div class="card card-preview">
                         <div class="card-inner text-center">
-                            <h4><span class="h4">X</span>.<span class="h4" id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span class="h4"
+                            <h4><span class="h4">X</span>.<span class="h4" id="valBB">CL</span>.<span
+                                    class="h4" id="valSup">FRD</span>.<span class="h4"
                                     id="valPO">0001</span></h4>
                         </div>
                     </div>
