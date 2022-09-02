@@ -838,7 +838,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div>=
+                    </div>
                     <div class="form-group text-right mt-3">
                         <button type="button" data-dismiss="modal" data-toggle="modal"
                             class="btn btn-lg btn-outline-light">Batal</button>
