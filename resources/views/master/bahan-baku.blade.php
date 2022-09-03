@@ -8,19 +8,17 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('bahan-baku-menu-item')
+@section('master-data-menu-item')
     active current-page
 @endsection
-@section('bahan-baku-menu-content')
+@section('master-data-menu-content')
     menu-active
 @endsection
-@section('bahan-baku-menu')
+@section('master-data-menu')
     active
 @endsection
 @section('bahan-baku-data-menu-item')
     active current-page
-@endsection
-@section('bahan-baku-report-menu-item')
 @endsection
 
 @section('meta-link')

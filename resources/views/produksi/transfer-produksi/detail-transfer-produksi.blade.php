@@ -200,7 +200,7 @@
                                                             <div class="input-group">
                                                                 <input type="text" name="searchbarcode" id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label"
+                                                                    placeholder="Klik disini, untuk melakukan scan label" autocomplete="off"
                                                                     @if ($dataDetailProductions->jumlah_permintaan > $countTotalDetailProduction) @elseif ($dataDetailProductions->jumlah_permintaan = $countTotalDetailProduction)
                                                                 disabled="disabled" @endif>
                                                                 <div class="input-group-append">

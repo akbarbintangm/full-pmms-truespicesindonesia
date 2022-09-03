@@ -116,17 +116,13 @@
                                     </div>{{-- .nk-block-head-content --}}
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -137,39 +133,34 @@
                             </div>{{-- .nk-block-head --}}
                             <div class="nk-block">
                                 @error('email')
-                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Error!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Berhasil!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Perhatian!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Info!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts”
-                                    data-dismiss="alert" role="alert">
-                                    <strong>Gagal!</strong> {{ $message }}
-                                    <button type="button" class="close" data-dismiss="alert"></button>
-                                </div>
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
                                 @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
@@ -177,24 +168,24 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <!-- With Footer Header -->
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataPreCracking->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title">{{ $dataPreCracking->kode_bahan_baku }} - {{ $dataPreCracking->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataPreCracking->kode_supplier }} - {{ $dataPreCracking->nama_supplier }}
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataPreCracking->kode_supplier }} -
+                                                                    {{ $dataPreCracking->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
                                                                     <b class="total-sack">
                                                                         @if (empty($countTotalPreCracking))
-                                                                        0
+                                                                            0
                                                                         @else
-                                                                        {{ $countTotalPreCracking }}
+                                                                            {{ $countTotalPreCracking }}
                                                                         @endif
                                                                     </b>
                                                                     Bag
@@ -202,49 +193,46 @@
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">
-                                                                <div class="row g-4">
-                                                                    <div class="col-sm-6">
-                                                                        <div
-                                                                            class="nk-order-ovwg-data buy border-lighter rounded-lg">
-                                                                            <div class="amount text-dark">
-                                                                                <b class="total-bersih">
-                                                                                    @if (empty($countTotalNetWeight))
+                                                            <div class="row g-4">
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-bersih">
+                                                                                @if (empty($countTotalNetWeight))
                                                                                     0
-                                                                                    @else
+                                                                                @else
                                                                                     {{ $countTotalNetWeight }}
-                                                                                    @endif
-                                                                                </b>
-                                                                                <small class="currenct currency-usd">Kg</small>
-                                                                            </div>
-                                                                            <div class="title"><em class="icon ni ni-arrow-down-left"></em>
-                                                                                Total Berat Bersih
-                                                                            </div>
+                                                                                @endif
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                    </div>
-                                                                    <div class="col-sm-6">
-                                                                        <div
-                                                                            class="nk-order-ovwg-data sell border-lighter rounded-lg">
-                                                                            <div class="amount text-dark">
-                                                                                <b class="total-kusam">
-                                                                                    @if (empty($countTotalGrossWeight))
-                                                                                    0
-                                                                                    @else
-                                                                                    {{ $countTotalGrossWeight }}
-                                                                                    @endif
-                                                                                </b>
-                                                                                <small class="currenct currency-usd">Kg</small>
-                                                                            </div>
-                                                                            <div class="title"><em class="icon ni ni-arrow-up-left"></em>Total Berat Kusam</div>
+                                                                        <div class="title"><em class="icon ni ni-arrow-down-left"></em>
+                                                                            Total Berat Bersih
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                            </div><!-- .col -->
+                                                                <div class="col-sm-6">
+                                                                    <div class="nk-order-ovwg-data sell border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-kusam">
+                                                                                @if (empty($countTotalGrossWeight))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $countTotalGrossWeight }}
+                                                                                @endif
+                                                                            </b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title"><em class="icon ni ni-arrow-up-left"></em>Total Berat Kusam</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div><!-- .col -->
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2"
-                                                                            data-toggle="tooltip"
+                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2" data-toggle="tooltip"
                                                                             title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight->berat_sak }} Kg</p>
                                                             </div>
                                                             <div class="col-xl-8">
@@ -264,18 +252,15 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <p class="form-label text-danger blink">
-                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid"
-                                                        data-width="20"></span>
+                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                     Klik disini, untuk memulai scan label!
                                                 </p>
                                                 <div class="row">
                                                     <div class="form-group col-10">
-                                                        <input type="text" name="searchbarcode" id="searchbarcode"
-                                                            class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                            placeholder="Klik disini, untuk melakukan scan label">
+                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                            placeholder="Klik disini, untuk melakukan scan label" autocomplete="off">
                                                     </div>
-                                                    <button type="button" class="save-all-row btn btn-primary mb-4 col-2"
-                                                        style="font-size: 1.2em">
+                                                    <button type="button" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">
                                                         <em class="icon ni ni-chevron-right-fill-c"></em>
                                                         <span>Simpan</span>
                                                     </button>
@@ -317,10 +302,6 @@
         {{-- wrap @s --}}
     </div>
     {{-- main @e --}}
-
-
-
-
 @endsection
 
 @section('script')
@@ -330,8 +311,13 @@
         window.onload = function() {
             document.getElementById("searchbarcode").focus();
         }
+
         function reloadCountPreCracking(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('count-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
@@ -343,7 +329,7 @@
                 beforeSend: function() {
                     $('.total-sack').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-sack').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
@@ -354,8 +340,13 @@
             });
             return data;
         }
+
         function reloadNetWeightPreCracking(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('net-weight-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
@@ -367,7 +358,7 @@
                 beforeSend: function() {
                     $('.total-bersih').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-bersih').html(data.net_weights);
                 },
                 error: function(data, xhr, status, error) {
@@ -378,8 +369,13 @@
             });
             return data;
         }
+
         function reloadGrossWeightPreCracking(data) {
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             $.ajax({
                 url: '{{ route('gross-weight-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
@@ -391,7 +387,7 @@
                 beforeSend: function() {
                     $('.total-kusam').html();
                 },
-                success:function(data) {
+                success: function(data) {
                     $('.total-kusam').html(data.gross_weights);
                 },
                 error: function(data, xhr, status, error) {
@@ -402,8 +398,12 @@
             });
             return data;
         }
-        $(document).ready(function(){
-            $.ajaxSetup({ headers: { 'csrftoken' : '{{ csrf_token() }}' } });
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
             var keyEvent = $.Event("keydown");
@@ -418,17 +418,62 @@
                     'CSRFToken': token
                 },
                 columns: [
-                // {data: 'id', name: 'pre_crackings.id', orderable:true, searchable:false},
-                {data: 'no_bagian', name: 'pre_crackings.no_bagian', orderable:true, searchable:true},
-                {data: 'label_barcode', name: 'label_details.label_detail', orderable:true, searchable:true},
-                {data: 'berat_netto_pre_crack', name: 'pre_crackings.berat_netto_pre_crack', orderable:true, searchable:true},
-                {data: 'berat_kusam', name: 'pre_crackings.berat_kusam', orderable:true, searchable:true},
-                {data: 'berat_tidak_kusam', name: 'pre_crackings.berat_tidak_kusam', orderable:true, searchable:true},
-                {data: 'susut_pre_crack', name: 'pre_crackings.susut_pre_crack', orderable:true, searchable:true},
-                {data: 'status', name: 'pre_crackings.status', orderable:true, searchable:true},
-                // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
-                {data: 'save', name: 'save', orderable:false, searchable:false},
-                {data: 'reset', name: 'reset', orderable:false, searchable:false}
+                    // {data: 'id', name: 'pre_crackings.id', orderable:true, searchable:false},
+                    {
+                        data: 'no_bagian',
+                        name: 'pre_crackings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_barcode',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_pre_crack',
+                        name: 'pre_crackings.berat_netto_pre_crack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_kusam',
+                        name: 'pre_crackings.berat_kusam',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_tidak_kusam',
+                        name: 'pre_crackings.berat_tidak_kusam',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut_pre_crack',
+                        name: 'pre_crackings.susut_pre_crack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'pre_crackings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    // {data: 'keterangan', name: 'created_by', orderable:true, searchable:false},
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
                 ]
             });
             $(document).on('input', '.input-control', function() {
@@ -474,7 +519,7 @@
                     } else {
                         $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } */
-                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 $('#berat-tidak-kusam-' + idx).on('click', function() {
                     $(this).select().val('');
@@ -507,7 +552,7 @@
                     } else {
                         $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
                     } */
-                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled','disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
             $(document).on('input', '.searchbarcode', function() {
@@ -527,7 +572,7 @@
                         dataType: 'json',
                         beforeSend: function() {},
                         success: function(data) {
-                            if(data.code == 0) {
+                            if (data.code == 0) {
                                 $('.table').DataTable().ajax.reload(null, false);
                                 reloadCountPreCracking();
                                 reloadNetWeightPreCracking();
@@ -561,7 +606,7 @@
                                 });
                                 //success.play();
                                 //clearconsole();
-                            } else if(data.code == 2) {
+                            } else if (data.code == 2) {
                                 $('.table').DataTable().ajax.reload(null, false);
                                 reloadCountPreCracking();
                                 reloadNetWeightPreCracking();
@@ -633,7 +678,7 @@
                     async: true,
                     beforeSend: function() {},
                     success: function(data) {
-                        if(data.code == 0) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountPreCracking();
                             reloadNetWeightPreCracking();
@@ -648,7 +693,7 @@
                             });
                             //error.play();
                             //clearconsole();
-                        } else if(data.code == 1) {
+                        } else if (data.code == 1) {
                             centeredPopup(url_printing, 'myWindow', '1024', '600', 'yes');
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountPreCracking();
@@ -698,7 +743,7 @@
                     async: true,
                     beforeSend: function() {},
                     success: function(data) {
-                        if(data.code == 0) {
+                        if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadCountPreCracking();
                             reloadNetWeightPreCracking();
@@ -740,7 +785,7 @@
                     }
                 });
             });
-            $(document).on('click','.save-all-row', function() {
+            $(document).on('click', '.save-all-row', function() {
                 var url_save_all = '{{ route('simpan-all-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}';
                 window.location.href = url_save_all;
             });

@@ -273,7 +273,7 @@
                                                                     <div class="input-group">
                                                                         <input type="text" name="finish_searchbarcode" id="finish-searchbarcode"
                                                                             class="finish-searchbarcode form-control form-control-outlined outlined form-control-xl"
-                                                                            placeholder="Klik disini, untuk melakukan scan label">
+                                                                            placeholder="Klik disini, untuk melakukan scan label" autocomplete="off">
                                                                         <div class="input-group-append">
                                                                             <button class="button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button"
                                                                                 aria-haspopup="true" aria-expanded="false">Cari</button>
@@ -317,7 +317,7 @@
                                                                     <div class="input-group">
                                                                         <input type="text" name="reject_searchbarcode" id="reject-searchbarcode"
                                                                             class="reject-searchbarcode form-control form-control-outlined outlined form-control-xl"
-                                                                            placeholder="Klik disini, untuk melakukan scan label">
+                                                                            placeholder="Klik disini, untuk melakukan scan label" autocomplete="off">
                                                                         <div class="input-group-append">
                                                                             <button class="button-reject-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button"
                                                                                 aria-haspopup="true" aria-expanded="false">Cari</button>
@@ -658,6 +658,7 @@
                 rowsGroup: [0, 1]
             });
             var table_susut = $('.table-susut').DataTable({
+                "pageLength": 50,
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
@@ -763,7 +764,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.finish-searchbarcode').select().val('').focus();
-                                $('.product-finish-select').val('');
+                                //$('.product-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
@@ -784,7 +785,7 @@
                                 reloadSumShrinkSorting();
                                 $('.save-all-row').removeAttr('disabled', 'disabled');
                                 $('.finish-searchbarcode').select().val('').focus();
-                                $('.product-finish-select').val('');
+                                //$('.product-finish-select').val('');
                                 reloadDotsNotifications();
                                 Swal.fire({
                                     position: 'top-end',
@@ -805,7 +806,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.finish-searchbarcode').select().val('').focus();
-                                $('.product-finish-select').val('');
+                                //$('.product-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'warning',
@@ -893,7 +894,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.reject-searchbarcode').select().val('').focus();
-                                $('.reject-finish-select').val('');
+                                //$('.reject-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'error',
@@ -914,7 +915,7 @@
                                 reloadSumShrinkSorting();
                                 $('.save-all-row').removeAttr('disabled', 'disabled');
                                 $('.reject-searchbarcode').select().val('').focus();
-                                $('.reject-finish-select').val('');
+                                //$('.reject-finish-select').val('');
                                 reloadDotsNotifications();
                                 Swal.fire({
                                     position: 'top-end',
@@ -935,7 +936,7 @@
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
                                 $('.reject-searchbarcode').select().val('').focus();
-                                $('.reject-finish-select').val('');
+                                //$('.reject-finish-select').val('');
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'warning',

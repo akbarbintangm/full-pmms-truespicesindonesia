@@ -581,7 +581,7 @@
                 }
             });
             $('.leader-select').select2({
-                placeholder: 'Pilih Label',
+                placeholder: 'Pilih Leader',
                 ajax: {
                     url: '{{ route('leader-share-line') }}',
                     method: 'GET',
@@ -600,7 +600,7 @@
                 }
             });
             $('.user-select').select2({
-                placeholder: 'Pilih Label',
+                placeholder: 'Pilih User',
                 ajax: {
                     url: '{{ route('user-share-line') }}',
                     method: 'GET',
@@ -619,7 +619,7 @@
                 }
             });
             $('.supervisor-select').select2({
-                placeholder: 'Pilih Label',
+                placeholder: 'Pilih Supervisor',
                 ajax: {
                     url: '{{ route('supervisor-share-line') }}',
                     method: 'GET',
