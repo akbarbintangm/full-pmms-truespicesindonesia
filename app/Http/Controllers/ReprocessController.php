@@ -18,6 +18,17 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class ReprocessController extends Controller
 {
+    /* NOTES */
+    /*
+        A. For Status Sorting for Sorting, Cutting, Reprocess, and Ultraviolets:
+            0 are Rejected
+            1 are Finished Good
+        B. For Status in Cutting
+            0 in Sorting
+            1 in Cutting
+            2 in Reprocess
+            3 in Ultraviolets
+    */
     public function index()
     {
         $initialsName = Auth::user()->name;
