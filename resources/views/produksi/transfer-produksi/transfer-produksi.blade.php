@@ -137,7 +137,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
                                                 <table class="table w-100 text-left">
@@ -155,7 +154,6 @@
                                                 </table>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>
