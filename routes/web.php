@@ -281,7 +281,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/finish', 'get_finish_cutting')->name('finish-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/reject', 'get_reject_cutting')->name('reject-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/shrink', 'get_shrink_cutting')->name('shrink-cutting');
-
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
     });

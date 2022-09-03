@@ -231,19 +231,19 @@
                                                     </div>
                                                     <div class="col-lg-6 text-right">
                                                         <div class="row">
-                                                            <div class="col-6">
+                                                            <div class="col-4">
                                                                 <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="add-sack mt-3 btn btn-primary btn-block">
                                                                     <em class="icon ni ni-plus"></em>
                                                                     <span>Tambah Karung</span>
                                                                 </button>
                                                             </div>
-                                                            <div class="col-3">
+                                                            <div class="col-4">
                                                                 <button type="button" class="reprocess-all-row mt-3 btn btn-outline-secondary btn-block">
                                                                     <em class="icon ni ni-reload-alt"></em>
                                                                     <span>Re-Proses</span>
                                                                 </button>
                                                             </div>
-                                                            <div class="col-3">
+                                                            <div class="col-4">
                                                                 <button type="button" class="save-all-row mt-3 btn btn-secondary btn-block">
                                                                     <em class="icon ni ni-light-fill"></em>
                                                                     <span>Next UV</span>
@@ -265,6 +265,7 @@
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>By Product</th>
+                                                                        <th>Berat Netto (Sortir)</th>
                                                                         <th>Berat Bruto</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto</th>
@@ -289,6 +290,7 @@
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
                                                                         <th>By Product</th>
+                                                                        <th>Berat Netto (Sortir)</th>
                                                                         <th>Berat Bruto</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto</th>
@@ -311,7 +313,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
-                                                                        <th>Berat Netto (Cracking)</th>
+                                                                        <th>Berat Netto (Sortir)</th>
                                                                         <th>Susut</th>
                                                                     </tr>
                                                                 </thead>
@@ -373,9 +375,9 @@
                                                     <th>No. Sak</th>
                                                     <th>Barcode</th>
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
                                                     <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
@@ -401,9 +403,9 @@
                                                     <th>No. Sak</th>
                                                     <th>Barcode</th>
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
                                                     <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Cracking = Kg)</th>
+                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
@@ -582,6 +584,12 @@
                         searchable: true
                     },
                     {
+                        data: 'sorting_netto',
+                        name: 'sorting_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'berat_bruto_cutting',
                         name: 'cuttings.berat_bruto_cutting',
                         orderable: true,
@@ -643,6 +651,12 @@
                     {
                         data: 'produk_bahan_baku',
                         name: 'cuttings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sorting_netto',
+                        name: 'sorting_netto',
                         orderable: true,
                         searchable: true
                     },
@@ -719,7 +733,7 @@
                         searchable: true
                     },
                     {
-                        data: 'cracking_netto',
+                        data: 'sorting_netto',
                         orderable: true,
                         searchable: true
                     },
@@ -1016,18 +1030,331 @@
                         //clearconsole();
                     }
                 });
-                /*  reloadCountUltraviolet();
-                reloadSumFinishUltraviolet();
-                reloadSumRejectUltraviolet();
-                reloadDotsNotifications();
-                Swal.fire({
-                    position: 'top-end',
-                    icon: 'success',
-                    title: 'Berhasil Print Beberapa Label',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    toast: true
+            });
+            $(document).on('click', '.button-reject-save', function(e) {
+                e.preventDefault();
+                var check_product_data = [];
+                $('.checker:checked').each(function(e) {
+                    check_product_data.push($(this).data('id'));
+                });
+                separator = ',';
+                var product_lists = check_product_data.join(separator);
+                var array_product_lists = product_lists.split(',');
+                var url_add = "{{ route('add-sorting-reject-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}";
+                $.ajax({
+                    url: url_add,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        'reject_product_lists': array_product_lists,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            $('.button-close-modal').trigger('click');
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('input', '.input-control', function() {
+                /* var idx = $(this).data('idx');
+                var idxmax = 0;
+                $(".table tr td input[data-idx]").each(function() {
+                    var value = $(this).attr("data-idx");
+                    idxmax = idxmax < value ? value : idxmax;
                 }); */
+                var idx = $(this).data('id');
+                var idxmax = 0;
+                $(".table tr td input[data-id]").each(function() {
+                    var value = $(this).attr("data-id");
+                    idxmax = idxmax < value ? value : idxmax;
+                });
+                var finish_berat_bruto = parseFloat($('#finish-berat-bruto-cutting-' + idx).val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-cutting-' + idx)
+                    .val()) || 0;
+                var finish_berat_netto = parseFloat($('#finish-berat-netto-cutting-' + idx).val()) || 0;
+                total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                $('#finish-berat-netto-cutting-' + idx).val(total_netto_finish);
+                $('#finish-berat-bruto-cutting-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#finish-berat-netto-cutting-' + idx).val(total_netto_finish);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#finish-berat-bruto-cutting-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#finish-berat-bruto-cutting-' + idx).val().length < 1) {
+                            $('#finish-berat-bruto-cutting-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#finish-berat-bruto-cutting-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#finish-berat-bruto-cutting-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#finish-berat-netto-cutting-' + idx).val(total_netto_finish);
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+                var reject_berat_bruto = parseFloat($('#reject-berat-bruto-cutting-' + idx).val()) || 0;
+                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-cutting-' + idx)
+                    .val()) || 0;
+                var reject_berat_netto = parseFloat($('#reject-berat-netto-cutting-' + idx).val()) || 0;
+                total_netto_reject = reject_berat_bruto - reject_berat_timbangan;
+                $('#reject-berat-netto-cutting-' + idx).val(total_netto_reject);
+                $('#reject-berat-bruto-cutting-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#reject-berat-netto-cutting-' + idx).val(total_netto_reject);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#reject-berat-bruto-cutting-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#reject-berat-bruto-cutting-' + idx).val().length < 1) {
+                            $('#reject-berat-bruto-cutting-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#reject-berat-bruto-cutting-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#reject-berat-bruto-cutting-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#reject-berat-netto-cutting-' + idx).val(total_netto_reject);
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+            });
+            $(document).on('click', '.printed', function(e) {
+                e.preventDefault();
+                /* var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val(); */
+                var sid = $(this).data('idx');
+                var zid = $(this).data('id');
+                var berat_bruto_cutting = $(this).closest('tr').find('.berat-bruto-cutting').val();
+                var berat_keranjang_cutting = $(this).closest('tr').find('.berat-keranjang-cutting').val();
+                var berat_netto_cutting = $(this).closest('tr').find('.berat-netto-cutting').val();
+                var url_save = '{{ route('tambah-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label, ':sid', ':zid']) }}';
+                url_save = url_save.replace(':sid', sid);
+                url_save = url_save.replace(':zid', zid);
+                $.ajax({
+                    url: url_save,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_bruto_cutting: berat_bruto_cutting,
+                        berat_keranjang_cutting: berat_keranjang_cutting,
+                        berat_netto_cutting: berat_netto_cutting,
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                $(this).closest('.berat-bruto-cutting').attr('readonly', 'readonly');
+                $(this).closest('.berat-keranjang-cutting').attr('readonly', 'readonly');
+                $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
+                if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
+                    $('.save-all-row').attr('disabled', 'disabled').attr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                } else {
+                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
+                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
+                }
+            });
+            $(document).on('click', '.reset-selected-row', function(e) {
+                e.preventDefault();
+                /* var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val(); */
+                var sid = $(this).data('idx');
+                var zid = $(this).data('id');
+                var url_delete = '{{ route('hapus-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label, ':sid', ':zid']) }}';
+                url_delete = url_delete.replace(':sid', sid);
+                url_delete = url_delete.replace(':zid', zid);
+                $.ajax({
+                    url: url_delete,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        no_bagian: sid,
+                        id: zid
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.save-all-row', function(e) {
+                e.preventDefault();
+                var url_save_all =
+                    '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}';
+                window.location.href = url_save_all;
+            });
+            $(document).on('click', '.reprocess-all', function(e) {
+                e.preventDefault();
+                var url_reprocess =
+                    '{{ route('reproses', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}';
+                window.location.href = url_reprocess;
             });
         });
     </script>
