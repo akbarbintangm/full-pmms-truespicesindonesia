@@ -285,13 +285,6 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Reprocess */
     Route::controller(ReprocessController::class)->group(function () {
-        Route::get('/reproses', 'index')->name('reproses');
-        // Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses', 'index')->name('reproses');
-        /* Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all', 'get_share_line')->name('all-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_share_line')->name('count-reproses'); */
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{tid}/add', 'store')->name('tambah-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{tid}/destroy', 'destroy')->name('hapus-reproses');
-
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses', 'index')->name('reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-finish', 'get_all_finish_reprocess')->name('all-finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-reject', 'get_all_reject_reprocess')->name('all-reject-reproses');
@@ -300,6 +293,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish', 'get_all_finish_cutting')->name('cutting-finish-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject', 'get_all_reject_cutting')->name('cutting-reject-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish/add', 'add_finish_cutting')->name('add-cutting-finish-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject/add', 'add_reject_cutting')->name('add-cutting-reject-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_reprocess')->name('count-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/finish', 'get_finish_reprocess')->name('finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/reject', 'get_reject_reprocess')->name('reject-reproses');
@@ -319,7 +316,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/add/{zid}', 'store')->name('tambah-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/try/{zid}', 'tryCatch')->name('try-ultraviolet');
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {

@@ -115,20 +115,25 @@
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>X.CL.KDK.001
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataReprocess->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6">
-                                                                <h5 class="card-title">CL - CLOVES
-                                                                </h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>KDK -
-                                                                    Kadek
+                                                                <h5 class="card-title">{{ $dataReprocess->kode_bahan_baku }} -
+                                                                    {{ $dataReprocess->nama_bahan_baku }}</h5>
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->kode_supplier }}
+                                                                    - {{ $dataReprocess->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
-                                                                    <b class="total-sack"> 10
+                                                                    <b class="total-sack">
+                                                                        @if (empty($countTotalSorting))
+                                                                            0
+                                                                        @else
+                                                                            {{ $countTotalSorting }}
+                                                                        @endif
                                                                     </b>
                                                                     Bag
                                                                 </h5>
@@ -136,11 +141,15 @@
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-xl-4">
+                                                                <div class="col-sm-4">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-bersih">
-                                                                                10
+                                                                            <b class="total-finish">
+                                                                                @if (empty($sumTotalFinishSorting))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $sumTotalFinishSorting }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
@@ -150,11 +159,15 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-xl-4">
+                                                                <div class="col-sm-4">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-kusam">
-                                                                                10
+                                                                            <b class="total-reject">
+                                                                                @if (empty($sumTotalRejectSorting))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $sumTotalRejectSorting }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
@@ -162,15 +175,19 @@
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-xl-4">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                <div class="col-sm-4">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-kusam">
-                                                                                10
+                                                                            <b class="total-shrink">
+                                                                                @if (empty($sumTotalShrinkSorting))
+                                                                                    0
+                                                                                @else
+                                                                                    {{ $sumTotalShrinkSorting }}
+                                                                                @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-archived  text-primary"></em>Total
+                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
                                                                             Berat Susut</div>
                                                                     </div>
                                                                 </div>
@@ -184,7 +201,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>Administrator<br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s') }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->created_by }}<br><em
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataReprocess->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -197,24 +215,34 @@
                                         {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <a href="">
-                                                    <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
-                                                        <em class="icon ni ni-light-fill"></em>
-                                                        <span>Next UV</span>
-                                                    </button>
-                                                </a>
-                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="save-all-row btn mx-2 btn-primary mb-4 text-right float-lg-right">
-                                                    <em class="icon ni ni-search"></em>
-                                                    <span>Cari By Product</span>
-                                                </button>
-                                                <ul class="nav nav-tabs">
-                                                    <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
-                                                    </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
-                                                    </li>
-                                                </ul>
+                                                <div class="row">
+                                                    <div class="col-lg-8">
+                                                        <ul class="nav nav-tabs">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-lg-4 mt-3 mb-3">
+                                                        <div class="row">
+                                                            <div class="col-lg-6 text-left">
+                                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="btn mx-2 btn-primary mb-4 btn-block">
+                                                                    <em class="icon ni ni-search"></em>
+                                                                    <span>Cari By Product</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col-lg-6 text-right">
+                                                                <button type="button" class="save-all-row btn btn-secondary btn-block mb-4">
+                                                                    <em class="icon ni ni-light-fill"></em>
+                                                                    <span>Next UV</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="table-responsive-xl">
@@ -388,7 +416,7 @@
         </div>
     </div>
 
-    <div class="modal fade" tabindex="-1" id="modal-add-karung">
+    <div class="modal fade" id="modal-add-karung">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -400,286 +428,140 @@
                 <div class="modal-body">
                     <div class="card card-preview">
                         <div class="card-inner">
-                            <ul class="nav nav-tabs">
-                                <li class="nav-item">
-                                    <a class="nav-link active tab-net-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link tab-gross-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
-                                </li>
-                            </ul>
+                            <div class="row mb-3">
+                                <div class="col-lg">
+                                    <ul class="nav nav-tabs">
+                                        <li class="nav-item">
+                                            <a class="nav-link active tab-finish-sorting-toggler" data-toggle="tab" href="#tab-finish-sorting">(Sortir) Finish Goods</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link tab-reject-sorting-toggler" data-toggle="tab" href="#tab-reject-sorting">(Sortir) Reject</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link tab-finish-cutting-toggler" data-toggle="tab" href="#tab-finish-cutting">(Cutting) Finish Goods</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link tab-reject-cutting-toggler" data-toggle="tab" href="#tab-reject-cutting">(Cutting) Reject</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
                             <div class="tab-content">
-                                <div class="tab-pane active" id="tab-finish">
+                                <div class="tab-pane active" id="tab-finish-sorting">
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-finish">
-                                            <thead class="text-center">
+                                        <table class="display table w-100 table-finish-sorting">
+                                            <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
+                                                            <input type="checkbox" class="custom-control-input finish-sorting-check-all form-control" id="finish-sorting-check-all">
+                                                            <label class="custom-control-label" for="finish-sorting-check-all"></label>
                                                         </div>
                                                     </th>
+                                                    <th>No. Sak</th>
                                                     <th>Barcode</th>
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto</th>
+                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
                                                     <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto</th>
+                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
-
                                                 </tr>
                                             </thead>
-                                            <tbody class="table-body text-center">
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/1</td>
-                                                    <td>Pala Utuh</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/1</td>
-                                                    <td>Pala Utuh</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/1</td>
-                                                    <td>Pala Utuh</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/2</td>
-                                                    <td>Cloves Stemps</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/2</td>
-                                                    <td>Cloves B</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/2</td>
-                                                    <td>Cloves C</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                            </tbody>
+                                            <tbody class="table-body"></tbody>
                                         </table>
                                     </div>
                                     <div class="form-group text-right mt-3">
-
-                                        <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
+                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-finish-sorting-reset">Batal</button>
+                                        <button type="submit" class="button-finish-sorting-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
-                                <div class="tab-pane" id="tab-reject">
+                                <div class="tab-pane" id="tab-reject-sorting">
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-finish">
-                                            <thead class="text-center">
+                                        <table class="display table w-100 table-reject-sorting">
+                                            <thead>
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
+                                                            <input type="checkbox" class="custom-control-input reject-sorting-check-all form-control" id="reject-sorting-check-all">
+                                                            <label class="custom-control-label" for="reject-sorting-check-all"></label>
                                                         </div>
                                                     </th>
+                                                    <th>No. Sak</th>
                                                     <th>Barcode</th>
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto</th>
+                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
                                                     <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto</th>
+                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
-
                                                 </tr>
                                             </thead>
-                                            <tbody class="table-body text-center">
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/1</td>
-                                                    <td>Pala Utuh</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/1</td>
-                                                    <td>Pala Utuh</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/1</td>
-                                                    <td>Pala Utuh</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/2</td>
-                                                    <td>Cloves Stemps</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/2</td>
-                                                    <td>Cloves B</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-
-                                                </tr>
-                                                <tr>
-                                                    <td>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                            <label class="custom-control-label" for="check-all"></label>
-                                                        </div>
-                                                    </td>
-                                                    <td>X.CL.KDK.1/2</td>
-                                                    <td>Cloves C</td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>10 Kg
-                                                    </td>
-                                                    <td>15 Kg</td>
-                                                    <td><span class="badge badge-success">Sortir</span></td>
-
-                                                </tr>
-                                            </tbody>
+                                            <tbody class="table-body"></tbody>
                                         </table>
                                     </div>
                                     <div class="form-group text-right mt-3">
-
-                                        <button type="submit" class="button-save btn btn-lg btn-primary">Simpan</button>
+                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-reject-sorting-reset">Batal</button>
+                                        <button type="submit" class="button-reject-sorting-save btn btn-lg btn-primary">Simpan</button>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-finish-cutting">
+                                    <div class="table-responsive-xl">
+                                        <table class="display table w-100 table-finish-cutting">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox" class="custom-control-input finish-cutting-check-all form-control" id="finish-cutting-check-all">
+                                                            <label class="custom-control-label" for="finish-cutting-check-all"></label>
+                                                        </div>
+                                                    </th>
+                                                    <th>No. Sak</th>
+                                                    <th>Barcode</th>
+                                                    <th>By Product</th>
+                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
+                                                    <th>Berat Keranjang (Kg)</th>
+                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="table-body"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="form-group text-right mt-3">
+                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-finish-cutting-reset">Batal</button>
+                                        <button type="submit" class="button-finish-cutting-save btn btn-lg btn-primary">Simpan</button>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="tab-reject-cutting">
+                                    <div class="table-responsive-xl">
+                                        <table class="display table w-100 table-reject-cutting">
+                                            <thead>
+                                                <tr>
+                                                    <th>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox" class="custom-control-input reject-cutting-check-all form-control" id="reject-cutting-check-all">
+                                                            <label class="custom-control-label" for="reject-cutting-check-all"></label>
+                                                        </div>
+                                                    </th>
+                                                    <th>No. Sak</th>
+                                                    <th>Barcode</th>
+                                                    <th>By Product</th>
+                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
+                                                    <th>Berat Keranjang (Kg)</th>
+                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="table-body"></tbody>
+                                        </table>
+                                    </div>
+                                    <div class="form-group text-right mt-3">
+                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-reject-cutting-reset">Batal</button>
+                                        <button type="submit" class="button-reject-cutting-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
-                    </div><!-- .card-preview -->
-
+                    </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
@@ -692,11 +574,427 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-
+    <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
     <script>
-        $(document).on('click', '.save-all-row', function(e) {
-            e.preventDefault();
+        function reloadCountReprocess(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success: function(data) {
+                    $('.total-sack').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
 
+        function reloadSumFinishReprocess(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-finish').html();
+                },
+                success: function(data) {
+                    $('.total-finish').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumRejectReprocess(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-reject').html();
+                },
+                success: function(data) {
+                    $('.total-reject').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumShrinkReprocess(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('shrink-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-shrink').html();
+                },
+                success: function(data) {
+                    $('.total-shrink').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var table_finish_sorting = $('.table-finish-sorting').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('sorting-finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'sortings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_sorting',
+                        name: 'sortings.berat_bruto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_sorting',
+                        name: 'sortings.berat_keranjang_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_sorting',
+                        name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'sortings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                ],
+                rowsGroup: [1, 2]
+            });
+            var table_reject_sorting = $('.table-reject-sorting').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('sorting-reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'no_bagian',
+                        name: 'sortings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'sortings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_sorting',
+                        name: 'sortings.berat_bruto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_sorting',
+                        name: 'sortings.berat_keranjang_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_sorting',
+                        name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'sortings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                ],
+                rowsGroup: [1, 2]
+            });
+            var table_finish_cutting = $('.table-finish-cutting').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('cutting-finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'no_bagian',
+                        name: 'cuttings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'cuttings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_cutting',
+                        name: 'cuttings.berat_bruto_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_cutting',
+                        name: 'cuttings.berat_keranjang_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_cutting',
+                        name: 'cuttings.berat_netto_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'cuttings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                ],
+                rowsGroup: [1, 2]
+            });
+            var table_reject_cutting = $('.table-reject-cutting').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('cutting-reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'no_bagian',
+                        name: 'cuttings.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'cuttings.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_cutting',
+                        name: 'cuttings.berat_bruto_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_cutting',
+                        name: 'cuttings.berat_keranjang_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_cutting',
+                        name: 'cuttings.berat_netto_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'cuttings.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                ],
+                rowsGroup: [1, 2]
+            });
+            $(document).on('click', '.tab-finish-sorting-toggler', function(e) {
+                e.preventDefault();
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
+                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
+                reloadCountReprocess();
+                reloadSumFinishReprocess();
+                reloadSumRejectReprocess();
+                reloadSumShrinkReprocess();
+            });
+            $(document).on('click', '.tab-reject-sorting-toggler', function(e) {
+                e.preventDefault();
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
+                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
+                reloadCountReprocess();
+                reloadSumFinishReprocess();
+                reloadSumRejectReprocess();
+                reloadSumShrinkReprocess();
+            });
+            $(document).on('click', '.tab-finish-cutting-toggler', function(e) {
+                e.preventDefault();
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
+                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
+                reloadCountReprocess();
+                reloadSumFinishReprocess();
+                reloadSumRejectReprocess();
+                reloadSumShrinkReprocess();
+            });
+            $(document).on('click', '.tab-reject-cutting-toggler', function(e) {
+                e.preventDefault();
+                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
+                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
+                reloadCountReprocess();
+                reloadSumFinishReprocess();
+                reloadSumRejectReprocess();
+                reloadSumShrinkReprocess();
+            });
+            $(document).on('click', '.save-all-row', function(e) {
+                e.preventDefault();
+                var url_save_all = '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}';
+                window.location.href = url_save_all;
+            });
         });
     </script>
 @endsection
