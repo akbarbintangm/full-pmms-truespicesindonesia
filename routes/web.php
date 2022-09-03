@@ -311,6 +311,7 @@ Route::middleware(['auth'])->group(function () {
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {
         Route::get('/wip-produksi', 'index')->name('wip-produksi');
+        Route::get('/detail-wip-produksi', 'detail_wip')->name('detail-wip-produksi');
         Route::get('/wip-produksi/all', 'get_share_line')->name('all-wip-produksi');
         Route::get('/wip-produksi/count', 'get_count_share_line')->name('count-wip-produksi');
         Route::get('/wip-produksi/add', 'store')->name('tambah-wip-produksi');
