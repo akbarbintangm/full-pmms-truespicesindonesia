@@ -125,6 +125,13 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(RawMaterialController::class)->group(function () {
         /* Bahan Baku */
         Route::get('/bahan-baku', 'index')->name('bahan-baku');
+
+        // Master Data
+        Route::get('/pallet','pallet')->name('pallet');
+        Route::get('/shift', 'shift')->name(
+        'shift');
+        Route::get('/line', 'line')->name('line');
+
         Route::get('/bahan-baku/all', 'get_all_raw_material')->name('all-bahan-baku');
         Route::get('/bahan-baku/last-id', 'get_last_id_raw_material')->name('last-id-bahan-baku');
         Route::get('/bahan-baku/count', 'get_count_raw_material')->name('count-bahan-baku');
@@ -189,7 +196,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/transfer-produksi/label/view', 'get_label')->name('label-transfer-produksi');
         Route::get('/transfer-produksi/{id}/update', 'update_trf_production')->name('update-transfer-produksi');
         Route::get('/transfer-produksi/{id}/destroy', 'delete_trf_production')->name('hapus-transfer-produksi');
-        });
+    });
     /* Detail Transfer Production */
     Route::controller(ProductionDetailController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}', 'index')->name('detail-transfer-produksi');

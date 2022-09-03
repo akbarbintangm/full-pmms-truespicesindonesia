@@ -129,19 +129,19 @@
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('pallet-data-menu-item')">
-                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                        <a href="{{ route('pallet') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-layer-fill"></em></span>
                             <span class="nk-menu-text">Pallet</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('shift-data-menu-item')">
-                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                        <a href="{{ route('shift') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-clock"></em></span>
                             <span class="nk-menu-text">Shift</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('line-data-menu-item')">
-                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                        <a href="{{ route('line') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-panel"></em></span>
                             <span class="nk-menu-text">Line</span>
                         </a>
