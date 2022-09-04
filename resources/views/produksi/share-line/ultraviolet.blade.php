@@ -401,8 +401,6 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body">
@@ -420,14 +418,10 @@
                                                                         <td>1</td>
                                                                         <td>Kulit Tempel</td>
                                                                         <td>80 Kg</td>
-                                                                        
+
                                                                         <td><span class="badge badge-success">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em
-                                                                                    class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em
-                                                                                    class="icon ni ni-delete"></em></button>
+
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
@@ -444,15 +438,10 @@
                                                                         <td>2</td>
                                                                         <td>BWP</td>
                                                                         <td>80 Kg</td>
-                                                                        
+
                                                                         <td><span class="badge badge-success">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em
-                                                                                    class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em
-                                                                                    class="icon ni ni-delete"></em></button>
-                                                                        </td>
+
                                                                     </tr>
 
                                                                 </tbody>
@@ -587,7 +576,7 @@
                                 </div>
 
                             </div>
-                            
+
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
