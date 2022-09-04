@@ -62,7 +62,7 @@ class ReprocessController extends Controller
                                     ->where('reprocesses.id_share_line',$id)
                                     ->where('reprocesses.id_production',$idp)
                                     ->where('reprocesses.id_label',$idl)
-                                    ->groupBy('reprocesses.no_bagian')
+                                    /* ->groupBy('reprocesses.no_bagian') */
                                     ->pluck('reprocesses.susut_reproses')
                                     ->sum();
         $dataShareLine = DB::table('share_lines')
@@ -124,8 +124,8 @@ class ReprocessController extends Controller
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.status_sorting',1)
-                ->select('reprocesses.berat_netto_cutting')
-                ->pluck('reprocesses.berat_netto_cutting')
+                ->select('reprocesses.berat_netto_reproses')
+                ->pluck('reprocesses.berat_netto_reproses')
                 ->sum();
             if ($sumTotalFinishCutting) {
                 return json_encode(['code' => 1, 'count' => $sumTotalFinishCutting]);
@@ -145,8 +145,8 @@ class ReprocessController extends Controller
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.status_sorting',0)
-                ->select('reprocesses.berat_netto_cutting')
-                ->pluck('reprocesses.berat_netto_cutting')
+                ->select('reprocesses.berat_netto_reproses')
+                ->pluck('reprocesses.berat_netto_reproses')
                 ->sum();
             if ($sumTotalRejectCutting) {
                 return json_encode(['code' => 1, 'count' => $sumTotalRejectCutting]);
@@ -166,14 +166,322 @@ class ReprocessController extends Controller
                 ->where('reprocesses.id_share_line', $id)
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
-                ->groupBy('reprocesses.no_bagian')
-                ->pluck('reprocesses.susut_cutting')
+                /* ->groupBy('reprocesses.no_bagian') */
+                ->pluck('reprocesses.susut_reproses')
                 ->sum();
             if ($sumTotalShrinkCutting) {
                 return json_encode(['code' => 1, 'count' => $sumTotalShrinkCutting]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_finish_reprocess(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataFinishReprocess = DB::table('reprocesses')
+                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                ->join('label_details','label_details.no_bagian', 'reprocesses.no_bagian')
+                ->join('productions', 'productions.id', 'reprocesses.id_production')
+                ->join('share_lines', 'share_lines.id', 'reprocesses.id_share_line')
+                ->select(
+                    'reprocesses.id',
+                    'reprocesses.id_share_line',
+                    'reprocesses.id_production',
+                    'reprocesses.id_label',
+                    'reprocesses.no_bagian',
+                    'label_details.label_detail',
+                    'reprocesses.produk_bahan_baku',
+                    'reprocesses.berat_bruto_reproses',
+                    'reprocesses.berat_keranjang_reproses',
+                    'reprocesses.berat_netto_reproses',
+                    'reprocesses.susut_reproses',
+                    'reprocesses.status_sorting',
+                    'reprocesses.status',
+                    'reprocesses.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('reprocesses.status_sorting',1)
+                ->where('reprocesses.id_share_line', $id)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id);
+            return Datatables::of($dataFinishReprocess)
+                ->addIndexColumn()
+                ->addColumn('no_bagian', function ($row) {
+                    $data = '';
+                    $data .= $row->no_bagian;
+                    return $data;
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $data = '';
+                    $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $data = '';
+                    $data .= $row->produk_bahan_baku;
+                    return $data;
+                })
+                /* ->addColumn('no_bagian', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    return view('components.production.cutting.finish.no-bagian', $dataFinishReprocess);
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['label_detail'] = $row->label_detail;
+                    return view('components.production.cutting.finish.label-detail', $dataFinishReprocess);
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    return view('components.production.cutting.finish.produk', $dataFinishReprocess);
+                }) */
+                ->addColumn('sorting_netto', function ($row) {
+                    $sortingNetto = DB::table('sortings')
+                        ->select('sortings.*')
+                        ->where('sortings.id_share_line',$row->id_share_line)
+                        ->where('sortings.id_production',$row->id_production)
+                        ->where('sortings.id_label',$row->id_label)
+                        ->where('sortings.no_bagian',$row->no_bagian)
+                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
+                        ->where('sortings.status_sorting',1)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    if($sortingNetto) {
+                        $data = '';
+                        $data .= $sortingNetto;
+                        return $data;
+                    } else {
+                        $data = 0;
+                        return $data;
+                    }
+                })
+                ->addColumn('berat_bruto_reproses', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
+                    return view('components.production.reprocess.finish.berat-bruto-cutting', $dataFinishReprocess);
+                })
+                ->addColumn('berat_keranjang_reproses', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['berat_keranjang_reproses'] = $row->berat_keranjang_reproses;
+                    return view('components.production.reprocess.finish.berat-keranjang-cutting', $dataFinishReprocess);
+                })
+                ->addColumn('berat_netto_reproses', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['berat_netto_reproses'] = $row->berat_netto_reproses;
+                    return view('components.production.reprocess.finish.berat-netto-cutting', $dataFinishReprocess);
+                })
+                ->addColumn('susut_reproses', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['susut_reproses'] = $row->susut_reproses;
+                    return view('components.production.reprocess.finish.susut-cutting', $dataFinishReprocess);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['status'] = $row->status;
+                    return view('components.production.reprocess.finish.status', $dataFinishReprocess);
+                })
+                ->addColumn('save', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['status'] = $row->status;
+                    $dataFinishReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
+                    return view('components.production.reprocess.finish.button-save', $dataFinishReprocess);
+                })
+                ->addColumn('reset', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['status'] = $row->status;
+                    return view('components.production.reprocess.finish.button-reset', $dataFinishReprocess);
+                })
+                ->addColumn('reprocess', function ($row) {
+                    $dataFinishReprocess['id'] = $row->id;
+                    $dataFinishReprocess['no_bagian'] = $row->no_bagian;
+                    $dataFinishReprocess['status'] = $row->status;
+                    return view('components.production.reprocess.finish.button-reprocess', $dataFinishReprocess);
+                })
+                ->rawColumns([
+                    'no_bagian',
+                    'label_detail',
+                    'produk_bahan_baku',
+                    'sorting_netto',
+                    'berat_bruto_reproses',
+                    'berat_keranjang_reproses',
+                    'berat_netto_reproses',
+                    'susut_reproses',
+                    'status',
+                    'save',
+                    'reset',
+                    'reprocess'
+                ])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_reject_reprocess(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataRejectReprocess = DB::table('reprocesses')
+                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                ->join('label_details','label_details.no_bagian', 'reprocesses.no_bagian')
+                ->join('productions', 'productions.id', 'reprocesses.id_production')
+                ->join('share_lines', 'share_lines.id', 'reprocesses.id_share_line')
+                ->select(
+                    'reprocesses.id',
+                    'reprocesses.id_share_line',
+                    'reprocesses.id_production',
+                    'reprocesses.id_label',
+                    'reprocesses.no_bagian',
+                    'label_details.label_detail',
+                    'reprocesses.produk_bahan_baku',
+                    'reprocesses.berat_bruto_reproses',
+                    'reprocesses.berat_keranjang_reproses',
+                    'reprocesses.berat_netto_reproses',
+                    'reprocesses.susut_reproses',
+                    'reprocesses.status_sorting',
+                    'reprocesses.status',
+                    'reprocesses.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('reprocesses.status_sorting',0)
+                ->where('reprocesses.id_share_line', $id)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id);
+            return Datatables::of($dataRejectReprocess)
+                ->addIndexColumn()
+                ->addColumn('no_bagian', function ($row) {
+                    $data = '';
+                    $data .= $row->no_bagian;
+                    return $data;
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $data = '';
+                    $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $data = '';
+                    $data .= $row->produk_bahan_baku;
+                    return $data;
+                })
+                /* ->addColumn('no_bagian', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    return view('components.production.cutting.finish.no-bagian', $dataRejectReprocess);
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['label_detail'] = $row->label_detail;
+                    return view('components.production.cutting.finish.label-detail', $dataRejectReprocess);
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    return view('components.production.cutting.finish.produk', $dataRejectReprocess);
+                }) */
+                ->addColumn('sorting_netto', function ($row) {
+                    $sortingNetto = DB::table('sortings')
+                        ->select('sortings.*')
+                        ->where('sortings.id_share_line',$row->id_share_line)
+                        ->where('sortings.id_production',$row->id_production)
+                        ->where('sortings.id_label',$row->id_label)
+                        ->where('sortings.no_bagian',$row->no_bagian)
+                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
+                        ->where('sortings.status_sorting',0)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    if($sortingNetto) {
+                        $data = '';
+                        $data .= $sortingNetto;
+                        return $data;
+                    } else {
+                        $data = 0;
+                        return $data;
+                    }
+                })
+                ->addColumn('berat_bruto_reproses', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
+                    return view('components.production.reprocess.finish.berat-bruto-cutting', $dataRejectReprocess);
+                })
+                ->addColumn('berat_keranjang_reproses', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['berat_keranjang_reproses'] = $row->berat_keranjang_reproses;
+                    return view('components.production.reprocess.finish.berat-keranjang-cutting', $dataRejectReprocess);
+                })
+                ->addColumn('berat_netto_reproses', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['berat_netto_reproses'] = $row->berat_netto_reproses;
+                    return view('components.production.reprocess.finish.berat-netto-cutting', $dataRejectReprocess);
+                })
+                ->addColumn('susut_reproses', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['susut_reproses'] = $row->susut_reproses;
+                    return view('components.production.reprocess.finish.susut-cutting', $dataRejectReprocess);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['status'] = $row->status;
+                    return view('components.production.reprocess.finish.status', $dataRejectReprocess);
+                })
+                ->addColumn('save', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['status'] = $row->status;
+                    $dataRejectReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
+                    return view('components.production.reprocess.finish.button-save', $dataRejectReprocess);
+                })
+                ->addColumn('reset', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['status'] = $row->status;
+                    return view('components.production.reprocess.finish.button-reset', $dataRejectReprocess);
+                })
+                ->addColumn('reprocess', function ($row) {
+                    $dataRejectReprocess['id'] = $row->id;
+                    $dataRejectReprocess['no_bagian'] = $row->no_bagian;
+                    $dataRejectReprocess['status'] = $row->status;
+                    return view('components.production.reprocess.finish.button-reprocess', $dataRejectReprocess);
+                })
+                ->rawColumns([
+                    'no_bagian',
+                    'label_detail',
+                    'produk_bahan_baku',
+                    'sorting_netto',
+                    'berat_bruto_reproses',
+                    'berat_keranjang_reproses',
+                    'berat_netto_reproses',
+                    'susut_reproses',
+                    'status',
+                    'save',
+                    'reset',
+                    'reprocess'
+                ])
+                ->escapeColumns([])
+                ->make();
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }

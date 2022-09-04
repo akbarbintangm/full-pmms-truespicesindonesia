@@ -63,7 +63,7 @@ class CuttingController extends Controller
                                     ->where('cuttings.id_share_line',$id)
                                     ->where('cuttings.id_production',$idp)
                                     ->where('cuttings.id_label',$idl)
-                                    ->groupBy('cuttings.no_bagian')
+                                    /* ->groupBy('cuttings.no_bagian') */
                                     ->pluck('cuttings.susut_cutting')
                                     ->sum();
         $dataShareLine = DB::table('share_lines')
@@ -167,7 +167,7 @@ class CuttingController extends Controller
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                ->groupBy('cuttings.no_bagian')
+                /* ->groupBy('cuttings.no_bagian') */
                 ->pluck('cuttings.susut_cutting')
                 ->sum();
             if ($sumTotalShrinkCutting) {

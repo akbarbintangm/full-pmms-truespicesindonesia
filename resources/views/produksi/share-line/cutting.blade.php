@@ -129,10 +129,10 @@
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
                                                                     <b class="total-sack">
-                                                                        @if (empty($countTotalSorting))
+                                                                        @if (empty($countTotalCutting))
                                                                             0
                                                                         @else
-                                                                            {{ $countTotalSorting }}
+                                                                            {{ $countTotalCutting }}
                                                                         @endif
                                                                     </b>
                                                                     Bag
@@ -145,10 +145,10 @@
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">
-                                                                                @if (empty($sumTotalFinishSorting))
+                                                                                @if (empty($sumTotalFinishCutting))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalFinishSorting }}
+                                                                                    {{ $sumTotalFinishCutting }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -163,10 +163,10 @@
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">
-                                                                                @if (empty($sumTotalRejectSorting))
+                                                                                @if (empty($sumTotalRejectCutting))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalRejectSorting }}
+                                                                                    {{ $sumTotalRejectCutting }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -179,10 +179,10 @@
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">
-                                                                                @if (empty($sumTotalShrinkSorting))
+                                                                                @if (empty($sumTotalShrinkCutting))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalShrinkSorting }}
+                                                                                    {{ $sumTotalShrinkCutting }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>

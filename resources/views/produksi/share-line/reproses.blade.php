@@ -129,10 +129,10 @@
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
                                                                     <b class="total-sack">
-                                                                        @if (empty($countTotalSorting))
+                                                                        @if (empty($countTotalReprocess))
                                                                             0
                                                                         @else
-                                                                            {{ $countTotalSorting }}
+                                                                            {{ $countTotalReprocess }}
                                                                         @endif
                                                                     </b>
                                                                     Bag
@@ -145,10 +145,10 @@
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">
-                                                                                @if (empty($sumTotalFinishSorting))
+                                                                                @if (empty($sumTotalFinishReprocess))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalFinishSorting }}
+                                                                                    {{ $sumTotalFinishReprocess }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -163,10 +163,10 @@
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">
-                                                                                @if (empty($sumTotalRejectSorting))
+                                                                                @if (empty($sumTotalRejectReprocess))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalRejectSorting }}
+                                                                                    {{ $sumTotalRejectReprocess }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -179,10 +179,10 @@
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">
-                                                                                @if (empty($sumTotalShrinkSorting))
+                                                                                @if (empty($sumTotalShrinkReprocess))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalShrinkSorting }}
+                                                                                    {{ $sumTotalShrinkReprocess }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -245,7 +245,7 @@
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net text-center">
+                                                            <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
@@ -263,7 +263,7 @@
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body">
-                                                                    <tr>
+                                                                    {{-- <tr>
                                                                         <td rowspan="3">1</td>
                                                                         <td rowspan="3">R2.CL.KDK.1/1</td>
                                                                         <td>Pala Utuh</td>
@@ -316,84 +316,28 @@
                                                                         </td>
                                                                         <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
                                                                         </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td rowspan="3">2</td>
-                                                                        <td rowspan="3">R1.CL.KDK.1/2</td>
-                                                                        <td>Cloves Stemps</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                        <td rowspan="3"><button class="btn btn-secondary btn-md"><em class="icon ni ni-reload-alt"></em></button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves B</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>Cloves C</td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control">
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><input type="number" class="form-control" disabled></td>
-                                                                        <td><span class="badge badge-primary">UV</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary btn-md"><em class="icon ni ni-check"></em></button>
-                                                                        </td>
-                                                                        <td><button class="btn btn-danger btn-md"><em class="icon ni ni-delete"></em></button>
-                                                                        </td>
-                                                                    </tr>
+                                                                    </tr> --}}
                                                                 </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-gross">
+                                                            <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
-                                                                                <label class="custom-control-label" for="check-all"></label>
-                                                                            </div>
-                                                                        </th>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        <th>No.</th>
+                                                                        <th>Label</th>
+                                                                        <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
+                                                                        <th>Re-Proses</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -696,6 +640,172 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            var table_finish = $('.table-finish').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'reprocesses.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'reprocesses.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sorting_netto',
+                        name: 'sorting_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_reproses',
+                        name: 'reprocesses.berat_bruto_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_reproses',
+                        name: 'reprocesses.berat_keranjang_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_reproses',
+                        name: 'reprocesses.berat_netto_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_susut_reproses',
+                        name: 'reprocesses.susut_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'reprocesses.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reprocess',
+                        name: 'reprocess',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                rowsGroup: [0, 1]
+            });
+            var table_finish = $('.table-reject').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'no_bagian',
+                        name: 'reprocesses.no_bagian',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'label_detail',
+                        name: 'label_details.label_detail',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'reprocesses.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sorting_netto',
+                        name: 'sorting_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_bruto_reproses',
+                        name: 'reprocesses.berat_bruto_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_keranjang_reproses',
+                        name: 'reprocesses.berat_keranjang_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_netto_reproses',
+                        name: 'reprocesses.berat_netto_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_susut_reproses',
+                        name: 'reprocesses.susut_reproses',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'reprocesses.status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reprocess',
+                        name: 'reprocess',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                rowsGroup: [0, 1]
+            });
             var table_finish_sorting = $('.table-finish-sorting').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -934,9 +1044,8 @@
             });
             $(document).on('click', '.tab-finish-sorting-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);
@@ -948,9 +1057,8 @@
             });
             $(document).on('click', '.tab-reject-sorting-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);
@@ -962,9 +1070,9 @@
             });
             $(document).on('click', '.tab-finish-cutting-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-susut').DataTable().ajax.reload(null, false);
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);
@@ -976,9 +1084,9 @@
             });
             $(document).on('click', '.tab-reject-cutting-toggler', function(e) {
                 e.preventDefault();
-                /* $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false); */
+                $('.table-susut').DataTable().ajax.reload(null, false);
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);

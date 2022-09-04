@@ -63,7 +63,7 @@ class SortingController extends Controller
                                     ->where('sortings.id_share_line',$id)
                                     ->where('sortings.id_production',$idp)
                                     ->where('sortings.id_label',$idl)
-                                    ->groupBy('sortings.no_bagian')
+                                    /* ->groupBy('sortings.no_bagian') */
                                     ->pluck('sortings.susut_sorting')
                                     ->sum();
         $dataShareLine = DB::table('share_lines')
@@ -208,7 +208,7 @@ class SortingController extends Controller
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
-                ->groupBy('sortings.no_bagian')
+                /* ->groupBy('sortings.no_bagian') */
                 ->pluck('sortings.susut_sorting')
                 ->sum();
             if ($sumTotalShrinkSorting) {
