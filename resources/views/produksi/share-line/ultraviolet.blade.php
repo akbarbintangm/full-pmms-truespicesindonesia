@@ -297,8 +297,14 @@
                                                                         </td>
                                                                         <td>1</td>
                                                                         <td>X.CL.KDK.1/1</td>
-                                                                        <td><span class="badge badge-success">Lolos</span></td>
                                                                         <td>80 Kg</td>
+                                                                        <td>
+                                                                            <select name="" class="form-control" id="">
+                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                                <option value="">Lolos</option>
+                                                                                <option value="">Tidak Lolos</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td><input type="number" class="form-control"
                                                                                 name="" id=""></td>
                                                                         <td><input type="number" class="form-control"
@@ -331,8 +337,14 @@
                                                                         </td>
                                                                         <td>2</td>
                                                                         <td>X.CL.KDK.1/1</td>
-                                                                        <td><span class="badge badge-danger">Tidak Lolos</span></td>
                                                                         <td>80 Kg</td>
+                                                                        <td>
+                                                                            <select name="" class="form-control" id="">
+                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                                <option value="">Lolos</option>
+                                                                                <option value="">Tidak Lolos</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td><input type="number" class="form-control"
                                                                                 name="" id=""></td>
                                                                         <td><input type="number" class="form-control"
@@ -409,8 +421,14 @@
                                                                         </td>
                                                                         <td>1</td>
                                                                         <td>X.CL.KDK.1/1</td>
-                                                                        <td><span class="badge badge-success">Lolos</span></td>
                                                                         <td>80 Kg</td>
+                                                                        <td>
+                                                                            <select name="" class="form-control" id="">
+                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                                <option value="">Lolos</option>
+                                                                                <option value="">Tidak Lolos</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td><input type="number" class="form-control"
                                                                                 name="" id=""></td>
                                                                         <td><input type="number" class="form-control"
@@ -443,8 +461,14 @@
                                                                         </td>
                                                                         <td>2</td>
                                                                         <td>X.CL.KDK.1/1</td>
-                                                                        <td><span class="badge badge-danger">Tidak Lolos</span></td>
                                                                         <td>80 Kg</td>
+                                                                        <td>
+                                                                            <select name="" class="form-control" id="">
+                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                                <option value="">Lolos</option>
+                                                                                <option value="">Tidak Lolos</option>
+                                                                            </select>
+                                                                        </td>
                                                                         <td><input type="number" class="form-control"
                                                                                 name="" id=""></td>
                                                                         <td><input type="number" class="form-control"
