@@ -271,7 +271,7 @@
                                                                             </div>
                                                                         </th>
                                                                         <th>No.</th>
-                                                                        <th>Label</th>
+                                                                        <th>by Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
                                                                         <th>Berat Bruto (Kg)</th>
@@ -296,7 +296,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td>1</td>
-                                                                        <td>X.CL.KDK.1/1</td>
+                                                                        <td>AB</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
                                                                             <select name="" class="form-control" id="">
@@ -336,7 +336,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td>2</td>
-                                                                        <td>X.CL.KDK.1/1</td>
+                                                                        <td>SS</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
                                                                             <select name="" class="form-control" id="">
