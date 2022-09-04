@@ -271,7 +271,7 @@
                                                                             </div>
                                                                         </th>
                                                                         <th>No.</th>
-                                                                        <th>by Product</th>
+                                                                        <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
                                                                         <th>Berat Bruto (Kg)</th>
@@ -521,7 +521,7 @@
                         <div class="card-inner">
                             <div class="text-primary bg-white font-weight-bold mb-3">
                                 <h3>
-                                    <em class="icon ni ni-scan mr-2"></em>Y.CL.KDK.1/1
+                                    <em class="icon ni ni-scan mr-2"></em>Y.AB.EFT.1/040922/Ai.1/1
                                 </h3>
                             </div>
                             <div class="row">
