@@ -228,7 +228,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <button type="button"
@@ -473,7 +472,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>

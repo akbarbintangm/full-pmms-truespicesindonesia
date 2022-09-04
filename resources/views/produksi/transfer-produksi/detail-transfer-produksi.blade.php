@@ -187,7 +187,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <p class="form-label text-danger blink">
@@ -245,7 +244,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>

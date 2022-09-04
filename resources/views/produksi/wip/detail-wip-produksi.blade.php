@@ -39,7 +39,6 @@
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Work In Progress</h3>
                                         <div class="nk-block-des text-soft">
-                                            {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
                                     </div>
                                     <div class="nk-block-head-content">
@@ -101,13 +100,11 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-
                                                             <th>Label (Y)</th>
                                                             <th>Kode Pallet</th>
                                                             <th>Total Karung</th>
@@ -121,7 +118,6 @@
                                                             <td>Y.NMAB.VSS.001/160522/Ai.1/001</td>
                                                             <td><span class="badge badge-dim bg-transparent p-1"><em
                                                                         class="icon ni ni-layer mr-1"></em>P/1</span></td>
-
                                                             <td>
                                                                 <span class="badge badge-dim bg-transparent p-1"><em
                                                                         class="icon ni ni-caution mr-1"></em>Belum Ada
@@ -148,7 +144,7 @@
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                
+
                                                                                 <li>
                                                                                     <a href="" data-toggle="modal"
                                                                                         data-target="#edit-modal"
@@ -196,7 +192,7 @@
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                
+
                                                                                 <li>
                                                                                     <a href="" data-toggle="modal"
                                                                                         data-target="#edit-modal"
@@ -220,7 +216,6 @@
                                                 </table>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>

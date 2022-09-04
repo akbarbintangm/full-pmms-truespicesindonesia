@@ -212,7 +212,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="row">
@@ -238,7 +237,7 @@
                                                                 </button>
                                                             </div>
                                                             <div class="col-4">
-                                                                <button type="button" class="reprocess-all-row mt-3 btn btn-outline-secondary btn-block">
+                                                                <button type="button" class="reprocess-all mt-3 btn btn-outline-secondary btn-block">
                                                                     <em class="icon ni ni-reload-alt"></em>
                                                                     <span>Re-Proses</span>
                                                                 </button>
@@ -324,7 +323,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>
@@ -432,7 +430,6 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
     <script>
         function reloadCountCutting(data) {

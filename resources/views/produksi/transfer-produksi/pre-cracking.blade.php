@@ -84,22 +84,14 @@
 @endsection
 
 @section('meta-link')
-    {{-- <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css"> --}}
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
 @endsection
 
 @section('content')
-    {{-- sidebar @s --}}
     @include('layouts.sidebar')
-    {{-- sidebar @e --}}
-    {{-- main @s --}}
     <div class="nk-main">
-        {{-- wrap @s --}}
         <div class="nk-wrap">
-            {{-- main header @s --}}
             @include('layouts.header')
-            {{-- main header @e --}}
-            {{-- content @s --}}
             <div class="nk-content ">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
@@ -113,7 +105,7 @@
                                             </a>
                                             Pre-Cracking
                                         </h3>
-                                    </div>{{-- .nk-block-head-content --}}
+                                    </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
                                             <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
@@ -128,9 +120,9 @@
                                                 </ul>
                                             </div>
                                         </div>
-                                    </div>{{-- .nk-block-head-content --}}
-                                </div>{{-- .nk-block-between --}}
-                            </div>{{-- .nk-block-head --}}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="nk-block">
                                 @error('email')
                                     <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
@@ -244,11 +236,10 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>{{-- .nk-ecwg --}}
-                                        </div>{{-- .card --}}
-                                    </div>{{-- .col --}}
+                                            </div>
+                                        </div>
+                                    </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <p class="form-label text-danger blink">
@@ -266,7 +257,7 @@
                                                     </button>
                                                 </div>
                                                 <div class="table-responsive-xl">
-                                                    <table class="{{-- datatable-init --}} table w-100">
+                                                    <table class="table w-100">
                                                         <thead>
                                                             <tr>
                                                                 <th>No. Sak</th>
@@ -284,24 +275,17 @@
                                                     </table>
                                                 </div>
                                             </div>
-                                        </div><!-- .card-preview -->
-                                        {{-- </div> --}}
-                                        <!-- nk-block -->
+                                        </div>
                                     </div>
-                                </div>{{-- .row --}}
-                            </div>{{-- .nk-block --}}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-            {{-- content @e --}}
-            {{-- footer @s --}}
             @include('layouts.footer')
-            {{-- footer @e --}}
         </div>
-        {{-- wrap @s --}}
     </div>
-    {{-- main @e --}}
 @endsection
 
 @section('script')

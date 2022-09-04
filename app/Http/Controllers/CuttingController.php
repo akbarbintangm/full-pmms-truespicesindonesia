@@ -117,41 +117,6 @@ class CuttingController extends Controller
         }
     }
 
-    public function get_product_raw_material(Request $request, $id, $idp, $idl) {
-        if ($request->ajax()) {
-            $term = trim($request->q);
-            if (empty($term)) {
-                $fetch_db = DB::table('labels')
-                            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                            ->select('labels.id', 'raw_materials.*')
-                            ->where('labels.id', $idl)
-                            ->where('raw_materials.status',1)
-                            ->first();
-                $tags = explode(',',$fetch_db->produk_bahan_baku);
-                $formatted_tags = [];
-                foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag, 'text' => $tag];
-                }
-                return response()->json($formatted_tags);
-            }
-            $fetch_db = DB::table('labels')
-                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                        ->select('labels.id', 'raw_materials.*')
-                        ->where('labels.id', $idl)
-                        ->where('raw_materials.status',1)
-                        ->where('raw_materials.produk_bahan_baku', 'LIKE', "%$term%")
-                        ->first();
-            $tags = explode(',',$fetch_db->produk_bahan_baku);
-            $formatted_tags = [];
-            foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag, 'text' => $tag];
-            }
-            return response()->json($formatted_tags);
-        } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
-    }
-
     public function get_finish_cutting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {

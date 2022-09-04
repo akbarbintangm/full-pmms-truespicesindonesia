@@ -39,7 +39,6 @@
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Data User Role</h3>
                                         <div class="nk-block-des text-soft">
-                                            {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
                                     </div>
                                     <div class="nk-block-head-content">
@@ -135,7 +134,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
                                                 <table class="table w-100">
@@ -153,7 +151,6 @@
                                                 </table>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>

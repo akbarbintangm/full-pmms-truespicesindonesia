@@ -39,7 +39,6 @@
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Work In Progress</h3>
                                         <div class="nk-block-des text-soft">
-                                            {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
                                     </div>
                                     <div class="nk-block-head-content">
@@ -101,7 +100,6 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <table class="datatable-init table">
@@ -148,7 +146,7 @@
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                
+
                                                                                 <li>
                                                                                     <a href="" data-toggle="modal"
                                                                                         data-target="#edit-modal"
@@ -196,7 +194,7 @@
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
-                                                                                
+
                                                                                 <li>
                                                                                     <a href="" data-toggle="modal"
                                                                                         data-target="#edit-modal"
@@ -220,7 +218,6 @@
                                                 </table>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>
