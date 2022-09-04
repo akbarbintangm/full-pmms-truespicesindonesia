@@ -400,11 +400,6 @@
                                                                         <th>No.</th>
                                                                         <th>Label</th>
                                                                         <th>Total Berat</th>
-                                                                        <th>Lolos/Tidak Lolos</th>
-                                                                        <th>Berat Bruto (Kg)</th>
-                                                                        <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Netto (Kg)</th>
-                                                                        <th>Susut</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
@@ -425,25 +420,7 @@
                                                                         <td>1</td>
                                                                         <td>X.CL.KDK.1/1</td>
                                                                         <td>80 Kg</td>
-                                                                        <td>
-                                                                            <select name="" class="form-control"
-                                                                                id="">
-                                                                                <option value="" selected disabled>-
-                                                                                    Pilih Status -</option>
-                                                                                <option value="">Lolos</option>
-                                                                                <option value="">Tidak Lolos</option>
-                                                                            </select>
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                name="" id=""></td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                name="" id=""></td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                name="" id="" readonly>
-                                                                        </td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                name="" id="" readonly>
-                                                                        </td>
+                                                                        
                                                                         <td><span class="badge badge-success">UV</span>
                                                                         </td>
                                                                         <td><button class="btn btn-primary btn-md"><em
