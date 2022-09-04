@@ -534,7 +534,7 @@
                                 </div>
                                 <div class="col-lg">
                                     <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>80 Kg
+                                        <em class="icon ni ni-scan mr-2"></em>77 Kg
                                     </h3>
                                 </div>
 
@@ -565,7 +565,7 @@
                                         <div class="input-group">
 
                                             <input type="number" name="berat_sak" id="berat_sak" class="form-control"
-                                                placeholder="8" readonly>
+                                                placeholder="7" readonly>
                                             <div class="input-group-append">
                                                 <span class="input-group-text">Karung
                                                 </span>
@@ -582,7 +582,7 @@
                                 <div class="card card-preview bg-transparent text-light">
                                     <div class="card-inner text-center text-light">
                                         <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">0.0 Kg</span>
+                                            <span class="h4 text-secondary labelDisabled">7.0 Kg</span>
                                         </h3>
                                     </div>
                                 </div>
