@@ -588,19 +588,6 @@
 
                             </div>
                             
-                            <br>
-                            <div class="form-group">
-
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info"
-                                            data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
-                                <div class="card card-preview bg-transparent text-light">
-                                    <div class="card-inner text-center text-light">
-                                        <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">0.8 Kg</span>
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
