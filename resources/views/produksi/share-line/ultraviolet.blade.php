@@ -398,7 +398,7 @@
                                                                             </div>
                                                                         </th>
                                                                         <th>No.</th>
-                                                                        <th>Label</th>
+                                                                        <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -418,7 +418,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td>1</td>
-                                                                        <td>X.CL.KDK.1/1</td>
+                                                                        <td>Kulit Tempel</td>
                                                                         <td>80 Kg</td>
                                                                         
                                                                         <td><span class="badge badge-success">UV</span>
@@ -442,7 +442,7 @@
                                                                             </div>
                                                                         </td>
                                                                         <td>2</td>
-                                                                        <td>X.CL.KDK.1/1</td>
+                                                                        <td>BWP</td>
                                                                         <td>80 Kg</td>
                                                                         
                                                                         <td><span class="badge badge-success">UV</span>
@@ -574,46 +574,20 @@
                 <div class="modal-body">
                     <div class="card card-preview">
                         <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3">
-                                <h3>
-                                    <em class="icon ni ni-scan mr-2"></em>Z.CL.KDK.1/1
-                                </h3>
-                            </div>
-                            <div class="row">
+                            <div class="text-primary bg-white font-weight-bold mb-3 row">
                                 <div class="col-lg">
-
-                                    <div class="form-group">
-                                        <label class="form-label">Ketentuan Karung (Kg)</label>
-                                        <div class="form-control-wrap">
-                                            <select class="form-select form-control">
-                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat
-                                                    Karung - </option>
-                                                <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                <option value="10">10 Kg</option>
-                                                <optgroup label="Shell"></optgroup>
-                                                <option value="15">15 Kg</option>
-                                                <optgroup label="Pala"></optgroup>
-                                                <option value="25">25 Kg</option>
-                                                <option value="50">50 Kg</option>
-                                            </select>
-                                        </div>
-                                    </div>
+                                    <h3>
+                                        <em class="icon ni ni-scan mr-2"></em>Z.KTM.EFT.1/040922
+                                    </h3>
                                 </div>
                                 <div class="col-lg">
-                                    <div class="form-group">
-                                        <label class="form-label">Hasil Pembagian</label>
-                                        <div class="input-group">
-
-                                            <input type="number" name="berat_sak" id="berat_sak" class="form-control"
-                                                placeholder="0" readonly>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text">Karung
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <h3>
+                                        <em class="icon ni ni-scan mr-2"></em>80 Kg
+                                    </h3>
                                 </div>
+
                             </div>
+                            
                             <br>
                             <div class="form-group">
 
