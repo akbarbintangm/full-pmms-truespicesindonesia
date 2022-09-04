@@ -250,7 +250,7 @@
                                                         <div class="row">
                                                             <div class="col text-right">
                                                                 <button type="button" class=" btn mx-2 btn-success mb-4"
-                                                                    data-toggle="modal" data-target="#modal-print-y">
+                                                                    data-toggle="modal" data-target="#modal-print-table-y">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
@@ -260,16 +260,7 @@
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input finish-check-all form-control"
-                                                                                    id="finish-check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="finish-check-all"></label>
-                                                                            </div>
-                                                                        </th>
+                                                                        
                                                                         <th>No.</th>
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
@@ -285,18 +276,9 @@
                                                                 </thead>
                                                                 <tbody class="table-body">
                                                                     <tr>
-                                                                        <td>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input finish-check-all form-control"
-                                                                                    id="finish-check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="finish-check-all"></label>
-                                                                            </div>
-                                                                        </td>
+                                                                        
                                                                         <td>1</td>
-                                                                        <td>AB</td>
+                                                                        <td>Asem Batang</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
                                                                             <select name="" class="form-control"
@@ -327,18 +309,9 @@
                                                                         </td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td>
-                                                                            <div
-                                                                                class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox"
-                                                                                    class="custom-control-input finish-check-all form-control"
-                                                                                    id="finish-check-all">
-                                                                                <label class="custom-control-label"
-                                                                                    for="finish-check-all"></label>
-                                                                            </div>
-                                                                        </td>
+                                                                        
                                                                         <td>2</td>
-                                                                        <td>SS</td>
+                                                                        <td>Shell Shell</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
                                                                             <select name="" class="form-control"
@@ -537,6 +510,72 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="card card-preview">
+                        <div class="card-inner">
+                            <div class="text-primary bg-white font-weight-bold mb-3 row">
+                                <div class="col-lg">
+                                    <h3>
+                                        <em class="icon ni ni-scan mr-2"></em>Y.SS.EFT.1/040922/Ai.1/1
+                                    </h3>
+                                </div>
+                                <div class="col-lg">
+                                    <h3>
+                                        <em class="icon ni ni-scan mr-2"></em>77 Kg
+                                    </h3>
+                                </div>
+
+                            </div>
+                            <div class="row">
+                                <div class="col-lg">
+
+                                    <div class="form-group">
+                                        <label class="form-label">Ketentuan Karung (Kg)</label>
+                                        <div class="form-control-wrap">
+                                            <select class="form-select form-control">
+                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat
+                                                    Karung - </option>
+                                                <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                <option value="10">10 Kg</option>
+                                                <optgroup label="Shell"></optgroup>
+                                                <option value="15">15 Kg</option>
+                                                <optgroup label="Pala"></optgroup>
+                                                <option value="25">25 Kg</option>
+                                                <option value="50">50 Kg</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label">Hasil Pembagian</label>
+                                        <div class="input-group">
+
+                                            <input type="number" name="berat_sak" id="berat_sak" class="form-control"
+                                                placeholder="7" readonly>
+                                            <div class="input-group-append">
+                                                <span class="input-group-text">Karung
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-group">
+
+                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info"
+                                            data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                <div class="card card-preview bg-transparent text-light">
+                                    <div class="card-inner text-center text-light">
+                                        <h3 class="text-light">
+                                            <span class="h4 text-secondary labelDisabled">7.0 Kg</span>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="form-group text-right mt-3">
                         <button type="button" data-dismiss="modal" data-toggle="modal"
                             class="btn btn-lg btn-outline-light">Batal</button>
@@ -551,11 +590,11 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modal-print-z">
+    <div class="modal fade" id="modal-print-table-y">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Print Label (Z)</h5>
+                    <h5 class="modal-title">Data Finish Goods</h5>
                     <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
@@ -563,27 +602,79 @@
                 <div class="modal-body">
                     <div class="card card-preview">
                         <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3 row">
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>Z.KTM.EFT.1/040922
-                                    </h3>
-                                </div>
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>80 Kg
-                                    </h3>
-                                </div>
+                            <div class="table-responsive-xl">
+                                <table class="display table w-100 table-finish">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                    <input type="checkbox"
+                                                        class="custom-control-input finish-check-all form-control"
+                                                        id="finish-check-all">
+                                                    <label class="custom-control-label" for="finish-check-all"></label>
+                                                </div>
+                                            </th>
+                                            <th>No.</th>
+                                            <th>By Product</th>
+                                            <th>Total Berat</th>
+                                            <th>Lolos/Tidak Lolos</th>
+                                            <th>Berat Bruto (Kg)</th>
+                                            <th>Berat Keranjang (Kg)</th>
+                                            <th>Berat Netto (Kg)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-body">
+                                        <tr>
+                                            <td>
+                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                    <input type="checkbox"
+                                                        class="custom-control-input finish-check-all form-control"
+                                                        id="finish-check-all">
+                                                    <label class="custom-control-label" for="finish-check-all"></label>
+                                                </div>
+                                            </td>
+                                            <td>1</td>
+                                            <td>Asem Batang</td>
+                                            <td>80 Kg</td>
+                                            <td><span class="badge badge-success">Lolos</span>
+                                            </td>
+                                            <td>78 Kg</td>
+                                            <td>1 Kg</td>
+                                            <td>77 Kg</td>
+                                            <td><span class="badge badge-success">UV</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                    <input type="checkbox"
+                                                        class="custom-control-input finish-check-all form-control"
+                                                        id="finish-check-all">
+                                                    <label class="custom-control-label" for="finish-check-all"></label>
+                                                </div>
+                                            </td>
+                                            <td>2</td>
+                                            <td>Shell Shell</td>
+                                            <td>77 Kg</td>
+                                            <td><span class="badge badge-danger">Tidak Lolos</span>
+                                            <td>78 Kg</td>
+                                            <td>1 Kg</td>
+                                            <td>77 Kg</td>
+                                            <td><span class="badge badge-success">UV</span>
+                                            </td>
+                                        </tr>
 
+                                    </tbody>
+                                </table>
                             </div>
-
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="button" data-dismiss="modal" data-toggle="modal"
                             class="btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary"><em
-                                class="icon ni ni-printer mr-2"></em>Print</button>
+                        <button type="button" data-dismiss="modal"  data-toggle="modal" data-target="#modal-print-y" class="button-save btn btn-lg btn-primary">Next<em
+                                class="icon ni ni-arrow-long-right ml-2"></em></button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
