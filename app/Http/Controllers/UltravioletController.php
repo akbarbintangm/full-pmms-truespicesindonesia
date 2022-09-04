@@ -156,112 +156,167 @@ class UltravioletController extends Controller
     public function get_all_finish_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
-            $dataFinishUltraviolet = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
-                ->join('productions', 'productions.id', 'ultraviolets.id_production')
-                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+            $dataFinishSorting = DB::table('share_lines')
+                ->join('users as users1', 'users1.id', 'share_lines.created_by')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('sortings', 'sortings.id_share_line', 'share_lines.id')
                 ->select(
-                    'ultraviolets.id',
-                    'ultraviolets.id_share_line',
-                    'ultraviolets.id_production',
-                    'ultraviolets.id_label',
-                    'ultraviolets.no_bagian',
-                    'label_details.label_detail',
-                    'ultraviolets.berat_netto_sorting',
-                    'ultraviolets.berat_keranjang_ultraviolet',
-                    'ultraviolets.berat_bruto_ultraviolet',
-                    'ultraviolets.berat_netto_ultraviolet',
-                    'ultraviolets.susut_ultraviolet',
-                    'ultraviolets.status_sorting',
-                    'ultraviolets.status',
-                    'ultraviolets.created_at',
-                    'users1.name as created_by'
+                    'sortings.produk_bahan_baku as produk_sorting',
+                    DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.produk_bahan_baku = produk_sorting GROUP BY produk_sorting) AS total_sorting_netto"),
                 )
-                ->where('ultraviolets.status_sorting',1)
-                ->where('ultraviolets.id_share_line', $id)
-                ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->where('label_details.id_label', $idl)
-                ->where('share_lines.id', $id);
-            return Datatables::of($dataFinishUltraviolet)
-                ->addIndexColumn()
-                ->addColumn('check', function ($row) {
-                    $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.production.ultraviolet.finish.check-button', $dataFinishUltraviolet);
-                })
-                ->addColumn('no_bagian', function ($row) {
-                    $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.production.ultraviolet.finish.no-bagian', $dataFinishUltraviolet);
-                })
-                ->addColumn('label_detail', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['label_detail'] = $row->label_detail;
-                    return view('components.production.ultraviolet.finish.label-detail', $dataFinishUltraviolet);
-                })
-                ->addColumn('berat_netto_sorting', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['berat_netto_sorting'] = $row->berat_netto_sorting;
-                    return view('components.production.ultraviolet.finish.berat-netto-sortir', $dataFinishUltraviolet);
-                })
-                ->addColumn('berat_keranjang_ultraviolet', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['berat_keranjang_ultraviolet'] = $row->berat_keranjang_ultraviolet;
-                    return view('components.production.ultraviolet.finish.berat-keranjang-ultraviolet', $dataFinishUltraviolet);
-                })
-                ->addColumn('berat_bruto_ultraviolet', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
-                    return view('components.production.ultraviolet.finish.berat-bruto-ultraviolet', $dataFinishUltraviolet);
-                })
-                ->addColumn('berat_netto_ultraviolet', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
-                    return view('components.production.ultraviolet.finish.berat-netto-ultraviolet', $dataFinishUltraviolet);
-                })
-                ->addColumn('status', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['status'] = $row->status;
-                    return view('components.production.ultraviolet.finish.status', $dataFinishUltraviolet);
-                })
-                ->addColumn('save', function ($row) {
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['status'] = $row->status;
-                    $dataFinishUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
-                    return view('components.production.ultraviolet.finish.button-save', $dataFinishUltraviolet);
-                })
-                ->addColumn('reset', function ($row) {
-                    $dataFinishUltraviolet['status'] = $row->status;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.production.ultraviolet.finish.button-reset', $dataFinishUltraviolet);
-                })
-                /* ->addColumn('keterangan', function($row){
-                        $dataFinishUltraviolet['created_by'] = $row->created_by;
-                        $dataFinishUltraviolet['created_at'] = $row->created_at;
-                        return view('components.production.ultraviolet.finish.date', $dataFinishUltraviolet);
-                    }) */
-                /* ->addColumn('action', function($row){
-                        $dataFinishUltraviolet['id'] = $row->id;
-                        return view('components.production.ultraviolet.finish.button-action', $dataFinishUltraviolet);
-                    }) */
-                ->rawColumns([
-                    'check',
-                    'no_bagian',
-                    'label_detail',
-                    'berat_netto_sorting',
-                    'berat_bruto_ultraviolet',
-                    'berat_keranjang_ultraviolet',
-                    'berat_netto_ultraviolet',
-                    'status',
-                    'save',
-                    'reset'
-                    /* ,'keterangan',
-                        'action' */
-                ])
-                ->escapeColumns([])
-                ->make();
+                ->where('sortings.status_sorting',1)
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->whereNot('sortings.status',1)
+                ->groupBy('produk_sorting')
+                ->get();
+            $dataFinishCutting = DB::table('share_lines')
+                ->join('users as users1', 'users1.id', 'share_lines.created_by')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('cuttings', 'cuttings.id_share_line', 'share_lines.id')
+                ->select(
+                    'cuttings.produk_bahan_baku as produk_cutting',
+                    DB::raw("(SELECT SUM(cuttings.berat_netto_cutting) FROM cuttings WHERE cuttings.produk_bahan_baku = produk_cutting GROUP BY produk_cutting) AS total_cutting_netto"),
+                )
+                ->where('cuttings.status_sorting',1)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->groupBy('produk_cutting')
+                ->get();
+            $lastKeyFinish = 0;
+            foreach($dataFinishSorting as $key=>$dataFinishSorting) {
+                $productLists = $dataFinishSorting->produk_sorting;
+                $totalWeights = $dataFinishSorting->total_sorting_netto;
+                $statusFinal = '
+                    <select name="status_final" class="select-status select-status-'.$key.' form-control" id="select-status-'.$key.'">
+                        <option value="0" selected disabled>- Pilih Status -</option>
+                        <option value="1">Lolos</option>
+                        <option value="0">Tidak Lolos</option>
+                    </select>
+                ';
+                $brutoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$key.'" data-idx="'.$key.'" id="finish-berat-bruto-ultraviolet-'.$key.'" name="ultraviolet['.$key.'][berat_bruto_ultraviolet]" type="number"
+                            class="berat-bruto-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $cartUV = '
+                    <div class="form-group">
+                        <input data-id="'.$key.'" data-idx="'.$key.'" id="finish-berat-keranjang-ultraviolet-'.$key.'" name="ultraviolet['.$key.'][berat_keranjang_ultraviolet]" type="number"
+                            class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $nettoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$key.'" data-idx="'.$key.'" id="finish-berat-netto-ultraviolet-'.$key.'" name="ultraviolet['.$key.'][berat_netto_ultraviolet]" type="number"
+                            class="berat-netto-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $shrinkUV = '
+                    <div class="form-group">
+                        <input data-id="'.$key.'" data-idx="'.$key.'" id="finish-susut-ultraviolet-'.$key.'" name="ultraviolet['.$key.'][susut_ultraviolet]" type="number"
+                            class="susut-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $statusUV = '
+                    <span class="badge badge-circle badge-success text-dark">
+                        UV
+                    </span>
+                ';
+                $save = '
+                    <a data-id="'.$key.'" data-idx="'.$key.'" id="finish-print-button-'.$key.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
+                        <em class="icon ni ni-check"></em>
+                    </a>
+                ';
+                $reset = '
+                    <a data-id="'.$key.'" data-idx="'.$key.'" id="reset-row-'.$key.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                        <em class="icon ni ni-undo"></em>
+                    </a>
+                ';
+                $data[] = [
+                    'number'=>$key,
+                    'product'=>$productLists,
+                    'total_weights'=>$totalWeights.' Kg',
+                    'status_final'=>$statusFinal,
+                    'berat_bruto_ultraviolet'=>$brutoUV,
+                    'berat_keranjang_ultraviolet'=>$cartUV,
+                    'berat_netto_ultraviolet'=>$nettoUV,
+                    'susut_ultraviolet'=>$shrinkUV,
+                    'status'=>$statusUV,
+                    'save'=>$save,
+                    'reset'=>$reset,
+                    'code'=>1
+                ];
+                $lastKeyFinish = $key;
+            }
+            foreach($dataFinishCutting as $key=>$dataFinishCutting) {
+                $lastKeyCutting = $lastKeyFinish + 1;
+                $productLists = $dataFinishCutting->produk_cutting;
+                $totalWeights = $dataFinishCutting->total_cutting_netto;
+                $statusFinal = '
+                    <select name="status_final" class="select-status select-status-'.$lastKeyCutting.' form-control" id="select-status-'.$lastKeyCutting.'">
+                        <option value="0" selected disabled>- Pilih Status -</option>
+                        <option value="1">Lolos</option>
+                        <option value="0">Tidak Lolos</option>
+                    </select>
+                ';
+                $brutoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="finish-berat-bruto-ultraviolet-'.$lastKeyCutting.'" name="ultraviolet['.$lastKeyCutting.'][berat_bruto_ultraviolet]" type="number"
+                            class="berat-bruto-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $cartUV = '
+                    <div class="form-group">
+                        <input data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="finish-berat-keranjang-ultraviolet-'.$lastKeyCutting.'" name="ultraviolet['.$lastKeyCutting.'][berat_keranjang_ultraviolet]" type="number"
+                            class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $nettoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="finish-berat-netto-ultraviolet-'.$lastKeyCutting.'" name="ultraviolet['.$lastKeyCutting.'][berat_netto_ultraviolet]" type="number"
+                            class="berat-netto-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $shrinkUV = '
+                    <div class="form-group">
+                        <input data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="finish-susut-ultraviolet-'.$lastKeyCutting.'" name="ultraviolet['.$lastKeyCutting.'][susut_ultraviolet]" type="number"
+                            class="susut-ultraviolet input-control input-finish form-control form-control-outlined" placeholder="0" value="0">
+                    </div>
+                ';
+                $statusUV = '
+                    <span class="badge badge-circle badge-success text-dark">
+                        UV
+                    </span>
+                ';
+                $save = '
+                    <a data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="finish-print-button-'.$lastKeyCutting.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
+                        <em class="icon ni ni-check"></em>
+                    </a>
+                ';
+                $reset = '
+                    <a data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="reset-row-'.$lastKeyCutting.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                        <em class="icon ni ni-undo"></em>
+                    </a>
+                ';
+                $data[] = [
+                    'number'=>$lastKeyCutting,
+                    'product'=>$productLists,
+                    'total_weights'=>$totalWeights.' Kg',
+                    'status_final'=>$statusFinal,
+                    'berat_bruto_ultraviolet'=>$brutoUV,
+                    'berat_keranjang_ultraviolet'=>$cartUV,
+                    'berat_netto_ultraviolet'=>$nettoUV,
+                    'susut_ultraviolet'=>$shrinkUV,
+                    'status'=>$statusUV,
+                    'save'=>$save,
+                    'reset'=>$reset,
+                    'code'=>1
+                ];
+            }
+            return json_encode($data);
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
@@ -270,112 +325,87 @@ class UltravioletController extends Controller
     public function get_all_reject_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
-            $dataRejectUltraviolet = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
-                ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
-                ->join('productions', 'productions.id', 'ultraviolets.id_production')
-                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+            $dataRejectSorting = DB::table('share_lines')
+                ->join('users as users1', 'users1.id', 'share_lines.created_by')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('sortings', 'sortings.id_share_line', 'share_lines.id')
                 ->select(
-                    'ultraviolets.id',
-                    'ultraviolets.id_share_line',
-                    'ultraviolets.id_production',
-                    'ultraviolets.id_label',
-                    'ultraviolets.no_bagian',
-                    'label_details.label_detail',
-                    'ultraviolets.berat_netto_sorting',
-                    'ultraviolets.berat_keranjang_ultraviolet',
-                    'ultraviolets.berat_bruto_ultraviolet',
-                    'ultraviolets.berat_netto_ultraviolet',
-                    'ultraviolets.susut_ultraviolet',
-                    'ultraviolets.status_sorting',
-                    'ultraviolets.status',
-                    'ultraviolets.created_at',
-                    'users1.name as created_by'
+                    'sortings.produk_bahan_baku as produk_sorting',
+                    DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.produk_bahan_baku = produk_sorting GROUP BY produk_sorting) AS total_sorting_netto"),
                 )
-                ->where('ultraviolets.status_sorting',0)
-                ->where('ultraviolets.id_share_line', $id)
-                ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->where('label_details.id_label', $idl)
-                ->where('share_lines.id', $id);
-            return Datatables::of($dataRejectUltraviolet)
-                ->addIndexColumn()
-                ->addColumn('check', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.production.ultraviolet.reject.check-button', $dataRejectUltraviolet);
-                })
-                ->addColumn('no_bagian', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.production.ultraviolet.reject.no-bagian', $dataRejectUltraviolet);
-                })
-                ->addColumn('label_detail', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['label_detail'] = $row->label_detail;
-                    return view('components.production.ultraviolet.reject.label-detail', $dataRejectUltraviolet);
-                })
-                ->addColumn('berat_netto_sorting', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['berat_netto_sorting'] = $row->berat_netto_sorting;
-                    return view('components.production.ultraviolet.reject.berat-netto-sortir', $dataRejectUltraviolet);
-                })
-                ->addColumn('berat_keranjang_ultraviolet', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['berat_keranjang_ultraviolet'] = $row->berat_keranjang_ultraviolet;
-                    return view('components.production.ultraviolet.reject.berat-keranjang-ultraviolet', $dataRejectUltraviolet);
-                })
-                ->addColumn('berat_bruto_ultraviolet', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
-                    return view('components.production.ultraviolet.reject.berat-bruto-ultraviolet', $dataRejectUltraviolet);
-                })
-                ->addColumn('berat_netto_ultraviolet', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
-                    return view('components.production.ultraviolet.reject.berat-netto-ultraviolet', $dataRejectUltraviolet);
-                })
-                ->addColumn('status', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['status'] = $row->status;
-                    return view('components.production.ultraviolet.reject.status', $dataRejectUltraviolet);
-                })
-                ->addColumn('save', function ($row) {
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['status'] = $row->status;
-                    $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
-                    return view('components.production.ultraviolet.reject.button-save', $dataRejectUltraviolet);
-                })
-                ->addColumn('reset', function ($row) {
-                    $dataRejectUltraviolet['status'] = $row->status;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.production.ultraviolet.reject.button-reset', $dataRejectUltraviolet);
-                })
-                /* ->addColumn('keterangan', function($row){
-                        $dataRejectUltraviolet['created_by'] = $row->created_by;
-                        $dataRejectUltraviolet['created_at'] = $row->created_at;
-                        return view('components.production.ultraviolet.reject.date', $dataRejectUltraviolet);
-                    }) */
-                /* ->addColumn('action', function($row){
-                        $dataRejectUltraviolet['id'] = $row->id;
-                        return view('components.production.ultraviolet.reject.button-action', $dataRejectUltraviolet);
-                    }) */
-                ->rawColumns([
-                    'check',
-                    'no_bagian',
-                    'label_detail',
-                    'berat_netto_sorting',
-                    'berat_bruto_ultraviolet',
-                    'berat_keranjang_ultraviolet',
-                    'berat_netto_ultraviolet',
-                    'status',
-                    'save',
-                    'reset'
-                    /* ,'keterangan',
-                        'action' */
-                ])
-                ->escapeColumns([])
-                ->make();
+                ->where('sortings.status_sorting',0)
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->whereNot('sortings.status',1)
+                ->groupBy('produk_sorting')
+                ->get();
+            $dataRejectCutting = DB::table('share_lines')
+                ->join('users as users1', 'users1.id', 'share_lines.created_by')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('cuttings', 'cuttings.id_share_line', 'share_lines.id')
+                ->select(
+                    'cuttings.produk_bahan_baku as produk_cutting',
+                    DB::raw("(SELECT SUM(cuttings.berat_netto_cutting) FROM cuttings WHERE cuttings.produk_bahan_baku = produk_cutting GROUP BY produk_cutting) AS total_cutting_netto"),
+                )
+                ->where('cuttings.status_sorting',0)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->groupBy('produk_cutting')
+                ->get();
+            $lastKeyReject = 0;
+            foreach($dataRejectSorting as $key=>$dataRejectSorting) {
+                $checkPrint = '
+                    <div class="custom-control custom-control-sm custom-checkbox">
+                        <input data-id="'.$key.'" data-idx="'.$key.'" id="reject-check-'.$key.'" name="check[]" type="checkbox"
+                            class="reject-check-'.$key.' checker reject-checker custom-control-input form-control">
+                        <label class="custom-control-label" for="reject-check-'.$key.'"></label>
+                    </div>
+                ';
+                $productLists = $dataRejectSorting->produk_sorting;
+                $totalWeights = $dataRejectSorting->total_sorting_netto;
+                $statusUV = '
+                    <span class="badge badge-circle badge-success text-dark">
+                        UV
+                    </span>
+                ';
+                $data[] = [
+                    'check'=>$checkPrint,
+                    'number'=>$key,
+                    'product'=>$productLists,
+                    'total_weights'=>$totalWeights.' Kg',
+                    'status'=>$statusUV,
+                    'code'=>1
+                ];
+                $lastKeyReject = $key;
+            }
+            foreach($dataRejectCutting as $key=>$dataRejectCutting) {
+                $lastKeyCutting = $lastKeyReject + 1;
+                $checkPrint = '
+                    <div class="custom-control custom-control-sm custom-checkbox">
+                        <input data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="reject-check-'.$lastKeyCutting.'" name="check[]" type="checkbox"
+                            class="reject-check-'.$lastKeyCutting.' checker reject-checker custom-control-input form-control">
+                        <label class="custom-control-label" for="reject-check-'.$lastKeyCutting.'"></label>
+                    </div>
+                ';
+                $productLists = $dataRejectCutting->produk_cutting;
+                $totalWeights = $dataRejectCutting->total_cutting_netto;
+                $statusUV = '
+                    <span class="badge badge-circle badge-success text-dark">
+                        UV
+                    </span>
+                ';
+                $data[] = [
+                    'check'=>$checkPrint,
+                    'number'=>$lastKeyCutting,
+                    'product'=>$productLists,
+                    'total_weights'=>$totalWeights.' Kg',
+                    'status'=>$statusUV,
+                    'code'=>1
+                ];
+            }
+            return json_encode($data);
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }

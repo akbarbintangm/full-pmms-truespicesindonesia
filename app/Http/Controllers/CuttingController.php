@@ -1011,15 +1011,15 @@ class CuttingController extends Controller
                         'updated_at' => Carbon::now()
                     ));
                 if($cutting_update) {
-                    $get_netto_sorting = DB::table('sortings')
+                    /* $get_netto_sorting = DB::table('sortings')
                         ->select('sortings.*')
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian', $sid)
                         ->where('sortings.id',$zid)
                         ->pluck('sortings.berat_netto_sorting')
-                        ->first();
-                    $getFinishCutting = DB::table('cuttings')
+                        ->first(); */
+                    /* $getFinishCutting = DB::table('cuttings')
                         ->select('cuttings.*')
                         ->where('cuttings.id_share_line', $id)
                         ->where('cuttings.id_production', $idp)
@@ -1038,8 +1038,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id',$zid)
                         ->where('cuttings.status_sorting',0)
                         ->pluck('cuttings.berat_netto_cutting')
-                        ->first();
-                    $shrinkCutting = ($get_netto_sorting - ($getFinishCutting + $getRejectCutting));
+                        ->first(); */
+                    $shrinkCutting = (/* $get_netto_sorting -  */($request['berat_netto_cutting'] - $request['berat_bruto_cutting']));
                     $calcShrinkCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $id)
                         ->where('cuttings.id_production', $idp)

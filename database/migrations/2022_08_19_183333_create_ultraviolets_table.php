@@ -20,13 +20,16 @@ return new class extends Migration
             $table->bigInteger('id_share_line');
             $table->bigInteger('no_bagian');
             $table->string('produk_bahan_baku');
-            $table->float('berat_netto_sorting', 10, 2);
             $table->float('berat_bruto_ultraviolet', 10, 2);
             $table->float('berat_keranjang_ultraviolet', 10, 2);
             $table->float('berat_netto_ultraviolet', 10, 2);
             $table->float('susut_ultraviolet', 10, 2);
             $table->integer('status_sorting');
             $table->integer('status_final')->nullable();
+            $table->float('total_berat', 10, 2)->nullable();
+            $table->float('ketentuan_karung', 10, 2)->nullable();
+            $table->float('hasil_bagi_karung', 10, 2)->nullable();
+            $table->float('sisa_hasil_berat', 10, 2)->nullable();
             $table->string('label_ultraviolet')->nullable();
             $table->string('label_ultraviolet_barcode')->nullable();
             $table->integer('status');
