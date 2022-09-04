@@ -299,8 +299,10 @@
                                                                         <td>AB</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
-                                                                            <select name="" class="form-control" id="">
-                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                            <select name="" class="form-control"
+                                                                                id="">
+                                                                                <option value="" selected disabled>-
+                                                                                    Pilih Status -</option>
                                                                                 <option value="">Lolos</option>
                                                                                 <option value="">Tidak Lolos</option>
                                                                             </select>
@@ -339,8 +341,10 @@
                                                                         <td>SS</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
-                                                                            <select name="" class="form-control" id="">
-                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                            <select name="" class="form-control"
+                                                                                id="">
+                                                                                <option value="" selected disabled>-
+                                                                                    Pilih Status -</option>
                                                                                 <option value="">Lolos</option>
                                                                                 <option value="">Tidak Lolos</option>
                                                                             </select>
@@ -372,8 +376,7 @@
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button type="button"
-                                                                    class=" btn mx-2 btn-danger mb-4"
+                                                                <button type="button" class=" btn mx-2 btn-danger mb-4"
                                                                     data-toggle="modal" data-target="#modal-print-z">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
@@ -423,8 +426,10 @@
                                                                         <td>X.CL.KDK.1/1</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
-                                                                            <select name="" class="form-control" id="">
-                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                            <select name="" class="form-control"
+                                                                                id="">
+                                                                                <option value="" selected disabled>-
+                                                                                    Pilih Status -</option>
                                                                                 <option value="">Lolos</option>
                                                                                 <option value="">Tidak Lolos</option>
                                                                             </select>
@@ -463,8 +468,10 @@
                                                                         <td>X.CL.KDK.1/1</td>
                                                                         <td>80 Kg</td>
                                                                         <td>
-                                                                            <select name="" class="form-control" id="">
-                                                                                <option value="" selected disabled>- Pilih Status -</option>
+                                                                            <select name="" class="form-control"
+                                                                                id="">
+                                                                                <option value="" selected disabled>-
+                                                                                    Pilih Status -</option>
                                                                                 <option value="">Lolos</option>
                                                                                 <option value="">Tidak Lolos</option>
                                                                             </select>
@@ -519,10 +526,18 @@
                 <div class="modal-body">
                     <div class="card card-preview">
                         <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3">
-                                <h3>
-                                    <em class="icon ni ni-scan mr-2"></em>Y.AB.EFT.1/040922/Ai.1/1
-                                </h3>
+                            <div class="text-primary bg-white font-weight-bold mb-3 row">
+                                <div class="col-lg">
+                                    <h3>
+                                        <em class="icon ni ni-scan mr-2"></em>Y.AB.EFT.1/040922/Ai.1/1
+                                    </h3>
+                                </div>
+                                <div class="col-lg">
+                                    <h3>
+                                        <em class="icon ni ni-scan mr-2"></em>80 Kg
+                                    </h3>
+                                </div>
+
                             </div>
                             <div class="row">
                                 <div class="col-lg">
@@ -550,7 +565,7 @@
                                         <div class="input-group">
 
                                             <input type="number" name="berat_sak" id="berat_sak" class="form-control"
-                                                placeholder="0" readonly>
+                                                placeholder="8" readonly>
                                             <div class="input-group-append">
                                                 <span class="input-group-text">Karung
                                                 </span>
@@ -567,7 +582,7 @@
                                 <div class="card card-preview bg-transparent text-light">
                                     <div class="card-inner text-center text-light">
                                         <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">0.8 Kg</span>
+                                            <span class="h4 text-secondary labelDisabled">0.0 Kg</span>
                                         </h3>
                                     </div>
                                 </div>
