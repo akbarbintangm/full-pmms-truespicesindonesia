@@ -624,7 +624,7 @@ class UltravioletController extends Controller
 
     public function store(Request $request, $id, $idp, $idl, $sid)
     {
-        //if ($request->ajax()) {
+        //if ($request->ajax()) { wkwk
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $ultraviolet_data = DB::table('ultraviolets')
                 ->where('id_share_line', $id)
