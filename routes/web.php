@@ -321,12 +321,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/get-complete-reject', 'get_complete_reject_ultraviolet')->name('complete-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_ultraviolet')->name('all-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/view/{data}', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/view/{data}', 'view_print_reject_ultraviolet')->name('view-print-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/store/{data}', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/store/{data}', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/add/{zid}', 'store')->name('tambah-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
+        // Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/view', 'view_print_reject_ultraviolet')->name('view-print-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/add', 'store')->name('tambah-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy', 'destroy')->name('hapus-ultraviolet');
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {

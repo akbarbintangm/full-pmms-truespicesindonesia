@@ -261,7 +261,7 @@
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button type="button" class=" btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
+                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
                                                                 </button>
@@ -273,8 +273,8 @@
                                                                     <tr>
                                                                         <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                                                <label class="custom-control-label" for="finish-check-all"></label>
+                                                                                <input type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
+                                                                                <label class="custom-control-label" for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No.</th>
@@ -283,40 +283,7 @@
                                                                         <th>Status</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">
-                                                                    <tr>
-                                                                        <td>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                                                <label class="custom-control-label" for="finish-check-all"></label>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>1</td>
-                                                                        <td>Kulit Tempel</td>
-                                                                        <td>80 Kg</td>
-
-                                                                        <td><span class="badge badge-success">UV</span>
-                                                                        </td>
-
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                                                <label class="custom-control-label" for="finish-check-all"></label>
-                                                                            </div>
-                                                                        </td>
-                                                                        <td>2</td>
-                                                                        <td>BWP</td>
-                                                                        <td>80 Kg</td>
-
-                                                                        <td><span class="badge badge-success">UV</span>
-                                                                        </td>
-
-                                                                    </tr>
-
-                                                                </tbody>
+                                                                <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -347,13 +314,13 @@
                     <div class="card card-preview">
                         <div class="card-inner">
                             <div class="table-responsive-xl">
-                                <table class="display table w-100">
+                                <table class="table w-100 table-ultraviolet-finish">
                                     <thead>
                                         <tr>
                                             <th>
                                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                    <label class="custom-control-label" for="finish-check-all"></label>
+                                                    <input type="checkbox" class="custom-control-input ultraviolet-finish-check-all form-control" id="ultraviolet-finish-check-all">
+                                                    <label class="custom-control-label" for="ultraviolet-finish-check-all"></label>
                                                 </div>
                                             </th>
                                             <th>No.</th>
@@ -363,54 +330,18 @@
                                             <th>Berat Bruto (Kg)</th>
                                             <th>Berat Keranjang (Kg)</th>
                                             <th>Berat Netto (Kg)</th>
+                                            <th>Susut (Kg)</th>
                                             <th>Status</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="table-body">
-                                        <tr>
-                                            <td>
-                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                    <label class="custom-control-label" for="finish-check-all"></label>
-                                                </div>
-                                            </td>
-                                            <td>1</td>
-                                            <td>Asem Batang</td>
-                                            <td>80 Kg</td>
-                                            <td><span class="badge badge-success">Lolos</span>
-                                            </td>
-                                            <td>78 Kg</td>
-                                            <td>1 Kg</td>
-                                            <td>77 Kg</td>
-                                            <td><span class="badge badge-success">UV</span>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>
-                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                    <label class="custom-control-label" for="finish-check-all"></label>
-                                                </div>
-                                            </td>
-                                            <td>2</td>
-                                            <td>Shell Shell</td>
-                                            <td>77 Kg</td>
-                                            <td><span class="badge badge-danger">Tidak Lolos</span>
-                                            <td>78 Kg</td>
-                                            <td>1 Kg</td>
-                                            <td>77 Kg</td>
-                                            <td><span class="badge badge-success">UV</span>
-                                            </td>
-                                        </tr>
-
-                                    </tbody>
+                                    <tbody class="table-body"></tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-y" class="button-save btn btn-lg btn-primary">Next<em
+                        <button type="button" data-dismiss="modal" data-toggle="modal" class="button-cancel-view btn btn-lg btn-outline-light">Batal</button>
+                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-y" class="button-add-finish btn btn-lg btn-primary">Next<em
                                 class="icon ni ni-arrow-long-right ml-2"></em></button>
                     </div>
                 </div>
@@ -431,135 +362,10 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="card card-preview">
-                        <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3 row">
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>Y.AB.EFT.1/040922/Ai.1/1
-                                    </h3>
-                                </div>
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>77 Kg
-                                    </h3>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-lg">
-
-                                    <div class="form-group">
-                                        <label class="form-label">Ketentuan Karung (Kg)</label>
-                                        <div class="form-control-wrap">
-                                            <select class="form-select form-control">
-                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat
-                                                    Karung - </option>
-                                                <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                <option value="10">10 Kg</option>
-                                                <optgroup label="Shell"></optgroup>
-                                                <option value="15">15 Kg</option>
-                                                <optgroup label="Pala"></optgroup>
-                                                <option value="25">25 Kg</option>
-                                                <option value="50">50 Kg</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg">
-                                    <div class="form-group">
-                                        <label class="form-label">Hasil Pembagian</label>
-                                        <div class="input-group">
-
-                                            <input type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="7" readonly>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text">Karung
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <br>
-                            <div class="form-group">
-
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
-                                <div class="card card-preview bg-transparent text-light">
-                                    <div class="card-inner text-center text-light">
-                                        <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">7.0 Kg</span>
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card card-preview">
-                        <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3 row">
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>Y.SS.EFT.1/040922/Ai.1/1
-                                    </h3>
-                                </div>
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>77 Kg
-                                    </h3>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-lg">
-
-                                    <div class="form-group">
-                                        <label class="form-label">Ketentuan Karung (Kg)</label>
-                                        <div class="form-control-wrap">
-                                            <select class="form-select form-control">
-                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat
-                                                    Karung - </option>
-                                                <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                <option value="10">10 Kg</option>
-                                                <optgroup label="Shell"></optgroup>
-                                                <option value="15">15 Kg</option>
-                                                <optgroup label="Pala"></optgroup>
-                                                <option value="25">25 Kg</option>
-                                                <option value="50">50 Kg</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg">
-                                    <div class="form-group">
-                                        <label class="form-label">Hasil Pembagian</label>
-                                        <div class="input-group">
-
-                                            <input type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="7" readonly>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text">Karung
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <br>
-                            <div class="form-group">
-
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
-                                <div class="card card-preview bg-transparent text-light">
-                                    <div class="card-inner text-center text-light">
-                                        <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">7.0 Kg</span>
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="print-finish"></div>
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
+                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-table-y" class="button-cancel-print btn btn-lg btn-outline-light"><em
+                                class="icon ni ni-arrow-long-left ml-2"></em>Kembali</button>
                         <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
                     </div>
                 </div>
@@ -574,6 +380,7 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         function reloadCountUltraviolet(data) {
             $.ajaxSetup({
@@ -803,6 +610,87 @@
                 }
             });
         }
+
+        function reloadTableFinishUV($data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('complete-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    var table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable();
+                    table_finish_ultraviolet.destroy();
+                },
+                success: function(data) {
+                    table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable({
+                        data: data,
+                        columns: [{
+                                data: 'check',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'number',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'product',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'total_weights',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'status_final',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'berat_bruto_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'berat_keranjang_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'berat_netto_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'susut_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'status',
+                                orderable: true,
+                                searchable: true
+                            }
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+        }
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -812,49 +700,74 @@
             var token = '{{ Session::token() }}';
             var table_finish = $('.table-finish').DataTable();
             var table_reject = $('.table-reject').DataTable();
+            var table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable();
             table_finish.destroy();
             table_reject.destroy();
+            table_finish_ultraviolet.destroy();
             reloadTableFinish();
             reloadTableReject();
-            //reloadTableReject();
+            reloadTableFinishUV();
             var popupWindow = null;
-            /* $('.print-all-finish').attr('disabled', 'disabled');
-            $('.print-all-reject').attr('disabled', 'disabled'); */
+            $('.print-all-reject').attr('disabled', 'disabled');
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
                 reloadTableReject();
+                reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
-                $('.finish-check-all').prop('checked', false);
+                $('.ultraviolet-finish-check-all').prop('checked', false);
                 $('.reject-check-all').prop('checked', false);
             });
             $(document).on('click', '.tab-reject-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
                 reloadTableReject();
+                reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
-                $('.finish-check-all').prop('checked', false);
+                $('.ultraviolet-finish-check-all').prop('checked', false);
                 $('.reject-check-all').prop('checked', false);
             });
-            $('.table tbody').on('click', '.finish-checker', function() {
+            $(document).on('click', '.button-cancel-view', function(e) {
+                e.preventDefault();
+                reloadTableFinish();
+                reloadTableReject();
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                $('.ultraviolet-finish-check-all').prop('checked', false);
+                $('.reject-check-all').prop('checked', false);
+            });
+            $(document).on('click', '.button-cancel-print', function(e) {
+                e.preventDefault();
+                reloadTableFinish();
+                reloadTableReject();
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                $('.ultraviolet-finish-check-all').prop('checked', false);
+                $('.reject-check-all').prop('checked', false);
+            });
+            $('.table tbody').on('click', '.ultraviolet-finish-checker', function() {
                 if ($(this).prop('checked') != true) {
-                    $('.finish-check-all').prop('checked', false);
+                    $('.ultraviolet-finish-check-all').prop('checked', false);
                 }
-                let all_checked = $('.table tbody .finish-checker:checked');
+                let all_checked = $('.table tbody .ultraviolet-finish-checker:checked');
                 let status_print = (all_checked.length > 0);
                 $('.print-all-finish').prop('disabled', !status_print);
             });
-            $(document).on('click', '.finish-check-all', function() {
-                var checkAll = $('.finish-check-all').prop('checked');
+            $(document).on('click', '.ultraviolet-finish-check-all', function() {
+                var checkAll = $('.ultraviolet-finish-check-all').prop('checked');
                 if (checkAll) {
-                    $('.finish-checker').prop('checked', true);
+                    $('.ultraviolet-finish-checker').prop('checked', true);
                     $('.print-all-finish').removeAttr('disabled', 'disabled');
                 } else {
-                    $('.finish-checker').prop('checked', false);
+                    $('.ultraviolet-finish-checker').prop('checked', false);
                     $('.print-all-finish').attr('disabled', 'disabled');
                 }
             });
@@ -876,18 +789,104 @@
                     $('.print-all-reject').attr('disabled', 'disabled');
                 }
             });
+            $(document).on('click', '.button-add-finish', function(e) {
+                var checksackdata = [];
+                $('.checker:checked').each(function(e) {
+                    checksackdata.push($(this).data('idx'));
+                });
+                var url_print_all = "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                $.ajax({
+                    url: url_print_all,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        data_finish: checksackdata
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {
+                        $('.print-finish').addClass('text-center').html('<b class="text-dark text-center font-weight-bold lead">Loading...</b>');
+                    },
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.print-finish').addClass('text-center').html('<b class="text-danger text-center font-weight-bold lead">Data Gagal dimuat!</b>');
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.print-finish').removeClass('text-center').html('');
+                            $.each(data.elements, function(index, value) {
+                                $('.print-finish').append(value.elements);
+                                $('.sack-select').select2();
+                            });
+                            console.log(data.elements);
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        $('.print-finish').addClass('text-center').html('<b class="text-danger text-center font-weight-bold lead">Data Gagal dimuat!</b>');
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('change', '.sack-select', function(e) {
+                e.preventDefault();
+                var sid = $(this).closest('.loop-print-finish').find('.loop-print-finish').data('id');
+                var data_label = $(this).closest('.loop-print-finish').find('.data-label').html();
+                var total_weights = parseFloat($(this).closest('.loop-print-finish').find('.total-weights').html()) || 0;
+                var sack_select = $(this).closest('.loop-print-finish').find('.sack-select').val();
+                var total_sack = parseInt($(this).closest('.loop-print-finish').find('.total-sack').html());
+                var residual_quotient = parseFloat($(this).closest('.loop-print-finish').find('.residual-quotient').html()) || 0;
+                var total_sack = ~~(total_weights / sack_select);
+                var total_residual = total_weights % sack_select;
+                $(this).closest('.loop-print-finish').find('.total-sack').val(total_sack);
+                $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual);
+            });
             $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all =
-                    "";
+                var url_print_all = "";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
                 centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadTableFinish();
+                reloadTableReject();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
@@ -912,6 +911,8 @@
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
                 centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadTableFinish();
+                reloadTableReject();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
@@ -919,7 +920,7 @@
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: 'Berhasil Print Beberapa Label',
+                    title: 'Berhasil Print Reject Beberapa Label',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true
@@ -938,12 +939,17 @@
                 var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx)
                     .val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
+                var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
+                var finish_susut = parseFloat($('#finish-susut-ultraviolet-' + idx).val()) || 0;
+                var total_weight = parseFloat($('#total-weight-' + idx).html()) || 0;
                 total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                total_susut = total_weight - total_netto_finish;
                 $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                 $('#finish-berat-bruto-ultraviolet-' + idx).on('click', function() {
                     $(this).select().val('');
                 }).on('change', function() {
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#finish-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e
@@ -966,10 +972,11 @@
                         }
                     });
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut);
                     $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
                         'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
-                var reject_berat_netto_sorting = parseFloat($('#reject-berat-netto-sorting-' + idx)
+                /* var reject_berat_netto_sorting = parseFloat($('#reject-berat-netto-sorting-' + idx)
                     .val()) || 0;
                 var reject_berat_bruto = parseFloat($('#reject-berat-bruto-ultraviolet-' + idx).val()) || 0;
                 var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-ultraviolet-' + idx)
@@ -1005,37 +1012,44 @@
                     $('#reject-berat-netto-ultraviolet-' + idx).val(total_netto_reject);
                     $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
                         'disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                });
+                }); */
             });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('tr').find('#loop-delete').val();
-                var zid = $(this).closest('tr').find('#zid').val();
-                var berat_netto_sorting = $(this).closest('tr').find('.berat-netto-sorting').val();
+                var sid = $(this).closest('tr').find('#print-value').data('id');
+                var sorting_status = $(this).closest('tr').find('#print-value').data('status-sorting');
+                var status_final = $(this).closest('tr').find('.select-status').val();
+                var total_weight = $(this).closest('tr').find('.total-weight').html();
+                var product_name = $(this).closest('tr').find('.product-name').html();
                 var berat_bruto_ultraviolet = $(this).closest('tr').find('.berat-bruto-ultraviolet').val();
-                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet')
-                    .val();
+                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
                 var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
-                var url_save =
-                    '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid', ':zid']) }}';
+                var susut_ultraviolet = $(this).closest('tr').find('.susut-ultraviolet').val();
+                var url_save = '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
                 url_save = url_save.replace(':sid', sid);
-                url_save = url_save.replace(':zid', zid);
                 $.ajax({
                     url: url_save,
                     type: 'GET',
                     _token: token,
                     enctype: 'multipart/form-data',
                     data: {
-                        berat_netto_sorting: berat_netto_sorting,
                         berat_bruto_ultraviolet: berat_bruto_ultraviolet,
                         berat_keranjang_ultraviolet: berat_keranjang_ultraviolet,
                         berat_netto_ultraviolet: berat_netto_ultraviolet,
+                        susut_ultraviolet: susut_ultraviolet,
+                        produk_bahan_baku: product_name,
+                        status_sorting: sorting_status,
+                        status_final: status_final,
+                        total_berat: total_weight
                     },
                     dataType: 'json',
                     async: true,
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
@@ -1050,6 +1064,9 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
@@ -1106,6 +1123,9 @@
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
@@ -1120,6 +1140,9 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
