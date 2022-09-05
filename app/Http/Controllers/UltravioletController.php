@@ -167,79 +167,96 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->get();
-            foreach($dataFinishUltraviolet as $key=>$dataFinishUltraviolet) {
-                $newKey = $key+1;
-                $checkPrint = '
-                    <div class="custom-control custom-control-sm custom-checkbox">
-                        <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="ultraviolet-finish-check-'.$dataFinishUltraviolet->id.'" name="check[]" type="checkbox"
-                            class="ultraviolet-finish-check-'.$dataFinishUltraviolet->id.' checker ultraviolet-finish-checker custom-control-input form-control">
-                        <label class="custom-control-label" for="ultraviolet-finish-check-'.$dataFinishUltraviolet->id.'"></label>
-                    </div>
-                ';
-                $productLists = '
-                    <b id="product-name-'.$dataFinishUltraviolet->id.'" class="product-name">'.$dataFinishUltraviolet->produk_bahan_baku.'</b>
-                ';
-                $totalWeights = '
-                    <input type="hidden" id="print-value" class="print-value" data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" data-status-sorting="'.$dataFinishUltraviolet->status_sorting.'" hidden>
-                    <b id="total-weight-'.$dataFinishUltraviolet->id.'" class="total-weight">'.$dataFinishUltraviolet->total_berat.'</b> Kg
-                ';
-                if($dataFinishUltraviolet->status_final == '1') {
-                    $statusFinal = '
-                        <select name="status_final" class="select-status select-status-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataFinishUltraviolet->id.'" disabled>
-                            <option value="'.$dataFinishUltraviolet->status_final.'" selected disabled>Lolos</option>
-                        </select>
+            if($dataFinishUltraviolet) {
+                foreach($dataFinishUltraviolet as $key=>$dataFinishUltraviolet) {
+                    $newKey = $key+1;
+                    $checkPrint = '
+                        <div class="custom-control custom-control-sm custom-checkbox">
+                            <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="ultraviolet-finish-check-'.$dataFinishUltraviolet->id.'" name="check[]" type="checkbox"
+                                class="ultraviolet-finish-check-'.$dataFinishUltraviolet->id.' checker ultraviolet-finish-checker custom-control-input form-control">
+                            <label class="custom-control-label" for="ultraviolet-finish-check-'.$dataFinishUltraviolet->id.'"></label>
+                        </div>
                     ';
-                } else {
-                    $statusFinal = '
-                        <select name="status_final" class="select-status select-status-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataFinishUltraviolet->id.'" disabled>
-                            <option value="'.$dataFinishUltraviolet->status_final.'" selected disabled>Tidak Lolos</option>
-                        </select>
+                    $productLists = '
+                        <b id="product-name-'.$dataFinishUltraviolet->id.'" class="product-name">'.$dataFinishUltraviolet->produk_bahan_baku.'</b>
                     ';
+                    $totalWeights = '
+                        <input type="hidden" id="print-value" class="print-value" data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" data-status-sorting="'.$dataFinishUltraviolet->status_sorting.'" hidden>
+                        <b id="total-weight-'.$dataFinishUltraviolet->id.'" class="total-weight">'.$dataFinishUltraviolet->total_berat.'</b> Kg
+                    ';
+                    if($dataFinishUltraviolet->status_final == '1') {
+                        $statusFinal = '
+                            <select name="status_final" class="select-status select-status-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataFinishUltraviolet->id.'" disabled>
+                                <option value="'.$dataFinishUltraviolet->status_final.'" selected disabled>Lolos</option>
+                            </select>
+                        ';
+                    } else {
+                        $statusFinal = '
+                            <select name="status_final" class="select-status select-status-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataFinishUltraviolet->id.'" disabled>
+                                <option value="'.$dataFinishUltraviolet->status_final.'" selected disabled>Tidak Lolos</option>
+                            </select>
+                        ';
+                    }
+                    $brutoUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-berat-bruto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_bruto_ultraviolet]" type="number"
+                                class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_bruto_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $cartUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-berat-keranjang-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_keranjang_ultraviolet]" type="number"
+                                class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_keranjang_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $nettoUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-berat-netto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_netto_ultraviolet]" type="number"
+                                class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $shrinkUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
+                                class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->susut_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $statusUV = '
+                        <span class="badge badge-circle badge-success text-dark">
+                            UV
+                        </span>
+                    ';
+                    $dataUV[] = [
+                        'check'=>$checkPrint,
+                        'number'=>$newKey,
+                        'product'=>$productLists,
+                        'total_weights'=>$totalWeights,
+                        'status_final'=>$statusFinal,
+                        'berat_bruto_ultraviolet'=>$brutoUV,
+                        'berat_keranjang_ultraviolet'=>$cartUV,
+                        'berat_netto_ultraviolet'=>$nettoUV,
+                        'susut_ultraviolet'=>$shrinkUV,
+                        'status'=>$statusUV,
+                        'code'=>1
+                    ];
                 }
-                $brutoUV = '
-                    <div class="form-group">
-                        <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-berat-bruto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_bruto_ultraviolet]" type="number"
-                            class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_bruto_ultraviolet.'" disabled>
-                    </div>
-                ';
-                $cartUV = '
-                    <div class="form-group">
-                        <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-berat-keranjang-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_keranjang_ultraviolet]" type="number"
-                            class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_keranjang_ultraviolet.'" disabled>
-                    </div>
-                ';
-                $nettoUV = '
-                    <div class="form-group">
-                        <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-berat-netto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_netto_ultraviolet]" type="number"
-                            class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
-                    </div>
-                ';
-                $shrinkUV = '
-                    <div class="form-group">
-                        <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
-                            class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->susut_ultraviolet.'" disabled>
-                    </div>
-                ';
-                $statusUV = '
-                    <span class="badge badge-circle badge-success text-dark">
-                        UV
-                    </span>
-                ';
-                $data[] = [
-                    'check'=>$checkPrint,
-                    'number'=>$newKey,
-                    'product'=>$productLists,
-                    'total_weights'=>$totalWeights,
-                    'status_final'=>$statusFinal,
-                    'berat_bruto_ultraviolet'=>$brutoUV,
-                    'berat_keranjang_ultraviolet'=>$cartUV,
-                    'berat_netto_ultraviolet'=>$nettoUV,
-                    'susut_ultraviolet'=>$shrinkUV,
-                    'status'=>$statusUV,
+                return json_encode($dataUV);
+            } else {
+                $dataUV[] = [
+                    'check'=>'',
+                    'number'=>'',
+                    'product'=>'',
+                    'total_weights'=>'',
+                    'status_final'=>'',
+                    'berat_bruto_ultraviolet'=>'',
+                    'berat_keranjang_ultraviolet'=>'',
+                    'berat_netto_ultraviolet'=>'',
+                    'susut_ultraviolet'=>'',
+                    'status'=>'',
                     'code'=>1
                 ];
+                return json_encode($dataUV);
             }
-            return json_encode($data);
         /* } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         } */
@@ -247,7 +264,7 @@ class UltravioletController extends Controller
 
     public function get_all_finish_ultraviolet(Request $request, $id, $idp, $idl)
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
             $dataFinishUltraviolet = DB::table('ultraviolets')
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
@@ -348,7 +365,7 @@ class UltravioletController extends Controller
                         <em class="icon ni ni-undo"></em>
                     </a>
                 ';
-                $data[] = [
+                $dataFinish[] = [
                     'number'=>$newKey,
                     'product'=>$productLists,
                     'total_weights'=>$totalWeights,
@@ -420,7 +437,7 @@ class UltravioletController extends Controller
                         <em class="icon ni ni-undo"></em>
                     </a>
                 ';
-                $data[] = [
+                $dataFinish[] = [
                     'number'=>$lastKeyCutting,
                     'product'=>$productLists,
                     'total_weights'=>$totalWeights,
@@ -498,7 +515,7 @@ class UltravioletController extends Controller
                             <em class="icon ni ni-undo"></em>
                         </a>
                     ';
-                    $data[] = [
+                    $dataFinish[] = [
                         'number'=>$dataFinishUltraviolet->id,
                         'product'=>$productLists,
                         'total_weights'=>$totalWeights,
@@ -514,10 +531,10 @@ class UltravioletController extends Controller
                     ];
                 }
             }
-            return json_encode($data);
-        /* } else {
+            return json_encode($dataFinish);
+        } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function get_all_reject_ultraviolet(Request $request, $id, $idp, $idl)
@@ -576,7 +593,7 @@ class UltravioletController extends Controller
                         UV
                     </span>
                 ';
-                $data[] = [
+                $dataReject[] = [
                     'check'=>$checkPrint,
                     'number'=>$newKey,
                     'product'=>$productLists,
@@ -607,7 +624,7 @@ class UltravioletController extends Controller
                         UV
                     </span>
                 ';
-                $data[] = [
+                $dataReject[] = [
                     'check'=>$checkPrint,
                     'number'=>$lastKeyCutting,
                     'product'=>$productLists,
@@ -616,7 +633,7 @@ class UltravioletController extends Controller
                     'code'=>1
                 ];
             }
-            return json_encode($data);
+            return json_encode($dataReject);
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
