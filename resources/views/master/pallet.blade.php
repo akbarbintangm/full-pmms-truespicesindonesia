@@ -157,10 +157,10 @@
                                                         <a class="nav-link active tab-net-toggler" data-toggle="tab"
                                                             href="#tab-finish">Produksi</a>
                                                     </li>
-                                                    <li class="nav-item">
+                                                    {{-- <li class="nav-item">
                                                         <a class="nav-link tab-gross-toggler" data-toggle="tab"
                                                             href="#tab-reject">Warehouse</a>
-                                                    </li>
+                                                    </li> --}}
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
@@ -176,8 +176,6 @@
                                                                     <tr>
                                                                         <th>No.</th>
                                                                         <th>Kode Pallet</th>
-                                                                        <th>Total Karung</th>
-                                                                        <th>Status</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
@@ -186,10 +184,6 @@
                                                                     <tr>
                                                                         <td>1</td>
                                                                         <td>P/01</td>
-                                                                        <td>6 Karung</td>
-                                                                        <td><button
-                                                                                class="btn btn-sm btn-danger">Full</button>
-                                                                        </td>
                                                                         <td>
                                                                             <strong>Elfath</strong><br>
                                                                             <em
@@ -207,15 +201,7 @@
                                                                                         class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
 
-                                                                                            <li>
-                                                                                                <a href=""
-                                                                                                    data-toggle="modal"
-                                                                                                    data-target="#edit-modal"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-plus mr-2"></em>Tambah
-                                                                                                        Karung</span></a>
-                                                                                            </li>
+                                                                                            
                                                                                             <li>
                                                                                                 <a href="#"
                                                                                                     class="justify">
@@ -232,10 +218,6 @@
                                                                     <tr>
                                                                         <td>2</td>
                                                                         <td>P/02</td>
-                                                                        <td>4 Karung</td>
-                                                                        <td><button
-                                                                                class="btn btn-sm btn-outline-info">Available</button>
-                                                                        </td>
                                                                         <td>
                                                                             <strong>Elfath</strong><br>
                                                                             <em
@@ -253,15 +235,7 @@
                                                                                         class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
 
-                                                                                            <li>
-                                                                                                <a href=""
-                                                                                                    data-toggle="modal"
-                                                                                                    data-target="#edit-modal"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-plus mr-2"></em>Tambah
-                                                                                                        Karung</span></a>
-                                                                                            </li>
+                                                                                            
                                                                                             <li>
                                                                                                 <a href="#"
                                                                                                     class="justify">
@@ -326,15 +300,7 @@
                                                                                         class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
 
-                                                                                            <li>
-                                                                                                <a href=""
-                                                                                                    data-toggle="modal"
-                                                                                                    data-target="#edit-modal"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-plus mr-2"></em>Tambah
-                                                                                                        Karung</span></a>
-                                                                                            </li>
+                                                                                            
                                                                                             <li>
                                                                                                 <a href="#"
                                                                                                     class="justify">
