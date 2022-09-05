@@ -105,9 +105,8 @@
                                                 <table class="datatable-init table">
                                                     <thead>
                                                         <tr>
-
-                                                            <th>Label (Y)</th>
                                                             <th>Kode Pallet</th>
+                                                            <th>Status</th>
                                                             <th>Total Karung</th>
                                                             <th>Finish Goods (By Product)</th>
                                                             <th>Keterangan</th>
@@ -116,19 +115,20 @@
                                                     </thead>
                                                     <tbody>
                                                         <tr>
-                                                            <td>Y.NMAB.VSS.001/160522/Ai.1/001</td>
                                                             <td><span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/1</span></td>
-
-                                                            <td>
-                                                                <span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-caution mr-1"></em>Belum Ada
-                                                                    data</span>
+                                                                        class="icon ni ni-layer mr-1"></em>P/01</span>
+                                                            </td>
+                                                            <td><span class="badge badge-outline-success">Available</span>
                                                             </td>
                                                             <td>
                                                                 <span class="badge badge-dim bg-transparent p-1"><em
                                                                         class="icon ni ni-caution mr-1"></em>Belum Ada
-                                                                    data</span>
+                                                                    Data</span>
+                                                            </td>
+                                                            <td>
+                                                                <span class="badge badge-dim bg-transparent p-1"><em
+                                                                        class="icon ni ni-caution mr-1"></em>Belum Ada
+                                                                    Data</span>
 
                                                             </td>
                                                             <td>
@@ -167,16 +167,70 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td>Y.NMAB.VSS.002/160522/Ai.1/001</td>
                                                             <td><span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/1</span></td>
-                                                            <td>
-                                                                100 Karung
+                                                                        class="icon ni ni-layer mr-1"></em>P/02</span></td>
+                                                            <td><span class="badge badge-outline-success">Available</span>
                                                             </td>
                                                             <td>
-                                                                <a href="{{ route('detail-wip-produksi') }}" class="btn btn-primary"><em
+                                                                4 Karung
+                                                            </td>
+
+                                                            <td>
+                                                                <button type="button" data-toggle="modal" data-target="#modal-detail-pallet"
+                                                                    class="btn btn-primary"><em
                                                                         class="icon ni ni-dot-box-fill mr-1"></em>Lihat
-                                                                    Detail</a>
+                                                                    Detail</button>
+
+                                                            </td>
+                                                            <td>
+                                                                Elfath <br>
+                                                                <em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                            </td>
+                                                            <td>
+                                                                <li>
+                                                                    <div class="drodown">
+                                                                        <a href="#"
+                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                            data-toggle="dropdown"><em
+                                                                                class="icon ni ni-menu-alt-r"></em></a>
+                                                                        <div class="dropdown-menu dropdown-menu-right">
+                                                                            <ul class="link-list-opt no-bdr">
+
+                                                                                <li>
+                                                                                    <a href="" data-toggle="modal"
+                                                                                        data-target="#edit-modal"
+                                                                                        class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                </li>
+                                                                                <li>
+                                                                                    <a href="#" class="justify">
+                                                                                        <span><em
+                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                    </a>
+                                                                                </li>
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                </li>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="badge badge-dim bg-transparent p-1"><em
+                                                                        class="icon ni ni-layer mr-1"></em>P/03</span></td>
+                                                            <td><span class="badge badge-outline-danger">Full</span>
+                                                            </td>
+                                                            <td>
+                                                                6 Karung
+                                                            </td>
+
+                                                            <td>
+                                                                <button type="button" data-toggle="modal" data-target="#modal-detail-pallet"
+                                                                    class="btn btn-primary"><em
+                                                                        class="icon ni ni-dot-box-fill mr-1"></em>Lihat
+                                                                    Detail</button>
 
                                                             </td>
                                                             <td>
@@ -230,50 +284,148 @@
     </div>
 
     <div class="modal fade" id="modal-add">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Buat Form</h5>
+                    <h5 class="modal-title">Cari Finish Goods</h5>
                     <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
+                    <div class="alert alert-pro alert-danger mb-3" role="alert">
+                        <div class="alert-text">
+                            <h6>Attention</h6>
+                            <small class="text-secondary">
+                                <em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. 6 Karung <br>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
+                                    class="badge badge-outline-success">Available</span>
+                            </small>
+                        </div>
+                    </div>
                     <div class="form-group">
                         <label class="form-label" for="email-address">Label (Y)</label>
                         <div class="form-control-wrap">
-                            <div class="form-control-select">
-                                <select class="form-control" id="bbSelect" data-search="on">
-                                    <option value="default_option" disabled>- Cari Label -</option>
-                                    <option value="CL"></option>
-                                    <option value="NMAB">NMAB - Nutmeg ABCD</option>
-                                    <option value="MCF">MCF - Mace Whole FAQ</option>
-                                    <option value="CHI">CHI - Chilli</option>
-                                    <option value="KYT">KYT - Kunyit</option>
-                                </select>
-                            </div>
+                            <select name="label" id="label" class="form-select form-control form-control-lg"
+                                data-max="6" data-search="on" multiple>
+                                <option value="default_option" disabled>- Cari Label -</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/001</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/002</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/003</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/004</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/005</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/006</option>
+                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/007</option>
+                                <option value="KDK">Y.NMSS.VSS.002/160522/Ai.1/001</option>
+                                <option value="KDK">Y.NMSS.VSS.002/160522/Ai.1/002</option>
+                                <option value="KDK">Y.NMSS.VSS.002/160522/Ai.1/003</option>
+                            </select>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label">Pallet Number</label>
                         <div class="form-control-wrap">
                             <div class="form-control-select">
-                                <select class="form-control" data-search="on" id="supSelect">
+                                <select class="form-control form-control-lg" data-search="on" id="supSelect">
                                     <option value="default_option" disabled>- Pilih Kode Pallet -</option>
-                                    <option value="KDK">P/1</option>
-                                    <option value="KDK">P/2</option>
-                                    <option value="KDK">P/3</option>
-                                    <option value="KDK">P/4</option>
-                                    <option value="KDK">P/5</option>
-                                    <option value="KDK">P/6</option>
+                                    <option value="KDK">P/01</option>
+                                    <option value="KDK">P/02</option>
+                                    <option value="KDK">P/03</option>
+                                    <option value="KDK">P/04</option>
+                                    <option value="KDK">P/05</option>
+                                    <option value="KDK">P/06</option>
+                                    <option value="KDK">P/07</option>
+                                    <option value="KDK">P/08</option>
+                                    <option value="KDK">P/09</option>
+                                    <option value="KDK">P/10</option>
                                 </select>
                             </div>
                         </div>
                     </div>
 
 
+
                     <div class="form-group text-right mt-3">
+                        <button type="button" data-dismiss="modal" data-toggle="modal"
+                            class="btn btn-lg btn-outline-light">Batal</button>
                         <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-detail-pallet">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Detail Pallet - P/03</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-pro alert-danger mb-3" role="alert">
+                        <div class="alert-text">
+                            <h6>Attention</h6>
+                            <small class="text-secondary">
+                                <em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. 6 Karung <br>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
+                                    class="badge badge-outline-danger">Full</span>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card card-preview">
+                        <div class="card-inner">
+                            <div class="table-responsive-xl">
+                                <table class="display table w-100">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Label (Y)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-body">
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Y.NMAB.VSS.002/160522/Ai.1/001</td>
+                                            <td><span class="badge badge-success">Lolos UV</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Y.NMAB.VSS.002/160522/Ai.1/002</td>
+                                            <td><span class="badge badge-success">Lolos UV</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Y.NMAB.VSS.002/160522/Ai.1/003</td>
+                                            <td><span class="badge badge-success">Lolos UV</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td>Y.NMAB.VSS.002/160522/Ai.1/004</td>
+                                            <td><span class="badge badge-success">Lolos UV</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td>Y.NMAB.VSS.002/160522/Ai.1/005</td>
+                                            <td><span class="badge badge-success">Lolos UV</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td>Y.NMAB.VSS.002/160522/Ai.1/006</td>
+                                            <td><span class="badge badge-success">Lolos UV</span></td>
+                                        </tr>
+                                       
+
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -294,14 +446,26 @@
                     'csrftoken': '{{ csrf_token() }}'
                 }
             });
-            $('#bbSelect').change(function() {
-                $('#valBB').html($(this).val());
-            }).change();
-            $('#supSelect').change(function() {
-                $('#valSup').html($(this).val());
-            }).change();
-            $('#inPO').keyup(function() {
-                $('#valPO').html($('#inPO').val());
+            var token = '{{ Session::token() }}';
+
+            $('.label-select').select2({
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('label-transfer-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
             });
         });
     </script>
