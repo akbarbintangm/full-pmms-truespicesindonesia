@@ -535,7 +535,7 @@
                     }
                 ]
             });
-            var table_finish = $('.table-finish').DataTable({
+            /* var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
@@ -571,8 +571,8 @@
                         searchable: true
                     }
                 ]
-            });
-            var table_reject = $('.table-reject').DataTable({
+            }); */
+            /* var table_reject = $('.table-reject').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
@@ -608,7 +608,7 @@
                         searchable: true
                     }
                 ]
-            });
+            }); */
             $('.print-all-finish').attr('disabled', 'disabled');
             $('.print-all-reject').attr('disabled', 'disabled');
             $(document).on('click', '.view-productivity', function() {
@@ -683,7 +683,7 @@
                     });
                     separator = '-';
                     var new_checksackdata = checksackdata.join(separator);
-                    var url_print_all = '{{ route('print-finish-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
+                    var url_print_all = '{{ route('store-print-finish-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
                     url_print_all = url_print_all.replace(':id', id_share_line);
                     url_print_all = url_print_all.replace(':idp', id_production);
                     url_print_all = url_print_all.replace(':idl', id_label);;
@@ -709,7 +709,7 @@
                     });
                     separator = '-';
                     var new_checksackdata = checksackdata.join(separator);
-                    var url_print_all = '{{ route('print-reject-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
+                    var url_print_all = '{{ route('store-print-reject-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
                     url_print_all = url_print_all.replace(':id', id_share_line);
                     url_print_all = url_print_all.replace(':idp', id_production);
                     url_print_all = url_print_all.replace(':idl', id_label);;
