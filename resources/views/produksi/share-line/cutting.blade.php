@@ -125,9 +125,12 @@
                                                                 <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataCutting->kode_supplier }}
                                                                     - {{ $dataCutting->nama_supplier }}
                                                                 </p>
+                                                                <p class="card-text"><em class="icon ni ni-panel mr-2"></em>
+                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">B</button>
+                                                                </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung :
+                                                                <h5 class="card-title">Total :
                                                                     <b class="total-sack">
                                                                         @if (empty($countTotalCutting))
                                                                             0
@@ -135,8 +138,68 @@
                                                                             {{ $countTotalCutting }}
                                                                         @endif
                                                                     </b>
-                                                                    Bag
+                                                                    Keranjang
                                                                 </h5>
+                                                                <h5 class="card-title">
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-users mr-2"></em>
+                                                                                Lihat Anggota</a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Administrator</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Leader</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Developer</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Anggota</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Akbar Bintang
+                                                                                                    M.</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Anggota</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Enrico</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Anggota</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                </h5>
+                                                                <div class="card-title">
+                                                                    <span class="badge badge-outline-secondary">Shift
+                                                                        1</span>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">

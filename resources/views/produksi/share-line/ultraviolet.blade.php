@@ -126,9 +126,12 @@
                                                                 <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
                                                                     - {{ $dataUltraviolet->nama_supplier }}
                                                                 </p>
+                                                                <p class="card-text"><em class="icon ni ni-panel mr-2"></em>
+                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">B</button>
+                                                                </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung :
+                                                                <h5 class="card-title">Total :
                                                                     <b class="total-sack">
                                                                         @if (empty($countTotalUltraviolet))
                                                                             0
@@ -136,8 +139,68 @@
                                                                             {{ $countTotalUltraviolet }}
                                                                         @endif
                                                                     </b>
-                                                                    Bag
+                                                                    Karung
                                                                 </h5>
+                                                                <h5 class="card-title">
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-users mr-2"></em>
+                                                                                Lihat Anggota</a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Administrator</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Leader</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Developer</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Anggota</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Akbar Bintang
+                                                                                                    M.</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Anggota</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span>
+                                                                                                <strong>Enrico</strong>
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
+                                                                                                    Anggota</figcaption>
+                                                                                            </span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
+                                                                        </div>
+                                                                    </li>
+                                                                </h5>
+                                                                <div class="card-title">
+                                                                    <span class="badge badge-outline-secondary">Shift
+                                                                        1</span>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">
@@ -365,7 +428,7 @@
                     <div class="print-finish"></div>
                     <div class="form-group text-right mt-3">
                         <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-table-y" class="button-cancel-print btn btn-lg btn-outline-light"><em
-                                class="icon ni ni-arrow-long-left ml-2"></em>Kembali</button>
+                                class="icon ni ni-arrow-long-left mr-2"></em>Kembali</button>
                         <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
                     </div>
                 </div>
@@ -806,11 +869,11 @@
                     dataType: 'json',
                     async: true,
                     beforeSend: function() {
-                        $('.print-finish').addClass('text-center').html('<b class="text-dark text-center font-weight-bold lead">Loading...</b>');
+                        $('.print-finish').addClass('text-center').html('<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/99109"></iframe><br><b class="text-dark text-center font-weight-bold lead">Loading...</b></div>');
                     },
                     success: function(data) {
                         if (data.code == 0) {
-                            $('.print-finish').addClass('text-center').html('<b class="text-danger text-center font-weight-bold lead">Data Gagal dimuat!</b>');
+                            $('.print-finish').addClass('text-center').html('<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>');
                             reloadTableFinish();
                             reloadTableReject();
                             reloadTableFinishUV();
@@ -854,7 +917,7 @@
                         }
                     },
                     error: function(data, xhr, status, error) {
-                        $('.print-finish').addClass('text-center').html('<b class="text-danger text-center font-weight-bold lead">Data Gagal dimuat!</b>');
+                        $('.print-finish').addClass('text-center').html('<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>');
                         errorMessageToast();
                         //error.play();
                         //clearconsole();
