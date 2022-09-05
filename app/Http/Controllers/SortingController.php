@@ -642,7 +642,7 @@ class SortingController extends Controller
                         ];
                         $historyDataSorting[] = [
                             'name_history' => 'Add Sorting Finish',
-                            'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                            'content_history' => 'Tambah By Product (Sortir) - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -706,18 +706,18 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah Sortir Finish Berhasil: ' . $barcode]);
+                            return json_encode(['code' => 1, 'message' => 'Tambah By Product Berhasil: ' . $barcode]);
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
+                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                         }
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
+                        return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
                 } else {
-                    return json_encode(['code' => 2, 'message' => 'Sortir Produk Sudah Ada : ' . $productLists .' - '. $barcode]);
+                    return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                 }
             } else {
-                return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Form Label yang dipilih! ' . $barcode]);
+                return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Label! ' . $barcode]);
             }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');

@@ -325,9 +325,9 @@
                                                                         <th>Barcode</th>
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Bruto</th>
+                                                                        <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Netto</th>
+                                                                        <th>Berat Netto (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
@@ -347,9 +347,9 @@
                                                                         <th>Barcode</th>
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Bruto</th>
+                                                                        <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Netto</th>
+                                                                        <th>Berat Netto (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
