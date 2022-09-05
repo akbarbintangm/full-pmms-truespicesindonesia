@@ -114,13 +114,17 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     {{-- <li class="nk-block-tools-opt"><a href="#" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Reports</span></a>
@@ -133,37 +137,42 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 <div class="row g-gs">
-                                    <div class="col-xxl-12">
+                                    <div class="col-xl-12">
                                         <div class="container">
                                             <h4 class="mb-2">Incoming Bahan Baku</h4>
                                             <div id="owl-demo" class="owl-carousel owl-theme">
@@ -173,14 +182,16 @@
                                                             <div class="card card-bordered h-100">
                                                                 <div class="card-inner">
                                                                     <div class="card-title-group pb-3 g-2">
-                                                                        <div class="card-title card-title-sm">
-                                                                            <h3>Belum ada Aktivitas</h3>
+                                                                        <div class="card-title card-title-sm mx-auto">
+                                                                                <iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/106964"></iframe>
+                                                                                <h5 class="text-center">Belum Ada Aktivitas</h5>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
+                                                    
                                                 @else
                                                     @foreach ($incomingCarousel as $incomingCarousel)
                                                         <div class="item">
@@ -192,14 +203,16 @@
                                                                                 <h3>{{ $incomingCarousel->label }}</h3>
                                                                                 <div class="row">
                                                                                     <span class="ml-3">
-                                                                                        <h6><em class="icon ni ni-bag mr-2"></em>
+                                                                                        <h6><em
+                                                                                                class="icon ni ni-bag mr-2"></em>
                                                                                             {{ $incomingCarousel->kode_bahan_baku }}
                                                                                             -
                                                                                             {{ $incomingCarousel->nama_bahan_baku }}
                                                                                         </h6>
                                                                                     </span>
                                                                                     <span class="mx-5">
-                                                                                        <h6><em class="icon ni ni-users mr-2"></em>
+                                                                                        <h6><em
+                                                                                                class="icon ni ni-users mr-2"></em>
                                                                                             {{ $incomingCarousel->kode_supplier }}
                                                                                             -
                                                                                             {{ $incomingCarousel->nama_supplier }}
@@ -207,8 +220,10 @@
                                                                                     </span>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card-tools shrink-0 d-none d-sm-block">
-                                                                                <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                            <div
+                                                                                class="card-tools shrink-0 d-none d-sm-block">
+                                                                                <ul
+                                                                                    class="nav nav-switch-s2 nav-tabs bg-white">
                                                                                     <li class="nav-item">
                                                                                         <a class="nav-link">
                                                                                             {{ date('d F Y', strtotime($incomingCarousel->created_at)) }}
@@ -220,27 +235,42 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="analytic-ov">
-                                                                            <div class="analytic-data-group analytic-ov-group g-3">
+                                                                            <div
+                                                                                class="analytic-data-group analytic-ov-group g-3">
                                                                                 <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-archived mr-1"></em>Total
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-archived mr-1"></em>Total
                                                                                         Karung</div>
-                                                                                    <div class="amount">{{ $incomingCarousel->total_karung }} Karung</div>
+                                                                                    <div class="amount">
+                                                                                        {{ $incomingCarousel->total_karung }}
+                                                                                        Karung</div>
                                                                                 </div>
                                                                                 <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-card-view mr-1"></em>Total
                                                                                         Berat Aktual</div>
-                                                                                    <div class="amount">{{ $incomingCarousel->total_aktual }} Kg</div>
+                                                                                    <div class="amount">
+                                                                                        {{ $incomingCarousel->total_aktual }}
+                                                                                        Kg</div>
                                                                                 </div>
-                                                                                <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-wallet-out mr-1"></em>Total
+                                                                                <div
+                                                                                    class="analytic-data analytic-ov-data">
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-wallet-out mr-1"></em>Total
                                                                                         Sudah Ditransfer</div>
-                                                                                    <div class="amount"><span class="text-success">{{ $incomingCarousel->total_transfer }}</span> Karung
+                                                                                    <div class="amount"><span
+                                                                                            class="text-success">{{ $incomingCarousel->total_transfer }}</span>
+                                                                                        Karung
                                                                                     </div>
                                                                                 </div>
-                                                                                <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-wallet-in mr-1"></em>Total
+                                                                                <div
+                                                                                    class="analytic-data analytic-ov-data">
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-wallet-in mr-1"></em>Total
                                                                                         Belum Ditransfer</div>
-                                                                                    <div class="amount"><span class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span> Karung
+                                                                                    <div class="amount"><span
+                                                                                            class="text-danger">{{ $incomingCarousel->total_belum_transfer }}</span>
+                                                                                        Karung
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -254,7 +284,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-xxl-12">
+                                    <div class="col-xl-12">
                                         <div class="container">
                                             <h4 class="mb-2">Produktivitas</h4>
                                             <div id="owl-demo2" class="owl-carousel owl-theme">
@@ -264,8 +294,9 @@
                                                             <div class="card card-bordered h-100">
                                                                 <div class="card-inner">
                                                                     <div class="card-title-group pb-3 g-2">
-                                                                        <div class="card-title card-title-sm">
-                                                                            <h3>Belum ada Aktivitas</h3>
+                                                                       <div class="card-title card-title-sm mx-auto">
+                                                                                <iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/106964"></iframe>
+                                                                                <h5 class="text-center">Belum Ada Aktivitas</h5>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -283,14 +314,16 @@
                                                                                 <h3>{{ $productivityCarousel->label }}</h3>
                                                                                 <div class="row">
                                                                                     <span class="ml-3">
-                                                                                        <h6><em class="icon ni ni-bag mr-2"></em>
+                                                                                        <h6><em
+                                                                                                class="icon ni ni-bag mr-2"></em>
                                                                                             {{ $productivityCarousel->kode_bahan_baku }}
                                                                                             -
                                                                                             {{ $productivityCarousel->nama_bahan_baku }}
                                                                                         </h6>
                                                                                     </span>
                                                                                     <span class="mx-5">
-                                                                                        <h6><em class="icon ni ni-users mr-2"></em>
+                                                                                        <h6><em
+                                                                                                class="icon ni ni-users mr-2"></em>
                                                                                             {{ $productivityCarousel->kode_supplier }}
                                                                                             -
                                                                                             {{ $productivityCarousel->nama_supplier }}
@@ -298,8 +331,10 @@
                                                                                     </span>
                                                                                 </div>
                                                                             </div>
-                                                                            <div class="card-tools shrink-0 d-none d-sm-block">
-                                                                                <ul class="nav nav-switch-s2 nav-tabs bg-white">
+                                                                            <div
+                                                                                class="card-tools shrink-0 d-none d-sm-block">
+                                                                                <ul
+                                                                                    class="nav nav-switch-s2 nav-tabs bg-white">
                                                                                     <li class="nav-item">
                                                                                         <a class="nav-link">
                                                                                             {{ date('d F Y', strtotime($productivityCarousel->created_at)) }}
@@ -311,35 +346,59 @@
                                                                             </div>
                                                                         </div>
                                                                         <div class="analytic-ov">
-                                                                            <div class="analytic-data-group analytic-ov-group g-3">
-                                                                                <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-archived mr-1"></em>Total
+                                                                            <div
+                                                                                class="analytic-data-group analytic-ov-group g-3">
+                                                                                <div
+                                                                                    class="analytic-data analytic-ov-data">
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-archived mr-1"></em>Total
                                                                                         Karung</div>
-                                                                                    <div class="amount">{{ $productivityCarousel->total_karung }} Karung</div>
+                                                                                    <div class="amount">
+                                                                                        {{ $productivityCarousel->total_karung }}
+                                                                                        Karung</div>
                                                                                 </div>
-                                                                                <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-card-view mr-1"></em>Total
+                                                                                <div
+                                                                                    class="analytic-data analytic-ov-data">
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-card-view mr-1"></em>Total
                                                                                         Berat Aktual</div>
-                                                                                    <div class="amount">{{ $productivityCarousel->total_aktual }} Kg</div>
+                                                                                    <div class="amount">
+                                                                                        {{ $productivityCarousel->total_aktual }}
+                                                                                        Kg</div>
                                                                                 </div>
-                                                                                <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-check-circle-cut mr-1"></em>Total
+                                                                                <div
+                                                                                    class="analytic-data analytic-ov-data">
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-check-circle-cut mr-1"></em>Total
                                                                                         Berat Finish Goods (Y)</div>
-                                                                                    <div class="amount"><span class="text-success">{{ $productivityCarousel->total_finish }}</span>
-                                                                                        Karung<span><button class="view-productivity btn btn-primary btn-sm ml-2" data-toggle="modal"
-                                                                                                data-target="#view-table" data-id="{{ $productivityCarousel->id }}"
-                                                                                                data-id-production="{{ $productivityCarousel->id_production }}"
-                                                                                                data-id-label="{{ $productivityCarousel->id_label }}"><em class="icon ni ni-search"></em></button></span>
-                                                                                    </div>
-                                                                                </div>
-                                                                                <div class="analytic-data analytic-ov-data">
-                                                                                    <div class="title"><em class="icon ni ni-na mr-1"></em>Total
-                                                                                        Berat Reject (Z)</div>
-                                                                                    <div class="amount"><span class="text-danger">{{ $productivityCarousel->total_reject }}</span> Karung
-                                                                                        <span><button class="view-productivity btn btn-primary btn-sm ml-2" data-toggle="modal" data-target="#view-table"
+                                                                                    <div class="amount"><span
+                                                                                            class="text-success">{{ $productivityCarousel->total_finish }}</span>
+                                                                                        Karung<span><button
+                                                                                                class="view-productivity btn btn-primary btn-sm ml-2"
+                                                                                                data-toggle="modal"
+                                                                                                data-target="#view-table"
                                                                                                 data-id="{{ $productivityCarousel->id }}"
                                                                                                 data-id-production="{{ $productivityCarousel->id_production }}"
-                                                                                                data-id-label="{{ $productivityCarousel->id_label }}"><em class="icon ni ni-search"></em></button></span>
+                                                                                                data-id-label="{{ $productivityCarousel->id_label }}"><em
+                                                                                                    class="icon ni ni-search"></em></button></span>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div
+                                                                                    class="analytic-data analytic-ov-data">
+                                                                                    <div class="title"><em
+                                                                                            class="icon ni ni-na mr-1"></em>Total
+                                                                                        Berat Reject (Z)</div>
+                                                                                    <div class="amount"><span
+                                                                                            class="text-danger">{{ $productivityCarousel->total_reject }}</span>
+                                                                                        Karung
+                                                                                        <span><button
+                                                                                                class="view-productivity btn btn-primary btn-sm ml-2"
+                                                                                                data-toggle="modal"
+                                                                                                data-target="#view-table"
+                                                                                                data-id="{{ $productivityCarousel->id }}"
+                                                                                                data-id-production="{{ $productivityCarousel->id_production }}"
+                                                                                                data-id-label="{{ $productivityCarousel->id_label }}"><em
+                                                                                                    class="icon ni ni-search"></em></button></span>
                                                                                     </div>
                                                                                 </div>
                                                                             </div>
@@ -386,7 +445,8 @@
     <div class="modal fade" id="view-table">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
-                <button class="close close-button-modal" data-dismiss="modal" aria-label="Close"><em class="icon ni ni-cross"></em></button>
+                <button class="close close-button-modal" data-dismiss="modal" aria-label="Close"><em
+                        class="icon ni ni-cross"></em></button>
                 <div class="modal-header">
                     <h5 class="modal-title">Data Produktivitas Bahan Baku</h5>
                     </h5>
@@ -396,10 +456,12 @@
                         <div class="card-inner">
                             <ul class="nav nav-tabs">
                                 <li class="nav-item">
-                                    <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                    <a class="nav-link active tab-finish-toggler" data-toggle="tab"
+                                        href="#tab-finish">Finish Goods</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                    <a class="nav-link tab-reject-toggler" data-toggle="tab"
+                                        href="#tab-reject">Reject</a>
                                 </li>
                             </ul>
                             <div class="tab-content">
@@ -418,8 +480,11 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                            <label class="custom-control-label" for="finish-check-all"></label>
+                                                            <input type="checkbox"
+                                                                class="custom-control-input finish-check-all form-control"
+                                                                id="finish-check-all">
+                                                            <label class="custom-control-label"
+                                                                for="finish-check-all"></label>
                                                         </div>
                                                     </th>
                                                     <th>No. Sak</th>
@@ -447,8 +512,11 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
-                                                            <label class="custom-control-label" for="reject-check-all"></label>
+                                                            <input type="checkbox"
+                                                                class="custom-control-input reject-check-all form-control"
+                                                                id="reject-check-all">
+                                                            <label class="custom-control-label"
+                                                                for="reject-check-all"></label>
                                                         </div>
                                                     </th>
                                                     <th>No. Sak</th>
@@ -683,7 +751,8 @@
                     });
                     separator = '-';
                     var new_checksackdata = checksackdata.join(separator);
-                    var url_print_all = '{{ route('store-print-finish-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
+                    var url_print_all =
+                        '{{ route('store-print-finish-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
                     url_print_all = url_print_all.replace(':id', id_share_line);
                     url_print_all = url_print_all.replace(':idp', id_production);
                     url_print_all = url_print_all.replace(':idl', id_label);;
@@ -709,7 +778,8 @@
                     });
                     separator = '-';
                     var new_checksackdata = checksackdata.join(separator);
-                    var url_print_all = '{{ route('store-print-reject-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
+                    var url_print_all =
+                        '{{ route('store-print-reject-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
                     url_print_all = url_print_all.replace(':id', id_share_line);
                     url_print_all = url_print_all.replace(':idp', id_production);
                     url_print_all = url_print_all.replace(':idl', id_label);;

@@ -45,6 +45,10 @@
     right: -15px;
 }
 
-.bootstrap-tagsinput .badge{
+.bootstrap-tagsinput .badge {
     margin: 0 1em;
+}
+
+iframe #attribution_block a {
+    display: none;
 }
