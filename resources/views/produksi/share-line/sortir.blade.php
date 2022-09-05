@@ -245,11 +245,11 @@
                                                                             <span><em class="icon ni ni-unfold-less mr-2"></em>Cutting</span>
                                                                         </a>
                                                                     </li>
-                                                                    {{-- <li>
+                                                                    <li>
                                                                         <a class="justify reprocess-all" style="cursor: pointer;">
                                                                             <span><em class="icon ni ni-reload-alt mr-2"></em>Re-Proses</span>
                                                                         </a>
-                                                                    </li> --}}
+                                                                    </li>
                                                                 </ul>
                                                             </div>
                                                         </div>
