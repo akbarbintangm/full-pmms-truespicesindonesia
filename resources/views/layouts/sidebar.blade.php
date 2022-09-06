@@ -192,6 +192,9 @@
                             <li class="nk-menu-item @yield('ultraviolet-menu-item')">
                                 <a class="nk-menu-link"><span class="nk-menu-text">Ultraviolet</span></a>
                             </li>
+                            <li class="nk-menu-item @yield('by-product-menu-item')">
+                                <a href="{{ route('by-product')}}" class="nk-menu-link"><span class="nk-menu-text">By Product</span></a>
+                            </li>
                         </ul>
                     </li>
                 </ul>

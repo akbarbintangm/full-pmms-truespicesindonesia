@@ -314,6 +314,12 @@ Route::middleware(['auth'])->group(function () {
     /* Ultraviolet */
     Route::controller(UltravioletController::class)->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
+        
+        // By Product
+        Route::get('/by-product', 'by-product')->name('by-product');
+
+
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject', 'get_reject_ultraviolet')->name('reject-ultraviolet');

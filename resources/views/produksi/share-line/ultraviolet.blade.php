@@ -542,7 +542,7 @@
 
                             <table class="display table w-100 table-finish mt-5">
                                 <thead>
-                                    <tr>]
+                                    <tr>
                                         <th>Label</th>
                                         <th>Berat By Product</th>
                                         <th>Sisa Hasil (UV)</th>
