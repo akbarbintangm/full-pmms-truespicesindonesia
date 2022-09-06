@@ -406,7 +406,7 @@ class RawMaterialController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('master/bahan-baku', compact(
+        return view('master/shift', compact(
             'firstName',
             'lastName',
         ));
@@ -418,7 +418,7 @@ class RawMaterialController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('master/bahan-baku', compact(
+        return view('master/line', compact(
             'firstName',
             'lastName',
         ));
