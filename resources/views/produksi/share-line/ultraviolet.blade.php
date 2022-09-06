@@ -144,9 +144,7 @@
                                                                 <h5 class="card-title">
                                                                     <li>
                                                                         <div class="drodown">
-                                                                            <a href="#"
-                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
+                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
                                                                                     class="icon ni ni-users mr-2"></em>
                                                                                 Lihat Anggota</a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
@@ -155,8 +153,7 @@
                                                                                         <a href="#" class="justify">
                                                                                             <span>
                                                                                                 <strong>Administrator</strong>
-                                                                                                <figcaption
-                                                                                                    class="blockquote-footer">
+                                                                                                <figcaption class="blockquote-footer">
                                                                                                     Leader</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -165,8 +162,7 @@
                                                                                         <a href="#" class="justify">
                                                                                             <span>
                                                                                                 <strong>Developer</strong>
-                                                                                                <figcaption
-                                                                                                    class="blockquote-footer">
+                                                                                                <figcaption class="blockquote-footer">
                                                                                                     Anggota</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -176,8 +172,7 @@
                                                                                             <span>
                                                                                                 <strong>Akbar Bintang
                                                                                                     M.</strong>
-                                                                                                <figcaption
-                                                                                                    class="blockquote-footer">
+                                                                                                <figcaption class="blockquote-footer">
                                                                                                     Anggota</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -186,8 +181,7 @@
                                                                                         <a href="#" class="justify">
                                                                                             <span>
                                                                                                 <strong>Enrico</strong>
-                                                                                                <figcaption
-                                                                                                    class="blockquote-footer">
+                                                                                                <figcaption class="blockquote-footer">
                                                                                                     Anggota</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -853,6 +847,7 @@
                 }
             });
             $(document).on('click', '.button-add-finish', function(e) {
+                e.preventDefault();
                 var checksackdata = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
@@ -869,11 +864,15 @@
                     dataType: 'json',
                     async: true,
                     beforeSend: function() {
-                        $('.print-finish').addClass('text-center').html('<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/99109"></iframe><br><b class="text-dark text-center font-weight-bold lead">Loading...</b></div>');
+                        $('.print-finish').addClass('text-center').html(
+                            '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/99109"></iframe><br><b class="text-dark text-center font-weight-bold lead">Loading...</b></div>'
+                        );
                     },
                     success: function(data) {
                         if (data.code == 0) {
-                            $('.print-finish').addClass('text-center').html('<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>');
+                            $('.print-finish').addClass('text-center').html(
+                                '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>'
+                            );
                             reloadTableFinish();
                             reloadTableReject();
                             reloadTableFinishUV();
@@ -896,7 +895,6 @@
                                 $('.print-finish').append(value.elements);
                                 $('.sack-select').select2();
                             });
-                            console.log(data.elements);
                             reloadTableFinish();
                             reloadTableReject();
                             reloadTableFinishUV();
@@ -917,7 +915,9 @@
                         }
                     },
                     error: function(data, xhr, status, error) {
-                        $('.print-finish').addClass('text-center').html('<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>');
+                        $('.print-finish').addClass('text-center').html(
+                            '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>'
+                        );
                         errorMessageToast();
                         //error.play();
                         //clearconsole();
@@ -926,16 +926,104 @@
             });
             $(document).on('change', '.sack-select', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('.loop-print-finish').find('.loop-print-finish').data('id');
-                var data_label = $(this).closest('.loop-print-finish').find('.data-label').html();
+                /* var sid = $(this).closest('.loop-print-finish').data('id');
+                var data_label = $(this).closest('.loop-print-finish').data('label'); */
                 var total_weights = parseFloat($(this).closest('.loop-print-finish').find('.total-weights').html()) || 0;
                 var sack_select = $(this).closest('.loop-print-finish').find('.sack-select').val();
-                var total_sack = parseInt($(this).closest('.loop-print-finish').find('.total-sack').html());
+                var total_sack = parseInt($(this).closest('.loop-print-finish').find('.total-sack').val());
                 var residual_quotient = parseFloat($(this).closest('.loop-print-finish').find('.residual-quotient').html()) || 0;
-                var total_sack = ~~(total_weights / sack_select);
+                var new_total_sack = ~~(total_weights / sack_select);
                 var total_residual = total_weights % sack_select;
-                $(this).closest('.loop-print-finish').find('.total-sack').val(total_sack);
+                $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack);
                 $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual);
+                $(this).closest('.loop-print-finish').attr('data-total-weights', total_weights);
+                $(this).closest('.loop-print-finish').attr('data-sack-select', sack_select);
+                $(this).closest('.loop-print-finish').attr('data-total-sack', new_total_sack);
+                $(this).closest('.loop-print-finish').attr('data-residual-quotient', total_residual);
+            });
+            $(document).on('click', '.button-save', function(e) {
+                e.preventDefault();
+                var sid = [];
+                var data_label = [];
+                var total_weights = [];
+                var sack_select = [];
+                var total_sack = [];
+                var residual_quotient = [];
+                $('.loop-print-finish').each(function() {
+                    sid.push($(this).data('id'));
+                    data_label.push($(this).data('label'));
+                    total_weights.push(parseFloat($(this).data('total-weights')) || 0);
+                    sack_select.push($(this).data('sack-select'));
+                    total_sack.push(parseInt($(this).find('.total-sack').val()));
+                    residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
+                });
+                var url_update_all = "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all =
+                    "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                separator = '-';
+                var new_checksackdata = sid.join(separator);
+                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                $.ajax({
+                    url: url_update_all,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: sid,
+                        data_label: data_label,
+                        total_weights: total_weights,
+                        sack_select: sack_select,
+                        total_sack: total_sack,
+                        residual_quotient: residual_quotient
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
             });
             $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
