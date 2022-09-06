@@ -567,8 +567,6 @@
                             </table>
                         </div>
                     </div>
-
-
                     <div class="form-group text-right mt-3">
                         <button type="button" data-dismiss="modal"
                             class="button-cancel-print btn btn-lg btn-outline-light">Batal</button>
