@@ -350,10 +350,10 @@
                                                                                 <option value="">Tidak Lolos</option>
                                                                             </select>
                                                                         </td>
-                                                                        <td style="width: 10%"><button
+                                                                        <td style="width: 15%"><button
                                                                                 class="btn btn-primary"
                                                                                 data-target="#modal-berat-ketentuan"
-                                                                                data-toggle="modal">75 Kg</button></td>
+                                                                                data-toggle="modal">75.6 Kg</button></td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
                                                                         <td><input type="number" class="form-control"
@@ -542,8 +542,7 @@
 
                             <table class="display table w-100 table-finish mt-5">
                                 <thead>
-                                    <tr>
-                                        <th>No.</th>
+                                    <tr>]
                                         <th>Label</th>
                                         <th>Berat By Product</th>
                                         <th>Sisa Hasil (UV)</th>
@@ -553,8 +552,30 @@
                                 </thead>
                                 <tbody class="table-body">
                                     <tr>
-                                        <td>1</td>
+                                        
                                         <td>Y.AB.EFT.1/060922/Ai.1/1</td>
+                                        <td><input type="number" class="form-control">
+                                        </td>
+                                        <td><input type="number" class="form-control" readonly></td>
+                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
+                                        </td>
+                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        
+                                        <td>Y.AB.EFT.1/060922/Ai.1/2</td>
+                                        <td><input type="number" class="form-control">
+                                        </td>
+                                        <td><input type="number" class="form-control" readonly></td>
+                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
+                                        </td>
+                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        
+                                        <td>Y.AB.EFT.1/060922/Ai.1/3</td>
                                         <td><input type="number" class="form-control">
                                         </td>
                                         <td><input type="number" class="form-control" readonly></td>
