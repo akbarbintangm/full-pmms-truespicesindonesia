@@ -55,8 +55,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}"
-                                                style="cursor: pointer;">
+                                            <a href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}" style="cursor: pointer;">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             UV
@@ -64,17 +63,13 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -85,36 +80,31 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -124,8 +114,7 @@
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataUltraviolet->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -134,13 +123,11 @@
                                                                 <h5 class="card-title">
                                                                     {{ $dataUltraviolet->kode_bahan_baku }} -
                                                                     {{ $dataUltraviolet->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
                                                                     - {{ $dataUltraviolet->nama_supplier }}
                                                                 </p>
                                                                 <p class="card-text"><em class="icon ni ni-panel mr-2"></em>
-                                                                    <button class="btn btn-sm btn-outline-secondary"
-                                                                        type="button">B</button>
+                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">B</button>
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
@@ -213,8 +200,7 @@
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-xl-4">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">
                                                                                 @if (empty($sumTotalFinishUltraviolet))
@@ -226,15 +212,13 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em
-                                                                                class="icon ni ni-archive text-success"></em>
+                                                                            <em class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-4">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">
                                                                                 @if (empty($sumTotalRejectUltraviolet))
@@ -245,14 +229,12 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Jamur (UV)</div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-4">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">
                                                                                 @if (empty($sumTotalShrinkUltraviolet))
@@ -263,8 +245,7 @@
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-archived text-primary"></em>Total
+                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
                                                                             Berat Susut</div>
                                                                     </div>
                                                                 </div>
@@ -278,8 +259,7 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataUltraviolet->created_at)) }}
                                                                 </p>
                                                             </div>
@@ -292,15 +272,13 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button"
-                                                    class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
                                                     <em class="icon ni ni-masonry"></em>
                                                     <span>WIP Produksi</span>
                                                 </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab"
-                                                            href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     {{-- <li class="nav-item">
                                                         <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
@@ -338,27 +316,21 @@
                                                                         <td>AB</td>
                                                                         <td>84 Kg</td>
                                                                         <td>
-                                                                            <select name="" class="form-control"
-                                                                                id="">
+                                                                            <select name="" class="form-control" id="">
                                                                                 <option value="">Lolos</option>
                                                                                 <option value="">Tidak Lolos</option>
                                                                             </select>
                                                                         </td>
-                                                                        <td style="width: 15%"><button
-                                                                                class="btn btn-primary"
-                                                                                data-target="#modal-berat-ketentuan"
-                                                                                data-toggle="modal">75.6 Kg</button></td>
+                                                                        <td style="width: 15%"><button class="btn btn-primary" data-target="#modal-berat-ketentuan" data-toggle="modal">75.6 Kg</button>
+                                                                        </td>
                                                                         <td><input type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                readonly></td>
+                                                                        <td><input type="number" class="form-control" readonly></td>
                                                                         <td><span class="badge badge-success">UV</span>
                                                                         </td>
-                                                                        <td><button class="btn btn-primary"><em
-                                                                                    class="icon ni ni-check"></em></button>
+                                                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
                                                                         </td>
-                                                                        <td><button class="btn btn-danger"><em
-                                                                                    class="icon ni ni-undo"></em></button>
+                                                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
                                                                         </td>
                                                                     </tr>
                                                                 </tbody>
@@ -503,10 +475,8 @@
                             </div>
                             <div class="card-text">
                                 <div class="row">
-                                    <div class="col-6"> <span class="h4 fw-500">75.6 Kg</span> <span
-                                            class="sub-text">Total Berat (UV)</span> </div>
-                                    <div class="col-6"> <span class="h4 fw-500">0.6 Kg</span> <span
-                                            class="sub-text">Sisa Hasil (UV)</span> </div>
+                                    <div class="col-6"> <span class="h4 fw-500">75.6 Kg</span> <span class="sub-text">Total Berat (UV)</span> </div>
+                                    <div class="col-6"> <span class="h4 fw-500">0.6 Kg</span> <span class="sub-text">Sisa Hasil (UV)</span> </div>
                                 </div>
                             </div>
                         </div>
@@ -546,7 +516,7 @@
                                 </thead>
                                 <tbody class="table-body">
                                     <tr>
-                                        
+
                                         <td>Y.AB.EFT.1/060922/Ai.1/1</td>
                                         <td><input type="number" class="form-control">
                                         </td>
@@ -557,7 +527,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        
+
                                         <td>Y.AB.EFT.1/060922/Ai.1/2</td>
                                         <td><input type="number" class="form-control">
                                         </td>
@@ -568,7 +538,7 @@
                                         </td>
                                     </tr>
                                     <tr>
-                                        
+
                                         <td>Y.AB.EFT.1/060922/Ai.1/3</td>
                                         <td><input type="number" class="form-control">
                                         </td>
@@ -583,10 +553,8 @@
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal"
-                            class="button-cancel-print btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary"><em
-                                class="icon ni ni-printer mr-2"></em>Print</button>
+                        <button type="button" data-dismiss="modal" class="button-cancel-print btn btn-lg btn-outline-light">Batal</button>
+                        <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -1090,7 +1058,6 @@
             });
             $(document).on('change', '.sack-select', function(e) {
                 e.preventDefault();
-<<<<<<< HEAD
                 /* var sid = $(this).closest('.loop-print-finish').data('id');
                 var data_label = $(this).closest('.loop-print-finish').data('label'); */
                 var total_weights = parseFloat($(this).closest('.loop-print-finish').find('.total-weights').html()) || 0;
@@ -1098,17 +1065,6 @@
                 var total_sack = parseInt($(this).closest('.loop-print-finish').find('.total-sack').val());
                 var residual_quotient = parseFloat($(this).closest('.loop-print-finish').find('.residual-quotient').html()) || 0;
                 var new_total_sack = ~~(total_weights / sack_select);
-=======
-                var sid = $(this).closest('.loop-print-finish').find('.loop-print-finish').data('id');
-                var data_label = $(this).closest('.loop-print-finish').find('.data-label').html();
-                var total_weights = parseFloat($(this).closest('.loop-print-finish').find('.total-weights')
-                    .html()) || 0;
-                var sack_select = $(this).closest('.loop-print-finish').find('.sack-select').val();
-                var total_sack = parseInt($(this).closest('.loop-print-finish').find('.total-sack').html());
-                var residual_quotient = parseFloat($(this).closest('.loop-print-finish').find(
-                    '.residual-quotient').html()) || 0;
-                var total_sack = ~~(total_weights / sack_select);
->>>>>>> 4747d9b23937454e5e72226512db55b3bf0f9cb4
                 var total_residual = total_weights % sack_select;
                 $(this).closest('.loop-print-finish').find('.total-sack').val(new_total_sack);
                 $(this).closest('.loop-print-finish').find('.residual-quotient').html(total_residual);
@@ -1135,7 +1091,7 @@
                 });
                 var url_update_all = "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 var url_print_all =
-                    "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                    "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 separator = '-';
                 var new_checksackdata = sid.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);

@@ -21,15 +21,15 @@
 
 <body class="bg-white p-1" onload="printPromot()">
     <div class="row">
-        @if (empty($printAllFinishLabel))
+        @if (empty($dataReturnLabel))
             {{-- Empty State --}}
         @else
-            @foreach ($printAllFinishLabel as $key => $printAllFinishLabel)
+            @foreach ($dataReturnLabel as $key => $dataReturnLabel)
                 <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
-                    <h4 class="text-center pt-2">{{-- {{ $printAllFinishLabel->nama_bahan_baku }} --}} {{ $printAllFinishLabel->produk_bahan_baku }}</h4>
+                    <h4 class="text-center pt-2">{{ $dataReturnProduct[$key] }}</h4>
                     <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
-                    <p class="h6"><b>Lot Number :</b> {{ $printAllFinishLabel->label_ultraviolet }}</p>
-                    <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printAllFinishLabel->label_ultraviolet_barcode, 'C128', 1.5, 70) !!}</div>
+                    <p class="h6"><b>Lot Number :</b> {{ $dataReturnLabel }}</p>
+                    <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($dataReturnLabelBarcode[$key], 'C128', 1.5, 70) !!}</div>
                 </div>
             @endforeach
         @endif

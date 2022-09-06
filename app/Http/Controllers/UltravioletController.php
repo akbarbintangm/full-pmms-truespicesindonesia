@@ -988,21 +988,17 @@ class UltravioletController extends Controller
             ->whereIn('ultraviolets.id', $arrayData)
             ->get();
         foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
-            $dividedSack[] = $printAllFinishLabel->hasil_bagi_karung;
-            foreach($dividedSack as $key=>$printLabelNow) {
-                $printAllLabelCount[] = DB::table('ultraviolets')
-                    ->where('ultraviolets.id_share_line', $id)
-                    ->where('ultraviolets.id_production', $idp)
-                    ->where('ultraviolets.id_label', $idl)
-                    ->where('ultraviolets.status_sorting', 1)
-                    ->where('ultraviolets.id', $arrayData[$key])
-                    ->pluck('ultraviolets.label_ultraviolet')
-                    ->first();
-                $newLabel[] = $printLabelNow.'/'.$key;
-            }
-            /* $updateHistoryPrint[] = [
+            $explodedSack[] = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData[$key])
+                ->pluck('ultraviolets.hasil_bagi_karung')
+                ->first();
+            $updateHistoryPrint[] = [
                 'name_history'=>'Print Finish Ultraviolet',
-                'content_history'=>'Print Finish Ultraviolet - By Product '.$printAllFinishLabel->produk_bahan_baku.', Label '.$printAllFinishLabel->label_ultraviolet,
+                'content_history'=>'Print Finish Ultraviolet - By Product '.$printAllFinishLabel->produk_bahan_baku.', Label '.$printAllFinishLabel->label_ultraviolet.', '.$explodedSack[$key].' Karung.',
                 'alert_history'=>'info',
                 'action_history'=>'printer-fill',
                 'status'=>1,
@@ -1010,13 +1006,49 @@ class UltravioletController extends Controller
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
-            ]; */
-        } return $newLabel;
-
-        //return $dividedSack;
-
-        //DB::table('histories')->insert($updateHistoryPrint);
-        //return view('produksi/share-line/print-semua-finish-ultraviolet', compact('printAllFinishLabel'));
+            ];
+        }
+        foreach ($explodedSack as $key => $explodedLabel) {
+            /* $dataReturnProduct = [];
+            $dataReturnLabel = [];
+            $dataReturnLabelBarcode = []; */
+            $explodedProductNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData[$key])
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $explodedLabelNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData[$key])
+                ->pluck('ultraviolets.label_ultraviolet')
+                ->first();
+            $explodedLabelBarcodeNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData[$key])
+                ->pluck('ultraviolets.label_ultraviolet_barcode')
+                ->first();
+            for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
+                $dataReturnProduct[] = $explodedProductNew;
+                $dataReturnLabel[] = $explodedLabelNew.'/'.$valueKey+1;
+                $dataReturnLabelBarcode[] = $explodedLabelNew.$valueKey+1;
+            }
+        }
+        DB::table('histories')->insert($updateHistoryPrint);
+        return view('produksi/share-line/print-semua-finish-ultraviolet', compact(
+            'printAllFinishLabel',
+            'dataReturnProduct',
+            'dataReturnLabel',
+            'dataReturnLabelBarcode'
+        ));
     }
 
     public function print_reject_ultraviolet(Request $request, $id, $idp, $idl, $data)
