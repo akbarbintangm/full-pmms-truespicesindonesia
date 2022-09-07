@@ -39,7 +39,6 @@
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Data Line</h3>
                                         <div class="nk-block-des text-soft">
-                                            {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
                                     </div>
                                     <div class="nk-block-head-content">
@@ -120,7 +119,9 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-sack-weight">1</div>
+                                                            <div class="amount count-total-line">
+                                                                {{ $countTotalLine }}
+                                                            </div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -131,16 +132,17 @@
                                         </div>
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
-
-                                                <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary float-lg-right mb-3"><em
-                                                        class="icon ni ni-plus-c"></em><span>Tambah
-                                                        Line</span>
-                                                </button>
+                                                <div class="row">
+                                                    <div class="col-lg text-right">
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="add-data btn btn-primary float-lg-right mb-3"><em
+                                                                class="icon ni ni-plus-c"></em><span>Tambah Line</span>
+                                                        </button>
+                                                    </div>
+                                                </div>
                                                 <div class="table-responsive-xl">
-                                                    <table class="display table w-100 table-net">
+                                                    <table class="display table w-100">
                                                         <thead>
                                                             <tr>
                                                                 <th>No.</th>
@@ -149,73 +151,11 @@
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody class="table-body">
-                                                            <tr>
-                                                                <td>1</td>
-                                                                <td><button class="btn btn-sm btn-outline-secondary">A</button>
-                                                                </td>
-                                                                <td>
-                                                                    <strong>Elfath</strong><br>
-                                                                    <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
-                                                                    WIB
-                                                                </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-
-
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                </ul>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>2</td>
-                                                                <td>
-                                                                    <button class="btn btn-sm btn-outline-secondary">B</button>
-                                                                </td>
-
-                                                                <td>
-                                                                    <strong>Elfath</strong><br>
-                                                                    <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
-                                                                    WIB
-                                                                </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-
-
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                </ul>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
-                                                            </tr>
-                                                        </tbody>
+                                                        <tbody class="table-body"></tbody>
                                                     </table>
                                                 </div>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>
@@ -243,13 +183,44 @@
                                 <span class="input-group-text">Line
                                 </span>
                             </div>
-                            <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control" placeholder="Cth: A">
+                            <input type="text" style="text-transform: uppercase;" name="line" id="line" class="form-control" placeholder="Cth: A">
                         </div>
                     </div>
                     <div class="form-group text-right mt-5">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-save-sack-weight btn btn-lg btn-primary">Simpan</button>
+                        <button type="submit" class="button-add-line btn btn-lg btn-primary">Simpan</button>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-edit">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Update Line</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-control-wrap">
+                        <div class="input-group col-lg">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">Line
+                                </span>
+                            </div>
+                            <input type="number" name="id" id="id" class="form-control" hidden>
+                            <input type="text" style="text-transform: uppercase;" name="line" id="line_update" class="form-control" placeholder="Cth: A">
+                        </div>
+                    </div>
+                    <div class="form-group text-right mt-5">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button type="submit" class="button-update-line btn btn-lg btn-primary">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -264,7 +235,36 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-        function reloadCountSackWeight(data) {
+        /* function lastID(data) {
+                        $.ajaxSetup({
+                            headers: {
+                                'csrftoken': '{{ csrf_token() }}'
+                            }
+                        });
+                        var token = '{{ Session::token() }}';
+                        $.ajax({
+                            url: '{{ route('last-id-line') }}',
+                            method: 'GET',
+                            _token: token,
+                            data: {},
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {
+                                $('#last-id').val(0);
+                            },
+                            success: function(data) {
+                                $('#last-id').val(data.id);
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
+                        return data;
+                    } */
+
+        function reloadCountLine(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -272,17 +272,17 @@
             });
             var token = '{{ Session::token() }}';
             $.ajax({
-                url: '{{ route('count-berat-sak') }}',
+                url: '{{ route('count-line') }}',
                 method: 'GET',
                 _token: token,
                 data: {},
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.count-total-sack-weight').html();
+                    $('.count-total-line').html();
                 },
                 success: function(data) {
-                    $('.count-total-sack-weight').html(data.count);
+                    $('.count-total-line').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -299,73 +299,65 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            // var table = $('.table').DataTable({
-            //     autoWidth: true,
-            //     processing: true,
-            //     serverSide: true,
-            //     ajax: "{{ route('all-berat-sak') }}",
-            //     headers: {
-            //         'CSRFToken': token
-            //     },
-            //     columns: [{
-            //             data: 'DT_RowIndex',
-            //             name: 'DT_RowIndex',
-            //             orderable: false,
-            //             searchable: false
-            //         },
-            //         {
-            //             data: 'sack_weight',
-            //             name: 'sack_weights.sack_weight',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'sack_weight',
-            //             name: 'sack_weights.sack_weight',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'sack_weight',
-            //             name: 'sack_weights.sack_weight',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'keterangan',
-            //             name: 'created_by',
-            //             orderable: true,
-            //             searchable: false
-            //         },
-            //         {
-            //             data: 'action',
-            //             name: 'action',
-            //             orderable: false,
-            //             searchable: false
-            //         }
-            //     ]
-            // });
+            var table = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('all-line') }}",
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'line',
+                        name: 'lines.line',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'created_by',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $(document).on('click', '.add-data', function(e) {
+                e.preventDefault();
+                //lastID();
+            });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
-                var berat_sak = $(this).data('berat-sak');
-                $('#berat_sak_update').val(berat_sak);
+                var line = $(this).data('line');
                 $('#id').val(id);
+                $('#line_update').val(line);
             });
-            $(document).on('click', '.button-update-sack-weight', function(e) {
+            $(document).on('click', '.button-update-line', function(e) {
                 e.preventDefault();
+                var line = $('#line_update').val();
                 var id = $('#id').val();
-                var url = '{{ route('update-berat-sak', ':id') }}';
+                var url = '{{ route('update-line', ':id') }}';
                 url = url.replace(':id', id);
-                var berat_sak = $('#berat_sak_update').val();
                 $.ajax({
                     url: url,
                     method: 'GET',
-                    _token: token,
                     enctype: 'multipart/form-data',
+                    _token: token,
                     data: {
                         id: id,
-                        berat_sak: berat_sak
+                        line: line,
                     },
                     async: true,
                     dataType: 'json',
@@ -373,7 +365,7 @@
                     success: function(data) {
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
+                            reloadCountLine();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -386,7 +378,7 @@
                             //clearconsole();
                         } else if (data.code == 2) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
+                            reloadCountLine();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'warning',
@@ -398,10 +390,11 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('#berat_sak_update').val('');
+                            $('#line').val('');
+                            $('#line_update').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
+                            reloadCountLine();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -425,10 +418,11 @@
             $(document).on('click', '.delete-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
-                var url = '{{ route('hapus-berat-sak', ':id') }}';
+                var line = $(this).data('line');
+                var url = '{{ route('hapus-line', ':id') }}';
                 url = url.replace(':id', id);
                 Swal.fire({
-                    title: 'Apakah Anda ingin menghapus Line ini?',
+                    title: 'Apakah Anda ingin menghapus line ini?',
                     showDenyButton: true,
                     confirmButtonText: 'Hapus',
                     denyButtonText: 'Tidak',
@@ -441,6 +435,7 @@
                             enctype: 'multipart/form-data',
                             data: {
                                 id: id,
+                                line: line
                             },
                             async: true,
                             dataType: 'json',
@@ -448,7 +443,7 @@
                             success: function(data) {
                                 if (data.code == 0) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountSackWeight();
+                                    reloadCountLine();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -461,7 +456,7 @@
                                     //clearconsole();
                                 } else if (data.code == 2) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountSackWeight();
+                                    reloadCountLine();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'warning',
@@ -474,7 +469,7 @@
                                     //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountSackWeight();
+                                    reloadCountLine();
                                     reloadDotsNotifications();
                                     Swal.fire({
                                         position: 'top-end',
@@ -495,7 +490,7 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        reloadCountSackWeight();
+                        reloadCountSupplier();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -507,16 +502,16 @@
                     }
                 });
             });
-            $(document).on('click', '.button-save-sack-weight', function(e) {
+            $(document).on('click', '.button-add-line', function(e) {
                 e.preventDefault();
-                var berat_sak = $('#berat_sak').val();
+                var line = $('#line').val();
                 $.ajax({
-                    url: '{{ route('tambah-berat-sak') }}',
+                    url: '{{ route('tambah-line') }}',
                     method: 'GET',
                     _token: token,
                     enctype: 'multipart/form-data',
                     data: {
-                        berat_sak: berat_sak
+                        line: line,
                     },
                     async: true,
                     dataType: 'json',
@@ -524,7 +519,7 @@
                     success: function(data) {
                         if (data.code == 0) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
+                            reloadCountLine();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -537,7 +532,7 @@
                             //clearconsole();
                         } else if (data.code == 2) {
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
+                            reloadCountLine();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'warning',
@@ -549,10 +544,11 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            $('#berat_sak').val('');
+                            $('#line').val('');
+                            $('#line_update').val('');
                             $('.button-close-modal').trigger('click');
                             $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
+                            reloadCountLine();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',

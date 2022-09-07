@@ -35,13 +35,16 @@ class ShiftController extends Controller
     public function get_last_id_shifts(Request $request) {
         if ($request->ajax()) {
             $lastID = DB::table('shifts')->latest('shift')->pluck('shift')->first();
-            $lastIDExploded = explode(' ',$lastID);
-            $calcLastID = $lastIDExploded[1]+1;
-            $lastIDImploded = $lastIDExploded[0].' '.$calcLastID;
             if ($lastID) {
+                $lastIDExploded = explode(' ',$lastID);
+                $calcLastID = $lastIDExploded[1]+1;
+                $lastIDImploded = $lastIDExploded[0].' '.$calcLastID;
                 return json_encode(['code'=>1,'id'=>$lastIDImploded]);
             } else {
-                return json_encode(['code'=>0,'id'=>'0']);
+                $shift = 'Shift';
+                $number = 1;
+                $newID = $shift.' '.$number;
+                return json_encode(['code'=>0,'id'=>$newID]);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -112,13 +115,50 @@ class ShiftController extends Controller
             $firstHour = $request['first_hour'];
             $lastHour = $request['last_hour'];
             $lastID = DB::table('shifts')->latest('shift')->pluck('shift')->first();
-            $lastIDExploded = explode(' ',$lastID);
-            $arrayIDHour = $lastIDExploded[0].' '.$lastIDExploded[1]+1;
-            $checkData = DB::table('shifts')->where('shift',$arrayIDHour)->first();
-            if (!$checkData) {
+            if ($lastID) {
+                $lastIDExploded = explode(' ',$lastID);
+                $calcLastID = $lastIDExploded[1]+1;
+                $arrayIDHour = $lastIDExploded[0].' '.$calcLastID;
+                $checkData = DB::table('shifts')->where('shift',$arrayIDHour)->first();
+                if (!$checkData) {
+                    $addShift = DB::table('shifts')
+                        ->insert([
+                            'shift'=>$arrayIDHour,
+                            'work_hour_first'=>$firstHour,
+                            'work_hour_last'=>$lastHour,
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Add Shift',
+                            'content_history'=>'Tambah '.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,
+                            'alert_history'=>'success',
+                            'action_history'=>'plus',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    if ($addShift) {
+                        return json_encode(['code'=>1,'message'=>'Tambah Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour]);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    }
+                } else {
+                    return json_encode(['code'=>2,'message'=>'Data Shift sudah ada di Database. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour]);
+                }
+            } else {
+                $shift = 'Shift';
+                $number = 1;
+                $newID = $shift.' '.$number;
                 $addShift = DB::table('shifts')
                     ->insert([
-                        'shift'=>$arrayIDHour,
+                        'shift'=>$newID,
                         'work_hour_first'=>$firstHour,
                         'work_hour_last'=>$lastHour,
                         'status'=>1,
@@ -130,7 +170,7 @@ class ShiftController extends Controller
                 DB::table('histories')
                     ->insert([
                         'name_history'=>'Add Shift',
-                        'content_history'=>'Tambah '.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,
+                        'content_history'=>'Tambah '.$newID.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,
                         'alert_history'=>'success',
                         'action_history'=>'plus',
                         'status'=>1,
@@ -140,12 +180,10 @@ class ShiftController extends Controller
                         'updated_at'=>Carbon::now()
                     ]);
                 if ($addShift) {
-                    return json_encode(['code'=>1,'message'=>'Tambah Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                    return json_encode(['code'=>1,'message'=>'Tambah Shift berhasil. <br>'.$newID.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour]);
                 } else {
-                    return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code'=>0,'message'=>$newID.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                 }
-            } else {
-                return json_encode(['code'=>2,'message'=>'Data Shift sudah ada di Database. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -186,9 +224,9 @@ class ShiftController extends Controller
                             'updated_at'=>Carbon::now()
                         ]);
                     if ($updateShift) {
-                        return json_encode(['code'=>1,'message'=>'Update Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                        return json_encode(['code'=>1,'message'=>'Update Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour]);
                     } else {
-                        return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal diupdate, mohon isikan dengan sekali lagi.']);
                     }
                 } else if ($checkDataProduction) {
                     return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Produksi.']);
@@ -198,7 +236,7 @@ class ShiftController extends Controller
                     return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Data Lain.']);
                 }
             } else {
-                return json_encode(['code'=>2,'message'=>'Data Shift sudah ada di Database. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                return json_encode(['code'=>2,'message'=>'Data Shift sudah ada di Database. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour]);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -230,9 +268,9 @@ class ShiftController extends Controller
                         'updated_at'=>Carbon::now()
                     ]);
                 if ($deleteShift) {
-                    return json_encode(['code'=>1,'message'=>'Update Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                    return json_encode(['code'=>1,'message'=>'Hapus Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour]);
                 } else {
-                    return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                 }
             } else if ($checkDataProduction) {
                 return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Produksi.']);

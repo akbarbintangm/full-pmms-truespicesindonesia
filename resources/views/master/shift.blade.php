@@ -180,7 +180,6 @@
                 <div class="modal-body">
                     <div class="form-control-wrap col-lg">
                         <div class="form-group">
-                            <input type="number" name="id" id="id" class="form-control" hidden>
                             <input type="text" name="shift" id="shift" class="last-id form-control" placeholder="0" readonly>
                         </div>
                     </div>
@@ -188,14 +187,12 @@
                         <div class="col-lg">
                             <div class="form-group col-lg">
                                 <label for="" class="form-label">Jam Mulai</label><br>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
                                 <input type="text" name="first_hour" id="first_hour" class="form-control time-picker">
                             </div>
                         </div>
                         <div class="col-lg">
                             <div class="form-group col-lg">
                                 <label for="" class="form-label">Jam Selesai</label><br>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
                                 <input type="text" name="last_hour" id="last_hour" class="form-control time-picker">
                             </div>
                         </div>
@@ -232,14 +229,12 @@
                         <div class="col-lg">
                             <div class="form-group col-lg">
                                 <label for="" class="form-label">Jam Mulai</label><br>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
                                 <input type="text" name="first_hour" id="first_hour_update" class="form-control time-picker">
                             </div>
                         </div>
                         <div class="col-lg">
                             <div class="form-group col-lg">
                                 <label for="" class="form-label">Jam Selesai</label><br>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
                                 <input type="text" name="last_hour" id="last_hour_update" class="form-control time-picker">
                             </div>
                         </div>
@@ -341,13 +336,13 @@
                     },
                     {
                         data: 'shift',
-                        name: 'shift.shift',
+                        name: 'shifts.shift',
                         orderable: true,
                         searchable: true
                     },
                     {
                         data: 'work_hour',
-                        name: 'shift.work_hour_first',
+                        name: 'shifts.work_hour_first',
                         orderable: true,
                         searchable: true
                     },
