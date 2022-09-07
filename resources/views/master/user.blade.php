@@ -384,7 +384,7 @@
                 columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
-                        orderable: true,
+                        orderable: false,
                         searchable: false
                     },
                     {

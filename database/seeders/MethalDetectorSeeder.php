@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
-class ManagementSeeder extends Seeder
+class MethalDetectorSeeder extends Seeder
 {
     /**
      * Run the database seeds.

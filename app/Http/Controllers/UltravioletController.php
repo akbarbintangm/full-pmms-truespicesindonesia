@@ -1009,17 +1009,6 @@ class UltravioletController extends Controller
             ];
         }
         foreach ($explodedSack as $key => $explodedLabel) {
-            /* $dataReturnProduct = [];
-            $dataReturnLabel = [];
-            $dataReturnLabelBarcode = []; */
-            $explodedProductNew = DB::table('ultraviolets')
-                ->where('ultraviolets.id_share_line', $id)
-                ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $arrayData[$key])
-                ->pluck('ultraviolets.produk_bahan_baku')
-                ->first();
             $explodedLabelNew = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
@@ -1036,19 +1025,27 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id', $arrayData[$key])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
                 ->first();
+            $explodedProductNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id', $arrayData[$key])
+                ->pluck('ultraviolets.label_ultraviolet_barcode')
+                ->first();
             for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
-                $dataReturnProduct[] = $explodedProductNew;
-                $dataReturnLabel[] = $explodedLabelNew.'/'.$valueKey+1;
-                $dataReturnLabelBarcode[] = $explodedLabelNew.$valueKey+1;
+                $dataReturnLabel[] = [
+                    'produk_bahan_baku' => $explodedProductNew,
+                    'label_ultraviolet' => $explodedLabelNew.'/'.$valueKey+1,
+                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1
+                ];
             }
         }
+        //return $dataReturnLabel;
         DB::table('histories')->insert($updateHistoryPrint);
-        return view('produksi/share-line/print-semua-finish-ultraviolet', compact(
-            'printAllFinishLabel',
-            'dataReturnProduct',
-            'dataReturnLabel',
-            'dataReturnLabelBarcode'
-        ));
+        return view('produksi/share-line/print-semua-finish-ultraviolet',
+            compact('printAllFinishLabel')
+        )->with('dataReturnLabel', json_encode($dataReturnLabel, true));
     }
 
     public function print_reject_ultraviolet(Request $request, $id, $idp, $idl, $data)

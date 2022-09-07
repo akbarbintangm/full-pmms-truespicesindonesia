@@ -2,10 +2,21 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Management;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+use DataTables;
+use Response;
+use \Kbs1\Abbreviations\HasAbbreviation;
 
-class ManagementController extends Controller
+class RackingController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -41,10 +52,10 @@ class ManagementController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Racking  $racking
      * @return \Illuminate\Http\Response
      */
-    public function show(Management $management)
+    public function show(Racking $racking)
     {
         //
     }
@@ -52,10 +63,10 @@ class ManagementController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Racking  $racking
      * @return \Illuminate\Http\Response
      */
-    public function edit(Management $management)
+    public function edit(Racking $racking)
     {
         //
     }
@@ -64,10 +75,10 @@ class ManagementController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Racking  $racking
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Management $management)
+    public function update(Request $request, Racking $racking)
     {
         //
     }
@@ -75,10 +86,10 @@ class ManagementController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Racking  $racking
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Management $management)
+    public function destroy(Racking $racking)
     {
         //
     }

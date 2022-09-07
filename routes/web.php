@@ -11,6 +11,10 @@ use App\Http\Controllers\ReportController; /* Unused */
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SackWeightController;
+use App\Http\Controllers\ShiftController;
+use App\Http\Controllers\LineController;
+use App\Http\Controllers\PalletProductionController; /* Coming Soon */
+use App\Http\Controllers\PalletWarehouseController; /* Coming Soon */
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
 use App\Http\Controllers\LabelController;
@@ -25,11 +29,9 @@ use App\Http\Controllers\CuttingController;
 use App\Http\Controllers\ReprocessController; /* Unused, Backlog */
 use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\WorkInProgressController;
-use App\Http\Controllers\ManagamentController;
-use App\Http\Controllers\PalletProductionController; /* Coming Soon */
-use App\Http\Controllers\PalletWarehouseController; /* Coming Soon */
 use App\Http\Controllers\RapidTestController; /* Coming Soon */
-//use App\Http\Controllers\MethalDetectorController; /* Coming Soon */
+use App\Http\Controllers\MethalDetectorController; /* Coming Soon */
+use App\Http\Controllers\RackingController; /* Coming Soon */
 
 /*
 |--------------------------------------------------------------------------
@@ -131,13 +133,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/bahan-baku/add', 'create')->name('tambah-bahan-baku');
         Route::get('/bahan-baku/update/{id}', 'update')->name('update-bahan-baku');
         Route::get('/bahan-baku/destroy/{id}', 'destroy')->name('hapus-bahan-baku');
-        /* Each different Controller */
-        /* Pallet */
-        Route::get('/pallet','pallet')->name('pallet');
-        /* Shift */
-        Route::get('/shift', 'shift')->name('shift');
-        /* Line */
-        Route::get('/line', 'line')->name('line');
     });
     /* Supplier */
     Route::controller(SupplierController::class)->group(function () {
@@ -148,6 +143,46 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/supplier/add', 'create')->name('tambah-supplier');
         Route::get('/supplier/{id}/update', 'update')->name('update-supplier');
         Route::get('/supplier/{id}/destroy', 'destroy')->name('hapus-supplier');
+    });
+    /* Shift */
+    Route::controller(ShiftController::class)->group(function () {
+        Route::get('/shift', 'index')->name('shift');
+        Route::get('/shift/all', 'get_all_shifts')->name('all-shift');
+        Route::get('/shift/last-id', 'get_last_id_shifts')->name('last-id-shift');
+        Route::get('/shift/count', 'get_count_shifts')->name('count-shift');
+        Route::get('/shift/add', 'create')->name('tambah-shift');
+        Route::get('/shift/{id}/update', 'update')->name('update-shift');
+        Route::get('/shift/{id}/destroy', 'destroy')->name('hapus-shift');
+    });
+    /* Line */
+    Route::controller(LineController::class)->group(function () {
+        Route::get('/line', 'index')->name('line');
+        Route::get('/line/all', 'get_all_lines')->name('all-line');
+        Route::get('/line/last-id', 'get_last_id_lines')->name('last-id-line');
+        Route::get('/line/count', 'get_count_lines')->name('count-line');
+        Route::get('/line/add', 'create')->name('tambah-line');
+        Route::get('/line/{id}/update', 'update')->name('update-line');
+        Route::get('/line/{id}/destroy', 'destroy')->name('hapus-line');
+    });
+    /* Pallet Production */
+    Route::controller(PalletProductionController::class)->group(function () {
+        Route::get('/pallet', 'index')->name('pallet');
+        Route::get('/pallet/all', 'get_all_pallets')->name('all-pallet');
+        Route::get('/pallet/last-id', 'get_last_id_pallets')->name('last-id-pallet');
+        Route::get('/pallet/count', 'get_count_pallets')->name('count-pallet');
+        Route::get('/pallet/add', 'create')->name('tambah-pallet');
+        Route::get('/pallet/{id}/update', 'update')->name('update-pallet');
+        Route::get('/pallet/{id}/destroy', 'destroy')->name('hapus-pallet');
+    });
+    /* Pallet Warehouse */
+    Route::controller(PalletWarehouseController::class)->group(function () {
+        Route::get('/pallet-warehouse', 'index')->name('pallet-warehouse');
+        Route::get('/pallet-warehouse/all', 'get_all_pallet_warehouses')->name('all-pallet-warehouse');
+        Route::get('/pallet-warehouse/last-id', 'get_last_id_pallet_warehouses')->name('last-id-pallet-warehouse');
+        Route::get('/pallet-warehouse/count', 'get_count_pallet_warehouses')->name('count-pallet-warehouse');
+        Route::get('/pallet-warehouse/add', 'create')->name('tambah-pallet-warehouse');
+        Route::get('/pallet-warehouse/{id}/update', 'update')->name('update-pallet-warehouse');
+        Route::get('/pallet-warehouse/{id}/destroy', 'destroy')->name('hapus-pallet-warehouse');
     });
     /* Label Print */
     Route::controller(LabelController::class)->group(function () {
@@ -313,8 +348,8 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Ultraviolet */
     Route::controller(UltravioletController::class)->group(function () {
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
-        
+        //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
+
         // By Product
         Route::get('/by-product', 'by-product')->name('by-product');
 

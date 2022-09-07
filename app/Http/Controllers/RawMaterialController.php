@@ -387,40 +387,4 @@ class RawMaterialController extends Controller
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
-
-    public function pallet()
-    {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ', trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        return view('master/pallet', compact(
-            'firstName',
-            'lastName',
-        ));
-    }
-
-    public function shift()
-    {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ', trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        return view('master/shift', compact(
-            'firstName',
-            'lastName',
-        ));
-    }
-
-    public function line()
-    {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ', trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        return view('master/line', compact(
-            'firstName',
-            'lastName',
-        ));
-    }
 }

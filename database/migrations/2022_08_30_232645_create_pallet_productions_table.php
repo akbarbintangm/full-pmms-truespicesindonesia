@@ -14,7 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('pallet_productions', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->string('pallet_code');
+            $table->integer('pallet_content');
+            $table->integer('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

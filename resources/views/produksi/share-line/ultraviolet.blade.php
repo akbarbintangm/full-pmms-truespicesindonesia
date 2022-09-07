@@ -280,24 +280,24 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
-                                                    {{-- <li class="nav-item">
+                                                    <li class="nav-item">
                                                         <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
-                                                    </li> --}}
+                                                    </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        {{-- <div class="row">
+                                                        <div class="row">
                                                             <div class="col text-right">
                                                                 <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
                                                             </div>
-                                                        </div> --}}
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
-                                                                    <tr>
+                                                                    {{-- <tr>
                                                                         <th>No.</th>
                                                                         <th>By Product</th>
                                                                         <th>Total Berat Keseluruhan</th>
@@ -308,10 +308,23 @@
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
+                                                                    </tr> --}}
+                                                                    <tr>
+                                                                        <th>No.</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Total Berat</th>
+                                                                        <th>Lolos/Tidak Lolos</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut (Kg)</th>
+                                                                        <th>Status</th>
+                                                                        <th>Simpan</th>
+                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body">
-                                                                    <tr>
+                                                                    {{-- <tr>
                                                                         <td>1</td>
                                                                         <td>AB</td>
                                                                         <td>84 Kg</td>
@@ -332,12 +345,12 @@
                                                                         </td>
                                                                         <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
                                                                         </td>
-                                                                    </tr>
+                                                                    </tr> --}}
                                                                 </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    {{-- <div class="tab-pane" id="tab-reject">
+                                                    <div class="tab-pane" id="tab-reject">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
                                                                 <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
@@ -365,7 +378,7 @@
                                                                 <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
-                                                    </div> --}}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -381,7 +394,7 @@
     </div>
 
     {{-- Tidak Jadi Pakai Modal Ini --}}
-    {{-- <div class="modal fade" id="modal-print-table-y">
+    <div class="modal fade" id="modal-print-table-y">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -430,10 +443,10 @@
                 </div>
             </div>
         </div>
-    </div> --}}
+    </div>
 
     {{-- Tidak Jadi Pakai Modal Ini --}}
-    {{-- <div class="modal fade" id="modal-print-y">
+    <div class="modal fade" id="modal-print-y">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -455,9 +468,9 @@
                 </div>
             </div>
         </div>
-    </div> --}}
+    </div>
 
-    <div class="modal fade" id="modal-berat-ketentuan">
+    {{-- <div class="modal fade" id="modal-berat-ketentuan">
         <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -562,7 +575,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 @endsection
 
 @section('script')
@@ -817,60 +830,60 @@
                     table_finish_ultraviolet.destroy();
                 },
                 success: function(data) {
-                    // table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable({
-                    //     data: data,
-                    //     columns: [{
-                    //             data: 'check',
-                    //             orderable: false,
-                    //             searchable: false
-                    //         },
-                    //         {
-                    //             data: 'number',
-                    //             orderable: false,
-                    //             searchable: false
-                    //         },
-                    //         {
-                    //             data: 'product',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'total_weights',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'status_final',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'berat_bruto_ultraviolet',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'berat_keranjang_ultraviolet',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'berat_netto_ultraviolet',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'susut_ultraviolet',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         },
-                    //         {
-                    //             data: 'status',
-                    //             orderable: true,
-                    //             searchable: true
-                    //         }
-                    //     ]
-                    // });
+                    table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable({
+                        data: data,
+                        columns: [{
+                                data: 'check',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'number',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'product',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'total_weights',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'status_final',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'berat_bruto_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'berat_keranjang_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'berat_netto_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'susut_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'status',
+                                orderable: true,
+                                searchable: true
+                            }
+                        ]
+                    });
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();

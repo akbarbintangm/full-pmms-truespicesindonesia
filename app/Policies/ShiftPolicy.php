@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\Management;
+use App\Models\Shift;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class ManagementPolicy
+class ShiftPolicy
 {
     use HandlesAuthorization;
 
@@ -25,10 +25,10 @@ class ManagementPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Shift  $shift
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, Management $management)
+    public function view(User $user, Shift $shift)
     {
         //
     }
@@ -48,10 +48,10 @@ class ManagementPolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Shift  $shift
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, Management $management)
+    public function update(User $user, Shift $shift)
     {
         //
     }
@@ -60,10 +60,10 @@ class ManagementPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Shift  $shift
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, Management $management)
+    public function delete(User $user, Shift $shift)
     {
         //
     }
@@ -72,10 +72,10 @@ class ManagementPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Shift  $shift
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, Management $management)
+    public function restore(User $user, Shift $shift)
     {
         //
     }
@@ -84,10 +84,10 @@ class ManagementPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\Management  $management
+     * @param  \App\Models\Shift  $shift
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, Management $management)
+    public function forceDelete(User $user, Shift $shift)
     {
         //
     }
