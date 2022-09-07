@@ -118,22 +118,7 @@ class SackWeightController extends Controller
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
-
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show()
-    {
-        //
-    }
-
-    public function edit()
-    {
-        //
-    }
-
+    
     public function update(Request $request, $id)
     {
         if($request->ajax()) {

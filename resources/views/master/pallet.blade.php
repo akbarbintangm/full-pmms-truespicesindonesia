@@ -17,10 +17,6 @@
 @section('master-data-menu')
     active
 @endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-@section('berat-sak-data-menu-item')
-@endsection
 @section('pallet-data-menu-item')
     active current-page
 @endsection
@@ -201,7 +197,7 @@
                                                                                         class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
 
-                                                                                            
+
                                                                                             <li>
                                                                                                 <a href="#"
                                                                                                     class="justify">
@@ -235,7 +231,7 @@
                                                                                         class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
 
-                                                                                            
+
                                                                                             <li>
                                                                                                 <a href="#"
                                                                                                     class="justify">
@@ -300,7 +296,7 @@
                                                                                         class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
 
-                                                                                            
+
                                                                                             <li>
                                                                                                 <a href="#"
                                                                                                     class="justify">

@@ -17,11 +17,7 @@
 @section('master-data-menu')
     active
 @endsection
-@section('bahan-baku-data-menu-item')
-@endsection
-@section('berat-sak-data-menu-item')
-@endsection
-@section('Line-data-menu-item')
+@section('line-data-menu-item')
     active current-page
 @endsection
 
@@ -48,35 +44,27 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="dropdown"><em
+                                                            <a href="#" class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a href="#" class="justify"><span><em
-                                                                                    class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
+                                                                        <a href="#" class="justify"><span><em class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a href="#" class="justify">
-                                                                            <span><em
-                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>
@@ -91,36 +79,31 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -139,8 +122,7 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-sack-weight">1</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -153,8 +135,7 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
 
-                                                <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                    class="btn btn-primary float-lg-right mb-3"><em
+                                                <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary float-lg-right mb-3"><em
                                                         class="icon ni ni-plus-c"></em><span>Tambah
                                                         Line</span>
                                                 </button>
@@ -171,21 +152,17 @@
                                                         <tbody class="table-body">
                                                             <tr>
                                                                 <td>1</td>
-                                                                <td><button
-                                                                        class="btn btn-sm btn-outline-secondary">A</button>
+                                                                <td><button class="btn btn-sm btn-outline-secondary">A</button>
                                                                 </td>
                                                                 <td>
                                                                     <strong>Elfath</strong><br>
-                                                                    <em
-                                                                        class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
+                                                                    <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
                                                                     WIB
                                                                 </td>
                                                                 <td>
                                                                     <li>
                                                                         <div class="drodown">
-                                                                            <a href="#"
-                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
+                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
                                                                                     class="icon ni ni-menu-alt-r"></em></a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
@@ -193,8 +170,7 @@
 
                                                                                     <li>
                                                                                         <a href="#" class="justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                         </a>
                                                                                     </li>
                                                                                 </ul>
@@ -206,22 +182,18 @@
                                                             <tr>
                                                                 <td>2</td>
                                                                 <td>
-                                                                    <button
-                                                                        class="btn btn-sm btn-outline-secondary">B</button>
+                                                                    <button class="btn btn-sm btn-outline-secondary">B</button>
                                                                 </td>
 
                                                                 <td>
                                                                     <strong>Elfath</strong><br>
-                                                                    <em
-                                                                        class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
+                                                                    <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
                                                                     WIB
                                                                 </td>
                                                                 <td>
                                                                     <li>
                                                                         <div class="drodown">
-                                                                            <a href="#"
-                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                data-toggle="dropdown"><em
+                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
                                                                                     class="icon ni ni-menu-alt-r"></em></a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
@@ -229,8 +201,7 @@
 
                                                                                     <li>
                                                                                         <a href="#" class="justify">
-                                                                                            <span><em
-                                                                                                    class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                         </a>
                                                                                     </li>
                                                                                 </ul>
@@ -273,8 +244,7 @@
                                 </span>
                             </div>
                             <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control"
-                                placeholder="Cth: A">
+                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control" placeholder="Cth: A">
                         </div>
                     </div>
                     <div class="form-group text-right mt-5">
@@ -288,8 +258,6 @@
             </div>
         </div>
     </div>
-
-    
 @endsection
 
 @section('script')

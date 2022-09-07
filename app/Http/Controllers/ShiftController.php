@@ -24,11 +24,225 @@ class ShiftController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
+        $countTotalShift = DB::table('shifts')->where('status',1)->count();
         return view('master/shift', compact(
             'firstName',
             'lastName',
+            'countTotalShift'
         ));
     }
 
+    public function get_last_id_shifts(Request $request) {
+        if ($request->ajax()) {
+            $lastID = DB::table('shifts')->latest('shift')->pluck('shift')->first();
+            $lastIDExploded = explode(' ',$lastID);
+            $calcLastID = $lastIDExploded[1]+1;
+            $lastIDImploded = $lastIDExploded[0].' '.$calcLastID;
+            if ($lastID) {
+                return json_encode(['code'=>1,'id'=>$lastIDImploded]);
+            } else {
+                return json_encode(['code'=>0,'id'=>'0']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
 
+    public function get_count_shifts(Request $request) {
+        if ($request->ajax()) {
+            $countTotalShift = DB::table('shifts')->where('status',1)->count();
+            if ($countTotalShift) {
+                return json_encode(['code'=>1,'count'=>$countTotalShift]);
+            } else {
+                return json_encode(['code'=>0,'count'=>'0']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_shifts(Request $request) {
+        if ($request->ajax()) {
+            $dataShifts = DB::table('shifts')
+                    ->join('users as users1','users1.id','shifts.created_by')
+                    ->select(
+                        'shifts.id',
+                        'shifts.shift',
+                        'shifts.work_hour_first',
+                        'shifts.work_hour_last',
+                        'shifts.created_at',
+                        'users1.name as created_by'
+                    )
+                    ->where('shifts.status',1)
+                    ;
+            return Datatables::of($dataShifts)
+                    ->addIndexColumn()
+                    ->addColumn('shift', function($row){
+                        $dataShifts['shift'] = $row->shift;
+                        return view('components.master.shift.shift', $dataShifts);
+                    })
+                    ->addColumn('work_hour', function($row){
+                        $dataShifts['work_hour_first'] = $row->work_hour_first;
+                        $dataShifts['work_hour_last'] = $row->work_hour_last;
+                        return view('components.master.shift.work-hour', $dataShifts);
+                    })
+                    ->addColumn('keterangan', function($row){
+                        $dataShifts['created_by'] = $row->created_by;
+                        $dataShifts['created_at'] = $row->created_at;
+                        return view('components.master.shift.date', $dataShifts);
+                    })
+                    ->addColumn('action', function($row){
+                        $dataShifts['id'] = $row->id;
+                        $dataShifts['shift'] = $row->shift;
+                        $dataShifts['work_hour_first'] = $row->work_hour_first;
+                        $dataShifts['work_hour_last'] = $row->work_hour_last;
+                        return view('components.master.shift.button-action', $dataShifts);
+                    })
+                    ->rawColumns(['shift','work_hour','keterangan','action'])
+                    ->escapeColumns([])
+                    ->make();
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function create(Request $request)
+    {
+        if($request->ajax()) {
+            $firstHour = $request['first_hour'];
+            $lastHour = $request['last_hour'];
+            $lastID = DB::table('shifts')->latest('shift')->pluck('shift')->first();
+            $lastIDExploded = explode(' ',$lastID);
+            $arrayIDHour = $lastIDExploded[0].' '.$lastIDExploded[1]+1;
+            $checkData = DB::table('shifts')->where('shift',$arrayIDHour)->first();
+            if (!$checkData) {
+                $addShift = DB::table('shifts')
+                    ->insert([
+                        'shift'=>$arrayIDHour,
+                        'work_hour_first'=>$firstHour,
+                        'work_hour_last'=>$lastHour,
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Add Shift',
+                        'content_history'=>'Tambah '.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,
+                        'alert_history'=>'success',
+                        'action_history'=>'plus',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                if ($addShift) {
+                    return json_encode(['code'=>1,'message'=>'Tambah Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                }
+            } else {
+                return json_encode(['code'=>2,'message'=>'Data Shift sudah ada di Database. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function update(Request $request, $id)
+    {
+        if($request->ajax()) {
+            $firstHour = $request['first_hour'];
+            $lastHour = $request['last_hour'];
+            $checkDataProduction = DB::table('productions')->where('shift',$id)->first();
+            $checkDataShareLine = DB::table('share_lines')->where('shift',$id)->first();
+            $lastID = DB::table('shifts')->where('id',$id)->pluck('shift')->first();
+            $lastIDExploded = explode(' ',$lastID);
+            $arrayIDHour = $lastIDExploded[0].' '.$lastIDExploded[1];
+            $checkData = DB::table('shifts')->whereNot('id',$id)->where('work_hour_first',$firstHour)->where('work_hour_last',$lastHour)->first();
+            if (!$checkData) {
+                if((!$checkDataProduction) && (!$checkDataShareLine)) {
+                    $updateShift = DB::table('shifts')
+                        ->where('shifts.id',$id)
+                        ->update(array(
+                            'work_hour_first'=>$firstHour,
+                            'work_hour_last'=>$lastHour,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ));
+                    DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Update Shift',
+                            'content_history'=>'Update '.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,
+                            'alert_history'=>'warning',
+                            'action_history'=>'edit',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    if ($updateShift) {
+                        return json_encode(['code'=>1,'message'=>'Update Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    }
+                } else if ($checkDataProduction) {
+                    return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Produksi.']);
+                } else if ($checkDataShareLine) {
+                    return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Share Line.']);
+                } else {
+                    return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Data Lain.']);
+                }
+            } else {
+                return json_encode(['code'=>2,'message'=>'Data Shift sudah ada di Database. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function destroy(Request $request, $id)
+    {
+        if($request->ajax()) {
+            $firstHour = $request['first_hour'];
+            $lastHour = $request['last_hour'];
+            $checkDataProduction = DB::table('productions')->where('shift',$id)->first();
+            $checkDataShareLine = DB::table('share_lines')->where('shift',$id)->first();
+            $lastID = DB::table('shifts')->where('id',$id)->pluck('shift')->first();
+            $lastIDExploded = explode(' ',$lastID);
+            $arrayIDHour = $lastIDExploded[0].' '.$lastIDExploded[1];
+            if((!$checkDataProduction) && (!$checkDataShareLine)) {
+                $deleteShift = DB::table('shifts')->where('id',$id)->delete();
+                DB::table('histories')
+                    ->insert([
+                        'name_history'=>'Delete Shift',
+                        'content_history'=>'Hapus '.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,
+                        'alert_history'=>'danger',
+                        'action_history'=>'trash',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                if ($deleteShift) {
+                    return json_encode(['code'=>1,'message'=>'Update Shift berhasil. <br>'.$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour,]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>$arrayIDHour.', dengan Jam Kerja: '.$firstHour.' - '.$lastHour.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                }
+            } else if ($checkDataProduction) {
+                return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Produksi.']);
+            } else if ($checkDataShareLine) {
+                return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Share Line.']);
+            } else {
+                return json_encode(['code'=>2,'message'=>'Data '.$arrayIDHour.' sedang digunakan di Data Lain.']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
 }

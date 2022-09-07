@@ -17,8 +17,6 @@
 @section('user-menu')
     active
 @endsection
-@section('user-karyawan-menu-item')
-@endsection
 @section('user-supplier-menu-item')
     active current-page
 @endsection

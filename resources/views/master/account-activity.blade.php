@@ -17,10 +17,6 @@
 @section('user-menu')
     active
 @endsection
-@section('user-karyawan-menu-item')
-@endsection
-@section('user-supplier-menu-item')
-@endsection
 
 @section('meta-link')
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
