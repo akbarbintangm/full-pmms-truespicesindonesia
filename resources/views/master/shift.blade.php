@@ -43,27 +43,35 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a href="#" class="justify"><span><em class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
+                                                                        <a href="#" class="justify"><span><em
+                                                                                    class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a href="#" class="justify">
-                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                            <span><em
+                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>
@@ -78,31 +86,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -123,7 +136,8 @@
                                                                 {{ $countTotalShift }}
                                                             </div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -136,7 +150,8 @@
                                             <div class="card-inner">
                                                 <div class="row">
                                                     <div class="col-lg text-right">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="add-data btn btn-primary float-lg-right mb-3"><em
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="add-data btn btn-primary float-lg-right mb-3"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah Shift</span>
                                                         </button>
                                                     </div>
@@ -178,25 +193,35 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-control-wrap col-lg">
+                    <div class="form-control-wrap">
                         <div class="form-group">
                             <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="text" name="shift" id="shift" class="last-id form-control" placeholder="0" readonly>
+                            <input type="text" name="shift" id="shift" class="last-id form-control"
+                                placeholder="0" readonly>
                         </div>
                     </div>
                     <div class="row mt-3">
-                        <div class="col-lg">
-                            <div class="form-group col-lg">
-                                <label for="" class="form-label">Jam Mulai</label><br>
+                        <div class="form-group col-lg">
+                            <label for="" class="form-label">Jam Mulai</label><br>
+                            <div class="input-group ">
                                 <input type="number" name="id" id="id" class="form-control" hidden>
-                                <input type="text" name="first_hour" id="first_hour" class="form-control time-picker">
+                                <input type="text" name="first_hour" id="first_hour"
+                                    class="form-control time-picker">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">WIB
+                                    </span>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-lg">
-                            <div class="form-group col-lg">
-                                <label for="" class="form-label">Jam Selesai</label><br>
+                        <div class="form-group col-lg">
+                            <label for="" class="form-label">Jam Selesai</label><br>
+                            <div class="input-group ">
                                 <input type="number" name="id" id="id" class="form-control" hidden>
                                 <input type="text" name="last_hour" id="last_hour" class="form-control time-picker">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">WIB
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -225,22 +250,37 @@
                     <div class="form-control-wrap col-lg">
                         <div class="form-group">
                             <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="text" name="shift" id="shift_update" class="form-control" placeholder="0" readonly>
+                            <input type="text" name="shift" id="shift_update" class="form-control" placeholder="0"
+                                readonly>
                         </div>
                     </div>
                     <div class="row mt-3">
                         <div class="col-lg">
                             <div class="form-group col-lg">
-                                <label for="" class="form-label">Jam Mulai</label><br>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
-                                <input type="text" name="first_hour" id="first_hour_update" class="form-control time-picker">
+                                <div class="input-group">
+                                    <label for="" class="form-label">Jam Mulai</label><br>
+                                    <input type="number" name="id" id="id" class="form-control" hidden>
+                                    <input type="text" name="first_hour" id="first_hour_update"
+                                        class="form-control time-picker">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">WIB
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-lg">
                             <div class="form-group col-lg">
-                                <label for="" class="form-label">Jam Selesai</label><br>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
-                                <input type="text" name="last_hour" id="last_hour_update" class="form-control time-picker">
+                                <div class="input-group">
+                                    <label for="" class="form-label">Jam Selesai</label><br>
+                                    <input type="number" name="id" id="id" class="form-control" hidden>
+                                    <input type="text" name="last_hour" id="last_hour_update"
+                                        class="form-control time-picker">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">WIB
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
