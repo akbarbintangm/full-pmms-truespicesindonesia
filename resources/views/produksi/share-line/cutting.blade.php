@@ -278,7 +278,7 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="row">
-                                                    <div class="col-lg-8 text-left">
+                                                    <div class="col-lg-5 text-left">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
                                                                 <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
@@ -291,21 +291,21 @@
                                                             </li>
                                                         </ul>
                                                     </div>
-                                                    <div class="col-lg-4 text-right">
+                                                    <div class="col-lg-7 text-right">
                                                         <div class="row">
-                                                            <div class="col-6">
+                                                            <div class="col-4">
                                                                 <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="add-sack mt-3 btn btn-primary btn-block">
                                                                     <em class="icon ni ni-search"></em>
                                                                     <span>Cari By Product</span>
                                                                 </button>
                                                             </div>
-                                                            {{-- <div class="col-4">
+                                                            <div class="col-4">
                                                                 <button type="button" class="reprocess-all mt-3 btn btn-outline-secondary btn-block">
                                                                     <em class="icon ni ni-reload-alt"></em>
-                                                                    <span>Re-Proses</span>
+                                                                    <span>Cracking Ulang</span>
                                                                 </button>
-                                                            </div> --}}
-                                                            <div class="col-6">
+                                                            </div>
+                                                            <div class="col-4">
                                                                 <button type="button" class="save-all-row mt-3 btn btn-secondary btn-block">
                                                                     <em class="icon ni ni-light-fill"></em>
                                                                     <span>Next UV</span>
