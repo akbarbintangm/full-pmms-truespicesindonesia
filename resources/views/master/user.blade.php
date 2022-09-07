@@ -20,8 +20,6 @@
 @section('user-karyawan-menu-item')
     active current-page
 @endsection
-@section('user-supplier-menu-item')
-@endsection
 
 @section('meta-link')
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">

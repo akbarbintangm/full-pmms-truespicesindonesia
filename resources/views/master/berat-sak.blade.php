@@ -17,8 +17,6 @@
 @section('master-data-menu')
     active
 @endsection
-@section('bahan-baku-data-menu-item')
-@endsection
 @section('berat-sak-data-menu-item')
     active current-page
 @endsection
