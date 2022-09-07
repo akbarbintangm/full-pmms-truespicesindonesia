@@ -178,22 +178,36 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-control-wrap col-lg">
+                    <div class="form-control-wrap">
                         <div class="form-group">
                             <input type="text" name="shift" id="shift" class="last-id form-control" placeholder="0" readonly>
                         </div>
                     </div>
                     <div class="row mt-3">
                         <div class="col-lg">
-                            <div class="form-group col-lg">
+                            <div class="form-group">
                                 <label for="" class="form-label">Jam Mulai</label><br>
-                                <input type="text" name="first_hour" id="first_hour" class="form-control time-picker">
+                                <div class="input-group ">
+                                    <input type="number" name="id" id="id" class="form-control" hidden>
+                                    <input type="text" name="first_hour" id="first_hour" class="form-control time-picker">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">WIB
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-lg">
-                            <div class="form-group col-lg">
+                            <div class="form-group">
                                 <label for="" class="form-label">Jam Selesai</label><br>
-                                <input type="text" name="last_hour" id="last_hour" class="form-control time-picker">
+                                <div class="input-group ">
+                                    <input type="number" name="id" id="id" class="form-control" hidden>
+                                    <input type="text" name="last_hour" id="last_hour" class="form-control time-picker">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">WIB
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -219,7 +233,7 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div class="form-control-wrap col-lg">
+                    <div class="form-control-wrap">
                         <div class="form-group">
                             <input type="number" name="id" id="id" class="form-control" hidden>
                             <input type="text" name="shift" id="shift_update" class="form-control" placeholder="0" readonly>
@@ -227,15 +241,29 @@
                     </div>
                     <div class="row mt-3">
                         <div class="col-lg">
-                            <div class="form-group col-lg">
+                            <div class="form-group">
                                 <label for="" class="form-label">Jam Mulai</label><br>
-                                <input type="text" name="first_hour" id="first_hour_update" class="form-control time-picker">
+                                <div class="input-group ">
+                                    <input type="number" name="id" id="id" class="form-control" hidden>
+                                    <input type="text" name="first_hour_update" id="first_hour_update" class="form-control time-picker">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">WIB
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="col-lg">
-                            <div class="form-group col-lg">
+                            <div class="form-group">
                                 <label for="" class="form-label">Jam Selesai</label><br>
-                                <input type="text" name="last_hour" id="last_hour_update" class="form-control time-picker">
+                                <div class="input-group ">
+                                    <input type="number" name="id" id="id" class="form-control" hidden>
+                                    <input type="text" name="last_hour_update" id="last_hour_update" class="form-control time-picker">
+                                    <div class="input-group-append">
+                                        <span class="input-group-text">WIB
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

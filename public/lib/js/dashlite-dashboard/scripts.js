@@ -802,7 +802,11 @@ NioApp.BS.init = function() {
 NioApp.Picker.init = function() {
     NioApp.Picker.date('.date-picker');
     NioApp.Picker.dob('.date-picker-alt');
-    NioApp.Picker.time('.time-picker');
+    NioApp.Picker.time('.time-picker', {
+        timeFormat: 'HH:mm',
+        dropdown: true,
+        scrollbar: true,
+    });
     NioApp.Picker.date('.date-picker-range', {
         todayHighlight: false,
         autoclose: false
