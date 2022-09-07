@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Re-Proses
+    Cracking Ulang
 @endsection
 
 @section('body')
@@ -58,7 +58,7 @@
                                             <a onclick="history.back()">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
-                                            Re-Proses
+                                            Cracking Ulang
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
@@ -139,7 +139,7 @@
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
-                                                                <h5 class="card-title">Total Karung :
+                                                                <h5 class="card-title">Total :
                                                                     <b class="total-sack">
                                                                         @if (empty($countTotalReprocess))
                                                                             0
@@ -147,13 +147,13 @@
                                                                             {{ $countTotalReprocess }}
                                                                         @endif
                                                                     </b>
-                                                                    Bag
+                                                                    Keranjang
                                                                 </h5>
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-sm-6">
+                                                                <div class="col-sm-12">
                                                                     <div
                                                                         class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
@@ -174,24 +174,7 @@
                                                                     </div>
                                                                 </div>
 
-                                                                <div class="col-sm-6">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
-                                                                        <div class="amount text-dark">
-                                                                            <b class="total-shrink">
-                                                                                @if (empty($sumTotalShrinkReprocess))
-                                                                                    0
-                                                                                @else
-                                                                                    {{ $sumTotalShrinkReprocess }}
-                                                                                @endif
-                                                                            </b>
-                                                                            <small class="currenct currency-usd">Kg</small>
-                                                                        </div>
-                                                                        <div class="title"><em
-                                                                                class="icon ni ni-archived text-primary"></em>Total
-                                                                            Berat Susut</div>
-                                                                    </div>
-                                                                </div>
+
                                                             </div>
                                                         </div>
                                                     </div>
@@ -204,7 +187,8 @@
                                                                 <p class="card-text text-right">
                                                                     <em
                                                                         class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->created_by }}<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataReprocess->created_at)) }} WIB
+                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataReprocess->created_at)) }}
+                                                                    WIB
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -217,17 +201,10 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <div class="row">
-                                                    <div class="col-lg-8">
-                                                        <ul class="nav nav-tabs">
-                                                            <li class="nav-item">
-                                                                <a class="nav-link tab-gross-toggler" data-toggle="tab"
-                                                                    href="#tab-reject">Reject</a>
-                                                            </li>
-                                                        </ul>
-                                                    </div>
-                                                    <div class="col-lg-4 mt-3 mb-3">
+                                                    <div class="col-lg-7"></div>
+                                                    <div class="col-lg-5 mt-3 mb-3">
                                                         <div class="row">
-                                                            <div class="col-lg-6 text-left">
+                                                            <div class="col-lg-8 text-left">
                                                                 <button type="button" data-target="#modal-add-karung"
                                                                     data-toggle="modal"
                                                                     class="btn px-2 btn-primary mb-4 btn-block">
@@ -235,7 +212,7 @@
                                                                     <span>Cari By Product</span>
                                                                 </button>
                                                             </div>
-                                                            <div class="col-lg-6 text-right">
+                                                            <div class="col-lg-4 text-right">
                                                                 <button type="button"
                                                                     class="save-all-row btn btn-secondary btn-block mb-4">
                                                                     <em class="icon ni ni-light-fill"></em>
@@ -245,85 +222,82 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="tab-content">
-                                                    <div class="tab-pane active" id="tab-reject">
+                                                
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish text-center">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th rowspan="4">No.</th>
-                                                                        <th rowspan="4">Label Baru</th>
-                                                                        <th rowspan="2">Label Lama</th>
+                                                                        <th>No.</th>
+                                                                        <th>Label</th>
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
+                                                                        <th>Berat (Setelah Cracking)</th>
+                                                                        <th>Berat Kg (Keranjang)</th>
+                                                                        <th>Berat Netto (Re-Proses)</th>
                                                                         <th>Status</th>
-                                                                        <th>Detail</th>
-                                                                        <th colspan="3">Aksi</th>
+                                                                        <th>Simpan</th>
+                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body text-center">
                                                                     <tr>
-                                                                        <td rowspan="4">1</td>
-                                                                        <td rowspan="4">R1.CL.KDK.1/A</td>
-                                                                        <td>X.CL.KDK.1/3</td>
+                                                                        <td>1</td>
+                                                                        <td>X.CL.KDK.1/A</td>
                                                                         <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                disabled value="24.19"></td>
-                                                                        <td><span
-                                                                                class="badge badge-success">Re-Proses</span>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                disabled value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <button data-target="#modal-detail" data-toggle="modal"
-                                                                                class="btn btn-primary"><em class="icon ni ni-list-index mr-2"></em>Lihat Detail</button>
-
+                                                                            <input type="number" class="form-control"
+                                                                                 value="24.19">
                                                                         </td>
-                                                                        <td rowspan="4">
-                                                                            <li>
-                                                                                <div class="drodown">
-                                                                                    <a href="#"
-                                                                                        class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                        data-toggle="dropdown"><em
-                                                                                            class="icon ni ni-menu-alt-r"></em></a>
-                                                                                    <div
-                                                                                        class="dropdown-menu dropdown-menu-right">
-                                                                                        <ul class="link-list-opt no-bdr">
-
-                                                                                            <li>
-                                                                                                <a href=""
-                                                                                                    data-toggle="modal"
-                                                                                                    data-target="#edit-modal"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                            </li>
-                                                                                            <li>
-                                                                                                <a href="#"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </li>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                 value="24.19">
                                                                         </td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>X.CL.KDK.1/5</td>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td><input type="number" class="form-control"
-                                                                                disabled value="22.65"></td>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                disabled value="24.19">
+                                                                        </td>
                                                                         <td><span
                                                                                 class="badge badge-success">Re-Proses</span>
                                                                         </td>
+                                                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
+                                                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td>2</td>
+                                                                        <td>X.CL.KDK.1/2</td>
+                                                                        <td>Pala Utuh</td>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                disabled value="24.19">
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                 value="24.19">
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                 value="24.19">
+                                                                        </td>
+                                                                        <td>
+                                                                            <input type="number" class="form-control"
+                                                                                disabled value="24.19">
+                                                                        </td>
+                                                                        <td><span
+                                                                                class="badge badge-success">Re-Proses</span>
+                                                                        </td>
+                                                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
+                                                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
                                                                     </tr>
                                                                     
+
                                                                 </tbody>
                                                             </table>
                                                         </div>
-                                                    </div>
-                                                </div>
+                                                
                                             </div>
                                         </div>
                                     </div>
@@ -354,7 +328,7 @@
                                     <ul class="nav nav-tabs">
                                         <li class="nav-item">
                                             <a class="nav-link tab-reject-sorting-toggler" data-toggle="tab"
-                                                href="#tab-reject-sorting">(Sortir) Reject</a>
+                                                href="#tab-reject-sorting">Reject (Sortir)</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -362,7 +336,7 @@
                             <div class="tab-content">
                                 <div class="tab-pane" id="tab-reject-sorting">
                                     <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-reject-sorting">
+                                        <table class="display table w-100">
                                             <thead>
                                                 <tr>
                                                     <th>
@@ -374,16 +348,31 @@
                                                                 for="reject-sorting-check-all"></label>
                                                         </div>
                                                     </th>
-                                                    <th>No. Sak</th>
-                                                    <th>Barcode</th>
+                                                    <th>No.</th>
+                                                    <th>Label</th>
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
-                                                    <th>Berat Keranjang (Kg)</th>
                                                     <th>Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
-                                            <tbody class="table-body"></tbody>
+                                            <tbody class="table-body">
+                                                <tr>
+                                                    <td>
+                                                        <div class="custom-control custom-control-sm custom-checkbox">
+                                                            <input type="checkbox"
+                                                                class="custom-control-input reject-sorting-check-all form-control"
+                                                                id="reject-sorting-check-all">
+                                                            <label class="custom-control-label"
+                                                                for="reject-sorting-check-all"></label>
+                                                        </div>
+                                                    </td>
+                                                    <td>1</td>
+                                                    <td>X.CL.KDK.1/1</td>
+                                                    <td>Pala Utuh</td>
+                                                    <td>8.0 Kg</td>
+                                                    <td><span class="badge badge-success">Sortir</span></td>
+                                                </tr>
+                                            </tbody>
                                         </table>
                                     </div>
                                     <div class="form-group text-right mt-3">
@@ -406,154 +395,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modal-detail">
-        <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Timbang Berat (Kg)</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="card card-preview">
-                        <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3 row">
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>R1.CL.KDK.1/A
-                                    </h3>
-                                </div>
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>80 Kg
-                                    </h3>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-lg">
-
-                                    <div class="form-group">
-                                        <label class="form-label">Ketentuan Karung (Kg)</label>
-                                        <div class="form-control-wrap">
-                                            <select class="form-select form-control">
-                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat
-                                                    Karung - </option>
-                                                <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                <option value="10">10 Kg</option>
-                                                <optgroup label="Shell"></optgroup>
-                                                <option value="15">15 Kg</option>
-                                                <optgroup label="Pala"></optgroup>
-                                                <option value="25">25 Kg</option>
-                                                <option value="50">50 Kg</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg">
-                                    <div class="form-group">
-                                        <label class="form-label">Hasil Pembagian</label>
-                                        <div class="input-group">
-
-                                            <input type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="7" readonly>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text">Karung
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <br>
-                            <div class="form-group">
-
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
-                                <div class="card card-preview bg-transparent text-light">
-                                    <div class="card-inner text-center text-light">
-                                        <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">7.0 Kg</span>
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="card card-preview">
-                        <div class="card-inner">
-                            <div class="text-primary bg-white font-weight-bold mb-3 row">
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>Y.SS.EFT.1/040922/Ai.1/1
-                                    </h3>
-                                </div>
-                                <div class="col-lg">
-                                    <h3>
-                                        <em class="icon ni ni-scan mr-2"></em>77 Kg
-                                    </h3>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-lg">
-
-                                    <div class="form-group">
-                                        <label class="form-label">Ketentuan Karung (Kg)</label>
-                                        <div class="form-control-wrap">
-                                            <select class="form-select form-control">
-                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat
-                                                    Karung - </option>
-                                                <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                <option value="10">10 Kg</option>
-                                                <optgroup label="Shell"></optgroup>
-                                                <option value="15">15 Kg</option>
-                                                <optgroup label="Pala"></optgroup>
-                                                <option value="25">25 Kg</option>
-                                                <option value="50">50 Kg</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg">
-                                    <div class="form-group">
-                                        <label class="form-label">Hasil Pembagian</label>
-                                        <div class="input-group">
-
-                                            <input type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="7" readonly>
-                                            <div class="input-group-append">
-                                                <span class="input-group-text">Karung
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <br>
-                            <div class="form-group">
-
-                                <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
-                                <div class="card card-preview bg-transparent text-light">
-                                    <div class="card-inner text-center text-light">
-                                        <h3 class="text-light">
-                                            <span class="h4 text-secondary labelDisabled">7.0 Kg</span>
-                                        </h3>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 @endsection
 
 @section('script')
