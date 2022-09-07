@@ -351,7 +351,7 @@ Route::middleware(['auth'])->group(function () {
         //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
 
         // By Product
-        Route::get('/by-product', 'by-product')->name('by-product');
+        Route::get('/by-product', 'by_product')->name('by-product');
 
 
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');

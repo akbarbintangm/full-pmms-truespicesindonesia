@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Pallet
+    By Product
 @endsection
 
 @section('body')
@@ -21,7 +21,7 @@
 @endsection
 @section('berat-sak-data-menu-item')
 @endsection
-@section('pallet-data-menu-item')
+@section('by-product-data-menu-item')
     active current-page
 @endsection
 
@@ -41,7 +41,7 @@
                             <div class="nk-block-head nk-block-head-sm">
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
-                                        <h3 class="nk-block-title page-title">Data Pallet</h3>
+                                        <h3 class="nk-block-title page-title">Data By Product</h3>
                                         <div class="nk-block-des text-soft">
                                             {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
@@ -127,26 +127,36 @@
                                 @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
-                                            <div class="nk-ecwg nk-ecwg6">
-                                                <div class="card-inner">
-                                                    <div class="card-title-group">
-                                                        <div class="card-title">
-                                                            <h6 class="title">Total Pallet</h6>
+                                        <div class="row">
+                                            <div class="col-lg">
+                                                <div class="card card-bordered pricing text-center">
+                                                    <div class="pricing-body">
+                                                        <div class="pricing-media"> <img
+                                                                src="{{ asset('lib/images/finish-goods.svg') }}"
+                                                                alt="">
+                                                        </div>
+                                                        <div class="pricing-title w-220px mx-auto">
+                                                            <h5 class="title">3</h5> <span class="sub-text">Total Finish
+                                                                Goods (Y)</span>
                                                         </div>
                                                     </div>
-                                                    <div class="data">
-                                                        <div class="data-group">
-                                                            <div class="amount count-total-sack-weight">1</div>
-                                                            <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
-                                                            </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg">
+                                                <div class="card card-bordered pricing text-center">
+                                                    <div class="pricing-body">
+                                                        <div class="pricing-media"> <img
+                                                                src="{{ asset('lib/images/reject.svg') }}" alt="">
+                                                        </div>
+                                                        <div class="pricing-title w-220px mx-auto">
+                                                            <h5 class="title">3</h5> <span class="sub-text">Total Reject
+                                                                (Z)</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
+
                                     </div>
                                     <div class="col-xxl-12">
                                         {{-- <div class="nk-block nk-block-lg"> --}}
@@ -155,165 +165,104 @@
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-net-toggler" data-toggle="tab"
-                                                            href="#tab-finish">Produksi</a>
+                                                            href="#tab-finish">Finish Goods</a>
                                                     </li>
-                                                    {{-- <li class="nav-item">
+                                                    <li class="nav-item">
                                                         <a class="nav-link tab-gross-toggler" data-toggle="tab"
-                                                            href="#tab-reject">Warehouse</a>
-                                                    </li> --}}
+                                                            href="#tab-reject">Reject</a>
+                                                    </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        <button type="button" data-toggle="modal"
-                                                            data-target="#modal-add"
-                                                            class="btn btn-primary float-lg-right mb-3"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah
-                                                                Pallet</span>
-                                                        </button>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-net">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No.</th>
-                                                                        <th>Kode Pallet</th>
+                                                                        <th class="text-center">No.</th>
+                                                                        <th class="text-center">By Product</th>
+                                                                        <th class="text-center">Label (Y)</th>
+                                                                        <th class="text-center">Sisa Hasil</th>
                                                                         <th>Keterangan</th>
-                                                                        <th>Aksi</th>
+                                                                        <th class="text-center">Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body">
                                                                     <tr>
-                                                                        <td>1</td>
-                                                                        <td>P/01</td>
-                                                                        <td>
+                                                                        <td rowspan="3" class="text-center">1</td>
+                                                                        <td rowspan="3" class="text-center">AB</td>
+                                                                        <td class="text-center">Y.AB.EFT.1/060922/Ai.1/1
+                                                                            <br><span
+                                                                                class="badge badge-outline-secondary">25
+                                                                                Kg</span>
+                                                                        </td>
+                                                                        <td rowspan="3" class="text-center">0.6 Kg</td>
+                                                                        <td rowspan="3">
                                                                             <strong>Elfath</strong><br>
                                                                             <em
                                                                                 class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
                                                                             WIB
                                                                         </td>
-                                                                        <td>
-                                                                            <li>
-                                                                                <div class="drodown">
-                                                                                    <a href="#"
-                                                                                        class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                        data-toggle="dropdown"><em
-                                                                                            class="icon ni ni-menu-alt-r"></em></a>
-                                                                                    <div
-                                                                                        class="dropdown-menu dropdown-menu-right">
-                                                                                        <ul class="link-list-opt no-bdr">
-
-                                                                                            
-                                                                                            <li>
-                                                                                                <a href="#"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </li>
+                                                                        <td rowspan="3" class="text-center">
+                                                                            <button type="button"
+                                                                                class="btn btn-secondary">
+                                                                                <em class="icon ni ni-eye mr-2"></em>
+                                                                                Detail
+                                                                            </button>
                                                                         </td>
                                                                     </tr>
-                                                                    <tr>
-                                                                        <td>2</td>
-                                                                        <td>P/02</td>
-                                                                        <td>
-                                                                            <strong>Elfath</strong><br>
-                                                                            <em
-                                                                                class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
-                                                                            WIB
-                                                                        </td>
-                                                                        <td>
-                                                                            <li>
-                                                                                <div class="drodown">
-                                                                                    <a href="#"
-                                                                                        class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                        data-toggle="dropdown"><em
-                                                                                            class="icon ni ni-menu-alt-r"></em></a>
-                                                                                    <div
-                                                                                        class="dropdown-menu dropdown-menu-right">
-                                                                                        <ul class="link-list-opt no-bdr">
-
-                                                                                            
-                                                                                            <li>
-                                                                                                <a href="#"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </li>
-                                                                        </td>
+                                                                    <tr class="text-center">
+                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span
+                                                                                class="badge badge-outline-secondary">25
+                                                                                Kg</span></td>
                                                                     </tr>
+                                                                    <tr class="text-center">
+                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span
+                                                                                class="badge badge-outline-secondary">25
+                                                                                Kg</span></td>
+                                                                    </tr>
+
                                                                 </tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-                                                        <button type="button" data-toggle="modal"
-                                                            data-target="#modal-add"
-                                                            class="btn btn-primary float-lg-right mb-3"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah Rak</span>
-                                                        </button>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-net">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No.</th>
-                                                                        <th>Rak</th>
-                                                                        <th>Total Pallet</th>
-                                                                        <th>Total Karung</th>
-                                                                        <th>Status</th>
-                                                                        <th>Keterangan</th>
-                                                                        <th>Aksi</th>
+                                                                        <th class="text-center">No.</th>
+                                                                        <th class="text-center">Label (Z)</th>
+                                                                        <th class="text-center">By Product</th>
+                                                                        <th class="text-center">Berat Netto (Kg)</th>
+                                                                        <th class="text-center">Susut (Kg)</th>
+                                                                        <th class="text-center">Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body">
                                                                     <tr>
-                                                                        <td>1</td>
-                                                                        <td><button
-                                                                                class="btn btn-sm btn-outline-secondary">A</button>
-                                                                        </td>
-                                                                        <td>6 Pallet</td>
-                                                                        <td>6 Karung</td>
-                                                                        <td><button
-                                                                                class="btn btn-sm btn-danger">Full</button>
-                                                                        </td>
-                                                                        <td>
-                                                                            <strong>Elfath</strong><br>
-                                                                            <em
-                                                                                class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
-                                                                            WIB
-                                                                        </td>
-                                                                        <td>
-                                                                            <li>
-                                                                                <div class="drodown">
-                                                                                    <a href="#"
-                                                                                        class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                        data-toggle="dropdown"><em
-                                                                                            class="icon ni ni-menu-alt-r"></em></a>
-                                                                                    <div
-                                                                                        class="dropdown-menu dropdown-menu-right">
-                                                                                        <ul class="link-list-opt no-bdr">
-
-                                                                                            
-                                                                                            <li>
-                                                                                                <a href="#"
-                                                                                                    class="justify">
-                                                                                                    <span><em
-                                                                                                            class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                                </a>
-                                                                                            </li>
-                                                                                        </ul>
-                                                                                    </div>
-                                                                                </div>
-                                                                            </li>
+                                                                        <td rowspan="3" class="text-center">1</td>
+                                                                        <td rowspan="3" class="text-center">Z.KUE.EFT.1/060922/A</td>
+                                                                        <td class="text-center">BWP</td>
+                                                                        <td rowspan="3" class="text-center">30.0 Kg</td>
+                                                                        <td rowspan="3" class="text-center">0.6 Kg</td>
+                                                                        
+                                                                        <td rowspan="3" class="text-center">
+                                                                            <button type="button"
+                                                                                class="btn btn-secondary">
+                                                                                <em class="icon ni ni-eye mr-2"></em>
+                                                                                Detail
+                                                                            </button>
                                                                         </td>
                                                                     </tr>
+                                                                    <tr class="text-center">
+                                                                        <td class="text-center">Debu</td>
+                                                                        
+                                                                    </tr>
+                                                                    <tr class="text-center">
+                                                                        <td class="text-center">Jamur</td>
+                                                                        
+                                                                    </tr>
+
                                                                 </tbody>
                                                             </table>
                                                         </div>
@@ -337,7 +286,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Tambah Pallet</h5>
+                    <h5 class="modal-title">Tambah By-Product</h5>
                     <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
@@ -358,7 +307,7 @@
                             <input type="number" name="berat_sak" id="berat_sak_update" class="form-control"
                                 placeholder="Cth: 10">
                             <div class="input-group-append">
-                                <span class="input-group-text">Pallet
+                                <span class="input-group-text">By-Product
                                 </span>
                             </div>
                         </div>
@@ -388,8 +337,10 @@
                     <div class="alert alert-pro alert-danger mb-3" role="alert">
                         <div class="alert-text">
                             <h6>Attention</h6>
-                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. <strong>6</strong> Karung</small> <br>
-                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Status : <span class="badge badge-outline-info">Available</span></small>
+                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> 1 By-Product Maks.
+                                <strong>6</strong> Karung</small> <br>
+                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
+                                    class="badge badge-outline-info">Available</span></small>
                         </div>
                     </div>
                     <div class="form-group"> <label class="form-label">Jumlah Karung</label>
@@ -584,7 +535,7 @@
                 var url = '{{ route('hapus-berat-sak', ':id') }}';
                 url = url.replace(':id', id);
                 Swal.fire({
-                    title: 'Apakah Anda ingin menghapus Pallet ini?',
+                    title: 'Apakah Anda ingin menghapus By-Product ini?',
                     showDenyButton: true,
                     confirmButtonText: 'Hapus',
                     denyButtonText: 'Tidak',

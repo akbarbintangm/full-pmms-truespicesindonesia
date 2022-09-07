@@ -1141,4 +1141,16 @@ class UltravioletController extends Controller
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
     }
+
+    public function by_product()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('produksi/share-line/by-product', compact(
+            'firstName',
+            'lastName',
+        ));
+    }
 }

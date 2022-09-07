@@ -183,15 +183,15 @@
                                                                 <div class="card-inner">
                                                                     <div class="card-title-group pb-3 g-2">
                                                                         <div class="card-title card-title-sm mx-auto">
-                                                                                <iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/106964"></iframe>
-                                                                                <h5 class="text-center">Belum Ada Aktivitas</h5>
+                                                                            <img src="{{ asset('lib/images/empty.svg') }}"
+                                                                                class="img-fluid p-3" width="50" alt="">
+                                                                            <h5 class="text-center">Belum Ada Aktivitas</h5>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    
                                                 @else
                                                     @foreach ($incomingCarousel as $incomingCarousel)
                                                         <div class="item">
@@ -294,9 +294,11 @@
                                                             <div class="card card-bordered h-100">
                                                                 <div class="card-inner">
                                                                     <div class="card-title-group pb-3 g-2">
-                                                                       <div class="card-title card-title-sm mx-auto">
-                                                                                <iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/106964"></iframe>
-                                                                                <h5 class="text-center">Belum Ada Aktivitas</h5>
+                                                                        <div class="card-title card-title-sm mx-auto">
+                                                                            <img src="{{ asset('lib/images/empty.svg') }}"
+                                                                                class="img-fluid p-3" width="50" alt="">
+                                                                            <h5 class="text-center">Belum Ada Aktivitas
+                                                                            </h5>
                                                                         </div>
                                                                     </div>
                                                                 </div>
