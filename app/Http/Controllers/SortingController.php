@@ -162,19 +162,44 @@ class SortingController extends Controller
                             ->where('raw_materials.status',1)
                             ->first();
                 $tags = explode(',',$fetch_db->produk_bahan_baku);
-
                 $check_db = DB::table('sortings')
-                            ->where('status_sorting',0)
-                            ->whereNotIn('status_sorting',0)
-                            ->first();
-
+                            ->select('produk_bahan_baku')
+                            ->where('id_production',$idp)
+                            ->where('id_label',$idl)
+                            ->where('id_share_line',$id)
+                            ->where('status_sorting',1)
+                            ->get();
                 $formatted_tags = [];
-                foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+                foreach($tags as $key => $tag) {
+                    if(strpos($check_db, $tag) !== false) {
+                        unset($check_db[$key]);
+                        $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+                    }
                 }
                 return response()->json($formatted_tags);
             } else if($position == 'Reject' || $position == 'reject') {
-
+                $fetch_db = DB::table('labels')
+                            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                            ->select('labels.id', 'raw_materials.*')
+                            ->where('labels.id', $idl)
+                            ->where('raw_materials.status',1)
+                            ->first();
+                $tags = explode(',',$fetch_db->produk_bahan_baku);
+                $check_db = DB::table('sortings')
+                            ->select('produk_bahan_baku')
+                            ->where('id_production',$idp)
+                            ->where('id_label',$idl)
+                            ->where('id_share_line',$id)
+                            ->where('status_sorting',0)
+                            ->get();
+                $formatted_tags = [];
+                foreach($tags as $key => $tag) {
+                    if(strpos($check_db, $tag) !== false) {
+                        unset($check_db[$key]);
+                        $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+                    }
+                }
+                return response()->json($formatted_tags);
             } */
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

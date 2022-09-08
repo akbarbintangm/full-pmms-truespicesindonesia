@@ -400,7 +400,7 @@
                                                     WIB)</label></div>
                                         </li>
                                     </ul> --}}
-                                    <select name="shifts" id="shift_update" class="shift-select form-control form-control-lg" data-search="on">
+                                    <select name="shifts" id="shift_update" class="shift-select shift-select-update form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Pilih Shift -</option>
                                     </select>
                                 </div>
@@ -737,7 +737,8 @@
                 var id_leader = $('.leader-select').val();
                 var id_user_line = $('.user-select').val();
                 var id_supervisor = $('.supervisor-select').val();
-                var shift = $('input:radio[name=shifts]:checked').val();
+                /* var shift = $('input:radio[name=shifts]:checked').val(); */
+                var shift = $('.shift-select').val();
                 $.ajax({
                     url: '{{ route('tambah-share-line') }}',
                     method: 'GET',
@@ -824,7 +825,8 @@
                 var id_leader_update = $('.leader-select-update').val();
                 var id_user_line_update = $('.user-select-update').val();
                 var id_supervisor_update = $('.supervisor-select-update').val();
-                var shift_update = $('input:radio[name=shifts_update]:checked').val();
+                //var shift_update = $('input:radio[name=shifts_update]:checked').val();
+                var shift_update = $('.shift-select-update').val();
                 var url_update = '{{ route('update-share-line', ':id') }}';
                 url_update = url_update.replace(':id', id);
                 $.ajax({
