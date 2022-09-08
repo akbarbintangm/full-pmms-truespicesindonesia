@@ -123,15 +123,30 @@ class SortingController extends Controller
         }
     }
 
-    public function get_product_raw_material(Request $request, $id, $idp, $idl) {
+    public function get_product_raw_material(Request $request, $id, $idp, $idl, $position) {
         if ($request->ajax()) {
             $term = trim($request->q);
-            if (empty($term)) {
+            //if($position == 'Default' || $position == 'default') {
+                if (empty($term)) {
+                    $fetch_db = DB::table('labels')
+                                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                                ->select('labels.id', 'raw_materials.*')
+                                ->where('labels.id', $idl)
+                                ->where('raw_materials.status',1)
+                                ->first();
+                    $tags = explode(',',$fetch_db->produk_bahan_baku);
+                    $formatted_tags = [];
+                    foreach ($tags as $tag) {
+                        $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+                    }
+                    return response()->json($formatted_tags);
+                }
                 $fetch_db = DB::table('labels')
                             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
                             ->select('labels.id', 'raw_materials.*')
                             ->where('labels.id', $idl)
                             ->where('raw_materials.status',1)
+                            ->where('raw_materials.produk_bahan_baku', 'LIKE', "%$term%")
                             ->first();
                 $tags = explode(',',$fetch_db->produk_bahan_baku);
                 $formatted_tags = [];
@@ -139,20 +154,28 @@ class SortingController extends Controller
                     $formatted_tags[] = ['id' => $tag, 'text' => $tag];
                 }
                 return response()->json($formatted_tags);
-            }
-            $fetch_db = DB::table('labels')
-                        ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-                        ->select('labels.id', 'raw_materials.*')
-                        ->where('labels.id', $idl)
-                        ->where('raw_materials.status',1)
-                        ->where('raw_materials.produk_bahan_baku', 'LIKE', "%$term%")
-                        ->first();
-            $tags = explode(',',$fetch_db->produk_bahan_baku);
-            $formatted_tags = [];
-            foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag, 'text' => $tag];
-            }
-            return response()->json($formatted_tags);
+            /* } else if($position == 'Finish' || $position == 'finish') {
+                $fetch_db = DB::table('labels')
+                            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                            ->select('labels.id', 'raw_materials.*')
+                            ->where('labels.id', $idl)
+                            ->where('raw_materials.status',1)
+                            ->first();
+                $tags = explode(',',$fetch_db->produk_bahan_baku);
+
+                $check_db = DB::table('sortings')
+                            ->where('status_sorting',0)
+                            ->whereNotIn('status_sorting',0)
+                            ->first();
+
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag, 'text' => $tag];
+                }
+                return response()->json($formatted_tags);
+            } else if($position == 'Reject' || $position == 'reject') {
+
+            } */
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }

@@ -156,8 +156,8 @@ class UserController extends Controller
     {
         if($request->ajax()) {
             $password = Hash::make('truespices');
-            $newEmail = Str::lower($request['email_user']);
-            $newName = Str::title($request['name_user']);
+            $newEmail = Str::squish(Str::lower($request['email_user']));
+            $newName = Str::squish(Str::title($request['name_user']));
             $userCheck = DB::table('users')->where('email',$newEmail)->first();
             if (!$userCheck) {
                 DB::table('users')
@@ -187,8 +187,7 @@ class UserController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
-                $pluckId = DB::table('users')->where('email',$newEmail)->pluck('id');
-                $newDataId = str_replace(array('[','"',']'), '', $pluckId[0]);
+                $pluckId = DB::table('users')->where('email',$newEmail)->pluck('id')->first();
                 DB::table('histories')
                 ->insert([
                     'name_history'=>'Add User',
@@ -220,8 +219,7 @@ class UserController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
-            $pluckEmail = DB::table('users')->where('id',$id)->pluck('email');
-            $newEmail = str_replace(array('[','"',']'), '', $pluckEmail[0]);
+            $newEmail = DB::table('users')->where('id',$id)->pluck('email')->first();
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Confirm User',
@@ -266,8 +264,7 @@ class UserController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
-            $pluckEmail = DB::table('users')->where('id',$id)->pluck('email');
-            $newEmail = str_replace(array('[','"',']'), '', $pluckEmail[0]);
+            $newEmail = DB::table('users')->where('id',$id)->pluck('email')->first();
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Unconfirm User',
@@ -305,8 +302,8 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $newEmail = Str::lower($request['email_user']);
-            $newName = Str::title($request['name_user']);
+            $newEmail = Str::squish(Str::lower($request['email_user']));
+            $newName = Str::squish(Str::title($request['name_user']));
             if($request['role_user'] == null) {
                 $updateData = DB::table('users')
                     ->where('users.id', $id)
@@ -378,8 +375,7 @@ class UserController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now(),
                 ));
-            $pluckEmail = DB::table('users')->where('id',$id)->pluck('email');
-            $newEmail = str_replace(array('[','"',']'), '', $pluckEmail[0]);
+            $newEmail = DB::table('users')->where('id',$id)->pluck('email')->first();
             DB::table('histories')
                 ->insert([
                     'name_history'=>'Delete User',

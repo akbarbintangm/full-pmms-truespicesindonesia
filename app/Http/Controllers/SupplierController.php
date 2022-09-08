@@ -105,8 +105,8 @@ class SupplierController extends Controller
     public function create(Request $request)
     {
         if($request->ajax()) {
-            $newName = Str::title($request['nama_supplier']);
-            $newCode = Str::upper($request['kode_supplier']);
+            $newName = Str::squish(Str::title($request['nama_supplier']));
+            $newCode = Str::squish(Str::upper($request['kode_supplier']));
             $checkData = DB::table('suppliers')
             ->select('suppliers.*')
             ->where('suppliers.nama_supplier',$newName)
@@ -154,8 +154,8 @@ class SupplierController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $newName = Str::title($request['nama_supplier']);
-            $newCode = Str::upper($request['kode_supplier']);
+            $newName = Str::squish(Str::title($request['nama_supplier']));
+            $newCode = Str::squish(Str::upper($request['kode_supplier']));
             $checkData = DB::table('suppliers')
             ->select('suppliers.*')
             ->whereNot('suppliers.id',$id)
@@ -333,10 +333,8 @@ class SupplierController extends Controller
     public function destroy(Request $request, $id)
     {
         if($request->ajax()) {
-            $pluckCode = DB::table('suppliers')->where('id',$id)->pluck('kode_supplier');
-            $newCode = str_replace(array('[','"',']'), '', $pluckCode[0]);
-            $pluckName = DB::table('suppliers')->where('id',$id)->pluck('nama_supplier');
-            $newName = str_replace(array('[','"',']'), '', $pluckName[0]);
+            $newCode = DB::table('suppliers')->where('id',$id)->pluck('kode_supplier')->first();
+            $newName = DB::table('suppliers')->where('id',$id)->pluck('nama_supplier')->first();
             $checkDataLabel = DB::table('labels')->where('id_supplier',$id)->first();
             if(!$checkDataLabel) {
                 DB::table('histories')

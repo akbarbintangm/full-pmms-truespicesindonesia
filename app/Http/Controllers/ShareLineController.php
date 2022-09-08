@@ -376,10 +376,8 @@ class ShareLineController extends Controller
     public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckLine = DB::table('share_lines')->where('id',$id)->pluck('line');
-            $newDataLine = str_replace(array('[','"',']'), '', $pluckLine[0]);
-            $pluckIdLabel = DB::table('share_lines')->where('id',$id)->pluck('id_label');
-            $newDataLabel = str_replace(array('[','"',']'), '', $pluckIdLabel[0]);
+            $newDataLine = DB::table('share_lines')->where('id',$id)->pluck('line')->first();
+            $newDataLabel = DB::table('share_lines')->where('id',$id)->pluck('id_label')->first();
             $pluck_label = DB::table('labels')->where('labels.id', $newDataLabel)->pluck('labels.label')->first();
             $checkDataSorting = DB::table('sortings')->where('id_share_line',$id)->first();
             $checkDataCutting = DB::table('cuttings')->where('id_share_line',$id)->first();

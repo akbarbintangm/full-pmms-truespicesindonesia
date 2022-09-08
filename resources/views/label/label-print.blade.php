@@ -152,13 +152,13 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. PO</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="no_po" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                <input autocomplete="off" name="no_po" type="number" class="form-control" required id="inPO" placeholder="Cth: 0001">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Berat Estimasi</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="number" class="form-control" required placeholder="Cth: 10 Kg">
                             </div>
                         </div>
                     </div>
@@ -218,13 +218,13 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" disabled name="" id="inPODisabled" type="text" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="inPODisabled" type="number" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="text" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="number" class="form-control">
                                     </div>
                                 </div>
                             </div>

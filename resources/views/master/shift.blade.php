@@ -187,7 +187,7 @@
                         <div class="col-lg">
                             <div class="form-group">
                                 <label for="" class="form-label">Jam Mulai</label><br>
-                                <div class="input-group ">
+                                <div class="input-group">
                                     <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                                     <input autocomplete="off" type="text" name="first_hour" id="first_hour" class="form-control time-picker">
                                     <div class="input-group-append">
@@ -200,7 +200,7 @@
                         <div class="col-lg">
                             <div class="form-group">
                                 <label for="" class="form-label">Jam Selesai</label><br>
-                                <div class="input-group ">
+                                <div class="input-group">
                                     <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                                     <input autocomplete="off" type="text" name="last_hour" id="last_hour" class="form-control time-picker">
                                     <div class="input-group-append">
@@ -243,7 +243,7 @@
                         <div class="col-lg">
                             <div class="form-group">
                                 <label for="" class="form-label">Jam Mulai</label><br>
-                                <div class="input-group ">
+                                <div class="input-group">
                                     <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                                     <input autocomplete="off" type="text" name="first_hour_update" id="first_hour_update" class="form-control time-picker">
                                     <div class="input-group-append">
@@ -256,7 +256,7 @@
                         <div class="col-lg">
                             <div class="form-group">
                                 <label for="" class="form-label">Jam Selesai</label><br>
-                                <div class="input-group ">
+                                <div class="input-group">
                                     <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                                     <input autocomplete="off" type="text" name="last_hour_update" id="last_hour_update" class="form-control time-picker">
                                     <div class="input-group-append">

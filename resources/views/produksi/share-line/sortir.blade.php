@@ -555,18 +555,14 @@
             });
             return data;
         }
-        $(document).ready(function() {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            var popupWindow = null;
+
+        function productSelect(position) {
+            var url = '{{ route('product-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':now']) }}';
+            url = url.replace(':now', position);
             $('.product-select').select2({
                 placeholder: 'Pilih Produk Label',
                 ajax: {
-                    url: '{{ route('product-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                    url: url,
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {
@@ -582,6 +578,16 @@
                     cache: true
                 }
             });
+        }
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var popupWindow = null;
+            productSelect('default');
             var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -768,6 +774,7 @@
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
+                productSelect('finish');
             });
             $(document).on('click', '.tab-reject-toggler', function(e) {
                 e.preventDefault();
@@ -778,6 +785,7 @@
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
+                productSelect('reject');
             });
             $(document).on('click', '.tab-susut-toggler', function(e) {
                 e.preventDefault();

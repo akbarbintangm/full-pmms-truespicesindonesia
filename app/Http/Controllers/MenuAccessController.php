@@ -99,14 +99,16 @@ class MenuAccessController extends Controller
     public function create(Request $request)
     {
         if ($request->ajax()) {
-            $list_menu = $request->input('list_menu');
-            $list_menu = implode(',', $list_menu);
-            $kode_role = abbreviate($request->input('role'));
+            $role = Str::squish(Str::title($request['role']));
+            $kode_role = abbreviate($role);
+            $list_menu = $request['list_menu'];
+            $last_list_menu = implode(',', $list_menu);
+            $lasts_list_menu = Str::squish(Str::title($last_list_menu));
             $addMenuAccess = DB::table('menu_accesses')
             ->insert([
                 'role'=>$request['role'],
                 'kode_role'=>$kode_role,
-                'list_menu'=>$list_menu,
+                'list_menu'=>$last_list_menu,
                 'status'=>/* $request['status'] */ 1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
@@ -138,27 +140,29 @@ class MenuAccessController extends Controller
     public function update(Request $request, $id)
     {
         if ($request->ajax()) {
-            $kode_role = abbreviate($request['role']);
-            if($request['list_menu'] == null) {
+            $role = Str::squish(Str::title($request['role']));
+            $kode_role = abbreviate($role);
+            $list_menu = $request['list_menu'];
+            if($list_menu == null) {
                 $editMenuAccess = DB::table('menu_accesses')
                 ->where('id',$id)
                 ->orWhere('id',$request['id'])
                 ->update(array(
-                    'role'=>$request['role'],
+                    'role'=>$role,
                     'kode_role'=>$kode_role,
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
             } else {
-                $list_menu = $request['list_menu'];
-                $list_menu = implode(',', $list_menu);
+                $last_list_menu = implode(',', $list_menu);
+                $lasts_list_menu = Str::squish(Str::title($last_list_menu));
                 $editMenuAccess = DB::table('menu_accesses')
                 ->where('id',$id)
                 ->orWhere('id',$request['id'])
                 ->update(array(
-                    'role'=>$request['role'],
+                    'role'=>$role,
                     'kode_role'=>$kode_role,
-                    'list_menu'=>$list_menu,
+                    'list_menu'=>$lasts_list_menu,
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ));
@@ -188,10 +192,8 @@ class MenuAccessController extends Controller
     public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckRole = DB::table('menu_accesses')->where('id',$id)->pluck('kode_role');
-            $newRole = str_replace(array('[','"',']'), '', $pluckRole[0]);
-            $pluckNameRole = DB::table('menu_accesses')->where('id',$id)->pluck('role');
-            $newNameRole = str_replace(array('[','"',']'), '', $pluckNameRole[0]);
+            $newRole = DB::table('menu_accesses')->where('id',$id)->pluck('kode_role')->first();
+            $newNameRole = DB::table('menu_accesses')->where('id',$id)->pluck('role')->first();
             DB::table('histories')
             ->insert([
                 'name_history'=>'Deactivate Menu Access',

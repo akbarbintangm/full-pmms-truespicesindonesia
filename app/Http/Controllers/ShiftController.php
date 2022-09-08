@@ -112,8 +112,8 @@ class ShiftController extends Controller
     public function create(Request $request)
     {
         if($request->ajax()) {
-            $firstHour = $request['first_hour'];
-            $lastHour = $request['last_hour'];
+            $firstHour = Str::squish($request['first_hour']);
+            $lastHour = Str::squish($request['last_hour']);
             $lastID = DB::table('shifts')->latest('shift')->pluck('shift')->first();
             if ($lastID) {
                 $lastIDExploded = explode(' ',$lastID);
@@ -193,8 +193,8 @@ class ShiftController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $firstHour = $request['first_hour'];
-            $lastHour = $request['last_hour'];
+            $firstHour = Str::squish($request['first_hour']);
+            $lastHour = Str::squish($request['last_hour']);
             $checkDataProduction = DB::table('productions')->where('shift',$id)->first();
             $checkDataShareLine = DB::table('share_lines')->where('shift',$id)->first();
             $lastID = DB::table('shifts')->where('id',$id)->pluck('shift')->first();

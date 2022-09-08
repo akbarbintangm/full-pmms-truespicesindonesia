@@ -295,7 +295,7 @@ Route::middleware(['auth'])->group(function () {
     /* Sortir */
     Route::controller(SortingController::class)->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting', 'index')->name('sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/product/', 'get_product_raw_material')->name('product-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/product/{position}', 'get_product_raw_material')->name('product-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-finish', 'get_all_finish_sorting')->name('all-finish-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-reject', 'get_all_reject_sorting')->name('all-reject-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-shrink', 'get_all_shrink_sorting')->name('all-shrink-sortir');

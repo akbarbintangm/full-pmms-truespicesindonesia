@@ -109,16 +109,51 @@ class PalletProductionController extends Controller
     public function create(Request $request)
     {
         if($request->ajax()) {
-            $contentPallet = $request['pallet_content'];
-            $lastID = DB::table('pallet_productions')->latest('pallet_code')->pluck('pallet_code')->first();
-            if($lastID) {
-                $lastIDExploded = explode('/',$lastID);
-                $arrayIDPalletCode = $lastIDExploded[0].'/'.$lastIDExploded[1]+1;
-                $checkData = DB::table('pallet_productions')->where('pallet_code',$arrayIDPalletCode)->first();
-                if (!$checkData) {
+            $contentPallet = Str::squish($request['pallet_content']);
+            if(!str_contains($contentPallet, ' ')) {
+                $lastID = DB::table('pallet_productions')->latest('pallet_code')->pluck('pallet_code')->first();
+                if($lastID) {
+                    $lastIDExploded = explode('/',$lastID);
+                    $arrayIDPalletCode = $lastIDExploded[0].'/'.$lastIDExploded[1]+1;
+                    $checkData = DB::table('pallet_productions')->where('pallet_code',$arrayIDPalletCode)->first();
+                    if (!$checkData) {
+                        $addPallet = DB::table('pallet_productions')
+                            ->insert([
+                                'pallet_code'=>$arrayIDPalletCode,
+                                'pallet_content'=>$contentPallet,
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Add Pallet Production',
+                                'content_history'=>'Tambah '.$contentPallet.' Pallet pada '.$arrayIDPalletCode,
+                                'alert_history'=>'success',
+                                'action_history'=>'plus',
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        if ($addPallet) {
+                            return json_encode(['code'=>1,'message'=>'Tambah '.$contentPallet.' Pallet di '.$arrayIDPalletCode.' berhasil']);
+                        } else {
+                            return json_encode(['code'=>0,'message'=>'Pallet '.$arrayIDPalletCode.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                        }
+                    } else {
+                        return json_encode(['code'=>2,'message'=>'Data Pallet '.$arrayIDPalletCode.' sudah ada di Database.']);
+                    }
+                } else {
+                    $pallet = 'P';
+                    $number = 1;
+                    $newCodePallet = $pallet.'/'.$number;
                     $addPallet = DB::table('pallet_productions')
                         ->insert([
-                            'pallet_code'=>$arrayIDPalletCode,
+                            'pallet_code'=>$newCodePallet,
                             'pallet_content'=>$contentPallet,
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
@@ -129,7 +164,7 @@ class PalletProductionController extends Controller
                     DB::table('histories')
                         ->insert([
                             'name_history'=>'Add Pallet Production',
-                            'content_history'=>'Tambah '.$contentPallet.' Pallet pada '.$arrayIDPalletCode,
+                            'content_history'=>'Tambah '.$contentPallet.' Pallet pada '.$newCodePallet,
                             'alert_history'=>'success',
                             'action_history'=>'plus',
                             'status'=>1,
@@ -139,44 +174,13 @@ class PalletProductionController extends Controller
                             'updated_at'=>Carbon::now()
                         ]);
                     if ($addPallet) {
-                        return json_encode(['code'=>1,'message'=>'Tambah '.$contentPallet.' Pallet di '.$arrayIDPalletCode.' berhasil']);
+                        return json_encode(['code'=>1,'message'=>'Tambah '.$contentPallet.' Pallet di '.$newCodePallet.' berhasil']);
                     } else {
-                        return json_encode(['code'=>0,'message'=>'Pallet '.$arrayIDPalletCode.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code'=>0,'message'=>'Pallet '.$newCodePallet.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
                     }
-                } else {
-                    return json_encode(['code'=>2,'message'=>'Data Pallet '.$arrayIDPalletCode.' sudah ada di Database.']);
                 }
             } else {
-                $pallet = 'P';
-                $number = 1;
-                $newCodePallet = $pallet.'/'.$number;
-                $addPallet = DB::table('pallet_productions')
-                    ->insert([
-                        'pallet_code'=>$newCodePallet,
-                        'pallet_content'=>$contentPallet,
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
-                DB::table('histories')
-                    ->insert([
-                        'name_history'=>'Add Pallet Production',
-                        'content_history'=>'Tambah '.$contentPallet.' Pallet pada '.$newCodePallet,
-                        'alert_history'=>'success',
-                        'action_history'=>'plus',
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
-                if ($addPallet) {
-                    return json_encode(['code'=>1,'message'=>'Tambah '.$contentPallet.' Pallet di '.$newCodePallet.' berhasil']);
-                } else {
-                    return json_encode(['code'=>0,'message'=>'Pallet '.$newCodePallet.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
-                }
+                return json_encode(['code'=>0,'message'=>'Pallet gagal ditambahkan, mohon isikan dengan sekali lagi. Error: Angka tidak diijinkan dengan spasi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -186,43 +190,47 @@ class PalletProductionController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $contentPallet = $request['pallet_content'];
-            $pluckDataCode = DB::table('pallet_productions')->where('id',$id)->pluck('pallet_code')->first();
-            //$checkDataShareLine = DB::table('share_lines')->where('line',$lineUpper)->first();
-            $checkData = DB::table('pallet_productions')->whereNot('id',$id)->where('pallet_code',$pluckDataCode)->first();
-            if (!$checkData) {
-                //if(!$checkDataShareLine) {
-                    $updatePallet = DB::table('pallet_productions')
-                        ->where('pallet_productions.id',$id)
-                        ->update(array(
-                            'pallet_content'=>$contentPallet,
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ));
-                    DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Update Pallet Production',
-                            'content_history'=>'Update '.$contentPallet.' Pallet pada '.$pluckDataCode,
-                            'alert_history'=>'warning',
-                            'action_history'=>'edit',
-                            'status'=>1,
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]);
-                    if ($updatePallet) {
-                        return json_encode(['code'=>1,'message'=>'Update '.$contentPallet.' Pallet di '.$newCodePallet.' berhasil']);
+            $contentPallet = Str::squish($request['pallet_content']);
+            if(!str_contains($contentPallet, ' ')) {
+                $pluckDataCode = DB::table('pallet_productions')->where('id',$id)->pluck('pallet_code')->first();
+                //$checkDataShareLine = DB::table('share_lines')->where('line',$lineUpper)->first();
+                $checkData = DB::table('pallet_productions')->whereNot('id',$id)->where('pallet_code',$pluckDataCode)->first();
+                if (!$checkData) {
+                    //if(!$checkDataShareLine) {
+                        $updatePallet = DB::table('pallet_productions')
+                            ->where('pallet_productions.id',$id)
+                            ->update(array(
+                                'pallet_content'=>$contentPallet,
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ));
+                        DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Update Pallet Production',
+                                'content_history'=>'Update '.$contentPallet.' Pallet pada '.$pluckDataCode,
+                                'alert_history'=>'warning',
+                                'action_history'=>'edit',
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        if ($updatePallet) {
+                            return json_encode(['code'=>1,'message'=>'Update '.$contentPallet.' Pallet di '.$newCodePallet.' berhasil']);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Pallet '.$newCodePallet.' gagal diupdate, mohon isikan dengan sekali lagi.']);
+                    }
+                    /* } else if ($checkDataShareLine) {
+                        return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sedang digunakan di Share Line.']);
+                    } else {
+                        return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sedang digunakan di Data Lain.']);
+                    } */
                 } else {
-                    return json_encode(['code'=>0,'message'=>'Pallet '.$newCodePallet.' gagal diupdate, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sudah ada di Database']);
                 }
-                /* } else if ($checkDataShareLine) {
-                    return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sedang digunakan di Share Line.']);
-                } else {
-                    return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sedang digunakan di Data Lain.']);
-                } */
             } else {
-                return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sudah ada di Database']);
+                return json_encode(['code'=>0,'message'=>'Pallet gagal diupdate, mohon isikan dengan sekali lagi. Error: Angka tidak diijinkan dengan spasi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

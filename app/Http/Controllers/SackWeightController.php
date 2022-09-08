@@ -118,13 +118,12 @@ class SackWeightController extends Controller
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
-    
+
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
             $checkData = DB::table('sack_weights')->select('sack_weights.*')->whereNot('sack_weights.id',$id)->where('sack_weight',$request['berat_sak'])->first();
-            $pluckWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
-            $newWeight = str_replace(array('[','"',']'), '', $pluckWeight[0]);
+            $newWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight')->first();
             $checkDataDetailLabel = DB::table('label_details')->where('berat_sak',$newWeight)->first();
             $checkDataDetailProduction = DB::table('production_details')->where('berat_sak_tf',$newWeight)->first();
             $checkDataCracking = DB::table('crackings')->where('berat_sak_tf_cracking',$newWeight)->first();
@@ -175,8 +174,7 @@ class SackWeightController extends Controller
     public function destroy(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight');
-            $newWeight = str_replace(array('[','"',']'), '', $pluckWeight[0]);
+            $newWeight = DB::table('sack_weights')->where('id',$id)->pluck('sack_weight')->first();
             $checkDataDetailLabel = DB::table('label_details')->where('berat_sak',$newWeight)->first();
             $checkDataDetailProduction = DB::table('production_details')->where('berat_sak_tf',$newWeight)->first();
             $checkDataCracking = DB::table('crackings')->where('berat_sak_tf_cracking',$newWeight)->first();

@@ -100,38 +100,41 @@ class LineController extends Controller
     public function create(Request $request)
     {
         if($request->ajax()) {
-            $lines = $request['line'];
-            $lineUpper = Str::upper($lines);
-            $checkData = DB::table('lines')->where('line',$lineUpper)->first();
-            if (!$checkData) {
-                $addShift = DB::table('lines')
-                    ->insert([
-                        'line'=>$lineUpper,
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
-                DB::table('histories')
-                    ->insert([
-                        'name_history'=>'Add Lines',
-                        'content_history'=>'Tambah Line '.$lineUpper,
-                        'alert_history'=>'success',
-                        'action_history'=>'plus',
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
-                if ($addShift) {
-                    return json_encode(['code'=>1,'message'=>'Tambah Line '.$lineUpper.' berhasil']);
+            $lineUpper = Str::squish(Str::upper($request['line']));
+            if(!str_contains($lineUpper, ' ')) {
+                $checkData = DB::table('lines')->where('line',$lineUpper)->first();
+                if (!$checkData) {
+                    $addShift = DB::table('lines')
+                        ->insert([
+                            'line'=>$lineUpper,
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Add Lines',
+                            'content_history'=>'Tambah Line '.$lineUpper,
+                            'alert_history'=>'success',
+                            'action_history'=>'plus',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    if ($addShift) {
+                        return json_encode(['code'=>1,'message'=>'Tambah Line '.$lineUpper.' berhasil']);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Line '.$lineUpper.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    }
                 } else {
-                    return json_encode(['code'=>0,'message'=>'Line '.$lineUpper.' gagal ditambahkan, mohon isikan dengan sekali lagi.']);
+                    return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sudah ada di Database.']);
                 }
             } else {
-                return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sudah ada di Database.']);
+                return json_encode(['code'=>0,'message'=>'Line '.$lineUpper.' gagal ditambahkan, mohon isikan dengan sekali lagi. Error: Hanya diperbolehkan 1 Huruf.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -141,43 +144,46 @@ class LineController extends Controller
     public function update(Request $request, $id)
     {
         if($request->ajax()) {
-            $lines = $request['line'];
-            $lineUpper = Str::upper($lines);
-            $checkDataShareLine = DB::table('share_lines')->where('line',$lineUpper)->first();
-            $checkData = DB::table('lines')->whereNot('id',$id)->where('line',$lineUpper)->first();
-            if (!$checkData) {
-                if(!$checkDataShareLine) {
-                    $updateShift = DB::table('lines')
-                        ->where('lines.id',$id)
-                        ->update(array(
-                            'line'=>$lineUpper,
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ));
-                    DB::table('histories')
-                        ->insert([
-                            'name_history'=>'Update Lines',
-                            'content_history'=>'Update Line '.$lineUpper,
-                            'alert_history'=>'warning',
-                            'action_history'=>'edit',
-                            'status'=>1,
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]);
-                    if ($updateShift) {
-                        return json_encode(['code'=>1,'message'=>'Update Line '.$lineUpper.' berhasil']);
+            $lineUpper = Str::squish(Str::upper($request['line']));
+            if(!str_contains($lineUpper, ' ')) {
+                $checkDataShareLine = DB::table('share_lines')->where('line',$lineUpper)->first();
+                $checkData = DB::table('lines')->whereNot('id',$id)->where('line',$lineUpper)->first();
+                if (!$checkData) {
+                    if(!$checkDataShareLine) {
+                        $updateShift = DB::table('lines')
+                            ->where('lines.id',$id)
+                            ->update(array(
+                                'line'=>$lineUpper,
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ));
+                        DB::table('histories')
+                            ->insert([
+                                'name_history'=>'Update Lines',
+                                'content_history'=>'Update Line '.$lineUpper,
+                                'alert_history'=>'warning',
+                                'action_history'=>'edit',
+                                'status'=>1,
+                                'created_by'=>Auth::user()->id,
+                                'created_at'=>Carbon::now(),
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ]);
+                        if ($updateShift) {
+                            return json_encode(['code'=>1,'message'=>'Update Line '.$lineUpper.' berhasil']);
+                        } else {
+                            return json_encode(['code'=>0,'message'=>'Line '.$lineUpper.' gagal diupdate, mohon isikan dengan sekali lagi.']);
+                        }
+                    } else if ($checkDataShareLine) {
+                        return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sedang digunakan di Share Line.']);
                     } else {
-                        return json_encode(['code'=>0,'message'=>'Line '.$lineUpper.' gagal diupdate, mohon isikan dengan sekali lagi.']);
+                        return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sedang digunakan di Data Lain.']);
                     }
-                } else if ($checkDataShareLine) {
-                    return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sedang digunakan di Share Line.']);
                 } else {
-                    return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sedang digunakan di Data Lain.']);
+                    return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sudah ada di Database']);
                 }
             } else {
-                return json_encode(['code'=>2,'message'=>'Data Line '.$lineUpper.' sudah ada di Database']);
+                return json_encode(['code'=>0,'messages'=>'Line '.$lineUpper.' gagal diupdate, mohon isikan dengan sekali lagi. Error: Hanya diperbolehkan 1 Huruf.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

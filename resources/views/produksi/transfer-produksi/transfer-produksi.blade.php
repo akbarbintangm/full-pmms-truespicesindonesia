@@ -183,8 +183,8 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker" data-date-format="dd-mm-yyyy"
-                                        value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker"
+                                        data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
                         </div>
@@ -212,7 +212,7 @@
                     <div class="form-group">
                         <label class="form-label">Jumlah Permintaan Karung</label>
                         <div class="form-control-wrap">
-                            <input autocomplete="off" name="jumlah_permintaan" id="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
+                            <input autocomplete="off" name="jumlah_permintaan" id="jumlah_permintaan" type="number" class="form-control" placeholder="Cth: 21">
                         </div>
                     </div>
                     <div class="form-group text-right">
@@ -247,8 +247,8 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input autocomplete="off" disabled id="tanggal_permintaan_disabled" name="tanggal_permintaan" type="text" class="tanggal_permintaan_disabled form-control date-picker"
-                                        id="datepicker2" data-date-format="dd-mm-yyyy">
+                                    <input autocomplete="off" disabled id="tanggal_permintaan_disabled" name="tanggal_permintaan" type="text"
+                                        class="tanggal_permintaan_disabled form-control date-picker" id="datepicker2" data-date-format="dd-mm-yyyy">
                                 </div>
                             </div>
                             <div class="form-group">
@@ -266,7 +266,8 @@
                             <div class="form-group">
                                 <label class="form-label">Jumlah Permintaan Karung</label>
                                 <div class="form-control-wrap">
-                                    <input autocomplete="off" disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="text" class="jumlah_permintaan_disabled form-control" placeholder="Cth: 21">
+                                    <input autocomplete="off" disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="number" class="jumlah_permintaan_disabled form-control"
+                                        placeholder="Cth: 21">
                                 </div>
                             </div>
                         </div>
@@ -280,8 +281,8 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker" id="datepicker3" data-date-format="dd-mm-yyyy"
-                                        value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker" id="datepicker3"
+                                        data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
                             <div class="form-group">
