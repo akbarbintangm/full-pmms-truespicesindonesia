@@ -316,7 +316,7 @@
                                                 </div>
                                                 <div class="tab-content mt-2">
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        
+
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
@@ -338,7 +338,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-                                                        
+
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-reject">
                                                                 <thead>
@@ -423,7 +423,7 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
+                                                            <input autocomplete="off" type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
                                                             <label class="custom-control-label" for="finish-check-all"></label>
                                                         </div>
                                                     </th>
@@ -451,7 +451,7 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
+                                                            <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
                                                             <label class="custom-control-label" for="reject-check-all"></label>
                                                         </div>
                                                     </th>

@@ -252,12 +252,12 @@
                                     <span class="input-group-text"><em class="icon ni ni-hash"></em>
                                     </span>
                                 </div>
-                                <input type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01" readonly>
+                                <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01" readonly>
                             </div>
                         </div>
                         <div class="col-lg">
                             <div class="input-group">
-                                <input type="number" name="pallet_content" id="pallet_content" class="form-control" placeholder="Cth: 10">
+                                <input autocomplete="off" type="number" name="pallet_content" id="pallet_content" class="form-control" placeholder="Cth: 10">
                                 <div class="input-group-append">
                                     <span class="input-group-text">Pallet</span>
                                 </div>
@@ -293,13 +293,13 @@
                                     <span class="input-group-text"><em class="icon ni ni-hash"></em>
                                     </span>
                                 </div>
-                                <input type="number" name="id" id="id" class="form-control" hidden>
-                                <input type="text" name="pallet_code" id="pallet_code_update" class="form-control" placeholder="P/01" readonly>
+                                <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                                <input autocomplete="off" type="text" name="pallet_code" id="pallet_code_update" class="form-control" placeholder="P/01" readonly>
                             </div>
                         </div>
                         <div class="col-lg">
                             <div class="input-group">
-                                <input type="number" name="pallet_content" id="pallet_content_update" class="form-control" placeholder="Cth: 10">
+                                <input autocomplete="off" type="number" name="pallet_content" id="pallet_content_update" class="form-control" placeholder="Cth: 10">
                                 <div class="input-group-append">
                                     <span class="input-group-text">Pallet</span>
                                 </div>

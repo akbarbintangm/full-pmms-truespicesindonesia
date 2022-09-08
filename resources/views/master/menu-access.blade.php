@@ -175,7 +175,7 @@
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama User Role</label>
                         <div class="form-control-wrap ">
-                            <input id="role" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                            <input autocomplete="off" id="role" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
                     </div>
                     <div class="form-group">
@@ -226,8 +226,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="default-06">Nama User Role</label>
                                 <div class="form-control-wrap ">
-                                    <input type="number" name="id" id="id" class="form-control" hidden>
-                                    <input id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                                    <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                                    <input autocomplete="off" id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                                 </div>
                             </div>
                             <div class="form-group">

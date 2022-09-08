@@ -248,7 +248,7 @@
                                                 </p>
                                                 <div class="row">
                                                     <div class="form-group col-10">
-                                                        <input type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined"
+                                                        <input autocomplete="off" type="text" name="searchbarcode" id="searchbarcode" class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                             placeholder="Klik disini, untuk melakukan scan label" autocomplete="off">
                                                     </div>
                                                     <button type="button" class="save-all-row btn btn-primary mb-4 col-2" style="font-size: 1.2em">

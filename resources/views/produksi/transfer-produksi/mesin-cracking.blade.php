@@ -224,7 +224,7 @@
                                                         </p>
                                                         <div class="row">
                                                             <div class="form-group col-10">
-                                                                <input type="text" name="searchbarcode"
+                                                                <input autocomplete="off" type="text" name="searchbarcode"
                                                                     id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                                     placeholder="Klik disini, untuk melakukan scan label">
@@ -263,7 +263,7 @@
                                                         </p>
                                                         <div class="row">
                                                             <div class="form-group col-10">
-                                                                <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                <input autocomplete="off" type="text" name="searchbarcode" id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                                     placeholder="Klik disini, untuk melakukan scan label">
                                                             </div>

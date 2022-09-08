@@ -221,7 +221,7 @@
                                                         <tr>
                                                             <th>
                                                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input type="checkbox" class="custom-control-input check-all form-control" id="check-all">
+                                                                    <input autocomplete="off" type="checkbox" class="custom-control-input check-all form-control" id="check-all">
                                                                     <label class="custom-control-label" for="check-all"></label>
                                                                 </div>
                                                             </th>
@@ -261,7 +261,7 @@
                 <div class="modal-body">
                     <div class="form-control-wrap">
                         <div class="input-group">
-                            <input type="text" name="sak_baru" id="sak_baru" class="form-control" placeholder="0.2">
+                            <input autocomplete="off" type="text" name="sak_baru" id="sak_baru" class="form-control" placeholder="0.2">
                             <div class="input-group-append">
                                 <span class="input-group-text">Kg
                                 </span>

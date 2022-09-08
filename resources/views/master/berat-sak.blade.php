@@ -172,7 +172,7 @@
                 <div class="modal-body">
                     <div class="form-control-wrap">
                         <div class="input-group">
-                            <input type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="Contoh: 0,2">
+                            <input autocomplete="off" type="number" name="berat_sak" id="berat_sak" class="form-control" placeholder="Contoh: 0,2">
                             <div class="input-group-append">
                                 <span class="input-group-text">Kg
                                 </span>
@@ -203,8 +203,8 @@
                 <div class="modal-body">
                     <div class="form-control-wrap">
                         <div class="input-group">
-                            <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control" placeholder="Contoh: 0,2">
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="berat_sak" id="berat_sak_update" class="form-control" placeholder="Contoh: 0,2">
                             <div class="input-group-append">
                                 <span class="input-group-text">Kg
                                 </span>

@@ -521,10 +521,10 @@ class SortingController extends Controller
                         ->first();
                     if($finishShrink) {
                         $data = '';
-                        $data .= $finishShrink;
+                        $data .= $finishShrink.' Kg';
                         return $data;
                     } else {
-                        $data = 0;
+                        $data = '0 Kg';
                         return $data;
                     }
                 })
@@ -541,10 +541,10 @@ class SortingController extends Controller
                         ->first();
                     if($rejectShrink) {
                         $data = '';
-                        $data .= $rejectShrink;
+                        $data .= $rejectShrink.' Kg';
                         return $data;
                     } else {
-                        $data = 0;
+                        $data = '0 Kg';
                         return $data;
                     }
                 })
@@ -557,12 +557,12 @@ class SortingController extends Controller
                         ->pluck('crackings.berat_netto_cracking')
                         ->first();
                     $data = '';
-                    $data .= $crackingNettoShrink;
+                    $data .= $crackingNettoShrink.' Kg';
                     return $data;
                 })
                 ->addColumn('susut', function ($row) {
                     $data = '';
-                    $data .= $row->susut_sorting;
+                    $data .= $row->susut_sorting.' Kg';
                     return $data;
                 })
                 ->rawColumns([
@@ -784,8 +784,8 @@ class SortingController extends Controller
                             'updated_at' => Carbon::now()
                         ];
                         $historyDataSorting[] = [
-                            'name_history' => 'Add Sorting Finish',
-                            'content_history' => 'Tambah Sortir Finish - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                            'name_history' => 'Add Sorting Reject',
+                            'content_history' => 'Tambah Sortir Reject - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -849,7 +849,7 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                            return json_encode(['code' => 1, 'message' => 'Tambah Sortir Finish Berhasil: ' . $barcode]);
+                            return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: ' . $barcode]);
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                         }

@@ -222,7 +222,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish text-center">
                                                                 <thead>
@@ -245,19 +245,19 @@
                                                                         <td>X.CL.KDK.1/A</td>
                                                                         <td>Pala Utuh</td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                 disabled value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                  value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                  value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                 disabled value="24.19">
                                                                         </td>
                                                                         <td><span
@@ -271,19 +271,19 @@
                                                                         <td>X.CL.KDK.1/2</td>
                                                                         <td>Pala Utuh</td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                 disabled value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                  value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                  value="24.19">
                                                                         </td>
                                                                         <td>
-                                                                            <input type="number" class="form-control"
+                                                                            <input autocomplete="off" type="number" class="form-control"
                                                                                 disabled value="24.19">
                                                                         </td>
                                                                         <td><span
@@ -292,12 +292,12 @@
                                                                         <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
                                                                         <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
                                                                     </tr>
-                                                                    
+
 
                                                                 </tbody>
                                                             </table>
                                                         </div>
-                                                
+
                                             </div>
                                         </div>
                                     </div>
@@ -341,7 +341,7 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox"
+                                                            <input autocomplete="off" type="checkbox"
                                                                 class="custom-control-input reject-sorting-check-all form-control"
                                                                 id="reject-sorting-check-all">
                                                             <label class="custom-control-label"
@@ -359,7 +359,7 @@
                                                 <tr>
                                                     <td>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox"
+                                                            <input autocomplete="off" type="checkbox"
                                                                 class="custom-control-input reject-sorting-check-all form-control"
                                                                 id="reject-sorting-check-all">
                                                             <label class="custom-control-label"
@@ -395,7 +395,7 @@
         </div>
     </div>
 
-    
+
 @endsection
 
 @section('script')

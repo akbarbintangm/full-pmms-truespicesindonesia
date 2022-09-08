@@ -152,13 +152,13 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. PO</label>
                             <div class="form-control-wrap ">
-                                <input name="no_po" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                <input autocomplete="off" name="no_po" type="text" class="form-control" required id="inPO" placeholder="Cth: 0001">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Berat Estimasi</label>
                             <div class="form-control-wrap ">
-                                <input name="berat_estimasi" id="berat_estimasi" type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="text" class="form-control" required placeholder="Cth: 10 Kg">
                             </div>
                         </div>
                     </div>
@@ -201,7 +201,7 @@
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input disabled name="" id="bbSelectDisabled" type="text" class="form-control">
+                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled" type="text" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -209,7 +209,7 @@
                                     <label class="form-label">Supplier</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input disabled name="" id="supSelectDisabled" type="text" class="form-control">
+                                            <input autocomplete="off" disabled name="" id="supSelectDisabled" type="text" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -218,13 +218,13 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input disabled name="" id="inPODisabled" type="text" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="inPODisabled" type="text" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input disabled name="" id="estimasiDisabled" type="text" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="text" class="form-control">
                                     </div>
                                 </div>
                             </div>
@@ -245,7 +245,7 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
-                                        <input type="number" name="id" id="id" class="form-control" hidden>
+                                        <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                                         <select name="bahan_baku" class="form-control" id="bbSelectUpdate" data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Bahan Baku -
                                             </option>
@@ -266,13 +266,13 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input name="no_po" id="inPOUpdate" type="text" class="form-control" required placeholder="Cth: 0001">
+                                        <input autocomplete="off" name="no_po" id="inPOUpdate" type="text" class="form-control" required placeholder="Cth: 0001">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                        <input autocomplete="off" name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required placeholder="Cth: 10 Kg">
                                     </div>
                                 </div>
                             </div>
@@ -314,8 +314,8 @@
                         <div class="form-group">
                             <label class="form-label">Tanggal Kedatangan</label>
                             <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
-                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                <div class="input-daterange date-picker-range input-group"> <input autocomplete="off" type="text" class="form-control" />
+                                    <div class="input-group-addon">TO</div> <input autocomplete="off" type="text" class="form-control" />
                                 </div>
                             </div>
                         </div>

@@ -197,7 +197,7 @@
                                                     <div class="col-9 col-lg-9">
                                                         <div class=" form-control-wrap">
                                                             <div class="input-group">
-                                                                <input type="text" name="searchbarcode" id="searchbarcode"
+                                                                <input autocomplete="off" type="text" name="searchbarcode" id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                                     placeholder="Klik disini, untuk melakukan scan label" autocomplete="off"
                                                                     @if ($dataDetailProductions->jumlah_permintaan > $countTotalDetailProduction) @elseif ($dataDetailProductions->jumlah_permintaan = $countTotalDetailProduction)
@@ -269,7 +269,7 @@
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <label class="form-label">No. Karung (Terakhir)</label>
-                                <input type="number" class="form-control get-demand" id="get-demand" placeholder="0" disabled>
+                                <input autocomplete="off" type="number" class="form-control get-demand" id="get-demand" placeholder="0" disabled>
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -277,7 +277,7 @@
                                 <div class="form-group"> <label class="form-label">Jumlah Karung</label>
                                     <div class="form-control-wrap number-spinner-wrap">
                                         <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus" data-number="minus"><em class="icon ni ni-minus"></em></button>
-                                        <input type="number" class="form-control number-spinner add-demand" value="0">
+                                        <input autocomplete="off" type="number" class="form-control number-spinner add-demand" value="0">
                                         <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus" data-number="plus"><em class="icon ni ni-plus"></em></button>
                                     </div>
                                 </div>

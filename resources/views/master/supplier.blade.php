@@ -175,20 +175,20 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Supplier</label>
                             <div class="form-control-wrap ">
-                                <input name="no_kode_supplier" type="number" class="form-control last-id" required id="inPO" readonly>
+                                <input autocomplete="off" name="no_kode_supplier" type="number" class="form-control last-id" required id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Supplier</label>
                             <div class="form-control-wrap ">
-                                <input name="kode_supplier" id="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: KDK">
+                                <input autocomplete="off" name="kode_supplier" id="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: KDK">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Supplier</label>
                         <div class="form-control-wrap ">
-                            <input name="nama_supplier" id="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            <input autocomplete="off" name="nama_supplier" id="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required placeholder="Cth: Kadek">
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
@@ -217,21 +217,21 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Supplier</label>
                             <div class="form-control-wrap ">
-                                <input id="id_supplier_update" name="id_supplier" type="number" class="form-control" hidden>
-                                <input id="no_kode_supplier_update" name="no_kode_supplier" type="number" class="form-control" readonly>
+                                <input autocomplete="off" id="id_supplier_update" name="id_supplier" type="number" class="form-control" hidden>
+                                <input autocomplete="off" id="no_kode_supplier_update" name="no_kode_supplier" type="number" class="form-control" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Supplier</label>
                             <div class="form-control-wrap ">
-                                <input id="kode_supplier_update" style="text-transform: uppercase" name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
+                                <input autocomplete="off" id="kode_supplier_update" style="text-transform: uppercase" name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Supplier</label>
                         <div class="form-control-wrap ">
-                            <input id="nama_supplier_update" style="text-transform: capitalize;" name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            <input autocomplete="off" id="nama_supplier_update" style="text-transform: capitalize;" name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">

@@ -212,32 +212,32 @@
                         <div class="form-control-wrap">
                             <ul class="custom-control-group">
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines" id="line-a"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-a"
                                             required="required" value="A"><label class="custom-control-label" for="line-a"><strong>A</strong></label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines" id="line-b"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-b"
                                             required="required" value="B"><label class="custom-control-label" for="line-b"><strong>B</strong> </label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines" id="line-c"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-c"
                                             required="required" value="C"><label class="custom-control-label" for="line-c"><strong>C</strong> </label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines" id="line-d"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-d"
                                             required="required" value="D"><label class="custom-control-label" for="line-d"><strong>D</strong> </label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines" id="line-e"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-e"
                                             required="required" value="E"><label class="custom-control-label" for="line-e"><strong>E</strong> </label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines" id="line-f"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-f"
                                             required="required" value="F"><label class="custom-control-label" for="line-f"><strong>F</strong> </label>
                                     </div>
                                 </li>
@@ -271,12 +271,12 @@
                         <div class="form-control-wrap">
                             <ul class="custom-control-group">
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input shift" name="shifts" id="shift-1"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts" id="shift-1"
                                             required="required" value="1"><label class="custom-control-label" for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00 WIB)</label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input shift" name="shifts" id="shift-2"
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts" id="shift-2"
                                             required="required" value="2"><label class="custom-control-label" for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
                                             WIB)</label></div>
                                 </li>
@@ -316,32 +316,32 @@
                             <h4>Data Lama</h4>
                             <div class="form-group">
                                 <label class="form-label">Label</label>
-                                <input class="old-label-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" class="old-label-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Line</label>
-                                <input class="old-line-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" class="old-line-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Leader</label>
-                                <input class="old-leader-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" class="old-leader-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Anggota Line</label>
-                                <input class="old-lines-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" class="old-lines-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Jam Kerja</label>
-                                <input class="old-work-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" class="old-work-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Supervisor</label>
-                                <input class="old-supervisor-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" class="old-supervisor-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                         </div>
                         <div class="col-lg-8">
                             <h4>Data Baru</h4>
-                            <input type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <select class="label-select label-select-update form-control form-control-lg" style="cursor: pointer;">
@@ -379,32 +379,32 @@
                                 <div class="form-control-wrap">
                                     <ul class="custom-control-group">
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
                                                     id="line-a-update" required="required" value="A"><label class="custom-control-label" for="line-a-update"><strong>A</strong></label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
                                                     id="line-b-update" required="required" value="B"><label class="custom-control-label" for="line-b-update"><strong>B</strong> </label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
                                                     id="line-c-update" required="required" value="C"><label class="custom-control-label" for="line-c-update"><strong>C</strong> </label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
                                                     id="line-d-update" required="required" value="D"><label class="custom-control-label" for="line-d-update"><strong>D</strong> </label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
                                                     id="line-e-update" required="required" value="E"><label class="custom-control-label" for="line-e-update"><strong>E</strong> </label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input" name="lines_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
                                                     id="line-f-update" required="required" value="F"><label class="custom-control-label" for="line-f-update"><strong>F</strong> </label>
                                             </div>
                                         </li>
@@ -438,14 +438,14 @@
                                 <div class="form-control-wrap">
                                     <ul class="custom-control-group">
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input shift" name="shifts_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts_update"
                                                     id="shift-1-update" required="required" value="1"><label class="custom-control-label" for="shift-1-update"><strong>Shift 1 </strong> &nbsp;
                                                     (08.00 -
                                                     16.00 WIB)</label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input type="radio" class="custom-control-input shift" name="shifts_update"
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts_update"
                                                     id="shift-2-update" required="required" value="2"><label class="custom-control-label" for="shift-2-update"><strong>Shift 2 </strong> &nbsp;
                                                     (15.00 -
                                                     20.00

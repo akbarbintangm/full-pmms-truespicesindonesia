@@ -183,7 +183,7 @@
                                 <span class="input-group-text">Line
                                 </span>
                             </div>
-                            <input type="text" style="text-transform: uppercase;" name="line" id="line" class="form-control" placeholder="Cth: A">
+                            <input autocomplete="off" type="text" style="text-transform: uppercase;" name="line" id="line" class="form-control" placeholder="Cth: A">
                         </div>
                     </div>
                     <div class="form-group text-right mt-5">
@@ -214,8 +214,8 @@
                                 <span class="input-group-text">Line
                                 </span>
                             </div>
-                            <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="text" style="text-transform: uppercase;" name="line" id="line_update" class="form-control" placeholder="Cth: A">
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="text" style="text-transform: uppercase;" name="line" id="line_update" class="form-control" placeholder="Cth: A">
                         </div>
                     </div>
                     <div class="form-group text-right mt-5">

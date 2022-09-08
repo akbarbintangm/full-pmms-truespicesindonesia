@@ -336,9 +336,9 @@
                                                                         </td>
                                                                         <td style="width: 15%"><button class="btn btn-primary" data-target="#modal-berat-ketentuan" data-toggle="modal">75.6 Kg</button>
                                                                         </td>
-                                                                        <td><input type="number" class="form-control">
+                                                                        <td><input autocomplete="off" type="number" class="form-control">
                                                                         </td>
-                                                                        <td><input type="number" class="form-control" readonly></td>
+                                                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
                                                                         <td><span class="badge badge-success">UV</span>
                                                                         </td>
                                                                         <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
@@ -365,7 +365,7 @@
                                                                     <tr>
                                                                         <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
+                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
                                                                                 <label class="custom-control-label" for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
@@ -412,7 +412,7 @@
                                         <tr>
                                             <th>
                                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input type="checkbox" class="custom-control-input ultraviolet-finish-check-all form-control" id="ultraviolet-finish-check-all">
+                                                    <input autocomplete="off" type="checkbox" class="custom-control-input ultraviolet-finish-check-all form-control" id="ultraviolet-finish-check-all">
                                                     <label class="custom-control-label" for="ultraviolet-finish-check-all"></label>
                                                 </div>
                                             </th>
@@ -531,9 +531,9 @@
                                     <tr>
 
                                         <td>Y.AB.EFT.1/060922/Ai.1/1</td>
-                                        <td><input type="number" class="form-control">
+                                        <td><input autocomplete="off" type="number" class="form-control">
                                         </td>
-                                        <td><input type="number" class="form-control" readonly></td>
+                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
                                         <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
                                         </td>
                                         <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
@@ -542,9 +542,9 @@
                                     <tr>
 
                                         <td>Y.AB.EFT.1/060922/Ai.1/2</td>
-                                        <td><input type="number" class="form-control">
+                                        <td><input autocomplete="off" type="number" class="form-control">
                                         </td>
-                                        <td><input type="number" class="form-control" readonly></td>
+                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
                                         <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
                                         </td>
                                         <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
@@ -553,9 +553,9 @@
                                     <tr>
 
                                         <td>Y.AB.EFT.1/060922/Ai.1/3</td>
-                                        <td><input type="number" class="form-control">
+                                        <td><input autocomplete="off" type="number" class="form-control">
                                         </td>
-                                        <td><input type="number" class="form-control" readonly></td>
+                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
                                         <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
                                         </td>
                                         <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>

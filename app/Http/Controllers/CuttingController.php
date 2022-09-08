@@ -257,10 +257,10 @@ class CuttingController extends Controller
                         ->first();
                     if($sortingNetto) {
                         $data = '';
-                        $data .= $sortingNetto;
+                        $data .= $sortingNetto.' Kg';
                         return $data;
                     } else {
-                        $data = 0;
+                        $data = '0 Kg';
                         return $data;
                     }
                 })
@@ -397,10 +397,10 @@ class CuttingController extends Controller
                         ->first();
                     if($sortingNetto) {
                         $data = '';
-                        $data .= $sortingNetto;
+                        $data .= $sortingNetto.' Kg';
                         return $data;
                     } else {
-                        $data = 0;
+                        $data = '0 Kg';
                         return $data;
                     }
                 })
@@ -522,10 +522,10 @@ class CuttingController extends Controller
                         ->first();
                     if($finishShrink) {
                         $data = '';
-                        $data .= $finishShrink;
+                        $data .= $finishShrink.' Kg';
                         return $data;
                     } else {
-                        $data = 0;
+                        $data = '0 Kg';
                         return $data;
                     }
                 })
@@ -542,10 +542,10 @@ class CuttingController extends Controller
                         ->first();
                     if($rejectShrink) {
                         $data = '';
-                        $data .= $rejectShrink;
+                        $data .= $rejectShrink.' Kg';
                         return $data;
                     } else {
-                        $data = 0;
+                        $data = '0 Kg';
                         return $data;
                     }
                 })
@@ -559,12 +559,12 @@ class CuttingController extends Controller
                         ->pluck('sortings.berat_netto_sorting')
                         ->first();
                     $data = '';
-                    $data .= $sortingNettoShrink;
+                    $data .= $sortingNettoShrink.' Kg';
                     return $data;
                 })
                 ->addColumn('susut', function ($row) {
                     $data = '';
-                    $data .= $row->susut_cutting;
+                    $data .= $row->susut_cutting.' Kg';
                     return $data;
                 })
                 ->rawColumns([

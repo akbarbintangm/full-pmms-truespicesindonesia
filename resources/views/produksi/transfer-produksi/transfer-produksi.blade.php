@@ -183,7 +183,7 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker" data-date-format="dd-mm-yyyy"
+                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker" data-date-format="dd-mm-yyyy"
                                         value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
@@ -212,7 +212,7 @@
                     <div class="form-group">
                         <label class="form-label">Jumlah Permintaan Karung</label>
                         <div class="form-control-wrap">
-                            <input name="jumlah_permintaan" id="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
+                            <input autocomplete="off" name="jumlah_permintaan" id="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
                         </div>
                     </div>
                     <div class="form-group text-right">
@@ -247,40 +247,40 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input disabled id="tanggal_permintaan_disabled" name="tanggal_permintaan" type="text" class="tanggal_permintaan_disabled form-control date-picker"
+                                    <input autocomplete="off" disabled id="tanggal_permintaan_disabled" name="tanggal_permintaan" type="text" class="tanggal_permintaan_disabled form-control date-picker"
                                         id="datepicker2" data-date-format="dd-mm-yyyy">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <input disabled id="label_disabled" name="label" class="label_disabled form-control">
+                                    <input autocomplete="off" disabled id="label_disabled" name="label" class="label_disabled form-control">
                                 </div>
                             </div>
                             <div class="form-group mt-2">
                                 <label class="form-label" for="email-address">Shift</label>
                                 <div class="form-control-wrap">
-                                    <input disabled id="shift_disabled" name="shift" class="shift_disabled form-control">
+                                    <input autocomplete="off" disabled id="shift_disabled" name="shift" class="shift_disabled form-control">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Jumlah Permintaan Karung</label>
                                 <div class="form-control-wrap">
-                                    <input disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="text" class="jumlah_permintaan_disabled form-control" placeholder="Cth: 21">
+                                    <input autocomplete="off" disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="text" class="jumlah_permintaan_disabled form-control" placeholder="Cth: 21">
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <label class="form-label">Data Baru</label>
                             <div class="dropdown-divier"></div>
-                            <input type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
                             <div class="form-group">
                                 <label class="form-label">Tgl. Permintaan</label>
                                 <div class="form-control-wrap">
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker" id="datepicker3" data-date-format="dd-mm-yyyy"
+                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker" id="datepicker3" data-date-format="dd-mm-yyyy"
                                         value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
@@ -305,7 +305,7 @@
                             <div class="form-group">
                                 <label class="form-label">Jumlah Permintaan Karung</label>
                                 <div class="form-control-wrap">
-                                    <input id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
+                                    <input autocomplete="off" id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
                                 </div>
                             </div>
                             <div class="form-group text-right">
@@ -337,8 +337,8 @@
                         <div class="form-group">
                             <label class="form-label">Tanggal Kedatangan</label>
                             <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group"> <input type="text" class="form-control" />
-                                    <div class="input-group-addon">TO</div> <input type="text" class="form-control" />
+                                <div class="input-daterange date-picker-range input-group"> <input autocomplete="off" type="text" class="form-control" />
+                                    <div class="input-group-addon">TO</div> <input autocomplete="off" type="text" class="form-control" />
                                 </div>
                             </div>
                         </div>

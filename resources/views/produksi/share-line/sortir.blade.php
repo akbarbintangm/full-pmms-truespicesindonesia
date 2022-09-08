@@ -327,7 +327,7 @@
                                                             <div class="col-6">
                                                                 <div class="form-control-wrap">
                                                                     <div class="input-group">
-                                                                        <input type="text" name="finish_searchbarcode" id="finish-searchbarcode"
+                                                                        <input autocomplete="off" type="text" name="finish_searchbarcode" id="finish-searchbarcode"
                                                                             class="finish-searchbarcode form-control form-control-outlined outlined form-control-xl"
                                                                             placeholder="Klik disini, untuk melakukan scan label" autocomplete="off">
                                                                         <div class="input-group-append">
@@ -371,7 +371,7 @@
                                                             <div class="col-6">
                                                                 <div class="form-control-wrap">
                                                                     <div class="input-group">
-                                                                        <input type="text" name="reject_searchbarcode" id="reject-searchbarcode"
+                                                                        <input autocomplete="off" type="text" name="reject_searchbarcode" id="reject-searchbarcode"
                                                                             class="reject-searchbarcode form-control form-control-outlined outlined form-control-xl"
                                                                             placeholder="Klik disini, untuk melakukan scan label" autocomplete="off">
                                                                         <div class="input-group-append">

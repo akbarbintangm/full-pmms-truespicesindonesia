@@ -245,7 +245,7 @@
                                                                         <td class="text-center">BWP</td>
                                                                         <td rowspan="3" class="text-center">30.0 Kg</td>
                                                                         <td rowspan="3" class="text-center">0.6 Kg</td>
-                                                                        
+
                                                                         <td rowspan="3" class="text-center">
                                                                             <button type="button"
                                                                                 class="btn btn-secondary">
@@ -256,11 +256,11 @@
                                                                     </tr>
                                                                     <tr class="text-center">
                                                                         <td class="text-center">Debu</td>
-                                                                        
+
                                                                     </tr>
                                                                     <tr class="text-center">
                                                                         <td class="text-center">Jamur</td>
-                                                                        
+
                                                                     </tr>
 
                                                                 </tbody>
@@ -298,13 +298,13 @@
                                 <span class="input-group-text"><em class="icon ni ni-hash"></em>
                                 </span>
                             </div>
-                            <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control"
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="berat_sak" id="berat_sak_update" class="form-control"
                                 placeholder="P/01" disabled>
                         </div>
                         <div class="input-group col-lg">
-                            <input type="number" name="id" id="id" class="form-control" hidden>
-                            <input type="number" name="berat_sak" id="berat_sak_update" class="form-control"
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="berat_sak" id="berat_sak_update" class="form-control"
                                 placeholder="Cth: 10">
                             <div class="input-group-append">
                                 <span class="input-group-text">By-Product
@@ -348,7 +348,7 @@
                             <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus"
                                 data-number="minus"><em class="icon ni ni-minus"></em>
                             </button>
-                            <input type="number" class="form-control number-spinner" value="4">
+                            <input autocomplete="off" type="number" class="form-control number-spinner" value="4">
                             <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus"
                                 data-number="plus"><em class="icon ni ni-plus"></em>
                             </button>

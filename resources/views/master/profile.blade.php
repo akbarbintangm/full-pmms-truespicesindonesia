@@ -144,21 +144,21 @@
                         <div class="form-group">
                             <label class="form-label" for="default-06">Full Name</label>
                             <div class="form-control-wrap ">
-                                <input name="name" id="name_user" type="text" class="form-control" required placeholder="Cth: Kadek" value="{{ Auth::user()->name }}">
+                                <input autocomplete="off" name="name" id="name_user" type="text" class="form-control" required placeholder="Cth: Kadek" value="{{ Auth::user()->name }}">
                             </div>
                         </div>
                         <div class="form-group row">
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">Email</label>
                                 <div class="form-control-wrap ">
-                                    <input name="email" id="email_user" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com" value="{{ Auth::user()->email }}"
+                                    <input autocomplete="off" name="email" id="email_user" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com" value="{{ Auth::user()->email }}"
                                         disabled="disabled">
                                 </div>
                             </div>
                             <div class="col-xl-6">
                                 <label class="form-label" for="default-06">No. Telpon</label>
                                 <div class="form-control-wrap ">
-                                    <input name="phone" id="phone_user" type="text" class="form-control" required placeholder="Cth: 08974879215" value="{{ Auth::user()->phone }}">
+                                    <input autocomplete="off" name="phone" id="phone_user" type="text" class="form-control" required placeholder="Cth: 08974879215" value="{{ Auth::user()->phone }}">
                                 </div>
                             </div>
                         </div>
@@ -191,7 +191,7 @@
                                 <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                 <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                             </a>
-                            <input name="password_old" id="password_old" autocomplete="new-password" type="password" class="form-control form-control-lg input-check-password" required
+                            <input autocomplete="off" name="password_old" id="password_old" autocomplete="new-password" type="password" class="form-control form-control-lg input-check-password" required
                                 placeholder="Enter your old password">
                         </div>
                     </div>
@@ -202,7 +202,7 @@
                                 <em class="passcode-icon icon-show icon ni ni-eye"></em>
                                 <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
                             </a>
-                            <input name="password_new" id="password_new" autocomplete="new-password" type="password" class="form-control form-control-lg input-check-password" required
+                            <input autocomplete="off" name="password_new" id="password_new" autocomplete="new-password" type="password" class="form-control form-control-lg input-check-password" required
                                 placeholder="Enter your new password">
                         </div>
                     </div>

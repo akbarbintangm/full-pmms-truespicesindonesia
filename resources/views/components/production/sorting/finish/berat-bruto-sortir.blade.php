@@ -1,11 +1,17 @@
-@if ($berat_bruto_sorting == 0)
-    <div class="form-group">
-        <input data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="finish-berat-bruto-sorting-{{ $id }}" name="sortir[{{ $id }}][berat_bruto_sorting]" type="number"
-            class="berat-bruto-sorting input-control input-finish form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_sorting }}">
+<div class="form-group">
+    <div class="form-control-wrap">
+        <div class="input-group mb-3">
+            @if ($berat_bruto_sorting == 0)
+                <input autocomplete="off" data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="finish-berat-bruto-sorting-{{ $id }}" name="sortir[{{ $id }}][berat_bruto_sorting]"
+                    type="number" class="berat-bruto-sorting input-control input-finish form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_sorting }}">
+            @else
+                <input autocomplete="off" data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="finish-berat-bruto-sorting-{{ $id }}" name="sortir[{{ $id }}][berat_bruto_sorting]"
+                    type="number" class="berat-bruto-sorting input-control input-finish form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_sorting }}"
+                    readonly>
+            @endif
+            <div class="input-group-append">
+                <span class="input-group-text" id="basic-addon2">Kg</span>
+            </div>
+        </div>
     </div>
-@else
-    <div class="form-group">
-        <input data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="finish-berat-bruto-sorting-{{ $id }}" name="sortir[{{ $id }}][berat_bruto_sorting]" type="number"
-            class="berat-bruto-sorting input-control input-finish form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_sorting }}" readonly>
-    </div>
-@endif
+</div>

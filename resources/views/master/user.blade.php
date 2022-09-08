@@ -176,7 +176,7 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. User</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control last-id" required id="inPO" readonly>
+                                <input autocomplete="off" type="text" class="form-control last-id" required id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -193,20 +193,20 @@
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama User</label>
                         <div class="form-control-wrap ">
-                            <input name="name" id="name_user" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                            <input autocomplete="off" name="name" id="name_user" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
                     </div>
                     <div class="form-group row">
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Email</label>
                             <div class="form-control-wrap ">
-                                <input name="email" id="email_user" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com" style="text-transform: lowercase;">
+                                <input autocomplete="off" name="email" id="email_user" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com" style="text-transform: lowercase;">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Telpon</label>
                             <div class="form-control-wrap ">
-                                <input name="phone" id="phone_user" type="text" class="form-control" required placeholder="Cth: 08974879215">
+                                <input autocomplete="off" name="phone" id="phone_user" type="text" class="form-control" required placeholder="Cth: 08974879215">
                             </div>
                         </div>
                     </div>
@@ -236,7 +236,7 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. User</label>
                             <div class="form-control-wrap ">
-                                <input type="text" class="form-control" required id="id" readonly>
+                                <input autocomplete="off" type="text" class="form-control" required id="id" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -253,20 +253,20 @@
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama User</label>
                         <div class="form-control-wrap ">
-                            <input name="name" id="name_user_update" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                            <input autocomplete="off" name="name" id="name_user_update" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
                     </div>
                     <div class="form-group row">
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Email</label>
                             <div class="form-control-wrap ">
-                                <input name="email" id="email_user_update" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com" style="text-transform: lowercase;">
+                                <input autocomplete="off" name="email" id="email_user_update" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com" style="text-transform: lowercase;">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Telpon</label>
                             <div class="form-control-wrap ">
-                                <input name="phone" id="phone_user_update" type="text" class="form-control" required placeholder="Cth: 08974879215">
+                                <input autocomplete="off" name="phone" id="phone_user_update" type="text" class="form-control" required placeholder="Cth: 08974879215">
                             </div>
                         </div>
                     </div>
