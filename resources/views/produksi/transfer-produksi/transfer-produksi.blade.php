@@ -202,10 +202,8 @@
                     <div class="form-group mt-2">
                         <label class="form-label" for="email-address">Shift</label>
                         <div class="form-control-wrap">
-                            <select name="shift" id="shift" class="form-select form-control form-control-lg" data-search="on">
+                            <select name="shift" id="shift" class="shift-select form-control form-control-lg" data-search="on">
                                 <option value="default_option" disabled selected>- Pilih Shift -</option>
-                                <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
-                                <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
                             </select>
                         </div>
                     </div>
@@ -296,10 +294,8 @@
                             <div class="form-group mt-2">
                                 <label class="form-label" for="email-address">Shift</label>
                                 <div class="form-control-wrap">
-                                    <select id="shift_update" name="shift" class="form-select form-control" data-search="on">
+                                    <select id="shift_update" name="shift" class="shift-select form-control" data-search="on">
                                         <option value="default_option" disabled selected>- Pilih Shift -</option>
-                                        <option value="1">Shift 1 (08.00 - 16.00 WIB)</option>
-                                        <option value="2">Shift 2 (15.00 - 20.00 WIB)</option>
                                     </select>
                                 </div>
                             </div>
@@ -432,6 +428,25 @@
                 placeholder: 'Pilih Label',
                 ajax: {
                     url: '{{ route('label-transfer-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('.shift-select').select2({
+                placeholder: 'Pilih Shift',
+                ajax: {
+                    url: '{{ route('shift-transfer-produksi') }}',
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {

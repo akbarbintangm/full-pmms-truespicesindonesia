@@ -240,7 +240,7 @@
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Jam Kerja</label>
                         <div class="form-control-wrap">
-                            <ul class="custom-control-group">
+                            {{-- <ul class="custom-control-group">
                                 <li>
                                     <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts"
                                             id="shift-1" required="required" value="1"><label class="custom-control-label" for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00
@@ -252,7 +252,10 @@
                                             id="shift-2" required="required" value="2"><label class="custom-control-label" for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
                                             WIB)</label></div>
                                 </li>
-                            </ul>
+                            </ul> --}}
+                            <select name="shifts" id="shift" class="shift-select form-control form-control-lg" data-search="on">
+                                <option value="default_option" disabled selected>- Pilih Shift -</option>
+                            </select>
                         </div>
                     </div>
                     <div class="form-group">
@@ -379,7 +382,7 @@
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Jam Kerja</label>
                                 <div class="form-control-wrap">
-                                    <ul class="custom-control-group">
+                                    {{-- <ul class="custom-control-group">
                                         <li>
                                             <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift"
                                                     name="shifts_update" id="shift-1-update" required="required" value="1"><label class="custom-control-label" for="shift-1-update"><strong>Shift
@@ -396,7 +399,10 @@
                                                     20.00
                                                     WIB)</label></div>
                                         </li>
-                                    </ul>
+                                    </ul> --}}
+                                    <select name="shifts" id="shift_update" class="shift-select form-control form-control-lg" data-search="on">
+                                        <option value="default_option" disabled selected>- Pilih Shift -</option>
+                                    </select>
                                 </div>
                             </div>
                             <div class="form-group">
@@ -565,6 +571,25 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            $('.shift-select').select2({
+                placeholder: 'Pilih Shift',
+                ajax: {
+                    url: '{{ route('shift-share-line') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             $('.label-select').select2({
                 placeholder: 'Pilih Label',
                 ajax: {

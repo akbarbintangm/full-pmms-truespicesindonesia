@@ -149,6 +149,33 @@ class ShareLineController extends Controller
         }
     }
 
+    public function get_shift_share_line(Request $request) {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('shifts')->select('shifts.*')->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('shifts')->select('shifts.*')
+                ->where('shifts.shift', 'LIKE', "%$term%")
+                ->orWhere('shifts.id', 'LIKE', "%$term%")
+                ->orWhere('shifts.work_hour_first', 'LIKE', "%$term%")
+                ->orWhere('shifts.work_hour_last', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift.' ('.$tag->work_hour_first.' - '.$tag->work_hour_last.' WIB)'];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_lines_update_share_line(Request $request) {
         if ($request->ajax()) {
             $dataLines = DB::table('lines')

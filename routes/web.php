@@ -226,6 +226,7 @@ Route::middleware(['auth'])->group(function () {
         /* Transfer */
         Route::get('/transfer-produksi', 'index')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
+        Route::get('/transfer-produksi/shift', 'get_shift')->name('shift-transfer-produksi');
         Route::get('/transfer-produksi/count', 'get_count_trf_production')->name('count-transfer-produksi');
         Route::get('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
         Route::get('/transfer-produksi/label/view', 'get_label')->name('label-transfer-produksi');
@@ -282,6 +283,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(ShareLineController::class)->group(function () {
         Route::get('/share-line', 'index')->name('share-line');
         Route::get('/share-line/all', 'get_share_line')->name('all-share-line');
+        Route::get('/share-line/shift', 'get_shift_share_line')->name('shift-share-line');
         Route::get('/share-line/lines', 'get_lines_share_line')->name('lines-share-line');
         Route::get('/share-line/lines-update', 'get_lines_update_share_line')->name('lines-update-share-line');
         Route::get('/share-line/count', 'get_count_share_line')->name('count-share-line');
