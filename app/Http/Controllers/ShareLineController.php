@@ -113,6 +113,78 @@ class ShareLineController extends Controller
         }
     }
 
+    public function get_lines_share_line(Request $request) {
+        if ($request->ajax()) {
+            $dataLines = DB::table('lines')
+                ->select('lines.line','lines.id')
+                ->where('lines.status',1)
+                ->get()
+                ->sortBy('lines.line');
+            if($dataLines) {
+                $BladeElement = '';
+                foreach($dataLines as $key=>$dataLine) {
+                    $idLoop = $dataLine->id;
+                    $lowerLine = $dataLine->line;
+                    $upperLine = $dataLine->line;
+                    $BladeElement .= '
+                        <li>
+                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-'.$lowerLine.'"
+                                    required="required" value="'.$dataLine->line.'"><label class="custom-control-label" for="line-'.$lowerLine.'"><strong>'.$dataLine->line.'</strong></label>
+                            </div>
+                        </li>
+                    ';
+                }
+                $blade[] = [
+                    'id' => $idLoop,
+                    'lines_lower' => $lowerLine,
+                    'lines_upper' => $upperLine,
+                    'elements' => $BladeElement
+                ];
+                return json_encode(['code' => 1, 'message' => 'Data View Line Berhasil', 'elements' => $blade]);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Belum Mengisi Daftar Line', 'elements' => 'Line Kosong.']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_lines_update_share_line(Request $request) {
+        if ($request->ajax()) {
+            $dataLines = DB::table('lines')
+                ->select('lines.line','lines.id')
+                ->where('lines.status',1)
+                ->get()
+                ->sortBy('lines.line');
+            if($dataLines) {
+                $BladeElement = '';
+                foreach($dataLines as $key=>$dataLine) {
+                    $idLoop = $dataLine->id;
+                    $lowerLine = $dataLine->line;
+                    $upperLine = $dataLine->line;
+                    $BladeElement .= '
+                        <li>
+                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update" id="line-'.$lowerLine.'-update"
+                                    required="required" value="'.$dataLine->line.'"><label class="custom-control-label" for="line-'.$lowerLine.'-update"><strong>'.$dataLine->line.'</strong></label>
+                            </div>
+                        </li>
+                    ';
+                }
+                $blade[] = [
+                    'id' => $idLoop,
+                    'lines_lower' => $lowerLine,
+                    'lines_upper' => $upperLine,
+                    'elements' => $BladeElement
+                ];
+                return json_encode(['code' => 1, 'message' => 'Data View Line Berhasil', 'elements' => $blade]);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Belum Mengisi Daftar Line', 'elements' => 'Line Kosong.']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_count_share_line(Request $request)
     {
         if ($request->ajax()) {

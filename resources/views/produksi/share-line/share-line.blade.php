@@ -70,7 +70,7 @@
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="add-form btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
@@ -210,37 +210,8 @@
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Line</label>
                         <div class="form-control-wrap">
-                            <ul class="custom-control-group">
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-a"
-                                            required="required" value="A"><label class="custom-control-label" for="line-a"><strong>A</strong></label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-b"
-                                            required="required" value="B"><label class="custom-control-label" for="line-b"><strong>B</strong> </label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-c"
-                                            required="required" value="C"><label class="custom-control-label" for="line-c"><strong>C</strong> </label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-d"
-                                            required="required" value="D"><label class="custom-control-label" for="line-d"><strong>D</strong> </label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-e"
-                                            required="required" value="E"><label class="custom-control-label" for="line-e"><strong>E</strong> </label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines" id="line-f"
-                                            required="required" value="F"><label class="custom-control-label" for="line-f"><strong>F</strong> </label>
-                                    </div>
-                                </li>
+                            <ul class="custom-control-group line-select">
+                                <li>Line Kosong</li>
                             </ul>
                         </div>
                     </div>
@@ -271,13 +242,14 @@
                         <div class="form-control-wrap">
                             <ul class="custom-control-group">
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts" id="shift-1"
-                                            required="required" value="1"><label class="custom-control-label" for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00 WIB)</label>
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts"
+                                            id="shift-1" required="required" value="1"><label class="custom-control-label" for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00
+                                            WIB)</label>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts" id="shift-2"
-                                            required="required" value="2"><label class="custom-control-label" for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
+                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts"
+                                            id="shift-2" required="required" value="2"><label class="custom-control-label" for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
                                             WIB)</label></div>
                                 </li>
                             </ul>
@@ -377,37 +349,8 @@
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Line</label>
                                 <div class="form-control-wrap">
-                                    <ul class="custom-control-group">
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
-                                                    id="line-a-update" required="required" value="A"><label class="custom-control-label" for="line-a-update"><strong>A</strong></label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
-                                                    id="line-b-update" required="required" value="B"><label class="custom-control-label" for="line-b-update"><strong>B</strong> </label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
-                                                    id="line-c-update" required="required" value="C"><label class="custom-control-label" for="line-c-update"><strong>C</strong> </label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
-                                                    id="line-d-update" required="required" value="D"><label class="custom-control-label" for="line-d-update"><strong>D</strong> </label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
-                                                    id="line-e-update" required="required" value="E"><label class="custom-control-label" for="line-e-update"><strong>E</strong> </label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input" name="lines_update"
-                                                    id="line-f-update" required="required" value="F"><label class="custom-control-label" for="line-f-update"><strong>F</strong> </label>
-                                            </div>
-                                        </li>
+                                    <ul class="custom-control-group line-select-update">
+                                        <li>Line Kosong</li>
                                     </ul>
                                 </div>
                             </div>
@@ -438,15 +381,17 @@
                                 <div class="form-control-wrap">
                                     <ul class="custom-control-group">
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts_update"
-                                                    id="shift-1-update" required="required" value="1"><label class="custom-control-label" for="shift-1-update"><strong>Shift 1 </strong> &nbsp;
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift"
+                                                    name="shifts_update" id="shift-1-update" required="required" value="1"><label class="custom-control-label" for="shift-1-update"><strong>Shift
+                                                        1 </strong> &nbsp;
                                                     (08.00 -
                                                     16.00 WIB)</label>
                                             </div>
                                         </li>
                                         <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts_update"
-                                                    id="shift-2-update" required="required" value="2"><label class="custom-control-label" for="shift-2-update"><strong>Shift 2 </strong> &nbsp;
+                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift"
+                                                    name="shifts_update" id="shift-2-update" required="required" value="2"><label class="custom-control-label" for="shift-2-update"><strong>Shift
+                                                        2 </strong> &nbsp;
                                                     (15.00 -
                                                     20.00
                                                     WIB)</label></div>
@@ -489,6 +434,68 @@
             $('input:radio[name=shifts]').val('');
             $('input:radio[name=lines_update]').val('');
             $('input:radio[name=shifts_update]').val(''); */
+        }
+
+        function reloadLines(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('lines-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.line-select').html('Loading Data Line...');
+                },
+                success: function(data) {
+                    $.each(data.elements, function(index, value) {
+                        $('.line-select').html(value.elements);
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadLinesUpdate(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('lines-update-share-line') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.line-select-update').html('Loading Data Line...');
+                },
+                success: function(data) {
+                    $.each(data.elements, function(index, value) {
+                        $('.line-select-update').html(value.elements);
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
         }
 
         function reloadCountShareLine(data) {
@@ -692,6 +699,9 @@
                     }
                 ]
             });
+            $(document).on('click', '.add-form', function(e) {
+                reloadLines();
+            });
             $('.label-select').on('change', function() {
                 //getNetGross();
             });
@@ -759,6 +769,7 @@
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();
                 resetInputForm();
+                reloadLinesUpdate();
                 var id = $(this).data('id');
                 var id_label = $(this).data('label');
                 var line = $(this).data('line');
