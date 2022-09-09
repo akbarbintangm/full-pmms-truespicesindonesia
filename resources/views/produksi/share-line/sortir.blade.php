@@ -587,7 +587,7 @@
             });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
-            productSelect('default');
+            productSelect('finish');
             var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,

@@ -63,17 +63,13 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -84,36 +80,31 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -123,8 +114,7 @@
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataReprocess->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -133,8 +123,7 @@
                                                                 <h5 class="card-title">{{ $dataReprocess->kode_bahan_baku }}
                                                                     -
                                                                     {{ $dataReprocess->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->kode_supplier }}
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->kode_supplier }}
                                                                     - {{ $dataReprocess->nama_supplier }}
                                                                 </p>
                                                             </div>
@@ -154,8 +143,7 @@
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-sm-12">
-                                                                    <div
-                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">
                                                                                 @if (empty($sumTotalFinishReprocess))
@@ -167,14 +155,11 @@
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em
-                                                                                class="icon ni ni-archive text-success"></em>
+                                                                            <em class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Netto
                                                                         </div>
                                                                     </div>
                                                                 </div>
-
-
                                                             </div>
                                                         </div>
                                                     </div>
@@ -185,8 +170,7 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->created_by }}<br><em
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataReprocess->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataReprocess->created_at)) }}
                                                                     WIB
                                                                 </p>
@@ -204,17 +188,14 @@
                                                     <div class="col-lg-7"></div>
                                                     <div class="col-lg-5 mt-3 mb-3">
                                                         <div class="row">
-                                                            <div class="col-lg-8 text-left">
-                                                                <button type="button" data-target="#modal-add-karung"
-                                                                    data-toggle="modal"
-                                                                    class="btn px-2 btn-primary mb-4 btn-block">
+                                                            <div class="col-lg-7 text-left">
+                                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="btn px-2 btn-primary mb-4 btn-block">
                                                                     <em class="icon ni ni-search"></em>
                                                                     <span>Cari By Product</span>
                                                                 </button>
                                                             </div>
-                                                            <div class="col-lg-4 text-right">
-                                                                <button type="button"
-                                                                    class="save-all-row btn btn-secondary btn-block mb-4">
+                                                            <div class="col-lg-5 text-right">
+                                                                <button type="button" class="save-all-row btn btn-secondary btn-block mb-4">
                                                                     <em class="icon ni ni-light-fill"></em>
                                                                     <span>Next UV</span>
                                                                 </button>
@@ -222,82 +203,68 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
-                                                        <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-finish text-center">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th>No.</th>
-                                                                        <th>Label</th>
-                                                                        <th>By Product</th>
-                                                                        <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat (Setelah Cracking)</th>
-                                                                        <th>Berat Kg (Keranjang)</th>
-                                                                        <th>Berat Netto (Re-Proses)</th>
-                                                                        <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody class="table-body text-center">
-                                                                    <tr>
-                                                                        <td>1</td>
-                                                                        <td>X.CL.KDK.1/A</td>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                disabled value="24.19">
-                                                                        </td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                 value="24.19">
-                                                                        </td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                 value="24.19">
-                                                                        </td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                disabled value="24.19">
-                                                                        </td>
-                                                                        <td><span
-                                                                                class="badge badge-success">Re-Proses</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
-                                                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
-                                                                    </tr>
-                                                                    <tr>
-                                                                        <td>2</td>
-                                                                        <td>X.CL.KDK.1/2</td>
-                                                                        <td>Pala Utuh</td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                disabled value="24.19">
-                                                                        </td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                 value="24.19">
-                                                                        </td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                 value="24.19">
-                                                                        </td>
-                                                                        <td>
-                                                                            <input autocomplete="off" type="number" class="form-control"
-                                                                                disabled value="24.19">
-                                                                        </td>
-                                                                        <td><span
-                                                                                class="badge badge-success">Re-Proses</span>
-                                                                        </td>
-                                                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
-                                                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
-                                                                    </tr>
-
-
-                                                                </tbody>
-                                                            </table>
-                                                        </div>
-
+                                                <div class="table-responsive-xl">
+                                                    <table class="display table w-100 table-finish text-center">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>No.</th>
+                                                                <th>Label</th>
+                                                                <th>By Product</th>
+                                                                <th>Berat Netto (Sortir)</th>
+                                                                <th>Berat (Setelah Cracking)</th>
+                                                                <th>Berat Kg (Keranjang)</th>
+                                                                <th>Berat Netto (Re-Proses)</th>
+                                                                <th>Status</th>
+                                                                <th>Simpan</th>
+                                                                <th>Aksi</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="table-body text-center">
+                                                            <tr>
+                                                                <td>1</td>
+                                                                <td>X.CL.KDK.1/A</td>
+                                                                <td>Pala Utuh</td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
+                                                                </td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
+                                                                </td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
+                                                                </td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
+                                                                </td>
+                                                                <td><span class="badge badge-success">Re-Proses</span>
+                                                                </td>
+                                                                <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
+                                                                <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>2</td>
+                                                                <td>X.CL.KDK.1/2</td>
+                                                                <td>Pala Utuh</td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
+                                                                </td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
+                                                                </td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
+                                                                </td>
+                                                                <td>
+                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
+                                                                </td>
+                                                                <td><span class="badge badge-success">Re-Proses</span>
+                                                                </td>
+                                                                <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
+                                                                <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -327,8 +294,7 @@
                                 <div class="col-lg">
                                     <ul class="nav nav-tabs">
                                         <li class="nav-item">
-                                            <a class="nav-link tab-reject-sorting-toggler" data-toggle="tab"
-                                                href="#tab-reject-sorting">Reject (Sortir)</a>
+                                            <a class="nav-link tab-reject-sorting-toggler" data-toggle="tab" href="#tab-reject-sorting">Reject (Sortir)</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -341,11 +307,8 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input autocomplete="off" type="checkbox"
-                                                                class="custom-control-input reject-sorting-check-all form-control"
-                                                                id="reject-sorting-check-all">
-                                                            <label class="custom-control-label"
-                                                                for="reject-sorting-check-all"></label>
+                                                            <input autocomplete="off" type="checkbox" class="custom-control-input reject-sorting-check-all form-control" id="reject-sorting-check-all">
+                                                            <label class="custom-control-label" for="reject-sorting-check-all"></label>
                                                         </div>
                                                     </th>
                                                     <th>No.</th>
@@ -359,11 +322,8 @@
                                                 <tr>
                                                     <td>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input autocomplete="off" type="checkbox"
-                                                                class="custom-control-input reject-sorting-check-all form-control"
-                                                                id="reject-sorting-check-all">
-                                                            <label class="custom-control-label"
-                                                                for="reject-sorting-check-all"></label>
+                                                            <input autocomplete="off" type="checkbox" class="custom-control-input reject-sorting-check-all form-control" id="reject-sorting-check-all">
+                                                            <label class="custom-control-label" for="reject-sorting-check-all"></label>
                                                         </div>
                                                     </td>
                                                     <td>1</td>
@@ -376,10 +336,8 @@
                                         </table>
                                     </div>
                                     <div class="form-group text-right mt-3">
-                                        <button type="button" data-dismiss="modal" data-toggle="modal"
-                                            class="btn btn-lg btn-outline-light button-reject-sorting-reset">Batal</button>
-                                        <button type="submit"
-                                            class="button-reject-sorting-save btn btn-lg btn-primary">Simpan</button>
+                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-reject-sorting-reset">Batal</button>
+                                        <button type="submit" class="button-reject-sorting-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
 
@@ -394,8 +352,6 @@
             </div>
         </div>
     </div>
-
-
 @endsection
 
 @section('script')

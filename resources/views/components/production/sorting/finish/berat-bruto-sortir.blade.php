@@ -9,9 +9,9 @@
                     type="number" class="berat-bruto-sorting input-control input-finish form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_sorting }}"
                     readonly>
             @endif
-            <div class="input-group-append">
+            {{-- <div class="input-group-append">
                 <span class="input-group-text" id="basic-addon2">Kg</span>
-            </div>
+            </div> --}}
         </div>
     </div>
 </div>

@@ -183,20 +183,22 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="kode_bahan_baku" id="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
+                                <input autocomplete="off" name="kode_bahan_baku" id="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required
+                                    placeholder="Cth: CL">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Bahan Baku</label>
                         <div class="form-control-wrap ">
-                            <input autocomplete="off" name="nama_bahan_baku" id="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            <input autocomplete="off" name="nama_bahan_baku" id="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required
+                                placeholder="Cth: Cloves">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="default-06" class="form-label">By Product</label>
-                        <input autocomplete="off" id="produk_bahan_baku" name="produk_bahan_baku" style="text-transform: capitalize" data-role="tagsinput" type="text" class="form-control form-tags" required
-                            placeholder="Cth: Produk Cloves 1, dst">
+                        <input autocomplete="off" id="produk_bahan_baku" name="produk_bahan_baku" style="text-transform: capitalize" data-role="tagsinput" type="text"
+                            class="form-control form-tags" required placeholder="Cth: Produk Cloves 1, dst">
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
@@ -231,20 +233,27 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Bahan Baku</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" id="kode_bahan_baku_update" name="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: CL">
+                                <input autocomplete="off" id="kode_bahan_baku_update" name="kode_bahan_baku" style="text-transform: uppercase" type="text" class="form-control" required
+                                    placeholder="Cth: CL">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Bahan Baku</label>
                         <div class="form-control-wrap ">
-                            <input autocomplete="off" id="nama_bahan_baku_update" name="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required placeholder="Cth: Cloves">
+                            <input autocomplete="off" id="nama_bahan_baku_update" name="nama_bahan_baku" style="text-transform: capitalize" type="text" class="form-control" required
+                                placeholder="Cth: Cloves">
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="default-06" class="form-label">By Product</label>
-                        <input autocomplete="off" id="produk_bahan_baku_update" name="produk_bahan_baku" style="text-transform: capitalize" data-role="tagsinput" type="text" class="form-control form-tags" required
-                            placeholder="Cth: Produk Cloves 1, dst">
+                        <label for="default-06" class="form-label">By Product (Data Lama)</label>
+                        <input autocomplete="off" id="old_produk_bahan_baku_update" style="text-transform: capitalize" {{-- data-role="tagsinput" --}} type="text" class="form-control {{-- form-tags --}}"
+                            placeholder="Cth: Produk Cloves 1, dst" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="default-06" class="form-label">By Product (Data Baru)</label>
+                        <input autocomplete="off" id="produk_bahan_baku_update" name="produk_bahan_baku" style="text-transform: capitalize" data-role="tagsinput" type="text"
+                            class="form-control form-tags" required placeholder="Cth: Produk Cloves 1, dst">
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
@@ -391,10 +400,10 @@
                 $('#no_bahan_baku_update').val(no_bahan_baku);
                 $('#nama_bahan_baku_update').val(nama_bahan_baku);
                 $('#kode_bahan_baku_update').val(kode_bahan_baku);
-                $('#produk_bahan_baku_update').val(produk_bahan_baku);
+                $('#old_produk_bahan_baku_update').val(produk_bahan_baku);
                 $('.form-tags').tagsinput('refresh');
                 $('.form-tags').tagsinput('removeAll');
-                $('.form-tags').tagsinput('add', produk_bahan_baku);
+                //$('.form-tags').tagsinput('add', produk_bahan_baku);
                 $('#id').val(id);
             });
             $(document).on('click', '.button-update-raw-material', function(e) {
