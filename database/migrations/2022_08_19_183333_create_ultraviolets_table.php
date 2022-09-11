@@ -30,6 +30,7 @@ return new class extends Migration
             $table->float('ketentuan_karung', 10, 2)->nullable();
             $table->float('hasil_bagi_karung', 10, 2)->nullable();
             $table->float('sisa_hasil_berat', 10, 2)->nullable();
+            $table->integer('status_ultraviolet');
             $table->string('label_ultraviolet')->nullable();
             $table->string('label_ultraviolet_barcode')->nullable();
             $table->integer('status');

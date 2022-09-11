@@ -995,7 +995,7 @@ class CuttingController extends Controller
                 ->where('no_bagian', $sid)
                 ->get();
             if (!$cutting_data) {
-                return json_encode(['code' => 0, 'message' => 'Tambah data Sorting gagal']);
+                return json_encode(['code' => 0, 'message' => 'Tambah data Cutting gagal']);
             } else {
                 $cutting_update = DB::table('cuttings')
                     ->where('id', $zid)

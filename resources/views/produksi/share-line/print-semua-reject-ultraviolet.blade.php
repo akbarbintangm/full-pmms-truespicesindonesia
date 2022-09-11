@@ -26,7 +26,7 @@
         @else
             @foreach ($printAllRejectLabel as $printAllRejectLabel)
                 <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
-                    <h4 class="text-center pt-2">{{ $printAllRejectLabel->nama_bahan_baku }}</h4>
+                    <h4 class="text-center pt-2">{{ $printAllRejectLabel->produk_bahan_baku }}</h4>
                     <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
                     <p class="h6"><b>Lot Number :</b> {{ $printAllRejectLabel->label_ultraviolet }}</p>
                     <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printAllRejectLabel->label_ultraviolet_barcode, 'C128', 1.5, 70) !!}</div>

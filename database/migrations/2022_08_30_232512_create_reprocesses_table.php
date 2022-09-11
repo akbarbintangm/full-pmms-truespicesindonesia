@@ -26,8 +26,8 @@ return new class extends Migration
             $table->float('susut_reproses', 10, 2)->nullable();
             $table->integer('total_reproses')->nullable();
             $table->integer('status_sorting');
-            $table->string('label_reproses')->nullable();
-            $table->string('label_reproses_barcode')->nullable();
+            /* $table->string('label_reproses')->nullable();
+            $table->string('label_reproses_barcode')->nullable(); */
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

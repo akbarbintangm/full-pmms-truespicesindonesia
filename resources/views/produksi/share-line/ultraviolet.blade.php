@@ -365,7 +365,8 @@
                                                                     <tr>
                                                                         <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
+                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
+                                                                                    id="reject-check-all">
                                                                                 <label class="custom-control-label" for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
@@ -1170,7 +1171,7 @@
                     }
                 });
             });
-            $(document).on('click', '.print-all-finish', function(e) {
+            /* $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
                 $('.checker:checked').each(function(e) {
@@ -1195,31 +1196,85 @@
                     timer: 3000,
                     toast: true
                 });
-            });
+            }); */
             $(document).on('click', '.print-all-reject', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
+                var total_weights = [];
+                var products = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
+                    total_weights.push($(this).data('total-weight'));
+                    products.push($(this).data('products'));
                 });
-                var url_print_all = "";
+                var url_print_all_reject =
+                    "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all =
+                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data', ':total_weight', ':product']) }}";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
-                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
-                reloadTableFinish();
-                reloadTableReject();
-                reloadCountUltraviolet();
-                reloadSumFinishUltraviolet();
-                reloadSumRejectUltraviolet();
-                reloadDotsNotifications();
-                Swal.fire({
-                    position: 'top-end',
-                    icon: 'success',
-                    title: 'Berhasil Print Reject Beberapa Label',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    toast: true
+                var new_total_weights = total_weights.join(separator);
+                url_print_all = url_print_all.replace(':total_weight', new_total_weights);
+                var new_products = products.join(separator);
+                url_print_all = url_print_all.replace(':product', new_products);
+                $.ajax({
+                    url: url_print_all_reject,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        data_reject: checksackdata,
+                        total_weights: total_weights,
+                        products: products
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
                 });
             });
             $(document).on('input', '.input-control', function() {

@@ -25,6 +25,8 @@ return new class extends Migration
             $table->float('berat_netto_sorting', 10, 2);
             $table->float('susut_sorting', 10, 2)->nullable();
             $table->integer('status_sorting');
+            /* $table->string('label_sorting')->nullable();
+            $table->string('label_sorting_barcode')->nullable(); */
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

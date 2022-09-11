@@ -26,7 +26,7 @@ use App\Http\Controllers\CrackingController;
 use App\Http\Controllers\ShareLineController;
 use App\Http\Controllers\SortingController;
 use App\Http\Controllers\CuttingController;
-use App\Http\Controllers\ReprocessController; /* Unused, Backlog */
+use App\Http\Controllers\ReprocessController;
 use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\WorkInProgressController;
 use App\Http\Controllers\RapidTestController; /* Coming Soon */
@@ -329,20 +329,20 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
     });
-    /* Reprocess */ /* Unused for several */
+    /* Reprocess */
     Route::controller(ReprocessController::class)->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses', 'index')->name('reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-finish', 'get_all_finish_reprocess')->name('all-finish-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-finish', 'get_all_finish_reprocess')->name('all-finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-reject', 'get_all_reject_reprocess')->name('all-reject-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-shrink', 'get_all_shrink_reprocess')->name('all-shrink-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish', 'get_all_finish_cutting')->name('cutting-finish-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject', 'get_all_reject_cutting')->name('cutting-reject-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish/add', 'add_finish_cutting')->name('add-cutting-finish-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject/add', 'add_reject_cutting')->name('add-cutting-reject-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish', 'get_all_finish_cutting')->name('cutting-finish-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject', 'get_all_reject_cutting')->name('cutting-reject-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish/add', 'add_finish_cutting')->name('add-cutting-finish-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject/add', 'add_reject_cutting')->name('add-cutting-reject-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_reprocess')->name('count-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/finish', 'get_finish_reprocess')->name('finish-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/reject', 'get_reject_reprocess')->name('reject-reproses');
@@ -352,12 +352,6 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Ultraviolet */
     Route::controller(UltravioletController::class)->group(function () {
-        //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
-
-        // By Product
-        Route::get('/by-product', 'by_product')->name('by-product');
-
-
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
@@ -371,9 +365,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/{data}/{total_weight}/{product}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/add', 'store')->name('tambah-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy', 'destroy')->name('hapus-ultraviolet');
+
+        // By Product
+        Route::get('/by-product', 'by_product')->name('by-product');
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {
