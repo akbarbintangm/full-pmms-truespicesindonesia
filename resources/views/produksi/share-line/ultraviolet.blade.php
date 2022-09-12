@@ -1456,8 +1456,8 @@
             });
             $(document).on('click', '.reset-selected-row', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('tr').find('#loop-delete').val();
-                var zid = $(this).closest('tr').find('#zid').val();
+                var sid = $(this).closest('tr').find('#loop-delete').data('product');
+                var zid = $(this).closest('tr').find('#loop-delete').data('id');
                 var url_delete =
                     '{{ route('hapus-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid', ':zid']) }}';
                 url_delete = url_delete.replace(':sid', sid);
@@ -1468,7 +1468,7 @@
                     _token: token,
                     enctype: 'multipart/form-data',
                     data: {
-                        no_bagian: sid,
+                        product: sid,
                         id: zid
                     },
                     dataType: 'json',

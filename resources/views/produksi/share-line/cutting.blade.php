@@ -316,7 +316,6 @@
                                                 </div>
                                                 <div class="tab-content mt-2">
                                                     <div class="tab-pane active" id="tab-finish">
-
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
@@ -338,7 +337,6 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-reject">
                                                                 <thead>

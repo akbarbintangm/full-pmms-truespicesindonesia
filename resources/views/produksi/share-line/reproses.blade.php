@@ -55,7 +55,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a onclick="history.back()">
+                                            <a href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}" style="cursor: pointer;">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Cracking Ulang
@@ -777,7 +777,7 @@
                         searchable: false
                     }
                 ],
-                //rowsGroup: [0, 1]
+                rowsGroup: [0, 1]
             });
             /* var table_finish_sorting = $('.table-finish-sorting').DataTable({
                 autoWidth: true,

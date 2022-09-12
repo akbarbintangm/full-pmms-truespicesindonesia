@@ -24,6 +24,7 @@ return new class extends Migration
             $table->float('berat_keranjang_sorting', 10, 2);
             $table->float('berat_netto_sorting', 10, 2);
             $table->float('susut_sorting', 10, 2)->nullable();
+            $table->integer('total_reproses')->nullable();
             $table->integer('status_sorting');
             /* $table->string('label_sorting')->nullable();
             $table->string('label_sorting_barcode')->nullable(); */

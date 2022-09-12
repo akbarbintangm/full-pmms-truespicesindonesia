@@ -179,6 +179,7 @@ class ReprocessController extends Controller
         }
     }
 
+    /* Unused */
     public function get_all_finish_reprocess(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -338,6 +339,9 @@ class ReprocessController extends Controller
                     'reprocesses.berat_keranjang_reproses',
                     'reprocesses.berat_netto_reproses',
                     'reprocesses.susut_reproses',
+                    'reprocesses.total_reproses',
+                    'reprocesses.transfer_finish_sorting',
+                    'reprocesses.transfer_reject_sorting',
                     'reprocesses.status_sorting',
                     'reprocesses.status',
                     'reprocesses.created_at',
@@ -364,8 +368,13 @@ class ReprocessController extends Controller
                 })
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
-                    $data .= $row->produk_bahan_baku;
-                    return $data;
+                    if($row->total_reproses == 0 || $row->total_reproses == null) {
+                        $data .= $row->produk_bahan_baku;
+                        return $data;
+                    } else {
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        return $data;
+                    }
                 })
                 ->addColumn('sorting_netto', function ($row) {
                     $sortingNetto = DB::table('sortings')
@@ -418,12 +427,18 @@ class ReprocessController extends Controller
                     $dataRejectReprocess['id'] = $row->id;
                     $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                     $dataRejectReprocess['status'] = $row->status;
+                    $dataRejectReprocess['total_reproses'] = $row->total_reproses;
+                    $dataRejectReprocess['transfer_finish_sorting'] = $row->transfer_finish_sorting;
+                    $dataRejectReprocess['transfer_reject_sorting'] = $row->transfer_reject_sorting;
                     return view('components.production.reprocess.reject.status', $dataRejectReprocess);
                 })
                 ->addColumn('save', function ($row) {
                     $dataRejectReprocess['id'] = $row->id;
                     $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                     $dataRejectReprocess['status'] = $row->status;
+                    $dataRejectReprocess['total_reproses'] = $row->total_reproses;
+                    $dataRejectReprocess['transfer_finish_sorting'] = $row->transfer_finish_sorting;
+                    $dataRejectReprocess['transfer_reject_sorting'] = $row->transfer_reject_sorting;
                     $dataRejectReprocess['berat_bruto_reproses'] = $row->berat_bruto_reproses;
                     return view('components.production.reprocess.reject.button-save', $dataRejectReprocess);
                 })
@@ -431,6 +446,9 @@ class ReprocessController extends Controller
                     $dataRejectReprocess['id'] = $row->id;
                     $dataRejectReprocess['no_bagian'] = $row->no_bagian;
                     $dataRejectReprocess['status'] = $row->status;
+                    $dataRejectReprocess['total_reproses'] = $row->total_reproses;
+                    $dataRejectReprocess['transfer_finish_sorting'] = $row->transfer_finish_sorting;
+                    $dataRejectReprocess['transfer_reject_sorting'] = $row->transfer_reject_sorting;
                     return view('components.production.reprocess.reject.button-reset', $dataRejectReprocess);
                 })
                 /* ->addColumn('reprocess', function ($row) {
@@ -460,7 +478,7 @@ class ReprocessController extends Controller
         }
     }
 
-    /* Unuseds */
+    /* Unused */
     public function get_all_finish_sorting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -580,6 +598,7 @@ class ReprocessController extends Controller
                     'sortings.berat_keranjang_sorting',
                     'sortings.berat_netto_sorting',
                     'sortings.susut_sorting',
+                    'sortings.total_reproses',
                     'sortings.status_sorting',
                     'sortings.status',
                     'sortings.created_at',
@@ -614,9 +633,14 @@ class ReprocessController extends Controller
                     return $data;
                 })
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $data = null;
-                    $data .= $row->produk_bahan_baku;
-                    return $data;
+                    $data = '';
+                    if($row->total_reproses == 0 || $row->total_reproses == null) {
+                        $data .= $row->produk_bahan_baku;
+                        return $data;
+                    } else {
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        return $data;
+                    }
                 })
                 ->addColumn('berat_bruto_sorting', function ($row) {
                     /* $dataRejectSorting['id'] = $row->id;
@@ -870,7 +894,7 @@ class ReprocessController extends Controller
 
     public function add_reject_sorting(Request $request, $id, $idp, $idl)
     {
-        if ($request->ajax()) {
+        //if ($request->ajax()) {
             $products = $request['reject_product_sorting_lists'];
             $productLists = implode(',',$products);
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
@@ -896,22 +920,13 @@ class ReprocessController extends Controller
                     ->where('id_label', $idl)
                     ->pluck('status_sorting')
                     ->first();
-                /* $pluck_label[] = DB::table('sortings')
-                    ->where('id', $product)
+                $get_latest_reprocess[] = DB::table('sortings')
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
-                    ->pluck('produk_bahan_baku')
-                    ->first(); */
-                /* $pluckLabel = DB::table('labels')
-                        ->where('labels.id', $idl)
-                        ->pluck('labels.label')
-                        ->first(); */
-                /* $setCodeReprocess = 'R';
-                $replaceLabel = str_replace(['/'], '.', $pluckLabel);
-                $explodedLabel = explode('.', $replaceLabel);
-                $newLabelUltraviolet = $setCodeReprocess.'.'.$explodedLabel[1].'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine.$setCodeIO.'.'.$pluckShift;
-                $newLabelBarcodeUltraviolet = $setCodeReprocess.$explodedLabel[1].$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine.$setCodeIO.$pluckShift; */
+                    ->where('id', $product)
+                    ->pluck('total_reproses')
+                    ->first();
                 $dataReprocess[] = [
                     'id_share_line' => $id,
                     'id_production' => $idp,
@@ -922,6 +937,7 @@ class ReprocessController extends Controller
                     'berat_keranjang_reproses' => 0,
                     'berat_netto_reproses' => 0,
                     'susut_reproses' => 0,
+                    'total_reproses' => $get_latest_reprocess[$key]+1,
                     'status_sorting' => $pluck_status_sorting[$key],
                     'status' => 2,
                     'created_by' => Auth::user()->id,
@@ -976,9 +992,9 @@ class ReprocessController extends Controller
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data Gagal Masuk']);
             }
-        } else {
+        /* } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        }
+        } */
     }
 
     public function store(Request $request, $id, $idp, $idl, $sid, $zid)
@@ -1013,6 +1029,8 @@ class ReprocessController extends Controller
                         'berat_bruto_reproses' => $request['berat_bruto_reproses'],
                         'berat_keranjang_reproses' => $request['berat_keranjang_reproses'],
                         'berat_netto_reproses' => $request['berat_netto_reproses'],
+                        'transfer_finish_sorting' => 0,
+                        'transfer_reject_sorting' => 0,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -1022,7 +1040,7 @@ class ReprocessController extends Controller
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian', $sid)
-                        ->where('sortings.id',$zid)
+                        ->where('sortings.produk_bahan_baku',$pluck_product)
                         ->pluck('sortings.berat_netto_sorting')
                         ->first();
                     $shrinkReprocess = ($get_netto_sorting - $request['berat_netto_reproses']);

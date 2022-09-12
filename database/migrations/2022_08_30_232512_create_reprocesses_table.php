@@ -25,6 +25,8 @@ return new class extends Migration
             $table->float('berat_netto_reproses', 10, 2);
             $table->float('susut_reproses', 10, 2)->nullable();
             $table->integer('total_reproses')->nullable();
+            $table->integer('transfer_finish_sorting')->nullable();
+            $table->integer('transfer_reject_sorting')->nullable();
             $table->integer('status_sorting');
             /* $table->string('label_reproses')->nullable();
             $table->string('label_reproses_barcode')->nullable(); */

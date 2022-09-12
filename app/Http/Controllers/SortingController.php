@@ -319,6 +319,7 @@ class SortingController extends Controller
                     'sortings.berat_netto_sorting',
                     'sortings.susut_sorting',
                     'sortings.status_sorting',
+                    'sortings.total_reproses',
                     'sortings.status',
                     'sortings.created_at',
                     'users1.name as created_by'
@@ -344,8 +345,13 @@ class SortingController extends Controller
                 })
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
-                    $data .= $row->produk_bahan_baku;
-                    return $data;
+                    if($row->total_reproses == 0 || $row->total_reproses == null) {
+                        $data .= $row->produk_bahan_baku;
+                        return $data;
+                    } else {
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        return $data;
+                    }
                 })
                 /* ->addColumn('no_bagian', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
@@ -437,6 +443,7 @@ class SortingController extends Controller
                     'sortings.berat_keranjang_sorting',
                     'sortings.berat_netto_sorting',
                     'sortings.susut_sorting',
+                    'sortings.total_reproses',
                     'sortings.status_sorting',
                     'sortings.status',
                     'sortings.created_at',
@@ -463,8 +470,13 @@ class SortingController extends Controller
                 })
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
-                    $data .= $row->produk_bahan_baku;
-                    return $data;
+                    if($row->total_reproses == 0 || $row->total_reproses == null) {
+                        $data .= $row->produk_bahan_baku;
+                        return $data;
+                    } else {
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        return $data;
+                    }
                 })
                 /* ->addColumn('no_bagian', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
@@ -697,6 +709,30 @@ class SortingController extends Controller
                 ->where('label_details.label_detail_barcode', $barcode)
                 ->get()
                 ->toArray();
+            $transfer_reprocess = DB::table('reprocesses')
+                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
+                ->select('reprocesses.*', 'label_details.label_detail')
+                ->where('label_details.id_label', $idl)
+                ->where('label_details.label_detail_barcode', $barcode)
+                ->where('reprocesses.id_share_line', $id)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.transfer_finish_sorting',0)
+                ->first();
+            $pluck_total_reprocess = DB::table('reprocesses')
+                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
+                ->select('reprocesses.*', 'label_details.label_detail')
+                ->where('label_details.id_label', $idl)
+                ->where('label_details.label_detail_barcode', $barcode)
+                ->where('reprocesses.id_share_line', $id)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.transfer_finish_sorting',0)
+                ->latest()
+                ->pluck('total_reproses')
+                ->first();
             if($check_data) {
                 if(!$get_id_sorting) {
                     foreach ($products as $key=>$product) {
@@ -711,6 +747,7 @@ class SortingController extends Controller
                             'berat_netto_sorting' => 0,
                             'susut_sorting' => 0,
                             'status_sorting' => 1,
+                            'total_reproses' => $pluck_total_reprocess,
                             'status' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
@@ -790,7 +827,103 @@ class SortingController extends Controller
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
-                } else {
+                } else if($transfer_reprocess) {
+                    foreach ($products as $key=>$product) {
+                        $dataSortingReprocess[] = [
+                            'id_share_line' => $id,
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $get_no_bagian,
+                            'produk_bahan_baku' => $product,
+                            'berat_bruto_sorting' => 0,
+                            'berat_keranjang_sorting' => 0,
+                            'berat_netto_sorting' => 0,
+                            'susut_sorting' => 0,
+                            'total_reproses' => $pluck_total_reprocess,
+                            'status_sorting' => 1,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ];
+                        $historyDataSortingReprocess[] = [
+                            'name_history' => 'Add Sorting Finish from Reprocess',
+                            'content_history' => 'Tambah By Product (Sortir) dari Reproses - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ];
+                    }
+                    $addSortingReprocess[] = DB::table('sortings')->insert($dataSortingReprocess);
+                    if($addSortingReprocess) {
+                        $updateReprocess = DB::table('reprocesses')
+                            ->where('id_share_line', $id)
+                            ->where('id_production', $idp)
+                            ->where('id_label', $idl)
+                            ->where('transfer_finish_sorting',0)
+                            ->update(array(
+                                'transfer_finish_sorting' => 1,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ));
+                        $getFinishSortingReprocess = DB::table('sortings')
+                            ->select('sortings.*')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$get_no_bagian)
+                            ->where('sortings.status_sorting',1)
+                            ->pluck('sortings.berat_bruto_sorting')
+                            ->first();
+                        $getRejectSortingReprocess = DB::table('sortings')
+                            ->select('sortings.*')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$get_no_bagian)
+                            ->where('sortings.status_sorting',0)
+                            ->pluck('sortings.berat_bruto_sorting')
+                            ->first();
+                        $shrinkSortingReprocess = (($getFinishSortingReprocess + $getRejectSortingReprocess));
+                        $calcShrinkSortingReprocess = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$get_no_bagian)
+                            ->update(array(
+                                'susut_sorting' => 0,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                        ));
+                        if($calcShrinkSortingReprocess) {
+                            DB::table('histories')->insert($historyDataSortingReprocess);
+                            DB::table('histories')
+                                ->insert([
+                                    'name_history' => 'Update Reprocess',
+                                    'content_history' => 'Update Reproses - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                    'alert_history' => 'warning',
+                                    'action_history' => 'edit',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                            return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: ' . $barcode]);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
+                        }
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
+                    }
+                } else if(!$transfer_reprocess) {
+                    return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
+                } else if($get_id_sorting) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                 }
             } else {
@@ -846,6 +979,30 @@ class SortingController extends Controller
                 ->where('label_details.label_detail_barcode', $barcode)
                 ->get()
                 ->toArray();
+            $transfer_reprocess = DB::table('reprocesses')
+                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
+                ->select('reprocesses.*', 'label_details.label_detail')
+                ->where('label_details.id_label', $idl)
+                ->where('label_details.label_detail_barcode', $barcode)
+                ->where('reprocesses.id_share_line', $id)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.transfer_reject_sorting',0)
+                ->first();
+            $pluck_total_reprocess = DB::table('reprocesses')
+                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
+                ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
+                ->select('reprocesses.*', 'label_details.label_detail')
+                ->where('label_details.id_label', $idl)
+                ->where('label_details.label_detail_barcode', $barcode)
+                ->where('reprocesses.id_share_line', $id)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.transfer_finish_sorting',0)
+                ->latest()
+                ->pluck('total_reproses')
+                ->first();
             if($check_data) {
                 if($check_finish_sorting) {
                     if(!$get_id_sorting) {
@@ -940,8 +1097,104 @@ class SortingController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                         }
-                    } else {
-                        return json_encode(['code' => 2, 'message' => 'Sortir Produk Sudah Ada : ' . $productLists .' - '. $barcode]);
+                    } else if($transfer_reprocess) {
+                        foreach ($products as $key=>$product) {
+                            $dataSortingReprocess[] = [
+                                'id_share_line' => $id,
+                                'id_production' => $idp,
+                                'id_label' => $idl,
+                                'no_bagian' => $get_no_bagian,
+                                'produk_bahan_baku' => $product,
+                                'berat_bruto_sorting' => 0,
+                                'berat_keranjang_sorting' => 0,
+                                'berat_netto_sorting' => 0,
+                                'susut_sorting' => 0,
+                                'total_reproses' => $pluck_total_reprocess,
+                                'status_sorting' => 0,
+                                'status' => 0,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ];
+                            $historyDataSortingReprocess[] = [
+                                'name_history' => 'Add Sorting Finish from Reprocess',
+                                'content_history' => 'Tambah By Product (Sortir) dari Reproses - ' . $pluck_label . ' - ' . $get_no_bagian . ' - ' . $product,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ];
+                        }
+                        $addSortingReprocess[] = DB::table('sortings')->insert($dataSortingReprocess);
+                        if($addSortingReprocess) {
+                            $updateReprocess = DB::table('reprocesses')
+                                ->where('id_share_line', $id)
+                                ->where('id_production', $idp)
+                                ->where('id_label', $idl)
+                                ->where('transfer_reject_sorting',0)
+                                ->update(array(
+                                    'transfer_reject_sorting' => 1,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ));
+                            $getFinishSortingReprocess = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->where('sortings.status_sorting',1)
+                                ->pluck('sortings.berat_bruto_sorting')
+                                ->first();
+                            $getRejectSortingReprocess = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->where('sortings.status_sorting',0)
+                                ->pluck('sortings.berat_bruto_sorting')
+                                ->first();
+                            $shrinkSortingReprocess = (($getFinishSortingReprocess + $getRejectSortingReprocess));
+                            $calcShrinkSortingReprocess = DB::table('sortings')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian',$get_no_bagian)
+                                ->update(array(
+                                    'susut_sorting' => 0,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                            ));
+                            if($calcShrinkSortingReprocess) {
+                                DB::table('histories')->insert($historyDataSortingReprocess);
+                                DB::table('histories')
+                                    ->insert([
+                                        'name_history' => 'Update Reprocess',
+                                        'content_history' => 'Update Reproses - ' . $pluck_label . ' - ' . $get_no_bagian,
+                                        'alert_history' => 'warning',
+                                        'action_history' => 'edit',
+                                        'status' => 1,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now()
+                                    ]);
+                                return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: ' . $barcode]);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
+                            }
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
+                        }
+                    } else if(!$transfer_reprocess) {
+                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
+                    } else if($get_id_sorting) {
+                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                     }
                 } else {
                     return json_encode(['code' => 2, 'message' => 'Sortir Finish Belum Terisi ' . $barcode]);

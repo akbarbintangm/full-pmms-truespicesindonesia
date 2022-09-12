@@ -895,7 +895,7 @@
                 $(this).val('').select();
                 $('.finish-searchbarcode').focus();
             }).on('keyup', function() {
-                $('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
+                //$('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
@@ -1025,7 +1025,7 @@
                 $(this).val('').select();
                 $('.reject-searchbarcode').focus();
             }).on('keyup', function() {
-                $('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
+                //$('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {

@@ -9,3 +9,10 @@
         UV
     @endif
 </span>
+
+@if ($transfer_finish_sorting == 1)
+    <span class="badge badge-circle {{ $transfer_finish_sorting == 0 ? 'badge-danger' : 'badge-dark text-light' }}">Sortir Finish</span>
+@endif
+@if ($transfer_reject_sorting == 1)
+    <span class="badge badge-circle {{ $transfer_reject_sorting == 0 ? 'badge-danger' : 'badge-dark text-light' }}">Sortir Reject</span>
+@endif
