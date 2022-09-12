@@ -37,6 +37,8 @@
 @section('ultraviolet-menu-item')
     active current-page
 @endsection
+@section('by-product-menu-item')
+@endsection
 
 @section('meta-link')
     <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">

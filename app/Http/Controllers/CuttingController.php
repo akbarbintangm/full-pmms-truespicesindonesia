@@ -86,16 +86,32 @@ class CuttingController extends Controller
                                 ->where('productions.id',$idp)
                                 ->where('productions.id_label',$idl)
                                 ->first();
-        return view('produksi/share-line/cutting', compact(
-            'firstName',
-            'lastName',
-            'countTotalCutting',
-            'sumTotalFinishCutting',
-            'sumTotalRejectCutting',
-            'sumTotalShrinkCutting',
-            'dataShareLine',
-            'dataCutting'
-        ));
+        $checkDataSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line',$id)
+                                ->where('sortings.id_production',$idp)
+                                ->where('sortings.id_label',$idl)
+                                ->first();
+        if (!$checkDataSorting) {
+            return redirect()->route('sortir', ['id' => $id, 'idp' => $idp, 'idl' => $idl])->with('danger','Data Sortir belum terisi. Mohon isi data terlebih dahulu.');
+        } else {
+            if (!$dataCutting) {
+                return redirect()->route('transfer-produksi')->with('danger','Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
+            } else if (!$dataShareLine) {
+                return redirect()->route('share-line')->with('danger','Data Share Line belum terisi.');
+            } else {
+                return view('produksi/share-line/cutting', compact(
+                    'firstName',
+                    'lastName',
+                    'countTotalCutting',
+                    'sumTotalFinishCutting',
+                    'sumTotalRejectCutting',
+                    'sumTotalShrinkCutting',
+                    'dataShareLine',
+                    'dataCutting'
+                ));
+            }
+        }
     }
 
     public function get_count_cutting(Request $request, $id, $idp, $idl)

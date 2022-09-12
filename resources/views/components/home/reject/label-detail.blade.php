@@ -1,1 +1,1 @@
-{{ $label_detail }}
+{{ $label_ultraviolet }}

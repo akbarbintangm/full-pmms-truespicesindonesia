@@ -352,6 +352,7 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Ultraviolet */
     Route::controller(UltravioletController::class)->group(function () {
+        /* Ultraviolets */
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
@@ -368,9 +369,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/{data}/{total_weight}/{product}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/add', 'store')->name('tambah-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
-
         // By Product
-        Route::get('/by-product', 'by_product')->name('by-product');
+        Route::get('/share-line/{id}/{idp}/{idl}/by-product', 'by_product')->name('by-product');
+        Route::get('/share-line/{id}/{idp}/{idl}/by-product/count/finish', 'count_finish_by_product')->name('count-finish-by-product');
+        Route::get('/share-line/{id}/{idp}/{idl}/by-product/count/reject', 'count_reject_by_product')->name('count-reject-by-product');
+        Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/finish', 'get_all_finish_by_product')->name('all-finish-by-product');
+        Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/reject', 'get_all_reject_by_product')->name('all-reject-by-product');
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {

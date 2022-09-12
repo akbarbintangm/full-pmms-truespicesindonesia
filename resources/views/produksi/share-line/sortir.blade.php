@@ -304,7 +304,7 @@
                                                                     </li>
                                                                     <li>
                                                                         <a class="justify reprocess-all" style="cursor: pointer;">
-                                                                            <span><em class="icon ni ni-reload-alt mr-2"></span>Cracking Ulang</span>
+                                                                            <span><em class="icon ni ni-reload-alt mr-2"></em>Cracking Ulang</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>

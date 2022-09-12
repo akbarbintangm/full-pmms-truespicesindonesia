@@ -73,21 +73,31 @@ class UltravioletController extends Controller
                                 ->where('productions.id',$idp)
                                 ->where('productions.id_label',$idl)
                                 ->first();
-        if (!$dataUltraviolet) {
-            return redirect()->route('transfer-produksi')->with('danger','Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-        } else if (!$dataShareLine) {
-            return redirect()->route('share-line')->with('danger','Data Share Line belum terisi.');
+        $checkDataSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line',$id)
+                                ->where('sortings.id_production',$idp)
+                                ->where('sortings.id_label',$idl)
+                                ->first();
+        if (!$checkDataSorting) {
+            return redirect()->route('sortir', ['id' => $id, 'idp' => $idp, 'idl' => $idl])->with('danger','Data Sortir belum terisi. Mohon isi data terlebih dahulu.');
         } else {
-            return view('produksi/share-line/ultraviolet', compact(
-                'firstName',
-                'lastName',
-                'countTotalUltraviolet',
-                'sumTotalFinishUltraviolet',
-                'sumTotalRejectUltraviolet',
-                'sumTotalShrinkUltraviolet',
-                'dataShareLine',
-                'dataUltraviolet'
-            ));
+            if (!$dataUltraviolet) {
+                return redirect()->route('transfer-produksi')->with('danger','Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
+            } else if (!$dataShareLine) {
+                return redirect()->route('share-line')->with('danger','Data Share Line belum terisi.');
+            } else {
+                return view('produksi/share-line/ultraviolet', compact(
+                    'firstName',
+                    'lastName',
+                    'countTotalUltraviolet',
+                    'sumTotalFinishUltraviolet',
+                    'sumTotalRejectUltraviolet',
+                    'sumTotalShrinkUltraviolet',
+                    'dataShareLine',
+                    'dataUltraviolet'
+                ));
+            }
         }
     }
 
@@ -285,7 +295,7 @@ class UltravioletController extends Controller
                     DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.produk_bahan_baku = produk_sorting GROUP BY produk_sorting) AS total_sorting_netto"),
                 )
                 ->where('sortings.status_sorting',1)
-                ->whereNot('sortings.status',3)
+                ->whereNotIn('sortings.status',[2,3])
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
@@ -302,7 +312,7 @@ class UltravioletController extends Controller
                     DB::raw("(SELECT SUM(cuttings.berat_netto_cutting) FROM cuttings WHERE cuttings.produk_bahan_baku = produk_cutting GROUP BY produk_cutting) AS total_cutting_netto"),
                 )
                 ->where('cuttings.status_sorting',1)
-                ->whereNot('cuttings.status',3)
+                ->whereNotIn('cuttings.status',[2,3])
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
@@ -565,7 +575,7 @@ class UltravioletController extends Controller
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
-                ->whereNotIn('sortings.status',[1,3])
+                ->whereNotIn('sortings.status',[1,2,3])
                 ->groupBy('produk_sorting')
                 ->get();
             $dataRejectCutting = DB::table('share_lines')
@@ -581,7 +591,7 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                ->whereNotIn('cuttings.status',[3])
+                ->whereNotIn('cuttings.status',[2,3])
                 ->groupBy('produk_cutting')
                 ->get();
             $lastKeyReject = 0;
@@ -942,7 +952,8 @@ class UltravioletController extends Controller
         }
     }
 
-    public function store_print_reject_ultraviolet(Request $request, $id, $idp, $idl) {
+    public function store_print_reject_ultraviolet(Request $request, $id, $idp, $idl)
+    {
         if ($request->ajax()) {
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $idUV = $request['data_reject'];
@@ -1351,15 +1362,242 @@ class UltravioletController extends Controller
         }
     }
 
-    public function by_product()
+    public function by_product(Request $request, $id, $idp, $idl)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('produksi/share-line/by-product', compact(
-            'firstName',
-            'lastName',
-        ));
+        $countTotalUltraviolet = DB::table('ultraviolets')
+                                        ->select('ultraviolets.*')
+                                        ->where('ultraviolets.id_share_line',$id)
+                                        ->where('ultraviolets.id_production',$idp)
+                                        ->where('ultraviolets.id_label',$idl)
+                                        ->count();
+        $countTotalFinishUltraviolet = DB::table('ultraviolets')
+                                    ->select('ultraviolets.*')
+                                    ->where('ultraviolets.id_share_line',$id)
+                                    ->where('ultraviolets.id_production',$idp)
+                                    ->where('ultraviolets.id_label',$idl)
+                                    ->where('ultraviolets.status_sorting',1)
+                                    ->count();
+        $countTotalRejectUltraviolet = DB::table('ultraviolets')
+                                    ->select('ultraviolets.*')
+                                    ->where('ultraviolets.id_share_line',$id)
+                                    ->where('ultraviolets.id_production',$idp)
+                                    ->where('ultraviolets.id_label',$idl)
+                                    ->where('ultraviolets.status_sorting',0)
+                                    ->count();
+        $dataShareLine = DB::table('share_lines')
+                            ->where('share_lines.id',$id)
+                            ->first();
+        $dataUltraviolet = DB::table('productions')
+                                ->join('users as users1','users1.id','productions.created_by')
+                                ->join('labels','labels.id','productions.id_label')
+                                ->join('suppliers','suppliers.id','labels.id_supplier')
+                                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                                ->select(
+                                    'productions.*',
+                                    'labels.label',
+                                    'raw_materials.kode_bahan_baku',
+                                    'raw_materials.nama_bahan_baku',
+                                    'suppliers.nama_supplier',
+                                    'suppliers.kode_supplier',
+                                    'users1.name as created_by'
+                                )
+                                ->where('productions.id',$idp)
+                                ->where('productions.id_label',$idl)
+                                ->first();
+        $checkDataSorting = DB::table('sortings')
+                                ->select('sortings.*')
+                                ->where('sortings.id_share_line',$id)
+                                ->where('sortings.id_production',$idp)
+                                ->where('sortings.id_label',$idl)
+                                ->first();
+        $checkDataUltraviolet = DB::table('ultraviolets')
+                                ->select('ultraviolets.*')
+                                ->where('ultraviolets.id_share_line',$id)
+                                ->where('ultraviolets.id_production',$idp)
+                                ->where('ultraviolets.id_label',$idl)
+                                ->first();
+        if(!$checkDataUltraviolet) {
+            return redirect()->route('ultraviolet', ['id' => $id, 'idp' => $idp, 'idl' => $idl])->with('danger','Data Ultraviolet belum terisi. Mohon isi data terlebih dahulu.');
+        } else if (!$checkDataSorting) {
+            return redirect()->route('sortir', ['id' => $id, 'idp' => $idp, 'idl' => $idl])->with('danger','Data Sortir belum terisi. Mohon isi data terlebih dahulu.');
+        } else {
+            if (!$dataUltraviolet) {
+                return redirect()->route('transfer-produksi')->with('danger','Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
+            } else if (!$dataShareLine) {
+                return redirect()->route('share-line')->with('danger','Data Share Line belum terisi.');
+            } else {
+                return view('produksi/share-line/by-product', compact(
+                'firstName',
+                'lastName',
+                'countTotalUltraviolet',
+                'countTotalFinishUltraviolet',
+                'countTotalRejectUltraviolet',
+                'dataShareLine',
+                'dataUltraviolet'
+            ));
+            }
+        }
+    }
+
+    public function count_finish_by_product(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $countTotalFinishUltraviolet = DB::table('ultraviolets')
+                                    ->select('ultraviolets.*')
+                                    ->where('ultraviolets.id_share_line',$id)
+                                    ->where('ultraviolets.id_production',$idp)
+                                    ->where('ultraviolets.id_label',$idl)
+                                    ->where('ultraviolets.status_sorting',1)
+                                    ->count();
+            if ($countTotalFinishUltraviolet) {
+                return json_encode(['code' => 1, 'count' => $countTotalFinishUltraviolet]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function count_reject_by_product(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $countTotalRejectUltraviolet = DB::table('ultraviolets')
+                                    ->select('ultraviolets.*')
+                                    ->where('ultraviolets.id_share_line',$id)
+                                    ->where('ultraviolets.id_production',$idp)
+                                    ->where('ultraviolets.id_label',$idl)
+                                    ->where('ultraviolets.status_sorting',0)
+                                    ->count();
+            if ($countTotalRejectUltraviolet) {
+                return json_encode(['code' => 1, 'count' => $countTotalRejectUltraviolet]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_finish_by_product(Request $request, $id, $idp, $idl)
+    {
+        if($request->ajax()) {
+            $dataFinishUltraviolet = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select(
+                    'ultraviolets.id',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
+                    'ultraviolets.sisa_hasil_berat',
+                    'ultraviolets.hasil_bagi_karung',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.label_ultraviolet_barcode',
+                    'ultraviolets.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl);
+            return Datatables::of($dataFinishUltraviolet)
+                    ->addIndexColumn()
+                    ->addColumn('product', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        return view('components.production.by-product.finish.product', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('label', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
+                        $dataFinishUltraviolet['ketentuan_karung'] = $row->ketentuan_karung;
+                        $dataFinishUltraviolet['hasil_bagi_karung'] = $row->hasil_bagi_karung;
+                        return view('components.production.by-product.finish.label', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('sisa_hasil', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['sisa_hasil_berat'] = $row->sisa_hasil_berat;
+                        return view('components.production.by-product.finish.sisa-hasil', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('keterangan', function($row){
+                        $dataFinishUltraviolet['created_by'] = $row->created_by;
+                        $dataFinishUltraviolet['created_at'] = $row->created_at;
+                        return view('components.production.by-product.finish.date', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('action', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        return view('components.production.by-product.finish.button-action', $dataFinishUltraviolet);
+                    })
+                    ->rawColumns(['product','label','sisa_hasil','keterangan','action'])
+                    ->escapeColumns([])
+                    ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_reject_by_product(Request $request, $id, $idp, $idl)
+    {
+        if($request->ajax()) {
+            $dataFinishUltraviolet = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select(
+                    'ultraviolets.id',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
+                    'ultraviolets.total_berat',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.label_ultraviolet_barcode',
+                    'ultraviolets.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl);
+            return Datatables::of($dataFinishUltraviolet)
+                    ->addIndexColumn()
+                    ->addColumn('label', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
+                        //$dataFinishUltraviolet['ketentuan_karung'] = $row->ketentuan_karung;
+                        return view('components.production.by-product.reject.label', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('product', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        return view('components.production.by-product.reject.product', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('total_berat', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['total_berat'] = $row->total_berat;
+                        return view('components.production.by-product.reject.total-weight', $dataFinishUltraviolet);
+                    })
+                    ->addColumn('susut', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        return view('components.production.by-product.reject.susut', $dataFinishUltraviolet);
+                    })
+                    /* ->addColumn('keterangan', function($row){
+                        $dataFinishUltraviolet['created_by'] = $row->created_by;
+                        $dataFinishUltraviolet['created_at'] = $row->created_at;
+                        return view('components.production.by-product.reject.date', $dataFinishUltraviolet);
+                    }) */
+                    ->addColumn('action', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        return view('components.production.by-product.reject.button-action', $dataFinishUltraviolet);
+                    })
+                    ->rawColumns(['label','product','total_berat','susut',/* 'keterangan', */'action'])
+                    ->escapeColumns([])
+                    ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
     }
 }

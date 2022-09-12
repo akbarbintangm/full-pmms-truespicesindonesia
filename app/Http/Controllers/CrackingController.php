@@ -71,21 +71,30 @@ class CrackingController extends Controller
             ->where('productions.id', $id)
             ->where('productions.id_label', $sid)
             ->first();
-        if (!$dataCracking) {
-            return redirect()->route('transfer-produksi')->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
-        } else if (!$countTotalSackWeight) {
-            return redirect()->route('label-print')->with('danger', 'Data Detail Incoming belum terisi.');
+        $checkDataDetailProduction = DB::table('production_details')
+            ->select('production_details.*')
+            ->where('production_details.id_production', $id)
+            ->where('production_details.id_label', $sid)
+            ->first();
+        if(!$checkDataDetailProduction) {
+            return redirect()->route('detail-transfer-produksi', ['id' => $id, 'sid' => $sid])->with('danger', 'Data Detail Produksi belum terisi. Mohon isi data terlebih dahulu.');
         } else {
-            return view('produksi/transfer-produksi/mesin-cracking', compact(
-                'firstName',
-                'lastName',
-                'countTotalCracking',
-                'countTotalSackWeight',
-                'countTotalSusutWeight',
-                'dataCracking',
-                'countTotalGrossWeight',
-                'countTotalNetWeight',
-            ));
+            if (!$dataCracking) {
+                return redirect()->route('transfer-produksi')->with('danger', 'Data Incoming, Transfer, Pre-Cracking, dan Cracking belum terisi. Mohon isi data terlebih dahulu.');
+            } else if (!$countTotalSackWeight) {
+                return redirect()->route('label-print')->with('danger', 'Data Detail Incoming belum terisi.');
+            } else {
+                return view('produksi/transfer-produksi/mesin-cracking', compact(
+                    'firstName',
+                    'lastName',
+                    'countTotalCracking',
+                    'countTotalSackWeight',
+                    'countTotalSusutWeight',
+                    'dataCracking',
+                    'countTotalGrossWeight',
+                    'countTotalNetWeight',
+                ));
+            }
         }
     }
 

@@ -30,10 +30,10 @@ class HomeController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $checkIncomingCarousel = DB::table('labels')
-        ->where('labels.created_at', '>=', Carbon::now()->today())
+        //->where('labels.created_at', '>=', Carbon::now()->today())
         ->first();
         $checkProductivityCarousel = DB::table('share_lines')
-        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+        //->where('share_lines.created_at', '>=', Carbon::now()->today())
         ->first();
         $incomingCarousel = DB::table('labels')
         ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
@@ -49,7 +49,7 @@ class HomeController extends Controller
             DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"),
             DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer")
         )
-        ->where('labels.created_at', '>=', Carbon::now()->today())
+        //->where('labels.created_at', '>=', Carbon::now()->today())
         ->get();
         $productivityCarousel = DB::table('share_lines')
         ->join('labels', 'labels.id', 'share_lines.id_label')
@@ -68,7 +68,7 @@ class HomeController extends Controller
             DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"),
             DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject")
         )
-        ->where('share_lines.created_at', '>=', Carbon::now()->today())
+        //->where('share_lines.created_at', '>=', Carbon::now()->today())
         ->get();
         return view('home', compact(
             'firstName',
@@ -110,7 +110,7 @@ class HomeController extends Controller
                                     'share_lines.created_at',
                                     'users1.name as created_by'
                                 )
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                //->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ;
             return Datatables::of($dataHome)
                     ->addIndexColumn()
@@ -180,17 +180,13 @@ class HomeController extends Controller
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select(
                     'ultraviolets.id',
-                    'ultraviolets.id_share_line',
-                    'ultraviolets.id_production',
-                    'ultraviolets.id_label',
                     'ultraviolets.no_bagian',
-                    'label_details.label_detail',
-                    'ultraviolets.berat_netto_sorting',
-                    'ultraviolets.berat_keranjang_ultraviolet',
-                    'ultraviolets.berat_bruto_ultraviolet',
-                    'ultraviolets.berat_netto_ultraviolet',
-                    'ultraviolets.susut_ultraviolet',
-                    'ultraviolets.status_sorting',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
+                    'ultraviolets.sisa_hasil_berat',
+                    'ultraviolets.hasil_bagi_karung',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.label_ultraviolet_barcode',
                     'ultraviolets.status',
                     'ultraviolets.created_at',
                     'users1.name as created_by'
@@ -205,23 +201,25 @@ class HomeController extends Controller
                 ->addIndexColumn()
                 ->addColumn('check', function ($row) {
                     $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    //$dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                     return view('components.home.finish.check-button', $dataFinishUltraviolet);
                 })
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $dataFinishUltraviolet['id'] = $row->id;
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                     return view('components.home.finish.no-bagian', $dataFinishUltraviolet);
-                })
-                ->addColumn('label_detail', function ($row) {
+                }) */
+                ->addColumn('label_ultraviolet', function ($row) {
+                    $dataFinishUltraviolet['id'] = $row->id;
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['label_detail'] = $row->label_detail;
+                    $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
                     return view('components.home.finish.label-detail', $dataFinishUltraviolet);
                 })
-                ->addColumn('berat_netto_ultraviolet', function ($row) {
+                ->addColumn('sisa_hasil_berat', function ($row) {
+                    $dataFinishUltraviolet['id'] = $row->id;
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataFinishUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
-                    return view('components.home.finish.berat-netto-ultraviolet', $dataFinishUltraviolet);
+                    $dataFinishUltraviolet['sisa_hasil_berat'] = $row->sisa_hasil_berat;
+                    return view('components.home.finish.sisa-hasil-berat', $dataFinishUltraviolet);
                 })
                 ->addColumn('status', function ($row) {
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
@@ -230,9 +228,9 @@ class HomeController extends Controller
                 })
                 ->rawColumns([
                     'check',
-                    'no_bagian',
-                    'label_detail',
-                    'berat_netto_ultraviolet',
+                    /* 'no_bagian', */
+                    'label_ultraviolet',
+                    'sisa_hasil_berat',
                     'status'
                 ])
                 ->escapeColumns([])
@@ -252,18 +250,13 @@ class HomeController extends Controller
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select(
                     'ultraviolets.id',
-                    'ultraviolets.id_share_line',
-                    'ultraviolets.id_production',
-                    'ultraviolets.id_label',
                     'ultraviolets.no_bagian',
-                    'label_details.label_detail',
-                    'ultraviolets.berat_netto_sorting',
-                    'ultraviolets.berat_keranjang_ultraviolet',
-                    'ultraviolets.berat_bruto_ultraviolet',
-                    'ultraviolets.berat_netto_ultraviolet',
-                    'ultraviolets.susut_ultraviolet',
-                    'ultraviolets.status_sorting',
                     'ultraviolets.status',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
+                    'ultraviolets.total_berat',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.label_ultraviolet_barcode',
                     'ultraviolets.created_at',
                     'users1.name as created_by'
                 )
@@ -278,33 +271,38 @@ class HomeController extends Controller
                 ->addColumn('check', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataRejectUltraviolet['total_berat'] = $row->total_berat;
+                    $dataRejectUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
                     return view('components.home.reject.check-button', $dataRejectUltraviolet);
                 })
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     return view('components.home.reject.no-bagian', $dataRejectUltraviolet);
-                })
-                ->addColumn('label_detail', function ($row) {
+                }) */
+                ->addColumn('label', function ($row) {
+                    $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['label_detail'] = $row->label_detail;
+                    $dataRejectUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
                     return view('components.home.reject.label-detail', $dataRejectUltraviolet);
                 })
-                ->addColumn('berat_netto_ultraviolet', function ($row) {
+                ->addColumn('total_berat', function ($row) {
+                    $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
-                    return view('components.home.reject.berat-netto-ultraviolet', $dataRejectUltraviolet);
+                    $dataRejectUltraviolet['total_berat'] = $row->total_berat;
+                    return view('components.home.reject.total-berat', $dataRejectUltraviolet);
                 })
                 ->addColumn('status', function ($row) {
+                    $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['status'] = $row->status;
                     return view('components.home.reject.status', $dataRejectUltraviolet);
                 })
                 ->rawColumns([
                     'check',
-                    'no_bagian',
-                    'label_detail',
-                    'berat_netto_ultraviolet',
+                    /* 'no_bagian', */
+                    'label',
+                    'total_berat',
                     'status',
                 ])
                 ->escapeColumns([])

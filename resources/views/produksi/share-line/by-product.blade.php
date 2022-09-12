@@ -8,20 +8,35 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('master-data-menu-item')
+@section('produksi-menu-item')
     active current-page
 @endsection
-@section('master-data-menu-content')
+@section('produksi-menu-content')
     menu-active
 @endsection
-@section('master-data-menu')
+@section('produksi-menu')
     active
 @endsection
-@section('bahan-baku-data-menu-item')
+@section('produksi-transfer-menu-item')
 @endsection
-@section('berat-sak-data-menu-item')
+@section('produksi-trasfer-data-menu-item')
 @endsection
-@section('by-product-data-menu-item')
+@section('cracking-data-menu-item')
+@endsection
+@section('produksi-harian-menu-item')
+    has-sub active current-page
+@endsection
+@section('share-line-menu-item')
+@endsection
+@section('sortir-menu-item')
+@endsection
+@section('cutting-menu-item')
+@endsection
+@section('reproses-menu-item')
+@endsection
+@section('ultraviolet-menu-item')
+@endsection
+@section('by-product-menu-item')
     active current-page
 @endsection
 
@@ -43,40 +58,31 @@
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Data By Product</h3>
                                         <div class="nk-block-des text-soft">
-                                            {{-- <p>Welcome to TruSpices</p> --}}
                                         </div>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="dropdown"><em
+                                                            <a href="#" class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em
                                                                     class="icon ni ni-printer mr-2"></em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a href="#" class="justify"><span><em
-                                                                                    class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
+                                                                        <a href="#" class="justify"><span><em class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a href="#" class="justify">
-                                                                            <span><em
-                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>
@@ -91,36 +97,31 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -131,12 +132,10 @@
                                             <div class="col-lg">
                                                 <div class="card card-bordered pricing text-center">
                                                     <div class="pricing-body">
-                                                        <div class="pricing-media"> <img
-                                                                src="{{ asset('lib/images/finish-goods.svg') }}"
-                                                                alt="">
+                                                        <div class="pricing-media"> <img src="{{ asset('lib/images/finish-goods.svg') }}" alt="">
                                                         </div>
                                                         <div class="pricing-title w-220px mx-auto">
-                                                            <h5 class="title">3</h5> <span class="sub-text">Total Finish
+                                                            <h5 class="title total-finish">0</h5> <span class="sub-text">Total Finish
                                                                 Goods (Y)</span>
                                                         </div>
                                                     </div>
@@ -145,37 +144,32 @@
                                             <div class="col-lg">
                                                 <div class="card card-bordered pricing text-center">
                                                     <div class="pricing-body">
-                                                        <div class="pricing-media"> <img
-                                                                src="{{ asset('lib/images/reject.svg') }}" alt="">
+                                                        <div class="pricing-media"> <img src="{{ asset('lib/images/reject.svg') }}" alt="">
                                                         </div>
                                                         <div class="pricing-title w-220px mx-auto">
-                                                            <h5 class="title">3</h5> <span class="sub-text">Total Reject
+                                                            <h5 class="title total-reject">0</h5> <span class="sub-text">Total Reject
                                                                 (Z)</span>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-
                                     </div>
                                     <div class="col-xxl-12">
-                                        {{-- <div class="nk-block nk-block-lg"> --}}
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-net-toggler" data-toggle="tab"
-                                                            href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-gross-toggler" data-toggle="tab"
-                                                            href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net">
+                                                            <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
                                                                         <th class="text-center">No.</th>
@@ -186,48 +180,37 @@
                                                                         <th class="text-center">Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">
+                                                                <tbody class="table-body">{{--
                                                                     <tr>
                                                                         <td rowspan="3" class="text-center">1</td>
                                                                         <td rowspan="3" class="text-center">AB</td>
-                                                                        <td class="text-center">Y.AB.EFT.1/060922/Ai.1/1
-                                                                            <br><span
-                                                                                class="badge badge-outline-secondary">25
-                                                                                Kg</span>
+                                                                        <td class="text-center">
                                                                         </td>
                                                                         <td rowspan="3" class="text-center">0.6 Kg</td>
                                                                         <td rowspan="3">
                                                                             <strong>Elfath</strong><br>
-                                                                            <em
-                                                                                class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
+                                                                            <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
                                                                             WIB
                                                                         </td>
                                                                         <td rowspan="3" class="text-center">
-                                                                            <button type="button"
-                                                                                class="btn btn-secondary">
-                                                                                <em class="icon ni ni-eye mr-2"></em>
-                                                                                Detail
-                                                                            </button>
+
                                                                         </td>
                                                                     </tr>
                                                                     <tr class="text-center">
-                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span
-                                                                                class="badge badge-outline-secondary">25
+                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span class="badge badge-outline-secondary">25
                                                                                 Kg</span></td>
                                                                     </tr>
                                                                     <tr class="text-center">
-                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span
-                                                                                class="badge badge-outline-secondary">25
+                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span class="badge badge-outline-secondary">25
                                                                                 Kg</span></td>
                                                                     </tr>
-
-                                                                </tbody>
+                                                                 --}}</tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-net">
+                                                            <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
                                                                         <th class="text-center">No.</th>
@@ -238,7 +221,7 @@
                                                                         <th class="text-center">Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">
+                                                                <tbody class="table-body">{{--
                                                                     <tr>
                                                                         <td rowspan="3" class="text-center">1</td>
                                                                         <td rowspan="3" class="text-center">Z.KUE.EFT.1/060922/A</td>
@@ -247,8 +230,7 @@
                                                                         <td rowspan="3" class="text-center">0.6 Kg</td>
 
                                                                         <td rowspan="3" class="text-center">
-                                                                            <button type="button"
-                                                                                class="btn btn-secondary">
+                                                                            <button type="button" class="btn btn-secondary">
                                                                                 <em class="icon ni ni-eye mr-2"></em>
                                                                                 Detail
                                                                             </button>
@@ -261,7 +243,7 @@
                                                                     <tr class="text-center">
                                                                         <td class="text-center">Jamur</td>
 
-                                                                    </tr>
+                                                     --}}                </tr>
 
                                                                 </tbody>
                                                             </table>
@@ -270,7 +252,6 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        {{-- </div> --}}
                                     </div>
                                 </div>
                             </div>
@@ -282,7 +263,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modal-add">
+    {{-- <div class="modal fade" id="modal-add">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -364,14 +345,14 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 @endsection
 
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-        function reloadCountSackWeight(data) {
+        function reloadTotalFinishUltraviolet(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -379,17 +360,46 @@
             });
             var token = '{{ Session::token() }}';
             $.ajax({
-                url: '{{ route('count-berat-sak') }}',
+                url: '{{ route('count-finish-by-product', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
                 method: 'GET',
                 _token: token,
                 data: {},
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.count-total-sack-weight').html();
+                    $('.total-finish').html();
                 },
                 success: function(data) {
-                    $('.count-total-sack-weight').html(data.count);
+                    $('.total-finish').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadTotalRejectUltraviolet(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-reject-by-product', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-reject').html();
+                },
+                success: function(data) {
+                    $('.total-reject').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -406,279 +416,119 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            // var table = $('.table').DataTable({
-            //     autoWidth: true,
-            //     processing: true,
-            //     serverSide: true,
-            //     ajax: "{{ route('all-berat-sak') }}",
-            //     headers: {
-            //         'CSRFToken': token
-            //     },
-            //     columns: [{
-            //             data: 'DT_RowIndex',
-            //             name: 'DT_RowIndex',
-            //             orderable: false,
-            //             searchable: false
-            //         },
-            //         {
-            //             data: 'sack_weight',
-            //             name: 'sack_weights.sack_weight',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'sack_weight',
-            //             name: 'sack_weights.sack_weight',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'sack_weight',
-            //             name: 'sack_weights.sack_weight',
-            //             orderable: true,
-            //             searchable: true
-            //         },
-            //         {
-            //             data: 'keterangan',
-            //             name: 'created_by',
-            //             orderable: true,
-            //             searchable: false
-            //         },
-            //         {
-            //             data: 'action',
-            //             name: 'action',
-            //             orderable: false,
-            //             searchable: false
-            //         }
-            //     ]
-            // });
-            $(document).on('click', '.edit-data', function(e) {
-                e.preventDefault();
-                var id = $(this).data('id');
-                var berat_sak = $(this).data('berat-sak');
-                $('#berat_sak_update').val(berat_sak);
-                $('#id').val(id);
-            });
-            $(document).on('click', '.button-update-sack-weight', function(e) {
-                e.preventDefault();
-                var id = $('#id').val();
-                var url = '{{ route('update-berat-sak', ':id') }}';
-                url = url.replace(':id', id);
-                var berat_sak = $('#berat_sak_update').val();
-                $.ajax({
-                    url: url,
-                    method: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                        berat_sak: berat_sak
+            reloadTotalFinishUltraviolet();
+            reloadTotalRejectUltraviolet();
+            var table_finish = $('.table-finish').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-finish-by-product', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
                     },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('#berat_sak_update').val('');
-                            $('.button-close-modal').trigger('click');
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'ultraviolets.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
                     },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
+                    {
+                        data: 'label',
+                        name: 'ultraviolets.label_ultraviolet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sisa_hasil',
+                        name: 'ultraviolets.sisa_hasil_berat',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'keterangan',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
                     }
-                });
+                ],
+                rowsGroup: [0, 1, 3]
             });
-            $(document).on('click', '.delete-data', function(e) {
-                e.preventDefault();
-                var id = $(this).data('id');
-                var url = '{{ route('hapus-berat-sak', ':id') }}';
-                url = url.replace(':id', id);
-                Swal.fire({
-                    title: 'Apakah Anda ingin menghapus By-Product ini?',
-                    showDenyButton: true,
-                    confirmButtonText: 'Hapus',
-                    denyButtonText: 'Tidak',
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: url,
-                            method: 'GET',
-                            _token: token,
-                            enctype: 'multipart/form-data',
-                            data: {
-                                id: id,
-                            },
-                            async: true,
-                            dataType: 'json',
-                            beforeSend: function() {},
-                            success: function(data) {
-                                if (data.code == 0) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountSackWeight();
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'error',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 5000,
-                                        toast: true
-                                    });
-                                    //error.play();
-                                    //clearconsole();
-                                } else if (data.code == 2) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountSackWeight();
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'warning',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 5000,
-                                        toast: true
-                                    });
-                                    //error.play();
-                                    //clearconsole();
-                                } else if (data.code == 1) {
-                                    $('.table').DataTable().ajax.reload(null, false);
-                                    reloadCountSackWeight();
-                                    reloadDotsNotifications();
-                                    Swal.fire({
-                                        position: 'top-end',
-                                        icon: 'success',
-                                        title: data.message,
-                                        showConfirmButton: false,
-                                        timer: 3000,
-                                        toast: true
-                                    });
-                                    //success.play();
-                                    //clearconsole();
-                                }
-                            },
-                            error: function(data, xhr, status, error) {
-                                errorMessageToast();
-                                //error.play();
-                                //clearconsole();
-                            }
-                        });
-                    } else if (result.isDenied) {
-                        reloadCountSackWeight();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: 'Data tidak dihapus',
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
+            var table_reject = $('.table-reject').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-reject-by-product', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'label_ultraviolet',
+                        name: 'ultraviolets.label_ultraviolet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'produk_bahan_baku',
+                        name: 'ultraviolets.produk_bahan_baku',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total_berat',
+                        name: 'ultraviolets.total_berat',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut',
+                        name: 'susut',
+                        orderable: true,
+                        searchable: true
+                    },
+                    /* {
+                        data: 'keterangan',
+                        name: 'keterangan',
+                        orderable: false,
+                        searchable: false
+                    }, */
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
                     }
-                });
+                ],
+                rowsGroup: [0, 1]
             });
-            $(document).on('click', '.button-save-sack-weight', function(e) {
-                e.preventDefault();
-                var berat_sak = $('#berat_sak').val();
-                $.ajax({
-                    url: '{{ route('tambah-berat-sak') }}',
-                    method: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        berat_sak: berat_sak
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('#berat_sak').val('');
-                            $('.button-close-modal').trigger('click');
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountSackWeight();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
-                    }
-                });
+            $('.tab-finish-toggler').on('click', function() {
+                reloadTotalFinishUltraviolet();
+                reloadTotalRejectUltraviolet();
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+            });
+            $('.tab-reject-toggler').on('click', function() {
+                reloadTotalFinishUltraviolet();
+                reloadTotalRejectUltraviolet();
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
             });
         });
     </script>
