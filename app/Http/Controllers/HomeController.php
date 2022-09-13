@@ -49,7 +49,7 @@ class HomeController extends Controller
             DB::raw("(SELECT COUNT(case when label_details.status = '1' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_transfer"),
             DB::raw("(SELECT COUNT(case when label_details.status = '0' then 1 else null end) FROM label_details WHERE label_details.id_label = labels.id GROUP BY label_details.id_label) AS total_belum_transfer")
         )
-        //->where('labels.created_at', '>=', Carbon::now()->today())
+        ->where('labels.created_at', '>=', Carbon::now()->today())
         ->get();
         $productivityCarousel = DB::table('share_lines')
         ->join('labels', 'labels.id', 'share_lines.id_label')
@@ -68,7 +68,7 @@ class HomeController extends Controller
             DB::raw("(SELECT COUNT(case when sortings.status_sorting = '1' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_finish"),
             DB::raw("(SELECT COUNT(case when sortings.status_sorting = '0' then 1 else null end) FROM sortings WHERE sortings.id_label = labels.id GROUP BY sortings.id_label) AS total_reject")
         )
-        //->where('share_lines.created_at', '>=', Carbon::now()->today())
+        ->where('share_lines.created_at', '>=', Carbon::now()->today())
         ->get();
         return view('home', compact(
             'firstName',
@@ -110,7 +110,7 @@ class HomeController extends Controller
                                     'share_lines.created_at',
                                     'users1.name as created_by'
                                 )
-                                //->where('share_lines.created_at', '>=', Carbon::now()->today())
+                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
                                 ;
             return Datatables::of($dataHome)
                     ->addIndexColumn()

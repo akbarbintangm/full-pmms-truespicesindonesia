@@ -113,7 +113,7 @@ class RawMaterialController extends Controller
 
     public function create(Request $request)
     {
-        if($request->ajax()) {
+        //if($request->ajax()) {
             $newName = Str::squish(Str::title($request['nama_bahan_baku']));
             $newCode = Str::squish(Str::upper($request['kode_bahan_baku']));
             if(!str_contains($newCode, ' ')) {
@@ -123,9 +123,9 @@ class RawMaterialController extends Controller
                 foreach($explodedProduct as $key=>$explodedProducts) {
                     if(str_contains($explodedProducts, ' ')) {
                         $newProductTitle[$key] = Str::squish(Str::title($explodedProducts));
-                        //$newProductUpper[$key] = null;
+                        $newProductUpper[$key] = null;
                     } else if(!str_contains($explodedProducts, ' ')) {
-                        //$newProductTitle[$key] = null;
+                        $newProductTitle[$key] = null;
                         $newProductUpper[$key] = Str::squish(Str::upper($explodedProducts));
                     } else {
                         $newProductTitle[$key] = null;
@@ -142,7 +142,10 @@ class RawMaterialController extends Controller
                 if($newProductTitle) {
                     $implodedProductTitle = implode(',',$newProductTitle);
                     $implodedProductUpper = implode(',',$newProductUpper);
-                    $lastReturnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $returnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $arrayProducts = explode(',',$returnProduct);
+                    $filterNullProducts = array_filter($arrayProducts);
+                    $lastReturnProduct = implode(',',$filterNullProducts);
                     if(!$checkData) {
                         $addRawMaterial = DB::table('raw_materials')
                         ->insert([
@@ -179,7 +182,10 @@ class RawMaterialController extends Controller
                 } else if($newProductUpper) {
                     $implodedProductTitle = implode(',',$newProductTitle);
                     $implodedProductUpper = implode(',',$newProductUpper);
-                    $lastReturnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $returnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $arrayProducts = explode(',',$returnProduct);
+                    $filterNullProducts = array_filter($arrayProducts);
+                    $lastReturnProduct = implode(',',$filterNullProducts);
                     if(!$checkData) {
                         $addRawMaterial = DB::table('raw_materials')
                         ->insert([
@@ -216,7 +222,10 @@ class RawMaterialController extends Controller
                 } else if($newProductTitle && $newProductUpper) {
                     $implodedProductTitle = implode(',',$newProductTitle);
                     $implodedProductUpper = implode(',',$newProductUpper);
-                    $lastReturnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $returnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $arrayProducts = explode(',',$returnProduct);
+                    $filterNullProducts = array_filter($arrayProducts);
+                    $lastReturnProduct = implode(',',$filterNullProducts);
                     if(!$checkData) {
                         $addRawMaterial = DB::table('raw_materials')
                         ->insert([
@@ -256,9 +265,9 @@ class RawMaterialController extends Controller
             } else {
                 return json_encode(['code'=>0,'message'=>'Nama Bahan Baku '.$newCode.' - '.$newName.' gagal ditambahkan, mohon isikan dengan benar. Error: Kode tidak diijinkan dengan spasi.']);
             }
-        } else {
+        /* } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
+        } */
     }
 
     public function update($id, Request $request)
@@ -273,9 +282,9 @@ class RawMaterialController extends Controller
                 foreach($explodedProduct as $key=>$explodedProducts) {
                     if(str_contains($explodedProducts, ' ')) {
                         $newProductTitle[$key] = Str::squish(Str::title($explodedProducts));
-                        //$newProductUpper[$key] = null;
+                        $newProductUpper[$key] = null;
                     } else if(!str_contains($explodedProducts, ' ')) {
-                        //$newProductTitle[$key] = null;
+                        $newProductTitle[$key] = null;
                         $newProductUpper[$key] = Str::squish(Str::upper($explodedProducts));
                     } else {
                         $newProductTitle[$key] = null;
@@ -293,7 +302,10 @@ class RawMaterialController extends Controller
                 if($newProductTitle) {
                     $implodedProductTitle = implode(',',$newProductTitle);
                     $implodedProductUpper = implode(',',$newProductUpper);
-                    $lastReturnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $returnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $arrayProducts = explode(',',$returnProduct);
+                    $filterNullProducts = array_filter($arrayProducts);
+                    $lastReturnProduct = implode(',',$filterNullProducts);
                     if(!$checkData) {
                         $editRawMaterial = DB::table('raw_materials')
                             ->where('id', $id)
@@ -456,7 +468,10 @@ class RawMaterialController extends Controller
                 } else if($newProductUpper) {
                     $implodedProductTitle = implode(',',$newProductTitle);
                     $implodedProductUpper = implode(',',$newProductUpper);
-                    $lastReturnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $returnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $arrayProducts = explode(',',$returnProduct);
+                    $filterNullProducts = array_filter($arrayProducts);
+                    $lastReturnProduct = implode(',',$filterNullProducts);
                     if(!$checkData) {
                         $editRawMaterial = DB::table('raw_materials')
                             ->where('id', $id)
@@ -619,7 +634,10 @@ class RawMaterialController extends Controller
                 } else if($newProductTitle && $newProductUpper) {
                     $implodedProductTitle = implode(',',$newProductTitle);
                     $implodedProductUpper = implode(',',$newProductUpper);
-                    $lastReturnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $returnProduct =  $implodedProductTitle.','.$implodedProductUpper;
+                    $arrayProducts = explode(',',$returnProduct);
+                    $filterNullProducts = array_filter($arrayProducts);
+                    $lastReturnProduct = implode(',',$filterNullProducts);
                     if(!$checkData) {
                         $editRawMaterial = DB::table('raw_materials')
                             ->where('id', $id)

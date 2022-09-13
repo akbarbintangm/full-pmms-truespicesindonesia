@@ -8,8 +8,6 @@
         "php": "^8.0.2",
         "dompdf/dompdf": "^1.2",
         "goodnesskay/laravelpdfviewer": "^1.0",
-        "google/analytics-data": "^0.8.1",
-        "google/cloud": "^0.176.0",
         "guzzlehttp/guzzle": "^7.2",
         "intervention/image": "^2.7",
         "irazasyed/laravel-gamp": "^1.9",

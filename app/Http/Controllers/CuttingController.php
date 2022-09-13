@@ -67,8 +67,20 @@ class CuttingController extends Controller
                                     ->pluck('cuttings.susut_cutting')
                                     ->sum();
         $dataShareLine = DB::table('share_lines')
+                            ->join('users as leader','leader.id','share_lines.id_leader')
+                            ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
+                            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
                             ->where('share_lines.id',$id)
                             ->first();
+        $pluckDataUserShareLine = DB::table('share_lines')
+                            ->where('share_lines.id',$id)
+                            ->pluck('share_lines.id_user_line')
+                            ->first();
+        $explodedUserLine = explode(',',$pluckDataUserShareLine);
+        $usersForLine = DB::table('users')
+                            ->select('users.name')
+                            ->whereIn('users.id',$explodedUserLine)
+                            ->get();
         $dataCutting = DB::table('productions')
                                 ->join('users as users1','users1.id','productions.created_by')
                                 ->join('labels','labels.id','productions.id_label')
@@ -108,6 +120,7 @@ class CuttingController extends Controller
                     'sumTotalRejectCutting',
                     'sumTotalShrinkCutting',
                     'dataShareLine',
+                    'usersForLine',
                     'dataCutting'
                 ));
             }

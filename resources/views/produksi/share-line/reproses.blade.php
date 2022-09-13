@@ -127,7 +127,7 @@
                                                                     - {{ $dataReprocess->nama_supplier }}
                                                                 </p>
                                                                 <p class="card-text"><em class="icon ni ni-panel mr-2"></em>
-                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">B</button>
+                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">{{ $dataShareLine->line }}</button>
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
@@ -150,50 +150,38 @@
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
                                                                                     <li>
-                                                                                        <a href="#" class="justify">
+                                                                                        <a class="justify">
                                                                                             <span>
-                                                                                                <strong>Administrator</strong>
-                                                                                                <figcaption class="blockquote-footer">
-                                                                                                    Leader</figcaption>
+                                                                                                <strong>{{ $dataShareLine->supervisor }}</strong>
+                                                                                                <figcaption class="blockquote-footer">Supervisor</figcaption>
                                                                                             </span>
                                                                                         </a>
                                                                                     </li>
                                                                                     <li>
-                                                                                        <a href="#" class="justify">
+                                                                                        <a class="justify">
                                                                                             <span>
-                                                                                                <strong>Developer</strong>
-                                                                                                <figcaption class="blockquote-footer">
-                                                                                                    Anggota</figcaption>
+                                                                                                <strong>{{ $dataShareLine->leader }}</strong>
+                                                                                                <figcaption class="blockquote-footer">Leader</figcaption>
                                                                                             </span>
                                                                                         </a>
                                                                                     </li>
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span>
-                                                                                                <strong>Akbar Bintang
-                                                                                                    M.</strong>
-                                                                                                <figcaption class="blockquote-footer">
-                                                                                                    Anggota</figcaption>
-                                                                                            </span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span>
-                                                                                                <strong>Enrico</strong>
-                                                                                                <figcaption class="blockquote-footer">
-                                                                                                    Anggota</figcaption>
-                                                                                            </span>
-                                                                                        </a>
-                                                                                    </li>
+                                                                                    @foreach ($usersForLine as $usersForLine)
+                                                                                        <li>
+                                                                                            <a class="justify">
+                                                                                                <span>
+                                                                                                    <strong>{{ $usersForLine->name }}</strong>
+                                                                                                    <figcaption class="blockquote-footer">Anggota</figcaption>
+                                                                                                </span>
+                                                                                            </a>
+                                                                                        </li>
+                                                                                    @endforeach
                                                                                 </ul>
                                                                             </div>
                                                                         </div>
                                                                     </li>
                                                                 </h5>
                                                                 <div class="card-title">
-                                                                    <span class="badge badge-outline-secondary">Shift
-                                                                        1</span>
+                                                                    <span class="badge badge-outline-secondary">Shift {{ $dataShareLine->shift }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -492,8 +480,8 @@
 @endsection
 
 @section('script')
-    <script src="https:cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-    <script src="https:cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
     <script>
         function reloadCountReprocess(data) {

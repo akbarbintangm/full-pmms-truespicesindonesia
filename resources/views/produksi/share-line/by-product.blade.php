@@ -180,8 +180,7 @@
                                                                         <th class="text-center">Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">{{--
-                                                                    <tr>
+                                                                <tbody class="table-body">{{-- <tr>
                                                                         <td rowspan="3" class="text-center">1</td>
                                                                         <td rowspan="3" class="text-center">AB</td>
                                                                         <td class="text-center">
@@ -203,8 +202,7 @@
                                                                     <tr class="text-center">
                                                                         <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span class="badge badge-outline-secondary">25
                                                                                 Kg</span></td>
-                                                                    </tr>
-                                                                 --}}</tbody>
+                                                                    </tr> --}}</tbody>
                                                             </table>
                                                         </div>
                                                     </div>
@@ -217,12 +215,11 @@
                                                                         <th class="text-center">Label (Z)</th>
                                                                         <th class="text-center">By Product</th>
                                                                         <th class="text-center">Berat Netto (Kg)</th>
-                                                                        <th class="text-center">Susut (Kg)</th>
-                                                                        <th class="text-center">Aksi</th>
+                                                                        {{-- <th class="text-center">Susut (Kg)</th>
+                                                                        <th class="text-center">Aksi</th> --}}
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">{{--
-                                                                    <tr>
+                                                                <tbody class="table-body">{{-- <tr>
                                                                         <td rowspan="3" class="text-center">1</td>
                                                                         <td rowspan="3" class="text-center">Z.KUE.EFT.1/060922/A</td>
                                                                         <td class="text-center">BWP</td>
@@ -241,9 +238,7 @@
 
                                                                     </tr>
                                                                     <tr class="text-center">
-                                                                        <td class="text-center">Jamur</td>
-
-                                                     --}}                </tr>
+                                                                        <td class="text-center">Jamur</td> --}} </tr>
 
                                                                 </tbody>
                                                             </table>
@@ -497,24 +492,24 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /*{
                         data: 'susut',
                         name: 'susut',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     /* {
                         data: 'keterangan',
                         name: 'keterangan',
                         orderable: false,
                         searchable: false
                     }, */
-                    {
+                    /* {
                         data: 'action',
                         name: 'action',
                         orderable: false,
                         searchable: false
-                    }
+                    } */
                 ],
                 rowsGroup: [0, 1]
             });
@@ -529,6 +524,22 @@
                 reloadTotalRejectUltraviolet();
                 $('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
+            });
+            $(document).on('click', '.print-all-finish', function(e) {
+                e.preventDefault();
+                var new_checksackdata = $(this).data('idx');
+                var url_print_all = '{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}';
+                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Berhasil Print Finish UV Beberapa Label',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
             });
         });
     </script>
