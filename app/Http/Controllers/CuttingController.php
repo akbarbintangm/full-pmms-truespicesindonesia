@@ -63,7 +63,6 @@ class CuttingController extends Controller
                                     ->where('cuttings.id_share_line',$id)
                                     ->where('cuttings.id_production',$idp)
                                     ->where('cuttings.id_label',$idl)
-                                    /* ->groupBy('cuttings.no_bagian') */
                                     ->pluck('cuttings.susut_cutting')
                                     ->sum();
         $dataShareLine = DB::table('share_lines')
@@ -196,7 +195,6 @@ class CuttingController extends Controller
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                /* ->groupBy('cuttings.no_bagian') */
                 ->pluck('cuttings.susut_cutting')
                 ->sum();
             if ($sumTotalShrinkCutting) {
@@ -599,6 +597,7 @@ class CuttingController extends Controller
                 ->addColumn('sorting_netto', function ($row) {
                     $sortingNettoShrink = DB::table('sortings')
                         ->select('sortings.*')
+                        ->where('sortings.id_share_line', $row->id_share_line)
                         ->where('sortings.id_production', $row->id_production)
                         ->where('sortings.id_label', $row->id_label)
                         ->where('sortings.no_bagian',$row->no_bagian)
@@ -875,6 +874,14 @@ class CuttingController extends Controller
                     ->where('id', $product)
                     ->pluck('total_reproses')
                     ->first();
+                $get_netto_sorting[] = DB::table('sortings')
+                    ->select('sortings.*')
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.id',$product)
+                    ->pluck('sortings.berat_netto_sorting')
+                    ->first();
                 $dataCutting[] = [
                     'id_share_line' => $id,
                     'id_production' => $idp,
@@ -884,7 +891,7 @@ class CuttingController extends Controller
                     'berat_bruto_cutting' => 0,
                     'berat_keranjang_cutting' => 0,
                     'berat_netto_cutting' => 0,
-                    'susut_cutting' => 0,
+                    'susut_cutting' => /* $get_netto_sorting[$key] */0,
                     'total_reproses' => $get_latest_reprocess[$key],
                     'status_sorting' => $pluck_status_sorting[$key],
                     'status' => 1,
@@ -980,6 +987,14 @@ class CuttingController extends Controller
                     ->where('id', $product)
                     ->pluck('total_reproses')
                     ->first();
+                $get_netto_sorting[] = DB::table('sortings')
+                    ->select('sortings.*')
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.id',$product)
+                    ->pluck('sortings.berat_netto_sorting')
+                    ->first();
                 $dataCutting[] = [
                     'id_share_line' => $id,
                     'id_production' => $idp,
@@ -989,7 +1004,7 @@ class CuttingController extends Controller
                     'berat_bruto_cutting' => 0,
                     'berat_keranjang_cutting' => 0,
                     'berat_netto_cutting' => 0,
-                    'susut_cutting' => 0,
+                    'susut_cutting' => /* $get_netto_sorting[$key] */0,
                     'total_reproses' => $get_latest_reprocess[$key],
                     'status_sorting' => $pluck_status_sorting[$key],
                     'status' => 1,
@@ -1086,35 +1101,35 @@ class CuttingController extends Controller
                         'updated_at' => Carbon::now()
                     ));
                 if($cutting_update) {
-                    /* $get_netto_sorting = DB::table('sortings')
+                    $get_netto_sorting = DB::table('sortings')
                         ->select('sortings.*')
+                        ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian', $sid)
-                        ->where('sortings.id',$zid)
+                        ->where('sortings.produk_bahan_baku',$pluck_product)
                         ->pluck('sortings.berat_netto_sorting')
-                        ->first(); */
-                    /* $getFinishCutting = DB::table('cuttings')
+                        ->first();
+                    $getFinishCutting = DB::table('cuttings')
                         ->select('cuttings.*')
                         ->where('cuttings.id_share_line', $id)
                         ->where('cuttings.id_production', $idp)
                         ->where('cuttings.id_label', $idl)
                         ->where('cuttings.no_bagian',$sid)
-                        ->where('cuttings.id',$zid)
                         ->where('cuttings.status_sorting',1)
                         ->pluck('cuttings.berat_netto_cutting')
-                        ->first();
+                        ->sum();
                     $getRejectCutting = DB::table('cuttings')
                         ->select('cuttings.*')
                         ->where('cuttings.id_share_line', $id)
                         ->where('cuttings.id_production', $idp)
                         ->where('cuttings.id_label', $idl)
                         ->where('cuttings.no_bagian',$sid)
-                        ->where('cuttings.id',$zid)
                         ->where('cuttings.status_sorting',0)
                         ->pluck('cuttings.berat_netto_cutting')
-                        ->first(); */
-                    $shrinkCutting = (/* $get_netto_sorting -  */($request['berat_netto_cutting'] - $request['berat_bruto_cutting']));
+                        ->sum();
+                    //$shrinkCutting = ($get_netto_sorting - ($getFinishCutting - $getRejectCutting));
+                    $shrinkCutting = $get_netto_sorting - $request['berat_netto_cutting'];
                     $calcShrinkCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $id)
                         ->where('cuttings.id_production', $idp)
@@ -1136,37 +1151,7 @@ class CuttingController extends Controller
                             ->pluck('status_sorting')
                             ->first();
                         if ($dataSelectedCutting == 1) {
-                            /* $addUltraviolet = DB::table('ultraviolets')
-                            ->insert([
-                                'id_share_line' => $id,
-                                'id_production' => $idp,
-                                'id_label' => $idl,
-                                'no_bagian' => $sid,
-                                'berat_netto_sorting' => $request['berat_netto_sorting'],
-                                'berat_bruto_ultraviolet' => 0,
-                                'berat_keranjang_ultraviolet' => 0,
-                                'berat_netto_ultraviolet' => 0,
-                                'susut_ultraviolet' => 0,
-                                'status_sorting' => 1,
-                                'status' => 0,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                            ]); */
-                            /* if($addUltraviolet) { */
-                                /* $updateFinalCutting = DB::table('cuttings')
-                                ->where('sortings.id',$zid)
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian',$sid)
-                                ->update(array(
-                                    'status' => 1,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                )); */
-                                DB::table('histories')
+                            DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Cutting Finish',
                                     'content_history' => 'Simpan Cutting Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
@@ -1178,53 +1163,12 @@ class CuttingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                                /* DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Save Ultraviolet Finish',
-                                    'content_history' => 'Simpan Ultraviolet Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
-                                    'alert_history' => 'success',
-                                    'action_history' => 'plus',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ]); */
                                 return json_encode(['code' => 1, 'message' => 'Simpan Cutting Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                             /* } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
                             } */
                         } else if ($dataSelectedCutting == 0) {
-                            /* $addUltraviolet = DB::table('ultraviolets')
-                            ->insert([
-                                'id_share_line' => $id,
-                                'id_production' => $idp,
-                                'id_label' => $idl,
-                                'no_bagian' => $sid,
-                                'berat_netto_sorting' => $request['berat_netto_sorting'],
-                                'berat_bruto_ultraviolet' => 0,
-                                'berat_keranjang_ultraviolet' => 0,
-                                'berat_netto_ultraviolet' => 0,
-                                'susut_ultraviolet' => 0,
-                                'status_sorting' => 0,
-                                'status' => 0,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                            ]); */
-                            /* if($addUltraviolet) { */
-                                /* $updateFinalCutting = DB::table('cuttings')
-                                ->where('sortings.id_share_line', $id)
-                                ->where('sortings.id_production', $idp)
-                                ->where('sortings.id_label', $idl)
-                                ->where('sortings.no_bagian',$sid)
-                                ->update(array(
-                                    'status' => 1,
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                )); */
-                                DB::table('histories')
+                            DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Cutting Reject',
                                     'content_history' => 'Simpan Cutting Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
@@ -1236,18 +1180,6 @@ class CuttingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                                /* DB::table('histories')
-                                ->insert([
-                                    'name_history' => 'Save Ultraviolet Reject',
-                                    'content_history' => 'Simpan Ultraviolet Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
-                                    'alert_history' => 'success',
-                                    'action_history' => 'plus',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ]); */
                                 return json_encode(['code' => 1, 'message' => 'Simpan Cutting Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                             /* } else {
                                 return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal]);
@@ -1281,12 +1213,14 @@ class CuttingController extends Controller
                 ->first();
             $delete_cutting = DB::table('cuttings')
                 ->where('cuttings.id', $zid)
+                ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.no_bagian', $sid)
                 ->where('cuttings.id', $zid)
                 ->delete();
             $dataCuttingForDelete = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.no_bagian', $sid)
@@ -1295,6 +1229,7 @@ class CuttingController extends Controller
                 ->first();
             if(!$dataCuttingForDelete) {
                 DB::table('sortings')
+                ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->where('sortings.no_bagian', $sid)
@@ -1317,6 +1252,45 @@ class CuttingController extends Controller
                     'updated_at' => Carbon::now()
                 ]);
                 if ($delete_cutting) {
+                    /* $get_netto_sorting = DB::table('sortings')
+                        ->select('sortings.*')
+                        ->where('sortings.id_share_line', $id)
+                        ->where('sortings.id_production', $idp)
+                        ->where('sortings.id_label', $idl)
+                        ->where('sortings.no_bagian', $sid)
+                        ->where('sortings.produk_bahan_baku',$pluck_product)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    $getFinishCutting = DB::table('cuttings')
+                        ->select('cuttings.*')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.no_bagian',$sid)
+                        ->where('cuttings.status_sorting',1)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $getRejectCutting = DB::table('cuttings')
+                        ->select('cuttings.*')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.no_bagian',$sid)
+                        ->where('cuttings.status_sorting',0)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $shrinkCutting = ($get_netto_sorting - ($getFinishCutting + $getRejectCutting));
+                    $calcShrinkCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.no_bagian',$sid)
+                        ->where('cuttings.id',$zid)
+                        ->update(array(
+                            'susut_cutting' => $shrinkCutting,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                    )); */
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Delete Cutting',
@@ -1335,6 +1309,45 @@ class CuttingController extends Controller
                 }
             } else {
                 if ($delete_cutting) {
+                    /* $get_netto_sorting = DB::table('sortings')
+                        ->select('sortings.*')
+                        ->where('sortings.id_share_line', $id)
+                        ->where('sortings.id_production', $idp)
+                        ->where('sortings.id_label', $idl)
+                        ->where('sortings.no_bagian', $sid)
+                        ->where('sortings.produk_bahan_baku',$pluck_product)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    $getFinishCutting = DB::table('cuttings')
+                        ->select('cuttings.*')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.no_bagian',$sid)
+                        ->where('cuttings.status_sorting',1)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $getRejectCutting = DB::table('cuttings')
+                        ->select('cuttings.*')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.no_bagian',$sid)
+                        ->where('cuttings.status_sorting',0)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $shrinkCutting = ($get_netto_sorting - ($getFinishCutting + $getRejectCutting));
+                    $calcShrinkCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.no_bagian',$sid)
+                        ->where('cuttings.id',$zid)
+                        ->update(array(
+                            'susut_cutting' => $shrinkCutting,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                    )); */
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Delete Cutting',

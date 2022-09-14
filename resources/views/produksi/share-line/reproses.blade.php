@@ -257,7 +257,7 @@
                                                                 <th>By Product</th>
                                                                 <th>Berat Netto (Sortir)</th>
                                                                 <th>Berat Bruto (Setelah Cracking)</th>
-                                                                <th>Berat Keranjang Kg (Keranjang)</th>
+                                                                <th>Berat Keranjang Kg</th>
                                                                 <th>Berat Netto (Re-Proses)</th>
                                                                 <th>Susut (Re-Proses)</th>
                                                                 <th>Status</th>

@@ -923,7 +923,7 @@ class ReprocessController extends Controller
 
     public function add_reject_sorting(Request $request, $id, $idp, $idl)
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
             $products = $request['reject_product_sorting_lists'];
             $productLists = implode(',',$products);
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
@@ -1021,9 +1021,9 @@ class ReprocessController extends Controller
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data Gagal Masuk']);
             }
-        /* } else {
+        } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function store(Request $request, $id, $idp, $idl, $sid, $zid)

@@ -296,9 +296,9 @@ class SortingController extends Controller
         if ($request->ajax()) {
             $sumTotalShrinkSorting = DB::table('sortings')
                 ->select('sortings.*')
-                ->where('sortings.id_share_line', $id)
-                ->where('sortings.id_production', $idp)
-                ->where('sortings.id_label', $idl)
+                ->where('sortings.id_share_line',$id)
+                ->where('sortings.id_production',$idp)
+                ->where('sortings.id_label',$idl)
                 ->groupBy('sortings.no_bagian')
                 ->pluck('sortings.susut_sorting')
                 ->sum();
@@ -582,6 +582,7 @@ class SortingController extends Controller
                     'sortings.berat_keranjang_sorting',
                     'sortings.berat_netto_sorting',
                     'sortings.susut_sorting',
+                    'sortings.total_reproses',
                     'sortings.status_sorting',
                     'sortings.status',
                     'sortings.created_at',
@@ -608,8 +609,13 @@ class SortingController extends Controller
                 })
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
-                    $data .= $row->produk_bahan_baku;
-                    return $data;
+                    if($row->total_reproses == 0 || $row->total_reproses == null) {
+                        $data .= $row->produk_bahan_baku;
+                        return $data;
+                    } else {
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        return $data;
+                    }
                 })
                 ->addColumn('finish_netto', function ($row) {
                     $finishShrink = DB::table('sortings')
@@ -797,18 +803,18 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$get_no_bagian)
                             ->where('sortings.status_sorting',1)
-                            ->select(
-                                DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_finish")
-                            )->pluck('netto_finish')->first();
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
                         $getRejectSorting = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
                             ->where('sortings.id_production', $idp)
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$get_no_bagian)
                             ->where('sortings.status_sorting',0)
-                            ->select(
-                                DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_reject")
-                            )->pluck('netto_reject')->first();
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
                         $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
                         $calcShrinkSorting = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
@@ -894,7 +900,25 @@ class SortingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                             ));
-
+                        $getFinishSorting = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$get_no_bagian)
+                            ->where('sortings.status_sorting',1)
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $getRejectSorting = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$get_no_bagian)
+                            ->where('sortings.status_sorting',0)
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
                         $calcShrinkSortingReprocess = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
                             ->where('sortings.id_production', $idp)
@@ -1052,24 +1076,24 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ));
-                            /*  $getFinishSorting = DB::table('sortings')
+                            $getFinishSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',1)
-                                ->select(
-                                    DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_finish")
-                                )->pluck('netto_finish')->first();
+                                ->select('sortings.*')
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->sum();
                             $getRejectSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',0)
-                                ->select(
-                                    DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_reject")
-                                )->pluck('netto_reject')->first();
+                                ->select('sortings.*')
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->sum();
                             $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
                             $calcShrinkSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
@@ -1080,7 +1104,7 @@ class SortingController extends Controller
                                     'susut_sorting' => $shrinkSorting,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
-                            )); */
+                            ));
                             /* if($calcShrinkSorting) { */
                                 DB::table('histories')->insert($historyDataSorting);
                                 DB::table('histories')
@@ -1155,24 +1179,24 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ));
-                            /* $getFinishSorting = DB::table('sortings')
+                            $getFinishSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',1)
-                                ->select(
-                                    DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_finish")
-                                )->pluck('netto_finish')->first();
+                                ->select('sortings.*')
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->sum();
                             $getRejectSorting = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
                                 ->where('sortings.id_production', $idp)
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',0)
-                                ->select(
-                                    DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_reject")
-                                )->pluck('netto_reject')->first();
+                                ->select('sortings.*')
+                                ->pluck('sortings.berat_netto_sorting')
+                                ->sum();
                             $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
                             $calcShrinkSortingReprocess = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
@@ -1183,7 +1207,7 @@ class SortingController extends Controller
                                     'susut_sorting' => $shrinkSorting,
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
-                            )); */
+                            ));
                             /* if($calcShrinkSortingReprocess) { */
                                 DB::table('histories')->insert($historyDataSortingReprocess);
                                 DB::table('histories')
@@ -1223,7 +1247,7 @@ class SortingController extends Controller
 
     public function store(Request $request, $id, $idp, $idl, $sid, $zid)
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $pluck_product = DB::table('sortings')
                 ->where('id', $zid)
@@ -1250,7 +1274,7 @@ class SortingController extends Controller
             if (!$sorting_data) {
                 return json_encode(['code' => 0, 'message' => 'Tambah data Sorting gagal']);
             } else {
-                $sorting_update = /* DB::table('sortings')
+                $sorting_update = DB::table('sortings')
                     ->where('id', $zid)
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
@@ -1262,7 +1286,7 @@ class SortingController extends Controller
                         'berat_netto_sorting' => $request['berat_netto_sorting'],
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
-                    )) */ 'Ya';
+                    ));
                 if($sorting_update) {
                     $getFinishSorting = DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
@@ -1270,21 +1294,20 @@ class SortingController extends Controller
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',1)
-                        ->select(
-                            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.status_sorting = 1) AS netto_finish")
-                        )->pluck('netto_finish')->first();
+                        ->select('sortings.*')
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
                     $getRejectSorting = DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',0)
-                        ->select(
-                            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings WHERE sortings.status_sorting = 0) AS netto_reject")
-                        )->pluck('netto_reject')->first();
-                    $shrinkSorting = (($getFinishSorting + $getRejectSorting) - $get_netto_cracking);
-                    return $getRejectSorting;
-                    /* $calcShrinkSorting = DB::table('sortings')
+                        ->select('sortings.*')
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                    $calcShrinkSorting = DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
@@ -1293,8 +1316,8 @@ class SortingController extends Controller
                             'susut_sorting' => $shrinkSorting,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
-                    )); */
-                    /* if ($calcShrinkSorting) {
+                    ));
+                    if ($calcShrinkSorting) {
                         $dataSelectedSorting = DB::table('sortings')
                             ->where('id', $zid)
                             ->where('id_share_line', $id)
@@ -1336,14 +1359,14 @@ class SortingController extends Controller
                         }
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Sortir gagal']);
-                    } */
-                } /* else {
+                    }
+                } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan Sortir gagal']);
-                } */
+                }
             }
-        /* } else {
+        } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function destroy(Request $request, $id, $idp, $idl, $sid, $zid)
@@ -1406,18 +1429,18 @@ class SortingController extends Controller
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',1)
-                        ->select(
-                            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_finish")
-                        )->pluck('netto_finish')->first();
+                        ->select('sortings.*')
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
                     $getRejectSorting = DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',0)
-                        ->select(
-                            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_reject")
-                        )->pluck('netto_reject')->first();
+                        ->select('sortings.*')
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
                     $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
                     DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
@@ -1453,18 +1476,18 @@ class SortingController extends Controller
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',1)
-                        ->select(
-                            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_finish")
-                        )->pluck('netto_finish')->first();
+                        ->select('sortings.*')
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
                     $getRejectSorting = DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',0)
-                        ->select(
-                            DB::raw("(SELECT SUM(sortings.berat_netto_sorting) FROM sortings) AS netto_reject")
-                        )->pluck('netto_reject')->first();
+                        ->select('sortings.*')
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
                     $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
                     DB::table('sortings')
                         ->where('sortings.id_share_line', $id)
