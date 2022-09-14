@@ -988,8 +988,12 @@
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all =
-                    "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all = "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all_without_save =
+                    "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                separator = '-';
+                var new_checksackdata = checksackdata.join(separator);
+                url_print_all_without_save = url_print_all_without_save.replace(':data', new_checksackdata);
                 $.ajax({
                     url: url_print_all,
                     type: 'GET',
@@ -1032,6 +1036,28 @@
                                 $('.print-finish').append(value.elements);
                                 $('.sack-select').select2();
                             });
+                            reloadTableFinish();
+                            reloadTableReject();
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.print-finish').addClass('text-center').html(
+                                '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Data Print Sudah Ada! Lihat Jendela Print!</p></div>'
+                            );
+                            centeredPopup(url_print_all_without_save, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
                             reloadTableReject();
                             reloadTableFinishUV();

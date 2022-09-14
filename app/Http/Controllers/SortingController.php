@@ -1028,7 +1028,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_share_line', $id)
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
-                ->where('reprocesses.transfer_finish_sorting',0)
+                ->where('reprocesses.transfer_reject_sorting',0)
                 ->latest()
                 ->pluck('total_reproses')
                 ->first();
@@ -1105,7 +1105,7 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                             ));
-                            /* if($calcShrinkSorting) { */
+                            if($calcShrinkSorting) {
                                 DB::table('histories')->insert($historyDataSorting);
                                 DB::table('histories')
                                     ->insert([
@@ -1120,9 +1120,9 @@ class SortingController extends Controller
                                         'updated_at' => Carbon::now()
                                     ]);
                                 return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: ' . $barcode]);
-                            /* } else {
+                            } else {
                                 return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
-                            } */
+                            }
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                         }

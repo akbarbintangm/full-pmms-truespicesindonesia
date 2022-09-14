@@ -1164,9 +1164,6 @@ class CuttingController extends Controller
                                     'updated_at' => Carbon::now()
                                 ]);
                                 return json_encode(['code' => 1, 'message' => 'Simpan Cutting Finish Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
-                            /* } else {
-                                return json_encode(['code' => 0, 'message' => 'Simpan gagal']);
-                            } */
                         } else if ($dataSelectedCutting == 0) {
                             DB::table('histories')
                                 ->insert([
@@ -1181,9 +1178,6 @@ class CuttingController extends Controller
                                     'updated_at' => Carbon::now()
                                 ]);
                                 return json_encode(['code' => 1, 'message' => 'Simpan Cutting Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
-                            /* } else {
-                                return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal]);
-                            } */
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal']);
                         }
