@@ -14,7 +14,14 @@ return new class extends Migration
     public function up()
     {
         Schema::create('work_in_progress', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->bigInteger('id_pallet_production');
+            $table->bigInteger('id_ultraviolet');
+            $table->integer('total_karung');
+            $table->integer('status_contains');
+            $table->integer('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

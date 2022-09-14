@@ -43,29 +43,23 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat WIP
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="add-data btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                                WIP
                                                                 Produksi</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-secondary"><em
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-secondary"><em
                                                                 class="icon ni ni-printer"></em><span>Export</span>
                                                         </button>
                                                     </li>
@@ -88,10 +82,9 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount">100</div>
+                                                            <div class="amount total-finish">{{ $countTotalWIP }}</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -102,62 +95,52 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <table class="datatable-init table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Kode Pallet</th>
-                                                            <th>Status</th>
-                                                            <th>Total Karung</th>
-                                                            <th>Finish Goods (By Product)</th>
-                                                            <th>Keterangan</th>
-                                                            <th>Aksi</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        <tr>
-                                                            <td><span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/01</span>
+                                                <div class="table-responsive-xl">
+                                                    <table class="display table w-100 table-finish">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Kode Pallet</th>
+                                                                <th>Status</th>
+                                                                <th>Total Karung</th>
+                                                                <th>Finish Goods (By Product)</th>
+                                                                <th>Keterangan</th>
+                                                                <th>Aksi</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {{-- <tr>
+                                                            <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/01</span>
                                                             </td>
                                                             <td><span class="badge badge-outline-success">Available</span>
                                                             </td>
                                                             <td>
-                                                                <span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-caution mr-1"></em>Belum Ada
+                                                                <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-caution mr-1"></em>Belum Ada
                                                                     Data</span>
                                                             </td>
                                                             <td>
-                                                                <span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-caution mr-1"></em>Belum Ada
+                                                                <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-caution mr-1"></em>Belum Ada
                                                                     Data</span>
 
                                                             </td>
                                                             <td>
                                                                 Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
                                                                     <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
+                                                                        <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
 
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
+                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
                                                                                 </li>
                                                                                 <li>
                                                                                     <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
                                                                             </ul>
@@ -167,8 +150,7 @@
                                                             </td>
                                                         </tr>
                                                         <tr>
-                                                            <td><span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/02</span></td>
+                                                            <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/02</span></td>
                                                             <td><span class="badge badge-outline-success">Available</span>
                                                             </td>
                                                             <td>
@@ -176,39 +158,30 @@
                                                             </td>
 
                                                             <td>
-                                                                <button type="button" data-toggle="modal" data-target="#modal-detail-pallet"
-                                                                    class="btn btn-primary"><em
+                                                                <button type="button" data-toggle="modal" data-target="#modal-detail-pallet" class="btn btn-primary"><em
                                                                         class="icon ni ni-dot-box-fill mr-1"></em>Lihat
                                                                     Detail</button>
 
                                                             </td>
                                                             <td>
                                                                 Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
                                                             </td>
                                                             <td>
                                                                 <li>
                                                                     <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
+                                                                        <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
                                                                                 class="icon ni ni-menu-alt-r"></em></a>
                                                                         <div class="dropdown-menu dropdown-menu-right">
                                                                             <ul class="link-list-opt no-bdr">
 
                                                                                 <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
+                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
                                                                                 </li>
                                                                                 <li>
                                                                                     <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                                                                                     </a>
                                                                                 </li>
                                                                             </ul>
@@ -216,60 +189,49 @@
                                                                     </div>
                                                                 </li>
                                                             </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><span class="badge badge-dim bg-transparent p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/03</span></td>
-                                                            <td><span class="badge badge-outline-danger">Full</span>
-                                                            </td>
-                                                            <td>
-                                                                6 Karung
-                                                            </td>
+                                                        </tr> --}}
+                                                            {{-- <tr>
+                                                                <td></td>
+                                                                <td>
+                                                                </td>
+                                                                <td>
+                                                                    6 Karung
+                                                                </td>
 
-                                                            <td>
-                                                                <button type="button" data-toggle="modal" data-target="#modal-detail-pallet"
-                                                                    class="btn btn-primary"><em
-                                                                        class="icon ni ni-dot-box-fill mr-1"></em>Lihat
-                                                                    Detail</button>
+                                                                <td>
 
-                                                            </td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
-                                                                    class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#"
-                                                                            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                            data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
 
-                                                                                <li>
-                                                                                    <a href="" data-toggle="modal"
-                                                                                        data-target="#edit-modal"
-                                                                                        class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em
-                                                                                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
+                                                                </td>
+                                                                <td>
+                                                                    Elfath <br>
+                                                                    <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
+                                                                </td>
+                                                                <td>
+                                                                    <li>
+                                                                        <div class="drodown">
+                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                                    class="icon ni ni-menu-alt-r"></em></a>
+                                                                            <div class="dropdown-menu dropdown-menu-right">
+                                                                                <ul class="link-list-opt no-bdr">
+
+                                                                                    <li>
+                                                                                        <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
+                                                                                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
+                                                                                    </li>
+                                                                                    <li>
+                                                                                        <a href="#" class="justify">
+                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                                                                        </a>
+                                                                                    </li>
+                                                                                </ul>
+                                                                            </div>
                                                                         </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
-                                                    </tbody>
-                                                </table>
+                                                                    </li>
+                                                                </td>
+                                                            </tr> --}}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -298,57 +260,34 @@
                             <h6>Attention</h6>
                             <small class="text-secondary">
                                 <em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. 6 Karung <br>
-                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
-                                    class="badge badge-outline-success">Available</span>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span class="badge badge-status-pallet badge-outline-success">Available</span>
                             </small>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="email-address">Label (Y)</label>
+                        <label class="form-label" for="label-select">Label (Y)</label>
                         <div class="form-control-wrap">
-                            <select name="label" id="label" class="form-select form-control form-control-lg"
-                                data-max="6" data-search="on" multiple>
-                                <option value="default_option" disabled>- Cari Label -</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/001</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/002</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/003</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/004</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/005</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/006</option>
-                                <option value="KDK">Y.NMAB.VSS.002/160522/Ai.1/007</option>
-                                <option value="KDK">Y.NMSS.VSS.002/160522/Ai.1/001</option>
-                                <option value="KDK">Y.NMSS.VSS.002/160522/Ai.1/002</option>
-                                <option value="KDK">Y.NMSS.VSS.002/160522/Ai.1/003</option>
-                            </select>
+                            <select name="label[]" id="label-select" class="label-select form-control form-control-lg" data-max="6" data-search="on"></select>
+                        </div>
+                    </div>
+                    <div class="form-group view-sack-label">
+                        <label class="form-label" for="label-sack-select">Daftar Label Sak (Y)</label>
+                        <div class="form-control-wrap">
+                            <select name="label_detail[]" id="label-sack-select" class="label-sack-select form-control form-control-lg" data-max="6" data-search="on" multiple></select>
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Pallet Number</label>
+                        <label class="form-label" for="pallet-select">Pallet Number</label>
                         <div class="form-control-wrap">
                             <div class="form-control-select">
-                                <select class="form-control form-control-lg" data-search="on" id="supSelect">
-                                    <option value="default_option" disabled>- Pilih Kode Pallet -</option>
-                                    <option value="KDK">P/01</option>
-                                    <option value="KDK">P/02</option>
-                                    <option value="KDK">P/03</option>
-                                    <option value="KDK">P/04</option>
-                                    <option value="KDK">P/05</option>
-                                    <option value="KDK">P/06</option>
-                                    <option value="KDK">P/07</option>
-                                    <option value="KDK">P/08</option>
-                                    <option value="KDK">P/09</option>
-                                    <option value="KDK">P/10</option>
-                                </select>
+                                <select name="pallet[]" class="pallet-select form-control form-control-lg" data-search="on"></select>
                             </div>
                         </div>
                     </div>
-
-
-
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal"
-                            class="btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="btn btn-lg btn-primary">Simpan</button>
+                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light">Batal</button>
+                        <button type="button" class="button-reset-wip btn btn-lg btn-dark">Reset</button>
+                        <button type="submit" class="button-add-wip btn btn-lg btn-primary">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -362,7 +301,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detail Pallet - P/03</h5>
+                    <h5 class="modal-title">Detail Pallet - <b class="title-pallet-number">P/03</b></h5>
                     <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
@@ -373,15 +312,14 @@
                             <h6>Attention</h6>
                             <small class="text-secondary">
                                 <em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. 6 Karung <br>
-                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
-                                    class="badge badge-outline-danger">Full</span>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span class="badge badge-status-pallet">Full</span>
                             </small>
                         </div>
                     </div>
                     <div class="card card-preview">
                         <div class="card-inner">
                             <div class="table-responsive-xl">
-                                <table class="display table w-100">
+                                <table class="display table w-100 table-detail-finish">
                                     <thead>
                                         <tr>
                                             <th>No.</th>
@@ -389,40 +327,7 @@
                                             <th>Status</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="table-body">
-                                        <tr>
-                                            <td>1</td>
-                                            <td>Y.NMAB.VSS.002/160522/Ai.1/001</td>
-                                            <td><span class="badge badge-success">Lolos UV</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>Y.NMAB.VSS.002/160522/Ai.1/002</td>
-                                            <td><span class="badge badge-success">Lolos UV</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>3</td>
-                                            <td>Y.NMAB.VSS.002/160522/Ai.1/003</td>
-                                            <td><span class="badge badge-success">Lolos UV</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>4</td>
-                                            <td>Y.NMAB.VSS.002/160522/Ai.1/004</td>
-                                            <td><span class="badge badge-success">Lolos UV</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>5</td>
-                                            <td>Y.NMAB.VSS.002/160522/Ai.1/005</td>
-                                            <td><span class="badge badge-success">Lolos UV</span></td>
-                                        </tr>
-                                        <tr>
-                                            <td>6</td>
-                                            <td>Y.NMAB.VSS.002/160522/Ai.1/006</td>
-                                            <td><span class="badge badge-success">Lolos UV</span></td>
-                                        </tr>
-                                       
-
-                                    </tbody>
+                                    <tbody class="table-body"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -439,19 +344,60 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script type="text/javascript">
-        $(document).ready(function() {
+        function resetFormsWIP(data) {
+            $('.label-select').html('');
+            $('.label-sack-select').html('');
+            $('.pallet-select').html('');
+            $('.label-select').removeAttr('disabled', 'disabled');
+            $('.label-sack-select').removeAttr('disabled', 'disabled');
+            $('.pallet-select').removeAttr('disabled', 'disabled');
+        }
+
+        function reloadCountWIP(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
                 }
             });
             var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-wip-produksi') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-finish').html();
+                },
+                success: function(data) {
+                    $('.total-finish').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
 
-            $('.label-select').select2({
+        function getDetailUltraviolet(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('detail-ultraviolet-finish-wip-produksi', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $('.label-sack-select').select2({
+                allowClear: true,
                 placeholder: 'Pilih Label',
                 ajax: {
-                    url: '{{ route('label-transfer-produksi') }}',
+                    url: url,
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {
@@ -466,6 +412,322 @@
                     },
                     cache: true
                 }
+            });
+            return data;
+        }
+
+        function reloadTableFinish(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('detail-finish-wip-produksi', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    var table_detail_finish = $('.table-detail-finish').DataTable();
+                    table_detail_finish.destroy();
+                    $('.badge-status-pallet').removeClass('badge-outline-dark');
+                },
+                success: function(data) {
+                    $('.title-pallet-number').html(data.pallet);
+                    $('.badge-status-pallet').html(data.status_contains);
+                    $('.badge-status-pallet').addClass('badge-outline-' + data.status_color);
+                    console.log(data.pallet);
+                    table_detail_finish = $('.table-detail-finish').DataTable({
+                        data: data.table,
+                        columns: [{
+                                data: 'number',
+                                name: 'number',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'label',
+                                name: 'label',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'status',
+                                name: 'status',
+                                orderable: true,
+                                searchable: true
+                            }
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var table_detail_finish = $('.table-detail-finish').DataTable();
+            table_detail_finish.destroy();
+            $('.label-select').select2({
+                allowClear: true,
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('ultraviolet-finish-wip-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('.pallet-select').select2({
+                allowClear: true,
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('pallet-production-wip-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_finish = $('.table-finish').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-finish-wip-produksi') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'code_pallet',
+                        name: 'code_pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status_pallet',
+                        name: 'status_pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total_sack',
+                        name: 'total_sack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'by_product',
+                        name: 'by_product',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $(document).on('click', '.add-data', function() {
+                $('.label-select').html('');
+                $('.label-sack-select').html('');
+                $('.pallet-select').html('');
+                $('.label-select').removeAttr('disabled', 'disabled');
+                $('.label-sack-select').removeAttr('disabled', 'disabled');
+                $('.pallet-select').removeAttr('disabled', 'disabled');
+            });
+            $(document).on('click', '.edit-data', function() {
+
+            });
+            $(document).on('click', '.delete-data', function() {
+                var id = $(this).data('id');
+                var url_delete = '{{ route('hapus-wip-produksi', ['id' => ':data']) }}';
+                url_delete = url_delete.replace(':data', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus data ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_delete,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {},
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table-finish').DataTable().ajax.reload(null, false);
+                                    reloadCountWIP();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table-finish').DataTable().ajax.reload(null, false);
+                                    reloadCountWIP();
+                                    resetFormsWIP();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountTransferProduction();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
+            $(document).on('click', '.view-data', function() {
+                var id = $(this).data('id');
+                reloadTableFinish(id);
+            });
+            $(document).on('click', '.button-reset-wip', function() {
+                resetFormsWIP();
+            });
+            $(document).on('click', '.button-add-wip', function() {
+                var label = $('.label-select').val();
+                var label_detail = $('.label-sack-select').val();
+                var pallet = $('.pallet-select').val();
+                var url_add = '{{ route('tambah-wip-produksi') }}';
+                $.ajax({
+                    url: url_add,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        'label_ultraviolet': label,
+                        'label_detail_ultraviolet': label_detail,
+                        'pallet_production': pallet
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.button-close-modal').trigger('click');
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            resetFormsWIP();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.button-edit-wip', function() {
+
+            });
+            $('.label-select').on('change', function() {
+                var id = $(this).val();
+                getDetailUltraviolet(id);
+                $('.label-sack-select').html('');
+                $(this).attr('disabled', 'disabled');
+            });
+            $('.label-sack-select').on('change', function() {
+                if ($(this).val().length == 6 || $(this).val().length >= 6) {
+                    $(this).attr('disabled', 'disabled');
+                } else {
+                    $(this).removeAttr('disabled', 'disabled');
+                }
+            });
+            $('.pallet-select').on('change', function() {
+                $(this).removeAttr('disabled', 'disabled');
             });
         });
     </script>

@@ -28,7 +28,7 @@ return new class extends Migration
             $table->integer('status_final')->nullable();
             $table->float('total_berat', 10, 2)->nullable();
             $table->float('ketentuan_karung', 10, 2)->nullable();
-            $table->float('hasil_bagi_karung', 10, 2)->nullable();
+            $table->integer('hasil_bagi_karung')->nullable();
             $table->float('sisa_hasil_berat', 10, 2)->nullable();
             $table->integer('status_ultraviolet');
             $table->string('label_ultraviolet')->nullable();

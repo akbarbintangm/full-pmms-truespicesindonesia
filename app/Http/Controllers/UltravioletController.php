@@ -789,7 +789,7 @@ class UltravioletController extends Controller
                         $explodedLabel = explode('.', $replaceLabel);
                         $newLabelUltraviolet = $setCodeFinish.'.'.$setProductCode.'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine.$setCodeIO.'.'.$pluckShift;
                         $newLabelBarcodeUltraviolet = $setCodeFinish.$setProductCode.$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine.$setCodeIO.$pluckShift;
-                        $totalWeights = $viewPrintAllFinishLabel->total_berat;
+                        $totalWeights = $viewPrintAllFinishLabel->berat_netto_ultraviolet;
                         $idLoop = $viewPrintAllFinishLabel->id;
                         $BladeElement = '
                             <div class="card card-preview loop-print-finish" data-id="'.$idLoop.'" data-label="'.$newLabelUltraviolet.'">
@@ -1204,7 +1204,6 @@ class UltravioletController extends Controller
                 ];
             }
         }
-        //return $dataReturnLabel;
         DB::table('histories')->insert($updateHistoryPrint);
         return view('produksi/share-line/print-semua-finish-ultraviolet',
             compact('printAllFinishLabel')

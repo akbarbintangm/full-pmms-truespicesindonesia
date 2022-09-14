@@ -379,8 +379,13 @@ Route::middleware(['auth'])->group(function () {
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {
         Route::get('/wip-produksi', 'index')->name('wip-produksi');
-        Route::get('/wip-produksi/all', 'get_share_line')->name('all-wip-produksi');
-        Route::get('/wip-produksi/count', 'get_count_share_line')->name('count-wip-produksi');
+        Route::get('/wip-produksi/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
+        Route::get('/wip-produksi/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
+        Route::get('/wip-produksi/count', 'get_count_wip')->name('count-wip-produksi');
+        Route::get('/wip-produksi/finish', 'get_finish_wip')->name('finish-wip-produksi');
+        Route::get('/wip-produksi/view/ultraviolet/finish', 'get_ultraviolet_finish')->name('ultraviolet-finish-wip-produksi');
+        Route::get('/wip-produksi/view/ultraviolet/finish/detail/{id}', 'get_detail_ultraviolet_finish')->name('detail-ultraviolet-finish-wip-produksi');
+        Route::get('/wip-produksi/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
         Route::get('/wip-produksi/add', 'store')->name('tambah-wip-produksi');
         Route::get('/wip-produksi/{id}/update', 'update')->name('update-wip-produksi');
         Route::get('/wip-produksi/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
