@@ -7,7 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HistoryController;
 use App\Http\Controllers\WebsiteController; /* Unused */
 use App\Http\Controllers\TransactionController; /* Unused */
-use App\Http\Controllers\ReportController; /* Unused */
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RawMaterialController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SackWeightController;
@@ -124,8 +124,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/berat-sak/{id}/destroy', 'destroy')->name('hapus-berat-sak');
     });
     /* Master Data */
+    /* Bahan Baku */
     Route::controller(RawMaterialController::class)->group(function () {
-        /* Bahan Baku */
         Route::get('/bahan-baku', 'index')->name('bahan-baku');
         Route::get('/bahan-baku/all', 'get_all_raw_material')->name('all-bahan-baku');
         Route::get('/bahan-baku/last-id', 'get_last_id_raw_material')->name('last-id-bahan-baku');
@@ -389,8 +389,23 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip-produksi/add', 'store')->name('tambah-wip-produksi');
         Route::get('/wip-produksi/{id}/update', 'update')->name('update-wip-produksi');
         Route::get('/wip-produksi/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
+    });
 
-        Route::get('/detail-wip-produksi', 'detail_wip')->name('detail-wip-produksi');
+    /* Reports */
+    /* Incoming */
+    Route::controller(ReportController::class)->group(function () {
+        Route::get('/reports/incoming/global', 'incoming_global')->name('incoming-global');
+        Route::get('/reports/incoming/summary', 'incoming_summary')->name('incoming-summary');
+        Route::get('/reports/transfer/global', 'transfer_global')->name('transfer-global');
+        Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');
+        Route::get('/reports/cracking/global', 'cracking_global')->name('cracking-global');
+        Route::get('/reports/cracking/summary', 'cracking_summary')->name('cracking-summary');
+        Route::get('/reports/share-line/global', 'share_line_global')->name('share-line-global');
+        Route::get('/reports/share-line/summary', 'share_line_summary')->name('share-line-summary');
+        Route::get('/reports/reprocess/global', 'reprocess_global')->name('reprocess-global');
+        Route::get('/reports/reprocess/summary', 'reprocess_summary')->name('reprocess-summary');
+        Route::get('/reports/wip/global', 'wip_global')->name('wip-global');
+        Route::get('/reports/wip/summary', 'wip_summary')->name('wip-summary');
     });
 
     // Incoming

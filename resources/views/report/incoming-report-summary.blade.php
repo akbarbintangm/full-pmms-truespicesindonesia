@@ -9,19 +9,19 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
     <title>TruSpices Indonesia</title>
-    <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}">
+    {{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
     {{-- Fonts --}}
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
     {{-- StyleSheets --}}
-    <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
     <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
-    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}"> --}}
 </head>
 
 <body class="bg-white p-1">
     <div class="text-center">
-        <img src="{{ asset('lib/images/logo-full.png') }}" width="70" class="img-fluid text-center" alt="">
+        {{-- <img src="{{ asset('lib/images/logo-full.png') }}" width="70" class="img-fluid text-center" alt=""> --}}
         <h3 class="mt-3">PT. Truespices Indonesia</h3>
         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, <br> Sidoarjo Regency, East Java
             61261</p>
@@ -63,7 +63,7 @@
                     <td>: 35 Kg</td>
                 </tr>
             </thead>
-            
+
         </table>
     </div>
 
@@ -86,7 +86,7 @@
                     <td>30.7</td>
                     <td>- 4.7</td>
                 </tr>
-                
+
             </tbody>
         </table>
     </div>
@@ -117,7 +117,7 @@
                     <td class="font-weight-bold">(Finance)</td>
                     <td class="font-weight-bold">(Direktur)</td>
                 </tr>
-                
+
             </tbody>
         </table>
     </div>
