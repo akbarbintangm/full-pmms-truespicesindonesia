@@ -394,7 +394,7 @@
             </div>
         </div>
     </div>
-    
+
     <div class="modal fade" id="print-summary">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
@@ -420,6 +420,14 @@
                         </div>
                         <div class="form-group"> <label class="form-label">Datepicker</label>
                             <div class="form-control-wrap"> <input type="text" class="form-control date-picker">
+                            </div>
+                        </div>
+                        <div class="form-group"> <label class="form-label">No. Plat Truk</label>
+                            <div class="form-control-wrap"> <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="form-group"> <label class="form-label">No. Container</label>
+                            <div class="form-control-wrap"> <input type="text" class="form-control">
                             </div>
                         </div>
                         <div class="row text-right">
