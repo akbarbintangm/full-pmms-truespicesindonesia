@@ -11,6 +11,6 @@ class IncomingReportsSummary implements FromView
 {
     public function view(): View
     {
-        return view('report.incoming-report-summary');
+        return view('report.incoming-summary');
     }
 }

@@ -43,39 +43,30 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
                                                                 Label</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
 
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-toggle="modal"
-                                                                            data-target="#print-global"><span>Global</span></a>
+                                                                    <li><a data-toggle="modal" data-target="#print-global"><span>Global</span></a>
                                                                     </li>
-                                                                    <li><a data-toggle="modal"
-                                                                            data-target="#print-summary"><span>Summary</span></a>
+                                                                    <li><a data-toggle="modal" data-target="#print-summary"><span>Summary</span></a>
                                                                     </li>
 
                                                                 </ul>
@@ -104,8 +95,7 @@
                                                             <div class="amount count-total-label">{{ $countTotalLabel }}
                                                             </div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -171,25 +161,21 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. PO</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="no_po" type="number" class="form-control" required
-                                    id="inPO" placeholder="Cth: 0001">
+                                <input autocomplete="off" name="no_po" type="number" class="form-control" required id="inPO" placeholder="Cth: 0001">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Berat Estimasi</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="number"
-                                    class="form-control" required placeholder="Cth: 10 Kg">
+                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="number" class="form-control" required placeholder="Cth: 10 Kg">
                             </div>
                         </div>
                     </div>
-                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
-                                title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
                     <div class="card card-preview">
                         <div class="card-inner text-center">
                             <h4>
-                                <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span
-                                    class="h4" id="valSup">FRD</span>.<span class="h4"
+                                <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span class="h4"
                                     id="valPO">0</span>
                             </h4>
                         </div>
@@ -224,8 +210,7 @@
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled"
-                                                type="text" class="form-control">
+                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled" type="text" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -233,8 +218,7 @@
                                     <label class="form-label">Supplier</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="supSelectDisabled"
-                                                type="text" class="form-control">
+                                            <input autocomplete="off" disabled name="" id="supSelectDisabled" type="text" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -243,20 +227,17 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" disabled name="" id="inPODisabled"
-                                            type="number" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="inPODisabled" type="number" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input autocomplete="off" disabled name="" id="estimasiDisabled"
-                                            type="number" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="number" class="form-control">
                                     </div>
                                 </div>
                             </div>
-                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
-                                        title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
                             <div class="card card-preview bg-secondary text-light">
                                 <div class="card-inner text-center text-light">
                                     <h4 class="text-light">
@@ -273,10 +254,8 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" type="number" name="id" id="id"
-                                            class="form-control" hidden>
-                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate"
-                                            data-search="on">
+                                        <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate" data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Bahan Baku -
                                             </option>
                                         </select>
@@ -285,8 +264,7 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Supplier</label>
                                     <div class="form-control-wrap">
-                                        <select name="supplier" class="form-control" id="supSelectUpdate"
-                                            data-search="on">
+                                        <select name="supplier" class="form-control" id="supSelectUpdate" data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Supplier -
                                             </option>
                                         </select>
@@ -297,26 +275,21 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" name="no_po" id="inPOUpdate" type="text"
-                                            class="form-control" required placeholder="Cth: 0001">
+                                        <input autocomplete="off" name="no_po" id="inPOUpdate" type="text" class="form-control" required placeholder="Cth: 0001">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input autocomplete="off" name="berat_estimasi" id="berat_estimasi_update"
-                                            type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                        <input autocomplete="off" name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required placeholder="Cth: 10 Kg">
                                     </div>
                                 </div>
                             </div>
-                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
-                                        title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
                             <div class="card card-preview">
                                 <div class="card-inner text-center">
                                     <h4>
-                                        <span class="h4">X</span>.<span class="h4"
-                                            id="valBBUpdate">XX</span>.<span class="h4"
-                                            id="valSupUpdate">XXX</span>.<span class="h4"
+                                        <span class="h4">X</span>.<span class="h4" id="valBBUpdate">XX</span>.<span class="h4" id="valSupUpdate">XXX</span>.<span class="h4"
                                             id="valPOUpdate">0000</span>
                                     </h4>
                                 </div>
@@ -350,26 +323,20 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-control" data-search="on">
-                                    <option value="" selected disabled>- Pilih Label -</option>
-                                    <option value="">Label 1</option>
-                                    <option value="">Label 2</option>
-                                    <option value="">Label 3</option>
-                                    <option value="">Label 4</option>
+                                <select class="label-select form-control" data-search="on">
                                 </select>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Tanggal Kedatangan</label>
                             <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group"> <input autocomplete="off"
-                                        type="text" class="form-control" />
-                                    <div class="input-group-addon">TO</div> <input autocomplete="off" type="text"
-                                        class="form-control" />
+                                <div class="input-daterange date-picker-range input-group">
+                                    <input autocomplete="off" type="text" class="date-start form-control">
+                                    <div class="input-group-addon">TO</div>
+                                    <input autocomplete="off" type="text" class="date-end form-control">
                                 </div>
                             </div>
                         </div>
-
                         <div class="row text-right">
                             <div class="col"></div>
                             <div class="col"></div>
@@ -381,8 +348,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -409,25 +375,25 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="form-control" data-search="on">
-                                    <option value="" selected disabled>- Pilih Label -</option>
-                                    <option value="">Label 1</option>
-                                    <option value="">Label 2</option>
-                                    <option value="">Label 3</option>
-                                    <option value="">Label 4</option>
-                                </select>
+                                <select class="label-select form-control" data-search="on"></select>
                             </div>
                         </div>
-                        <div class="form-group"> <label class="form-label">Datepicker</label>
-                            <div class="form-control-wrap"> <input type="text" class="form-control date-picker">
+                        <div class="form-group">
+                            <label class="form-label">Datepicker</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="date form-control date-picker">
                             </div>
                         </div>
-                        <div class="form-group"> <label class="form-label">No. Plat Truk</label>
-                            <div class="form-control-wrap"> <input type="text" class="form-control">
+                        <div class="form-group">
+                            <label class="form-label">No. Plat Truk</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="truck-number form-control">
                             </div>
                         </div>
-                        <div class="form-group"> <label class="form-label">No. Container</label>
-                            <div class="form-control-wrap"> <input type="text" class="form-control">
+                        <div class="form-group">
+                            <label class="form-label">No. Container</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="container form-control">
                             </div>
                         </div>
                         <div class="row text-right">
@@ -441,8 +407,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -858,6 +823,122 @@
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            reloadDotsNotifications();
+                            resetInputForm();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.btn-global-print', function(e) {
+                e.preventDefault();
+                var label = $('.label-select').val();
+                var date_start = $('.date-start').val();
+                var date_end = $('.date-end').val();
+                $.ajax({
+                    url: '{{ route('incoming-global') }}',
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        label: label,
+                        date_start: date_start,
+                        date_end: date_end
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            reloadDotsNotifications();
+                            resetInputForm();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.btn-summary-print', function(e) {
+                e.preventDefault();
+                var label = $('.label-select').val();
+                var date = $('.date').val();
+                var truck_number = $('.truck-number').val();
+                var container = $('.container').val();
+                $.ajax({
+                    url: '{{ route('incoming-summary') }}',
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        label: label,
+                        date: date,
+                        truck_number: truck_number,
+                        container: container
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountLabel();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
                                 title: data.message,
                                 showConfirmButton: false,
                                 timer: 5000,

@@ -22,12 +22,12 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
-    public function incoming_global()
+    public function incoming_global(Request $request)
     {
-        return Excel::download(new IncomingReportsGlobal, 'incoming_reports_global.xlsx');
+        return (new IncomingReportsGlobal)->label(1)->download('incoming_reports_global.xlsx');
     }
 
-    public function incoming_summary()
+    public function incoming_summary(Request $request)
     {
         return Excel::download(new IncomingReportsSummary, 'incoming_reports_summary.xlsx');
     }
