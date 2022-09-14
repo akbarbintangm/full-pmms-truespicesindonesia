@@ -30,15 +30,15 @@ class IncomingReportsGlobal implements FromView
         return $this;
     }
 
-    public function startDate(int $startDate)
+    public function startDate(string $startDate)
     {
-        $this->start_date = $start_date;
+        $this->start_date = $startDate;
         return $this;
     }
 
-    public function endDate(int $endDate)
+    public function endDate(string $endDate)
     {
-        $this->end_date = $end_date;
+        $this->end_date = $endDate;
         return $this;
     }
 
@@ -53,8 +53,7 @@ class IncomingReportsGlobal implements FromView
                 'label_details.*',
                 'raw_materials.nama_bahan_baku',
             )->where('labels.id',$this->idl)
-            ->whereBetween('label_details.created_at', array($this->start_date, $this->end_date))
-            ->whereBetween('label_details.created_at', array($this->start_date, $this->end_date))
+            //->whereBetween('label_details.created_at', [$this->start_date, $this->end_date])
             ->get();
         return view('report.incoming-global', [
             'dataGlobal' => $dataGlobal,

@@ -32,6 +32,34 @@ class LabelController extends Controller
         ));
     }
 
+    public function get_label(Request $request)
+    {
+        if($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('labels')
+                        ->select('labels.*')
+                        ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('productions')
+                        ->select('labels.*')
+                        ->where('labels.label', 'LIKE', "%$term%")
+                        ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_count_label_print(Request $request) {
         if ($request->ajax()) {
             $countTotalLabel = DB::table('labels')->where('status',1)->count();

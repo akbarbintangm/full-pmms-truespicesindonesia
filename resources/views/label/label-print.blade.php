@@ -323,7 +323,7 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="label-select form-control" data-search="on">
+                                <select class="label-select label-select-global form-control" data-search="on">
                                 </select>
                             </div>
                         </div>
@@ -375,7 +375,7 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="label-select form-control" data-search="on"></select>
+                                <select class="label-select label-select-summary form-control" data-search="on"></select>
                             </div>
                         </div>
                         <div class="form-group">
@@ -473,6 +473,25 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            $('.label-select').select2({
+                placeholder: 'Pilih Bahan Baku',
+                ajax: {
+                    url: '{{ route('get-label-print') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             $('#bbSelect').select2({
                 placeholder: 'Pilih Bahan Baku',
                 ajax: {
@@ -857,118 +876,52 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var label = $('.label-select').val();
+                var label = $('.label-select-global').val();
                 var date_start = $('.date-start').val();
                 var date_end = $('.date-end').val();
-                $.ajax({
-                    url: '{{ route('incoming-global') }}',
-                    method: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        label: label,
-                        date_start: date_start,
-                        date_end: date_end
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountLabel();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.button-close-modal').trigger('click');
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountLabel();
-                            reloadDotsNotifications();
-                            resetInputForm();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
-                    }
+                var url = '{{ route('incoming-global') }}?label=:label&date_start=:date_start&date_end=:date_end';
+                url = url.replace(':label', label);
+                url = url.replace(':date_start', date_start);
+                url = url.replace(':date_end', date_end);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
             $(document).on('click', '.btn-summary-print', function(e) {
                 e.preventDefault();
-                var label = $('.label-select').val();
+                var label = $('.label-select-summary').val();
                 var date = $('.date').val();
                 var truck_number = $('.truck-number').val();
                 var container = $('.container').val();
-                $.ajax({
-                    url: '{{ route('incoming-summary') }}',
-                    method: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        label: label,
-                        date: date,
-                        truck_number: truck_number,
-                        container: container
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountLabel();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.button-close-modal').trigger('click');
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountLabel();
-                            reloadDotsNotifications();
-                            resetInputForm();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
-                    }
+                var url = '{{ route('incoming-summary') }}?label=:label&date=:date&truck_number=:truck_number&container=:container';
+                url = url.replace(':label', label);
+                url = url.replace(':date', date);
+                url = url.replace(':truck_number', truck_number);
+                url = url.replace(':container', container);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
         });

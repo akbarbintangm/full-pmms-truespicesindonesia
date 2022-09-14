@@ -29,38 +29,39 @@
     <hr class="mx-5">
     <div class="text-center">
         <h4>Summary Report <br>
-            <span class="h6 text-gray">Incoming Bahan Baku</span></h4>
+            <span class="h6 text-gray">Incoming Bahan Baku</span>
+        </h4>
     </div>
     <div class="table-responsive my-5 px-5">
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
                     <th scope="col" class="px-4">Nama Material</th>
-                    <td>: Nutmeg ABCD</td>
+                    <td>: {{ $dataLabel->nama_bahan_baku }}</td>
                 </tr>
                 <tr>
                     <th scope="col" class="px-4">Supplier :</th>
-                    <td>: Recall Verstegen</td>
+                    <td>: {{ $dataLabel->nama_supplier }}</td>
                 </tr>
                 <tr>
                     <th scope="col" class="px-4">No. PO</th>
-                    <td>: 0001</td>
+                    <td>: {{ $dataLabel->no_po }}</td>
                 </tr>
                 <tr>
                     <th scope="col" class="px-4">Tgl. Kedatangan</th>
-                    <td>: {{ date('l, d M Y') }}</td>
+                    <td>: {{ date('l, d M Y', strtotime($dataLabel->created_at)) }}</td>
                 </tr>
                 <tr>
                     <th scope="col" class="px-4">No. Plat Truk</th>
-                    <td>:</td>
+                    <td>: {{ $truckNumber }}</td>
                 </tr>
                 <tr>
                     <th scope="col" class="px-4">No. Container</th>
-                    <td>:</td>
+                    <td>: {{ $container }}</td>
                 </tr>
                 <tr>
                     <th scope="col" class="px-4">Berat Est.</th>
-                    <td>: 35 Kg</td>
+                    <td>: {{ $dataLabel->berat_estimasi }} Kg</td>
                 </tr>
             </thead>
         </table>
@@ -79,11 +80,11 @@
             </thead>
             <tbody class="text-center">
                 <tr>
-                    <td>160</td>
-                    <td>30.9</td>
-                    <td>0.2</td>
-                    <td>30.7</td>
-                    <td>- 4.7</td>
+                    <td>{{ $sumSackTotal }}</td>
+                    <td>{{ $sumBrutoTotal }}</td>
+                    <td>{{ $pluckDataSack }}</td>
+                    <td>{{ $sumNettoTotal }}</td>
+                    <td>{{ $deviationTotal }}</td>
                 </tr>
 
             </tbody>

@@ -24,11 +24,26 @@ class ReportController extends Controller
 {
     public function incoming_global(Request $request)
     {
-        return (new IncomingReportsGlobal)->label(1)->download('incoming_reports_global.xlsx');
+        $dateStart = date('Y-m-d', strtotime($request['date_start']));
+        $dateEnd = date('Y-m-d', strtotime($request['date_end']));
+        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('incoming_reports_global.xlsx');
+        if($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
     }
 
     public function incoming_summary(Request $request)
     {
-        return Excel::download(new IncomingReportsSummary, 'incoming_reports_summary.xlsx');
+        $date = date('Y-m-d', strtotime($request['date']));
+        $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('incoming_reports_summary.xlsx');
+        if($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
     }
 }
