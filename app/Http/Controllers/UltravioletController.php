@@ -185,6 +185,7 @@ class UltravioletController extends Controller
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
@@ -384,9 +385,9 @@ class UltravioletController extends Controller
                         </button>
                     ';
                     $reset = '
-                        <a data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                        <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
                             <em class="icon ni ni-undo"></em>
-                        </a>
+                        </button>
                     ';
                     $arrayDataFinish[$key] = [
                         'number'=>$newKeyUVFinish,
@@ -482,14 +483,14 @@ class UltravioletController extends Controller
                     </span>
                 ';
                 $save = '
-                    <a data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-print-button-'.$newKey.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
+                    <button data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-print-button-'.$newKey.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
                         <em class="icon ni ni-check"></em>
-                    </a>
+                    </button>
                 ';
                 $reset = '
-                    <a data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reset-row-'.$newKey.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
+                    <button data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reset-row-'.$newKey.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
                         <em class="icon ni ni-undo"></em>
-                    </a>
+                    </button>
                 ';
                 $arrayDataFinish[] = [
                     'number'=>$newKey,
@@ -581,12 +582,18 @@ class UltravioletController extends Controller
                         UV
                     </span>
                 ';
+                $reset = '
+                    <button data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reset-row-'.$newKey.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block disabled" disabled="disabled">
+                        <em class="icon ni ni-undo"></em>
+                    </button>
+                ';
                 $dataReject[$key] = [
                     'check'=>$checkPrint,
                     'number'=>$newKey,
                     'product'=>$productLists,
                     'total_weights'=>$totalWeights,
                     'status'=>$statusUV,
+                    'reset'=>$reset,
                     'code'=>1
                 ];
                 $lastKeyReject = $newKey;
@@ -612,12 +619,18 @@ class UltravioletController extends Controller
                         UV
                     </span>
                 ';
+                $reset = '
+                    <button data-id="'.$lastKeyCutting.'" data-idx="'.$lastKeyCutting.'" id="reset-row-'.$lastKeyCutting.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block disabled" disabled="disabled">
+                        <em class="icon ni ni-undo"></em>
+                    </button>
+                ';
                 $dataReject[$key] = [
                     'check'=>$checkPrint,
                     'number'=>$lastKeyCutting,
                     'product'=>$productLists,
                     'total_weights'=>$totalWeights,
                     'status'=>$statusUV,
+                    'reset'=>$reset,
                     'code'=>1
                 ];
             }
@@ -630,6 +643,7 @@ class UltravioletController extends Controller
                     </div>
                 ';
                 $productLists = '
+                    <input type="hidden" id="loop-delete" class="loop-delete" data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->id.'" data-product="'.$dataRejectUltraviolet->produk_bahan_baku.'" hidden>
                     <b id="product-name-'.$dataRejectUltraviolet->id.'" class="product-name">'.$dataRejectUltraviolet->produk_bahan_baku.'</b>
                 ';
                 $totalWeights = '
@@ -641,12 +655,18 @@ class UltravioletController extends Controller
                         UV
                     </span>
                 ';
+                $reset = '
+                    <button data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->id.'" id="reset-row-'.$dataRejectUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                        <em class="icon ni ni-undo"></em>
+                    </button>
+                ';
                 $dataReject[$key] = [
                     'check'=>$checkPrint,
                     'number'=>$key+1,
                     'product'=>$productLists,
                     'total_weights'=>$totalWeights,
                     'status'=>$statusUV,
+                    'reset'=>$reset,
                     'code'=>1
                 ];
             }

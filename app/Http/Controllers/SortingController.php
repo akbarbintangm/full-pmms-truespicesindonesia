@@ -1373,6 +1373,14 @@ class SortingController extends Controller
     {
         if ($request->ajax()) {
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+            $pluck_status = DB::table('sortings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('status_sorting')
+                ->first();
             $pluck_product = DB::table('sortings')
                 ->where('id', $zid)
                 ->where('id_share_line', $id)
@@ -1380,6 +1388,14 @@ class SortingController extends Controller
                 ->where('id_label', $idl)
                 ->where('no_bagian', $sid)
                 ->pluck('produk_bahan_baku')
+                ->first();
+            $pluck_reprocess_status = DB::table('sortings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('total_reproses')
                 ->first();
             $get_netto_cracking = DB::table('crackings')
                 ->select('crackings.*')
@@ -1400,120 +1416,172 @@ class SortingController extends Controller
                 ->where('sortings.no_bagian', $sid)
                 ->select('sortings.status_sorting')
                 ->first();
-            if(!$dataSortingForDelete) {
-                DB::table('crackings')
-                ->where('crackings.id_production', $idp)
-                ->where('crackings.id_label', $idl)
-                ->where('crackings.no_bagian', $sid)
-                ->update(array(
-                    'status' => 0,
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
-                ));
-                DB::table('histories')
-                ->insert([
-                    'name_history' => 'Update Cracking',
-                    'content_history' => 'Update Cracking - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
-                    'alert_history' => 'warning',
-                    'action_history' => 'edit',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
-                ]);
-                if ($delete_sorting) {
-                    $getFinishSorting = DB::table('sortings')
-                        ->where('sortings.id_share_line', $id)
-                        ->where('sortings.id_production', $idp)
-                        ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian',$sid)
-                        ->where('sortings.status_sorting',1)
-                        ->select('sortings.*')
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->sum();
-                    $getRejectSorting = DB::table('sortings')
-                        ->where('sortings.id_share_line', $id)
-                        ->where('sortings.id_production', $idp)
-                        ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian',$sid)
-                        ->where('sortings.status_sorting',0)
-                        ->select('sortings.*')
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->sum();
-                    $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
-                    DB::table('sortings')
-                        ->where('sortings.id_share_line', $id)
-                        ->where('sortings.id_production', $idp)
-                        ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian',$sid)
-                        ->update(array(
-                            'susut_sorting' => $shrinkSorting,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
+            if($pluck_reprocess_status >= 1) {
+                if($pluck_status == 1) {
+                    $updateReprocess = DB::table('reprocesses')
+                    ->where('reprocesses.id_share_line', $id)
+                    ->where('reprocesses.id_production', $idp)
+                    ->where('reprocesses.id_label', $idl)
+                    ->where('reprocesses.total_reproses',$pluck_reprocess_status)
+                    ->update(array(
+                        'transfer_finish_sorting' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
                     ));
                     DB::table('histories')
                     ->insert([
-                        'name_history' => 'Delete Sortir',
-                        'content_history' => 'Delete Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
-                        'alert_history' => 'danger',
-                        'action_history' => 'trash',
+                        'name_history' => 'Update Reprocess',
+                        'content_history' => 'Update Reproses - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
                         'status' => 1,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
-                } else {
-                    return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir dari Reproces berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                } else if($pluck_status == 0) {
+                    $updateReprocess = DB::table('reprocesses')
+                    ->where('reprocesses.id_share_line', $id)
+                    ->where('reprocesses.id_production', $idp)
+                    ->where('reprocesses.id_label', $idl)
+                    ->where('reprocesses.total_reproses',$pluck_reprocess_status)
+                    ->update(array(
+                        'transfer_reject_sorting' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                    DB::table('histories')
+                    ->insert([
+                        'name_history' => 'Update Reprocess',
+                        'content_history' => 'Update Reproses - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir dari Reproces berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                 }
-            } else {
-                if ($delete_sorting) {
-                    $getFinishSorting = DB::table('sortings')
-                        ->where('sortings.id_share_line', $id)
-                        ->where('sortings.id_production', $idp)
-                        ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian',$sid)
-                        ->where('sortings.status_sorting',1)
-                        ->select('sortings.*')
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->sum();
-                    $getRejectSorting = DB::table('sortings')
-                        ->where('sortings.id_share_line', $id)
-                        ->where('sortings.id_production', $idp)
-                        ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian',$sid)
-                        ->where('sortings.status_sorting',0)
-                        ->select('sortings.*')
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->sum();
-                    $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
-                    DB::table('sortings')
-                        ->where('sortings.id_share_line', $id)
-                        ->where('sortings.id_production', $idp)
-                        ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian',$sid)
-                        ->update(array(
-                            'susut_sorting' => $shrinkSorting,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
+            } else if($pluck_reprocess_status == 0 || $pluck_reprocess_status == null || $pluck_reprocess_status <= 0) {
+                if(!$dataSortingForDelete) {
+                    DB::table('crackings')
+                    ->where('crackings.id_production', $idp)
+                    ->where('crackings.id_label', $idl)
+                    ->where('crackings.no_bagian', $sid)
+                    ->update(array(
+                        'status' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
                     ));
                     DB::table('histories')
                     ->insert([
-                        'name_history' => 'Delete Sortir',
-                        'content_history' => 'Delete Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
-                        'alert_history' => 'danger',
-                        'action_history' => 'trash',
+                        'name_history' => 'Update Cracking',
+                        'content_history' => 'Update Cracking - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
                         'status' => 1,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                    if ($delete_sorting) {
+                        $getFinishSorting = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$sid)
+                            ->where('sortings.status_sorting',1)
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $getRejectSorting = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$sid)
+                            ->where('sortings.status_sorting',0)
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                        DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$sid)
+                            ->update(array(
+                                'susut_sorting' => $shrinkSorting,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                        ));
+                        DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Delete Sortir',
+                            'content_history' => 'Delete Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                            'alert_history' => 'danger',
+                            'action_history' => 'trash',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
+                    }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
+                    if ($delete_sorting) {
+                        $getFinishSorting = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$sid)
+                            ->where('sortings.status_sorting',1)
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $getRejectSorting = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$sid)
+                            ->where('sortings.status_sorting',0)
+                            ->select('sortings.*')
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+                        DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.no_bagian',$sid)
+                            ->update(array(
+                                'susut_sorting' => $shrinkSorting,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                        ));
+                        DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Delete Sortir',
+                            'content_history' => 'Delete Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                            'alert_history' => 'danger',
+                            'action_history' => 'trash',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                        return json_encode(['code' => 1, 'message' => 'Hapus Sortir berhasil. Cracking. : '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Sortir gagal dihapus, mohon coba sekali lagi.']);
+                    }
                 }
             }
         } else {

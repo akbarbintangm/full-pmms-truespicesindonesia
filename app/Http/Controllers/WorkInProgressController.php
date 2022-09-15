@@ -74,6 +74,10 @@ class WorkInProgressController extends Controller
     {
         if($request->ajax()) {
             $term = trim($request->q);
+            $check_db = DB::table('work_in_progress_details')
+                        ->where('work_in_progress_details.id_ultraviolet',$id)
+                        ->select('work_in_progress_details.no_bagian')
+                        ->get();
             if (empty($term)) {
                 $tags = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
@@ -88,9 +92,23 @@ class WorkInProgressController extends Controller
                 foreach($dataTag as $key=>$dataTag){
                     $newKey = $dataTag+1;
                     $newDataTag = $tags->label_ultraviolet . '/' . $newKey;
-                    $formatted_tags[] = ['id' => $newKey, 'text' => $newDataTag];
+                    $check_last_db = DB::table('work_in_progress_details')
+                        ->where('work_in_progress_details.id_ultraviolet',$id)
+                        ->where('work_in_progress_details.no_bagian',$newKey)
+                        ->first();
+                    if((!$check_last_db) || ($check_last_db === null)) {
+                        $formatted_all_tags[] = ['id' => $newKey, 'text' => $newDataTag];
+                    }
+                    else if(($check_last_db) && (strpos($check_db, $newKey) !== false)) {
+                        unset($check_db[$key]);
+                        $formatted_tags[] = ['id' => $newKey, 'text' => $newDataTag[$key]];
+                    }
                 }
-                return response()->json($formatted_tags);
+                if($formatted_all_tags) {
+                    return response()->json($formatted_all_tags);
+                } else if($formatted_tags) {
+                    return response()->json($formatted_tags);
+                }
             }
             $tags = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
@@ -107,9 +125,23 @@ class WorkInProgressController extends Controller
             foreach($dataTag as $key=>$dataTag){
                 $newKey = $dataTag+1;
                 $newDataTag = $tags->label_ultraviolet . '/' . $newKey;
-                $formatted_tags[] = ['id' => $newKey, 'text' => $newDataTag];
+                $check_last_db = DB::table('work_in_progress_details')
+                    ->where('work_in_progress_details.id_ultraviolet',$id)
+                    ->where('work_in_progress_details.no_bagian',$newKey)
+                    ->first();
+                if((!$check_last_db) || ($check_last_db === null)) {
+                    $formatted_all_tags[] = ['id' => $newKey, 'text' => $newDataTag];
+                }
+                else if(($check_last_db) && (strpos($check_db, $newKey) !== false)) {
+                    unset($check_db[$key]);
+                    $formatted_tags[] = ['id' => $newKey, 'text' => $newDataTag[$key]];
+                }
             }
-            return response()->json($formatted_tags);
+            if($formatted_all_tags) {
+                return response()->json($formatted_all_tags);
+            } else if($formatted_tags) {
+                return response()->json($formatted_tags);
+            }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
@@ -120,14 +152,14 @@ class WorkInProgressController extends Controller
         if($request->ajax()) {
             $term = trim($request->q);
             if (empty($term)) {
-                $tags = DB::table('pallet_productions')->select('pallet_productions.*')->get();
+                $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.status',1)->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
                 return response()->json($formatted_tags);
             }
-            $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.pallet_code', 'LIKE', "%$term%")->get();
+            $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.status',1)->where('pallet_productions.pallet_code', 'LIKE', "%$term%")->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
                 $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
@@ -323,7 +355,7 @@ class WorkInProgressController extends Controller
                     'id_work_in_progress'=>$addWIP,
                     'id_pallet_production'=>$palletProduction,
                     'id_ultraviolet'=>$labelUltraviolet,
-                    'no_bagian'=>$newKey,
+                    'no_bagian'=>$labelDetailUltraviolet,
                     'status'=>0,
                     'created_by'=>Auth::user()->id,
                     'created_at'=>Carbon::now(),
@@ -333,6 +365,13 @@ class WorkInProgressController extends Controller
             }
             $addDetailWIP = DB::table('work_in_progress_details')->insert($dataDetailWIP);
             if($addWIP && $addDetailWIP) {
+                $updatePallet = DB::table('pallet_productions')
+                    ->where('pallet_productions.id',$palletProduction)
+                    ->update(array(
+                        'status'=>0,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
                 $addWIPHistories = DB::table('histories')
                     ->insert([
                         'name_history'=>'Add WIP',
@@ -407,6 +446,13 @@ class WorkInProgressController extends Controller
                 ->where('work_in_progress_details.id_work_in_progress',$id)
                 ->delete();
             if($deleteDataWIP && $deleteDataDetailWIP) {
+                $updatePallet = DB::table('pallet_productions')
+                    ->where('pallet_productions.id',$dataWIP->id_pallet_production)
+                    ->update(array(
+                        'status'=>1,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
                 DB::table('histories')
                     ->insert([
                         'name_history'=>'Delete WIP',

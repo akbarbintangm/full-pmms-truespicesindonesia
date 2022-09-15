@@ -24,7 +24,7 @@ class PalletProductionController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        $countTotalPallet = DB::table('pallet_productions')->where('status',1)->count();
+        $countTotalPallet = DB::table('pallet_productions')/* ->where('status',1) */->count();
         return view('master/pallet', compact(
             'firstName',
             'lastName',
@@ -53,7 +53,7 @@ class PalletProductionController extends Controller
 
     public function get_count_pallets(Request $request) {
         if ($request->ajax()) {
-            $countTotalPallet = DB::table('pallet_productions')->where('status',1)->count();
+            $countTotalPallet = DB::table('pallet_productions')/* ->where('status',1) */->count();
             if ($countTotalPallet) {
                 return json_encode(['code'=>1,'count'=>$countTotalPallet]);
             } else {
@@ -75,7 +75,7 @@ class PalletProductionController extends Controller
                         'pallet_productions.created_at',
                         'users1.name as created_by'
                     )
-                    ->where('pallet_productions.status',1)
+                    /* ->where('pallet_productions.status',1) */
                     ;
             return Datatables::of($dataPallet)
                     ->addIndexColumn()
@@ -241,8 +241,9 @@ class PalletProductionController extends Controller
     {
         if($request->ajax()) {
             $pluckDataCode = DB::table('pallet_productions')->where('id',$id)->pluck('pallet_code')->first();
-            /* $checkDataShareLine = DB::table('share_lines')->where('line',$lineUpper)->first();
-            if(!$checkDataShareLine) { */
+            $pluckDataID = DB::table('pallet_productions')->where('id',$id)->pluck('id')->first();
+            $checkDataWIP = DB::table('work_in_progress')->where('id_pallet_production',$pluckDataID)->first();
+            if(!$checkDataWIP) {
                 $deletePallet = DB::table('pallet_productions')->where('id',$id)->delete();
                 DB::table('histories')
                     ->insert([
@@ -261,9 +262,9 @@ class PalletProductionController extends Controller
                 } else {
                     return json_encode(['code'=>0,'message'=>'Pallet '.$pluckDataCode.' gagal dihapus, mohon isikan dengan sekali lagi.']);
                 }
-            /* } else {
-                return json_encode(['code'=>2,'message'=>'Data Line '.$pluckDataCode.' sedang digunakan di Data Lain.']);
-            } */
+            } else {
+                return json_encode(['code'=>2,'message'=>'Data Pallet '.$pluckDataCode.' sedang digunakan di Data Lain.']);
+            }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }

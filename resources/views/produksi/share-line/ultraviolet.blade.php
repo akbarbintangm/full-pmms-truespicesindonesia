@@ -364,6 +364,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Status</th>
+                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -790,6 +791,11 @@
                             },
                             {
                                 data: 'status',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'reset',
                                 orderable: true,
                                 searchable: true
                             }
