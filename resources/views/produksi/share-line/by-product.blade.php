@@ -135,7 +135,7 @@
                                                         <div class="pricing-media"> <img src="{{ asset('lib/images/finish-goods.svg') }}" alt="">
                                                         </div>
                                                         <div class="pricing-title w-220px mx-auto">
-                                                            <h5 class="title">{{ $countTotalFinishUltraviolet }}</h5> <span class="sub-text">Total Finish
+                                                            <h5 class="title total-finish">0</h5> <span class="sub-text">Total Finish
                                                                 Goods (Y)</span>
                                                         </div>
                                                     </div>
@@ -211,10 +211,10 @@
                                                             <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th class="text-center">No.</th>
-                                                                        <th class="text-center">Label (Z)</th>
-                                                                        <th class="text-center">By Product</th>
-                                                                        <th class="text-center">Berat Netto (Kg)</th>
+                                                                        <th>No.</th>
+                                                                        <th>Label (Z)</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Netto (Kg)</th>
                                                                         {{-- <th class="text-center">Susut (Kg)</th>
                                                                         <th class="text-center">Aksi</th> --}}
                                                                     </tr>
