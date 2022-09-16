@@ -358,6 +358,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject', 'get_reject_ultraviolet')->name('reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/shrink', 'get_shrink_ultraviolet')->name('shrink-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/get-complete-finish', 'get_complete_finish_ultraviolet')->name('complete-finish-ultraviolet');
         // Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/get-complete-reject', 'get_complete_reject_ultraviolet')->name('complete-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
@@ -393,67 +394,43 @@ Route::middleware(['auth'])->group(function () {
     });
 
     /* Reports */
-    /* Incoming */
     Route::controller(ReportController::class)->group(function () {
+        /* Incoming */
         Route::get('/reports/incoming/global', 'incoming_global')->name('incoming-global');
         Route::get('/reports/incoming/summary', 'incoming_summary')->name('incoming-summary');
+        /* Transfer */
         Route::get('/reports/transfer/global', 'transfer_global')->name('transfer-global');
         Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');
+        /* Cracking */
         Route::get('/reports/cracking/global', 'cracking_global')->name('cracking-global');
         Route::get('/reports/cracking/summary', 'cracking_summary')->name('cracking-summary');
+        /* Share Line */
         Route::get('/reports/share-line/global', 'share_line_global')->name('share-line-global');
         Route::get('/reports/share-line/summary', 'share_line_summary')->name('share-line-summary');
+        /* Reprocess */
         Route::get('/reports/reprocess/global', 'reprocess_global')->name('reprocess-global');
         Route::get('/reports/reprocess/summary', 'reprocess_summary')->name('reprocess-summary');
+        /* WIP */
         Route::get('/reports/wip/global', 'wip_global')->name('wip-global');
         Route::get('/reports/wip/summary', 'wip_summary')->name('wip-summary');
     });
 
     // Incoming
-    Route::get("/incoming-report-global", function () {
-        return view("report/incoming-report-global");
-    });
-    Route::get("/incoming-report-summary", function () {
-        return view("report/incoming-report-summary");
-    });
-
+    Route::get("/incoming-report-global", function () {return view("report/backup/incoming-report-global");});
+    Route::get("/incoming-report-summary", function () {return view("report/backup/incoming-report-summary");});
     // Transfer Produksi
-    Route::get("/trf-report-global", function () {
-        return view("report/trf-report-global");
-    });
-    Route::get("/trf-report-summary", function () {
-        return view("report/trf-report-summary");
-    });
-
+    Route::get("/trf-report-global", function () {return view("report/backup/trf-report-global");});
+    Route::get("/trf-report-summary", function () {return view("report/backup/trf-report-summary");});
     // Cracking
-    Route::get("/cracking-report-global", function () {
-        return view("report/cracking-report-global");
-    });
-    Route::get("/cracking-report-summary", function () {
-        return view("report/cracking-report-summary");
-    });
-
+    Route::get("/cracking-report-global", function () {return view("report/backup/cracking-report-global");});
+    Route::get("/cracking-report-summary", function () {return view("report/backup/cracking-report-summary");});
     // Harian Produksi (Share Line)
-    Route::get("/prod-report-global", function () {
-        return view("report/prod-report-global");
-    });
-    Route::get("/prod-report-summary", function () {
-        return view("report/prod-report-summary");
-    });
-
+    Route::get("/prod-report-global", function () {return view("report/backup/prod-report-global");});
+    Route::get("/prod-report-summary", function () {return view("report/backup/prod-report-summary");});
     // Cracking Ulang
-    Route::get("/recracking-report-global", function () {
-        return view("report/recracking-report-global");
-    });
-    Route::get("/recracking-report-summary", function () {
-        return view("report/recracking-report-summary");
-    });
-
+    Route::get("/recracking-report-global", function () {return view("report/backup/recracking-report-global");});
+    Route::get("/recracking-report-summary", function () {return view("report/backup/recracking-report-summary");});
     // WIP Produksi
-    Route::get("/wip-report-global", function () {
-        return view("report/wip-report-global");
-    });
-    Route::get("/wip-report-summary", function () {
-        return view("report/wip-report-summary");
-    });
+    Route::get("/wip-report-global", function () {return view("report/backup/wip-report-global");});
+    Route::get("/wip-report-summary", function () {return view("report/backup/wip-report-summary");});
 });

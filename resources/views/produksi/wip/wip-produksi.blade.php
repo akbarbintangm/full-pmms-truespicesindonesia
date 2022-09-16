@@ -70,6 +70,36 @@
                                 </div>
                             </div>
                             <div class="nk-block">
+                                @error('email')
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Error!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @enderror
+                                @if ($message = Session::get('success'))
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Berhasil!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('warning'))
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Perhatian!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('info'))
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Info!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
+                                @if ($message = Session::get('danger'))
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                        <strong>Gagal!</strong> {{ $message }}
+                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                    </div>
+                                @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">

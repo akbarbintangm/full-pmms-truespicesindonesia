@@ -58,7 +58,7 @@
                 </tr> --}}
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
-                        <th scope="row">{{ $dataGlobal->id }}</th>
+                        <th scope="row">{{ $dataGlobal->no_bagian }}</th>
                         <td>{{ $dataGlobal->nama_bahan_baku }}</td>
                         <td>{{ $dataGlobal->label_detail }}</td>
                         <td>{{ $dataGlobal->berat_bruto }}</td>

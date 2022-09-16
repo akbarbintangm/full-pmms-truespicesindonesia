@@ -52,14 +52,14 @@ class WorkInProgressController extends Controller
         if($request->ajax()) {
             $term = trim($request->q);
             if (empty($term)) {
-                $tags = DB::table('ultraviolets')->select('ultraviolets.*')->where('ultraviolets.status_sorting',1)->where('ultraviolets.status',0)->get();
+                $tags = DB::table('ultraviolets')->select('ultraviolets.*')->where('ultraviolets.status_sorting',1)->where('ultraviolets.status_final',1)->where('ultraviolets.status',0)->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label_ultraviolet];
                 }
                 return response()->json($formatted_tags);
             }
-            $tags = DB::table('ultraviolets')->select('ultraviolets.*')->where('ultraviolets.status_sorting',1)->where('ultraviolets.status',0)->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")->get();
+            $tags = DB::table('ultraviolets')->select('ultraviolets.*')->where('ultraviolets.status_sorting',1)->where('ultraviolets.status_final',1)->where('ultraviolets.status',0)->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
                 $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label_ultraviolet];
@@ -384,7 +384,7 @@ class WorkInProgressController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
-                /* $updateUltraviolets = DB::table('ultraviolets')
+                $updateUltraviolets = DB::table('ultraviolets')
                     ->where('ultraviolets.id',$labelUltraviolet)
                     ->update(array(
                         'status'=>1,
@@ -403,11 +403,11 @@ class WorkInProgressController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
-                if($updateUltraviolets) { */
+                if($updateUltraviolets) {
                     return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
-                /* } else {
+                } else {
                     return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
-                } */
+                }
             } else {
                 return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
             }
@@ -439,6 +439,12 @@ class WorkInProgressController extends Controller
                 ->where('ultraviolets.id',$dataWIP->id_ultraviolet)
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
+            $checkDetailWIP = DB::table('work_in_progress_details')
+                ->where('work_in_progress_details.id_ultraviolet',$dataWIP->id_ultraviolet)
+                ->first();
+            $checkWIP = DB::table('work_in_progress')
+                ->where('work_in_progress.id_ultraviolet',$dataWIP->id_ultraviolet)
+                ->first();
             $deleteDataWIP = DB::table('work_in_progress')
                 ->where('work_in_progress.id',$id)
                 ->delete();
@@ -465,7 +471,30 @@ class WorkInProgressController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
-                return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                if(!$checkWIP && !$checkDetailWIP) {
+                    $updateUltraviolets = DB::table('ultraviolets')
+                        ->where('ultraviolets.id',$dataWIP->id_ultraviolet)
+                        ->update(array(
+                            'status'=>0,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ));
+                    $updateUltravioletHistories = DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Update Ultraviolets',
+                            'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
+                            'alert_history'=>'success',
+                            'action_history'=>'plus',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                } else {
+                    return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                }
             } else {
                 return json_encode(['code'=>0,'message'=>'Hapus karung pada Label yang dipilih gagal, harap coba lagi.']);
             }

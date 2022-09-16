@@ -226,7 +226,7 @@
                                                                 <div class="col-xl-4">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-reject">
+                                                                            <b class="total-shrink">
                                                                                 @if (empty($sumTotalShrinkUltraviolet))
                                                                                     0
                                                                                 @else
@@ -663,6 +663,35 @@
             return data;
         }
 
+        function reloadSumShrinkUltraviolet(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('shrink-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-shrink').html();
+                },
+                success: function(data) {
+                    $('.total-shrink').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
         function reloadTableFinish($data) {
             $.ajaxSetup({
                 headers: {
@@ -1026,6 +1055,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -1048,6 +1078,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -1070,6 +1101,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -1156,6 +1188,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -1174,6 +1207,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -1262,6 +1296,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -1280,6 +1315,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -1429,6 +1465,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -1446,6 +1483,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -1505,6 +1543,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',
@@ -1522,6 +1561,7 @@
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
