@@ -307,9 +307,8 @@ class UltravioletController extends Controller
 
     public function get_all_finish_ultraviolet(Request $request, $id, $idp, $idl)
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
             $dataFinishUltraviolet = DB::table('ultraviolets')
-                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->join('productions', 'productions.id', 'ultraviolets.id_production')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select('ultraviolets.*')
@@ -318,36 +317,49 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->get();
-            $dataFinish = DB::table('share_lines')
-                ->join('users as users1', 'users1.id', 'share_lines.created_by')
+            $dataFinishSorting = DB::table('share_lines')
                 ->join('productions', 'productions.id', 'share_lines.id_production')
                 ->join('sortings', 'sortings.id_share_line', 'share_lines.id')
-                ->join('cuttings', 'cuttings.id_share_line', 'share_lines.id')
-                ->select(
-                    'sortings.*',
-                    'cuttings.*',
-                    'sortings.produk_bahan_baku as produk_sorting',
-                    'cuttings.produk_bahan_baku as produk_cutting',
-                )
+                ->select('sortings.*')
                 ->where('sortings.status_sorting',1)
-                ->where('cuttings.status_sorting',1)
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
+                ->whereIn('sortings.status',[0])
+                ->groupBy('sortings.produk_bahan_baku')
+                ->get();
+            $dataFinishCutting = DB::table('share_lines')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('cuttings', 'cuttings.id_share_line', 'share_lines.id')
+                ->select('cuttings.*')
+                ->where('cuttings.status_sorting',1)
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                ->whereIn('sortings.status',[0])
-                //->whereNotIn('sortings.status',[1,2,3])
                 ->whereIn('cuttings.status',[1])
-                //->whereNotIn('cuttings.status',[0,2,3])
-                ->groupBy('produk_sorting')
+                ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
+            $dataFinishArray = [];
+            if($dataFinishSorting) {
+                foreach($dataFinishSorting as $key=>$dataFinishSorting) {
+                    array_push($dataFinishArray, [
+                        'produk_bahan_baku' => $dataFinishSorting->produk_bahan_baku,
+                        'status_sorting' => $dataFinishSorting->status_sorting
+                    ]);
+                }
+            } else if ($dataFinishCutting) {
+                foreach($dataFinishCutting as $key=>$dataFinishCutting) {
+                    array_push($dataFinishArray, [
+                        'produk_bahan_baku' => $dataFinishCutting->produk_bahan_baku,
+                        'status_sorting' => $dataFinishCutting->status_sorting
+                    ]);
+                }
+            }
             $lastKeyFinish = 0;
             $lastKeyUVFinish = 0;
             if($dataFinishUltraviolet) {
                 foreach($dataFinishUltraviolet as $key=>$dataFinishUltraviolet) {
-                    $newKeyUVFinish = $key+1/*+$lastKeyUVFinish */;
+                    $newKeyUVFinish = $key+1;
                     $productLists = '
                         <input type="hidden" id="loop-delete" class="loop-delete" data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" data-product="'.$dataFinishUltraviolet->produk_bahan_baku.'" hidden>
                         <b id="product-name-'.$dataFinishUltraviolet->id.'" class="product-name">'.$dataFinishUltraviolet->produk_bahan_baku.'</b>
@@ -403,11 +415,19 @@ class UltravioletController extends Controller
                             <em class="icon ni ni-check"></em>
                         </button>
                     ';
-                    $reset = '
-                        <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
-                            <em class="icon ni ni-undo"></em>
-                        </button>
-                    ';
+                    if($dataFinishUltraviolet->status_wip == '0') {
+                        $reset = '
+                            <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                                <em class="icon ni ni-undo"></em>
+                            </button>
+                        ';
+                    } else {
+                        $reset = '
+                            <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->id.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
+                                <em class="icon ni ni-undo"></em>
+                            </button>
+                        ';
+                    }
                     $arrayDataFinish[$key] = [
                         'number'=>$newKeyUVFinish,
                         'product'=>$productLists,
@@ -424,60 +444,44 @@ class UltravioletController extends Controller
                     ];
                     $lastKeyUVFinish = $newKeyUVFinish + 1;
                 }
-            } else {
-                $lastKeyUVFinish = $lastKeyFinish + 1;
-            }
-            foreach($dataFinish as $key=>$dataFinish) {
+            } 
+            foreach($dataFinishArray as $key=>$dataFinishArray) {
+                $lastKeyUVFinish = $lastKeyUVFinish;
                 if($lastKeyUVFinish == 0) {
                     $newKey = $key+$lastKeyUVFinish+1;
                 } else {
                     $newKey = $key+$lastKeyUVFinish;
                 }
-                $dataFinishSorting[$key] = DB::table('sortings')
+                $dataFinishSorting = DB::table('sortings')
                     ->where('sortings.status_sorting',1)
                     ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
                     ->where('sortings.id_label', $idl)
-                    ->where('sortings.produk_bahan_baku',$dataFinish->produk_sorting)
+                    ->where('sortings.produk_bahan_baku',$dataFinishArray['produk_bahan_baku'])
                     ->whereIn('sortings.status',[0])
-                    //->whereNotIn('sortings.status',[1,2,3])
                     ->pluck('sortings.berat_netto_sorting')
-                    ->first();
-                $dataFinishCutting[$key] = DB::table('cuttings')
+                    ->sum();
+                $dataFinishCutting = DB::table('cuttings')
                     ->where('cuttings.status_sorting',1)
                     ->where('cuttings.id_share_line', $id)
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
-                    ->where('cuttings.produk_bahan_baku',$dataFinish->produk_sorting)
+                    ->where('cuttings.produk_bahan_baku',$dataFinishArray['produk_bahan_baku'])
                     ->whereIn('cuttings.status',[1])
-                    //->whereNotIn('cuttings.status',[0,2,3])
                     ->pluck('cuttings.berat_netto_cutting')
-                    ->first();
-                /* Second Chance */
-                /* if($dataFinishSorting) {
-                    $calcFinish = $dataFinishSorting[$key];
-                } else if ($dataFinishSorting && $dataFinishCutting) {
-                    $calcFinish = $dataFinishSorting[$key] + $dataFinishCutting[$key];
-                } */
-                /* Last Chance */
+                    ->sum();
                 if($dataFinishSorting && !$dataFinishCutting) {
-                    $calcFinish = $dataFinishSorting[$key];
+                    $calcFinish = $dataFinishSorting;
                 } else if ($dataFinishSorting && $dataFinishCutting) {
-                    $calcFinish = $dataFinishSorting[$key] + $dataFinishCutting[$key];
+                    $calcFinish = $dataFinishSorting + $dataFinishCutting;
                 } else {
                     $calcFinish = 0;
                 }
-                /* First Chance */
-                /* if($dataFinishCutting) {
-                    $calcFinish = $dataFinishSorting[$key] + $dataFinishCutting[$key];
-                } else {
-                    $calcFinish = $dataFinishSorting[$key];
-                } */
                 $productLists = '
-                    <b id="product-name-'.$newKey.'" class="product-name">'.$dataFinish->produk_sorting.'</b>
+                    <b id="product-name-'.$newKey.'" class="product-name">'.$dataFinishArray['produk_bahan_baku'].'</b>
                 ';
                 $totalWeights = '
-                    <input type="hidden" id="print-value" class="print-value" data-id="'.$newKey.'" data-idx="'.$newKey.'" data-status-sorting="'.$dataFinish->status_sorting.'" hidden>
+                    <input type="hidden" id="print-value" class="print-value" data-id="'.$newKey.'" data-idx="'.$newKey.'" data-status-sorting="'.$dataFinishArray['status_sorting'].'" hidden>
                     <b id="total-weight-'.$newKey.'" class="total-weight">'.$calcFinish.'</b> Kg
                 ';
                 $statusFinal = '
@@ -542,11 +546,10 @@ class UltravioletController extends Controller
                 ];
                 $lastKeyFinish = $newKey;
             }
-            $lastKeyUVFinish = 0;
             return json_encode($arrayDataFinish);
-        /* } else {
+        } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function get_all_reject_ultraviolet(Request $request, $id, $idp, $idl)
@@ -738,6 +741,7 @@ class UltravioletController extends Controller
                         'status_final' => $request['status_final'],
                         'total_berat' => $request['total_berat'],
                         'status' => 0,
+                        'status_wip'=> 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -1026,6 +1030,7 @@ class UltravioletController extends Controller
                             'hasil_bagi_karung' => $totalSack,
                             'sisa_hasil_berat' => $residualQuotient,
                             'status' => 0,
+                            'status_wip'=> 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -1410,6 +1415,7 @@ class UltravioletController extends Controller
                                     ->where('ultraviolets.id_production',$idp)
                                     ->where('ultraviolets.id_label',$idl)
                                     ->where('ultraviolets.status_sorting',1)
+                                    ->where('ultraviolets.status_final',1)
                                     ->count();
         $countTotalRejectUltraviolet = DB::table('ultraviolets')
                                     ->select('ultraviolets.*')
@@ -1482,6 +1488,7 @@ class UltravioletController extends Controller
                                     ->where('ultraviolets.id_production',$idp)
                                     ->where('ultraviolets.id_label',$idl)
                                     ->where('ultraviolets.status_sorting',1)
+                                    ->where('ultraviolets.status_final',1)
                                     ->count();
             if ($countTotalFinishUltraviolet) {
                 return json_encode(['code' => 1, 'count' => $countTotalFinishUltraviolet]);

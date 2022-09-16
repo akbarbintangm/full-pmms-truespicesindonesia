@@ -52,14 +52,25 @@ class WorkInProgressController extends Controller
         if($request->ajax()) {
             $term = trim($request->q);
             if (empty($term)) {
-                $tags = DB::table('ultraviolets')->select('ultraviolets.*')->where('ultraviolets.status_sorting',1)->where('ultraviolets.status_final',1)->where('ultraviolets.status',0)->get();
+                $tags = DB::table('ultraviolets')->select('ultraviolets.*')
+                            ->where('ultraviolets.status_sorting',1)
+                            ->where('ultraviolets.status_final',1)
+                            ->where('ultraviolets.status',0)
+                            ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label_ultraviolet];
                 }
                 return response()->json($formatted_tags);
             }
-            $tags = DB::table('ultraviolets')->select('ultraviolets.*')->where('ultraviolets.status_sorting',1)->where('ultraviolets.status_final',1)->where('ultraviolets.status',0)->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")->get();
+            $tags = DB::table('ultraviolets')
+                        ->select('ultraviolets.*')
+                        ->where('ultraviolets.status_sorting',1)
+                        ->where('ultraviolets.status_final',1)
+                        ->where('ultraviolets.status',0)
+                        ->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")
+                        ->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
+                        ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
                 $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label_ultraviolet];
@@ -83,6 +94,7 @@ class WorkInProgressController extends Controller
                     ->select('ultraviolets.*')
                     ->where('ultraviolets.id',$id)
                     ->where('ultraviolets.status_sorting',1)
+                    ->where('ultraviolets.status_final',1)
                     ->where('ultraviolets.status',0)
                     ->first();
                 $formatted_tags = [];
@@ -114,6 +126,7 @@ class WorkInProgressController extends Controller
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.id',$id)
                 ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.status',0)
                 ->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")
                 ->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
@@ -327,10 +340,6 @@ class WorkInProgressController extends Controller
                 ->where('ultraviolets.id',$labelUltraviolet)
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
-            $getTotalOfEachLabel = DB::table('ultraviolets')
-                ->where('ultraviolets.id',$labelUltraviolet)
-                ->pluck('ultraviolets.hasil_bagi_karung')
-                ->sum();
             $maxTotalContains = 6;
             if($calcDetailUltraviolet >= $maxTotalContains || $calcDetailUltraviolet == $maxTotalContains) {
                 $statusContains = 0;
@@ -384,29 +393,58 @@ class WorkInProgressController extends Controller
                         'updated_by'=>Auth::user()->id,
                         'updated_at'=>Carbon::now()
                     ]);
-                $updateUltraviolets = DB::table('ultraviolets')
+                $getTotalOfEachLabel = DB::table('ultraviolets')
                     ->where('ultraviolets.id',$labelUltraviolet)
-                    ->update(array(
-                        'status'=>1,
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ));
-                $updateUltravioletHistories = DB::table('histories')
-                    ->insert([
-                        'name_history'=>'Update Ultraviolets',
-                        'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
-                        'alert_history'=>'success',
-                        'action_history'=>'plus',
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
-                if($updateUltraviolets) {
+                    ->pluck('ultraviolets.hasil_bagi_karung')
+                    ->sum();
+                $getTotalofMaxWIP = DB::table('work_in_progress_details')
+                    ->where('work_in_progress_details.id_ultraviolet',$labelUltraviolet)
+                    ->pluck('work_in_progress_details.no_bagian')
+                    ->max();
+                if($getTotalofMaxWIP == $getTotalOfEachLabel) {
+                    $updateUltraviolets = DB::table('ultraviolets')
+                        ->where('ultraviolets.id',$labelUltraviolet)
+                        ->update(array(
+                            'status'=>1,
+                            'status_wip'=>1,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ));
+                    $updateUltravioletHistories = DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Update Ultraviolets',
+                            'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
+                            'alert_history'=>'success',
+                            'action_history'=>'plus',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
                     return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
-                } else {
-                    return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
+                } else if($getTotalofMaxWIP <= $getTotalOfEachLabel) {
+                    $updateUltraviolets = DB::table('ultraviolets')
+                        ->where('ultraviolets.id',$labelUltraviolet)
+                        ->update(array(
+                            'status'=>0,
+                            'status_wip'=>1,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ));
+                    $updateUltravioletHistories = DB::table('histories')
+                        ->insert([
+                            'name_history'=>'Update Ultraviolets',
+                            'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
+                            'alert_history'=>'success',
+                            'action_history'=>'plus',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                    return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
                 }
             } else {
                 return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
@@ -431,72 +469,137 @@ class WorkInProgressController extends Controller
                     'pallet_productions.pallet_code')
                 ->where('work_in_progress.id',$id)
                 ->first();
-            $getPalletProduction = DB::table('pallet_productions')
-                ->where('pallet_productions.id',$dataWIP->id_pallet_production)
-                ->pluck('pallet_productions.pallet_code')
-                ->first();
-            $getLabelUltraviolet = DB::table('ultraviolets')
-                ->where('ultraviolets.id',$dataWIP->id_ultraviolet)
-                ->pluck('ultraviolets.label_ultraviolet')
-                ->first();
-            $checkDetailWIP = DB::table('work_in_progress_details')
-                ->where('work_in_progress_details.id_ultraviolet',$dataWIP->id_ultraviolet)
-                ->first();
-            $checkWIP = DB::table('work_in_progress')
-                ->where('work_in_progress.id_ultraviolet',$dataWIP->id_ultraviolet)
-                ->first();
-            $deleteDataWIP = DB::table('work_in_progress')
-                ->where('work_in_progress.id',$id)
-                ->delete();
-            $deleteDataDetailWIP = DB::table('work_in_progress_details')
-                ->where('work_in_progress_details.id_work_in_progress',$id)
-                ->delete();
-            if($deleteDataWIP && $deleteDataDetailWIP) {
-                $updatePallet = DB::table('pallet_productions')
-                    ->where('pallet_productions.id',$dataWIP->id_pallet_production)
-                    ->update(array(
-                        'status'=>1,
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ));
-                DB::table('histories')
-                    ->insert([
-                        'name_history'=>'Delete WIP',
-                        'content_history'=>'Hapus WIP pada Pallet '.$getPalletProduction.', dengan Label: '.$getLabelUltraviolet,
-                        'alert_history'=>'danger',
-                        'action_history'=>'trash',
-                        'status'=>1,
-                        'created_by'=>Auth::user()->id,
-                        'created_at'=>Carbon::now(),
-                        'updated_by'=>Auth::user()->id,
-                        'updated_at'=>Carbon::now()
-                    ]);
-                if(!$checkWIP && !$checkDetailWIP) {
-                    $updateUltraviolets = DB::table('ultraviolets')
-                        ->where('ultraviolets.id',$dataWIP->id_ultraviolet)
-                        ->update(array(
-                            'status'=>0,
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ));
-                    $updateUltravioletHistories = DB::table('histories')
+            $getIDPalletProduction = $dataWIP->id_pallet_production;
+            $getIDLabelUltraviolet = $dataWIP->id_ultraviolet;
+            if($dataWIP) {
+                $deleteDataWIP = DB::table('work_in_progress')
+                    ->where('work_in_progress.id',$id)
+                    ->delete();
+                $deleteDataDetailWIP = DB::table('work_in_progress_details')
+                    ->where('work_in_progress_details.id_work_in_progress',$id)
+                    ->delete();
+                if($deleteDataWIP && $deleteDataDetailWIP) {
+                    $getPalletProduction = DB::table('pallet_productions')
+                        ->where('pallet_productions.id',$getIDPalletProduction)
+                        ->pluck('pallet_productions.pallet_code')
+                        ->first();
+                    $getLabelUltraviolet = DB::table('ultraviolets')
+                        ->where('ultraviolets.id',$getIDLabelUltraviolet)
+                        ->pluck('ultraviolets.label_ultraviolet')
+                        ->first();
+                    $deleteWIPHistories = DB::table('histories')
                         ->insert([
-                            'name_history'=>'Update Ultraviolets',
-                            'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
-                            'alert_history'=>'success',
-                            'action_history'=>'plus',
+                            'name_history'=>'Delete WIP',
+                            'content_history'=>'Hapus WIP pada Pallet '.$getPalletProduction.', dengan Label: '.$getLabelUltraviolet,
+                            'alert_history'=>'danger',
+                            'action_history'=>'trash',
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),
                             'updated_by'=>Auth::user()->id,
                             'updated_at'=>Carbon::now()
                         ]);
-                    return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                    $checkWIP = DB::table('work_in_progress')
+                        ->where('work_in_progress.id_ultraviolet',$getIDLabelUltraviolet)
+                        ->select('work_in_progress.*')
+                        ->first();
+                    $checkDetailWIP = DB::table('work_in_progress_details')
+                        ->where('work_in_progress_details.id_ultraviolet',$getIDLabelUltraviolet)
+                        ->select('work_in_progress_details.*')
+                        ->first();
+                    if(!$checkWIP || !$checkDetailWIP) {
+                        $updateUltraviolets = DB::table('ultraviolets')
+                            ->where('ultraviolets.id',$getIDLabelUltraviolet)
+                            ->update(array(
+                                'status'=>0,
+                                'status_wip'=>0,
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ));
+                        $updatePallet = DB::table('pallet_productions')
+                            ->where('pallet_productions.id',$getIDPalletProduction)
+                            ->update(array(
+                                'status'=>1,
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ));
+                        if($updateUltraviolets && $updatePallet) {
+                            $updatePalletHistories = DB::table('histories')
+                                ->insert([
+                                    'name_history'=>'Update Pallet Production',
+                                    'content_history'=>'Update Pallet Produksi, dengan Code: '.$getPalletProduction,
+                                    'alert_history'=>'warning',
+                                    'action_history'=>'edit',
+                                    'status'=>1,
+                                    'created_by'=>Auth::user()->id,
+                                    'created_at'=>Carbon::now(),
+                                    'updated_by'=>Auth::user()->id,
+                                    'updated_at'=>Carbon::now()
+                                ]);
+                            $updateUltravioletHistories = DB::table('histories')
+                                ->insert([
+                                    'name_history'=>'Update Ultraviolets',
+                                    'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
+                                    'alert_history'=>'warning',
+                                    'action_history'=>'edit',
+                                    'status'=>1,
+                                    'created_by'=>Auth::user()->id,
+                                    'created_at'=>Carbon::now(),
+                                    'updated_by'=>Auth::user()->id,
+                                    'updated_at'=>Carbon::now()
+                                ]);
+                            return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                        } else {
+                            return json_encode(['code'=>0,'message'=>'Hapus karung pada Label yang dipilih gagal, harap coba lagi.']);
+                        }
+                    } else if($checkWIP || $checkDetailWIP) {
+                        $updateUltraviolets = DB::table('ultraviolets')
+                            ->where('ultraviolets.id',$getIDLabelUltraviolet)
+                            ->update(array(
+                                'status'=>0,
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ));
+                        $updatePallet = DB::table('pallet_productions')
+                            ->where('pallet_productions.id',$getIDPalletProduction)
+                            ->update(array(
+                                'status'=>1,
+                                'updated_by'=>Auth::user()->id,
+                                'updated_at'=>Carbon::now()
+                            ));
+                        if($updatePallet) {
+                            $updatePalletHistories = DB::table('histories')
+                                ->insert([
+                                    'name_history'=>'Update Pallet Production',
+                                    'content_history'=>'Update Pallet Produksi, dengan Code: '.$getPalletProduction,
+                                    'alert_history'=>'warning',
+                                    'action_history'=>'edit',
+                                    'status'=>1,
+                                    'created_by'=>Auth::user()->id,
+                                    'created_at'=>Carbon::now(),
+                                    'updated_by'=>Auth::user()->id,
+                                    'updated_at'=>Carbon::now()
+                                ]);
+                            $updateUltravioletHistories = DB::table('histories')
+                                ->insert([
+                                    'name_history'=>'Update Ultraviolets',
+                                    'content_history'=>'Update Ultraviolets, dengan Label: '.$getLabelUltraviolet,
+                                    'alert_history'=>'warning',
+                                    'action_history'=>'edit',
+                                    'status'=>1,
+                                    'created_by'=>Auth::user()->id,
+                                    'created_at'=>Carbon::now(),
+                                    'updated_by'=>Auth::user()->id,
+                                    'updated_at'=>Carbon::now()
+                                ]);
+                            return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                        } else {
+                            return json_encode(['code'=>0,'message'=>'Hapus karung pada Label yang dipilih gagal, harap coba lagi.']);
+                        }
+                    }
                 } else {
-                    return json_encode(['code'=>1,'message'=>'Hapus karung pada Label yang dipilih berhasil.']);
+                    return json_encode(['code'=>0,'message'=>'Hapus karung pada Label yang dipilih gagal, harap coba lagi.']);
                 }
-            } else {
-                return json_encode(['code'=>0,'message'=>'Hapus karung pada Label yang dipilih gagal, harap coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
