@@ -3,7 +3,7 @@
         <div class="input-group mb-3">
             @if ($berat_bruto_cutting == 0)
                 <input autocomplete="off" data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="reject-berat-bruto-cutting-{{ $id }}" name="sortir[{{ $id }}][berat_bruto_cutting]"
-                    type="number" class="berat-bruto-cutting input-control input-reject form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_cutting }}">
+                    type="number" class="berat-bruto-cutting input-control input-reject form-control form-control-xl form-control-outlined" placeholder="0" value="">
             @else
                 <input autocomplete="off" data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="reject-berat-bruto-cutting-{{ $id }}" name="sortir[{{ $id }}][berat_bruto_cutting]"
                     type="number" class="berat-bruto-cutting input-control input-reject form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_cutting }}"

@@ -3,7 +3,7 @@
         <div class="input-group mb-3">
             @if ($berat_bruto_cracking == 0)
                 <input autocomplete="off" data-idx="{{ $no_bagian }}" id="net-berat-bruto-cracking-{{ $no_bagian }}" name="cracking[{{ $no_bagian }}][berat_bruto_cracking]" type="number"
-                    class="berat-bruto-cracking input-control input-net form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_cracking }}">
+                    class="berat-bruto-cracking input-control input-net form-control form-control-xl form-control-outlined" placeholder="0" value="">
             @else
                 <input autocomplete="off" data-idx="{{ $no_bagian }}" id="net-berat-bruto-cracking-{{ $no_bagian }}" name="cracking[{{ $no_bagian }}][berat_bruto_cracking]" type="number"
                     class="berat-bruto-cracking input-control input-net form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $berat_bruto_cracking }}" readonly>

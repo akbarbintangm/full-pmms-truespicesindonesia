@@ -135,7 +135,7 @@
                                                         <div class="pricing-media"> <img src="{{ asset('lib/images/finish-goods.svg') }}" alt="">
                                                         </div>
                                                         <div class="pricing-title w-220px mx-auto">
-                                                            <h5 class="title total-finish">0</h5> <span class="sub-text">Total Finish
+                                                            <h5 class="title">{{ $countTotalFinishUltraviolet }}</h5> <span class="sub-text">Total Finish
                                                                 Goods (Y)</span>
                                                         </div>
                                                     </div>

@@ -278,9 +278,9 @@ class LabelDetailController extends Controller
                 ->insert([
                     'id_label'=>$id,
                     'no_bagian'=>$newNoBagian,
-                    'berat_bruto'=>0,
+                    'berat_bruto'=>"",
                     'berat_sak'=>$request['berat_sak'],
-                    'berat_netto'=>0,
+                    'berat_netto'=>"",
                     'label_detail'=>$label_detail,
                     'label_detail_barcode'=>$label_detail_barcode,
                     'status'=>0,

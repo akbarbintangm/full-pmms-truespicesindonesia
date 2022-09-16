@@ -249,7 +249,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="table-responsive-xl">
-                                                    <table class="display table w-100 table-reject">
+                                                    <table class=" table w-100 table-reject">
                                                         <thead>
                                                             <tr>
                                                                 <th>No.</th>
