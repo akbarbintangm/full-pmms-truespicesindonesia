@@ -18,7 +18,7 @@ use DataTables;
 use Response;
 use \Kbs1\Abbreviations\HasAbbreviation;
 
-/* DON'T DELETE FOR FURUTE*/
+/* DON'T DELETE FOR FUTURE */
 /* $validated = $request->validate([
     'password_old'=>'required',
     'password_new'=>'required',
@@ -195,9 +195,9 @@ class UserController extends Controller
                     'alert_history'=>'success',
                     'action_history'=>'user-add',
                     'status'=>1,
-                    'created_by'=>$newDataId,
+                    'created_by'=>$pluckId,
                     'created_at'=>Carbon::now(),
-                    'updated_by'=>$newDataId,
+                    'updated_by'=>$pluckId,
                     'updated_at'=>Carbon::now()
                 ]);
                 return json_encode(['code'=>1,'message'=>'Tambah User berhasil. <br> Email: '.$request['email_user']]);
