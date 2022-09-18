@@ -487,8 +487,8 @@
                         searchable: true
                     },
                     {
-                        data: 'total_berat',
-                        name: 'ultraviolets.total_berat',
+                        data: 'netto',
+                        name: 'ultraviolets.berat_netto_ultraviolet',
                         orderable: true,
                         searchable: true
                     },

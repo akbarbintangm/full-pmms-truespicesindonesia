@@ -343,6 +343,10 @@
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
+                                                                <button type="button" class="add-reject btn mx-2 btn-danger mb-4">
+                                                                    <em class="icon ni ni-plus"></em>
+                                                                    <span>Tambah Reject UV (Z)</span>
+                                                                </button>
                                                                 <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
@@ -360,10 +364,18 @@
                                                                                 <label class="custom-control-label" for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
-                                                                        <th>No.</th>
+                                                                        {{-- <th>No.</th>
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Status</th>
+                                                                        <th>Aksi</th> --}}
+                                                                        <th>No.</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto (Kg)</th>
+                                                                        <th>Status</th>
+                                                                        <th>Simpan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
@@ -778,7 +790,7 @@
             });
         }
 
-        function reloadTableReject($data) {
+        /* function reloadTableReject($data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -814,12 +826,32 @@
                                 searchable: true
                             },
                             {
-                                data: 'total_weights',
+                                data: 'bruto',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'cart',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'netto',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'shrink',
                                 orderable: true,
                                 searchable: true
                             },
                             {
                                 data: 'status',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'save',
                                 orderable: true,
                                 searchable: true
                             },
@@ -837,7 +869,7 @@
                     //clearconsole();
                 }
             });
-        }
+        } */
 
         function reloadTableFinishUV($data) {
             $.ajaxSetup({
@@ -927,20 +959,76 @@
             });
             var token = '{{ Session::token() }}';
             var table_finish = $('.table-finish').DataTable();
-            var table_reject = $('.table-reject').DataTable();
+            //var table_reject = $('.table-reject').DataTable();
             var table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable();
             table_finish.destroy();
-            table_reject.destroy();
+            //table_reject.destroy();
             table_finish_ultraviolet.destroy();
             reloadTableFinish();
-            reloadTableReject();
+            // reloadTableReject();
             reloadTableFinishUV();
+            var table_reject = $('.table-reject').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'number',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'product',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'bruto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'cart',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reset',
+                        orderable: true,
+                        searchable: true
+                    }
+                ]
+            });
             var popupWindow = null;
             $('.print-all-reject').attr('disabled', 'disabled');
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                reloadTableReject();
+                // reloadTableReject();
+                $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
@@ -951,7 +1039,8 @@
             $(document).on('click', '.tab-reject-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                reloadTableReject();
+                // reloadTableReject();
+                $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
@@ -962,7 +1051,8 @@
             $(document).on('click', '.button-cancel-view', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                reloadTableReject();
+                // reloadTableReject();
+                $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
@@ -973,7 +1063,8 @@
             $(document).on('click', '.button-cancel-print', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                reloadTableReject();
+                // reloadTableReject();
+                $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
@@ -1050,7 +1141,8 @@
                                 '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>'
                             );
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1073,7 +1165,8 @@
                                 $('.sack-select').select2();
                             });
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1096,7 +1189,8 @@
                             );
                             centeredPopup(url_print_all_without_save, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1183,7 +1277,8 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1202,7 +1297,8 @@
                         } else if (data.code == 1) {
                             centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1240,7 +1336,8 @@
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
                 centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                 reloadTableFinish();
-                reloadTableReject();
+                // reloadTableReject();
+                $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadCountUltraviolet();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
@@ -1257,24 +1354,18 @@
             $(document).on('click', '.print-all-reject', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
-                var total_weights = [];
                 var products = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
-                    total_weights.push($(this).data('total-weight'));
                     products.push($(this).data('products'));
                 });
                 var url_print_all_reject =
                     "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 var url_print_all =
-                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data', ':total_weight', ':product']) }}";
+                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
-                var new_total_weights = total_weights.join(separator);
-                url_print_all = url_print_all.replace(':total_weight', new_total_weights);
-                var new_products = products.join(separator);
-                url_print_all = url_print_all.replace(':product', new_products);
                 $.ajax({
                     url: url_print_all_reject,
                     type: 'GET',
@@ -1282,7 +1373,6 @@
                     enctype: 'multipart/form-data',
                     data: {
                         data_reject: checksackdata,
-                        total_weights: total_weights,
                         products: products
                     },
                     dataType: 'json',
@@ -1291,7 +1381,8 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1310,7 +1401,8 @@
                         } else if (data.code == 1) {
                             centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1343,23 +1435,21 @@
                     var value = $(this).attr("data-idx");
                     idxmax = idxmax < value ? value : idxmax;
                 });
-                var finish_berat_netto_sorting = parseFloat($('#finish-berat-netto-sorting-' + idx)
-                    .val()) || 0;
+                var finish_berat_netto_sorting = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-ultraviolet-' + idx).val()) || 0;
-                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx)
-                    .val()) || 0;
-                var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
                 var finish_susut = parseFloat($('#finish-susut-ultraviolet-' + idx).val()) || 0;
-                var total_weight = parseFloat($('#total-weight-' + idx).html()) || 0;
+                var finish_total_weight = parseFloat($('#total-weight-' + idx).html()) || 0;
                 total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
-                total_susut = total_weight - total_netto_finish;
+                total_susut_reject = finish_total_weight - total_netto_finish;
                 $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                $('#finish-susut-ultraviolet-' + idx).val(total_susut_reject);
                 $('#finish-berat-bruto-ultraviolet-' + idx).on('click', function() {
                     $(this).select().val('');
                 }).on('change', function() {
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
-                    $('#finish-susut-ultraviolet-' + idx).val(total_susut);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_reject);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#finish-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e
@@ -1382,16 +1472,15 @@
                         }
                     });
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
-                    $('#finish-susut-ultraviolet-' + idx).val(total_susut);
-                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
-                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_reject);
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
-                /* var reject_berat_netto_sorting = parseFloat($('#reject-berat-netto-sorting-' + idx)
-                    .val()) || 0;
+                var reject_berat_netto_sorting = parseFloat($('#reject-berat-netto-sorting-' + idx).val()) || 0;
                 var reject_berat_bruto = parseFloat($('#reject-berat-bruto-ultraviolet-' + idx).val()) || 0;
-                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-ultraviolet-' + idx)
-                    .val()) || 0;
+                var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-ultraviolet-' + idx).val()) || 0;
                 var reject_berat_netto = parseFloat($('#reject-berat-netto-ultraviolet-' + idx).val()) || 0;
+                var reject_susut = parseFloat($('#reject-susut-ultraviolet-' + idx).val()) || 0;
+                var finish_total_weight = parseFloat($('#total-weight-' + idx).html()) || 0;
                 total_netto_reject = reject_berat_bruto - reject_berat_timbangan;
                 $('#reject-berat-netto-ultraviolet-' + idx).val(total_netto_reject);
                 $('#reject-berat-bruto-ultraviolet-' + idx).on('click', function() {
@@ -1420,24 +1509,21 @@
                         }
                     });
                     $('#reject-berat-netto-ultraviolet-' + idx).val(total_netto_reject);
-                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
-                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
-                }); */
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
             });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('tr').find('#print-value').data('id');
+                var sid = $(this).closest('tr').find('#print-value').data('idx');
                 var sorting_status = $(this).closest('tr').find('#print-value').data('status-sorting');
                 var status_final = $(this).closest('tr').find('.select-status').val();
                 var total_weight = $(this).closest('tr').find('.total-weight').html();
                 var product_name = $(this).closest('tr').find('.product-name').html();
                 var berat_bruto_ultraviolet = $(this).closest('tr').find('.berat-bruto-ultraviolet').val();
-                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet')
-                    .val();
+                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
                 var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
                 var susut_ultraviolet = $(this).closest('tr').find('.susut-ultraviolet').val();
-                var url_save =
-                    '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
+                var url_save = '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
                 url_save = url_save.replace(':sid', sid);
                 $.ajax({
                     url: url_save,
@@ -1460,7 +1546,8 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1478,7 +1565,8 @@
                             //clearconsole();
                         } else if (data.code == 1) {
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1507,13 +1595,145 @@
                 $(this).closest('.berat-bruto-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
-                if ($(this).closest('.printed').html() == '<em class="icon ni ni-printer-fill"></em>') {
-                    $('.save-all-row').attr('disabled', 'disabled').attr('title',
-                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
-                } else {
-                    $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
-                        'Anda harus mengisi dan print beberapa label terlebih dahulu');
-                }
+            });
+            $(document).on('click', '.printed-reject', function(e) {
+                e.preventDefault();
+                var sid = $(this).closest('tr').find('#print-value').data('idx');
+                var sorting_status = $(this).closest('tr').find('#print-value').data('status-sorting');
+                var product_name = $(this).closest('tr').find('.produk-bahan-baku').val();
+                var berat_bruto_ultraviolet = $(this).closest('tr').find('.berat-bruto-ultraviolet').val();
+                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
+                var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
+                var url_save = '{{ route('tambah-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
+                url_save = url_save.replace(':sid', sid);
+                $.ajax({
+                    url: url_save,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        berat_bruto_ultraviolet: berat_bruto_ultraviolet,
+                        berat_keranjang_ultraviolet: berat_keranjang_ultraviolet,
+                        berat_netto_ultraviolet: berat_netto_ultraviolet,
+                        produk_bahan_baku: product_name,
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+                $(this).closest('.printed-reject').html('<em class="icon ni ni-check"></em>');
+                $(this).closest('.berat-bruto-ultraviolet').attr('readonly', 'readonly');
+                $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
+                $(this).closest('.produk-bahan-baku').attr('readonly', 'readonly');
+                $(this).closest('.printed-reject').html('<em class="icon ni ni-check"></em>');
+            });
+            $(document).on('click', '.add-reject', function(e) {
+                e.preventDefault();
+                var url_add = '{{ route('tambah-produk-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}';
+                $.ajax({
+                    url: url_add,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {},
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
             });
             $(document).on('click', '.reset-selected-row', function(e) {
                 e.preventDefault();
@@ -1538,7 +1758,8 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
@@ -1556,7 +1777,8 @@
                             //clearconsole();
                         } else if (data.code == 1) {
                             reloadTableFinish();
-                            reloadTableReject();
+                            // reloadTableReject();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishUltraviolet();
