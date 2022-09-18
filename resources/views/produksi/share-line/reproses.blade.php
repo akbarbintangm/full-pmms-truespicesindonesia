@@ -241,8 +241,8 @@
                                                             </div>
                                                             <div class="col-lg-5 text-right">
                                                                 <button type="button" class="save-all-row btn btn-secondary btn-block mb-4">
-                                                                    <em class="icon ni ni-light-fill"></em>
-                                                                    <span>Next UV</span>
+                                                                    <em class="icon ni ni-filter"></em>
+                                                                    <span>Back to Sortir</span>
                                                                 </button>
                                                             </div>
                                                         </div>
@@ -1369,7 +1369,7 @@
             $(document).on('click', '.save-all-row', function(e) {
                 e.preventDefault();
                 var url_save_all =
-                    '{{ route('ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}';
+                    '{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}';
                 window.location.href = url_save_all;
             });
         });
