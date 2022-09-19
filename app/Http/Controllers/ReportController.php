@@ -38,7 +38,7 @@ class ReportController extends Controller
     public function incoming_summary(Request $request)
     {
         $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('incoming_reports_summary.xlsx');
+        $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('Summary Report - Incoming | '. date($date). '.xlsx');
         if($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
