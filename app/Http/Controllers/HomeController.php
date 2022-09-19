@@ -30,10 +30,10 @@ class HomeController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
         $checkIncomingCarousel = DB::table('labels')
-        //->where('labels.created_at', '>=', Carbon::now()->today())
+        ->where('labels.created_at', '>=', Carbon::now()->today())
         ->first();
         $checkProductivityCarousel = DB::table('share_lines')
-        //->where('share_lines.created_at', '>=', Carbon::now()->today())
+        ->where('share_lines.created_at', '>=', Carbon::now()->today())
         ->first();
         $incomingCarousel = DB::table('labels')
         ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
