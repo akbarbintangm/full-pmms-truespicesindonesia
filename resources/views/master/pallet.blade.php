@@ -257,7 +257,7 @@
                         </div>
                         <div class="col-lg">
                             <div class="input-group">
-                                <input autocomplete="off" type="number" name="pallet_content" id="pallet_content" class="form-control" placeholder="Cth: 10">
+                                <input autocomplete="off" type="number" name="pallet_content" id="pallet_content" class="form-control" placeholder="1" readonly>
                                 <div class="input-group-append">
                                     <span class="input-group-text">Pallet</span>
                                 </div>
