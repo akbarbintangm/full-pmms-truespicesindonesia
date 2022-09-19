@@ -1637,7 +1637,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.no_bagian', $arrayData[$key])
-                ->pluck('ultraviolets.label_ultraviolet_barcode')
+                ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
             for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
                 $dataReturnLabel[] = [
