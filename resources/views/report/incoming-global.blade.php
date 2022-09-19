@@ -51,6 +51,7 @@
                     <th align="center">Berat Sak : {{ $pluckDataSack }} Kg</th>
                 </tr>
                 <tr>
+                    <th align="center">Tanggal</th>
                     <th align="center">No.</th>
                     <th align="center">Name Product</th>
                     <th align="center">Label (X)</th>
@@ -62,6 +63,7 @@
             <tbody class="text-center">
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
+                        <td align="center">{{ date('l, d M Y', strtotime($dataGlobal->created_at)) }}</td>
                         <td align="center">{{ $dataGlobal->no_bagian }}</td>
                         <td align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
                         <td align="center">{{ $dataGlobal->label_detail }}</td>
