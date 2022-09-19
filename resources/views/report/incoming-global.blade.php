@@ -24,31 +24,30 @@
         <table class="table">
             <thead class="table-dark text-center">
                 <tr>
-                    <th colspan="6" align="center">
+                    <th colspan="7" align="center">
                         <h3>PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6" align="center">
+                    <td colspan="7" align="center">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="6"></td>
+                    <td colspan="7"></td>
                 </tr>
                 <tr>
-                    <th colspan="6" align="center">
+                    <th colspan="7" align="center">
                         <h4>Rekap Incoming Bahan Baku</h4>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6"></td>
+                    <th colspan="7" align="center">Berat Sak : {{ $pluckDataSack }} Kg</th>
                 </tr>
                 <tr>
-                    <th align="center">{{ date('l, d M Y', strtotime($pluckDateLabel)) }}</th>
-                    <th align="center">Berat Sak : {{ $pluckDataSack }} Kg</th>
+                    <td colspan="7"></td>
                 </tr>
                 <tr>
                     <th align="center">Tanggal</th>

@@ -50,8 +50,7 @@ class IncomingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
         $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A5')->getFont()->setBold(true)->setSize('12');
         // Column Table
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B7')->getFont()->setBold(true)->setSize('12');
@@ -59,11 +58,12 @@ class IncomingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('D7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F7')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'F') as $column) {
+        $sheet->getStyle('G7')->getFont()->setBold(true)->setSize('12');
+        foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Global - Incoming');
-        $sheet->getStyle('A7:F7')->applyFromArray([
+        $sheet->getStyle('A7:G7')->applyFromArray([
             'borders' => [
                 'outline' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -71,14 +71,7 @@ class IncomingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('A6:B6')->applyFromArray([
-            'borders' => [
-                'outline' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
+        
         return $sheet;
     }
 
