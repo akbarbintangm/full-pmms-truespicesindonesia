@@ -8,13 +8,13 @@
     ui-rounder npc-default has-sidebar
 @endsection
 
-@section('users-menu-item')
+@section('master-data-menu-item')
     active current-page
 @endsection
-@section('user-menu-content')
+@section('master-data-menu-content')
     menu-active
 @endsection
-@section('user-menu')
+@section('master-data-menu')
     active
 @endsection
 @section('user-supplier-menu-item')
