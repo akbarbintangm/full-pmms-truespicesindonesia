@@ -207,10 +207,25 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
+                                                        <div class="row">
+                                                            <div class="col-lg text-right">
+                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Z)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
+                                                                        <th>
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
+                                                                                    id="reject-check-all">
+                                                                                <label class="custom-control-label" for="reject-check-all"></label>
+                                                                            </div>
+                                                                        </th>
                                                                         <th>No.</th>
                                                                         <th>Label (Z)</th>
                                                                         <th>By Product</th>
@@ -469,6 +484,12 @@
                     'CSRFToken': token
                 },
                 columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         orderable: false,
@@ -536,6 +557,50 @@
                     position: 'top-end',
                     icon: 'success',
                     title: 'Berhasil Print Finish UV Beberapa Label',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+            });
+            $('.table tbody').on('click', '.reject-checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.reject-check-all').prop('checked', false);
+                }
+                let all_checked = $('.table tbody .reject-checker:checked');
+                let status_print = (all_checked.length > 0);
+                $('.print-all-reject').prop('disabled', !status_print);
+            });
+            $(document).on('click', '.reject-check-all', function() {
+                var checkAll = $('.reject-check-all').prop('checked');
+                if (checkAll) {
+                    $('.reject-checker').prop('checked', true);
+                    $('.print-all-reject').removeAttr('disabled', 'disabled');
+                } else {
+                    $('.reject-checker').prop('checked', false);
+                    $('.print-all-reject').attr('disabled', 'disabled');
+                }
+            });
+            $(document).on('click', '.print-all-reject', function(e) {
+                e.preventDefault();
+                var checksackdata = [];
+                $('.checker:checked').each(function(e) {
+                    checksackdata.push($(this).data('idx'));
+                });
+                var url_print_all =
+                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                separator = '-';
+                var new_checksackdata = checksackdata.join(separator);
+                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadTotalFinishUltraviolet();
+                reloadTotalRejectUltraviolet();
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Berhasil Print Reject UV Beberapa Label',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true

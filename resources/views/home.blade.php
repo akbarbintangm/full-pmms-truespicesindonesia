@@ -719,24 +719,16 @@
                 $(document).on('click', '.print-all-reject', function(e) {
                     e.preventDefault();
                     var checksackdata = [];
-                    var total_weights = [];
-                    var products = [];
                     $('.checker:checked').each(function(e) {
                         checksackdata.push($(this).data('idx'));
-                        total_weights.push($(this).data('total-weight'));
-                        products.push($(this).data('products'));
                     });
                     separator = '-';
-                    var url_print_all = '{{ route('print-reject-ultraviolet', [':id', ':idp', ':idl', ':data', ':total_weight', ':product']) }}';
+                    var url_print_all = '{{ route('print-reject-ultraviolet', [':id', ':idp', ':idl', ':data']) }}';
                     url_print_all = url_print_all.replace(':id', id_share_line);
                     url_print_all = url_print_all.replace(':idp', id_production);
                     url_print_all = url_print_all.replace(':idl', id_label);;
                     var new_checksackdata = checksackdata.join(separator);
                     url_print_all = url_print_all.replace(':data', new_checksackdata);
-                    var new_total_weights = total_weights.join(separator);
-                    url_print_all = url_print_all.replace(':total_weight', new_total_weights);
-                    var new_products = products.join(separator);
-                    url_print_all = url_print_all.replace(':product', new_products);
                     centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                     table_finish.ajax.url(url_finish).load();
                     table_reject.ajax.url(url_reject).load();

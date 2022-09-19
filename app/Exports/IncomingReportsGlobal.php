@@ -56,7 +56,7 @@ class IncomingReportsGlobal implements FromView, WithStyles
                 'label_details.*',
                 'raw_materials.nama_bahan_baku',
             )->where('labels.id',$this->idl)
-            //->whereBetween('label_details.created_at', [$this->start_date, $this->end_date])
+            ->whereBetween('label_details.created_at', [$this->start_date, $this->end_date])
             ->get();
         return view('report.incoming-global', [
             'dataGlobal' => $dataGlobal,
@@ -67,41 +67,22 @@ class IncomingReportsGlobal implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
-        
-
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
-        $sheet->getStyle(
-            'A2'
-        )->getFont()->setBold(false)->setSize('14');
-        $sheet->getStyle(
-            'A4'
-        )->getFont()->setBold(true)->setSize('14');
-
-        $sheet->getStyle(
-            'A6'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'B6'
-        )->getFont()->setBold(true)->setSize('12');
-
-
+        $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
+        $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
+        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('B6')->getFont()->setBold(true)->setSize('12');
         // Column Table
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'D7'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F7')->getFont()->setBold(true)->setSize('12');
-
-
         foreach (range('A', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-
         $sheet->setTitle('Global - Incoming');
-
         $sheet->getStyle('A7:F7')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -118,8 +99,6 @@ class IncomingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-
-
         return $sheet;
     }
 }

@@ -1913,6 +1913,7 @@ class UltravioletController extends Controller
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select(
                     'ultraviolets.id',
+                    'ultraviolets.no_bagian',
                     'ultraviolets.produk_bahan_baku',
                     'ultraviolets.ketentuan_karung',
                     'ultraviolets.sisa_hasil_berat',
@@ -1931,11 +1932,13 @@ class UltravioletController extends Controller
                     ->addIndexColumn()
                     ->addColumn('product', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
                         return view('components.production.by-product.finish.product', $dataFinishUltraviolet);
                     })
                     ->addColumn('label', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
                         $dataFinishUltraviolet['ketentuan_karung'] = $row->ketentuan_karung;
                         $dataFinishUltraviolet['hasil_bagi_karung'] = $row->hasil_bagi_karung;
@@ -1943,6 +1946,7 @@ class UltravioletController extends Controller
                     })
                     ->addColumn('sisa_hasil', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         $dataFinishUltraviolet['sisa_hasil_berat'] = $row->sisa_hasil_berat;
                         return view('components.production.by-product.finish.sisa-hasil', $dataFinishUltraviolet);
                     })
@@ -1953,6 +1957,7 @@ class UltravioletController extends Controller
                     })
                     ->addColumn('action', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         return view('components.production.by-product.finish.button-action', $dataFinishUltraviolet);
                     })
                     ->rawColumns(['product','label','sisa_hasil','keterangan','action'])
@@ -1972,6 +1977,7 @@ class UltravioletController extends Controller
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select(
                     'ultraviolets.id',
+                    'ultraviolets.no_bagian',
                     'ultraviolets.produk_bahan_baku',
                     'ultraviolets.ketentuan_karung',
                     'ultraviolets.berat_netto_ultraviolet',
@@ -1986,24 +1992,33 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_label', $idl);
             return Datatables::of($dataFinishUltraviolet)
                     ->addIndexColumn()
+                    ->addColumn('check', function($row){
+                        $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                        return view('components.production.by-product.reject.check', $dataFinishUltraviolet);
+                    })
                     ->addColumn('label', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         $dataFinishUltraviolet['label_ultraviolet'] = $row->label_ultraviolet;
                         //$dataFinishUltraviolet['ketentuan_karung'] = $row->ketentuan_karung;
                         return view('components.production.by-product.reject.label', $dataFinishUltraviolet);
                     })
                     ->addColumn('product', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
                         return view('components.production.by-product.reject.product', $dataFinishUltraviolet);
                     })
                     ->addColumn('netto', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         $dataFinishUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
                         return view('components.production.by-product.reject.netto', $dataFinishUltraviolet);
                     })
                     /* ->addColumn('susut', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         return view('components.production.by-product.reject.susut', $dataFinishUltraviolet);
                     })
                     ->addColumn('keterangan', function($row){
@@ -2013,9 +2028,10 @@ class UltravioletController extends Controller
                     })
                     ->addColumn('action', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
+                        $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                         return view('components.production.by-product.reject.button-action', $dataFinishUltraviolet);
                     }) */
-                    ->rawColumns(['label','product','netto'/* ,'susut','keterangan','action' */])
+                    ->rawColumns(['check','label','product','netto'/* ,'susut','keterangan','action' */])
                     ->escapeColumns([])
                     ->make();
         } else {

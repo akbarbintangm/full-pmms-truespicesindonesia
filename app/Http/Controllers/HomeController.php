@@ -201,7 +201,7 @@ class HomeController extends Controller
                 ->addIndexColumn()
                 ->addColumn('check', function ($row) {
                     $dataFinishUltraviolet['id'] = $row->id;
-                    //$dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                     return view('components.home.finish.check-button', $dataFinishUltraviolet);
                 })
                 /* ->addColumn('no_bagian', function ($row) {

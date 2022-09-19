@@ -52,30 +52,36 @@ class TransferReportsGlobal implements FromView, WithStyles
 
     public function view(): View
     {
-        $dataGlobal =
-            DB::table('productions')
-            ->join('users as users1', 'users1.id', 'productions.created_by')
-            ->join('production_details', 'production_details.id_production', 'productions.id')
-            ->join('labels', 'labels.id', 'productions.id_label')
-            ->join('label_details', 'label_details.id_label', 'production_details.id_label')
-            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+        $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
+        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
+        $dataGlobal = DB::table('production_details')
+            ->join('productions', 'productions.id', 'production_details.id_production')
+            ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
+            ->join('labels', 'labels.id', 'label_details.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->select(
-                'productions.*',
+                'productions.tanggal_permintaan',
+                'production_details.id',
+                'production_details.id_label',
                 'production_details.no_bagian',
-                'production_details.berat_netto_tf',
-                'production_details.berat_sak_tf',
                 'production_details.berat_bruto_tf',
+                'production_details.berat_sak_tf',
+                'production_details.berat_netto_tf',
                 'production_details.berat_bersih',
+                'production_details.susut',
+                'production_details.status',
                 'label_details.label_detail',
-                'raw_materials.kode_bahan_baku',
+                'label_details.label_detail_barcode',
                 'raw_materials.nama_bahan_baku',
-                'suppliers.nama_supplier',
-                'suppliers.kode_supplier',
-                'users1.name as created_by'
             )
+            ->where('production_details.id_production', $this->idl)
+            ->where('production_details.id_label', $pluckLabelTransfer)
             ->where('productions.id', $this->idl)
-            // ->where('productions.id_l', $this->idl)
+            ->where('label_details.id_label', $pluckLabelTransfer)
+            ->where('labels.id',$pluckLabelTransfer)
+            ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
+            ->where('raw_materials.id',$pluckRawMaterialTransfer)
+            ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
             ->get();
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
@@ -84,38 +90,22 @@ class TransferReportsGlobal implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
-
-
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
-        $sheet->getStyle(
-            'A2'
-        )->getFont()->setBold(false)->setSize('14');
-        $sheet->getStyle(
-            'A4'
-        )->getFont()->setBold(true)->setSize('14');
-
-
+        $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
+        $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
         // Column Table
         $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C6')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'D6'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F6')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'G6'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('G6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('H6')->getFont()->setBold(true)->setSize('12');
-
-
         foreach (range('A', 'H') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-
         $sheet->setTitle('Global - Incoming');
-
         $sheet->getStyle('A6:H6')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -124,8 +114,6 @@ class TransferReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-
-
         return $sheet;
     }
 }
