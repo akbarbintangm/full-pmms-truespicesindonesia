@@ -26,7 +26,7 @@ class ReportController extends Controller
     {
         $dateStart = date('Y-m-d', strtotime($request['date_start']));
         $dateEnd = date('Y-m-d', strtotime($request['date_end']));
-        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('incoming_reports_global.xlsx');
+        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' . date($dateStart).' &mdash; ' . date($dateEnd) . '.xlsx');
         if($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
