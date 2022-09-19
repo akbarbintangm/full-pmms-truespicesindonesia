@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\IncomingReportsGlobal;
 use App\Exports\IncomingReportsSummary;
-
+use App\Exports\TransferReportsGlobal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -40,6 +40,19 @@ class ReportController extends Controller
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('Summary Report - Incoming | '. date($date). '.xlsx');
         if($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
+    }
+
+    public function transfer_global(Request $request)
+    {
+        $dateStart = date('Y-m-d', strtotime($request['date_start']));
+        $dateEnd = date('Y-m-d', strtotime($request['date_end']));
+        $printExcel = (new TransferReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . date($dateStart) . ' &mdash; ' . date($dateEnd) . '.xlsx');
+        if ($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
         } else {

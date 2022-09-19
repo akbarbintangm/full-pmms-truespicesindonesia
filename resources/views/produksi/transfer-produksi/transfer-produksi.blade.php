@@ -56,26 +56,46 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span
+                                                                    class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print" data-toggle="dropdown"><em
-                                                                    class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
+
+                                                            <div class="dropdown-menu">
+                                                                <ul class="link-list-opt">
+                                                                    <li><a data-toggle="modal"
+                                                                            data-target="#print-global"><span>Global</span></a>
+                                                                    </li>
+                                                                    <li><a data-toggle="modal"
+                                                                            data-target="#print-summary"><span>Summary</span></a>
+                                                                    </li>
+
+                                                                </ul>
+                                                            </div>
                                                         </div>
+
+
                                                     </li>
                                                 </ul>
                                             </div>
@@ -85,31 +105,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -126,9 +151,11 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-transfer-produksi">{{ $countTotalProductions }}</div>
+                                                            <div class="amount count-total-transfer-produksi">
+                                                                {{ $countTotalProductions }}</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrder"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrder"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -183,8 +210,10 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan form-control date-picker" id="datepicker"
-                                        data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                                    <input autocomplete="off" name="tanggal_permintaan" type="text"
+                                        class="tanggal_permintaan form-control date-picker" id="datepicker"
+                                        data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly
+                                        onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
                         </div>
@@ -192,7 +221,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <select name="label" id="label" class="label-select form-control form-control-lg" data-search="on">
+                                    <select name="label" id="label"
+                                        class="label-select form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Cari Label -</option>
                                     </select>
                                 </div>
@@ -202,7 +232,8 @@
                     <div class="form-group mt-2">
                         <label class="form-label" for="email-address">Shift</label>
                         <div class="form-control-wrap">
-                            <select name="shift" id="shift" class="shift-select form-control form-control-lg" data-search="on">
+                            <select name="shift" id="shift" class="shift-select form-control form-control-lg"
+                                data-search="on">
                                 <option value="default_option" disabled selected>- Pilih Shift -</option>
                             </select>
                         </div>
@@ -210,7 +241,8 @@
                     <div class="form-group">
                         <label class="form-label">Jumlah Permintaan Karung</label>
                         <div class="form-control-wrap">
-                            <input autocomplete="off" name="jumlah_permintaan" id="jumlah_permintaan" type="number" class="form-control" placeholder="Cth: 21">
+                            <input autocomplete="off" name="jumlah_permintaan" id="jumlah_permintaan" type="number"
+                                class="form-control" placeholder="Cth: 21">
                         </div>
                     </div>
                     <div class="form-group text-right">
@@ -245,48 +277,57 @@
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input autocomplete="off" disabled id="tanggal_permintaan_disabled" name="tanggal_permintaan" type="text"
-                                        class="tanggal_permintaan_disabled form-control date-picker" id="datepicker2" data-date-format="dd-mm-yyyy">
+                                    <input autocomplete="off" disabled id="tanggal_permintaan_disabled"
+                                        name="tanggal_permintaan" type="text"
+                                        class="tanggal_permintaan_disabled form-control date-picker" id="datepicker2"
+                                        data-date-format="dd-mm-yyyy">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <input autocomplete="off" disabled id="label_disabled" name="label" class="label_disabled form-control">
+                                    <input autocomplete="off" disabled id="label_disabled" name="label"
+                                        class="label_disabled form-control">
                                 </div>
                             </div>
                             <div class="form-group mt-2">
                                 <label class="form-label" for="email-address">Shift</label>
                                 <div class="form-control-wrap">
-                                    <input autocomplete="off" disabled id="shift_disabled" name="shift" class="shift_disabled form-control">
+                                    <input autocomplete="off" disabled id="shift_disabled" name="shift"
+                                        class="shift_disabled form-control">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Jumlah Permintaan Karung</label>
                                 <div class="form-control-wrap">
-                                    <input autocomplete="off" disabled id="jumlah_permintaan_disabled" name="jumlah_permintaan" type="number" class="jumlah_permintaan_disabled form-control"
-                                        placeholder="Cth: 21">
+                                    <input autocomplete="off" disabled id="jumlah_permintaan_disabled"
+                                        name="jumlah_permintaan" type="number"
+                                        class="jumlah_permintaan_disabled form-control" placeholder="Cth: 21">
                                 </div>
                             </div>
                         </div>
                         <div class="col">
                             <label class="form-label">Data Baru</label>
                             <div class="dropdown-divier"></div>
-                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control"
+                                hidden>
                             <div class="form-group">
                                 <label class="form-label">Tgl. Permintaan</label>
                                 <div class="form-control-wrap">
                                     <div class="form-icon form-icon-left">
                                         <em class="icon ni ni-calendar"></em>
                                     </div>
-                                    <input autocomplete="off" name="tanggal_permintaan" type="text" class="tanggal_permintaan_update form-control date-picker" id="datepicker3"
-                                        data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly onclick="this.val({{ date('Y-m-d') }})">
+                                    <input autocomplete="off" name="tanggal_permintaan" type="text"
+                                        class="tanggal_permintaan_update form-control date-picker" id="datepicker3"
+                                        data-date-format="dd-mm-yyyy" value="{{ date('Y-m-d') }}" readonly
+                                        onclick="this.val({{ date('Y-m-d') }})">
                                 </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
                                 <div class="form-control-wrap">
-                                    <select name="label" id="label_update" class="label-select form-control form-control-lg" data-search="on">
+                                    <select name="label" id="label_update"
+                                        class="label-select form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Cari Label -</option>
                                     </select>
                                 </div>
@@ -294,7 +335,8 @@
                             <div class="form-group mt-2">
                                 <label class="form-label" for="email-address">Shift</label>
                                 <div class="form-control-wrap">
-                                    <select id="shift_update" name="shift" class="shift-select form-control" data-search="on">
+                                    <select id="shift_update" name="shift" class="shift-select form-control"
+                                        data-search="on">
                                         <option value="default_option" disabled selected>- Pilih Shift -</option>
                                     </select>
                                 </div>
@@ -302,12 +344,15 @@
                             <div class="form-group">
                                 <label class="form-label">Jumlah Permintaan Karung</label>
                                 <div class="form-control-wrap">
-                                    <input autocomplete="off" id="jumlah_permintaan_update" name="jumlah_permintaan" type="text" class="form-control" placeholder="Cth: 21">
+                                    <input autocomplete="off" id="jumlah_permintaan_update" name="jumlah_permintaan"
+                                        type="text" class="form-control" placeholder="Cth: 21">
                                 </div>
                             </div>
                             <div class="form-group text-right">
-                                <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                                <button type="submit" class="button-update-transfer btn btn-lg btn-primary">Update</button>
+                                <button type="reset" data-dismiss="modal"
+                                    class="btn btn-lg btn-outline-dark">Batal</button>
+                                <button type="submit"
+                                    class="button-update-transfer btn btn-lg btn-primary">Update</button>
                             </div>
                             </form>
                         </div>
@@ -320,11 +365,11 @@
         </div>
     </div>
 
-    <div class="modal fade" id="print">
+    <div class="modal fade" id="print-global">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Report Data Transfer Produksi</h5>
+                    <h5 class="modal-title">Report Transfer Produksi - Global</h5>
                     <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
@@ -332,36 +377,76 @@
                 <div class="modal-body">
                     <form class="form-validate is-alter">
                         <div class="form-group">
-                            <label class="form-label">Tanggal Kedatangan</label>
-                            <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group"> <input autocomplete="off" type="text" class="form-control" />
-                                    <div class="input-group-addon">TO</div> <input autocomplete="off" type="text" class="form-control" />
-                                </div>
+                            <label class="form-label">No. PO / Label</label>
+                            <div class="form-control-wrap">
+                                <select class="label-select label-select-global form-control" data-search="on">
+                                </select>
                             </div>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">No. PO / Label</label>
-                            <div class="form-control-wrap">
-                                <select class="form-select form-control" data-search="on">
-                                    <option value="" selected disabled>- Pilih Label -</option>
-                                    <option value="">Label 1</option>
-                                    <option value="">Label 2</option>
-                                    <option value="">Label 3</option>
-                                    <option value="">Label 4</option>
-                                </select>
+                            <label class="form-label">Tanggal Permintaan</label>
+                            <div class="input-group form-control-wrap">
+                                <div class="input-daterange date-picker-range input-group">
+                                    <input autocomplete="off" type="text" class="date-start form-control">
+                                    <div class="input-group-addon">TO</div>
+                                    <input autocomplete="off" type="text" class="date-end form-control">
+                                </div>
                             </div>
                         </div>
                         <div class="row text-right">
                             <div class="col"></div>
                             <div class="col"></div>
+                            
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="print-summary">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Report Transfer Produksi - Summary</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">No. PO / Label</label>
+                            <div class="form-control-wrap">
+                                <select class="label-select label-select-summary form-control" data-search="on"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Tanggal Permintaan</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="date form-control date-picker">
+                            </div>
+                        </div>
+                        
+
+
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -727,6 +812,59 @@
                         //error.play();
                         //clearconsole();
                     }
+                });
+            });
+
+            $(document).on('click', '.btn-global-print', function(e) {
+                e.preventDefault();
+                var label = $('.label-select-global').val();
+                var date_start = $('.date-start').val();
+                var date_end = $('.date-end').val();
+                var url =
+                    '{{ route('transfer-global') }}?label=:label&date_start=:date_start&date_end=:date_end';
+                url = url.replace(':label', label);
+                url = url.replace(':date_start', date_start);
+                url = url.replace(':date_end', date_end);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+            });
+            $(document).on('click', '.btn-summary-print', function(e) {
+                e.preventDefault();
+                var label = $('.label-select-summary').val();
+                var date = $('.date').val();
+                // var truck_number = $('.truck-number').val();
+                // var container = $('.container').val();
+                var url =
+                    '{{ route('transfer-summary') }}?label=:label&date=:date&truck_number=:truck_number&container=:container';
+                url = url.replace(':label', label);
+                url = url.replace(':date', date);
+                // url = url.replace(':truck_number', truck_number);
+                // url = url.replace(':container', container);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
         });

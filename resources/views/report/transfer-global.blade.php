@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zxx" class="js">
+
+<head>
+    <base href="{{ url('/') }}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {{-- CSRF Token --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
+    <title>TruSpices Indonesia</title>
+    {{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
+    {{-- Fonts --}}
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+    {{-- StyleSheets --}}
+    {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
+    <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
+    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}"> --}}
+</head>
+
+<body class="bg-white p-1">
+    
+
+    <div class="table-responsive my-5 px-5">
+        <table class="table">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th colspan="6" align="center">
+                        <h3>PT. Truespices Indonesia</h3>
+                    </th>
+                </tr>
+                <tr>
+                    <td colspan="6" align="center" >
+                        <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency, East Java 61261</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6"></td>
+                </tr>
+                <tr>
+                    <th colspan="6" align="center">
+                        <h4>REKAP PENGAMBILAN BAHAN BAKU KE PRODUKSI</h4>
+                    </th>
+                </tr>
+                <tr>
+                    <td colspan="6"></td>
+                </tr>
+                <tr>
+                    <th align="center">No.</th>
+                    <th align="center">Tgl. Permintaan</th>
+                    <th align="center">Label (X)</th>
+                    <th align="center">Nama Bahan Baku</th>
+                    <th align="center">Berat Netto Bahan Baku (Kg)</th>
+                    <th align="center">Berat Bruto (Kg)</th>
+                    <th align="center">Berat Sak (Kg)</th>
+                    <th align="center">Berat Bersih (Kg)</th>
+                </tr>
+            </thead>
+            <tbody class="text-center">
+                @foreach ($dataGlobal as $dataGlobal)
+                    <tr>
+                        <td align="center">{{ $dataGlobal->no_bagian }}</td>
+                        <td align="center">{{ $dataGlobal->tanggal_permintaan}}</td>
+                        <td align="center">{{ $dataGlobal->label_detail }}</td>
+                        <td align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
+                        <td align="center">{{ $dataGlobal->berat_netto_tf }}</td>
+                        <td align="center">{{ $dataGlobal->berat_bruto_tf }}</td>
+                        <td align="center">{{ $dataGlobal->berat_sak_tf }}</td>
+                        <td align="center">{{ $dataGlobal->berat_bersih }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>
