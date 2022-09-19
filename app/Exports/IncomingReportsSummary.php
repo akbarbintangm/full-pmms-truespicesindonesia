@@ -22,7 +22,7 @@ use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use Maatwebsite\Excel\Concerns\WithStyles;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class IncomingReportsSummary implements FromView, WithDrawings, WithStyles
+class IncomingReportsSummary implements FromView, WithStyles
 {
     use Exportable;
 
@@ -107,20 +107,37 @@ class IncomingReportsSummary implements FromView, WithDrawings, WithStyles
 
         $sheet->setTitle('Summary - Incoming | '. date('d-m-Y'));
 
+        $sheet->getStyle('A15:E15')->applyFromArray([
+            'borders' => [
+                'outline' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('A16:E16')->applyFromArray([
+            'borders' => [
+                'outline' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+
         return $sheet;
     }
 
-    public function drawings()
-    {
-        $drawing = new Drawing();
-        $drawing->setName('Logo');
-        $drawing->setDescription('TrueSpices Indonesia');
-        $drawing->setPath(public_path('/lib/images/logo-full.png'));
-        $drawing->setHeight(90);
-        $drawing->setCoordinates('A1');
+    // public function drawings()
+    // {
+    //     $drawing = new Drawing();
+    //     $drawing->setName('Logo');
+    //     $drawing->setDescription('TrueSpices Indonesia');
+    //     $drawing->setPath(public_path('/lib/images/logo-full.png'));
+    //     $drawing->setHeight(90);
+    //     $drawing->setCoordinates('A1');
 
-        return $drawing;
-    }
+    //     return $drawing;
+    // }
 
     public function view(): View
     {
