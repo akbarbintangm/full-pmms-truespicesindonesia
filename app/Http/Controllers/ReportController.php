@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\IncomingReportsGlobal;
 use App\Exports\IncomingReportsSummary;
 use App\Exports\TransferReportsGlobal;
+use App\Exports\TransferReportsSummary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -26,7 +27,7 @@ class ReportController extends Controller
     {
         $dateStart = date('Y-m-d', strtotime($request['date_start']));
         $dateEnd = date('Y-m-d', strtotime($request['date_end']));
-        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' . date($dateStart).' &mdash; ' . date($dateEnd) . '.xlsx');
+        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' . date($dateStart).' - ' . date($dateEnd) . '.xlsx');
         if($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
@@ -51,7 +52,19 @@ class ReportController extends Controller
     {
         $dateStart = date('Y-m-d', strtotime($request['date_start']));
         $dateEnd = date('Y-m-d', strtotime($request['date_end']));
-        $printExcel = (new TransferReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . date($dateStart) . ' &mdash; ' . date($dateEnd) . '.xlsx');
+        $printExcel = (new TransferReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . date($dateStart) . ' - ' . date($dateEnd) . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
+    }
+
+    public function transfer_summary(Request $request)
+    {
+        $date = date('Y-m-d', strtotime($request['date']));
+        $printExcel = (new TransferReportsSummary)->label($request['label'])->date($date)->download('Summary Report - Trf. Produksi | ' . date($date) . '.xlsx');
         if ($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
