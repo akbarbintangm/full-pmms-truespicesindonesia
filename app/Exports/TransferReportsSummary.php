@@ -38,65 +38,36 @@ class TransferReportsSummary implements FromView, WithStyles
         return $this;
     }
 
-
-
     public function styles(Worksheet $sheet)
     {
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
-        $sheet->getStyle(
-            'A2'
-        )->getFont()->setBold(false)->setSize('14');
-        $sheet->getStyle(
-            'A4'
-        )->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle(
-            'A5'
-        )->getFont()->setBold(false)->setSize('12');
-        $sheet->getStyle(
-            'A6'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A7'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A8'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A9'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A10'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A11'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
+        $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
+        $sheet->getStyle('A5')->getFont()->setBold(false)->setSize('12');
+        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A9')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A10')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A11')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A12')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
-
         // Column Table
         $sheet->getStyle('A15')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B15')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C15')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'D15'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D15')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E15')->getFont()->setBold(true)->setSize('12');
-
         // Table TTD
         $sheet->getStyle('A22')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B22')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C22')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'D22'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D22')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E22')->getFont()->setBold(true)->setSize('12');
-
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-
         $sheet->setTitle('Summary - Incoming | ' . date('d-m-Y'));
-
         $sheet->getStyle('A15:E15')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -113,7 +84,6 @@ class TransferReportsSummary implements FromView, WithStyles
                 ],
             ]
         ]);
-
         return $sheet;
     }
 
@@ -131,48 +101,36 @@ class TransferReportsSummary implements FromView, WithStyles
 
     public function view(): View
     {
-        $dataTransfer = DB::table('productions')
-            ->join('users as users1', 'users1.id', 'productions.created_by')
-            ->join('production_details', 'production_details.id_production', 'productions.id')
-            ->join(
-                'labels',
-                'labels.id',
-                'productions.id_label'
-            )
-            ->join('label_details', 'label_details.id_label', 'production_details.id_label')
+        $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
+        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
+        $dataSummary = DB::table('productions')
+            ->join('labels','labels.id','productions.id_label')
+            ->join('label_details', 'label_details.id_label', 'productions.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->select(
                 'productions.*',
-                'production_details.no_bagian',
-                'production_details.berat_netto_tf',
-                'production_details.berat_sak_tf',
-                'production_details.berat_bruto_tf',
-                'production_details.berat_bersih',
                 'label_details.label_detail',
-                'raw_materials.kode_bahan_baku',
-                'raw_materials.nama_bahan_baku',
-                'users1.name as created_by'
+                'raw_materials.nama_bahan_baku'
             )
             ->where('productions.id', $this->idl)
-            // ->where('productions.id_l', $this->idl)
+            ->where('label_details.id_label', $pluckLabelTransfer)
+            ->where('labels.id',$pluckLabelTransfer)
+            ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
+            ->where('raw_materials.id',$pluckRawMaterialTransfer)
+            //->where('productions.tanggal_permintaan', $this->date)
             ->first();
-        $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('id_label', $this->idl)->pluck('production_details.berat_sak_tf')->count();
-        $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('id_label', $this->idl)->pluck('production_details.berat_netto_tf')->sum();
-        $sumBersihTotal = DB::table('production_details')->select(
-            'production_details.berat_bersih'
-        )->where('id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
-        $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('id_label', $this->idl)->pluck('production_details.susut')->sum();
-        $pluckDataLabel = DB::table('labels')->select('labels.label')->where('id', $this->idl)->pluck(
-            'labels.label'
-        )->first();
-        $pluckDataProductName = DB::table('raw_materials')->select('raw_materials.nama_bahan_baku')->where('id', $this->idl)->pluck('raw_materials.nama_bahan_baku')->first();
+        $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.berat_sak_tf')->count();
+        $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.berat_netto_tf')->sum();
+        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.berat_bersih')->sum();
+        $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.susut')->sum();
+        $pluckDataLabel = DB::table('labels')->select('labels.label')->where('labels.id', $pluckLabelTransfer)->pluck('labels.label')->first();
+        $pluckDataProductName = DB::table('raw_materials')->select('raw_materials.nama_bahan_baku')->where('raw_materials.id', $pluckRawMaterialTransfer)->pluck('raw_materials.nama_bahan_baku')->first();
         return view('report.transfer-summary', [
-            'dataTransfer' => $dataTransfer,
+            'dataSummary' => $dataSummary,
             'sumSackTotal' => $sumSackTotal,
-            'sumBersihTotal' => $sumBersihTotal,
-            'sumSusutTotal' =>
-            $sumSusutTotal,
             'sumNettoTotal' => $sumNettoTotal,
+            'sumBersihTotal' => $sumBersihTotal,
+            'sumSusutTotal' => $sumSusutTotal,
             'pluckDataLabel' => $pluckDataLabel,
             'pluckDataProductName' => $pluckDataProductName
         ]);

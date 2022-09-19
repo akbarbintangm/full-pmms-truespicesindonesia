@@ -20,17 +20,16 @@
 </head>
 
 <body class="bg-white p-1">
-
     <div class="table-responsive my-5 px-5">
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
-                    <th colspan="5" align="center" >
+                    <th colspan="5" align="center">
                         <h3>PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center" >
+                    <td colspan="5" align="center">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
@@ -53,12 +52,10 @@
                 <tr>
                     <td colspan="5"></td>
                 </tr>
-                
                 <tr>
                     <th>Tgl. Permintaan</th>
-                    <td>: {{ date('l, d M Y', strtotime($dataTransfer->created_at)) }}</td>
+                    <td>: {{ date('l, d M Y', strtotime($dataSummary->tanggal_permintaan)) }}</td>
                 </tr>
-                
             </thead>
         </table>
     </div>
@@ -83,11 +80,9 @@
                     <td align="center">{{ $sumBersihTotal }}</td>
                     <td align="center">{{ $sumSusutTotal }}</td>
                 </tr>
-
             </tbody>
         </table>
     </div>
-
     <div>
         <table>
             <thead>
@@ -114,11 +109,9 @@
                     <td align="center">(Finance)</td>
                     <td align="center">(Direktur)</td>
                 </tr>
-
             </tbody>
         </table>
     </div>
-
 </body>
 
 </html>

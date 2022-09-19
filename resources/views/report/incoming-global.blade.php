@@ -20,8 +20,6 @@
 </head>
 
 <body class="bg-white p-1">
-    
-
     <div class="table-responsive my-5 px-5">
         <table class="table">
             <thead class="table-dark text-center">
@@ -31,7 +29,7 @@
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6" align="center" >
+                    <td colspan="6" align="center">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
@@ -75,7 +73,6 @@
             </tbody>
         </table>
     </div>
-
 </body>
 
 </html>

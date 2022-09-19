@@ -25,12 +25,12 @@
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
-                    <th colspan="5" align="center" >
+                    <th colspan="5" align="center">
                         <h3>PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center" >
+                    <td colspan="5" align="center">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
@@ -52,19 +52,19 @@
                 </tr>
                 <tr>
                     <th>Nama Material</th>
-                    <td>: {{ $dataLabel->nama_bahan_baku }}</td>
+                    <td>: {{ $dataSummary->nama_bahan_baku }}</td>
                 </tr>
                 <tr>
                     <th>Supplier :</th>
-                    <td>: {{ $dataLabel->nama_supplier }}</td>
+                    <td>: {{ $dataSummary->nama_supplier }}</td>
                 </tr>
                 <tr>
                     <th>No. PO</th>
-                    <td>: {{ $dataLabel->no_po }}</td>
+                    <td>: {{ $dataSummary->no_po }}</td>
                 </tr>
                 <tr>
                     <th>Tgl. Kedatangan</th>
-                    <td>: {{ date('l, d M Y', strtotime($dataLabel->created_at)) }}</td>
+                    <td>: {{ date('l, d M Y', strtotime($dataSummary->created_at)) }}</td>
                 </tr>
                 <tr>
                     <th>No. Plat Truk</th>
@@ -76,7 +76,7 @@
                 </tr>
                 <tr>
                     <th>Berat Est.</th>
-                    <td>: {{ $dataLabel->berat_estimasi }} Kg</td>
+                    <td>: {{ $dataSummary->berat_estimasi }} Kg</td>
                 </tr>
             </thead>
         </table>
@@ -84,7 +84,7 @@
     <div>
         <table>
             <thead>
-                <tr >
+                <tr>
                     <th align="center">Jumlah Sak</th>
                     <th align="center">Berat Bruto (Kg)</th>
                     <th align="center">Berat Sak (Kg)</th>
@@ -100,11 +100,9 @@
                     <td align="center">{{ $sumNettoTotal }}</td>
                     <td align="center">{{ $deviationTotal }}</td>
                 </tr>
-
             </tbody>
         </table>
     </div>
-
     <div>
         <table>
             <thead>
@@ -131,7 +129,6 @@
                     <td align="center">(Finance)</td>
                     <td align="center">(Direktur)</td>
                 </tr>
-
             </tbody>
         </table>
     </div>

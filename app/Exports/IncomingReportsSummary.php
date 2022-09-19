@@ -53,60 +53,33 @@ class IncomingReportsSummary implements FromView, WithStyles
     public function styles(Worksheet $sheet)
     {
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
-        $sheet->getStyle(
-            'A2'
-        )->getFont()->setBold(false)->setSize('14');
-        $sheet->getStyle(
-            'A4'
-        )->getFont()->setBold(true)->setSize('14');
-        $sheet->getStyle(
-            'A5'
-        )->getFont()->setBold(false)->setSize('12');
-        $sheet->getStyle(
-            'A6'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A7'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A8'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A9'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A10'
-        )->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'A11'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
+        $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
+        $sheet->getStyle('A5')->getFont()->setBold(false)->setSize('12');
+        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A9')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A10')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A11')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A12')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
-
         // Column Table
         $sheet->getStyle('A15')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B15')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C15')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'D15'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D15')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E15')->getFont()->setBold(true)->setSize('12');
-
         // Table TTD
         $sheet->getStyle('A22')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B22')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C22')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-            'D22'
-        )->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D22')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E22')->getFont()->setBold(true)->setSize('12');
-
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-
         $sheet->setTitle('Summary - Incoming | '. date('d-m-Y'));
-
         $sheet->getStyle('A15:E15')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -123,7 +96,6 @@ class IncomingReportsSummary implements FromView, WithStyles
                 ],
             ]
         ]);
-
         return $sheet;
     }
 
@@ -141,7 +113,7 @@ class IncomingReportsSummary implements FromView, WithStyles
 
     public function view(): View
     {
-        $dataLabel = DB::table('labels')
+        $dataSummary = DB::table('labels')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
             ->select(
@@ -150,14 +122,15 @@ class IncomingReportsSummary implements FromView, WithStyles
                 'suppliers.nama_supplier'
             )
             ->where('labels.id', $this->idl)
+            //->where('labels.created_at', $this->date)
             ->first();
         $sumSackTotal = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->count();
         $sumBrutoTotal = DB::table('label_details')->select('label_details.berat_bruto')->where('id_label', $this->idl)->pluck('label_details.berat_bruto')->sum();
         $pluckDataSack = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->first();
         $sumNettoTotal = DB::table('label_details')->select('label_details.berat_netto')->where('id_label', $this->idl)->pluck('label_details.berat_netto')->sum();
-        $deviationTotal = $dataLabel->berat_estimasi - $sumNettoTotal;
+        $deviationTotal = $dataSummary->berat_estimasi - $sumNettoTotal;
         return view('report.incoming-summary', [
-            'dataLabel' => $dataLabel,
+            'dataSummary' => $dataSummary,
             'sumSackTotal' => $sumSackTotal,
             'sumBrutoTotal' => $sumBrutoTotal,
             'pluckDataSack' => $pluckDataSack,

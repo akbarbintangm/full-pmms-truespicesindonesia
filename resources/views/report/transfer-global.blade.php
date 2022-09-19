@@ -20,8 +20,6 @@
 </head>
 
 <body class="bg-white p-1">
-    
-
     <div class="table-responsive my-5 px-5">
         <table class="table">
             <thead class="table-dark text-center">
@@ -73,7 +71,6 @@
             </tbody>
         </table>
     </div>
-
 </body>
 
 </html>
