@@ -42,11 +42,11 @@
                                     <span class="nk-menu-icon"><em class="icon ni ni-user"></em></span>
                                 </a>
                             </li>
-                            <li class="nk-menu-item @yield('menu-akses-menu-item')">
+                            {{-- <li class="nk-menu-item @yield('menu-akses-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch" data-target="navMenu" title="Menu Akses">
                                     <span class="nk-menu-icon"><em class="icon ni ni-layout-alt"></em></span>
                                 </a>
-                            </li>
+                            </li> --}}
                         </ul>
                     </div>
                 </div>
@@ -289,7 +289,7 @@
                     
                 </ul>
             </div>
-            <div class="nk-menu-content @yield('menu-akses-content')" data-content="navMenu">
+            {{-- <div class="nk-menu-content @yield('menu-akses-content')" data-content="navMenu">
                 <h5 class="title">Menu Akses</h5>
                 <ul class="nk-menu @yield('menu-akses')">
                     <li class="nk-menu-item @yield('menu-akses-primary-menu-item')">
@@ -298,7 +298,7 @@
                             <span class="nk-menu-text">Menu Akses</span></a>
                     </li>
                 </ul>
-            </div>
+            </div> --}}
         </div>
     </div>
 </div>

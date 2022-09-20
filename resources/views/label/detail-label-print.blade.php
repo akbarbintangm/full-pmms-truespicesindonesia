@@ -58,14 +58,14 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    <li>
+                                                    {{-- <li>
                                                         <div class="drodown">
                                                             <a class="dropdown-toggle btn btn-secondary text-white"
                                                                 data-toggle="modal" data-target="#print-detail"
                                                                 data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
-                                                    </li>
+                                                    </li> --}}
                                                 </ul>
                                             </div>
                                         </div>
