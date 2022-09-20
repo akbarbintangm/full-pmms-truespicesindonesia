@@ -24,33 +24,33 @@
         <table class="table-borderless">
             <thead class="text-left">
                 <tr>
-                    <th colspan="5" align="center">
+                    <th colspan="6" align="center">
                         <h3>PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center">
+                    <td colspan="6" align="center">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="5"></td>
+                    <td colspan="6"></td>
                 </tr>
                 <tr>
-                    <th colspan="5" align="center">
+                    <th colspan="6" align="center">
                         <h4>Summary Report</h4>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center">Transfer Produksi</td>
+                    <td colspan="6" align="center">Transfer Produksi</td>
                 </tr>
                 <tr>
-                    <td colspan="5" align="center">Date of print : {{ date('l, d M Y - H:i:s') }} WIB</td>
+                    <td colspan="6" align="center">Date of print : {{ date('l, d M Y - H:i:s') }} WIB</td>
                 </tr>
                 <tr>
-                    <td colspan="5"></td>
+                    <td colspan="6"></td>
                 </tr>
                 <tr>
                     <th>Tgl. Permintaan</th>

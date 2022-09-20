@@ -45,30 +45,28 @@ class TransferReportsSummary implements FromView, WithStyles
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
         $sheet->getStyle('A5')->getFont()->setBold(false)->setSize('12');
         $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
+
         $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A9')->getFont()->setBold(true)->setSize('12');
+
         $sheet->getStyle('A10')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A11')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A12')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('B10')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('C10')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D10')->getFont()->setBold(true)->setSize('12');
         // Column Table
-        $sheet->getStyle('A15')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B15')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C15')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D15')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('E15')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('E10')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('F10')->getFont()->setBold(true)->setSize('12');
         // Table TTD
-        $sheet->getStyle('A22')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B22')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C22')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D22')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('E22')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'E') as $column) {
+        $sheet->getStyle('A17')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('B17')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('C17')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D17')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('E17')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('F17')->getFont()->setBold(true)->setSize('12');
+        foreach (range('A', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Summary - Incoming | ' . date('d-m-Y'));
-        $sheet->getStyle('A15:E15')->applyFromArray([
+        $sheet->setTitle('Summary - Transfer | ' . date('d-m-Y'));
+        $sheet->getStyle('A10:F10')->applyFromArray([
             'borders' => [
                 'outline' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -76,7 +74,7 @@ class TransferReportsSummary implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('A16:E16')->applyFromArray([
+        $sheet->getStyle('A11:F11')->applyFromArray([
             'borders' => [
                 'outline' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -84,6 +82,7 @@ class TransferReportsSummary implements FromView, WithStyles
                 ],
             ]
         ]);
+        
         return $sheet;
     }
 
