@@ -72,8 +72,8 @@
                                 @csrf
                                 <div class="form-group">
                                     <div class="form-label-group">
-                                        <label class="form-label" for="email-address">Email or Username</label>
-                                        <a class="link link-primary link-sm" tabindex="-1" href="https://truspices.com/help">Need Help?</a>
+                                        <label class="form-label" for="email-address">Email</label>
+                                        {{-- <a class="link link-primary link-sm" tabindex="-1" href="https://truspices.com/help">Need Help?</a> --}}
                                     </div>
                                     <div class="form-control-wrap">
                                         <input name="email" autocomplete="off" type="text" class="form-control form-control-lg" required id="email-address"
@@ -83,7 +83,7 @@
                                 <div class="form-group">
                                     <div class="form-label-group">
                                         <label class="form-label" for="password">Password</label>
-                                        <a class="link link-primary link-sm disabled" tabindex="-1">Forgot Password?</a>
+                                        {{-- <a class="link link-primary link-sm disabled" tabindex="-1">Forgot Password?</a> --}}
                                     </div>
                                     <div class="form-control-wrap">
                                         <a tabindex="-1" href="#" class="form-icon form-icon-right passcode-switch lg" data-target="password">

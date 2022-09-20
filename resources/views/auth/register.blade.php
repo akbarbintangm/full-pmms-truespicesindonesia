@@ -71,7 +71,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-label" for="email">Email or Username</label>
+                                    <label class="form-label" for="email">Email</label>
                                     <div class="form-control-wrap">
                                         <input name="email" type="email" class="form-control form-control-lg" id="email" placeholder="Enter your email address or username" required>
                                     </div>
