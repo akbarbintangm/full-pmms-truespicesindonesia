@@ -17,6 +17,12 @@
             <div class="nk-header-tools">
                 <ul class="nk-quick-nav">
                     <li class="dropdown notification-dropdown">
+                        <a href="{{ route('reset') }}" class="dropdown-toggle nk-quick-nav-icon notifications" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Clear Cache">
+                            <em class="icon ni ni-regen-alt"></em>
+                        </a>
+                        
+                    </li>
+                    <li class="dropdown notification-dropdown">
                         <a href="#" class="dropdown-toggle nk-quick-nav-icon notifications" data-toggle="dropdown">
                             <div id="dot-notifications" class="icon-status"><em class="icon ni ni-bell"></em></div>
                         </a>

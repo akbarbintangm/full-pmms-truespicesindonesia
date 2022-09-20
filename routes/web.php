@@ -53,7 +53,7 @@ Route::get('/reset', function () {
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
     return redirect('/dashboard');
-});
+})->name('reset');
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
     Route::get('/auth-login', 'index')->name('auth-login')->middleware('guest');
