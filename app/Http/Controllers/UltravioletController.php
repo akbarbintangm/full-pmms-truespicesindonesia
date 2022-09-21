@@ -955,7 +955,7 @@ class UltravioletController extends Controller
                     $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
                     return view('components.production.ultraviolet.reject.bruto', $dataRejectUltraviolet);
                 })
-                ->addColumn('cart', function ($row) {
+                /* ->addColumn('cart', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['berat_keranjang_ultraviolet'] = $row->berat_keranjang_ultraviolet;
@@ -966,14 +966,14 @@ class UltravioletController extends Controller
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
                     return view('components.production.ultraviolet.reject.netto', $dataRejectUltraviolet);
-                })
+                }) */
                 ->addColumn('status', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['status_ultraviolet'] = $row->status_ultraviolet;
                     return view('components.production.ultraviolet.reject.status', $dataRejectUltraviolet);
                 })
-                ->addColumn('save', function ($row) {
+                /* ->addColumn('save', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['status_ultraviolet'] = $row->status_ultraviolet;
@@ -985,8 +985,8 @@ class UltravioletController extends Controller
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['status_ultraviolet'] = $row->status_ultraviolet;
                     return view('components.production.ultraviolet.reject.reset', $dataRejectUltraviolet);
-                })
-                ->rawColumns(['check','number','product','bruto','cart','netto','status','save','reset'])
+                }) */
+                ->rawColumns(['check','number','product','bruto',/* 'cart','netto', */'status'/* ,'save','reset' */])
                 ->escapeColumns([])
                 ->make();
         } else {
@@ -1031,8 +1031,8 @@ class UltravioletController extends Controller
                 if($ultraviolet_update) {
                     DB::table('histories')
                         ->insert([
-                            'name_history' => 'Simpan Ultraviolet',
-                            'content_history' => 'Simpan Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
+                            'name_history' => 'Save Finish Ultraviolet',
+                            'content_history' => 'Simpan Finish Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -1063,6 +1063,39 @@ class UltravioletController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
+                    $addRejectUltraviolet = DB::table('ultraviolets')
+                        ->insert([
+                            'id_share_line' => $id,
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $sid,
+                            'produk_bahan_baku' => 'Jamur UV '.$request['produk_bahan_baku'],
+                            'berat_bruto_ultraviolet' => $request['susut_ultraviolet'],
+                            'berat_keranjang_ultraviolet' => 0,
+                            'berat_netto_ultraviolet' => $request['susut_ultraviolet'],
+                            'susut_ultraviolet' => $request['susut_ultraviolet'],
+                            'status_sorting' => 0,
+                            'status_final' => 0,
+                            'total_berat' => $request['susut_ultraviolet'],
+                            'status' => 0,
+                            'status_wip'=> 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Save Reject Ultraviolet',
+                            'content_history' => 'Simpan Reject Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
                     return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$request['produk_bahan_baku'].' Berhasil.']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Update Ultraviolet '.$request['produk_bahan_baku'].' Gagal']);
@@ -1075,6 +1108,7 @@ class UltravioletController extends Controller
 
     public function store_reject(Request $request, $id, $idp, $idl, $sid)
     {
+        /* UNUSED */
         if ($request->ajax()) {
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $ultraviolet_update = DB::table('ultraviolets')
@@ -1117,6 +1151,7 @@ class UltravioletController extends Controller
 
     public function add_reject(Request $request, $id, $idp, $idl)
     {
+        /* UNUSED */
         if ($request->ajax()) {
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $pluck_no_bagian = DB::table('ultraviolets')
@@ -1697,6 +1732,7 @@ class UltravioletController extends Controller
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $pluck_ultraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id', $zid)
+                ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.produk_bahan_baku', $sid)
@@ -1753,13 +1789,21 @@ class UltravioletController extends Controller
                     'updated_at' => Carbon::now()
                 ]);
             }
-            $deletUV = DB::table('ultraviolets')
+            $deleteUV = DB::table('ultraviolets')
                 ->where('ultraviolets.id', $zid)
+                ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.produk_bahan_baku', $sid)
                 ->delete();
-            if ($deletUV) {
+            $deleteRejectUV = DB::table('ultraviolets')
+                /* ->where('ultraviolets.id', $zid) */
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'Jamur UV '.$sid)
+                ->delete();
+            if ($deleteUV) {
                 DB::table('histories')
                 ->insert([
                     'name_history' => 'Delete Ultraviolet',

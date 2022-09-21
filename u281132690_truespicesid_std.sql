@@ -186,7 +186,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-09-16 17:06:43','2022-09-16 17:06:43'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-09-16 17:06:43','2022-09-16 17:06:43');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-09-21 16:28:21','2022-09-21 16:28:21'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-09-21 16:28:21','2022-09-21 16:28:21');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -312,7 +312,7 @@ CREATE TABLE `menu_accesses` (
 
 LOCK TABLES `menu_accesses` WRITE;
 /*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
-INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-09-16 17:06:42','2022-09-16 17:06:42'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-09-16 17:06:42','2022-09-16 17:06:42'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-09-16 17:06:42','2022-09-16 17:06:42');
+INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-09-21 16:28:19','2022-09-21 16:28:19'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-09-21 16:28:19','2022-09-21 16:28:19'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-09-21 16:28:19','2022-09-21 16:28:19');
 /*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1014,7 +1014,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$8a.ix4Ey0lAORnMSDQ9iauZE3rmZLLxJLHCeH9.98jxs1Rwilpk4.',NULL,NULL,NULL,1,1,NULL,'2022-09-16 17:06:39','2022-09-16 17:06:39'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$4CwzHlghLbGr/lqv2YDz0.3myqQJrlDLUJggpcqZLp9AXJyHg.YSq',NULL,NULL,NULL,2,2,NULL,'2022-09-16 17:06:39','2022-09-16 17:06:39'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$ASS0V4t3hm3kCmN9k0qiUO0Z1oW8Y4dnyvk/4qP7Bgmo8upX5iTk6',NULL,NULL,NULL,3,3,NULL,'2022-09-16 17:06:39','2022-09-16 17:06:39'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$VN4vRWux.tW5c39OTgKHxe9rfPbBJ6n1A02A3.uRB6Mqg0y1QgO8C',NULL,NULL,NULL,4,4,NULL,'2022-09-16 17:06:39','2022-09-16 17:06:39'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$fcTc7c7L3QhJA5vPvgFm7uKvjkO2M5QJNGRfB6o/Fw5fR9Adtt0Aq',NULL,NULL,NULL,5,5,NULL,'2022-09-16 17:06:39','2022-09-16 17:06:39');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$hpCgJ2/bwuUsqw.VnlLIx.oFrTMpnouqwi6E87OSrRkwM9LOEkBU.',NULL,NULL,NULL,1,1,NULL,'2022-09-21 16:28:18','2022-09-21 16:28:18'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$e2e9YV3Fw6GVEFe.yvwAGexSYFj7u1OEdO8uf.GviJOZ6kxi/MGdq',NULL,NULL,NULL,2,2,NULL,'2022-09-21 16:28:18','2022-09-21 16:28:18'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$yiyb4yYYqZZNvY9ahOc4wea583VfYp49MVNdGbhZEwVwRWMA4Qtde',NULL,NULL,NULL,3,3,NULL,'2022-09-21 16:28:18','2022-09-21 16:28:18'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$EeCEkx51BwNo4ESBir.GWOcVtQnSNZsAsQU3yzS4OI3rlKEzhR0Z2',NULL,NULL,NULL,4,4,NULL,'2022-09-21 16:28:18','2022-09-21 16:28:18'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$jC.IfCz5kBHMZSJeWKgSwe3OyZF2pl2OB/RyO5ZNW2bysF2ikpxr2',NULL,NULL,NULL,5,5,NULL,'2022-09-21 16:28:18','2022-09-21 16:28:18');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1057,6 +1057,7 @@ CREATE TABLE `work_in_progress` (
   `id_pallet_production` bigint(20) NOT NULL,
   `id_ultraviolet` bigint(20) NOT NULL,
   `total_karung` int(11) NOT NULL,
+  `max_contains` int(11) NOT NULL,
   `status_contains` int(11) NOT NULL,
   `status` int(11) NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
@@ -1116,4 +1117,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-09-17  0:06:54
+-- Dump completed on 2022-09-21 23:29:16

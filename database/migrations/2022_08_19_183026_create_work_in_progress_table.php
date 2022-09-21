@@ -18,6 +18,7 @@ return new class extends Migration
             $table->bigInteger('id_pallet_production');
             $table->bigInteger('id_ultraviolet');
             $table->integer('total_karung');
+            $table->integer('max_contains');
             $table->integer('status_contains');
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();

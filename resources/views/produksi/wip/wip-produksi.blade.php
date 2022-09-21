@@ -43,30 +43,23 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="add-data btn btn-primary"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="add-data btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
                                                                 WIP
                                                                 Produksi</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-secondary"><em
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-secondary"><em
                                                                 class="icon ni ni-printer"></em><span>Export</span>
                                                         </button>
                                                     </li>
@@ -78,36 +71,31 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -126,8 +114,7 @@
                                                         <div class="data-group">
                                                             <div class="amount total-finish">{{ $countTotalWIP }}</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -302,48 +289,38 @@
                         <div class="alert-text">
                             <h6>Attention</h6>
                             <small class="text-secondary">
-                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
-                                    class="badge badge-status-pallet badge-outline-success">Available</span>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span class="badge badge-status-pallet badge-outline-success">Available</span>
                             </small>
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="label-select">Kapasitas Karung</label>
-                        <div class="input-group">
-                            <input autocomplete="off" type="number" name="max_sack" id="max_sack"
-                                class="form-control" placeholder="Cth: 25">
-                            <div class="input-group-append">
-                                <span class="input-group-text">Karung</span>
+                    <div class="row form-group">
+                        <div class="col-lg">
+                            <label class="form-label" for="pallet-select">Pallet Number</label>
+                            <div class="form-control-wrap">
+                                <select name="pallet[]" class="pallet-select form-control form-control-lg" placeholder="Pilih Pallet" data-search="on"></select>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <label class="form-label" for="label-select">Kapasitas Karung</label>
+                            <div class="form-control-wrap">
+                                <select name="contains[]" class="contains-select form-control form-control-lg" placeholder="Pilih Isi Karung" data-search="on"></select>
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="label-select">Label (Y)</label>
                         <div class="form-control-wrap">
-                            <select name="label[]" id="label-select" class="label-select form-control form-control-lg"
-                                data-max="6" data-search="on"></select>
+                            <select name="label[]" id="label-select" class="label-select form-control form-control-lg" data-max="6" data-search="on"></select>
                         </div>
                     </div>
                     <div class="form-group view-sack-label">
                         <label class="form-label" for="label-sack-select">Daftar Label Sak (Y)</label>
                         <div class="form-control-wrap">
-                            <select name="label_detail[]" id="label-sack-select"
-                                class="label-sack-select form-control form-control-lg" data-max="6" data-search="on"
-                                multiple></select>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="pallet-select">Pallet Number</label>
-                        <div class="form-control-wrap">
-                            {{-- <div class="form-control-select"> --}}
-                            <select name="pallet[]" class="pallet-select form-control form-control-lg"
-                                placeholder="Pilih Pallet" data-search="on"></select>
-                            {{-- </div> --}}
+                            <select name="label_detail[]" id="label-sack-select" class="label-sack-select form-control form-control-lg" data-search="on" multiple></select>
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal"
-                            class="btn btn-lg mx-2 btn-outline-light">Batal</button>
+                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg mx-2 btn-outline-light">Batal</button>
                         <button type="button" class="button-reset-wip btn btn-lg mx-2 btn-dark">Reset</button>
                         <button type="submit" class="button-add-wip btn btn-lg mx-2 btn-primary">Simpan</button>
                     </div>
@@ -369,9 +346,8 @@
                         <div class="alert-text">
                             <h6>Attention</h6>
                             <small class="text-secondary">
-                                <em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. 6 Karung <br>
-                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
-                                    class="badge badge-status-pallet">Full</span>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> 1 Pallet Maks. <b class="number-max-contains">0</b> Karung<br>
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status : <span class="badge badge-status-pallet">Full</span>
                             </small>
                         </div>
                     </div>
@@ -409,9 +385,11 @@
             $('.label-select').html('');
             $('.label-sack-select').html('');
             $('.pallet-select').html('');
-            $('.label-select').removeAttr('disabled', 'disabled');
-            $('.label-sack-select').removeAttr('disabled', 'disabled');
+            $('.contains-select').html('');
+            $('.label-select').attr('disabled', 'disabled');
+            $('.label-sack-select').attr('disabled', 'disabled');
             $('.pallet-select').removeAttr('disabled', 'disabled');
+            $('.contains-select').attr('disabled', 'disabled');
         }
 
         function reloadCountWIP(data) {
@@ -497,6 +475,7 @@
                 },
                 success: function(data) {
                     $('.title-pallet-number').html(data.pallet);
+                    $('.number-max-contains').html(data.max_contains);
                     $('.badge-status-pallet').html(data.status_contains);
                     $('.badge-status-pallet').addClass('badge-outline-' + data.status_color);
                     console.log(data.pallet);
@@ -580,6 +559,26 @@
                     cache: true
                 }
             });
+            $('.contains-select').select2({
+                allowClear: true,
+                placeholder: 'Pilih Isi Karung',
+                ajax: {
+                    url: '{{ route('contains-production-wip-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -627,12 +626,7 @@
                 ]
             });
             $(document).on('click', '.add-data', function() {
-                $('.label-select').html('');
-                $('.label-sack-select').html('');
-                $('.pallet-select').html('');
-                $('.label-select').removeAttr('disabled', 'disabled');
-                $('.label-sack-select').removeAttr('disabled', 'disabled');
-                $('.pallet-select').removeAttr('disabled', 'disabled');
+                resetFormsWIP();
             });
             $(document).on('click', '.edit-data', function() {
 
@@ -719,6 +713,7 @@
                 var label = $('.label-select').val();
                 var label_detail = $('.label-sack-select').val();
                 var pallet = $('.pallet-select').val();
+                var contains = $('.contains-select').val();
                 var url_add = '{{ route('tambah-wip-produksi') }}';
                 $.ajax({
                     url: url_add,
@@ -728,7 +723,8 @@
                     data: {
                         'label_ultraviolet': label,
                         'label_detail_ultraviolet': label_detail,
-                        'pallet_production': pallet
+                        'pallet_production': pallet,
+                        'contains_production': contains,
                     },
                     async: true,
                     dataType: 'json',
@@ -774,21 +770,30 @@
             $(document).on('click', '.button-edit-wip', function() {
 
             });
+            $('.pallet-select').on('change', function() {
+                $(this).attr('disabled', 'disabled');
+                $('.contains-select').html('');
+                $('.contains-select').removeAttr('disabled', 'disabled');
+            });
+            $('.contains-select').on('change', function() {
+                $(this).attr('disabled', 'disabled');
+                $('.label-select').html('');
+                $('.label-select').removeAttr('disabled', 'disabled');
+            });
             $('.label-select').on('change', function() {
                 var id = $(this).val();
                 getDetailUltraviolet(id);
-                $('.label-sack-select').html('');
                 $(this).attr('disabled', 'disabled');
+                $('.label-sack-select').html('');
+                $('.label-sack-select').removeAttr('disabled', 'disabled');
             });
             $('.label-sack-select').on('change', function() {
-                if ($(this).val().length == 6 || $(this).val().length >= 6) {
+                var contains_value = $('.contains-select').val();
+                if ($(this).val().length == contains_value || $(this).val().length >= contains_value) {
                     $(this).attr('disabled', 'disabled');
                 } else {
                     $(this).removeAttr('disabled', 'disabled');
                 }
-            });
-            $('.pallet-select').on('change', function() {
-                $(this).removeAttr('disabled', 'disabled');
             });
         });
     </script>

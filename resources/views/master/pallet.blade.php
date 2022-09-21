@@ -255,14 +255,14 @@
                                 <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01" readonly>
                             </div>
                         </div>
-                        <div class="col-lg">
+                        {{-- <div class="col-lg">
                             <div class="input-group">
                                 <input autocomplete="off" type="number" name="pallet_content" id="pallet_content" class="form-control" placeholder="1" readonly>
                                 <div class="input-group-append">
                                     <span class="input-group-text">Pallet</span>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
@@ -598,14 +598,14 @@
             });
             $(document).on('click', '.button-add-pallet', function(e) {
                 e.preventDefault();
-                var pallet_content = $('#pallet_content').val();
+                //var pallet_content = $('#pallet_content').val();
                 $.ajax({
                     url: '{{ route('tambah-pallet') }}',
                     method: 'GET',
                     _token: token,
                     enctype: 'multipart/form-data',
                     data: {
-                        pallet_content: pallet_content,
+                        //pallet_content: pallet_content,
                     },
                     async: true,
                     dataType: 'json',

@@ -183,6 +183,35 @@ class WorkInProgressController extends Controller
         }
     }
 
+    public function get_contains_production(Request $request)
+    {
+        if($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $formatted_tags = [];
+                $formatted_tags[] = ['id' => 6,'text' => '6 Karung'];
+                $formatted_tags[] = ['id' => 10,'text' => '10 Karung'];
+                $formatted_tags[] = ['id' => 25,'text' => '25 Karung'];
+                $formatted_tags[] = ['id' => 50,'text' => '50 Karung'];
+                /* foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
+                } */
+                return response()->json($formatted_tags);
+            }
+            $formatted_tags = [];
+            $formatted_tags[] = ['id' => 6,'text' => '6 Karung'];
+            $formatted_tags[] = ['id' => 10,'text' => '10 Karung'];
+            $formatted_tags[] = ['id' => 25,'text' => '25 Karung'];
+            $formatted_tags[] = ['id' => 50,'text' => '50 Karung'];
+            /* foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
+            } */
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_finish_wip(Request $request)
     {
         if ($request->ajax()) {
@@ -299,6 +328,7 @@ class WorkInProgressController extends Controller
                     'ultraviolets.produk_bahan_baku',
                     'pallet_productions.pallet_code',
                     'work_in_progress.total_karung',
+                    'work_in_progress.max_contains',
                     'work_in_progress.status_contains',
                     'work_in_progress.status',
                     'work_in_progress.created_at',
@@ -315,6 +345,7 @@ class WorkInProgressController extends Controller
             return json_encode([
                 'code' => 1,
                 'pallet'=>$dataWIP->pallet_code,
+                'max_contains'=>$dataWIP->max_contains,
                 'status_contains'=>$status,
                 'status_color'=>$statusColor,
                 'table' => $dataSelectedDetailWIP
@@ -329,6 +360,7 @@ class WorkInProgressController extends Controller
         if($request->ajax()) {
             $labelUltraviolet = $request['label_ultraviolet'];
             $palletProduction = $request['pallet_production'];
+            $containsProduction = $request['contains_production'];
             $labelDetailUltraviolet = $request['label_detail_ultraviolet'];
             $implodedDetailUltraviolet = implode($labelDetailUltraviolet);
             $calcDetailUltraviolet = count($labelDetailUltraviolet);
@@ -340,7 +372,7 @@ class WorkInProgressController extends Controller
                 ->where('ultraviolets.id',$labelUltraviolet)
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
-            $maxTotalContains = 6;
+            $maxTotalContains = $containsProduction;
             if($calcDetailUltraviolet >= $maxTotalContains || $calcDetailUltraviolet == $maxTotalContains) {
                 $statusContains = 0;
             } else {
@@ -351,6 +383,7 @@ class WorkInProgressController extends Controller
                     'id_pallet_production'=>$palletProduction,
                     'id_ultraviolet'=>$labelUltraviolet,
                     'total_karung'=>$calcDetailUltraviolet,
+                    'max_contains'=>$containsProduction,
                     'status_contains'=>$statusContains,
                     'status'=>0,
                     'created_by'=>Auth::user()->id,

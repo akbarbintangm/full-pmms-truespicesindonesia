@@ -63,6 +63,7 @@ class SortingController extends Controller
                                     ->where('sortings.id_share_line',$id)
                                     ->where('sortings.id_production',$idp)
                                     ->where('sortings.id_label',$idl)
+                                    ->whereNotIn('sortings.status',[2])
                                     ->groupBy('sortings.no_bagian')
                                     ->pluck('sortings.susut_sorting')
                                     ->sum();
@@ -299,6 +300,7 @@ class SortingController extends Controller
                 ->where('sortings.id_share_line',$id)
                 ->where('sortings.id_production',$idp)
                 ->where('sortings.id_label',$idl)
+                ->whereNotIn('sortings.status',[2])
                 ->groupBy('sortings.no_bagian')
                 ->pluck('sortings.susut_sorting')
                 ->sum();
@@ -594,6 +596,7 @@ class SortingController extends Controller
                 ->where('label_details.id_label', $idl)
                 ->where('productions.id', $idp)
                 ->where('share_lines.id', $id)
+                //->whereNotIn('sortings.status',[2])
                 /* ->groupBy('label_details.label_detail') */;
             return Datatables::of($dataShrinkSorting)
                 ->addIndexColumn()
@@ -626,6 +629,7 @@ class SortingController extends Controller
                         ->where('sortings.no_bagian',$row->no_bagian)
                         ->where('sortings.id',$row->id)
                         ->where('sortings.status_sorting',1)
+                        ->whereNotIn('sortings.status',[2])
                         ->pluck('sortings.berat_netto_sorting')
                         ->first();
                     if($finishShrink) {
@@ -646,6 +650,7 @@ class SortingController extends Controller
                         ->where('sortings.no_bagian',$row->no_bagian)
                         ->where('sortings.id',$row->id)
                         ->where('sortings.status_sorting',0)
+                        ->whereNotIn('sortings.status',[2])
                         ->pluck('sortings.berat_netto_sorting')
                         ->first();
                     if($rejectShrink) {
@@ -729,6 +734,14 @@ class SortingController extends Controller
                 ->where('label_details.label_detail_barcode', $barcode)
                 ->get()
                 ->toArray();
+            $check_lines = DB::table('sortings')
+                ->select('sortings.*')
+                //->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian', $get_no_bagian)
+                ->where('sortings.status_sorting', 1)
+                ->first();
             $transfer_reprocess = DB::table('reprocesses')
                 ->join('users as users1', 'users1.id', 'reprocesses.created_by')
                 ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
@@ -751,10 +764,10 @@ class SortingController extends Controller
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.transfer_finish_sorting',0)
                 ->latest()
-                ->pluck('total_reproses')
+                ->pluck('reprocesses.total_reproses')
                 ->first();
             if($check_data) {
-                if(!$get_id_sorting) {
+                if(!$get_id_sorting && !$check_lines) {
                     foreach ($products as $key=>$product) {
                         $dataSorting[] = [
                             'id_share_line' => $id,
@@ -803,6 +816,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$get_no_bagian)
                             ->where('sortings.status_sorting',1)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -812,6 +826,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$get_no_bagian)
                             ->where('sortings.status_sorting',0)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -906,6 +921,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$get_no_bagian)
                             ->where('sortings.status_sorting',1)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -915,6 +931,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$get_no_bagian)
                             ->where('sortings.status_sorting',0)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -954,6 +971,8 @@ class SortingController extends Controller
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                 } else if($get_id_sorting) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
+                } else if($check_lines) {
+                    return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : '. $barcode]);
                 }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data tidak cocok dengan Label! ' . $barcode]);
@@ -1030,7 +1049,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.transfer_reject_sorting',0)
                 ->latest()
-                ->pluck('total_reproses')
+                ->pluck('reprocesses.total_reproses')
                 ->first();
             if($check_data) {
                 if($check_finish_sorting) {
@@ -1082,6 +1101,7 @@ class SortingController extends Controller
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',1)
+                                ->whereNotIn('sortings.status',[2])
                                 ->select('sortings.*')
                                 ->pluck('sortings.berat_netto_sorting')
                                 ->sum();
@@ -1091,6 +1111,7 @@ class SortingController extends Controller
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',0)
+                                ->whereNotIn('sortings.status',[2])
                                 ->select('sortings.*')
                                 ->pluck('sortings.berat_netto_sorting')
                                 ->sum();
@@ -1185,6 +1206,7 @@ class SortingController extends Controller
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',1)
+                                ->whereNotIn('sortings.status',[2])
                                 ->select('sortings.*')
                                 ->pluck('sortings.berat_netto_sorting')
                                 ->sum();
@@ -1194,6 +1216,7 @@ class SortingController extends Controller
                                 ->where('sortings.id_label', $idl)
                                 ->where('sortings.no_bagian',$get_no_bagian)
                                 ->where('sortings.status_sorting',0)
+                                ->whereNotIn('sortings.status',[2])
                                 ->select('sortings.*')
                                 ->pluck('sortings.berat_netto_sorting')
                                 ->sum();
@@ -1294,6 +1317,7 @@ class SortingController extends Controller
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',1)
+                        ->whereNotIn('sortings.status',[2])
                         ->select('sortings.*')
                         ->pluck('sortings.berat_netto_sorting')
                         ->sum();
@@ -1303,6 +1327,7 @@ class SortingController extends Controller
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian',$sid)
                         ->where('sortings.status_sorting',0)
+                        ->whereNotIn('sortings.status',[2])
                         ->select('sortings.*')
                         ->pluck('sortings.berat_netto_sorting')
                         ->sum();
@@ -1496,6 +1521,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$sid)
                             ->where('sortings.status_sorting',1)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -1505,6 +1531,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$sid)
                             ->where('sortings.status_sorting',0)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -1543,6 +1570,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$sid)
                             ->where('sortings.status_sorting',1)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
@@ -1552,6 +1580,7 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian',$sid)
                             ->where('sortings.status_sorting',0)
+                            ->whereNotIn('sortings.status',[2])
                             ->select('sortings.*')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();

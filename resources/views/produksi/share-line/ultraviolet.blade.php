@@ -343,10 +343,10 @@
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button type="button" class="add-reject btn mx-2 btn-danger mb-4">
+                                                                {{-- <button type="button" class="add-reject btn mx-2 btn-danger mb-4">
                                                                     <em class="icon ni ni-plus"></em>
                                                                     <span>Tambah Reject UV (Z)</span>
-                                                                </button>
+                                                                </button> --}}
                                                                 <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
@@ -372,11 +372,11 @@
                                                                         <th>No.</th>
                                                                         <th>By Product</th>
                                                                         <th>Berat Bruto (Kg)</th>
-                                                                        <th>Berat Keranjang (Kg)</th>
-                                                                        <th>Berat Netto (Kg)</th>
+                                                                        {{-- <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto (Kg)</th> --}}
                                                                         <th>Status</th>
-                                                                        <th>Simpan</th>
-                                                                        <th>Aksi</th>
+                                                                        {{-- <th>Simpan</th>
+                                                                        <th>Aksi</th> --}}
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -995,7 +995,7 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'cart',
                         orderable: true,
                         searchable: true
@@ -1004,13 +1004,13 @@
                         data: 'netto',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'status',
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'save',
                         orderable: true,
                         searchable: true
@@ -1019,7 +1019,7 @@
                         data: 'reset',
                         orderable: true,
                         searchable: true
-                    }
+                    } */
                 ]
             });
             var popupWindow = null;
@@ -1596,7 +1596,7 @@
                 $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
             });
-            $(document).on('click', '.printed-reject', function(e) {
+            /* $(document).on('click', '.printed-reject', function(e) {
                 e.preventDefault();
                 var sid = $(this).closest('tr').find('#print-value').data('idx');
                 var sorting_status = $(this).closest('tr').find('#print-value').data('status-sorting');
@@ -1673,8 +1673,8 @@
                 $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.produk-bahan-baku').attr('readonly', 'readonly');
                 $(this).closest('.printed-reject').html('<em class="icon ni ni-check"></em>');
-            });
-            $(document).on('click', '.add-reject', function(e) {
+            }); */
+            /* $(document).on('click', '.add-reject', function(e) {
                 e.preventDefault();
                 var url_add = '{{ route('tambah-produk-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}';
                 $.ajax({
@@ -1734,7 +1734,7 @@
                         //clearconsole();
                     }
                 });
-            });
+            }); */
             $(document).on('click', '.reset-selected-row', function(e) {
                 e.preventDefault();
                 var sid = $(this).closest('tr').find('#loop-delete').data('product');

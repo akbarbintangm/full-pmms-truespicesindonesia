@@ -390,11 +390,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip-produksi/view/ultraviolet/finish', 'get_ultraviolet_finish')->name('ultraviolet-finish-wip-produksi');
         Route::get('/wip-produksi/view/ultraviolet/finish/detail/{id}', 'get_detail_ultraviolet_finish')->name('detail-ultraviolet-finish-wip-produksi');
         Route::get('/wip-produksi/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
+        Route::get('/wip-produksi/view/pallet/contains', 'get_contains_production')->name('contains-production-wip-produksi');
         Route::get('/wip-produksi/add', 'store')->name('tambah-wip-produksi');
         Route::get('/wip-produksi/{id}/update', 'update')->name('update-wip-produksi');
         Route::get('/wip-produksi/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
     });
-
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
         /* Incoming */
@@ -416,7 +416,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/wip/global', 'wip_global')->name('wip-global');
         Route::get('/reports/wip/summary', 'wip_summary')->name('wip-summary');
     });
-
     // Incoming
     Route::get("/incoming-report-global", function () {return view("report/backup/incoming-report-global");});
     Route::get("/incoming-report-summary", function () {return view("report/backup/incoming-report-summary");});
