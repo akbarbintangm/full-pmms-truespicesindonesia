@@ -2,7 +2,7 @@
 
 return [
 	// defines maximum length of generated abbreviations
-	'maximum_length' => 3,
+	'maximum_length' => 5,
 
 	// should generated abbreviations be strictly uppercase, lowercase, or original case in picked letters?
 	// one of 'lower', 'upper', 'original'

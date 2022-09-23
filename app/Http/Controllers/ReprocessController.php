@@ -41,29 +41,12 @@ class ReprocessController extends Controller
                                         ->where('reprocesses.id_production',$idp)
                                         ->where('reprocesses.id_label',$idl)
                                         ->count();
-        $sumTotalFinishReprocess = DB::table('reprocesses')
+        $sumTotalReprocess = DB::table('reprocesses')
                                     ->where('reprocesses.id_share_line',$id)
                                     ->where('reprocesses.id_production',$idp)
                                     ->where('reprocesses.id_label',$idl)
-                                    ->where('reprocesses.status_sorting',1)
                                     ->select('reprocesses.berat_netto_reproses')
                                     ->pluck('reprocesses.berat_netto_reproses')
-                                    ->sum();
-        $sumTotalRejectReprocess = DB::table('reprocesses')
-                                    ->where('reprocesses.id_share_line',$id)
-                                    ->where('reprocesses.id_production',$idp)
-                                    ->where('reprocesses.id_label',$idl)
-                                    ->where('reprocesses.status_sorting',0)
-                                    ->select('reprocesses.berat_netto_reproses')
-                                    ->pluck('reprocesses.berat_netto_reproses')
-                                    ->sum();
-        $sumTotalShrinkReprocess = DB::table('reprocesses')
-                                    ->select('reprocesses.*')
-                                    ->where('reprocesses.id_share_line',$id)
-                                    ->where('reprocesses.id_production',$idp)
-                                    ->where('reprocesses.id_label',$idl)
-                                    /* ->groupBy('reprocesses.no_bagian') */
-                                    ->pluck('reprocesses.susut_reproses')
                                     ->sum();
         $dataShareLine = DB::table('share_lines')
                             ->join('users as leader','leader.id','share_lines.id_leader')
@@ -115,9 +98,7 @@ class ReprocessController extends Controller
                     'firstName',
                     'lastName',
                     'countTotalReprocess',
-                    'sumTotalFinishReprocess',
-                    'sumTotalRejectReprocess',
-                    'sumTotalShrinkReprocess',
+                    'sumTotalReprocess',
                     'dataShareLine',
                     'usersForLine',
                     'dataReprocess'
@@ -145,19 +126,18 @@ class ReprocessController extends Controller
         }
     }
 
-    public function get_finish_reprocess(Request $request, $id, $idp, $idl)
+    public function get_netto_reprocess(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
-            $sumTotalFinishCutting = DB::table('reprocesses')
-                ->where('reprocesses.id_share_line', $id)
-                ->where('reprocesses.id_production', $idp)
-                ->where('reprocesses.id_label', $idl)
-                ->where('reprocesses.status_sorting',1)
-                ->select('reprocesses.berat_netto_reproses')
-                ->pluck('reprocesses.berat_netto_reproses')
-                ->sum();
-            if ($sumTotalFinishCutting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalFinishCutting]);
+            $sumTotalReprocess = DB::table('reprocesses')
+                                    ->where('reprocesses.id_share_line',$id)
+                                    ->where('reprocesses.id_production',$idp)
+                                    ->where('reprocesses.id_label',$idl)
+                                    ->select('reprocesses.berat_netto_reproses')
+                                    ->pluck('reprocesses.berat_netto_reproses')
+                                    ->sum();
+            if ($sumTotalReprocess) {
+                return json_encode(['code' => 1, 'count' => $sumTotalReprocess]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -166,6 +146,7 @@ class ReprocessController extends Controller
         }
     }
 
+    /* unused */
     public function get_reject_reprocess(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -187,6 +168,7 @@ class ReprocessController extends Controller
         }
     }
 
+    /* unused */
     public function get_shrink_reprocess(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -414,6 +396,7 @@ class ReprocessController extends Controller
                         ->where('sortings.no_bagian',$row->no_bagian)
                         ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
                         ->where('sortings.status_sorting',0)
+                        ->where('sortings.total_reproses',$row->total_reproses-1)
                         ->pluck('sortings.berat_netto_sorting')
                         ->first();
                     if($sortingNetto) {
@@ -1038,6 +1021,14 @@ class ReprocessController extends Controller
                 ->where('no_bagian', $sid)
                 ->pluck('produk_bahan_baku')
                 ->first();
+            $pluck_reprocess = DB::table('reprocesses')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('total_reproses')
+                ->first();
             $cutting_data = DB::table('reprocesses')
                 ->where('id', $zid)
                 ->where('id_share_line', $id)
@@ -1070,6 +1061,7 @@ class ReprocessController extends Controller
                         ->where('sortings.id_label', $idl)
                         ->where('sortings.no_bagian', $sid)
                         ->where('sortings.produk_bahan_baku',$pluck_product)
+                        ->where('sortings.total_reproses',$pluck_reprocess-1)
                         ->pluck('sortings.berat_netto_sorting')
                         ->first();
                     $shrinkReprocess = ($get_netto_sorting - $request['berat_netto_reproses']);

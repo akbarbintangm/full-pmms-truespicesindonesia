@@ -1514,7 +1514,7 @@
             });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
-                var sid = $(this).closest('tr').find('#print-value').data('idx');
+                //var sid = $(this).closest('tr').find('#print-value').data('idx');
                 var sorting_status = $(this).closest('tr').find('#print-value').data('status-sorting');
                 var status_final = $(this).closest('tr').find('.select-status').val();
                 var total_weight = $(this).closest('tr').find('.total-weight').html();
@@ -1523,8 +1523,8 @@
                 var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
                 var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
                 var susut_ultraviolet = $(this).closest('tr').find('.susut-ultraviolet').val();
-                var url_save = '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
-                url_save = url_save.replace(':sid', sid);
+                var url_save = '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}';
+                //url_save = url_save.replace(':sid', sid);
                 $.ajax({
                     url: url_save,
                     type: 'GET',
@@ -1604,7 +1604,7 @@
                 var berat_bruto_ultraviolet = $(this).closest('tr').find('.berat-bruto-ultraviolet').val();
                 var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
                 var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
-                var url_save = '{{ route('tambah-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
+                var url_save = '';
                 url_save = url_save.replace(':sid', sid);
                 $.ajax({
                     url: url_save,
@@ -1676,7 +1676,7 @@
             }); */
             /* $(document).on('click', '.add-reject', function(e) {
                 e.preventDefault();
-                var url_add = '{{ route('tambah-produk-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}';
+                var url_add = '';
                 $.ajax({
                     url: url_add,
                     type: 'GET',
