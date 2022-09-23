@@ -340,22 +340,56 @@ class UltravioletController extends Controller
                 ->whereIn('cuttings.status',[1])
                 ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
-            $dataFinishArray = [];
-            if($dataFinishSorting) {
+            //$dataFinishArray = [];
+            /* if ($dataFinishSorting || !$dataFinishCutting) {
+                $dataFinishArray = [];
+                $dataFinishArray = array_fill_keys(array_keys($dataFinishArray), 0);
                 foreach($dataFinishSorting as $key=>$dataFinishSorting) {
                     array_push($dataFinishArray, [
                         'produk_bahan_baku' => $dataFinishSorting->produk_bahan_baku,
                         'status_sorting' => $dataFinishSorting->status_sorting
                     ]);
                 }
-            } else if ($dataFinishCutting) {
+            } else if (!$dataFinishSorting || $dataFinishCutting) {
+                $dataFinishArray = [];
+                $dataFinishArray = array_fill_keys(array_keys($dataFinishArray), 0);
                 foreach($dataFinishCutting as $key=>$dataFinishCutting) {
                     array_push($dataFinishArray, [
                         'produk_bahan_baku' => $dataFinishCutting->produk_bahan_baku,
                         'status_sorting' => $dataFinishCutting->status_sorting
                     ]);
                 }
+            } else if($dataFinishSorting && $dataFinishCutting) {
+                $dataFinishArray = [];
+                $dataFinishArray = array_fill_keys(array_keys($dataFinishArray), 0);
+                foreach($dataFinishCutting as $key=>$dataFinishCutting) {
+                    array_push($dataFinishArray, [
+                        'produk_bahan_baku' => $dataFinishCutting->produk_bahan_baku,
+                        'status_sorting' => $dataFinishCutting->status_sorting
+                    ]);
+                }
+                foreach($dataFinishSorting as $key=>$dataFinishSorting) {
+                    array_push($dataFinishArray, [
+                        'produk_bahan_baku' => $dataFinishSorting->produk_bahan_baku,
+                        'status_sorting' => $dataFinishSorting->status_sorting
+                    ]);
+                }
+            } */
+            $dataFinishArray = [];
+            $dataFinishArray = array_fill_keys(array_keys($dataFinishArray), 0);
+            foreach($dataFinishCutting as $key=>$dataFinishCutting) {
+                array_push($dataFinishArray, [
+                    'produk_bahan_baku' => $dataFinishCutting->produk_bahan_baku,
+                    'status_sorting' => $dataFinishCutting->status_sorting
+                ]);
             }
+            foreach($dataFinishSorting as $key=>$dataFinishSorting) {
+                array_push($dataFinishArray, [
+                    'produk_bahan_baku' => $dataFinishSorting->produk_bahan_baku,
+                    'status_sorting' => $dataFinishSorting->status_sorting
+                ]);
+            }
+
             $lastKeyFinish = 0;
             $lastKeyUVFinish = 0;
             if($dataFinishUltraviolet) {
@@ -475,6 +509,8 @@ class UltravioletController extends Controller
                     $calcFinish = $dataFinishSorting;
                 } else if ($dataFinishSorting && $dataFinishCutting) {
                     $calcFinish = $dataFinishSorting + $dataFinishCutting;
+                } else if (!$dataFinishSorting && $dataFinishCutting) {
+                    $calcFinish = $dataFinishCutting;
                 } else {
                     $calcFinish = 0;
                 }
@@ -994,7 +1030,7 @@ class UltravioletController extends Controller
         }
     }
 
-    public function store(Request $request, $id, $idp, $idl, $sid)
+    public function store(Request $request, $id, $idp, $idl/* , $sid */)
     {
         if ($request->ajax()) {
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
@@ -1002,8 +1038,22 @@ class UltravioletController extends Controller
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
                 ->where('id_label', $idl)
-                ->where('no_bagian', $sid)
+                //->where('no_bagian', $sid)
+                ->where('produk_bahan_baku',$request['produk_bahan_baku'])
                 ->get();
+            $pluck_number_ultraviolet = DB::table('ultraviolets')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                //->where('no_bagian', $sid)
+                ->latest('no_bagian')
+                ->pluck('no_bagian')
+                ->first();
+            if($pluck_number_ultraviolet) {
+                $sid = $pluck_number_ultraviolet + 1;
+            } else {
+                $sid = 1;
+            }
             if (!$ultraviolet_data) {
                 return json_encode(['code' => 0, 'message' => 'Tambah data Ultraviolet gagal']);
             } else {

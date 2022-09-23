@@ -753,7 +753,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.transfer_finish_sorting',0)
                 ->first();
-            $pluck_total_reprocess = DB::table('reprocesses')
+            $pluck_reprocess = DB::table('reprocesses')
                 ->join('users as users1', 'users1.id', 'reprocesses.created_by')
                 ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
                 ->select('reprocesses.*', 'label_details.label_detail')
@@ -766,6 +766,11 @@ class SortingController extends Controller
                 ->latest()
                 ->pluck('reprocesses.total_reproses')
                 ->first();
+            if($pluck_reprocess) {
+                $pluck_total_reprocess = $pluck_reprocess;
+            } else {
+                $pluck_total_reprocess = 0;
+            }
             if($check_data) {
                 if(!$get_id_sorting && !$check_lines) {
                     foreach ($products as $key=>$product) {
@@ -1038,7 +1043,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.transfer_reject_sorting',0)
                 ->first();
-            $pluck_total_reprocess = DB::table('reprocesses')
+            $pluck_reprocess = DB::table('reprocesses')
                 ->join('users as users1', 'users1.id', 'reprocesses.created_by')
                 ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
                 ->select('reprocesses.*', 'label_details.label_detail')
@@ -1051,6 +1056,11 @@ class SortingController extends Controller
                 ->latest()
                 ->pluck('reprocesses.total_reproses')
                 ->first();
+            if($pluck_reprocess) {
+                $pluck_total_reprocess = $pluck_reprocess;
+            } else {
+                $pluck_total_reprocess = 0;
+            }
             if($check_data) {
                 if($check_finish_sorting) {
                     if(!$get_id_sorting) {
@@ -1066,6 +1076,7 @@ class SortingController extends Controller
                                 'berat_netto_sorting' => 0,
                                 'susut_sorting' => 0,
                                 'status_sorting' => 0,
+                                'total_reproses' => $pluck_total_reprocess,
                                 'status' => 0,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
@@ -1441,6 +1452,37 @@ class SortingController extends Controller
                 ->where('sortings.no_bagian', $sid)
                 ->select('sortings.status_sorting')
                 ->first();
+            $getFinishSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian',$sid)
+                ->where('sortings.status_sorting',1)
+                ->whereNotIn('sortings.status',[2])
+                ->select('sortings.*')
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $getRejectSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian',$sid)
+                ->where('sortings.status_sorting',0)
+                ->whereNotIn('sortings.status',[2])
+                ->select('sortings.*')
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $shrinkSorting = ($get_netto_cracking - ($getFinishSorting + $getRejectSorting));
+            DB::table('sortings')
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian',$sid)
+                ->update(array(
+                    'susut_sorting' => $shrinkSorting,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+            ));
             if($pluck_reprocess_status >= 1) {
                 if($pluck_status == 1) {
                     $updateReprocess = DB::table('reprocesses')
@@ -1515,7 +1557,7 @@ class SortingController extends Controller
                         'updated_at' => Carbon::now()
                     ]);
                     if ($delete_sorting) {
-                        $getFinishSorting = DB::table('sortings')
+                        /* $getFinishSorting = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
                             ->where('sortings.id_production', $idp)
                             ->where('sortings.id_label', $idl)
@@ -1545,7 +1587,7 @@ class SortingController extends Controller
                                 'susut_sorting' => $shrinkSorting,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
-                        ));
+                        )); */
                         DB::table('histories')
                         ->insert([
                             'name_history' => 'Delete Sortir',
@@ -1564,7 +1606,7 @@ class SortingController extends Controller
                     }
                 } else {
                     if ($delete_sorting) {
-                        $getFinishSorting = DB::table('sortings')
+                        /* $getFinishSorting = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
                             ->where('sortings.id_production', $idp)
                             ->where('sortings.id_label', $idl)
@@ -1594,7 +1636,7 @@ class SortingController extends Controller
                                 'susut_sorting' => $shrinkSorting,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
-                        ));
+                        )); */
                         DB::table('histories')
                         ->insert([
                             'name_history' => 'Delete Sortir',

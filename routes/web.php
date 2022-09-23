@@ -345,9 +345,9 @@ Route::middleware(['auth'])->group(function () {
         /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish/add', 'add_finish_cutting')->name('add-cutting-finish-reproses');
         /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject/add', 'add_reject_cutting')->name('add-cutting-reject-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_reprocess')->name('count-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/finish', 'get_finish_reprocess')->name('finish-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/reject', 'get_reject_reprocess')->name('reject-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/shrink', 'get_shrink_reprocess')->name('shrink-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sum', 'get_finish_reprocess')->name('sum-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/reject', 'get_reject_reprocess')->name('reject-reproses');
+        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/shrink', 'get_shrink_reprocess')->name('shrink-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{sid}/add/{zid}', 'store')->name('tambah-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{sid}/destroy/{zid}', 'destroy')->name('hapus-reproses');
     });
@@ -369,9 +369,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/finish/store', 'store')->name('tambah-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/reject/store', 'store_reject')->name('tambah-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject/add', 'add_reject')->name('tambah-produk-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish/store', 'store')->name('tambah-ultraviolet');
+        //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject/store', 'store_reject')->name('tambah-reject-ultraviolet');
+        //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject/add', 'add_reject')->name('tambah-produk-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
         // By Product
         Route::get('/share-line/{id}/{idp}/{idl}/by-product', 'by_product')->name('by-product');

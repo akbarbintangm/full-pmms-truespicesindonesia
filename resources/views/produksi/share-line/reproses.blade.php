@@ -190,11 +190,11 @@
                                                                 <div class="col-sm-12">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-finish">
-                                                                                @if (empty($sumTotalFinishReprocess))
+                                                                            <b class="total-reprocess">
+                                                                                @if (empty($sumTotalReprocess))
                                                                                     0
                                                                                 @else
-                                                                                    {{ $sumTotalFinishReprocess }}
+                                                                                    {{ $sumTotalReprocess }}
                                                                                 @endif
                                                                             </b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -513,7 +513,7 @@
             return data;
         }
 
-        function reloadSumFinishReprocess(data) {
+        function reloadSumReprocess(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -521,17 +521,17 @@
             });
             var token = '{{ Session::token() }}';
             $.ajax({
-                url: '{{ route('finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
+                url: '{{ route('sum-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
                 method: 'GET',
                 _token: token,
                 data: {},
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.total-finish').html();
+                    $('.reloadSumReprocess').html();
                 },
                 success: function(data) {
-                    $('.total-finish').html(data.count);
+                    $('.reloadSumReprocess').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -542,63 +542,6 @@
             return data;
         }
 
-        function reloadSumRejectReprocess(data) {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            $.ajax({
-                url: '{{ route('reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
-                method: 'GET',
-                _token: token,
-                data: {},
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {
-                    $('.total-reject').html();
-                },
-                success: function(data) {
-                    $('.total-reject').html(data.count);
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-            return data;
-        }
-
-        function reloadSumShrinkReprocess(data) {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            $.ajax({
-                url: '{{ route('shrink-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
-                method: 'GET',
-                _token: token,
-                data: {},
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {
-                    $('.total-shrink').html();
-                },
-                success: function(data) {
-                    $('.total-shrink').html(data.count);
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-            return data;
-        }
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {

@@ -154,7 +154,7 @@ class PalletProductionController extends Controller
                     $addPallet = DB::table('pallet_productions')
                         ->insert([
                             'pallet_code'=>$newCodePallet,
-                            'pallet_content'=>$contentPallet,
+                            'pallet_content'=>0,
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
                             'created_at'=>Carbon::now(),

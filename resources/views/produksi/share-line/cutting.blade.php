@@ -823,7 +823,7 @@
                         searchable: true
                     },
                 ],
-                rowsGroup: [0, 1, 5, 6]
+                rowsGroup: [0, 1]
             });
             var table_finish_sorting = $('.table-finish-sorting').DataTable({
                 autoWidth: true,
