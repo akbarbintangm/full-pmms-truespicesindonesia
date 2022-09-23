@@ -404,14 +404,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/transfer/global', 'transfer_global')->name('transfer-global');
         Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');
         /* Cracking */
-        Route::get('/reports/cracking/global', 'cracking_global')->name('cracking-global');
-        Route::get('/reports/cracking/summary', 'cracking_summary')->name('cracking-summary');
-        /* Share Line */
-        Route::get('/reports/share-line/global', 'share_line_global')->name('share-line-global');
-        Route::get('/reports/share-line/summary', 'share_line_summary')->name('share-line-summary');
-        /* Reprocess */
-        Route::get('/reports/reprocess/global', 'reprocess_global')->name('reprocess-global');
-        Route::get('/reports/reprocess/summary', 'reprocess_summary')->name('reprocess-summary');
+        Route::get('/reports/cracking/global', 'cracking_day')->name('cracking-day');
+        Route::get('/reports/sortir/global', 'sortir_day')->name(
+        'sortir-day');
+        Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
+        Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */
         Route::get('/reports/wip/global', 'wip_global')->name('wip-global');
         Route::get('/reports/wip/summary', 'wip_summary')->name('wip-summary');

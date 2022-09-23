@@ -72,6 +72,14 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="modal" data-target="#print-detail"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                </em>Export</a>
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -458,6 +466,44 @@
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="print-detail">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Cutting</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Cetak Laporan <strong>{{ $dataCutting->label }}</strong>
+                                ini?</label>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                 </div>
             </div>
         </div>
@@ -1376,6 +1422,26 @@
                         //error.play();
                         //clearconsole();
                     }
+                });
+            });
+
+            $(document).on('click', '.btn-global-print', function(e) {
+                e.preventDefault();
+                var url =
+                    '{{ route('cutting-day') }}';
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
             $(document).on('click', '.save-all-row', function(e) {
