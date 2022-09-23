@@ -9,7 +9,7 @@ use App\Exports\IncomingReportsSummary;
 use App\Exports\SortirReportsGlobal;
 use App\Exports\TransferReportsGlobal;
 use App\Exports\TransferReportsSummary;
-
+use App\Exports\UVReportsGlobal;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -104,6 +104,17 @@ class ReportController extends Controller
     {
 
         $printExcel = (new CuttingReportsGlobal)->download('Laporan Cutting | X.KAY.EFT.1.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
+    }
+    public function ultraviolet_day(Request $request)
+    {
+
+        $printExcel = (new UVReportsGlobal)->download('Laporan UV | X.KAY.EFT.1.xlsx');
         if ($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);

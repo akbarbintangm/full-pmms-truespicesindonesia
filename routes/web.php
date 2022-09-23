@@ -408,10 +408,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/sortir/global', 'sortir_day')->name(
         'sortir-day');
         Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
-        /* Share Line */
-        Route::get('/reports/share-line/global', 'share_line_global')->name('share-line-global');
-        /* Reprocess */
-        Route::get('/reports/reprocess/global', 'reprocess_global')->name('reprocess-global');
+        Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */
         Route::get('/reports/wip/global', 'wip_global')->name('wip-global');
         Route::get('/reports/wip/summary', 'wip_summary')->name('wip-summary');
