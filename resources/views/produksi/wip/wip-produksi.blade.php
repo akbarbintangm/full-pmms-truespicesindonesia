@@ -252,6 +252,55 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="print-pallet">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Pallet</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Pallet Number</label>
+                            <div class="form-control-wrap">
+                                <select class="label-select label-select-summary form-control" data-search="on"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Goods On Pallet Dated</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="date form-control date-picker">
+                            </div>
+                        </div>
+                        
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em
+                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn-pallet-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('script')
@@ -643,6 +692,25 @@
                         errorMessageToast();
                         //clearconsole();
                     }
+                });
+            });
+            $(document).on('click', '.btn-pallet-print', function(e) {
+                e.preventDefault();
+                var url =
+                    '{{ route('wip-report') }}';
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
             $(document).on('click', '.button-edit-wip', function() {
