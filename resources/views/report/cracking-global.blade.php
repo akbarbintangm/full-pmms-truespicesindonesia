@@ -24,25 +24,31 @@
         <table class="table">
             <thead class="table-dark text-center">
                 <tr>
-                    <th colspan="6" align="center">
+                    <th colspan="7" align="center">
                         <h3>PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6" align="center" >
+                    <td colspan="7" align="center" >
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency, East Java 61261</p>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="6"></td>
+                    <td colspan="7"></td>
                 </tr>
                 <tr>
-                    <th colspan="6" align="center">
-                        <h4>LAPORAN CRACKING {{ $dataGlobal->label }}</h4>
+                    <th colspan="7" align="center">
+                        <h4>LAPORAN CRACKING | X.KAY.EFT.1/1</h4>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6"></td>
+                    <td colspan="7"></td>
+                </tr>
+                <tr>
+                    <th align="center">Jam Masuk</th>
+                    <td align="center">08:00:02 WIB</td>
+                    <th align="center">Jam Selesai</th>
+                    <td align="center">10:20:02 WIB</td>
                 </tr>
                 <tr>
                     <th align="center">No.</th>
@@ -55,17 +61,17 @@
                 </tr>
             </thead>
             <tbody class="text-center">
-                @foreach ($dataGlobal as $dataGlobal)
+                {{-- @foreach ($dataGlobal as $dataGlobal) --}}
                     <tr>
-                        <td align="center">{{ $dataGlobal->no_bagian }}</td>
-                        <td align="center">{{ $dataGlobal->label_detail }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bruto_tf_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->berat_sak_tf_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bruto_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->berat_netto_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->susut_cracking }}</td>
+                        <td align="center">no_bagian</td>
+                        <td align="center">label_detail</td>
+                        <td align="center">berat_bruto_tf_cracking</td>
+                        <td align="center">berat_sak_tf_cracking</td>
+                        <td align="center">berat_bruto_cracking</td>
+                        <td align="center">berat_netto_cracking</td>
+                        <td align="center">susut_cracking</td>
                     </tr>
-                @endforeach
+                {{-- @endforeach --}}
             </tbody>
         </table>
     </div>

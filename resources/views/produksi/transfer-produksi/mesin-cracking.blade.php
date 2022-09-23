@@ -854,10 +854,8 @@
 
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var label = $('.label-select-global').val();
                 var url =
-                    '{{ route('cracking-day') }}?label=:label';
-                url = url.replace(':label', label);
+                    '{{ route('cracking-day') }}';
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table').DataTable().ajax.reload(null, false);

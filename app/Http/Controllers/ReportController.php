@@ -77,10 +77,8 @@ class ReportController extends Controller
 
     public function cracking_day(Request $request)
     {
-        // $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
-        // $dateEnd = date('Y-m-d 23:59:59', strtotime($request['date_end']));
-        // $label = label($request['label']);
-        $printExcel = (new CrackingReportsGlobal)->label($request['label'])->download('Laporan Cracking.xlsx');
+        
+        $printExcel = (new CrackingReportsGlobal)->download('Laporan Cracking.xlsx');
         if ($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
