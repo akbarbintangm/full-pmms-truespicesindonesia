@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\CrackingReportsGlobal;
 use App\Exports\IncomingReportsGlobal;
 use App\Exports\IncomingReportsSummary;
 use App\Exports\TransferReportsGlobal;
@@ -66,6 +67,20 @@ class ReportController extends Controller
     {
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new TransferReportsSummary)->label($request['label'])->date($date)->download('Summary Report - Trf. Produksi | ' . date($date) . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
+    }
+
+    public function cracking_day(Request $request)
+    {
+        // $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
+        // $dateEnd = date('Y-m-d 23:59:59', strtotime($request['date_end']));
+        // $label = label($request['label']);
+        $printExcel = (new CrackingReportsGlobal)->label($request['label'])->download('Laporan Cracking.xlsx');
         if ($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
