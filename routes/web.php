@@ -411,8 +411,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
         Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */
-        Route::get('/reports/wip/global', 'wip_global')->name('wip-global');
-        Route::get('/reports/wip/summary', 'wip_summary')->name('wip-summary');
+        Route::get('/reports/wip/global', 'wip_report')->name('wip-report');
     });
     // Incoming
     Route::get("/incoming-report-global", function () {return view("report/backup/incoming-report-global");});

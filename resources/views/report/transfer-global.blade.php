@@ -29,8 +29,9 @@
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6" align="center" >
-                        <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency, East Java 61261</p>
+                    <td colspan="6" align="center">
+                        <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
+                            East Java 61261</p>
                     </td>
                 </tr>
                 <tr>
@@ -59,7 +60,7 @@
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
                         <td align="center">{{ $dataGlobal->no_bagian }}</td>
-                        <td align="center">{{ $dataGlobal->tanggal_permintaan}}</td>
+                        <td align="center">{{ $dataGlobal->tanggal_permintaan }}</td>
                         <td align="center">{{ $dataGlobal->label_detail }}</td>
                         <td align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
                         <td align="center">{{ $dataGlobal->berat_netto_tf }}</td>
@@ -68,6 +69,10 @@
                         <td align="center">{{ $dataGlobal->berat_bersih }}</td>
                     </tr>
                 @endforeach
+                <tr>
+                    <th align="left" colspan="7">GRAND TOTAL</th>
+                    <th align="center">{{ $sumBersihTotal }}</th>
+                </tr>
             </tbody>
         </table>
     </div>

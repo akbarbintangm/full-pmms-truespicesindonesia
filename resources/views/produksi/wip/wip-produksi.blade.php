@@ -59,7 +59,7 @@
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-secondary"><em
+                                                        <button type="button" data-toggle="modal" data-target="#print-pallet" class="btn btn-secondary"><em
                                                                 class="icon ni ni-printer"></em><span>Export</span>
                                                         </button>
                                                     </li>
@@ -137,129 +137,7 @@
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody>
-                                                            {{-- <tr>
-                                                            <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/01</span>
-                                                            </td>
-                                                            <td><span class="badge badge-outline-success">Available</span>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-caution mr-1"></em>Belum Ada
-                                                                    Data</span>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-caution mr-1"></em>Belum Ada
-                                                                    Data</span>
-
-                                                            </td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-
-                                                                                <li>
-                                                                                    <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
-                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/02</span></td>
-                                                            <td><span class="badge badge-outline-success">Available</span>
-                                                            </td>
-                                                            <td>
-                                                                4 Karung
-                                                            </td>
-
-                                                            <td>
-                                                                <button type="button" data-toggle="modal" data-target="#modal-detail-pallet" class="btn btn-primary"><em
-                                                                        class="icon ni ni-dot-box-fill mr-1"></em>Lihat
-                                                                    Detail</button>
-
-                                                            </td>
-                                                            <td>
-                                                                Elfath <br>
-                                                                <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                            </td>
-                                                            <td>
-                                                                <li>
-                                                                    <div class="drodown">
-                                                                        <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                class="icon ni ni-menu-alt-r"></em></a>
-                                                                        <div class="dropdown-menu dropdown-menu-right">
-                                                                            <ul class="link-list-opt no-bdr">
-
-                                                                                <li>
-                                                                                    <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
-                                                                                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                </li>
-                                                                                <li>
-                                                                                    <a href="#" class="justify">
-                                                                                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                    </a>
-                                                                                </li>
-                                                                            </ul>
-                                                                        </div>
-                                                                    </div>
-                                                                </li>
-                                                            </td>
-                                                        </tr> --}}
-                                                            {{-- <tr>
-                                                                <td></td>
-                                                                <td>
-                                                                </td>
-                                                                <td>
-                                                                    6 Karung
-                                                                </td>
-
-                                                                <td>
-
-
-                                                                </td>
-                                                                <td>
-                                                                    Elfath <br>
-                                                                    <em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l, d F Y - g:i A') }}</span>
-                                                                </td>
-                                                                <td>
-                                                                    <li>
-                                                                        <div class="drodown">
-                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-menu-alt-r"></em></a>
-                                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                                <ul class="link-list-opt no-bdr">
-
-                                                                                    <li>
-                                                                                        <a href="" data-toggle="modal" data-target="#edit-modal" class="justify">
-                                                                                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span></a>
-                                                                                    </li>
-                                                                                    <li>
-                                                                                        <a href="#" class="justify">
-                                                                                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                        </a>
-                                                                                    </li>
-                                                                                </ul>
-                                                                            </div>
-                                                                        </div>
-                                                                    </li>
-                                                                </td>
-                                                            </tr> --}}
-                                                        </tbody>
+                                                        <tbody></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -367,6 +245,55 @@
                             </div>
                         </div>
                     </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="print-pallet">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Pallet</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Pallet Number</label>
+                            <div class="form-control-wrap">
+                                <select class="label-select label-select-summary form-control" data-search="on"></select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Goods On Pallet Dated</label>
+                            <div class="form-control-wrap">
+                                <input type="text" class="date form-control date-picker">
+                            </div>
+                        </div>
+                        
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em
+                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn-pallet-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
                 </div>
                 <div class="modal-footer bg-light">
                     <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
@@ -765,6 +692,25 @@
                         errorMessageToast();
                         //clearconsole();
                     }
+                });
+            });
+            $(document).on('click', '.btn-pallet-print', function(e) {
+                e.preventDefault();
+                var url =
+                    '{{ route('wip-report') }}';
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: data.message,
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
             $(document).on('click', '.button-edit-wip', function() {

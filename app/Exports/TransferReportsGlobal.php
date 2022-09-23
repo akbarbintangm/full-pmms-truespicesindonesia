@@ -83,6 +83,7 @@ class TransferReportsGlobal implements FromView, WithStyles
     {
         $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
+        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $this->idl)->where('production_details.id_label', $pluckLabelTransfer)->pluck('production_details.berat_bersih')->sum();
         $dataGlobal = DB::table('production_details')
             ->join('productions', 'productions.id', 'production_details.id_production')
             ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
@@ -114,6 +115,7 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->get();
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
+            'sumBersihTotal' => $sumBersihTotal,
         ]);
     }
 }

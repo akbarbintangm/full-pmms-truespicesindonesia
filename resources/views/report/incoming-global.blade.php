@@ -50,7 +50,7 @@
                     <td colspan="7"></td>
                 </tr>
                 <tr>
-                    <th align="center">Tanggal</th>
+                    <th align="center">Tgl. Kedatangan</th>
                     <th align="center">No.</th>
                     <th align="center">Name Product</th>
                     <th align="center">Label (X)</th>
@@ -71,6 +71,10 @@
                         <td align="center">{{ $dataGlobal->berat_netto }}</td>
                     </tr>
                 @endforeach
+                <tr>
+                    <th align="left" colspan="6">GRAND TOTAL</th>
+                    <th align="center">{{ $sumNettoTotal }}</th>
+                </tr>
             </tbody>
         </table>
     </div>
