@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Exports\CrackingReportsGlobal;
 use App\Exports\IncomingReportsGlobal;
 use App\Exports\IncomingReportsSummary;
+use App\Exports\SortirReportsGlobal;
 use App\Exports\TransferReportsGlobal;
 use App\Exports\TransferReportsSummary;
 
@@ -78,7 +79,19 @@ class ReportController extends Controller
     public function cracking_day(Request $request)
     {
         
-        $printExcel = (new CrackingReportsGlobal)->download('Laporan Cracking.xlsx');
+        $printExcel = (new CrackingReportsGlobal)->download('Laporan Cracking | X.KAY.EFT.1.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
+    }
+
+    public function sortir_day(Request $request)
+    {
+
+        $printExcel = (new SortirReportsGlobal)->download('Laporan Sortir | X.KAY.EFT.1.xlsx');
         if ($printExcel) {
             return $printExcel;
             //return json_encode(['code'=>1,'message'=>'Print Berhasil']);

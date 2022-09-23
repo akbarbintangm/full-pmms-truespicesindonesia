@@ -77,6 +77,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
+        
         return $sheet;
     }
 
