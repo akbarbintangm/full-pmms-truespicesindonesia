@@ -180,83 +180,77 @@
                                                                         <th class="text-center">Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody class="table-body">{{-- <tr>
-                                                                        <td rowspan="3" class="text-center">1</td>
-                                                                        <td rowspan="3" class="text-center">AB</td>
-                                                                        <td class="text-center">
-                                                                        </td>
-                                                                        <td rowspan="3" class="text-center">0.6 Kg</td>
-                                                                        <td rowspan="3">
-                                                                            <strong>Elfath</strong><br>
-                                                                            <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
-                                                                            WIB
-                                                                        </td>
-                                                                        <td rowspan="3" class="text-center">
-
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr class="text-center">
-                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span class="badge badge-outline-secondary">25
-                                                                                Kg</span></td>
-                                                                    </tr>
-                                                                    <tr class="text-center">
-                                                                        <td>Y.AB.EFT.1/060922/Ai.1/1 <br><span class="badge badge-outline-secondary">25
-                                                                                Kg</span></td>
-                                                                    </tr> --}}</tbody>
+                                                                <tbody class="table-body"></tbody>
                                                             </table>
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject">
-                                                        <div class="row">
-                                                            <div class="col-lg text-right">
-                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
-                                                                    <em class="icon ni ni-printer"></em>
-                                                                    <span>Print Label (Z)</span>
-                                                                </button>
+                                                        <ul class="nav nav-tabs">
+                                                            <li class="nav-item">
+                                                                <a class="nav-link active tab-sorting-cutting-toggler" data-toggle="tab" href="#tab-sorting-cutting">Sortir / Cutting</a>
+                                                            </li>
+                                                            <li class="nav-item">
+                                                                <a class="nav-link tab-ultraviolet-toggler" data-toggle="tab" href="#tab-ultraviolet">Ultraviolet</a>
+                                                            </li>
+                                                        </ul>
+                                                        <div class="tab-content">
+                                                            <div class="row">
+                                                                <div class="col-lg text-right">
+                                                                    <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
+                                                                        <em class="icon ni ni-printer"></em>
+                                                                        <span>Print Label (Z)</span>
+                                                                    </button>
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                        <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-reject">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
-                                                                                    id="reject-check-all">
-                                                                                <label class="custom-control-label" for="reject-check-all"></label>
-                                                                            </div>
-                                                                        </th>
-                                                                        <th>No.</th>
-                                                                        <th>Label (Z)</th>
-                                                                        <th>By Product</th>
-                                                                        <th>Berat Netto (Kg)</th>
-                                                                        {{-- <th class="text-center">Susut (Kg)</th>
+                                                            <div class="tab-pane active" id="tab-sorting-cutting">
+                                                                <div class="table-responsive-xl">
+                                                                    <table class="display table w-100 table-sorting-cutting-reject">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>
+                                                                                    <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                        <input autocomplete="off" type="checkbox"
+                                                                                            class="custom-control-input sorting-cutting-reject-check-all form-control"
+                                                                                            id="sorting-cutting-reject-check-all">
+                                                                                        <label class="custom-control-label" for="sorting-cutting-reject-check-all"></label>
+                                                                                    </div>
+                                                                                </th>
+                                                                                <th>No.</th>
+                                                                                <th>Label (Z)</th>
+                                                                                <th>By Product</th>
+                                                                                <th>Berat Netto (Kg)</th>
+                                                                                {{-- <th class="text-center">Susut (Kg)</th>
                                                                         <th class="text-center">Aksi</th> --}}
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody class="table-body">{{-- <tr>
-                                                                        <td rowspan="3" class="text-center">1</td>
-                                                                        <td rowspan="3" class="text-center">Z.KUE.EFT.1/060922/A</td>
-                                                                        <td class="text-center">BWP</td>
-                                                                        <td rowspan="3" class="text-center">30.0 Kg</td>
-                                                                        <td rowspan="3" class="text-center">0.6 Kg</td>
-
-                                                                        <td rowspan="3" class="text-center">
-                                                                            <button type="button" class="btn btn-secondary">
-                                                                                <em class="icon ni ni-eye mr-2"></em>
-                                                                                Detail
-                                                                            </button>
-                                                                        </td>
-                                                                    </tr>
-                                                                    <tr class="text-center">
-                                                                        <td class="text-center">Debu</td>
-
-                                                                    </tr>
-                                                                    <tr class="text-center">
-                                                                        <td class="text-center">Jamur</td> --}} </tr>
-
-                                                                </tbody>
-                                                            </table>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody class="table-body"></tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                            <div class="tab-pane" id="tab-ultraviolet">
+                                                                <div class="table-responsive-xl">
+                                                                    <table class="display table w-100 table-ultraviolet-reject">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>
+                                                                                    <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                        <input autocomplete="off" type="checkbox" class="custom-control-input ultraviolet-reject-check-all form-control"
+                                                                                            id="ultraviolet-reject-check-all">
+                                                                                        <label class="custom-control-label" for="ultraviolet-reject-check-all"></label>
+                                                                                    </div>
+                                                                                </th>
+                                                                                <th>No.</th>
+                                                                                <th>Label (Z)</th>
+                                                                                <th>By Product</th>
+                                                                                <th>Berat Netto (Kg)</th>
+                                                                                {{-- <th class="text-center">Susut (Kg)</th>
+                                                                        <th class="text-center">Aksi</th> --}}
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody class="table-body"></tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>
@@ -272,90 +266,6 @@
             @include('layouts.footer')
         </div>
     </div>
-
-    {{-- <div class="modal fade" id="modal-add">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah By-Product</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-control-wrap row">
-                        <div class="input-group col-lg">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><em class="icon ni ni-hash"></em>
-                                </span>
-                            </div>
-                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
-                            <input autocomplete="off" type="number" name="berat_sak" id="berat_sak_update" class="form-control"
-                                placeholder="P/01" disabled>
-                        </div>
-                        <div class="input-group col-lg">
-                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
-                            <input autocomplete="off" type="number" name="berat_sak" id="berat_sak_update" class="form-control"
-                                placeholder="Cth: 10">
-                            <div class="input-group-append">
-                                <span class="input-group-text">By-Product
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-save-sack-weight btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="edit-modal">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Tambah Karung</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="alert alert-pro alert-danger mb-3" role="alert">
-                        <div class="alert-text">
-                            <h6>Attention</h6>
-                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> 1 By-Product Maks.
-                                <strong>6</strong> Karung</small> <br>
-                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Status : <span
-                                    class="badge badge-outline-info">Available</span></small>
-                        </div>
-                    </div>
-                    <div class="form-group"> <label class="form-label">Jumlah Karung</label>
-                        <div class="form-control-wrap number-spinner-wrap">
-                            <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus"
-                                data-number="minus"><em class="icon ni ni-minus"></em>
-                            </button>
-                            <input autocomplete="off" type="number" class="form-control number-spinner" value="4">
-                            <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus"
-                                data-number="plus"><em class="icon ni ni-plus"></em>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-update-sack-weight btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
 @endsection
 
 @section('script')
@@ -419,6 +329,63 @@
             });
             return data;
         }
+
+        function reloadTableSortingCutting($data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('all-sorting-cutting-by-product', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    var table_sorting_cutting = $('.table-sorting-cutting-reject').DataTable();
+                    table_sorting_cutting.destroy();
+                },
+                success: function(data) {
+                    table_sorting_cutting = $('.table-sorting-cutting-reject').DataTable({
+                        data: data,
+                        columns: [{
+                                data: 'check',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'number',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'label',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'product',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'total_weights',
+                                orderable: true,
+                                searchable: true
+                            }
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+        }
+
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -428,6 +395,9 @@
             var token = '{{ Session::token() }}';
             reloadTotalFinishUltraviolet();
             reloadTotalRejectUltraviolet();
+            var table_sorting_cutting = $('.table-sorting-cutting-reject').DataTable();
+            table_sorting_cutting.destroy();
+            reloadTableSortingCutting();
             var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -475,7 +445,7 @@
                 ],
                 rowsGroup: [0, 1, 3]
             });
-            var table_reject = $('.table-reject').DataTable({
+            var table_reject = $('.table-ultraviolet-reject').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
@@ -534,17 +504,26 @@
                 ],
                 rowsGroup: [0, 1]
             });
+            $('.print-all-reject').attr('disabled', 'disabled');
             $('.tab-finish-toggler').on('click', function() {
                 reloadTotalFinishUltraviolet();
                 reloadTotalRejectUltraviolet();
+                reloadTableSortingCutting();
                 $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
             });
-            $('.tab-reject-toggler').on('click', function() {
+            $('.tab-sorting-cutting-toggler').on('click', function() {
                 reloadTotalFinishUltraviolet();
                 reloadTotalRejectUltraviolet();
                 $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
+            });
+            $('.tab-ultraviolet-toggler').on('click', function() {
+                reloadTotalFinishUltraviolet();
+                reloadTotalRejectUltraviolet();
+                reloadTableSortingCutting();
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
             });
             $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
@@ -562,48 +541,171 @@
                     toast: true
                 });
             });
-            $('.table tbody').on('click', '.reject-checker', function() {
+            $('.table tbody').on('click', '.ultraviolet-reject-checker', function() {
                 if ($(this).prop('checked') != true) {
-                    $('.reject-check-all').prop('checked', false);
+                    $('.ultraviolet-reject-check-all').prop('checked', false);
                 }
-                let all_checked = $('.table tbody .reject-checker:checked');
+                let all_checked = $('.table tbody .ultraviolet-reject-checker:checked');
                 let status_print = (all_checked.length > 0);
                 $('.print-all-reject').prop('disabled', !status_print);
             });
-            $(document).on('click', '.reject-check-all', function() {
-                var checkAll = $('.reject-check-all').prop('checked');
+            $(document).on('click', '.ultraviolet-reject-check-all', function() {
+                var checkAll = $('.ultraviolet-reject-check-all').prop('checked');
                 if (checkAll) {
-                    $('.reject-checker').prop('checked', true);
+                    $('.ultraviolet-reject-checker').prop('checked', true);
                     $('.print-all-reject').removeAttr('disabled', 'disabled');
                 } else {
-                    $('.reject-checker').prop('checked', false);
+                    $('.ultraviolet-reject-checker').prop('checked', false);
+                    $('.print-all-reject').attr('disabled', 'disabled');
+                }
+            });
+            $('.table tbody').on('click', '.sorting-cutting-reject-checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.sorting-cutting-reject-check-all').prop('checked', false);
+                }
+                let all_checked = $('.table tbody .sorting-cutting-reject-checker:checked');
+                let status_print = (all_checked.length > 0);
+                $('.print-all-reject').prop('disabled', !status_print);
+            });
+            $(document).on('click', '.sorting-cutting-reject-check-all', function() {
+                var checkAll = $('.sorting-cutting-reject-check-all').prop('checked');
+                if (checkAll) {
+                    $('.sorting-cutting-reject-checker').prop('checked', true);
+                    $('.print-all-reject').removeAttr('disabled', 'disabled');
+                } else {
+                    $('.sorting-cutting-reject-checker').prop('checked', false);
                     $('.print-all-reject').attr('disabled', 'disabled');
                 }
             });
             $(document).on('click', '.print-all-reject', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
+                var products = [];
+                var weightdata = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
+                    products.push($(this).data('products'));
+                    weightdata.push($(this).data('weights'));
                 });
+                var url_print_all_reject =
+                    "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 var url_print_all =
                     "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':data', new_checksackdata);
-                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
-                reloadTotalFinishUltraviolet();
-                reloadTotalRejectUltraviolet();
-                $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
-                reloadDotsNotifications();
-                Swal.fire({
-                    position: 'top-end',
-                    icon: 'success',
-                    title: 'Berhasil Print Reject UV Beberapa Label',
-                    showConfirmButton: false,
-                    timer: 3000,
-                    toast: true
+                $.ajax({
+                    url: url_print_all_reject,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        data_reject: checksackdata,
+                        products: products,
+                        total_weights: weightdata
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTotalFinishUltraviolet();
+                            reloadTotalRejectUltraviolet();
+                            reloadTableSortingCutting();
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            reloadTotalFinishUltraviolet();
+                            reloadTotalRejectUltraviolet();
+                            reloadTableSortingCutting();
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $.ajax({
+                                url: url_print_all_reject,
+                                type: 'GET',
+                                _token: token,
+                                enctype: 'multipart/form-data',
+                                data: {
+                                    data_reject: checksackdata,
+                                    products: products,
+                                    total_weights: weightdata
+                                },
+                                dataType: 'json',
+                                async: true,
+                                beforeSend: function() {},
+                                success: function(data) {
+                                    if (data.code == 0) {
+                                        reloadTotalFinishUltraviolet();
+                                        reloadTotalRejectUltraviolet();
+                                        reloadTableSortingCutting();
+                                        $('.table-finish').DataTable().ajax.reload(null, false);
+                                        $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
+                                        Swal.fire({
+                                            position: 'top-end',
+                                            icon: 'error',
+                                            title: data.message,
+                                            showConfirmButton: false,
+                                            timer: 3000,
+                                            toast: true
+                                        });
+                                        //error.play();
+                                        //clearconsole();
+                                    } else if (data.code == 1) {
+                                        centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                                        reloadTotalFinishUltraviolet();
+                                        reloadTotalRejectUltraviolet();
+                                        reloadTableSortingCutting();
+                                        $('.table-finish').DataTable().ajax.reload(null, false);
+                                        $('.table-ultraviolet-reject').DataTable().ajax.reload(null, false);
+                                        reloadDotsNotifications();
+                                        Swal.fire({
+                                            position: 'top-end',
+                                            icon: 'success',
+                                            title: data.message,
+                                            showConfirmButton: false,
+                                            timer: 3000,
+                                            toast: true
+                                        });
+                                        //success.play();
+                                        //clearconsole();
+                                    }
+                                },
+                                error: function(data, xhr, status, error) {
+                                    errorMessageToast();
+                                    //error.play();
+                                    //clearconsole();
+                                }
+                            });
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
                 });
             });
         });

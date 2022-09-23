@@ -257,10 +257,10 @@ class CuttingController extends Controller
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
-                        $data .= $row->produk_bahan_baku;
+                        $data .= $row->produk_bahan_baku . ' (Cutting)';
                         return $data;
                     } else {
-                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     }
                 })
@@ -404,10 +404,10 @@ class CuttingController extends Controller
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
-                        $data .= $row->produk_bahan_baku;
+                        $data .= $row->produk_bahan_baku . ' (Cutting)';
                         return $data;
                     } else {
-                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     }
                 })
@@ -552,10 +552,10 @@ class CuttingController extends Controller
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
-                        $data .= $row->produk_bahan_baku;
+                        $data .= $row->produk_bahan_baku . ' (Cutting)';
                         return $data;
                     } else {
-                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
+                        $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     }
                 })

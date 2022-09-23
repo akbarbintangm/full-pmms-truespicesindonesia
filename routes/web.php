@@ -379,6 +379,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/by-product/count/reject', 'count_reject_by_product')->name('count-reject-by-product');
         Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/finish', 'get_all_finish_by_product')->name('all-finish-by-product');
         Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/reject', 'get_all_reject_by_product')->name('all-reject-by-product');
+        Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/reject/sorting-cutting', 'get_all_sorting_cutting_by_product')->name('all-sorting-cutting-by-product');
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {

@@ -955,9 +955,7 @@
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                 $('.table-reject-cutting').DataTable().ajax.reload(null, false);
                 reloadCountReprocess();
-                reloadSumFinishReprocess();
-                reloadSumRejectReprocess();
-                reloadSumShrinkReprocess();
+                reloadSumReprocess();
             }); */
             $(document).on('click', '.tab-reject-sorting-toggler', function(e) {
                 e.preventDefault();
@@ -968,9 +966,7 @@
                 /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                 $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                 reloadCountReprocess();
-                reloadSumFinishReprocess();
-                reloadSumRejectReprocess();
-                reloadSumShrinkReprocess();
+                reloadSumReprocess();
             });
             /* $(document).on('click', '.tab-finish-cutting-toggler', function(e) {
                 e.preventDefault();
@@ -982,9 +978,7 @@
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                 $('.table-reject-cutting').DataTable().ajax.reload(null, false);
                 reloadCountReprocess();
-                reloadSumFinishReprocess();
-                reloadSumRejectReprocess();
-                reloadSumShrinkReprocess();
+                reloadSumReprocess();
             });
             $(document).on('click', '.tab-reject-cutting-toggler', function(e) {
                 e.preventDefault();
@@ -996,9 +990,7 @@
                 $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                 $('.table-reject-cutting').DataTable().ajax.reload(null, false);
                 reloadCountReprocess();
-                reloadSumFinishReprocess();
-                reloadSumRejectReprocess();
-                reloadSumShrinkReprocess();
+                reloadSumReprocess();
             }); */
             $('.table tbody').on('click', '.sorting-reject-checker', function() {
                 if ($(this).prop('checked') != true) {
@@ -1048,9 +1040,7 @@
                             /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                             $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
-                            reloadSumFinishReprocess();
-                            reloadSumRejectReprocess();
-                            reloadSumShrinkReprocess();
+                            reloadSumReprocess();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -1069,9 +1059,7 @@
                             /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                             $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
-                            reloadSumFinishReprocess();
-                            reloadSumRejectReprocess();
-                            reloadSumShrinkReprocess();
+                            reloadSumReprocess();
                             $('.button-close-modal').trigger('click');
                             reloadDotsNotifications();
                             Swal.fire({
@@ -1180,9 +1168,7 @@
                             /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                             $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
-                            reloadSumFinishReprocess();
-                            reloadSumRejectReprocess();
-                            reloadSumShrinkReprocess();
+                            reloadSumReprocess();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -1201,9 +1187,7 @@
                             /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                             $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
-                            reloadSumFinishReprocess();
-                            reloadSumRejectReprocess();
-                            reloadSumShrinkReprocess();
+                            reloadSumReprocess();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -1265,9 +1249,7 @@
                             /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                             $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
-                            reloadSumFinishReprocess();
-                            reloadSumRejectReprocess();
-                            reloadSumShrinkReprocess();
+                            reloadSumReprocess();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'success',
@@ -1286,9 +1268,7 @@
                             /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
                             $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
-                            reloadSumFinishReprocess();
-                            reloadSumRejectReprocess();
-                            reloadSumShrinkReprocess();
+                            reloadSumReprocess();
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',

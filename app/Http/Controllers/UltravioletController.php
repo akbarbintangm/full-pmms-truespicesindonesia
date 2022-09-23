@@ -921,7 +921,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl);
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%');
                 //->get();
             /* if($dataRejectUltraviolet) {
                 foreach($dataRejectUltraviolet as $key=>$dataRejectUltraviolet) {
@@ -1461,42 +1462,43 @@ class UltravioletController extends Controller
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             $idUV = $request['data_reject'];
             $product = $request['products'];
-            $totalWeights = 0;
+            if($product != null){
+                $implodedProduct = implode(',',$product);
+            }
+            $totalWeights = $request['total_weights'];
             $sackSelect = 0;
             $totalSack = 0;
             $residualQuotient = 0;
             if(($idUV != null) || ($idUV)) {
-                /* $checkDB = DB::table('ultraviolets')
+                $savePrintRejectLabel = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)
                     ->where('ultraviolets.id_label', $idl)
                     ->where('ultraviolets.status_sorting', 0)
-                    ->whereIn('ultraviolets.no_bagian',$idUV)
-                    ->whereIn('ultraviolets.produk_bahan_baku',$product)
-                    ->whereIn('ultraviolets.total_berat',$totalWeights)
-                    ->first(); */
-                /* if($checkDB) {
-                    return json_encode(['code' => 1, 'message' => 'Tidak ada Perubahan pada Ultraviolet Reject. Silahkan lihat jendela Print.']);
-                } else { */
-                    /* $UVStep1 = $idUV;
-                    foreach($UVStep1 as $key=>$UVStep1) {
-                        $idUVExplode = explode(',',$UVStep1);
-                        $dataAddUVReject[] = [
+                    ->whereIn('ultraviolets.no_bagian', $idUV)
+                    ->get();
+                $checkLabel = DB::table('ultraviolets')
+                    ->where('ultraviolets.id_share_line', $id)
+                    ->where('ultraviolets.id_production', $idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('ultraviolets.status_sorting', 0)
+                    ->whereIn('ultraviolets.no_bagian', $idUV)
+                    ->first();
+                if(!$checkLabel || $checkLabel == null) {
+                    foreach($idUV as $key=>$newIDReject) {
+                        $addRejectUltraviolet[$key] = [
                             'id_share_line' => $id,
                             'id_production' => $idp,
                             'id_label' => $idl,
-                            'no_bagian' => 1,
+                            'no_bagian' => $newIDReject,
                             'produk_bahan_baku' => $product[$key],
-                            'berat_bruto_ultraviolet' => 0,
-                            'berat_keranjang_ultraviolet' => 0,
-                            'berat_netto_ultraviolet' => 0,
-                            'susut_ultraviolet' => 0,
+                            'berat_bruto_ultraviolet' => $totalWeights[$key],
+                            'berat_keranjang_ultraviolet' => $totalWeights[$key],
+                            'berat_netto_ultraviolet' => $totalWeights[$key],
+                            'susut_ultraviolet' => $totalWeights[$key],
                             'status_sorting' => 0,
                             'status_final' => 0,
                             'total_berat' => $totalWeights[$key],
-                            'ketentuan_karung' => $sackSelect,
-                            'hasil_bagi_karung' => $totalSack,
-                            'sisa_hasil_berat' => $residualQuotient,
                             'status' => 0,
                             'status_wip'=> 0,
                             'created_by' => Auth::user()->id,
@@ -1504,14 +1506,9 @@ class UltravioletController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ];
-                    }
-                    $addUVReject = DB::table('ultraviolets')->insert($dataAddUVReject);
-                    $UVStep2 = $idUV;
-                    foreach($UVStep2 as $key=>$UVStep2) {
-                        $idUVExplodeStep2 = explode(',',$UVStep2);
-                        $historyAddUVReject[] = [
+                        $historyAddReject[] = [
                             'name_history' => 'Add UV Reject',
-                            'content_history' => 'Tambah UV Reject By Product, Product: '.$product[$key],
+                            'content_history' => 'Add UV Reject By Product, Product: '.$product[$key].' - Label: '.$pluck_label,
                             'alert_history' => 'success',
                             'action_history' => 'plus',
                             'status' => 1,
@@ -1520,141 +1517,133 @@ class UltravioletController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ];
+                    }
+                    $updateRejectUltraviolet = DB::table('ultraviolets')->insert($addRejectUltraviolet);
+                    if($updateRejectUltraviolet) {
+                        $updateHistoriesRejectUltraviolet = DB::table('histories')->insert($historyAddReject);
                         $updateSorting = DB::table('sortings')
                             ->where('id_share_line', $id)
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
-                            ->where('produk_bahan_baku', $product[$key])
+                            ->whereNot('status', 1)
+                            ->whereIn('produk_bahan_baku', $product)
                             ->update(array(
                                 'status' => 3,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
-                        ));
-                        $historyUpdateSortingReject[] = [
-                            'name_history' => 'Update Sorting Reject',
-                            'content_history' => 'Update Sortir Reject By Product, Product: '.$product[$key],
-                            'alert_history' => 'warning',
-                            'action_history' => 'edit',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ];
+                            ));
                         $updateCutting = DB::table('cuttings')
                             ->where('id_share_line', $id)
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
-                            ->where('produk_bahan_baku', $product[$key])
+                            ->whereNot('status', 2)
+                            ->whereIn('produk_bahan_baku', $product)
                             ->update(array(
                                 'status' => 3,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
+                            ));
+                        if($updateSorting) {
+                            DB::table('histories')->insert([
+                                'name_history' => 'Update Sorting Reject',
+                                'content_history' => 'Update Sortir Reject By Product, Product: '.$implodedProduct.' - Label: '.$pluck_label,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                        } else if($updateCutting) {
+                            DB::table('histories')->insert([
+                                'name_history' => 'Update Cutting Reject',
+                                'content_history' => 'Update Cutting Reject By Product, Product: '.$implodedProduct.' - Label: '.$pluck_label,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                        }
+                        return json_encode(['code' => 2, 'message' => 'Simpan Ultraviolet Reject Berhasil']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Simpan Ultraviolet Reject Gagal.']);
+                    }
+                } else if ($savePrintRejectLabel) {
+                    foreach($savePrintRejectLabel as $key=>$savePrintRejectLabel) {
+                        $productLabel = DB::table('ultraviolets')
+                            ->where('ultraviolets.id_share_line', $id)
+                            ->where('ultraviolets.id_production', $idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            ->where('ultraviolets.status_sorting', 0)
+                            ->where('ultraviolets.id', $savePrintRejectLabel->id)
+                            ->pluck('ultraviolets.produk_bahan_baku')
+                            ->first();
+                        $pluckProductName = abbreviate($savePrintRejectLabel->produk_bahan_baku);
+                        $setProductCode = Str::upper($pluckProductName);
+                        $setCodeFinish = 'Z';
+                        $pluckLabel = DB::table('labels')
+                            ->where('labels.id', $idl)
+                            ->pluck('labels.label')
+                            ->first();
+                        $pluckDate = DB::table('share_lines')
+                            ->where('share_lines.id', $id)
+                            ->where('share_lines.id_production', $idp)
+                            ->where('share_lines.id_label', $idl)
+                            ->pluck('share_lines.created_at')
+                            ->first();
+                        $newDate = Carbon::parse($pluckDate)->format('dmy');
+                        $pluckShareLine = DB::table('share_lines')
+                            ->where('share_lines.id', $id)
+                            ->where('share_lines.id_production', $idp)
+                            ->where('share_lines.id_label', $idl)
+                            ->pluck('share_lines.line')
+                            ->first();
+                        $setCodeIO = 'i';
+                        $pluckShift = DB::table('share_lines')
+                            ->where('share_lines.id', $id)
+                            ->where('share_lines.id_production', $idp)
+                            ->where('share_lines.id_label', $idl)
+                            ->pluck('share_lines.shift')
+                            ->first();
+                        $replaceLabel = str_replace(['/'], '.', $pluckLabel);
+                        $explodedLabel = explode('.', $replaceLabel);
+                        $newLabelUltraviolet = $setCodeFinish.'.'.$setProductCode.'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine.$setCodeIO.'.'.$pluckShift;
+                        $newLabelBarcodeUltraviolet = $setCodeFinish.$setProductCode.$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine.$setCodeIO.$pluckShift;
+                        $updateLastUV[] = DB::table('ultraviolets')
+                            ->where('ultraviolets.id_share_line', $id)
+                            ->where('ultraviolets.id_production', $idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            ->where('ultraviolets.status_sorting', 0)
+                            ->where('ultraviolets.id', $savePrintRejectLabel->id)
+                            ->update(array(
+                                'label_ultraviolet' => $newLabelUltraviolet,
+                                'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
                         ));
-                        $historyUpdateCuttingReject[] = [
-                            'name_history' => 'Update Cutting Reject',
-                            'content_history' => 'Update Cutting Reject By Product, Product: '.$product[$key],
-                            'alert_history' => 'warning',
-                            'action_history' => 'edit',
+                        $historyPrintUVReject[] = [
+                            'name_history' => 'Print UV Reject',
+                            'content_history' => 'Print UV Reject By Product, Product: '.$productLabel.' - Label: '.$newLabelUltraviolet,
+                            'alert_history' => 'info',
+                            'action_history' => 'printer-fill',
                             'status' => 1,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ];
-                    } */
-                    /* if($addUVReject) {
-                        $historyUV = DB::table('histories')->insert($historyAddUVReject);
-                        $historyUV = DB::table('histories')->insert($historyUpdateSortingReject);
-                        $historyUV = DB::table('histories')->insert($historyUpdateCuttingReject); */
-                        $savePrintRejectLabel = DB::table('ultraviolets')
-                                ->where('ultraviolets.id_share_line', $id)
-                                ->where('ultraviolets.id_production', $idp)
-                                ->where('ultraviolets.id_label', $idl)
-                                ->where('ultraviolets.status_sorting', 0)
-                                ->whereIn('ultraviolets.no_bagian',$idUV)
-                                ->whereIn('ultraviolets.produk_bahan_baku',$product)
-                                //->whereIn('ultraviolets.total_berat',$totalWeights)
-                                ->select('ultraviolets.*')
-                                ->get();
-                        if($savePrintRejectLabel) {
-                            foreach($savePrintRejectLabel as $key=>$savePrintRejectLabel) {
-                                $productLabel = DB::table('ultraviolets')
-                                    ->where('ultraviolets.id_share_line', $id)
-                                    ->where('ultraviolets.id_production', $idp)
-                                    ->where('ultraviolets.id_label', $idl)
-                                    ->where('ultraviolets.status_sorting', 0)
-                                    ->where('ultraviolets.id', $savePrintRejectLabel->id)
-                                    ->pluck('ultraviolets.produk_bahan_baku')
-                                    ->first();
-                                $pluckProductName = abbreviate($savePrintRejectLabel->produk_bahan_baku);
-                                $setProductCode = Str::upper($pluckProductName);
-                                $setCodeFinish = 'Z';
-                                $pluckLabel = DB::table('labels')
-                                    ->where('labels.id', $idl)
-                                    ->pluck('labels.label')
-                                    ->first();
-                                $pluckDate = DB::table('share_lines')
-                                    ->where('share_lines.id', $id)
-                                    ->where('share_lines.id_production', $idp)
-                                    ->where('share_lines.id_label', $idl)
-                                    ->pluck('share_lines.created_at')
-                                    ->first();
-                                $newDate = Carbon::parse($pluckDate)->format('dmy');
-                                $pluckShareLine = DB::table('share_lines')
-                                    ->where('share_lines.id', $id)
-                                    ->where('share_lines.id_production', $idp)
-                                    ->where('share_lines.id_label', $idl)
-                                    ->pluck('share_lines.line')
-                                    ->first();
-                                $setCodeIO = 'i';
-                                $pluckShift = DB::table('share_lines')
-                                    ->where('share_lines.id', $id)
-                                    ->where('share_lines.id_production', $idp)
-                                    ->where('share_lines.id_label', $idl)
-                                    ->pluck('share_lines.shift')
-                                    ->first();
-                                $replaceLabel = str_replace(['/'], '.', $pluckLabel);
-                                $explodedLabel = explode('.', $replaceLabel);
-                                $newLabelUltraviolet = $setCodeFinish.'.'.$setProductCode.'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine.$setCodeIO.'.'.$pluckShift;
-                                $newLabelBarcodeUltraviolet = $setCodeFinish.$setProductCode.$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine.$setCodeIO.$pluckShift;
-                                $updateLastUV[] = DB::table('ultraviolets')
-                                    ->where('ultraviolets.id_share_line', $id)
-                                    ->where('ultraviolets.id_production', $idp)
-                                    ->where('ultraviolets.id_label', $idl)
-                                    ->where('ultraviolets.status_sorting', 0)
-                                    ->where('ultraviolets.id', $savePrintRejectLabel->id)
-                                    ->update(array(
-                                        'label_ultraviolet' => $newLabelUltraviolet,
-                                        'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now()
-                                ));
-                                $historyPrintUVReject[] = [
-                                    'name_history' => 'Print UV Reject',
-                                    'content_history' => 'Print UV Reject By Product, Product: '.$productLabel.' - Label: '.$newLabelUltraviolet,
-                                    'alert_history' => 'info',
-                                    'action_history' => 'printer-fill',
-                                    'status' => 1,
-                                    'created_by' => Auth::user()->id,
-                                    'created_at' => Carbon::now(),
-                                    'updated_by' => Auth::user()->id,
-                                    'updated_at' => Carbon::now()
-                                ];
-                            }
-                            if($updateLastUV) {
-                                $historyUVPrint = DB::table('histories')->insert($historyPrintUVReject);
-                                return json_encode(['code' => 1, 'message' => 'Simpan, Update, dan Print Ultraviolet Reject Berhasil. Silahkan lihat jendela Print.']);
-                            } else {
-                                return json_encode(['code' => 1, 'message' => 'Update Ultraviolet Reject Gagal']);
-                            }
-                        } else {
-                            return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau belum dipilih!']);
-                        }
-                    /* } else {
-                        return json_encode(['code' => 0, 'message' => 'Simpan Ultraviolet Reject Gagal']);
-                    } */
-                /* } */
+                    }
+                    if($updateLastUV) {
+                        $historyUVPrint = DB::table('histories')->insert($historyPrintUVReject);
+                        return json_encode(['code' => 1, 'message' => 'Print Ultraviolet Reject Berhasil. Silahkan lihat jendela Print.']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Print Ultraviolet Reject Gagal']);
+                    }
+                }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau belum dipilih!']);
             }
@@ -2083,7 +2072,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl);
+                ->where('ultraviolets.id_label', $idl)
+                ->whereNot('ultraviolets.produk_bahan_baku', 'NOT LIKE', '%Jamur UV%');
             return Datatables::of($dataFinishUltraviolet)
                     ->addIndexColumn()
                     ->addColumn('check', function($row){
@@ -2128,6 +2118,163 @@ class UltravioletController extends Controller
                     ->rawColumns(['check','label','product','netto'/* ,'susut','keterangan','action' */])
                     ->escapeColumns([])
                     ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_sorting_cutting_by_product(Request $request, $id, $idp, $idl)
+    {
+        if($request->ajax()) {
+            $dataRejectUltraviolet = DB::table('ultraviolets')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select('ultraviolets.*')
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'NOT LIKE', '%Jamur UV%')
+                ->get();
+            $getLastIDUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
+                ->latest('ultraviolets.no_bagian')
+                ->pluck('ultraviolets.no_bagian')
+                ->first();
+            $dataRejectSorting = DB::table('share_lines')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('sortings', 'sortings.id_share_line', 'share_lines.id')
+                ->select('sortings.*')
+                ->where('sortings.status_sorting',0)
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->whereIn('sortings.status',[0])
+                ->groupBy('sortings.produk_bahan_baku')
+                ->get();
+            $dataRejectCutting = DB::table('share_lines')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('cuttings', 'cuttings.id_share_line', 'share_lines.id')
+                ->select('cuttings.*')
+                ->where('cuttings.status_sorting',0)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->whereIn('cuttings.status',[1])
+                ->groupBy('cuttings.produk_bahan_baku')
+                ->get();
+            $dataRejectArray = [];
+            $dataRejectArray = array_fill_keys(array_keys($dataRejectArray), 0);
+            foreach($dataRejectCutting as $key=>$dataRejectCutting) {
+                array_push($dataRejectArray, [
+                    'produk_bahan_baku' => $dataRejectCutting->produk_bahan_baku,
+                    'status_sorting' => $dataRejectCutting->status_sorting
+                ]);
+            }
+            foreach($dataRejectSorting as $key=>$dataRejectSorting) {
+                array_push($dataRejectArray, [
+                    'produk_bahan_baku' => $dataRejectSorting->produk_bahan_baku,
+                    'status_sorting' => $dataRejectSorting->status_sorting
+                ]);
+            }
+            $lastKeyReject = 0;
+            $lastKeyUVReject = 0;
+            if($dataRejectUltraviolet) {
+                foreach($dataRejectUltraviolet as $key=>$dataRejectUltraviolet) {
+                    $newKey = $key+1;
+                    $check = '
+                    <div class="custom-control custom-control-sm custom-checkbox">
+                        <input data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->no_bagian.'" id="sorting-cutting-reject-check-'.$dataRejectUltraviolet->id.'" name="check[]" type="checkbox"
+                            class="sorting-cutting-reject-check-'.$dataRejectUltraviolet->no_bagian.' checker sorting-cutting-reject-checker custom-control-input form-control">
+                        <label class="custom-control-label" for="sorting-cutting-reject-check-'.$dataRejectUltraviolet->no_bagian.'"></label>
+                    </div>
+                    ';
+                    $labelUltraviolets = '
+                        <b id="label-'.$dataRejectUltraviolet->no_bagian.'" class="label">'.$dataRejectUltraviolet->label_ultraviolet.'</b>
+                    ';
+                    $productLists = '
+                        <b id="product-name-'.$dataRejectUltraviolet->no_bagian.'" class="product-name">'.$dataRejectUltraviolet->produk_bahan_baku.'</b>
+                    ';
+                    $totalWeights = '
+                        <input type="hidden" id="print-value" class="print-value" data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->no_bagian.'" data-status-sorting="'.$dataRejectUltraviolet->status_sorting.'" hidden>
+                        <b id="total-weight-'.$dataRejectUltraviolet->no_bagian.'" class="total-weight">'.$dataRejectUltraviolet->berat_netto_ultraviolet.'</b> Kg
+                    ';
+                    $arrayDataReject[] = [
+                        'check'=>$check,
+                        'number'=>$dataRejectUltraviolet->no_bagian,
+                        'label'=>$labelUltraviolets,
+                        'product'=>$productLists,
+                        'total_weights'=>$totalWeights,
+                        'code'=>1
+                    ];
+                    $lastKeyUVReject = $newKey + 1;
+                }
+            }
+            foreach($dataRejectArray as $key=>$dataRejectArray) {
+                $lastKeyUVReject = $lastKeyUVReject;
+                if($lastKeyUVReject == 0) {
+                    $newKey = $key+$lastKeyUVReject+1+$getLastIDUltraviolet;
+                } else {
+                    $newKey = $key+$lastKeyUVReject+$getLastIDUltraviolet;
+                }
+                $dataRejectSorting = DB::table('sortings')
+                    ->where('sortings.status_sorting',0)
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.produk_bahan_baku',$dataRejectArray['produk_bahan_baku'])
+                    ->whereIn('sortings.status',[0])
+                    ->pluck('sortings.berat_netto_sorting')
+                    ->sum();
+                $dataRejectCutting = DB::table('cuttings')
+                    ->where('cuttings.status_sorting',0)
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku',$dataRejectArray['produk_bahan_baku'])
+                    ->whereIn('cuttings.status',[1])
+                    ->pluck('cuttings.berat_netto_cutting')
+                    ->sum();
+                if($dataRejectSorting && !$dataRejectCutting) {
+                    $calcReject = $dataRejectSorting;
+                } else if ($dataRejectSorting && $dataRejectCutting) {
+                    $calcReject = $dataRejectSorting + $dataRejectCutting;
+                } else if (!$dataRejectSorting && $dataRejectCutting) {
+                    $calcReject = $dataRejectCutting;
+                } else {
+                    $calcReject = 0;
+                }
+                $check = '
+                    <div class="custom-control custom-control-sm custom-checkbox">
+                        <input data-weights="'.$calcReject.'" data-products="'.$dataRejectArray['produk_bahan_baku'].'" data-id="'.$newKey.'" data-idx="'.$newKey.'" id="sorting-cutting-reject-check-'.$newKey.'" name="check[]" type="checkbox"
+                            class="sorting-cutting-reject-check-'.$newKey.' checker sorting-cutting-reject-checker custom-control-input form-control">
+                        <label class="custom-control-label" for="sorting-cutting-reject-check-'.$newKey.'"></label>
+                    </div>
+                ';
+                $labelUltraviolets = '
+                    <b id="label-'.$newKey.'" class="label"></b>
+                ';
+                $productLists = '
+                    <b id="product-name-'.$newKey.'" class="product-name">'.$dataRejectArray['produk_bahan_baku'].'</b>
+                ';
+                $totalWeights = '
+                    <input type="hidden" id="print-value" class="print-value" data-id="'.$newKey.'" data-idx="'.$newKey.'" data-status-sorting="'.$dataRejectArray['status_sorting'].'" hidden>
+                    <b id="total-weight-'.$newKey.'" class="total-weight">'.$calcReject.'</b> Kg
+                ';
+                $arrayDataReject[] = [
+                    'check'=>$check,
+                    'number'=>$newKey,
+                    'label'=>$labelUltraviolets,
+                    'product'=>$productLists,
+                    'total_weights'=>$totalWeights,
+                    'code'=>1
+                ];
+                $lastKeyReject = $newKey;
+            }
+            return json_encode($arrayDataReject);
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
