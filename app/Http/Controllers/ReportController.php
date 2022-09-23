@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\CrackingReportsGlobal;
+use App\Exports\CuttingReportsGlobal;
 use App\Exports\IncomingReportsGlobal;
 use App\Exports\IncomingReportsSummary;
 use App\Exports\SortirReportsGlobal;
@@ -99,4 +100,17 @@ class ReportController extends Controller
             //return json_encode(['code'=>0,'message'=>'Print Error']);
         }
     }
+    public function cutting_day(Request $request)
+    {
+
+        $printExcel = (new CuttingReportsGlobal)->download('Laporan Cutting | X.KAY.EFT.1.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
+        } else {
+            //return json_encode(['code'=>0,'message'=>'Print Error']);
+        }
+    }
+    
+
 }

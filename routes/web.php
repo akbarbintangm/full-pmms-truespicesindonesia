@@ -405,7 +405,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');
         /* Cracking */
         Route::get('/reports/cracking/global', 'cracking_day')->name('cracking-day');
-        Route::get('/reports/sortir/global', 'sortir_day')->name('sortir-day');
+        Route::get('/reports/sortir/global', 'sortir_day')->name(
+        'sortir-day');
+        Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
         /* Share Line */
         Route::get('/reports/share-line/global', 'share_line_global')->name('share-line-global');
         /* Reprocess */
