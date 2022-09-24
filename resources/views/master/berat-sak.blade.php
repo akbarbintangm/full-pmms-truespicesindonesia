@@ -123,7 +123,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-sack-weight">{{ $countTotalSackWeight }}</div>
+                                                            <div class="amount count-total-sack-weight">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -263,6 +263,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadCountSackWeight();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

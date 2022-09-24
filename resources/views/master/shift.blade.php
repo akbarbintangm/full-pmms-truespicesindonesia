@@ -119,9 +119,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-shift">
-                                                                {{ $countTotalShift }}
-                                                            </div>
+                                                            <div class="amount count-total-shift">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -348,6 +346,8 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            lastID();
+            reloadCountShift();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

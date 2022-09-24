@@ -24,29 +24,11 @@ class LineController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        $countTotalLine = DB::table('lines')->where('status',1)->count();
         return view('master/line', compact(
             'firstName',
             'lastName',
-            'countTotalLine'
         ));
     }
-
-    /* public function get_last_id_lines(Request $request) {
-        if ($request->ajax()) {
-            $lastID = DB::table('lines')->latest('line')->pluck('line')->first();
-            $lastIDExploded = explode(' ',$lastID);
-            $calcLastID = $lastIDExploded[1]+1;
-            $lastIDImploded = $lastIDExploded[0].' '.$calcLastID;
-            if ($lastID) {
-                return json_encode(['code'=>1,'id'=>$lastIDImploded]);
-            } else {
-                return json_encode(['code'=>0,'id'=>'0']);
-            }
-        } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
-    } */
 
     public function get_count_lines(Request $request) {
         if ($request->ajax()) {

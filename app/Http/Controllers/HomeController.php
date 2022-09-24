@@ -18,11 +18,6 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class HomeController extends Controller
 {
-    /* public function __construct()
-    {
-        $this->middleware('auth');
-    } */
-
     public function index()
     {
         $initialsName = Auth::user()->name;
@@ -204,11 +199,6 @@ class HomeController extends Controller
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
                     return view('components.home.finish.check-button', $dataFinishUltraviolet);
                 })
-                /* ->addColumn('no_bagian', function ($row) {
-                    $dataFinishUltraviolet['id'] = $row->id;
-                    $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.home.finish.no-bagian', $dataFinishUltraviolet);
-                }) */
                 ->addColumn('label_ultraviolet', function ($row) {
                     $dataFinishUltraviolet['id'] = $row->id;
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
@@ -228,7 +218,6 @@ class HomeController extends Controller
                 })
                 ->rawColumns([
                     'check',
-                    /* 'no_bagian', */
                     'label_ultraviolet',
                     'sisa_hasil_berat',
                     'status'
@@ -275,11 +264,6 @@ class HomeController extends Controller
                     $dataRejectUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
                     return view('components.home.reject.check-button', $dataRejectUltraviolet);
                 })
-                /* ->addColumn('no_bagian', function ($row) {
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    return view('components.home.reject.no-bagian', $dataRejectUltraviolet);
-                }) */
                 ->addColumn('label', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
@@ -300,7 +284,6 @@ class HomeController extends Controller
                 })
                 ->rawColumns([
                     'check',
-                    /* 'no_bagian', */
                     'label',
                     'total_berat',
                     'status',

@@ -24,11 +24,9 @@ class ProductionController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalProductions = DB::table('productions')->count();
         return view('produksi/transfer-produksi/transfer-produksi', compact(
             'firstName',
             'lastName',
-            'countTotalProductions'
         ));
     }
 

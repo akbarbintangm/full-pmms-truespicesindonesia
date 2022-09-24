@@ -24,11 +24,9 @@ class LabelController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalLabel = DB::table('labels')->count();
         return view('label/label-print', compact(
             'firstName',
             'lastName',
-            'countTotalLabel'
         ));
     }
 
@@ -254,7 +252,6 @@ class LabelController extends Controller
                 ->select('labels.*')
                 ->whereNot('labels.id',$id)
                 ->where('labels.label',$label)
-                //->orWhere('labels.label_barcode',$label_barcode)
                 ->first();
                 if(!$checkData) {
                     $editLabel = DB::table('labels')

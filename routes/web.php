@@ -266,17 +266,12 @@ Route::middleware(['auth'])->group(function () {
     /* Cracking */
     Route::controller(CrackingController::class)->group(function () {
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking', 'index')->name('mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all-net', 'get_all_net')->name('all-net-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all-gross', 'get_all_gross')->name('all-gross-mesin-cracking');
+        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/all', 'get_all')->name('all-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/count', 'get_count')->name('count-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/susut', 'get_susut')->name('susut-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/net_weight', 'get_net_weight')->name('net-weight-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/gross_weight', 'get_gross_weight')->name('gross-weight-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/search', 'search')->name('cari-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save/{tid}/{fid}', 'save')->name('simpan-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/save', 'save_all')->name('save-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/print/{tid}/{fid}', 'print')->name('print-mesin-cracking');
-        Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/print/{data}', 'print_all')->name('print-all-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/destroy/{tid}', 'destroy')->name('hapus-mesin-cracking');
         Route::get('/transfer-produksi/{id}/detail/{sid}/mesin-cracking/destroy/', 'destroy_all')->name('destroy-all-mesin-cracking');
     });
@@ -345,7 +340,7 @@ Route::middleware(['auth'])->group(function () {
         /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish/add', 'add_finish_cutting')->name('add-cutting-finish-reproses');
         /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject/add', 'add_reject_cutting')->name('add-cutting-reject-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_reprocess')->name('count-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sum', 'get_finish_reprocess')->name('sum-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sum', 'get_sum_reprocess')->name('sum-reproses');
         /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/reject', 'get_reject_reprocess')->name('reject-reproses');
         /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/shrink', 'get_shrink_reprocess')->name('shrink-reproses');
         Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{sid}/add/{zid}', 'store')->name('tambah-reproses');

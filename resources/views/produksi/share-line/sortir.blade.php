@@ -74,9 +74,8 @@
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="modal" data-target="#print-detail"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print-detail" data-toggle="dropdown"><em
+                                                                    class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -139,14 +138,7 @@
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total :
-                                                                    <b class="total-sack">
-                                                                        @if (empty($countTotalSorting))
-                                                                            0
-                                                                        @else
-                                                                            {{ $countTotalSorting }}
-                                                                        @endif
-                                                                    </b>
-                                                                    Keranjang
+                                                                    <b class="total-sack">0</b> Keranjang
                                                                 </h5>
                                                                 <h5 class="card-title">
                                                                     <li>
@@ -197,13 +189,7 @@
                                                                 <div class="col-sm-4">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-finish">
-                                                                                @if (empty($sumTotalFinishSorting))
-                                                                                    0
-                                                                                @else
-                                                                                    {{ $sumTotalFinishSorting }}
-                                                                                @endif
-                                                                            </b>
+                                                                            <b class="total-finish">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
@@ -215,13 +201,7 @@
                                                                 <div class="col-sm-4">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-reject">
-                                                                                @if (empty($sumTotalRejectSorting))
-                                                                                    0
-                                                                                @else
-                                                                                    {{ $sumTotalRejectSorting }}
-                                                                                @endif
-                                                                            </b>
+                                                                            <b class="total-reject"></b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
@@ -231,13 +211,7 @@
                                                                 <div class="col-sm-4">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-shrink">
-                                                                                @if (empty($sumTotalShrinkSorting))
-                                                                                    0
-                                                                                @else
-                                                                                    {{ $sumTotalShrinkSorting }}
-                                                                                @endif
-                                                                            </b>
+                                                                            <b class="total-shrink">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
@@ -454,8 +428,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -622,6 +595,10 @@
             });
             var token = '{{ Session::token() }}';
             var popupWindow = null;
+            reloadCountSorting();
+            reloadSumFinishSorting();
+            reloadSumRejectSorting();
+            reloadSumShrinkSorting();
             productSelect('finish');
             var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
@@ -930,7 +907,7 @@
                 $(this).val('').select();
                 $('.finish-searchbarcode').focus();
             }).on('keyup', function() {
-                //$('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
+                $('.finish-searchbarcode')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {
@@ -1060,7 +1037,7 @@
                 $(this).val('').select();
                 $('.reject-searchbarcode').focus();
             }).on('keyup', function() {
-                //$('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
+                $('.reject-searchbarcode')[0].onpaste = e => e.preventDefault();
                 let inputStart, inputStop;
                 var lastInput;
                 let checkValidity = () => {

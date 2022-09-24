@@ -24,11 +24,9 @@ class WorkInProgressController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalWIP = DB::table('work_in_progress')->select('work_in_progress.*')->count();
         return view('produksi/wip/wip-produksi', compact(
             'firstName',
-            'lastName',
-            'countTotalWIP'
+            'lastName'
         ));
     }
 
@@ -193,9 +191,6 @@ class WorkInProgressController extends Controller
                 $formatted_tags[] = ['id' => 10,'text' => '10 Karung'];
                 $formatted_tags[] = ['id' => 25,'text' => '25 Karung'];
                 $formatted_tags[] = ['id' => 50,'text' => '50 Karung'];
-                /* foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
-                } */
                 return response()->json($formatted_tags);
             }
             $formatted_tags = [];
@@ -203,9 +198,6 @@ class WorkInProgressController extends Controller
             $formatted_tags[] = ['id' => 10,'text' => '10 Karung'];
             $formatted_tags[] = ['id' => 25,'text' => '25 Karung'];
             $formatted_tags[] = ['id' => 50,'text' => '50 Karung'];
-            /* foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
-            } */
             return response()->json($formatted_tags);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
@@ -230,8 +222,7 @@ class WorkInProgressController extends Controller
                                     'work_in_progress.status_contains',
                                     'work_in_progress.status',
                                     'work_in_progress.created_at',
-                                    'users1.name as created_by'
-                                )/* ->groupBy('work_in_progress.id_pallet_production') */;
+                                    'users1.name as created_by');
             return Datatables::of($dataWIP)
                     ->addIndexColumn()
                     ->addColumn('code_pallet', function($row){
@@ -638,16 +629,4 @@ class WorkInProgressController extends Controller
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
     }
-
-    /* public function detail_wip()
-    {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ', trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        return view('produksi/wip/detail-wip-produksi', compact(
-            'firstName',
-            'lastName'
-        ));
-    } */
 }

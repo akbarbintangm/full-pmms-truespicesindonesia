@@ -18,41 +18,6 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class HistoryController extends Controller
 {
-    public function index()
-    {
-        //
-    }
-
-    public function create()
-    {
-        //
-    }
-
-    public function store(Request $request)
-    {
-        //
-    }
-
-    public function show()
-    {
-        //
-    }
-
-    public function edit()
-    {
-        //
-    }
-
-    public function update(Request $request)
-    {
-        //
-    }
-
-    public function destroy()
-    {
-        //
-    }
-
     public function notifications(Request $request)
     {
         if ($request->ajax()) {

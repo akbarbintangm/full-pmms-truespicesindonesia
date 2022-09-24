@@ -123,7 +123,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-supplier">{{ $countTotalSupplier }}</div>
+                                                            <div class="amount count-total-supplier">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -181,14 +181,16 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Supplier</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="kode_supplier" id="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required placeholder="Cth: KDK">
+                                <input autocomplete="off" name="kode_supplier" id="kode_supplier" style="text-transform: uppercase" type="text" class="form-control" required
+                                    placeholder="Cth: KDK">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Supplier</label>
                         <div class="form-control-wrap ">
-                            <input autocomplete="off" name="nama_supplier" id="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            <input autocomplete="off" name="nama_supplier" id="nama_supplier" style="text-transform: capitalize;" type="text" class="form-control" required
+                                placeholder="Cth: Kadek">
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
@@ -224,14 +226,16 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Kode Supplier</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" id="kode_supplier_update" style="text-transform: uppercase" name="kode_supplier" type="text" class="form-control" required placeholder="Cth: KDK">
+                                <input autocomplete="off" id="kode_supplier_update" style="text-transform: uppercase" name="kode_supplier" type="text" class="form-control" required
+                                    placeholder="Cth: KDK">
                             </div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama Supplier</label>
                         <div class="form-control-wrap ">
-                            <input autocomplete="off" id="nama_supplier_update" style="text-transform: capitalize;" name="nama_supplier" type="text" class="form-control" required placeholder="Cth: Kadek">
+                            <input autocomplete="off" id="nama_supplier_update" style="text-transform: capitalize;" name="nama_supplier" type="text" class="form-control" required
+                                placeholder="Cth: Kadek">
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
@@ -315,6 +319,8 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            lastID();
+            reloadCountSupplier();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -533,7 +539,6 @@
                 e.preventDefault();
                 var nama_supplier = $('#nama_supplier').val();
                 var kode_supplier = $('#kode_supplier').val();
-                // var no_kode_supplier = $('#no_kode_supplier').val();
                 $.ajax({
                     url: '{{ route('tambah-supplier') }}',
                     method: 'GET',
@@ -541,8 +546,7 @@
                     enctype: 'multipart/form-data',
                     data: {
                         nama_supplier: nama_supplier,
-                        kode_supplier: kode_supplier,
-                        // no_kode_supplier: no_kode_supplier
+                        kode_supplier: kode_supplier
                     },
                     async: true,
                     dataType: 'json',

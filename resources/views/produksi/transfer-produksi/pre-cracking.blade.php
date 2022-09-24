@@ -158,7 +158,6 @@
                                     <div class="col-xxl-12 col-sm-12">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
-                                                <!-- With Footer Header -->
                                                 <div class="card card-bordered">
                                                     <div class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataPreCracking->label }}
@@ -219,7 +218,7 @@
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                        </div><!-- .col -->
+                                                        </div>
                                                     </div>
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">

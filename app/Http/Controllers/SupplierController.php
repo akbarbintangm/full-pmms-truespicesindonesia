@@ -24,11 +24,9 @@ class SupplierController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalSupplier = DB::table('suppliers')->where('status',1)->count();
         return view('master/supplier', compact(
             'firstName',
             'lastName',
-            'countTotalSupplier'
         ));
     }
 
@@ -169,7 +167,6 @@ class SupplierController extends Controller
             if(!$checkData && !$checkDataLast) {
                 $editSupplier = DB::table('suppliers')
                 ->where('suppliers.id', $id)
-                /* ->orWhere('suppliers.id', $request['id']) */
                 ->update(array(
                     'nama_supplier'=>$newName,
                     'kode_supplier'=>$newCode,
@@ -256,55 +253,6 @@ class SupplierController extends Controller
                         }
                     }
                 }
-                /* $getCracking = DB::table('crackings')->join('labels','labels.id','crackings.id_label')->select('crackings.*','labels.id_supplier')->where('labels.id_supplier',$id)->get();
-                if($getCracking) {
-                    foreach($getCracking as $key=>$newCracking) {
-                        $replaceLabelCracking = str_replace(['/'], '.', $newCracking->label_cracking);
-                        $explodedLabelCracking = explode('.', $replaceLabelCracking);
-                        $newLabelCracking = $explodedLabelCracking[0].'.'.$explodedLabelCracking[1].'.'.$request['kode_supplier'].'.'.$explodedLabelCracking[3].'/'.$newCracking->no_bagian.'/'.$explodedLabelCracking[5];
-                        $newLabelCrackingBarcode = $explodedLabelCracking[0].$explodedLabelCracking[1].$request['kode_supplier'].$explodedLabelCracking[3].$newCracking->no_bagian.$explodedLabelCracking[5];
-                        $searchOldLabelCracking = DB::table('crackings')
-                                                ->join('labels','labels.id','crackings.id_label')
-                                                ->where('crackings.id',$newCracking->id)
-                                                ->where('crackings.no_bagian',$newCracking->no_bagian)
-                                                ->where('labels.id_supplier',$id)
-                                                ->pluck('crackings.id')
-                                                ->first();
-                        $searchOldSackLabelCracking = DB::table('crackings')
-                                                ->join('labels','labels.id','crackings.id_label')
-                                                ->where('crackings.id',$newCracking->id)
-                                                ->where('crackings.no_bagian',$newCracking->no_bagian)
-                                                ->where('labels.id_supplier',$id)
-                                                ->pluck('crackings.no_bagian')
-                                                ->first();
-                        if($searchOldLabelCracking && $searchOldSackLabelCracking) {
-                            $input = DB::table('crackings')
-                            ->join('labels','labels.id','crackings.id_label')
-                            ->select('crackings.*','labels.id_supplier')
-                            ->where('crackings.id',$searchOldLabelCracking)
-                            ->where('crackings.no_bagian',$searchOldSackLabelCracking)
-                            ->where('labels.id_supplier',$id)
-                            ->update(array(
-                                    'crackings.label_cracking'=>$newLabelCracking,
-                                    'crackings.label_cracking_barcode'=>$newLabelCrackingBarcode,
-                                    'crackings.updated_by'=>Auth::user()->id,
-                                    'crackings.updated_at'=>Carbon::now()
-                            ));
-                            DB::table('histories')
-                            ->insert([
-                                'name_history'=>'Edit Code Supplier',
-                                'content_history'=>'Edit Kode Supplier pada Cracking - '.$newLabelCracking,
-                                'alert_history'=>'success',
-                                'action_history'=>'edit',
-                                'status'=>1,
-                                'created_by'=>Auth::user()->id,
-                                'created_at'=>Carbon::now(),
-                                'updated_by'=>Auth::user()->id,
-                                'updated_at'=>Carbon::now()
-                            ]);
-                        }
-                    }
-                } */
                 DB::table('histories')
                 ->insert([
                     'name_history'=>'Edit Supplier',
@@ -351,7 +299,6 @@ class SupplierController extends Controller
                 ]);
                 $deleteSupplier = DB::table('suppliers')
                 ->where('id', $id)
-                //->orWhere('id', $request['id'])
                 ->update(array(
                     'status'=>0,
                     'updated_by'=>Auth::user()->id,

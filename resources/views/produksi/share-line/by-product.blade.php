@@ -219,8 +219,6 @@
                                                                                 <th>Label (Z)</th>
                                                                                 <th>By Product</th>
                                                                                 <th>Berat Netto (Kg)</th>
-                                                                                {{-- <th class="text-center">Susut (Kg)</th>
-                                                                        <th class="text-center">Aksi</th> --}}
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody class="table-body"></tbody>
@@ -243,8 +241,6 @@
                                                                                 <th>Label (Z)</th>
                                                                                 <th>By Product</th>
                                                                                 <th>Berat Netto (Kg)</th>
-                                                                                {{-- <th class="text-center">Susut (Kg)</th>
-                                                                        <th class="text-center">Aksi</th> --}}
                                                                             </tr>
                                                                         </thead>
                                                                         <tbody class="table-body"></tbody>

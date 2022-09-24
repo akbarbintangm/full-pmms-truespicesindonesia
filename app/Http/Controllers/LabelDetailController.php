@@ -31,19 +31,6 @@ class LabelDetailController extends Controller
                                 ->where('label_details.id_label',$id)
                                 ->where('labels.id',$id)
                                 ->first();
-        $countTotalDetailLabel = DB::table('label_details')
-                        ->join('labels', 'labels.id', 'label_details.id_label')
-                        ->select('label_details.*','labels.*')
-                        ->where('label_details.id_label', $id)
-                        ->where('labels.id',$id)
-                        ->count();
-        $countTotalWeightEstimation = DB::table('label_details')
-                                    ->join('labels', 'labels.id', 'label_details.id_label')
-                                    ->select('label_details.*','labels.id')
-                                    ->where('label_details.id_label', $id)
-                                    ->where('labels.id',$id)
-                                    ->pluck('label_details.berat_netto')
-                                    ->sum();
         $dataLabel = DB::table('labels')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
@@ -77,8 +64,6 @@ class LabelDetailController extends Controller
             'lastName',
             'listSackWeight',
             'countTotalSackWeight',
-            'countTotalDetailLabel',
-            'countTotalWeightEstimation',
             'dataLabel',
             'dataDetailLabel'
         ));

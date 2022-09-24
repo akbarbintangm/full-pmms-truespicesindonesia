@@ -43,39 +43,31 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
-                                                            class="btn btn-primary add-data"><em
-                                                                class="icon ni ni-plus-c"></em><span>Tambah
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary add-data"><em class="icon ni ni-plus-c"></em><span>Tambah
                                                                 User</span></button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                 <ul class="link-list-opt no-bdr">
                                                                     <li>
-                                                                        <a class="justify"><span><em
-                                                                                    class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
+                                                                        <a class="justify"><span><em class="icon ni ni-file-pdf mr-2"></em>PDF</span></a>
                                                                     </li>
                                                                     <li>
                                                                         <a class="justify">
-                                                                            <span><em
-                                                                                    class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
+                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
                                                                         </a>
                                                                     </li>
                                                                 </ul>
@@ -90,36 +82,31 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -136,10 +123,9 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-user">{{ $countTotalUser }}</div>
+                                                            <div class="amount count-total-user">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -190,8 +176,7 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. User</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" type="text" class="form-control last-id" required
-                                    id="inPO" readonly>
+                                <input autocomplete="off" type="text" class="form-control last-id" required id="inPO" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
@@ -206,24 +191,21 @@
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama User</label>
                         <div class="form-control-wrap ">
-                            <input autocomplete="off" name="name" id="name_user" type="text" class="form-control"
-                                required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                            <input autocomplete="off" name="name" id="name_user" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
                     </div>
                     <div class="form-group row">
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Email</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="email" id="email_user" type="email"
-                                    class="form-control" required placeholder="Cth: enricoreky@gmail.com"
+                                <input autocomplete="off" name="email" id="email_user" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com"
                                     style="text-transform: lowercase;">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Telpon</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="phone" id="phone_user" type="text"
-                                    class="form-control" required placeholder="Cth: 08974879215">
+                                <input autocomplete="off" name="phone" id="phone_user" type="text" class="form-control" required placeholder="Cth: 08974879215">
                             </div>
                         </div>
                     </div>
@@ -253,15 +235,13 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. User</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" type="text" class="form-control" required id="id"
-                                    readonly>
+                                <input autocomplete="off" type="text" class="form-control" required id="id" readonly>
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="email-address">Role</label>
                             <div class="form-control-wrap">
-                                <select name="role" class="role-select form-control" id="role_user_update"
-                                    data-search="on">
+                                <select name="role" class="role-select form-control" id="role_user_update" data-search="on">
                                     <option value="default_option" disabled selected>- Pilih Role -</option>
                                 </select>
                             </div>
@@ -270,25 +250,21 @@
                     <div class="form-group">
                         <label class="form-label" for="default-06">Nama User</label>
                         <div class="form-control-wrap ">
-                            <input autocomplete="off" name="name" id="name_user_update" type="text"
-                                class="form-control" required placeholder="Cth: Kadek"
-                                style="text-transform: capitalize;">
+                            <input autocomplete="off" name="name" id="name_user_update" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
                     </div>
                     <div class="form-group row">
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Email</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="email" id="email_user_update" type="email"
-                                    class="form-control" required placeholder="Cth: enricoreky@gmail.com"
+                                <input autocomplete="off" name="email" id="email_user_update" type="email" class="form-control" required placeholder="Cth: enricoreky@gmail.com"
                                     style="text-transform: lowercase;">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. Telpon</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="phone" id="phone_user_update" type="text"
-                                    class="form-control" required placeholder="Cth: 08974879215">
+                                <input autocomplete="off" name="phone" id="phone_user_update" type="text" class="form-control" required placeholder="Cth: 08974879215">
                             </div>
                         </div>
                     </div>
@@ -374,6 +350,8 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            lastID();
+            reloadCountUser();
             $('.role-select').select2({
                 placeholder: 'Pilih Label',
                 ajax: {

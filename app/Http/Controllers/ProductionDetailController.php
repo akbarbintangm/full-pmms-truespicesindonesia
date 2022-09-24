@@ -39,16 +39,6 @@ class ProductionDetailController extends Controller
             ->select('label_details.*', 'labels.*', 'productions.*')
             ->where('productions.id', $id)
             ->first();
-        $countTotalSusutWeight = DB::table('production_details')
-            ->join('labels', 'labels.id', 'production_details.id_label')
-            ->join('productions', 'productions.id', 'production_details.id_production')
-            ->select('production_details.*', 'labels.id')
-            ->where('production_details.id_production', $id)
-            ->where('production_details.id_label', $sid)
-            ->where('productions.id', $id)
-            ->where('labels.id', $sid)
-            ->pluck('production_details.susut')
-            ->sum();
         $dataDetailProductions = DB::table('productions')
             ->join('users as users1', 'users1.id', 'productions.created_by')
             ->join('labels', 'labels.id', 'productions.id_label')
@@ -74,7 +64,6 @@ class ProductionDetailController extends Controller
                 'lastName',
                 'countTotalDetailProduction',
                 'countTotalSackWeight',
-                'countTotalSusutWeight',
                 'dataDetailProductions'
             ));
         }

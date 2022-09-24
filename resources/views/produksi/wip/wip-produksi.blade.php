@@ -112,7 +112,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount total-finish">{{ $countTotalWIP }}</div>
+                                                            <div class="amount total-finish">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -276,7 +276,6 @@
                                 <input type="text" class="date form-control date-picker">
                             </div>
                         </div>
-                        
                         <div class="row text-right">
                             <div class="col"></div>
                             <div class="col"></div>
@@ -288,8 +287,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-pallet-print btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-pallet-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -444,6 +442,8 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            resetFormsWIP();
+            reloadCountWIP();
             var table_detail_finish = $('.table-detail-finish').DataTable();
             table_detail_finish.destroy();
             $('.label-select').select2({

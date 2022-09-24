@@ -123,7 +123,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-menu-access">{{ $countTotalMenuAccess }}</div>
+                                                            <div class="amount count-total-menu-access">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -227,7 +227,8 @@
                                 <label class="form-label" for="default-06">Nama User Role</label>
                                 <div class="form-control-wrap ">
                                     <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
-                                    <input autocomplete="off" id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
+                                    <input autocomplete="off" id="role_update" name="role" type="text" class="form-control" required placeholder="Cth: Kadek"
+                                        style="text-transform: capitalize;">
                                 </div>
                             </div>
                             <div class="form-group">
@@ -297,6 +298,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadCountMenuAccess();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

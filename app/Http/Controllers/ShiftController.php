@@ -24,11 +24,9 @@ class ShiftController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        $countTotalShift = DB::table('shifts')->where('status',1)->count();
         return view('master/shift', compact(
             'firstName',
             'lastName',
-            'countTotalShift'
         ));
     }
 

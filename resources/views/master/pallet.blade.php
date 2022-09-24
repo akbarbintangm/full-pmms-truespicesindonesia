@@ -119,9 +119,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-pallet">
-                                                                {{ $countTotalPallet }}
-                                                            </div>
+                                                            <div class="amount count-total-pallet">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -255,14 +253,6 @@
                                 <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01" readonly>
                             </div>
                         </div>
-                        {{-- <div class="col-lg">
-                            <div class="input-group">
-                                <input autocomplete="off" type="number" name="pallet_content" id="pallet_content" class="form-control" placeholder="1" readonly>
-                                <div class="input-group-append">
-                                    <span class="input-group-text">Pallet</span>
-                                </div>
-                            </div>
-                        </div> --}}
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
@@ -275,48 +265,6 @@
             </div>
         </div>
     </div>
-
-    {{-- <div class="modal fade" id="modal-edit-pallet">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Update Pallet</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-control-wrap row">
-                        <div class="col-lg">
-                            <div class="input-group">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text"><em class="icon ni ni-hash"></em>
-                                    </span>
-                                </div>
-                                <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
-                                <input autocomplete="off" type="text" name="pallet_code" id="pallet_code_update" class="form-control" placeholder="P/01" readonly>
-                            </div>
-                        </div>
-                        <div class="col-lg">
-                            <div class="input-group">
-                                <input autocomplete="off" type="number" name="pallet_content" id="pallet_content_update" class="form-control" placeholder="Cth: 10">
-                                <div class="input-group-append">
-                                    <span class="input-group-text">Pallet</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-update-pallet btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
 @endsection
 
 @section('script')
@@ -387,6 +335,8 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            lastIDPallet();
+            reloadCountPallet();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

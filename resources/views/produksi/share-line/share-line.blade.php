@@ -123,7 +123,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount total-production">{{ $countTotalProduction }}</div>
+                                                            <div class="amount total-production"></div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -179,33 +179,6 @@
                         <select class="label-select form-control form-control-lg" style="cursor: pointer;">
                             <option value="default_option" disabled selected>- Cari Label -</option>
                         </select>
-                        {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
-                            <div class="card-inner stretch flex-column">
-                                <div class="card-title-group">
-                                    <div class="card-title card-title-sm">
-                                        <h6 class="title">Total Berat Bersih & Kusam</h6>
-                                    </div>
-                                    <div class="card-tools">
-                                        <div class="drodown"> <a href="#" class="btn btn-sm btn-outline-light btn-white" data-bs-toggle="dropdown"><em
-                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em>
-                                                <span class="d-none d-md-inline">{{ date('d F Y') }}</span> </a>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="device-status my-auto">
-                                    <div class="device-status-group text-center">
-                                        <div class="device-status-data"> <em data-color="#798bff" class="icon ni ni-tile-thumb"></em>
-                                            <div class="title">Total Berat Bersih</div>
-                                            <div class="amount"><b class="total-net">0</b> Kg</div>
-                                        </div>
-                                        <div class="device-status-data"> <em data-color="#baaeff" class="icon ni ni-tile-thumb-fill"></em>
-                                            <div class="title">Total Berat Kusam</div>
-                                            <div class="amount"><b class="total-gross">0</b> Kg</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div> --}}
                     </div>
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Line</label>
@@ -240,19 +213,6 @@
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Jam Kerja</label>
                         <div class="form-control-wrap">
-                            {{-- <ul class="custom-control-group">
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts"
-                                            id="shift-1" required="required" value="1"><label class="custom-control-label" for="shift-1"><strong>Shift 1 </strong> &nbsp; (08.00 - 16.00
-                                            WIB)</label>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift" name="shifts"
-                                            id="shift-2" required="required" value="2"><label class="custom-control-label" for="shift-2"><strong>Shift 2 </strong> &nbsp; (15.00 - 20.00
-                                            WIB)</label></div>
-                                </li>
-                            </ul> --}}
                             <select name="shifts" id="shift" class="shift-select form-control form-control-lg" data-search="on">
                                 <option value="default_option" disabled selected>- Pilih Shift -</option>
                             </select>
@@ -323,32 +283,6 @@
                                     <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
                             </div>
-                            {{-- <div class="card card-bordered mt-2 weight-1 card-weight">
-                                <div class="card-inner stretch flex-column">
-                                    <div class="card-title-group">
-                                        <div class="card-title card-title-sm">
-                                            <h6 class="title">Total Berat Bersih & Kusam</h6>
-                                        </div>
-                                        <div class="card-tools">
-                                            <div class="drodown"> <a href="#" class="btn btn-sm btn-outline-light btn-white" data-bs-toggle="dropdown"><em
-                                                        class="d-none d-sm-inline icon ni ni-calender-date"></em>
-                                                    <span class="d-none d-md-inline">{{ date('d F Y') }}</span> </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="device-status my-auto">
-                                        <div class="device-status-group text-center">
-                                            <div class="device-status-data"> <em data-color="#798bff" class="icon ni ni-tile-thumb"></em>
-                                                <div class="title">Total Berat Bersih</div>
-                                                <div class="amount"><b class="total-net">0</b> Kg</div>
-                                            </div>
-                                            <div class="device-status-data"> <em data-color="#baaeff" class="icon ni ni-tile-thumb-fill"></em>
-                                                <div class="title">Total Berat Kusam</div>
-                                                <div class="amount"><b class="total-gross">0</b> Kg</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div> --}}
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Line</label>
                                 <div class="form-control-wrap">
@@ -382,24 +316,6 @@
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Jam Kerja</label>
                                 <div class="form-control-wrap">
-                                    {{-- <ul class="custom-control-group">
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift"
-                                                    name="shifts_update" id="shift-1-update" required="required" value="1"><label class="custom-control-label" for="shift-1-update"><strong>Shift
-                                                        1 </strong> &nbsp;
-                                                    (08.00 -
-                                                    16.00 WIB)</label>
-                                            </div>
-                                        </li>
-                                        <li>
-                                            <div class="custom-control custom-radio custom-control-pro no-control"><input autocomplete="off" type="radio" class="custom-control-input shift"
-                                                    name="shifts_update" id="shift-2-update" required="required" value="2"><label class="custom-control-label" for="shift-2-update"><strong>Shift
-                                                        2 </strong> &nbsp;
-                                                    (15.00 -
-                                                    20.00
-                                                    WIB)</label></div>
-                                        </li>
-                                    </ul> --}}
                                     <select name="shifts" id="shift_update" class="shift-select shift-select-update form-control form-control-lg" data-search="on">
                                         <option value="default_option" disabled selected>- Pilih Shift -</option>
                                     </select>
@@ -532,38 +448,6 @@
             });
             return data;
         }
-        /* Net Gross */
-        /* function getNetGross(data) {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            var id = $('.label-select').val();
-            var url = '{{ route('net-gross-share-line') }}';
-            $.ajax({
-                url: url,
-                method: 'GET',
-                _token: token,
-                data: {
-                    id: id
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    $('.total-net').html(data.net_weights);
-                    $('.total-gross').html(data.gross_weights);
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-            return data;
-        } */
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -571,6 +455,9 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadLines();
+            reloadLinesUpdate();
+            reloadCountShareLine();
             $('.shift-select').select2({
                 placeholder: 'Pilih Shift',
                 ajax: {
@@ -727,9 +614,6 @@
             $(document).on('click', '.add-form', function(e) {
                 reloadLines();
             });
-            $('.label-select').on('change', function() {
-                //getNetGross();
-            });
             $(document).on('click', '.button-save', function(e) {
                 e.preventDefault();
                 var id_label = $('.label-select').val();
@@ -863,8 +747,6 @@
                             reloadCountShareLine();
                             reloadDotsNotifications();
                             resetInputForm();
-                            //$('.total-net').html(0);
-                            //$('.total-gross').html(0);
                             $('.button-close-modal').trigger('click');
                             Swal.fire({
                                 position: 'top-end',

@@ -24,8 +24,7 @@ class SackWeightController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalSackWeight = DB::table('sack_weights')->where('status',1)->count();
-        return view('master/berat-sak', compact('firstName','lastName','countTotalSackWeight'));
+        return view('master/berat-sak', compact('firstName','lastName'));
     }
 
     public function get_count_sack_weight(Request $request) {
@@ -131,7 +130,6 @@ class SackWeightController extends Controller
                 if((!$checkDataDetailLabel) && (!$checkDataDetailProduction) && (!$checkDataCracking)) {
                     $updateSackWeight = DB::table('sack_weights')
                     ->where('id', $id)
-                    //->orWhere('id', $request['id'])
                     ->update(array(
                         'sack_weight'=>$request['berat_sak'],
                         'updated_by'=>Auth::user()->id,
@@ -197,7 +195,6 @@ class SackWeightController extends Controller
                 ->delete(); */
                 $deleteSackWeight = DB::table('sack_weights')
                 ->where('id', $id)
-                //->orWhere('id', $request['id'])
                 ->update(array(
                     'status'=>0,
                     'updated_by'=>Auth::user()->id,

@@ -119,9 +119,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-line">
-                                                                {{ $countTotalLine }}
-                                                            </div>
+                                                            <div class="amount count-total-line">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -235,35 +233,6 @@
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
-        /* function lastID(data) {
-                        $.ajaxSetup({
-                            headers: {
-                                'csrftoken': '{{ csrf_token() }}'
-                            }
-                        });
-                        var token = '{{ Session::token() }}';
-                        $.ajax({
-                            url: '{{ route('last-id-line') }}',
-                            method: 'GET',
-                            _token: token,
-                            data: {},
-                            async: true,
-                            dataType: 'json',
-                            beforeSend: function() {
-                                $('#last-id').val(0);
-                            },
-                            success: function(data) {
-                                $('#last-id').val(data.id);
-                            },
-                            error: function(data, xhr, status, error) {
-                                errorMessageToast();
-                                //error.play();
-                                //clearconsole();
-                            }
-                        });
-                        return data;
-                    } */
-
         function reloadCountLine(data) {
             $.ajaxSetup({
                 headers: {
@@ -299,6 +268,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadCountLine();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -335,7 +305,6 @@
             });
             $(document).on('click', '.add-data', function(e) {
                 e.preventDefault();
-                //lastID();
             });
             $(document).on('click', '.edit-data', function(e) {
                 e.preventDefault();

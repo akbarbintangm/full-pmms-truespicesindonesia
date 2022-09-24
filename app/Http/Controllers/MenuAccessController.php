@@ -24,11 +24,9 @@ class MenuAccessController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalMenuAccess = DB::table('menu_accesses')->where('status',1)->count();
         return view('master/menu-access', compact(
             'firstName',
             'lastName',
-            'countTotalMenuAccess'
         ));
     }
 
@@ -109,7 +107,7 @@ class MenuAccessController extends Controller
                 'role'=>$request['role'],
                 'kode_role'=>$kode_role,
                 'list_menu'=>$last_list_menu,
-                'status'=>/* $request['status'] */ 1,
+                'status'=> 1,
                 'created_by'=>Auth::user()->id,
                 'created_at'=>Carbon::now(),
                 'updated_by'=>Auth::user()->id,

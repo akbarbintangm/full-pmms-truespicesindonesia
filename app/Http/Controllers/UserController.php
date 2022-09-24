@@ -35,9 +35,7 @@ class UserController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalUser = DB::table('users')->count();
         return view('master/user', compact(
-            'countTotalUser',
             'firstName',
             'lastName'
         ));
@@ -362,7 +360,6 @@ class UserController extends Controller
     public function destroy(Request $request, $id)
     {
         if($request->ajax()) {
-            /* Tambah State jika User tidak jadi terhapus jika ada id_user di table lain */
             $updateCreatedByData = DB::table('users')
                 ->where('users.created_by', $id)
                 ->update(array(

@@ -137,28 +137,15 @@
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
-                                                                    <b class="total-sack">
-                                                                        @if (empty($countTotalDetailProduction))
-                                                                            0
-                                                                        @else
-                                                                            {{ $countTotalDetailProduction }}
-                                                                        @endif
-                                                                    </b>
-                                                                    Bag
+                                                                    <b class="total-sack">0</b> Bag
                                                                 </h5>
-                                                                <p class="card-text">Permintaan : <span class="total-demand">{{ $dataDetailProductions->jumlah_permintaan }}</span> Karung</p>
+                                                                <p class="card-text">Permintaan : <span class="total-demand">0</span> Karung</p>
                                                             </div>
                                                         </div>
                                                         <div class="mt-3">
                                                             <div class="nk-order-ovwg-data buy border-lighter rounded-lg">
                                                                 <div class="amount text-dark">
-                                                                    <b class="total-susut">
-                                                                        @if (empty($countTotalSusutWeight))
-                                                                            0
-                                                                        @else
-                                                                            {{ $countTotalSusutWeight }}
-                                                                        @endif
-                                                                    </b>
+                                                                    <b class="total-susut">0</b>
                                                                     <small class="currenct currency-usd">Kg</small>
                                                                 </div>
                                                                 <div class="title"><em class="icon ni ni-archived text-primary"></em>
@@ -170,9 +157,12 @@
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label"><span><em class="icon ni ni-info mr-2" data-toggle="tooltip"
-                                                                            title="Berat Sak (Kg)"></em></span>{{ $countTotalSackWeight->berat_sak }}
-                                                                    Kg</p>
+                                                                <p class="form-label">
+                                                                    <span>
+                                                                        <em class="icon ni ni-info mr-2" data-toggle="tooltip" title="Berat Sak (Kg)"></em>
+                                                                    </span>
+                                                                    {{ $countTotalSackWeight->berat_sak }} Kg
+                                                                </p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
@@ -294,8 +284,6 @@
             </div>
         </div>
     </div>
-
-   
 @endsection
 
 @section('script')
@@ -411,6 +399,9 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadCountDetailTransferProduction();
+            reloadSumTotalSusut();
+            reloadTotalDemand();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,

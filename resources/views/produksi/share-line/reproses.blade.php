@@ -132,14 +132,7 @@
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total :
-                                                                    <b class="total-sack">
-                                                                        @if (empty($countTotalReprocess))
-                                                                            0
-                                                                        @else
-                                                                            {{ $countTotalReprocess }}
-                                                                        @endif
-                                                                    </b>
-                                                                    Keranjang
+                                                                    <b class="total-sack">0</b> Keranjang
                                                                 </h5>
                                                                 <h5 class="card-title">
                                                                     <li>
@@ -190,13 +183,7 @@
                                                                 <div class="col-sm-12">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-reprocess">
-                                                                                @if (empty($sumTotalReprocess))
-                                                                                    0
-                                                                                @else
-                                                                                    {{ $sumTotalReprocess }}
-                                                                                @endif
-                                                                            </b>
+                                                                            <b class="total-reprocess">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
@@ -265,50 +252,7 @@
                                                                 <th>Aksi</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody class="table-body">
-                                                            {{-- <tr>
-                                                                <td>1</td>
-                                                                <td>X.CL.KDK.1/A</td>
-                                                                <td>Pala Utuh</td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
-                                                                </td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
-                                                                </td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
-                                                                </td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
-                                                                </td>
-                                                                <td><span class="badge badge-success">Re-Proses</span>
-                                                                </td>
-                                                                <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
-                                                                <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>2</td>
-                                                                <td>X.CL.KDK.1/2</td>
-                                                                <td>Pala Utuh</td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
-                                                                </td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
-                                                                </td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" value="24.19">
-                                                                </td>
-                                                                <td>
-                                                                    <input autocomplete="off" type="number" class="form-control" disabled value="24.19">
-                                                                </td>
-                                                                <td><span class="badge badge-success">Re-Proses</span>
-                                                                </td>
-                                                                <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button></td>
-                                                                <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button></td>
-                                                            </tr> --}}
-                                                        </tbody>
+                                                        <tbody class="table-body"></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -339,50 +283,13 @@
                             <div class="row mb-3">
                                 <div class="col-lg">
                                     <ul class="nav nav-tabs">
-                                        {{-- <li class="nav-item">
-                                            <a class="nav-link tab-finish-sorting-toggler" data-toggle="tab" href="#tab-finish-sorting">(Sortir) Finish Goods</a>
-                                        </li> --}}
                                         <li class="nav-item">
                                             <a class="nav-link active tab-reject-sorting-toggler" data-toggle="tab" href="#tab-reject-sorting">(Sortir) Reject</a>
                                         </li>
-                                        {{-- <li class="nav-item">
-                                            <a class="nav-link tab-finish-cutting-toggler" data-toggle="tab" href="#tab-finish-cutting">(Cutting) Finish Goods</a>
-                                        </li>
-                                        <li class="nav-item">
-                                            <a class="nav-link tab-reject-cutting-toggler" data-toggle="tab" href="#tab-reject-cutting">(Cutting) Reject</a>
-                                        </li> --}}
                                     </ul>
                                 </div>
                             </div>
                             <div class="tab-content">
-                                {{-- <div class="tab-pane" id="tab-finish-sorting">
-                                    <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-finish-sorting">
-                                            <thead>
-                                                <tr>
-                                                    <th>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input finish-sorting-check-all form-control" id="finish-sorting-check-all">
-                                                            <label class="custom-control-label" for="finish-sorting-check-all"></label>
-                                                        </div>
-                                                    </th>
-                                                    <th>No. Sak</th>
-                                                    <th>Barcode</th>
-                                                    <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
-                                                    <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
-                                                    <th>Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="table-body"></tbody>
-                                        </table>
-                                    </div>
-                                    <div class="form-group text-right mt-3">
-                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-finish-sorting-reset">Batal</button>
-                                        <button type="submit" class="button-finish-sorting-save btn btn-lg btn-primary">Simpan</button>
-                                    </div>
-                                </div> --}}
                                 <div class="tab-pane active" id="tab-reject-sorting">
                                     <div class="table-responsive-xl">
                                         <table class="display table w-100 table-reject-sorting">
@@ -411,62 +318,6 @@
                                         <button type="submit" class="button-reject-sorting-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
-                                {{-- <div class="tab-pane" id="tab-finish-cutting">
-                                    <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-finish-cutting">
-                                            <thead>
-                                                <tr>
-                                                    <th>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input finish-cutting-check-all form-control" id="finish-cutting-check-all">
-                                                            <label class="custom-control-label" for="finish-cutting-check-all"></label>
-                                                        </div>
-                                                    </th>
-                                                    <th>No. Sak</th>
-                                                    <th>Barcode</th>
-                                                    <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
-                                                    <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
-                                                    <th>Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="table-body"></tbody>
-                                        </table>
-                                    </div>
-                                    <div class="form-group text-right mt-3">
-                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-finish-cutting-reset">Batal</button>
-                                        <button type="submit" class="button-finish-cutting-save btn btn-lg btn-primary">Simpan</button>
-                                    </div>
-                                </div>
-                                <div class="tab-pane" id="tab-reject-cutting">
-                                    <div class="table-responsive-xl">
-                                        <table class="display table w-100 table-reject-cutting">
-                                            <thead>
-                                                <tr>
-                                                    <th>
-                                                        <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input type="checkbox" class="custom-control-input reject-cutting-check-all form-control" id="reject-cutting-check-all">
-                                                            <label class="custom-control-label" for="reject-cutting-check-all"></label>
-                                                        </div>
-                                                    </th>
-                                                    <th>No. Sak</th>
-                                                    <th>Barcode</th>
-                                                    <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
-                                                    <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
-                                                    <th>Status</th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="table-body"></tbody>
-                                        </table>
-                                    </div>
-                                    <div class="form-group text-right mt-3">
-                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-reject-cutting-reset">Batal</button>
-                                        <button type="submit" class="button-reject-cutting-save btn btn-lg btn-primary">Simpan</button>
-                                    </div>
-                                </div> --}}
                             </div>
                         </div>
                     </div>
@@ -549,90 +400,9 @@
                 }
             });
             var token = '{{ Session::token() }}';
+            reloadCountReprocess();
+            reloadSumReprocess();
             $('.button-reject-sorting-save').attr('disabled', 'disabled');
-            /* var table_finish = $('.table-finish').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'reprocesses.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'produk_bahan_baku',
-                        name: 'reprocesses.produk_bahan_baku',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'sorting_netto',
-                        name: 'sorting_netto',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_bruto_reproses',
-                        name: 'reprocesses.berat_bruto_reproses',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_keranjang_reproses',
-                        name: 'reprocesses.berat_keranjang_reproses',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_netto_reproses',
-                        name: 'reprocesses.berat_netto_reproses',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_susut_reproses',
-                        name: 'reprocesses.susut_reproses',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'reprocesses.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'save',
-                        name: 'save',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'reset',
-                        name: 'reset',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'reprocess',
-                        name: 'reprocess',
-                        orderable: false,
-                        searchable: false
-                    }
-                ],
-                rowsGroup: [0, 1]
-            }); */
             var table_reject = $('.table-reject').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -710,65 +480,6 @@
                 ],
                 rowsGroup: [0, 1]
             });
-            /* var table_finish_sorting = $('.table-finish-sorting').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('sorting-finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'check',
-                        name: 'check',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'no_bagian',
-                        name: 'sortings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'produk_bahan_baku',
-                        name: 'sortings.produk_bahan_baku',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_bruto_sorting',
-                        name: 'sortings.berat_bruto_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_keranjang_sorting',
-                        name: 'sortings.berat_keranjang_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_netto_sorting',
-                        name: 'sortings.berat_netto_sorting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'sortings.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                ],
-                rowsGroup: [1, 2]
-            }); */
             var table_reject_sorting = $('.table-reject-sorting').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -828,170 +539,13 @@
                 ],
                 rowsGroup: [1, 2]
             });
-            /* var table_finish_cutting = $('.table-finish-cutting').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('cutting-finish-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'check',
-                        name: 'check',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'produk_bahan_baku',
-                        name: 'cuttings.produk_bahan_baku',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_bruto_cutting',
-                        name: 'cuttings.berat_bruto_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_keranjang_cutting',
-                        name: 'cuttings.berat_keranjang_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_netto_cutting',
-                        name: 'cuttings.berat_netto_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'cuttings.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                ],
-                rowsGroup: [1, 2]
-            });
-            var table_reject_cutting = $('.table-reject-cutting').DataTable({
-                autoWidth: true,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('cutting-reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'check',
-                        name: 'check',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'produk_bahan_baku',
-                        name: 'cuttings.produk_bahan_baku',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_bruto_cutting',
-                        name: 'cuttings.berat_bruto_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_keranjang_cutting',
-                        name: 'cuttings.berat_keranjang_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_netto_cutting',
-                        name: 'cuttings.berat_netto_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'cuttings.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                ],
-                rowsGroup: [1, 2]
-            }); */
-            /* $(document).on('click', '.tab-finish-sorting-toggler', function(e) {
-                e.preventDefault();
-                $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
-                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
-                reloadCountReprocess();
-                reloadSumReprocess();
-            }); */
             $(document).on('click', '.tab-reject-sorting-toggler', function(e) {
                 e.preventDefault();
-                //$('.table-finish').DataTable().ajax.reload(null, false);
                 $('.table-reject').DataTable().ajax.reload(null, false);
-                //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                 reloadCountReprocess();
                 reloadSumReprocess();
             });
-            /* $(document).on('click', '.tab-finish-cutting-toggler', function(e) {
-                e.preventDefault();
-                $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
-                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
-                reloadCountReprocess();
-                reloadSumReprocess();
-            });
-            $(document).on('click', '.tab-reject-cutting-toggler', function(e) {
-                e.preventDefault();
-                $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
-                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                $('.table-reject-cutting').DataTable().ajax.reload(null, false);
-                reloadCountReprocess();
-                reloadSumReprocess();
-            }); */
             $('.table tbody').on('click', '.sorting-reject-checker', function() {
                 if ($(this).prop('checked') != true) {
                     $('.reject-sorting-check-all').prop('checked', false);
@@ -1033,12 +587,8 @@
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
-                            //$('.table-finish').DataTable().ajax.reload(null, false);
                             $('.table-reject').DataTable().ajax.reload(null, false);
-                            //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
                             reloadSumReprocess();
                             Swal.fire({
@@ -1052,12 +602,8 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            //$('.table-finish').DataTable().ajax.reload(null, false);
                             $('.table-reject').DataTable().ajax.reload(null, false);
-                            //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
                             reloadSumReprocess();
                             $('.button-close-modal').trigger('click');
@@ -1161,12 +707,8 @@
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
-                            //$('.table-finish').DataTable().ajax.reload(null, false);
                             $('.table-reject').DataTable().ajax.reload(null, false);
-                            //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
                             reloadSumReprocess();
                             Swal.fire({
@@ -1180,12 +722,8 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            //$('.table-finish').DataTable().ajax.reload(null, false);
                             $('.table-reject').DataTable().ajax.reload(null, false);
-                            //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
                             reloadSumReprocess();
                             reloadDotsNotifications();
@@ -1242,12 +780,8 @@
                     beforeSend: function() {},
                     success: function(data) {
                         if (data.code == 0) {
-                            //$('.table-finish').DataTable().ajax.reload(null, false);
                             $('.table-reject').DataTable().ajax.reload(null, false);
-                            //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
                             reloadSumReprocess();
                             Swal.fire({
@@ -1261,12 +795,8 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            //$('.table-finish').DataTable().ajax.reload(null, false);
                             $('.table-reject').DataTable().ajax.reload(null, false);
-                            //$('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            /* $('.table-finish-cutting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-cutting').DataTable().ajax.reload(null, false); */
                             reloadCountReprocess();
                             reloadSumReprocess();
                             reloadDotsNotifications();

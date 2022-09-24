@@ -24,11 +24,9 @@ class ShareLineController extends Controller
         $name_array = explode(' ',trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array)-1];
-        $countTotalProduction = DB::table('share_lines')->where('status',1)->count();
         return view('produksi/share-line/share-line', compact(
             'firstName',
             'lastName',
-            'countTotalProduction'
         ));
     }
 
@@ -349,41 +347,6 @@ class ShareLineController extends Controller
         }
     }
 
-    public function get_net_gross_share_line(Request $request)
-    {   /* UNUSED */
-        if($request->ajax()) {
-            /* $newData = str_replace('-',',',$request['id']);
-            $idData = explode(',',$newData); */
-            $netWeights = DB::table('production_details')
-                            ->join('labels', 'labels.id', 'production_details.id_label')
-                            ->select('production_details.*','labels.id')
-                            //->where('production_details.id_production',$idData[0])
-                            //->where('production_details.id_label', $idData[1])
-                            ->where('production_details.id_production', $request['id'])
-                            ->pluck('production_details.berat_bersih')
-                            ->sum();
-            /* $grossWeights = DB::table('pre_crackings')
-                            ->select('pre_crackings.*')
-                            //->where('pre_crackings.id_production',$idData[0])
-                            //->where('pre_crackings.id_label',$idData[1])
-                            ->where('production_details.id_label', $request['id'])
-                            ->pluck('pre_crackings.berat_kusam')
-                            ->sum(); */
-            $net_weights = '';
-            $gross_weights = '';
-            $net_weights .= $netWeights;
-            $gross_weights .= /* $grossWeights */'';
-            $data = array(
-                'net_weights'=>$net_weights,
-                'gross_weights'=>$gross_weights,
-                'code'=>1
-            );
-            return json_encode($data);
-        } else {
-            return redirect()->back()->with('danger','Akses tidak diijinkan!');
-        }
-    }
-
     public function store(Request $request)
     {
         if($request->ajax()) {
@@ -486,12 +449,6 @@ class ShareLineController extends Controller
                 $deleteShareLine = DB::table('share_lines')
                     ->where('share_lines.id', $id)
                     ->delete();
-                /* DB::table('sortings')
-                    ->where('sortings.id_share_line', $id)
-                    ->delete();
-                DB::table('ultraviolets')
-                    ->where('ultraviolets.id_share_line', $id)
-                    ->delete(); */
                 DB::table('histories')
                     ->insert([
                         'name_history'=>'Delete Share Line',
