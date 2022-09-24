@@ -13,7 +13,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SackWeightController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\LineController;
-use App\Http\Controllers\PalletProductionController; /* Coming Soon */
+use App\Http\Controllers\PalletProductionController;
 use App\Http\Controllers\PalletWarehouseController; /* Coming Soon */
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
@@ -294,80 +294,67 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Sortir */
     Route::controller(SortingController::class)->group(function () {
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting', 'index')->name('sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/product/{position}', 'get_product_raw_material')->name('product-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-finish', 'get_all_finish_sorting')->name('all-finish-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-reject', 'get_all_reject_sorting')->name('all-reject-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/all-shrink', 'get_all_shrink_sorting')->name('all-shrink-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/count', 'get_count_sorting')->name('count-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/finish', 'get_finish_sorting')->name('finish-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reject', 'get_reject_sorting')->name('reject-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/shrink', 'get_shrink_sorting')->name('shrink-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/search-finish', 'search_finish_sorting')->name('search-finish-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/search-reject', 'search_reject_sorting')->name('search-reject-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/{sid}/add/{zid}', 'store')->name('tambah-sortir');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/{sid}/destroy/{zid}', 'destroy')->name('hapus-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir', 'index')->name('sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/product/{position}', 'get_product_raw_material')->name('product-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/all-finish', 'get_all_finish_sorting')->name('all-finish-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/all-reject', 'get_all_reject_sorting')->name('all-reject-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/all-shrink', 'get_all_shrink_sorting')->name('all-shrink-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/count', 'get_count_sorting')->name('count-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/finish', 'get_finish_sorting')->name('finish-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reject', 'get_reject_sorting')->name('reject-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/shrink', 'get_shrink_sorting')->name('shrink-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/search-finish', 'search_finish_sorting')->name('search-finish-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/search-reject', 'search_reject_sorting')->name('search-reject-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/{sid}/add/{zid}', 'store')->name('tambah-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/{sid}/destroy/{zid}', 'destroy')->name('hapus-sortir');
     });
     /* Cutting */
     Route::controller(CuttingController::class)->group(function () {
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting', 'index')->name('cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all-finish', 'get_all_finish_cutting')->name('all-finish-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all-reject', 'get_all_reject_cutting')->name('all-reject-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/all-shrink', 'get_all_shrink_cutting')->name('all-shrink-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/count', 'get_count_cutting')->name('count-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/finish', 'get_finish_cutting')->name('finish-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/reject', 'get_reject_cutting')->name('reject-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/shrink', 'get_shrink_cutting')->name('shrink-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting', 'index')->name('cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-finish', 'get_all_finish_cutting')->name('all-finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-reject', 'get_all_reject_cutting')->name('all-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-shrink', 'get_all_shrink_cutting')->name('all-shrink-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/count', 'get_count_cutting')->name('count-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/finish', 'get_finish_cutting')->name('finish-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/reject', 'get_reject_cutting')->name('reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/shrink', 'get_shrink_cutting')->name('shrink-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
     });
     /* Reprocess */
     Route::controller(ReprocessController::class)->group(function () {
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses', 'index')->name('reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-finish', 'get_all_finish_reprocess')->name('all-finish-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-reject', 'get_all_reject_reprocess')->name('all-reject-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/all-shrink', 'get_all_shrink_reprocess')->name('all-shrink-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish', 'get_all_finish_cutting')->name('cutting-finish-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject', 'get_all_reject_cutting')->name('cutting-reject-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-finish/add', 'add_finish_cutting')->name('add-cutting-finish-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/cutting-reject/add', 'add_reject_cutting')->name('add-cutting-reject-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/count', 'get_count_reprocess')->name('count-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/sum', 'get_sum_reprocess')->name('sum-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/reject', 'get_reject_reprocess')->name('reject-reproses');
-        /* Unused */ Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/shrink', 'get_shrink_reprocess')->name('shrink-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{sid}/add/{zid}', 'store')->name('tambah-reproses');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/reproses/{sid}/destroy/{zid}', 'destroy')->name('hapus-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses', 'index')->name('reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/all-reject', 'get_all_reject_reprocess')->name('all-reject-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/all-shrink', 'get_all_shrink_reprocess')->name('all-shrink-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/sorting-reject/add', 'add_reject_sorting')->name('add-sorting-reject-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/count', 'get_count_reprocess')->name('count-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/sum', 'get_sum_reprocess')->name('sum-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/{sid}/add/{zid}', 'store')->name('tambah-reproses');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/reproses/{sid}/destroy/{zid}', 'destroy')->name('hapus-reproses');
     });
     /* Ultraviolet */
     Route::controller(UltravioletController::class)->group(function () {
         /* Ultraviolets */
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet', 'index')->name('ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject', 'get_reject_ultraviolet')->name('reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/shrink', 'get_shrink_ultraviolet')->name('shrink-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/get-complete-finish', 'get_complete_finish_ultraviolet')->name('complete-finish-ultraviolet');
-        // Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/get-complete-reject', 'get_complete_reject_ultraviolet')->name('complete-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/all-reject', 'get_all_reject_ultraviolet')->name('all-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
-        // Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/view', 'view_print_reject_ultraviolet')->name('view-print-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/finish/store', 'store')->name('tambah-ultraviolet');
-        //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject/store', 'store_reject')->name('tambah-reject-ultraviolet');
-        //Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/reject/add', 'add_reject')->name('tambah-produk-reject-ultraviolet');
-        Route::get('/share-line/{id}/{idp}/{idl}/sorting/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet', 'index')->name('ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject', 'get_reject_ultraviolet')->name('reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/shrink', 'get_shrink_ultraviolet')->name('shrink-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/get-complete-finish', 'get_complete_finish_ultraviolet')->name('complete-finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-reject', 'get_all_reject_ultraviolet')->name('all-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/finish/store', 'store')->name('tambah-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
         // By Product
         Route::get('/share-line/{id}/{idp}/{idl}/by-product', 'by_product')->name('by-product');
         Route::get('/share-line/{id}/{idp}/{idl}/by-product/count/finish', 'count_finish_by_product')->name('count-finish-by-product');
@@ -378,18 +365,18 @@ Route::middleware(['auth'])->group(function () {
     });
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {
-        Route::get('/wip-produksi', 'index')->name('wip-produksi');
-        Route::get('/wip-produksi/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
-        Route::get('/wip-produksi/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
-        Route::get('/wip-produksi/count', 'get_count_wip')->name('count-wip-produksi');
-        Route::get('/wip-produksi/finish', 'get_finish_wip')->name('finish-wip-produksi');
-        Route::get('/wip-produksi/view/ultraviolet/finish', 'get_ultraviolet_finish')->name('ultraviolet-finish-wip-produksi');
-        Route::get('/wip-produksi/view/ultraviolet/finish/detail/{id}', 'get_detail_ultraviolet_finish')->name('detail-ultraviolet-finish-wip-produksi');
-        Route::get('/wip-produksi/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
-        Route::get('/wip-produksi/view/pallet/contains', 'get_contains_production')->name('contains-production-wip-produksi');
-        Route::get('/wip-produksi/add', 'store')->name('tambah-wip-produksi');
-        Route::get('/wip-produksi/{id}/update', 'update')->name('update-wip-produksi');
-        Route::get('/wip-produksi/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
+        Route::get('/wip', 'index')->name('wip-produksi');
+        Route::get('/wip/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
+        Route::get('/wip/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
+        Route::get('/wip/count', 'get_count_wip')->name('count-wip-produksi');
+        Route::get('/wip/finish', 'get_finish_wip')->name('finish-wip-produksi');
+        Route::get('/wip/view/ultraviolet/finish', 'get_ultraviolet_finish')->name('ultraviolet-finish-wip-produksi');
+        Route::get('/wip/view/ultraviolet/finish/detail/{id}', 'get_detail_ultraviolet_finish')->name('detail-ultraviolet-finish-wip-produksi');
+        Route::get('/wip/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
+        Route::get('/wip/view/pallet/contains', 'get_contains_production')->name('contains-production-wip-produksi');
+        Route::get('/wip/add', 'store')->name('tambah-wip-produksi');
+        Route::get('/wip/{id}/update', 'update')->name('update-wip-produksi');
+        Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
@@ -401,29 +388,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');
         /* Cracking */
         Route::get('/reports/cracking/global', 'cracking_day')->name('cracking-day');
-        Route::get('/reports/sortir/global', 'sortir_day')->name(
-        'sortir-day');
+        /* Share Lines */
+        Route::get('/reports/sortir/global', 'sortir_day')->name('sortir-day');
         Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
         Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */
         Route::get('/reports/wip/global', 'wip_report')->name('wip-report');
     });
-    // Incoming
-    Route::get("/incoming-report-global", function () {return view("report/backup/incoming-report-global");});
-    Route::get("/incoming-report-summary", function () {return view("report/backup/incoming-report-summary");});
-    // Transfer Produksi
-    Route::get("/trf-report-global", function () {return view("report/backup/trf-report-global");});
-    Route::get("/trf-report-summary", function () {return view("report/backup/trf-report-summary");});
-    // Cracking
-    Route::get("/cracking-report-global", function () {return view("report/backup/cracking-report-global");});
-    Route::get("/cracking-report-summary", function () {return view("report/backup/cracking-report-summary");});
-    // Harian Produksi (Share Line)
-    Route::get("/prod-report-global", function () {return view("report/backup/prod-report-global");});
-    Route::get("/prod-report-summary", function () {return view("report/backup/prod-report-summary");});
-    // Cracking Ulang
-    Route::get("/recracking-report-global", function () {return view("report/backup/recracking-report-global");});
-    Route::get("/recracking-report-summary", function () {return view("report/backup/recracking-report-summary");});
-    // WIP Produksi
-    Route::get("/wip-report-global", function () {return view("report/backup/wip-report-global");});
-    Route::get("/wip-report-summary", function () {return view("report/backup/wip-report-summary");});
 });
