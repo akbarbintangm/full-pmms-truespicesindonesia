@@ -210,11 +210,76 @@
         </div>
     </div>
 
+    <div class="modal fade" id="modal-edit">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Karung Pada WIP - <b class="badge-pallet-number">P/00</b></h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-pro alert-danger mb-3" role="alert">
+                        <div class="alert-text">
+                            <h6>Attention</h6>
+                            <small class="text-secondary">
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Pallet Number : <span class="badge badge-pallet-number">P/00</span>
+                            </small>
+                            <br>
+                            <small class="text-secondary">
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Kapasitas Karung : <span class="badge badge-sack-capacity">0</span>
+                            </small>
+                            <br>
+                            <small class="text-secondary">
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Label Utama : <span class="badge badge-label">Y</span>
+                            </small>
+                            <br>
+                            <small class="text-secondary">
+                                <em class="icon ni ni-bullet-fill mr-1"></em> Status Sebelumnya : <span class="badge badge-status-pallet">Full</span>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="card card-preview mb-2">
+                        <div class="card-inner">
+                            <div class="table-responsive-xl">
+                                <table class="display table w-100 table-detail-finish">
+                                    <thead>
+                                        <tr>
+                                            <th>No.</th>
+                                            <th>Label (Y)</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="table-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group view-sack-label">
+                        <label class="form-label" for="label-sack-select-add">Tambah Daftar Label Sak (Y)</label>
+                        <div class="form-control-wrap">
+                            <select name="label_detail[]" id="label-sack-select-add" class="label-sack-select-add form-control form-control-lg" data-search="on" multiple></select>
+                        </div>
+                    </div>
+                    <div class="form-group text-right mt-3">
+                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg mx-2 btn-outline-light">Batal</button>
+                        <button type="button" class="button-reset-wip btn btn-lg mx-2 btn-dark">Reset</button>
+                        <button type="submit" class="button-add-sack-wip btn btn-lg mx-2 btn-primary">Simpan</button>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="modal-detail-pallet">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Detail Pallet - <b class="title-pallet-number">P/03</b></h5>
+                    <h5 class="modal-title">Detail Pallet - <b class="title-pallet-number">P/00</b></h5>
                     <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
                         <em class="icon ni ni-cross"></em>
                     </button>
@@ -311,10 +376,12 @@
             $('.label-sack-select').html('');
             $('.pallet-select').html('');
             $('.contains-select').html('');
+            $('.label-sack-select-add').html('');
             $('.label-select').attr('disabled', 'disabled');
             $('.label-sack-select').attr('disabled', 'disabled');
             $('.pallet-select').removeAttr('disabled', 'disabled');
             $('.contains-select').attr('disabled', 'disabled');
+            $('.label-sack-select-add').removeAttr('disabled', 'disabled');
         }
 
         function reloadCountWIP(data) {
@@ -378,6 +445,38 @@
             return data;
         }
 
+        function getDetailUltravioletForAdd(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('detail-ultraviolet-finish-wip-produksi', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $('.label-sack-select-add').select2({
+                allowClear: true,
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: url,
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            return data;
+        }
+
         function reloadTableFinish(data) {
             $.ajaxSetup({
                 headers: {
@@ -403,7 +502,6 @@
                     $('.number-max-contains').html(data.max_contains);
                     $('.badge-status-pallet').html(data.status_contains);
                     $('.badge-status-pallet').addClass('badge-outline-' + data.status_color);
-                    console.log(data.pallet);
                     table_detail_finish = $('.table-detail-finish').DataTable({
                         data: data.table,
                         columns: [{
@@ -556,7 +654,28 @@
                 resetFormsWIP();
             });
             $(document).on('click', '.edit-data', function() {
-
+                resetFormsWIP();
+                var id = $(this).data('id');
+                var pallet = $(this).data('pallet-code');
+                var total_now = $(this).data('total-sack');
+                var capacity = $(this).data('max-contains');
+                var id_label = $(this).data('id-label');
+                var label = $(this).data('label');
+                var status = $(this).data('status-contains');
+                $('.badge-pallet-number').html(pallet);
+                $('.badge-sack-capacity').html(capacity);
+                $('.badge-label').html(label);
+                $('.badge-status-pallet').html(status);
+                reloadTableFinish(id);
+                getDetailUltravioletForAdd(id_label);
+                var total_length = capacity - total_now;
+                $('.label-sack-select-add').on('change', function() {
+                    if ($(this).val().length == total_length || $(this).val().length >= total_length) {
+                        $(this).attr('disabled', 'disabled');
+                    } else {
+                        $(this).removeAttr('disabled', 'disabled');
+                    }
+                });
             });
             $(document).on('click', '.delete-data', function() {
                 var id = $(this).data('id');
@@ -694,6 +813,62 @@
                     }
                 });
             });
+            $(document).on('click', '.button-add-sack-wip', function() {
+                var id = $('.edit-data').data('id');
+                // var label = $('.edit-data').data('id-label');
+                var label_detail_add = $('.label-sack-select-add').val();
+                var url_add_sack = '{{ route('tambah-sak-wip-produksi', [':id']) }}';
+                url_add_sack = url_add_sack.replace(':id', id);
+                $.ajax({
+                    url: url_add_sack,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        //'label_ultraviolet': label,
+                        'label_detail_ultraviolet': label_detail_add
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.button-close-modal').trigger('click');
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            resetFormsWIP();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
             $(document).on('click', '.btn-pallet-print', function(e) {
                 e.preventDefault();
                 var url =
@@ -712,9 +887,6 @@
                     timer: 3000,
                     toast: true
                 });
-            });
-            $(document).on('click', '.button-edit-wip', function() {
-
             });
             $('.pallet-select').on('change', function() {
                 $(this).attr('disabled', 'disabled');

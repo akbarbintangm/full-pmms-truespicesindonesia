@@ -375,7 +375,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
         Route::get('/wip/view/pallet/contains', 'get_contains_production')->name('contains-production-wip-produksi');
         Route::get('/wip/add', 'store')->name('tambah-wip-produksi');
-        Route::get('/wip/{id}/update', 'update')->name('update-wip-produksi');
+        Route::get('/wip/{id}/update', 'update')->name('tambah-sak-wip-produksi');
         Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
     });
     /* Reports */
