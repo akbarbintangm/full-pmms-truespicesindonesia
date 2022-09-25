@@ -45,6 +45,12 @@ class CrackingController extends Controller
             ->where('production_details.id_production', $id)
             ->where('production_details.id_label', $sid)
             ->first();
+        $countTotalSackWeight = DB::table('productions')
+            ->join('labels', 'labels.id', 'productions.id_label')
+            ->join('label_details', 'label_details.id_label', 'labels.id')
+            ->select('label_details.*', 'labels.*', 'productions.*')
+            ->where('productions.id', $id)
+            ->first();
         if(!$checkDataDetailProduction) {
             return redirect()->route('detail-transfer-produksi', ['id' => $id, 'sid' => $sid])->with('danger', 'Data Detail Produksi belum terisi. Mohon isi data terlebih dahulu.');
         } else {
@@ -57,6 +63,7 @@ class CrackingController extends Controller
                     'firstName',
                     'lastName',
                     'dataCracking',
+                    'countTotalSackWeight'
                 ));
             }
         }
@@ -100,7 +107,7 @@ class CrackingController extends Controller
                     $dataCracking['id'] = $row->id;
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['id_label'] = $row->id_label;
-                    return view('components.production.cracking.net.no-bagian', $dataCracking);
+                    return view('components.production.cracking.no-bagian', $dataCracking);
                 })
                 ->addColumn('label_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
@@ -108,57 +115,57 @@ class CrackingController extends Controller
                     $dataCracking['label_cracking_barcode'] = $row->label_cracking_barcode; */
                     $dataCracking['label_detail'] = $row->label_detail;
                     $dataCracking['label_detail_barcode'] = $row->label_detail_barcode;
-                    return view('components.production.cracking.net.label-cracking', $dataCracking);
+                    return view('components.production.cracking.label-cracking', $dataCracking);
                 })
                 ->addColumn('berat_bruto_tf_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['berat_bruto_tf_cracking'] = $row->berat_bruto_tf_cracking;
-                    return view('components.production.cracking.net.berat-bruto-tf', $dataCracking);
+                    return view('components.production.cracking.berat-bruto-tf', $dataCracking);
                 })
                 ->addColumn('berat_sak_tf_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
-                    return view('components.production.cracking.net.berat-sak-tf', $dataCracking);
+                    return view('components.production.cracking.berat-sak-tf', $dataCracking);
                 })
                 ->addColumn('berat_bruto_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
-                    return view('components.production.cracking.net.berat-bruto-cracking', $dataCracking);
+                    return view('components.production.cracking.berat-bruto-cracking', $dataCracking);
                 })
                 ->addColumn('berat_netto_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
-                    return view('components.production.cracking.net.berat-netto-cracking', $dataCracking);
+                    return view('components.production.cracking.berat-netto-cracking', $dataCracking);
                 })
                 ->addColumn('susut_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['susut_cracking'] = $row->susut_cracking;
-                    return view('components.production.cracking.net.susut-cracking', $dataCracking);
+                    return view('components.production.cracking.susut-cracking', $dataCracking);
                 })
                 ->addColumn('status', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['status'] = $row->status;
-                    return view('components.production.cracking.net.status', $dataCracking);
+                    return view('components.production.cracking.status', $dataCracking);
                 })
                 ->addColumn('save', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['status'] = $row->status;
                     $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
-                    return view('components.production.cracking.net.button-save', $dataCracking);
+                    return view('components.production.cracking.button-save', $dataCracking);
                 })
                 ->addColumn('reset', function ($row) {
                     $dataCracking['status'] = $row->status;
                     $dataCracking['no_bagian'] = $row->no_bagian;
-                    return view('components.production.cracking.net.button-reset', $dataCracking);
+                    return view('components.production.cracking.button-reset', $dataCracking);
                 })
                 /* ->addColumn('keterangan', function($row){
                         $dataCracking['created_by'] = $row->created_by;
                         $dataCracking['created_at'] = $row->created_at;
-                        return view('components.production.cracking.net.date', $dataCracking);
+                        return view('components.production.cracking.date', $dataCracking);
                     }) */
                 /* ->addColumn('action', function($row){
                         $dataCracking['id'] = $row->id;
-                        return view('components.production.cracking.net.button-action', $dataCracking);
+                        return view('components.production.cracking.button-action', $dataCracking);
                     }) */
                 ->rawColumns([
                     'no_bagian',
