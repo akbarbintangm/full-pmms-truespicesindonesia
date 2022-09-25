@@ -190,8 +190,8 @@
                                                                 <input autocomplete="off" type="text" name="searchbarcode" id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                                     placeholder="Klik disini, untuk melakukan scan label" autocomplete="off"
-                                                                    @if ($dataDetailProductions->jumlah_permintaan > $countTotalDetailProduction) @elseif ($dataDetailProductions->jumlah_permintaan = $countTotalDetailProduction)
-                                                                disabled="disabled" @endif>
+                                                                    @if ($dataDetailProductions->jumlah_permintaan >= $countTotalDetailProduction) @elseif ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction || $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction)
+                                                                        disabled="disabled" @endif>
                                                                 <div class="input-group-append">
                                                                     <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
                                                                         aria-expanded="false">Cari</button>
@@ -315,10 +315,10 @@
                     $('.total-sack').html(data.count);
                     var data_permintaan = parseInt($('.total-demand').html());
                     var total_sack = parseInt($('.total-sack').html());
-                    if ((total_sack >= data_permintaan)) {
-                        $('.searchbarcode').attr('disabled', 'disabled');
-                    } else if ((total_sack <= data_permintaan)) {
+                    if ((total_sack <= data_permintaan)) {
                         $('.searchbarcode').removeAttr('disabled', 'disabled');
+                    } else if ((total_sack >= data_permintaan)) {
+                        $('.searchbarcode').attr('disabled', 'disabled');
                     } else if (total_sack == data_permintaan) {
                         $('.searchbarcode').attr('disabled', 'disabled');
                     }
@@ -472,15 +472,6 @@
                     }
                 ]
             });
-            var data_permintaan = parseInt($('.total-demand').html());
-            var total_sack = parseInt($('.total-sack').html());
-            if ((total_sack >= data_permintaan)) {
-                $('.searchbarcode').attr('disabled', 'disabled');
-            } else if ((total_sack <= data_permintaan)) {
-                $('.searchbarcode').removeAttr('disabled', 'disabled');
-            } else if (total_sack == data_permintaan) {
-                $('.searchbarcode').attr('disabled', 'disabled');
-            }
             var scntDiv = $('.table-body');
             var i = $('.table-body tr').length;
             var loop = 0;
