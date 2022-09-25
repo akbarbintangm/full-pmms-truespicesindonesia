@@ -920,7 +920,6 @@
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                // reloadTableReject();
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
@@ -932,7 +931,6 @@
             $(document).on('click', '.tab-reject-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                // reloadTableReject();
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
@@ -944,7 +942,6 @@
             $(document).on('click', '.button-cancel-view', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                // reloadTableReject();
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
@@ -956,7 +953,6 @@
             $(document).on('click', '.button-cancel-print', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
-                // reloadTableReject();
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
@@ -1035,7 +1031,6 @@
                                 '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Belum Ada Data!</p></div>'
                             );
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1059,7 +1054,6 @@
                                 $('.sack-select').select2();
                             });
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1084,7 +1078,6 @@
                             centeredPopup(url_print_all_without_save, 'myWindow', '1024', '600',
                                 'yes');
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1175,7 +1168,6 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1195,7 +1187,6 @@
                         } else if (data.code == 1) {
                             centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1252,7 +1243,6 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1272,7 +1262,6 @@
                         } else if (data.code == 1) {
                             centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1424,7 +1413,6 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1443,7 +1431,6 @@
                             //clearconsole();
                         } else if (data.code == 1) {
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1497,7 +1484,6 @@
                     success: function(data) {
                         if (data.code == 0) {
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1516,7 +1502,6 @@
                             //clearconsole();
                         } else if (data.code == 1) {
                             reloadTableFinish();
-                            // reloadTableReject();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
@@ -1545,18 +1530,27 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var url =
-                    '{{ route('ultraviolet-day') }}';
+                var id_share_line = '{{ $dataForPrintUltraviolet->id_share_line }}';
+                var id_production = '{{ $dataForPrintUltraviolet->id_production }}';
+                var id_label = '{{ $dataForPrintUltraviolet->id_label }}';
+                var url = '{{ route('ultraviolet-day') }}?share_line=:share_line&production=:production&label=:label';
+                url = url.replace(':share_line', id_share_line);
+                url = url.replace(':production', id_production);
+                url = url.replace(':label', id_label);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
-                $('.table').DataTable().ajax.reload(null, false);
-                reloadCountLabel();
+                reloadTableFinish();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                reloadSumShrinkUltraviolet();
                 reloadDotsNotifications();
-                resetInputForm();
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: data.message,
+                    title: 'Print Report Berhasil',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true

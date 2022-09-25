@@ -27,12 +27,17 @@ class CrackingReportsGlobal implements FromView, WithStyles
 {
     use Exportable;
 
-    // public function label(int $idl)
-    // {
-    //     $this->idl = $idl;
-    //     return $this;
-    // }
+    public function label(int $label)
+    {
+        $this->label = $label;
+        return $this;
+    }
 
+    public function production(int $production)
+    {
+        $this->production = $production;
+        return $this;
+    }
 
     public function styles(Worksheet $sheet)
     {
@@ -77,36 +82,21 @@ class CrackingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
+
         return $sheet;
     }
 
     public function view(): View
     {
-        // $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
-        // $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
-        // $dataGlobal = DB::table('productions')
-        //     ->join('users as users1', 'users1.id', 'productions.created_by')
-        //     ->join('labels', 'labels.id', 'productions.id_label')
-        //     ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-        //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-        //     ->select(
-        //         'productions.*',
-        //         'labels.label',
-        //         'raw_materials.kode_bahan_baku',
-        //         'raw_materials.nama_bahan_baku',
-        //         'suppliers.nama_supplier',
-        //         'suppliers.kode_supplier',
-        //         'users1.name as created_by'
-        //     )
-        //     ->where('production_details.id_production', $this->idl)
-        //     ->where('production_details.id_label', $pluckLabelTransfer)
-        //     ->where('productions.id', $this->idl)
-        //     ->where('label_details.id_label', $pluckLabelTransfer)
-        //     ->where('labels.id',$pluckLabelTransfer)
-        //     ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
-        //     ->where('raw_materials.id',$pluckRawMaterialTransfer)
-        //     ->get();
-        return view('report.cracking-global');
+        $firstHour = DB::table('productions')->where('productions.id', $this->production)->where('productions.id_label', $this->label)->pluck('productions.created_at')->first();
+        $lastHour = DB::table('crackings')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->latest('crackings.id')->pluck('crackings.created_at')->first();
+        $pluckLabelTransfer = DB::table('labels')->where('id',$this->label)->pluck('label')->first();
+        $dataGlobal = DB::table('crackings')->select('crackings.*')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->get();
+        return view('report.cracking-global', [
+            'pluckLabelTransfer' => $pluckLabelTransfer,
+            'dataGlobal' => $dataGlobal,
+            'firstHour' => $firstHour,
+            'lastHour' => $lastHour
+        ]);
     }
 }

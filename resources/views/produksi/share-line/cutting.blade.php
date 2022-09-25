@@ -1401,21 +1401,31 @@
                     }
                 });
             });
-
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var url =
-                    '{{ route('cutting-day') }}';
+                var id_share_line = '{{ $dataForPrintCutting->id_share_line }}';
+                var id_production = '{{ $dataForPrintCutting->id_production }}';
+                var id_label = '{{ $dataForPrintCutting->id_label }}';
+                var url = '{{ route('cutting-day') }}?share_line=:share_line&production=:production&label=:label';
+                url = url.replace(':share_line', id_share_line);
+                url = url.replace(':production', id_production);
+                url = url.replace(':label', id_label);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
-                $('.table').DataTable().ajax.reload(null, false);
-                reloadCountLabel();
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false);
+                $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                reloadCountCutting();
+                reloadSumFinishCutting();
+                reloadSumRejectCutting();
+                reloadSumShrinkCutting();
                 reloadDotsNotifications();
-                resetInputForm();
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: data.message,
+                    title: 'Print Report Berhasil',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true

@@ -33,25 +33,25 @@
                 </tr>
                 <tr>
                     <th align="left">Nama Bahan Baku</th>
-                    <td align="left">: KAYU</td>
+                    <td align="left">: {{ $getLabels->nama_bahan_baku }}</td>
                     <td></td>
                     <th align="left">Anggota Line</th>
                 </tr>
                 <tr>
                     <th align="left">Nama Supplier / No. PO</th>
-                    <td align="left">: KDK - Kadek / 001</td>
+                    <td align="left">: {{ $getLabels->kode_supplier }} - {{ $getLabels->nama_supplier }} / {{ $getLabels->no_po }}</td>
                     <td></td>
-                    <td align="left">1. Akbar B M (Leader)</td>
+                    <td align="left">1. {{ $dataShareLine->leader }} (Leader)</td>
                 </tr>
                 <tr>
                     <th align="left">Tgl. Produksi / Shift</th>
-                    <td align="left">: Jum'at, 23 Sep 2022 / 1</td>
+                    <td align="left">: {{ date('l, d F Y', strtotime($dataShareLine->created_at)) }} / {{ $dataShareLine->shift }}</td>
                     <td></td>
                     <td align="left">2. Anggota 1 (Anggota)</td>
                 </tr>
                 <tr>
                     <th align="left">Supervisor / Line</th>
-                    <td align="left">: Elfath / A</td>
+                    <td align="left">: {{ $dataShareLine->supervisor }} / {{ $dataShareLine->leader }}</td>
                     <td></td>
                     <td align="left">3. Anggota 2 (Anggota)</td>
                 </tr>
@@ -63,11 +63,11 @@
                 </tr>
                 <tr>
                     <th align="left">Jam Masuk - Selesai</th>
-                    <td align="left">: 08:00 - 12:59 WIB</td>
+                    <td align="left">: {{ date('H:i', strtotime($pluckLastSorting)) }} - {{ date('H:i', strtotime($pluckLastCutting)) }} WIB</td>
                     <td></td>
                     <td align="left">5. Anggota 4 (Anggota)</td>
                 </tr>
-                 <tr>
+                <tr>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -105,8 +105,7 @@
                 </tr>
             </thead>
             <tbody class="text-center">
-                {{-- @foreach ($dataGlobal as $dataGlobal) --}}
-                <tr>
+                {{-- <tr>
                     <td align="center">no_bagian</td>
                     <td align="center">label_detail</td>
                     <td align="center">by_product_finish_good</td>
@@ -116,8 +115,47 @@
                     <td align="center">berat_bruto_reject</td>
                     <td align="center">berat_netto_reject</td>
                     <td align="center">susut_sorting</td>
-                </tr>
-                {{-- @endforeach --}}
+                </tr> --}}
+                @foreach ($dataCutting as $dataCutting)
+                    <tr>
+                        <td align="center">{{ $dataCutting->no_bagian }}</td>
+                        <td align="center">{{ $dataCutting->label_detail }}</td>
+                        @if ($dataCutting->total_reproses >= 1)
+                            @if ($dataCutting->status_sorting == 1)
+                                <td align="center">{{ $dataCutting->produk_bahan_baku }} (R{{ $dataCutting->total_reproses }})</td>
+                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
+                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                            @elseif ($dataCutting->status_sorting == 0)
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center">{{ $dataCutting->produk_bahan_baku }} (R{{ $dataCutting->total_reproses }})</td>
+                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
+                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
+                            @endif
+                        @elseif ($dataCutting->total_reproses == 0)
+                            @if ($dataCutting->status_sorting == 1)
+                                <td align="center">{{ $dataCutting->produk_bahan_baku }}</td>
+                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
+                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                            @elseif ($dataCutting->status_sorting == 0)
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center">{{ $dataCutting->produk_bahan_baku }}</td>
+                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
+                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
+                            @endif
+                        @endif
+                        <td align="center">{{ $dataCutting->susut_cutting }}</td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

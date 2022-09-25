@@ -33,7 +33,7 @@
                 </tr>
                 <tr>
                     <th align="left">Nama Bahan Baku</th>
-                    <td align="left">: KAYU</td>
+                    <td align="left">: {{ $getLabels->nama_bahan_baku }}</td>
                     <td></td>
                     <th align="left">Anggota Line</th>
                     <th align="left" colspan="2">Absensi</th>
@@ -41,21 +41,21 @@
                 </tr>
                 <tr>
                     <th align="left">Nama Supplier / No. PO</th>
-                    <td align="left">: KDK - Kadek / 001</td>
+                    <td align="left">: {{ $getLabels->kode_supplier }} - {{ $getLabels->nama_supplier }} / {{ $getLabels->no_po }}</td>
                     <td></td>
-                    <td align="left">1. Akbar B M (Leader)</td>
+                    <td align="left">1. {{ $dataShareLine->leader }} (Leader)</td>
                     <td align="left" colspan="2">Tidak Masuk</td>
                 </tr>
                 <tr>
                     <th align="left">Tgl. Produksi / Shift</th>
-                    <td align="left">: Jum'at, 23 Sep 2022 / 1</td>
+                    <td align="left">: {{ date('l, d F Y', strtotime($dataShareLine->created_at)) }} / {{ $dataShareLine->shift }}</td>
                     <td></td>
                     <td align="left">2. Anggota 1 (Anggota)</td>
                     <td align="left" colspan="2">Datang Telat</td>
                 </tr>
                 <tr>
                     <th align="left">Supervisor / Line</th>
-                    <td align="left">: Elfath / A</td>
+                    <td align="left">: {{ $dataShareLine->supervisor }} / {{ $dataShareLine->leader }}</td>
                     <td></td>
                     <td align="left">3. Anggota 2 (Anggota)</td>
                     <td align="left" colspan="2">Pulang Awal</td>
@@ -69,12 +69,12 @@
                 </tr>
                 <tr>
                     <th align="left">Jam Masuk - Selesai</th>
-                    <td align="left">: 08:00 - 12:59 WIB</td>
+                    <td align="left">: {{ date('H:i', strtotime($dataShareLine->created_at)) }} - {{ date('H:i', strtotime($pluckLastSorting)) }} WIB</td>
                     <td></td>
                     <td align="left">5. Anggota 4 (Anggota)</td>
                     <td align="left" colspan="2">1.</td>
                 </tr>
-                 <tr>
+                <tr>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -115,19 +115,40 @@
                 </tr>
             </thead>
             <tbody class="text-center">
-                {{-- @foreach ($dataGlobal as $dataGlobal) --}}
-                <tr>
-                    <td align="center">no_bagian</td>
-                    <td align="center">label_detail</td>
-                    <td align="center">berat_netto_cracking</td>
-                    <td align="center">berat_sak</td>
-                    <td align="center">by_product_finish_good</td>
-                    <td align="center">berat_netto_finish_goods</td>
-                    <td align="center">by_product_reject</td>
-                    <td align="center">berat_netto_reject</td>
-                    <td align="center">susut_sorting</td>
-                </tr>
-                {{-- @endforeach --}}
+                @foreach ($dataSorting as $dataSorting)
+                    <tr>
+                        <td align="center">{{ $dataSorting->no_bagian }}</td>
+                        <td align="center">{{ $dataSorting->label_detail }}</td>
+                        <td align="center">{{ $dataSorting->berat_netto_cracking }}</td>
+                        <td align="center">{{ $dataSorting->berat_sak }}</td>
+                        @if ($dataSorting->total_reproses >= 1)
+                            @if ($dataSorting->status_sorting == 1)
+                                <td align="center">{{ $dataSorting->produk_bahan_baku }} (R{{ $dataSorting->total_reproses }})</td>
+                                <td align="center">{{ $dataSorting->berat_netto_sorting }}</td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                            @elseif ($dataSorting->status_sorting == 0)
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center">{{ $dataSorting->produk_bahan_baku }} (R{{ $dataSorting->total_reproses }})</td>
+                                <td align="center">{{ $dataSorting->berat_netto_sorting }}</td>
+                            @endif
+                        @elseif ($dataSorting->total_reproses == 0)
+                            @if ($dataSorting->status_sorting == 1)
+                                <td align="center">{{ $dataSorting->produk_bahan_baku }}</td>
+                                <td align="center">{{ $dataSorting->berat_netto_sorting }}</td>
+                                <td align="center"></td>
+                                <td align="center"></td>
+                            @elseif ($dataSorting->status_sorting == 0)
+                                <td align="center"></td>
+                                <td align="center"></td>
+                                <td align="center">{{ $dataSorting->produk_bahan_baku }}</td>
+                                <td align="center">{{ $dataSorting->berat_netto_sorting }}</td>
+                            @endif
+                        @endif
+                        <td align="center">{{ $dataSorting->susut_sorting }}</td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>

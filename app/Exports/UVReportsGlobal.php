@@ -27,12 +27,23 @@ class UVReportsGlobal implements FromView, WithStyles
 {
     use Exportable;
 
-    // public function label(int $idl)
-    // {
-    //     $this->idl = $idl;
-    //     return $this;
-    // }
+    public function label(int $label)
+    {
+        $this->label = $label;
+        return $this;
+    }
 
+    public function production(int $production)
+    {
+        $this->production = $production;
+        return $this;
+    }
+
+    public function share_line(int $share_line)
+    {
+        $this->share_line = $share_line;
+        return $this;
+    }
 
     public function styles(Worksheet $sheet)
     {
@@ -44,11 +55,9 @@ class UVReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D3')->getFont()->setBold(true)->setSize('12');
-        
         // Column Table
         $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-        'B13')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('B13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C14')->getFont()->setBold(true)->setSize('12');
@@ -64,11 +73,10 @@ class UVReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('H14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('J13')->getFont()->setBold(true)->setSize('12');
-
         foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Global - Cutting');
+        $sheet->setTitle('Global - Ultraviolet');
         $sheet->getStyle('D3')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -85,7 +93,6 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-
         $sheet->getStyle('C14')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -110,7 +117,6 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-       
         $sheet->getStyle('F14')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -127,8 +133,6 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
-       
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -137,9 +141,6 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
-        
-
         // Border Column Table
         $sheet->getStyle('A13:A14')->applyFromArray([
             'borders' => [
@@ -157,7 +158,6 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
         $sheet->getStyle('E13:F13')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -166,7 +166,6 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
         $sheet->getStyle('G13:G14')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -175,36 +174,144 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
         return $sheet;
     }
 
     public function view(): View
     {
-        // $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
-        // $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
-        // $dataGlobal = DB::table('productions')
-        //     ->join('users as users1', 'users1.id', 'productions.created_by')
-        //     ->join('labels', 'labels.id', 'productions.id_label')
-        //     ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-        //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-        //     ->select(
-        //         'productions.*',
-        //         'labels.label',
-        //         'raw_materials.kode_bahan_baku',
-        //         'raw_materials.nama_bahan_baku',
-        //         'suppliers.nama_supplier',
-        //         'suppliers.kode_supplier',
-        //         'users1.name as created_by'
-        //     )
-        //     ->where('production_details.id_production', $this->idl)
-        //     ->where('production_details.id_label', $pluckLabelTransfer)
-        //     ->where('productions.id', $this->idl)
-        //     ->where('label_details.id_label', $pluckLabelTransfer)
-        //     ->where('labels.id',$pluckLabelTransfer)
-        //     ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
-        //     ->where('raw_materials.id',$pluckRawMaterialTransfer)
-        //     ->get();
-        return view('report.uv-global');
+        $getLabels = DB::table('productions')
+            ->join('labels', 'labels.id', 'productions.id_label')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select(
+                'productions.*',
+                'labels.label',
+                'labels.no_po',
+                'raw_materials.kode_bahan_baku',
+                'raw_materials.nama_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+            )
+            ->where('productions.id', $this->production)
+            ->where('productions.id_label', $this->label)
+            ->first();
+        $dataUltraviolet = DB::table('ultraviolets')
+            ->join('label_details','label_details.no_bagian', 'ultraviolets.no_bagian')
+            ->join('productions', 'productions.id', 'ultraviolets.id_production')
+            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+            ->select('ultraviolets.*','label_details.label_detail','label_details.berat_sak')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->where('label_details.id_label', $this->label)
+            ->where('productions.id', $this->production)
+            ->where('share_lines.id', $this->share_line)
+            ->get();
+        $pluckNumberUltraviolet = DB::table('ultraviolets')
+            ->select('ultraviolets.no_bagian')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->get()
+            ->groupBy('ultraviolets.no_bagian');
+        $dataUVArray = [];
+        $dataUVArray = array_fill_keys(array_keys($dataUVArray), 0);
+        foreach($pluckNumberUltraviolet as $key=>$pluckNumberUltraviolet) {
+            $newNumber = $key;
+            $productFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $totalWeightFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.total_berat')
+                ->first();
+            $nettoWeightFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->first();
+            $shrinkFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.susut_ultraviolet')
+                ->first();
+            $productFinishReject = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $totalWeightRejectUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.total_berat')
+                ->first();
+            array_push($dataUVArray, [
+                'number' => $newNumber,
+                'product_finish' => $productFinishUltraviolet,
+                'finish_total' => $totalWeightFinishUltraviolet,
+                'finish_netto' => $nettoWeightFinishUltraviolet,
+                'product_reject' => $productFinishReject,
+                'reject_total' => $totalWeightRejectUltraviolet,
+                'shrink' => $shrinkFinishUltraviolet,
+            ]);
+        }
+        $pluckFirstUltraviolet = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            /* ->latest('ultraviolets.id') */
+            ->pluck('ultraviolets.created_at')
+            ->first();
+        $pluckLastUltraviolet = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->latest('ultraviolets.id')
+            ->pluck('ultraviolets.created_at')
+            ->first();
+        $dataShareLine = DB::table('share_lines')
+            ->join('users as leader','leader.id','share_lines.id_leader')
+            ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
+            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
+            ->where('share_lines.id',$this->share_line)
+            ->first();
+        $pluckDataUserShareLine = DB::table('share_lines')
+            ->where('share_lines.id',$this->share_line)
+            ->pluck('share_lines.id_user_line')
+            ->first();
+        $explodedUserLine = explode(',',$pluckDataUserShareLine);
+        $usersForLine = DB::table('users')
+            ->select('users.name')
+            ->whereIn('users.id',$explodedUserLine)
+            ->get();
+        return view('report.uv-global', [
+            'getLabels' => $getLabels,
+            'dataShareLine' => $dataShareLine,
+            'usersForLine' => $usersForLine,
+            'pluckFirstUltraviolet' => $pluckFirstUltraviolet,
+            'pluckLastUltraviolet' => $pluckLastUltraviolet,
+            'dataUltraviolet' => $dataUltraviolet
+        ]);
     }
 }

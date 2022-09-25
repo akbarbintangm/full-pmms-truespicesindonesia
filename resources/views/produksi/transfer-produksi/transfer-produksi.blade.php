@@ -791,7 +791,7 @@
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: data.message,
+                    title: 'Print Report Berhasil',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true
@@ -818,7 +818,7 @@
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: data.message,
+                    title: 'Print Report Berhasil',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true

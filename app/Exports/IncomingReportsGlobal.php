@@ -71,7 +71,7 @@ class IncomingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
+
         return $sheet;
     }
 
@@ -94,7 +94,6 @@ class IncomingReportsGlobal implements FromView, WithStyles
             'pluckDataSack' => $pluckDataSack,
             'pluckDateLabel' => $pluckDateLabel,
             'sumNettoTotal' => $sumNettoTotal,
-
         ]);
     }
 }

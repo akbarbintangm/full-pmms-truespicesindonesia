@@ -389,7 +389,7 @@ Route::middleware(['auth'])->group(function () {
         /* Cracking */
         Route::get('/reports/cracking/global', 'cracking_day')->name('cracking-day');
         /* Share Lines */
-        Route::get('/reports/sortir/global', 'sortir_day')->name('sortir-day');
+        Route::get('/reports/sortir/global', 'sorting_day')->name('sorting-day');
         Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
         Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */

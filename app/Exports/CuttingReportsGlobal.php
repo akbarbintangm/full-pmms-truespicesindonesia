@@ -27,12 +27,23 @@ class CuttingReportsGlobal implements FromView, WithStyles
 {
     use Exportable;
 
-    // public function label(int $idl)
-    // {
-    //     $this->idl = $idl;
-    //     return $this;
-    // }
+    public function label(int $label)
+    {
+        $this->label = $label;
+        return $this;
+    }
 
+    public function production(int $production)
+    {
+        $this->production = $production;
+        return $this;
+    }
+
+    public function share_line(int $share_line)
+    {
+        $this->share_line = $share_line;
+        return $this;
+    }
 
     public function styles(Worksheet $sheet)
     {
@@ -44,7 +55,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D3')->getFont()->setBold(true)->setSize('12');
-        
         // Column Table
         $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B13')->getFont()->setBold(true)->setSize('12');
@@ -62,7 +72,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('H14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('J13')->getFont()->setBold(true)->setSize('12');
-
         foreach (range('A', 'J') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
@@ -75,7 +84,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-
         $sheet->getStyle('C14')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -100,7 +108,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-       
         $sheet->getStyle('F14')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -125,7 +132,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-       
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -134,9 +140,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
-        
-
         // Border Column Table
         $sheet->getStyle('A13:A14')->applyFromArray([
             'borders' => [
@@ -154,7 +157,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
         $sheet->getStyle('C13:E13')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -179,36 +181,78 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        
         return $sheet;
     }
 
     public function view(): View
     {
-        // $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
-        // $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
-        // $dataGlobal = DB::table('productions')
-        //     ->join('users as users1', 'users1.id', 'productions.created_by')
-        //     ->join('labels', 'labels.id', 'productions.id_label')
-        //     ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
-        //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-        //     ->select(
-        //         'productions.*',
-        //         'labels.label',
-        //         'raw_materials.kode_bahan_baku',
-        //         'raw_materials.nama_bahan_baku',
-        //         'suppliers.nama_supplier',
-        //         'suppliers.kode_supplier',
-        //         'users1.name as created_by'
-        //     )
-        //     ->where('production_details.id_production', $this->idl)
-        //     ->where('production_details.id_label', $pluckLabelTransfer)
-        //     ->where('productions.id', $this->idl)
-        //     ->where('label_details.id_label', $pluckLabelTransfer)
-        //     ->where('labels.id',$pluckLabelTransfer)
-        //     ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
-        //     ->where('raw_materials.id',$pluckRawMaterialTransfer)
-        //     ->get();
-        return view('report.cutting-global');
+        $getLabels = DB::table('productions')
+            ->join('labels', 'labels.id', 'productions.id_label')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select(
+                'productions.*',
+                'labels.label',
+                'labels.no_po',
+                'raw_materials.kode_bahan_baku',
+                'raw_materials.nama_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+            )
+            ->where('productions.id', $this->production)
+            ->where('productions.id_label', $this->label)
+            ->first();
+        $dataCutting = DB::table('cuttings')
+            ->join('label_details','label_details.no_bagian', 'cuttings.no_bagian')
+            ->join('productions', 'productions.id', 'cuttings.id_production')
+            ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+            ->join('crackings', 'crackings.no_bagian', 'cuttings.no_bagian')
+            ->select('cuttings.*','label_details.label_detail','label_details.berat_sak','crackings.berat_netto_cracking',)
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            ->where('label_details.id_label', $this->label)
+            ->where('productions.id', $this->production)
+            ->where('share_lines.id', $this->share_line)
+            ->where('crackings.id_production', $this->production)
+            ->where('crackings.id_label', $this->label)
+            ->get();
+        $pluckLastSorting = DB::table('sortings')
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->latest('sortings.id')
+            ->pluck('sortings.created_at')
+            ->first();
+        $pluckLastCutting = DB::table('cuttings')
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            ->latest('cuttings.id')
+            ->pluck('cuttings.created_at')
+            ->first();
+        $dataShareLine = DB::table('share_lines')
+            ->join('users as leader','leader.id','share_lines.id_leader')
+            ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
+            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
+            ->where('share_lines.id',$this->share_line)
+            ->first();
+        $pluckDataUserShareLine = DB::table('share_lines')
+            ->where('share_lines.id',$this->share_line)
+            ->pluck('share_lines.id_user_line')
+            ->first();
+        $explodedUserLine = explode(',',$pluckDataUserShareLine);
+        $usersForLine = DB::table('users')
+            ->select('users.name')
+            ->whereIn('users.id',$explodedUserLine)
+            ->get();
+        return view('report.cutting-global',[
+            'dataCutting' => $dataCutting,
+            'getLabels' => $getLabels,
+            'dataShareLine' => $dataShareLine,
+            'usersForLine' => $usersForLine,
+            'pluckLastSorting' => $pluckLastSorting,
+            'pluckLastCutting' => $pluckLastCutting
+        ]);
     }
 }

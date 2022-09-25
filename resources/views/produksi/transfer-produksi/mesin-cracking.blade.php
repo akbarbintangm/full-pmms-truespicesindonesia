@@ -577,18 +577,20 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var url =
-                    '{{ route('cracking-day') }}';
+                var id_production = '{{ $dataForPrintCracking->id_production }}';
+                var id_label = '{{ $dataForPrintCracking->id_label }}';
+                var url = '{{ route('cracking-day') }}?production=:production&label=:label';
+                url = url.replace(':production', id_production);
+                url = url.replace(':label', id_label);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table').DataTable().ajax.reload(null, false);
-                reloadCountLabel();
+                reloadCountCracking();
                 reloadDotsNotifications();
-                resetInputForm();
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: data.message,
+                    title: 'Print Report Berhasil',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true

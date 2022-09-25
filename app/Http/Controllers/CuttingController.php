@@ -36,6 +36,7 @@ class CuttingController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
+        $dataForPrintCutting = DB::table('cuttings')->select('cuttings.*')->first();
         $dataShareLine = DB::table('share_lines')
                             ->join('users as leader','leader.id','share_lines.id_leader')
                             ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
@@ -85,13 +86,10 @@ class CuttingController extends Controller
                 return view('produksi/share-line/cutting', compact(
                     'firstName',
                     'lastName',
-                    'countTotalCutting',
-                    'sumTotalFinishCutting',
-                    'sumTotalRejectCutting',
-                    'sumTotalShrinkCutting',
                     'dataShareLine',
                     'usersForLine',
-                    'dataCutting'
+                    'dataCutting',
+                    'dataForPrintCutting'
                 ));
             }
         }

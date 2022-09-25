@@ -379,10 +379,10 @@
                 async: true,
                 dataType: 'json',
                 beforeSend: function() {
-                    $('.reloadSumReprocess').html();
+                    $('.total-reprocess').html();
                 },
                 success: function(data) {
-                    $('.reloadSumReprocess').html(data.count);
+                    $('.total-reprocess').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();

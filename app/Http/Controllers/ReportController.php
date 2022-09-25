@@ -6,11 +6,12 @@ use App\Exports\CrackingReportsGlobal;
 use App\Exports\CuttingReportsGlobal;
 use App\Exports\IncomingReportsGlobal;
 use App\Exports\IncomingReportsSummary;
-use App\Exports\SortirReportsGlobal;
+use App\Exports\SortingReportsGlobal;
 use App\Exports\TransferReportsGlobal;
 use App\Exports\TransferReportsSummary;
 use App\Exports\UVReportsGlobal;
 use App\Exports\WIPReports;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -33,24 +34,14 @@ class ReportController extends Controller
         $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
         $dateEnd = date('Y-m-d 23:59:59', strtotime($request['date_end']));
         $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' . date($dateStart).' - ' . date($dateEnd) . '.xlsx');
-        if($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        if($printExcel) { return $printExcel; }
     }
 
     public function incoming_summary(Request $request)
     {
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('Summary Report - Incoming | '. date($date). '.xlsx');
-        if($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        if($printExcel) { return $printExcel; }
     }
 
     public function transfer_global(Request $request)
@@ -58,83 +49,48 @@ class ReportController extends Controller
         $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
         $dateEnd = date('Y-m-d 23:59:59', strtotime($request['date_end']));
         $printExcel = (new TransferReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . date($dateStart) . ' - ' . date($dateEnd) . '.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        if($printExcel) { return $printExcel; }
     }
 
     public function transfer_summary(Request $request)
     {
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new TransferReportsSummary)->label($request['label'])->date($date)->download('Summary Report - Trf. Produksi | ' . date($date) . '.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        if($printExcel) { return $printExcel; }
     }
 
     public function cracking_day(Request $request)
     {
-        
-        $printExcel = (new CrackingReportsGlobal)->download('Laporan Cracking | X.KAY.EFT.1.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new CrackingReportsGlobal)->production($request['production'])->label($request['label'])->download('Laporan Cracking | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
     }
 
-    public function sortir_day(Request $request)
+    public function sorting_day(Request $request)
     {
-
-        $printExcel = (new SortirReportsGlobal)->download('Laporan Sortir | X.KAY.EFT.1.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new SortingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Sortir | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
     }
     public function cutting_day(Request $request)
     {
-
-        $printExcel = (new CuttingReportsGlobal)->download('Laporan Cutting | X.KAY.EFT.1.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new CuttingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Cutting | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
     }
     public function ultraviolet_day(Request $request)
     {
-
-        $printExcel = (new UVReportsGlobal)->download('Laporan UV | X.KAY.EFT.1.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new UVReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan UV | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
     }
 
     public function wip_report(Request $request)
     {
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new WIPReports)->download('Laporan Pallet - P1.xlsx');
-        if($printExcel) {
-            return $printExcel;
-            //return json_encode(['code'=>1,'message'=>'Print Berhasil']);
-        } else {
-            //return json_encode(['code'=>0,'message'=>'Print Error']);
-        }
+        if($printExcel) { return $printExcel; }
     }
-    
+
 
 }

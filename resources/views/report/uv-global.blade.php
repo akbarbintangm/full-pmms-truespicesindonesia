@@ -33,25 +33,25 @@
                 </tr>
                 <tr>
                     <th align="left">Nama Bahan Baku</th>
-                    <td align="left">: KAYU</td>
+                    <td align="left">: {{ $getLabels->nama_bahan_baku }}</td>
                     <td></td>
                     <th align="left">Anggota Line</th>
                 </tr>
                 <tr>
                     <th align="left">Nama Supplier / No. PO</th>
-                    <td align="left">: KDK - Kadek / 001</td>
+                    <td align="left">: {{ $getLabels->kode_supplier }} - {{ $getLabels->nama_supplier }} / {{ $getLabels->no_po }}</td>
                     <td></td>
-                    <td align="left">1. Akbar B M (Leader)</td>
+                    <td align="left">1. {{ $dataShareLine->leader }} (Leader)</td>
                 </tr>
                 <tr>
                     <th align="left">Tgl. Produksi / Shift</th>
-                    <td align="left">: Jum'at, 23 Sep 2022 / 1</td>
+                    <td align="left">: {{ date('l, d F Y', strtotime($dataShareLine->created_at)) }} / {{ $dataShareLine->shift }}</td>
                     <td></td>
                     <td align="left">2. Anggota 1 (Anggota)</td>
                 </tr>
                 <tr>
                     <th align="left">Supervisor / Line</th>
-                    <td align="left">: Elfath / A</td>
+                    <td align="left">: {{ $dataShareLine->supervisor }} / {{ $dataShareLine->leader }}</td>
                     <td></td>
                     <td align="left">3. Anggota 2 (Anggota)</td>
                 </tr>
@@ -63,11 +63,11 @@
                 </tr>
                 <tr>
                     <th align="left">Jam Masuk - Selesai</th>
-                    <td align="left">: 08:00 - 12:59 WIB</td>
+                    <td align="left">: {{ date('H:i', strtotime($pluckFirstUltraviolet)) }} - {{ date('H:i', strtotime($pluckLastUltraviolet)) }} WIB</td>
                     <td></td>
                     <td align="left">5. Anggota 4 (Anggota)</td>
                 </tr>
-                 <tr>
+                <tr>
                     <td></td>
                     <td></td>
                     <td></td>
@@ -103,17 +103,36 @@
                 </tr>
             </thead>
             <tbody class="text-center">
-                {{-- @foreach ($dataGlobal as $dataGlobal) --}}
-                <tr>
-                    <td align="center">no_urut</td>
-                    <td align="center">by_product_finish_goods</td>
-                    <td align="center">total_berat</td>
-                    <td align="center">berat_netto_finish_goods</td>
-                    <td align="center">by_product_reject</td>
-                    <td align="center">susut_ultraviolet</td>
-                    <td align="center">susut_ultraviolet</td>
-                </tr>
-                {{-- @endforeach --}}
+                @foreach ($dataUltraviolet as $dataUltraviolet)
+                    <tr>
+                        <td align="center">{{ $dataUltraviolet->no_bagian }}</td>
+                        @if ($dataUltraviolet->status_sorting == 1)
+                            <td align="center">{{ $dataUltraviolet->produk_bahan_baku }}</td>
+                            <td align="center">{{ $dataUltraviolet->total_berat }}</td>
+                            <td align="center">{{ $dataUltraviolet->berat_netto_ultraviolet }}</td>
+                            <td align="center"></td>
+                            <td align="center"></td>
+                        @elseif ($dataUltraviolet->status_sorting == 0)
+                            <td align="center"></td>
+                            <td align="center"></td>
+                            <td align="center"></td>
+                            <td align="center">{{ $dataUltraviolet->produk_bahan_baku }}</td>
+                            <td align="center">{{ $dataUltraviolet->berat_netto_ultraviolet }}</td>
+                        @endif
+                        <td align="center">{{ $dataUltraviolet->susut_ultraviolet }}</td>
+                    </tr>
+                @endforeach
+                {{-- @foreach ($dataUVArray as $dataUVArray)
+                    <tr>
+                        <td align="center">{{ $dataUVArray->number }}</td>
+                        <td align="center">{{ $dataUVArray->product_finish }}</td>
+                        <td align="center">{{ $dataUVArray->finish_total }}</td>
+                        <td align="center">{{ $dataUVArray->finish_netto }}</td>
+                        <td align="center">{{ $dataUVArray->product_reject }}</td>
+                        <td align="center">{{ $dataUVArray->reject_total }}</td>
+                        <td align="center">{{ $dataUVArray->shrink }}</td>
+                    </tr>
+                @endforeach --}}
             </tbody>
         </table>
     </div>
