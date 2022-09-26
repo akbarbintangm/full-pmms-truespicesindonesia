@@ -122,15 +122,15 @@
                         <td align="center">{{ $dataUltraviolet->susut_ultraviolet }}</td>
                     </tr>
                 @endforeach
-                {{-- @foreach ($dataUVArray as $dataUVArray)
+                {{-- @foreach ($data_ultraviolet as $data_ultraviolet)
                     <tr>
-                        <td align="center">{{ $dataUVArray->number }}</td>
-                        <td align="center">{{ $dataUVArray->product_finish }}</td>
-                        <td align="center">{{ $dataUVArray->finish_total }}</td>
-                        <td align="center">{{ $dataUVArray->finish_netto }}</td>
-                        <td align="center">{{ $dataUVArray->product_reject }}</td>
-                        <td align="center">{{ $dataUVArray->reject_total }}</td>
-                        <td align="center">{{ $dataUVArray->shrink }}</td>
+                        <td align="center">{{ $data_ultraviolet->number }}</td>
+                        <td align="center">{{ $data_ultraviolet->product_finish }}</td>
+                        <td align="center">{{ $data_ultraviolet->finish_total }}</td>
+                        <td align="center">{{ $data_ultraviolet->finish_netto }}</td>
+                        <td align="center">{{ $data_ultraviolet->product_reject }}</td>
+                        <td align="center">{{ $data_ultraviolet->reject_total }}</td>
+                        <td align="center">{{ $data_ultraviolet->shrink }}</td>
                     </tr>
                 @endforeach --}}
             </tbody>

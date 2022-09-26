@@ -72,14 +72,85 @@ class ReportController extends Controller
         $printExcel = (new SortingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Sortir | '.$fetchLabel.'.xlsx');
         if($printExcel) { return $printExcel; }
     }
+
     public function cutting_day(Request $request)
     {
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
         $printExcel = (new CuttingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Cutting | '.$fetchLabel.'.xlsx');
         if($printExcel) { return $printExcel; }
     }
+
     public function ultraviolet_day(Request $request)
     {
+        $pluckNumberUltraviolet = DB::table('ultraviolets')
+            ->select('ultraviolets.no_bagian')
+            ->where('ultraviolets.id_share_line', $request['share_line'])
+            ->where('ultraviolets.id_production', $request['production'])
+            ->where('ultraviolets.id_label', $request['label'])
+            ->get()
+            ->groupBy('ultraviolets.no_bagian');
+        $dataUVArray = [];
+        $dataUVArray = array_fill_keys(array_keys($dataUVArray), 0);
+        foreach($pluckNumberUltraviolet as $key=>$pluckNumberUltraviolet) {
+            $newNumber = $key;
+            $productFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $request['share_line'])
+                ->where('ultraviolets.id_production', $request['production'])
+                ->where('ultraviolets.id_label', $request['label'])
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $totalWeightFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $request['share_line'])
+                ->where('ultraviolets.id_production', $request['production'])
+                ->where('ultraviolets.id_label', $request['label'])
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.total_berat')
+                ->first();
+            $nettoWeightFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $request['share_line'])
+                ->where('ultraviolets.id_production', $request['production'])
+                ->where('ultraviolets.id_label', $request['label'])
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->first();
+            $shrinkFinishUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line', $request['share_line'])
+                ->where('ultraviolets.id_production', $request['production'])
+                ->where('ultraviolets.id_label', $request['label'])
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.susut_ultraviolet')
+                ->first();
+            $productFinishReject = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $request['share_line'])
+                ->where('ultraviolets.id_production', $request['production'])
+                ->where('ultraviolets.id_label', $request['label'])
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $totalWeightRejectUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.id_share_line', $request['share_line'])
+                ->where('ultraviolets.id_production', $request['production'])
+                ->where('ultraviolets.id_label', $request['label'])
+                ->where('ultraviolets.no_bagian',$newNumber)
+                ->pluck('ultraviolets.total_berat')
+                ->first();
+            array_push($dataUVArray, [
+                'number' => $newNumber,
+                'product_finish' => $productFinishUltraviolet,
+                'finish_total' => $totalWeightFinishUltraviolet,
+                'finish_netto' => $nettoWeightFinishUltraviolet,
+                'product_reject' => $productFinishReject,
+                'reject_total' => $totalWeightRejectUltraviolet,
+                'shrink' => $shrinkFinishUltraviolet,
+            ]);
+        }
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
         $printExcel = (new UVReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan UV | '.$fetchLabel.'.xlsx');
         if($printExcel) { return $printExcel; }

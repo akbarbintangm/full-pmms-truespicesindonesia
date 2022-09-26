@@ -21,11 +21,23 @@ use Maatwebsite\Excel\Concerns\Exportable;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Maatwebsite\Excel\Concerns\WithStyles;
-
+use Maatwebsite\Excel\Concerns\FromCollection;
 
 class UVReportsGlobal implements FromView, WithStyles
 {
     use Exportable;
+
+    protected $data_ultraviolet;
+
+    public function data_ultraviolet($data_ultraviolet)
+    {
+        $this->data_ultraviolet = $data_ultraviolet;
+    }
+
+    public function collection()
+    {
+        return collect($this->data_ultraviolet);
+    }
 
     public function label(int $label)
     {
@@ -207,7 +219,7 @@ class UVReportsGlobal implements FromView, WithStyles
             ->where('productions.id', $this->production)
             ->where('share_lines.id', $this->share_line)
             ->get();
-        $pluckNumberUltraviolet = DB::table('ultraviolets')
+        /* $pluckNumberUltraviolet = DB::table('ultraviolets')
             ->select('ultraviolets.no_bagian')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -275,7 +287,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 'reject_total' => $totalWeightRejectUltraviolet,
                 'shrink' => $shrinkFinishUltraviolet,
             ]);
-        }
+        } */
         $pluckFirstUltraviolet = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -306,6 +318,7 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereIn('users.id',$explodedUserLine)
             ->get();
         return view('report.uv-global', [
+            //'data_ultraviolet' => $data_ultraviolet,
             'getLabels' => $getLabels,
             'dataShareLine' => $dataShareLine,
             'usersForLine' => $usersForLine,

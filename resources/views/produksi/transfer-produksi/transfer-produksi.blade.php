@@ -771,7 +771,6 @@
                     }
                 });
             });
-
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
                 var label = $('.label-select-global').val();
@@ -801,14 +800,9 @@
                 e.preventDefault();
                 var label = $('.label-select-summary').val();
                 var date = $('.date').val();
-                // var truck_number = $('.truck-number').val();
-                // var container = $('.container').val();
-                var url =
-                    '{{ route('transfer-summary') }}?label=:label&date=:date&truck_number=:truck_number&container=:container';
+                var url = '{{ route('transfer-summary') }}?label=:label&date=:date';
                 url = url.replace(':label', label);
                 url = url.replace(':date', date);
-                // url = url.replace(':truck_number', truck_number);
-                // url = url.replace(':container', container);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table').DataTable().ajax.reload(null, false);
