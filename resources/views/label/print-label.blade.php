@@ -43,7 +43,7 @@
     </style>
 </head>
 
-<body {{-- onload="printPromot()"  --}} class="stiker">
+<body onload="printPromot()"  class="stiker">
     <section align="center" class="sheet padding-1mm">
         <div class="card-label">
             <small class="good-name">{{ $printDetailLabel->nama_bahan_baku }}</small>

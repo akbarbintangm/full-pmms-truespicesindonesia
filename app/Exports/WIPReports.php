@@ -55,10 +55,6 @@ class WIPReports implements FromView, WithStyles
         // Column Table
         $sheet->getStyle('E12')->getFont()->setBold(true)->setSize('12');
         // Table TTD
-        $sheet->getStyle('A19')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B19')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C19')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D19')->getFont()->setBold(true)->setSize('12');
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
