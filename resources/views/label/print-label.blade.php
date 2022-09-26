@@ -10,33 +10,48 @@
     {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
     <title>TruSpices Indonesia</title>
     <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}">
-    {{-- Fonts --}}
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-    {{-- StyleSheets --}}
-    <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
-    <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
-    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('lib/css/paper.css') }}">
 
     <style>
-        @media print {
-            @page {
-                size: 100mm 50mm;
-            }
+        body {
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        @page {
+            size: stiker;
+        }
+
+
+        .good-name {
+            font-size: 5mm;
+            font-weight: 900;
+            line-height: 1mm;
+        }
+
+        .lot-number {
+            font-size: 5.5mm;
+            font-weight: 500;
+            line-height: 10mm;
+
+        }
+
+        .card-label {
+            padding: 3mm 0;
+            border: 1px solid #000000;
+            border-radius: 20px;
         }
     </style>
 </head>
 
-<body class="bg-white p-1" onload="printPromot()">
-    <div class="row">
-        <div class="card col-xl mx-1 my-auto px-3 py-1 text-center"
-            style="border-radius: 20px; width: 100mm; height: 50mm;">
-            <h4 class="text-center pt-2">{{ $printDetailLabel->nama_bahan_baku }}</h4>
-            <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
-            <p class="h6"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</p>
-            <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 1.5, 70) !!}</div>
+<body {{-- onload="printPromot()"  --}} class="stiker">
+    <section align="center" class="sheet padding-1mm">
+        <div class="card-label">
+            <small class="good-name">{{ $printDetailLabel->nama_bahan_baku }}</small>
+            <hr>
+            <small class="lot-number"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</small>
+            <div class="code">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 2.3, 80) !!}</div>
         </div>
-    </div>
+    </section>
     <script>
         function printPromot() {
             window.print();
