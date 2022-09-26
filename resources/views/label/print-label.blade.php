@@ -17,11 +17,20 @@
     <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
     <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}">
+
+    <style>
+        @media print {
+            @page {
+                size: 100mm 50mm;
+            }
+        }
+    </style>
 </head>
 
 <body class="bg-white p-1" onload="printPromot()">
     <div class="row">
-        <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
+        <div class="card col-xl mx-1 my-auto px-3 py-1 text-center"
+            style="border-radius: 20px; width: 100mm; height: 50mm;">
             <h4 class="text-center pt-2">{{ $printDetailLabel->nama_bahan_baku }}</h4>
             <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
             <p class="h6"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</p>
@@ -29,7 +38,9 @@
         </div>
     </div>
     <script>
-        function printPromot() {window.print();}
+        function printPromot() {
+            window.print();
+        }
     </script>
 </body>
 
