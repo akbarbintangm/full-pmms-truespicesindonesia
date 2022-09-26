@@ -332,13 +332,13 @@
                         <div class="form-group">
                             <label class="form-label">Pallet Number</label>
                             <div class="form-control-wrap">
-                                <select class="label-select label-select-summary form-control" data-search="on"></select>
+                                <select class="print-pallet-select form-control" data-search="on"></select>
                             </div>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Goods On Pallet Dated</label>
                             <div class="form-control-wrap">
-                                <input type="text" class="date form-control date-picker">
+                                <input type="text" class="date print-goods-date form-control date-picker">
                             </div>
                         </div>
                         <div class="row text-right">
@@ -589,6 +589,26 @@
                 placeholder: 'Pilih Isi Karung',
                 ajax: {
                     url: '{{ route('contains-production-wip-produksi') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('.print-pallet-select').select2({
+                allowClear: true,
+                placeholder: 'Pilih Pallet WIP',
+                ajax: {
+                    url: '{{ route('get-wip-produksi') }}',
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {
@@ -871,14 +891,17 @@
             });
             $(document).on('click', '.btn-pallet-print', function(e) {
                 e.preventDefault();
-                var url =
-                    '{{ route('wip-report') }}';
+                var wip = $('.print-pallet-select').val();
+                var date = $('.print-goods-date').val();
+                var url = '{{ route('wip-report') }}?wip=:wip&date=:date';
+                url = url.replace(':wip', wip);
+                url = url.replace(':date', date);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
-                $('.table').DataTable().ajax.reload(null, false);
-                reloadCountLabel();
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                reloadCountWIP();
+                resetFormsWIP();
                 reloadDotsNotifications();
-                resetInputForm();
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',

@@ -27,9 +27,9 @@ class WIPReports implements FromView, WithStyles
 {
     use Exportable;
 
-    public function pallet(int $idl)
+    public function wip(int $wip)
     {
-        $this->idl = $idl;
+        $this->wip = $wip;
         return $this;
     }
 
@@ -46,11 +46,8 @@ class WIPReports implements FromView, WithStyles
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
         $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
-
-        $sheet->getStyle(
-        'A8')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A9')->getFont()->setBold(true)->setSize('12');
-
         $sheet->getStyle('A12')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B12')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C12')->getFont()->setBold(true)->setSize('12');
@@ -74,8 +71,6 @@ class WIPReports implements FromView, WithStyles
                 ],
             ]
         ]);
-
-
         return $sheet;
     }
 
@@ -93,30 +88,46 @@ class WIPReports implements FromView, WithStyles
 
     public function view(): View
     {
-        // $pluckPalletNumber = DB::table('work_in_progress')->where('work_in_progress.id',$this->idl)->pluck('work_in_progress.id_pallet_production')->first();
-        // $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckPalletNumber)->pluck('labels.id_bahan_baku')->first();
-        // $dataSummary = DB::table('work_in_progress')
-        //     ->join('work_in_progress','work_in_progress.id', 'work_in_progress_details.id_work_in_progress')
-        //     ->join('ultraviolets', 'label_details.id_label', 'productions.id_label')
-        //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-        //     ->select(
-        //         'productions.*',
-        //         'label_details.label_detail',
-        //         'raw_materials.nama_bahan_baku'
-        //     )
-        //     ->where('productions.id', $this->idl)
-        //     ->where('label_details.id_label', $pluckPalletNumber)
-        //     ->where('labels.id',$pluckPalletNumber)
-        //     ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
-        //     ->where('raw_materials.id',$pluckRawMaterialTransfer)
-        //     //->where('productions.tanggal_permintaan', $this->date)
-        //     ->first();
-        // $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckPalletNumber)->pluck('production_details.berat_sak_tf')->count();
-        // $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckPalletNumber)->pluck('production_details.berat_netto_tf')->sum();
-        // $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckPalletNumber)->pluck('production_details.berat_bersih')->sum();
-        // $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckPalletNumber)->pluck('production_details.susut')->sum();
-        // $pluckDataLabel = DB::table('labels')->select('labels.label')->where('labels.id', $pluckPalletNumber)->pluck('labels.label')->first();
-        // $pluckDataProductName = DB::table('raw_materials')->select('raw_materials.nama_bahan_baku')->where('raw_materials.id', $pluckRawMaterialTransfer)->pluck('raw_materials.nama_bahan_baku')->first();
-        return view('report.wip-report');
+        $dataWIP = DB::table('work_in_progress')
+            ->join('ultraviolets','ultraviolets.id','work_in_progress.id_ultraviolet')
+            ->join('pallet_productions','pallet_productions.id','work_in_progress.id_pallet_production')
+            ->select(
+                'work_in_progress.id',
+                'work_in_progress.id_ultraviolet',
+                'work_in_progress.id_pallet_production',
+                'ultraviolets.label_ultraviolet',
+                'ultraviolets.produk_bahan_baku',
+                'pallet_productions.pallet_code',
+                'work_in_progress.total_karung',
+                'work_in_progress.max_contains',
+                'work_in_progress.status_contains',
+                'work_in_progress.status',
+                'work_in_progress.created_at')
+                ->where('work_in_progress.id',$this->wip)
+            ->first();
+        $dataDetailWIP = DB::table('work_in_progress_details')
+            ->join('work_in_progress','work_in_progress.id','work_in_progress_details.id_work_in_progress')
+            ->join('ultraviolets','ultraviolets.id','work_in_progress_details.id_ultraviolet')
+            ->join('pallet_productions','pallet_productions.id','work_in_progress_details.id_pallet_production')
+            ->select(
+                'work_in_progress_details.id',
+                'work_in_progress_details.id_ultraviolet',
+                'work_in_progress_details.id_pallet_production',
+                'ultraviolets.label_ultraviolet',
+                'ultraviolets.ketentuan_karung',
+                'ultraviolets.produk_bahan_baku',
+                'ultraviolets.created_at',
+                'pallet_productions.pallet_code',
+                'work_in_progress_details.no_bagian',
+                'work_in_progress_details.status',
+                'work_in_progress.status_contains'
+            )->where('work_in_progress_details.id_work_in_progress',$this->wip)
+            ->where('work_in_progress.id',$this->wip)
+            ->get();
+        return view('report.wip-report', [
+            'dataWIP' => $dataWIP,
+            'dataDetailWIP' => $dataDetailWIP,
+            'goodsOnPalletDated' => $this->date,
+        ]);
     }
 }

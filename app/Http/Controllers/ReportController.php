@@ -189,8 +189,11 @@ class ReportController extends Controller
 
     public function wip_report(Request $request)
     {
+        $fetchIDPallet = DB::table('work_in_progress')->where('id',$request['wip'])->pluck('id_pallet_production')->first();
+        $fetchCodePallet = DB::table('pallet_productions')->where('id',$fetchIDPallet)->pluck('pallet_code')->first();
+        $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
         $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new WIPReports)->download('Laporan Pallet - P1.xlsx');
+        $printExcel = (new WIPReports)->wip($request['wip'])->date($date)->download('Laporan Pallet - '.$replaceCodePallet.'.xlsx');
         if($printExcel) { return $printExcel; }
     }
 }

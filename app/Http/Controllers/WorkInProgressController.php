@@ -204,6 +204,39 @@ class WorkInProgressController extends Controller
         }
     }
 
+    public function get_wip(Request $request)
+    {
+        if($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('work_in_progress')->join('pallet_productions', 'pallet_productions.id', 'work_in_progress.id_pallet_production')->select('work_in_progress.*','pallet_productions.pallet_code')->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    if($tag->status_contains == 1) {
+                        $status = 'Available';
+                    } else {
+                        $status = 'Full';
+                    }
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code . ' (Status: '.$status.', Total Karung: '.$tag->total_karung.')'];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('work_in_progress')->join('pallet_productions', 'pallet_productions.id', 'work_in_progress.id_pallet_production')->select('work_in_progress.*','pallet_productions.pallet_code')->where('pallet_productions.pallet_code', 'LIKE', "%$term%")->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                if($tag->status_contains == 1) {
+                    $status = 'Available';
+                } else {
+                    $status = 'Full';
+                }
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code . ' (Status: '.$status.', Total Karung: '.$tag->total_karung.')'];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_finish_wip(Request $request)
     {
         if ($request->ajax()) {

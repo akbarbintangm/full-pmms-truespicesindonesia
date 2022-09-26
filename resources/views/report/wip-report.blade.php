@@ -48,7 +48,7 @@
                 </tr>
                 <tr>
                     <th align="left">Pallet Number</th>
-                    <td align="left">: P/2</td>
+                    <td align="left">: {{ $dataWIP->pallet_code }}</td>
                 </tr>
                 <tr>
                     <th align="left">Rack Number</th>
@@ -56,16 +56,16 @@
                 </tr>
                 <tr>
                     <th align="left">Goods On Pallet Dated</th>
-                    <td align="left">: {{ date("d/m/Y") }}</td>
+                    <td align="left">: {{ date('d/m/Y', strtotime($goodsOnPalletDated)) }}</td>
                 </tr>
                 <tr>
                     <th align="left">Goods Name</th>
-                    <td align="left">: KAYU MANIS BROKEN</td>
+                    <td align="left">: {{ $dataWIP->produk_bahan_baku }}</td>
                 </tr>
                 <tr>
                     <td colspan="5"></td>
                 </tr>
-                
+
             </thead>
         </table>
     </div>
@@ -81,13 +81,16 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td align="center">1</td>
-                    <td align="center">Y.CSB-YTO.028/19.11.20/Ai.2/001</td>
-                    <td align="center">25.2</td>
-                    <td align="center">19/11/2020</td>
-                    <td align="center"></td>
-                </tr>
+                @foreach ($dataDetailWIP as $dataDetailWIP)
+                    <tr>
+                        <td align="center">{{ $dataDetailWIP->no_bagian }}</td>
+                        <td align="center">{{ $dataDetailWIP->label_ultraviolet }}/{{ $dataDetailWIP->no_bagian }}</td>
+                        <td align="center">{{ $dataDetailWIP->ketentuan_karung }}</td>
+                        <td align="center">{{ date('d/m/Y', strtotime($dataDetailWIP->created_at)) }}</td>
+                        <td align="center"></td>
+                    </tr>
+                @endforeach
+
             </tbody>
         </table>
     </div>
