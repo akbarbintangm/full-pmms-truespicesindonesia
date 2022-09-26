@@ -1072,18 +1072,20 @@ class CuttingController extends Controller
                         ->where('id_production', $idp)
                         ->where('id_label', $idl)
                         ->where('no_bagian',$sid)
+                        ->where('total_reproses',$pluck_reprocess)
                         ->update(array(
                             'susut_cutting' => $shrinkCutting,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                     ));
-                    if ($calcShrinkCutting) {
+                    //if ($calcShrinkCutting) {
                         $dataSelectedCutting = DB::table('cuttings')
                             ->where('id', $zid)
                             ->where('id_share_line', $id)
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
                             ->where('no_bagian', $sid)
+                            ->where('total_reproses',$pluck_reprocess)
                             ->pluck('status_sorting')
                             ->first();
                         if ($dataSelectedCutting == 1) {
@@ -1115,9 +1117,9 @@ class CuttingController extends Controller
                                 ]);
                             return json_encode(['code' => 1, 'message' => 'Simpan Cutting Reject Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
                         }
-                    } else {
+                    /* } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal']);
-                    }
+                    } */
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal']);
                 }

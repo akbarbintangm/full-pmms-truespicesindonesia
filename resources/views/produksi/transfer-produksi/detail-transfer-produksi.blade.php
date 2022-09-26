@@ -399,9 +399,9 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            reloadCountDetailTransferProduction();
             reloadSumTotalSusut();
             reloadTotalDemand();
+            reloadCountDetailTransferProduction();
             var table = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
