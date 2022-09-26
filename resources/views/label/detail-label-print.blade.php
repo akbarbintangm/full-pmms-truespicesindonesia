@@ -194,14 +194,18 @@
                                                 <div class="col">
                                                     <div class="text-right">
                                                         @if (empty($countTotalSackWeight->berat_sak) || $countTotalSackWeight->berat_sak == null)
-                                                            <button class="print-all-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
+                                                            {{-- <button class="print-all-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
+                                                                    Label</span></button> --}}
+                                                            <button class="print-selected-row btn btn-primary mb-3 text-right" disabled="disabled"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button>
                                                             <button class="save-all-row btn btn-secondary mb-3 text-right" disabled="disabled"><em
                                                                     class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
                                                             <button type="button" class="add-first-row btn btn-info mb-3 text-right position-fixed z-10 mt-10" data-toggle="tooltip"
                                                                 data-placement="top" title="Tambah Label" disabled="disabled"><em class="icon ni ni-plus"></em></button>
                                                         @else
-                                                            <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
+                                                            {{-- <button class="print-all-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
+                                                                    Label</span></button> --}}
+                                                            <button class="print-selected-row btn btn-primary mb-3 text-right"><em class="icon ni ni-printer"></em><span>Print
                                                                     Label</span></button>
                                                             <button class="save-all-row btn btn-secondary mb-3 text-right"><em class="icon ni ni-chevron-right-fill-c"></em><span>Simpan</span></button>
                                                             <button type="button" class="add-first-row btn btn-info mb-3 text-right position-fixed z-10 mt-10" data-toggle="tooltip"
@@ -514,6 +518,8 @@
             var loop = 0;
             $('.add-first-row').attr('title', 'Anda harus pilih Berat Sak terlebih dahulu');
             $('.print-all-row').attr('disabled', 'disabled').attr('title',
+                'Anda harus pilih beberapa label terlebih dahulu');
+            $('.print-selected-row').attr('disabled', 'disabled').attr('title',
                 'Anda harus pilih beberapa label terlebih dahulu');
             $('.reset-all-row').on('click', function(e) {
                 e.preventDefault();
@@ -939,7 +945,8 @@
                 e.preventDefault();
                 location.href = '{{ route('save-detail-label-print', ['id' => $dataLabel->id]) }}';
             });
-            $(document).on('click', '.print-all-row', function(e) {
+            /* Sementara tidak dipakai */
+            /* $(document).on('click', '.print-all-row', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
                 $('.checker:checked').each(function(e) {
@@ -963,6 +970,32 @@
                     timer: 3000,
                     toast: true
                 });
+            }); */
+            $(document).on('click', '.print-selected-row', function(e) {
+                e.preventDefault();
+                var checksackdata = [];
+                $('.checker:checked').each(function(e) {
+                    checksackdata.push($(this).data('idx'));
+                });
+                var url_print_all = "{{ route('print-label-x') }}?label=:label&number=:number";
+                var id = '{{ $dataLabel->id }}';
+                separator = '-';
+                var new_checksackdata = checksackdata.join(separator);
+                url_print_all = url_print_all.replace(':label', id);
+                url_print_all = url_print_all.replace(':number', new_checksackdata);
+                /* centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes'); */
+                location.href = url_print_all;
+                reloadDotsNotifications();
+                getCountLabel();
+                getWeightsLabel();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Berhasil Print Beberapa Label',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
             });
             $('.table tbody').on('click', '.checker', function() {
                 if ($(this).prop('checked') != true) {
@@ -971,15 +1004,18 @@
                 let all_checked = $('.table tbody .checker:checked');
                 let status_print = (all_checked.length > 0);
                 $('.print-all-row').prop('disabled', !status_print);
+                $('.print-selected-row').prop('disabled', !status_print);
             });
             $(document).on('click', '.check-all', function() {
                 var checkAll = $('.check-all').prop('checked');
                 if (checkAll) {
                     $('.checker').prop('checked', true);
                     $('.print-all-row').removeAttr('disabled', 'disabled');
+                    $('.print-selected-row').removeAttr('disabled', 'disabled');
                 } else {
                     $('.checker').prop('checked', false);
                     $('.print-all-row').attr('disabled', 'disabled');
+                    $('.print-selected-row').attr('disabled', 'disabled');
                 }
             });
         });

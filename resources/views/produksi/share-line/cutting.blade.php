@@ -1403,7 +1403,7 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var id_share_line = '{{ $dataForPrintCutting->id_share_line }}';
+                var id_share_line = '{{ $dataForPrintCutting->id }}';
                 var id_production = '{{ $dataForPrintCutting->id_production }}';
                 var id_label = '{{ $dataForPrintCutting->id_label }}';
                 var url = '{{ route('cutting-day') }}?share_line=:share_line&production=:production&label=:label';

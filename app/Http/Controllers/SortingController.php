@@ -36,7 +36,7 @@ class SortingController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        $dataForPrintSorting = DB::table('sortings')->where('sortings.id_share_line',$id)->where('sortings.id_label',$idl)->where('sortings.id_production',$idp)->select('sortings.*')->first();
+        $dataForPrintSorting = DB::table('share_lines')->select('share_lines.*')->where('share_lines.id',$id)->where('share_lines.id_label',$idl)->where('share_lines.id_production',$idp)->first();
         $dataShareLine = DB::table('share_lines')
                             ->join('users as leader','leader.id','share_lines.id_leader')
                             ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')

@@ -1005,11 +1005,14 @@
                 });
                 var url_print_all =
                     "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
-                var url_print_all_without_save =
-                    "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                //var url_print_all_without_save = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_print_all_without_save = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
-                url_print_all_without_save = url_print_all_without_save.replace(':data', new_checksackdata);
+                url_print_all_without_save = url_print_all_without_save.replace(':number', new_checksackdata);
+                url_print_all_without_save = url_print_all_without_save.replace(':share_line', '{{ $dataShareLine->id }}');
+                url_print_all_without_save = url_print_all_without_save.replace(':production', '{{ $dataUltraviolet->id }}');
+                url_print_all_without_save = url_print_all_without_save.replace(':label', '{{ $dataUltraviolet->id_label }}');
                 $.ajax({
                     url: url_print_all,
                     type: 'GET',
@@ -1075,8 +1078,8 @@
                             $('.print-finish').addClass('text-center').html(
                                 '<div class="text-center"><iframe frameBorder="0" class="img-fluid" src="https://embed.lottiefiles.com/animation/5081"></iframe> <br><p class="text-secondary text-center font-weight-bold lead">Data Print Sudah Ada! Lihat Jendela Print!</p></div>'
                             );
-                            centeredPopup(url_print_all_without_save, 'myWindow', '1024', '600',
-                                'yes');
+                            //centeredPopup(url_print_all_without_save, 'myWindow', '1024', '600', 'yes');
+                            location.href = url_print_all_without_save;
                             reloadTableFinish();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
@@ -1142,13 +1145,15 @@
                     total_sack.push(parseInt($(this).find('.total-sack').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
                 });
-                var url_update_all =
-                    "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
-                var url_print_all =
-                    "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_update_all = "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                //var url_print_all = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_print_all = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = sid.join(separator);
-                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                url_print_all = url_print_all.replace(':number', new_checksackdata);
+                url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
+                url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
+                url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
                 $.ajax({
                     url: url_update_all,
                     type: 'GET',
@@ -1185,7 +1190,8 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            location.href = url_print_all;
                             reloadTableFinish();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
@@ -1223,11 +1229,14 @@
                 });
                 var url_print_all_reject =
                     "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
-                var url_print_all =
-                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
-                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                url_print_all = url_print_all.replace(':number', new_checksackdata);
+                url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
+                url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
+                url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
                 $.ajax({
                     url: url_print_all_reject,
                     type: 'GET',
@@ -1260,7 +1269,8 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            location.href = url_print_all;
                             reloadTableFinish();
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
@@ -1530,7 +1540,7 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var id_share_line = '{{ $dataForPrintUltraviolet->id_share_line }}';
+                var id_share_line = '{{ $dataForPrintUltraviolet->id }}';
                 var id_production = '{{ $dataForPrintUltraviolet->id_production }}';
                 var id_label = '{{ $dataForPrintUltraviolet->id_label }}';
                 var url = '{{ route('ultraviolet-day') }}?share_line=:share_line&production=:production&label=:label';

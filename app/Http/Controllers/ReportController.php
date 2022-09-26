@@ -12,6 +12,10 @@ use App\Exports\TransferReportsSummary;
 use App\Exports\UVReportsGlobal;
 use App\Exports\WIPReports;
 
+use App\Exports\LabelX;
+use App\Exports\LabelY;
+use App\Exports\LabelZ;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -29,6 +33,33 @@ use Maatwebsite\Excel\Facades\Excel;
 
 class ReportController extends Controller
 {
+    public function label_x(Request $request)
+    {
+        $number = str_replace('-',',',$request['number']);
+        $numbers = explode(',',$number);
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new LabelX)->label($request['label'])->number($numbers)->download('Data Label Incoming | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
+    }
+
+    public function label_y(Request $request)
+    {
+        $number = str_replace('-',',',$request['number']);
+        $numbers = explode(',',$number);
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new LabelY)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Finish Ultraviolet | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
+    }
+
+    public function label_z(Request $request)
+    {
+        $number = str_replace('-',',',$request['number']);
+        $numbers = explode(',',$number);
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Reject Ultraviolet | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
+    }
+
     public function incoming_global(Request $request)
     {
         $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
@@ -82,7 +113,7 @@ class ReportController extends Controller
 
     public function ultraviolet_day(Request $request)
     {
-        $pluckNumberUltraviolet = DB::table('ultraviolets')
+        /* $pluckNumberUltraviolet = DB::table('ultraviolets')
             ->select('ultraviolets.no_bagian')
             ->where('ultraviolets.id_share_line', $request['share_line'])
             ->where('ultraviolets.id_production', $request['production'])
@@ -150,7 +181,7 @@ class ReportController extends Controller
                 'reject_total' => $totalWeightRejectUltraviolet,
                 'shrink' => $shrinkFinishUltraviolet,
             ]);
-        }
+        } */
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
         $printExcel = (new UVReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan UV | '.$fetchLabel.'.xlsx');
         if($printExcel) { return $printExcel; }
@@ -162,6 +193,4 @@ class ReportController extends Controller
         $printExcel = (new WIPReports)->download('Laporan Pallet - P1.xlsx');
         if($printExcel) { return $printExcel; }
     }
-
-
 }

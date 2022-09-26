@@ -1303,7 +1303,7 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                var id_share_line = '{{ $dataForPrintSorting->id_share_line }}';
+                var id_share_line = '{{ $dataForPrintSorting->id }}';
                 var id_production = '{{ $dataForPrintSorting->id_production }}';
                 var id_label = '{{ $dataForPrintSorting->id_label }}';
                 var url = '{{ route('sorting-day') }}?share_line=:share_line&production=:production&label=:label';

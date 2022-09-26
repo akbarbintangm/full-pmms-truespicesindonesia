@@ -380,6 +380,10 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
+        /* Print Labels */
+        Route::get('/reports/print/labels/x', 'label_x')->name('print-label-x');
+        Route::get('/reports/print/labels/y', 'label_y')->name('print-label-y');
+        Route::get('/reports/print/labels/z', 'label_z')->name('print-label-z');
         /* Incoming */
         Route::get('/reports/incoming/global', 'incoming_global')->name('incoming-global');
         Route::get('/reports/incoming/summary', 'incoming_summary')->name('incoming-summary');
