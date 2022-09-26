@@ -1227,8 +1227,7 @@
                     checksackdata.push($(this).data('idx'));
                     products.push($(this).data('products'));
                 });
-                var url_print_all_reject =
-                    "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all_reject = "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';

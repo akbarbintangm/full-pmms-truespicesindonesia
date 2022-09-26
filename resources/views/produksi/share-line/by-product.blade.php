@@ -523,10 +523,15 @@
             });
             $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
-                var new_checksackdata = $(this).data('idx');
-                var url_print_all = '{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}';
-                url_print_all = url_print_all.replace(':data', new_checksackdata);
-                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                var checksackdata = $(this).data('idx');
+                //var url_print_all = '{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}';
+                var url_print_all = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                url_print_all = url_print_all.replace(':number', checksackdata);
+                url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
+                url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
+                url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
+                //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                location.href = url_print_all;
                 reloadDotsNotifications();
                 Swal.fire({
                     position: 'top-end',
@@ -585,11 +590,14 @@
                 });
                 var url_print_all_reject =
                     "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
-                var url_print_all =
-                    "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
+                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
-                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                url_print_all = url_print_all.replace(':number', new_checksackdata);
+                url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
+                url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
+                url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
                 $.ajax({
                     url: url_print_all_reject,
                     type: 'GET',
@@ -621,7 +629,8 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
-                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                            location.href = url_print_all;
                             reloadTotalFinishUltraviolet();
                             reloadTotalRejectUltraviolet();
                             reloadTableSortingCutting();
@@ -670,7 +679,8 @@
                                         //error.play();
                                         //clearconsole();
                                     } else if (data.code == 1) {
-                                        centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                                        //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                                        location.href = url_print_all;
                                         reloadTotalFinishUltraviolet();
                                         reloadTotalRejectUltraviolet();
                                         reloadTableSortingCutting();
