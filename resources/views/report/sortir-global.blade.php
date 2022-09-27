@@ -26,6 +26,7 @@
 </head>
 
 <body class="A4 landscape">
+    {{-- Desain PDF --}}
     <section class="sheet padding-10mm">
         <div class="mx-auto" align="center">
             <img src="{{ asset('lib/images/logo-full.png') }}" width="100" class="mb-2" alt="">
@@ -181,6 +182,7 @@
         </div>
     </section>
 
+    {{-- Desain Excel --}}
     {{-- <div class="table-responsive my-5 px-5">
         <table class="table">
             <thead class="table-dark text-center">
