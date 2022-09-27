@@ -103,58 +103,6 @@
                 </tr>
             </thead>
             <tbody class="text-center">
-                {{-- <tr>
-                    <td align="center">no_bagian</td>
-                    <td align="center">label_detail</td>
-                    <td align="center">by_product_finish_good</td>
-                    <td align="center">berat_bruto_finish_goods</td>
-                    <td align="center">berat_netto_finish_goods</td>
-                    <td align="center">by_product_reject</td>
-                    <td align="center">berat_bruto_reject</td>
-                    <td align="center">berat_netto_reject</td>
-                    <td align="center">susut_sorting</td>
-                </tr> --}}
-                {{-- @foreach ($dataCutting as $dataCutting)
-                    <tr>
-                        <td align="center">{{ $dataCutting->no_bagian }}</td>
-                        <td align="center">{{ $dataCutting->label_detail }}</td>
-                        @if ($dataCutting->total_reproses >= 1)
-                            @if ($dataCutting->status_sorting == 1)
-                                <td align="center">{{ $dataCutting->produk_bahan_baku }} (R{{ $dataCutting->total_reproses }})</td>
-                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
-                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
-                                <td align="center"></td>
-                                <td align="center"></td>
-                                <td align="center"></td>
-                            @elseif ($dataCutting->status_sorting == 0)
-                                <td align="center"></td>
-                                <td align="center"></td>
-                                <td align="center"></td>
-                                <td align="center">{{ $dataCutting->produk_bahan_baku }} (R{{ $dataCutting->total_reproses }})</td>
-                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
-                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
-                            @endif
-                        @elseif ($dataCutting->total_reproses == 0)
-                            @if ($dataCutting->status_sorting == 1)
-                                <td align="center">{{ $dataCutting->produk_bahan_baku }}</td>
-                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
-                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
-                                <td align="center"></td>
-                                <td align="center"></td>
-                                <td align="center"></td>
-                            @elseif ($dataCutting->status_sorting == 0)
-                                <td align="center"></td>
-                                <td align="center"></td>
-                                <td align="center"></td>
-                                <td align="center">{{ $dataCutting->produk_bahan_baku }}</td>
-                                <td align="center">{{ $dataCutting->berat_bruto_cutting }}</td>
-                                <td align="center">{{ $dataCutting->berat_netto_cutting }}</td>
-                            @endif
-                        @endif
-                        <td align="center">{{ $dataCutting->susut_cutting }}</td>
-                    </tr>
-                @endforeach --}}
-
                 @foreach (json_decode($dataCuttingArray) as $key => $dataCuttingArray)
                     <tr>
                         <td align="center">{{ $dataCuttingArray->number }}</td>

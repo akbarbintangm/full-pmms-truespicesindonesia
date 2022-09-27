@@ -798,6 +798,13 @@ class CuttingController extends Controller
                     ->where('id_label', $idl)
                     ->pluck('no_bagian')
                     ->first();
+                $pluck_no_urut[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('no_urut')
+                    ->first();
                 $pluck_product[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
@@ -832,6 +839,7 @@ class CuttingController extends Controller
                     'id_production' => $idp,
                     'id_label' => $idl,
                     'no_bagian' => $pluck_no_bagian[$key],
+                    'no_urut' => $pluck_no_urut[$key],
                     'produk_bahan_baku' => $pluck_product[$key],
                     'berat_bruto_cutting' => 0,
                     'berat_keranjang_cutting' => 0,
@@ -911,6 +919,13 @@ class CuttingController extends Controller
                     ->where('id_label', $idl)
                     ->pluck('no_bagian')
                     ->first();
+                $pluck_no_urut[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('no_urut')
+                    ->first();
                 $pluck_product[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
@@ -945,6 +960,7 @@ class CuttingController extends Controller
                     'id_production' => $idp,
                     'id_label' => $idl,
                     'no_bagian' => $pluck_no_bagian[$key],
+                    'no_urut' => $pluck_no_urut[$key],
                     'produk_bahan_baku' => $pluck_product[$key],
                     'berat_bruto_cutting' => 0,
                     'berat_keranjang_cutting' => 0,

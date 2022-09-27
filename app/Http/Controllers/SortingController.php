@@ -683,11 +683,13 @@ class SortingController extends Controller
             if($check_data) {
                 if(!$get_id_sorting && !$check_lines) {
                     foreach ($products as $key=>$product) {
+                        $newKey = $key+1;
                         $dataSorting[] = [
                             'id_share_line' => $id,
                             'id_production' => $idp,
                             'id_label' => $idl,
                             'no_bagian' => $get_no_bagian,
+                            'no_urut' => $newKey,
                             'produk_bahan_baku' => $product,
                             'berat_bruto_sorting' => 0,
                             'berat_keranjang_sorting' => 0,
@@ -777,12 +779,22 @@ class SortingController extends Controller
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
                 } else if($transfer_reprocess) {
+                    $pluckLastNumber = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.status_sorting',1)
+                            ->latest('sortings.id')
+                            ->pluck('sortings.no_urut')
+                            ->first();
                     foreach ($products as $key=>$product) {
+                        $newKey = $key+1+$pluckLastNumber;
                         $dataSortingReprocess[] = [
                             'id_share_line' => $id,
                             'id_production' => $idp,
                             'id_label' => $idl,
                             'no_bagian' => $get_no_bagian,
+                            'no_urut' => $newKey,
                             'produk_bahan_baku' => $product,
                             'berat_bruto_sorting' => 0,
                             'berat_keranjang_sorting' => 0,
@@ -974,11 +986,13 @@ class SortingController extends Controller
                 if($check_finish_sorting) {
                     if(!$get_id_sorting) {
                         foreach ($products as $key=>$product) {
+                            $newKey = $key+1;
                             $dataSorting[] = [
                                 'id_share_line' => $id,
                                 'id_production' => $idp,
                                 'id_label' => $idl,
                                 'no_bagian' => $get_no_bagian,
+                                'no_urut' => $newKey,
                                 'produk_bahan_baku' => $product,
                                 'berat_bruto_sorting' => 0,
                                 'berat_keranjang_sorting' => 0,
@@ -1068,12 +1082,22 @@ class SortingController extends Controller
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                         }
                     } else if($transfer_reprocess) {
+                        $pluckLastNumber = DB::table('sortings')
+                            ->where('sortings.id_share_line', $id)
+                            ->where('sortings.id_production', $idp)
+                            ->where('sortings.id_label', $idl)
+                            ->where('sortings.status_sorting',0)
+                            ->latest('sortings.id')
+                            ->pluck('sortings.no_urut')
+                            ->first();
                         foreach ($products as $key=>$product) {
+                            $newKey = $key+1+$pluckLastNumber;
                             $dataSortingReprocess[] = [
                                 'id_share_line' => $id,
                                 'id_production' => $idp,
                                 'id_label' => $idl,
                                 'no_bagian' => $get_no_bagian,
+                                'no_urut' => $newKey,
                                 'produk_bahan_baku' => $product,
                                 'berat_bruto_sorting' => 0,
                                 'berat_keranjang_sorting' => 0,
