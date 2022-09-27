@@ -27,18 +27,6 @@ class UVReportsGlobal implements FromView, WithStyles
 {
     use Exportable;
 
-    protected $data_ultraviolet;
-
-    public function data_ultraviolet($data_ultraviolet)
-    {
-        $this->data_ultraviolet = $data_ultraviolet;
-    }
-
-    public function collection()
-    {
-        return collect($this->data_ultraviolet);
-    }
-
     public function label(int $label)
     {
         $this->label = $label;
@@ -219,13 +207,12 @@ class UVReportsGlobal implements FromView, WithStyles
             ->where('productions.id', $this->production)
             ->where('share_lines.id', $this->share_line)
             ->get();
-        /* $pluckNumberUltraviolet = DB::table('ultraviolets')
+        $pluckNumberUltraviolet = DB::table('ultraviolets')
             ->select('ultraviolets.no_bagian')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
-            ->get()
-            ->groupBy('ultraviolets.no_bagian');
+            ->get();
         $dataUVArray = [];
         $dataUVArray = array_fill_keys(array_keys($dataUVArray), 0);
         foreach($pluckNumberUltraviolet as $key=>$pluckNumberUltraviolet) {
@@ -262,12 +249,13 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.no_bagian',$newNumber)
                 ->pluck('ultraviolets.susut_ultraviolet')
                 ->first();
-            $productFinishReject = DB::table('ultraviolets')
+            $productRejectUltraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 ->where('ultraviolets.no_bagian',$newNumber)
+                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
             $totalWeightRejectUltraviolet = DB::table('ultraviolets')
@@ -276,6 +264,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
                 ->where('ultraviolets.no_bagian',$newNumber)
+                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
                 ->pluck('ultraviolets.total_berat')
                 ->first();
             array_push($dataUVArray, [
@@ -283,11 +272,11 @@ class UVReportsGlobal implements FromView, WithStyles
                 'product_finish' => $productFinishUltraviolet,
                 'finish_total' => $totalWeightFinishUltraviolet,
                 'finish_netto' => $nettoWeightFinishUltraviolet,
-                'product_reject' => $productFinishReject,
+                'product_reject' => $productRejectUltraviolet,
                 'reject_total' => $totalWeightRejectUltraviolet,
                 'shrink' => $shrinkFinishUltraviolet,
             ]);
-        } */
+        }
         $pluckFirstUltraviolet = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -318,13 +307,12 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereIn('users.id',$explodedUserLine)
             ->get();
         return view('report.uv-global', [
-            //'data_ultraviolet' => $data_ultraviolet,
             'getLabels' => $getLabels,
             'dataShareLine' => $dataShareLine,
             'usersForLine' => $usersForLine,
             'pluckFirstUltraviolet' => $pluckFirstUltraviolet,
             'pluckLastUltraviolet' => $pluckLastUltraviolet,
             'dataUltraviolet' => $dataUltraviolet
-        ]);
+        ])->with('dataUVArray', json_encode($dataUVArray, true));
     }
 }

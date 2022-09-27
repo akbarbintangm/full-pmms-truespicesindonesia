@@ -217,6 +217,128 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('crackings.id_production', $this->production)
             ->where('crackings.id_label', $this->label)
             ->get();
+        $pluckNumberCutting = DB::table('cuttings')
+            ->select('cuttings.id','cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.total_reproses')
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            ->get();
+        $dataCuttingArray = [];
+        $dataCuttingArray = array_fill_keys(array_keys($dataCuttingArray), 0);
+        foreach($pluckNumberCutting as $key=>$pluckNumberCutting) {
+            $newNumber = $key;
+            $labelCutting = DB::table('cuttings')
+                ->join('label_details', 'label_details.id_label', 'cuttings.id_label')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('label_details.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->pluck('label_details.label_detail')
+                ->first();
+            $productFinishCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('cuttings.status_sorting',1)
+                ->pluck('cuttings.produk_bahan_baku')
+                ->first();
+            $nettoFinishSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberCutting->produk_bahan_baku)
+                ->where('sortings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('sortings.status_sorting',1)
+                ->pluck('sortings.berat_netto_sorting')
+                ->first();
+            $nettoFinishCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('cuttings.status_sorting',1)
+                ->pluck('cuttings.berat_netto_cutting')
+                ->first();
+            $reprocessFinishCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('cuttings.status_sorting',1)
+                ->pluck('cuttings.total_reproses')
+                ->first();
+            $productRejectCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('cuttings.status_sorting',0)
+                ->pluck('cuttings.produk_bahan_baku')
+                ->first();
+            $nettoRejectSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberCutting->produk_bahan_baku)
+                ->where('sortings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('sortings.status_sorting',0)
+                ->pluck('sortings.berat_netto_sorting')
+                ->first();
+            $nettoRejectCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('cuttings.status_sorting',0)
+                ->pluck('cuttings.berat_netto_cutting')
+                ->first();
+            $reprocessRejectCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.id',$pluckNumberCutting->id)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('cuttings.status_sorting',0)
+                ->pluck('cuttings.total_reproses')
+                ->first();
+            $shrinkCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
+                ->pluck('cuttings.susut_cutting')
+                ->first();
+            array_push($dataCuttingArray, [
+                'number' => $pluckNumberCutting->no_bagian,
+                'label' => $labelCutting,
+                'product_finish' => $productFinishCutting,
+                'netto_finish_sorting' => $nettoFinishSorting,
+                'netto_finish' => $nettoFinishCutting,
+                'reprocess_finish' => $reprocessFinishCutting,
+                'product_reject' => $productRejectCutting,
+                'netto_reject_sorting' => $nettoRejectSorting,
+                'netto_reject' => $nettoRejectCutting,
+                'reprocess_reject' => $reprocessRejectCutting,
+                'shrink' => $shrinkCutting
+            ]);
+        }
         $pluckLastSorting = DB::table('sortings')
             ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
@@ -253,6 +375,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
             'usersForLine' => $usersForLine,
             'pluckLastSorting' => $pluckLastSorting,
             'pluckLastCutting' => $pluckLastCutting
-        ]);
+        ])->with('dataCuttingArray', json_encode($dataCuttingArray, true));
     }
 }

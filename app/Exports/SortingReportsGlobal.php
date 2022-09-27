@@ -239,7 +239,7 @@ class SortingReportsGlobal implements FromView, WithStyles
             ->join('productions', 'productions.id', 'sortings.id_production')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             ->join('crackings', 'crackings.no_bagian', 'sortings.no_bagian')
-            ->select('sortings.*','label_details.label_detail','label_details.berat_sak','crackings.berat_netto_cracking',)
+            ->select('sortings.*','label_details.label_detail','label_details.berat_sak','crackings.berat_netto_cracking')
             ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
@@ -249,6 +249,118 @@ class SortingReportsGlobal implements FromView, WithStyles
             ->where('crackings.id_production', $this->production)
             ->where('crackings.id_label', $this->label)
             ->get();
+        $pluckNumberSorting = DB::table('sortings')
+            ->select('sortings.id','sortings.produk_bahan_baku','sortings.no_bagian','sortings.total_reproses')
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->get();
+        $dataSortingArray = [];
+        $dataSortingArray = array_fill_keys(array_keys($dataSortingArray), 0);
+        foreach($pluckNumberSorting as $key=>$pluckNumberSorting) {
+            $newNumber = $key;
+            $labelSorting = DB::table('sortings')
+                ->join('label_details', 'label_details.id_label', 'sortings.id_label')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('label_details.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->pluck('label_details.label_detail')
+                ->first();
+            $totalCracking = DB::table('crackings')
+                ->where('crackings.id_production', $this->production)
+                ->where('crackings.id_label', $this->label)
+                ->where('crackings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->pluck('crackings.berat_netto_cracking')
+                ->first();
+            $sackWeight = DB::table('label_details')
+                ->where('label_details.id_label', $this->label)
+                ->pluck('label_details.berat_sak')
+                ->first();
+            $productFinishSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->where('sortings.status_sorting',1)
+                ->pluck('sortings.produk_bahan_baku')
+                ->first();
+            $nettoFinishSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->where('sortings.status_sorting',1)
+                ->pluck('sortings.berat_netto_sorting')
+                ->first();
+            $reprocessFinishSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->where('sortings.status_sorting',1)
+                ->pluck('sortings.total_reproses')
+                ->first();
+            $productRejectSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->where('sortings.status_sorting',0)
+                ->pluck('sortings.produk_bahan_baku')
+                ->first();
+            $nettoRejectSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->where('sortings.status_sorting',0)
+                ->pluck('sortings.berat_netto_sorting')
+                ->first();
+            $reprocessRejectSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.id',$pluckNumberSorting->id)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->where('sortings.total_reproses',$pluckNumberSorting->total_reproses)
+                ->where('sortings.status_sorting',0)
+                ->pluck('sortings.total_reproses')
+                ->first();
+            $shrinkSorting = DB::table('sortings')
+                ->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.no_bagian',$pluckNumberSorting->no_bagian)
+                ->pluck('sortings.susut_sorting')
+                ->first();
+            array_push($dataSortingArray, [
+                'number' => $pluckNumberSorting->no_bagian,
+                'label' => $labelSorting,
+                'cracking_weight' => $totalCracking,
+                'sack_weight' => $sackWeight,
+                'product_finish' => $productFinishSorting,
+                'netto_finish' => $nettoFinishSorting,
+                'reprocess_finish' => $reprocessFinishSorting,
+                'product_reject' => $productRejectSorting,
+                'netto_reject' => $nettoRejectSorting,
+                'reprocess_reject' => $reprocessRejectSorting,
+                'shrink' => $shrinkSorting
+            ]);
+        }
         $pluckLastSorting = DB::table('sortings')
             ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
@@ -277,6 +389,6 @@ class SortingReportsGlobal implements FromView, WithStyles
             'dataShareLine' => $dataShareLine,
             'usersForLine' => $usersForLine,
             'pluckLastSorting' => $pluckLastSorting
-        ]);
+        ])->with('dataSortingArray', json_encode($dataSortingArray, true));
     }
 }

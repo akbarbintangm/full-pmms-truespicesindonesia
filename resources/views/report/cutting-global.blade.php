@@ -47,43 +47,41 @@
                     <th align="left">Tgl. Produksi / Shift</th>
                     <td align="left">: {{ date('l, d F Y', strtotime($dataShareLine->created_at)) }} / {{ $dataShareLine->shift }}</td>
                     <td></td>
-                    <td align="left">2. Anggota 1 (Anggota)</td>
+                    <td align="left" rowspan="7" style="vertical-align:text-top; width: 100%">
+                        @foreach ($usersForLine as $key => $usersForLine)
+                            {{ $key + 2 }}. {{ $usersForLine->name }} (Anggota) <br>
+                        @endforeach
+                    </td>
                 </tr>
                 <tr>
                     <th align="left">Supervisor / Line</th>
                     <td align="left">: {{ $dataShareLine->supervisor }} / {{ $dataShareLine->leader }}</td>
                     <td></td>
-                    <td align="left">3. Anggota 2 (Anggota)</td>
                 </tr>
                 <tr>
                     <th align="left">Proses Produksi</th>
                     <td align="left">: Cutting</td>
                     <td></td>
-                    <td align="left">4. Anggota 3 (Anggota)</td>
                 </tr>
                 <tr>
                     <th align="left">Jam Masuk - Selesai</th>
                     <td align="left">: {{ date('H:i', strtotime($pluckLastSorting)) }} - {{ date('H:i', strtotime($pluckLastCutting)) }} WIB</td>
                     <td></td>
-                    <td align="left">5. Anggota 4 (Anggota)</td>
                 </tr>
                 <tr>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td align="left">6. Anggota 5 (Anggota)</td>
                 </tr>
                 <tr>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td align="left">7. Anggota 6 (Anggota)</td>
                 </tr>
                 <tr>
                     <td></td>
                     <td></td>
                     <td></td>
-                    <td align="left">8. Anggota 7 (Anggota)</td>
                 </tr>
                 <tr>
                     <td colspan="7"></td>
@@ -116,7 +114,7 @@
                     <td align="center">berat_netto_reject</td>
                     <td align="center">susut_sorting</td>
                 </tr> --}}
-                @foreach ($dataCutting as $dataCutting)
+                {{-- @foreach ($dataCutting as $dataCutting)
                     <tr>
                         <td align="center">{{ $dataCutting->no_bagian }}</td>
                         <td align="center">{{ $dataCutting->label_detail }}</td>
@@ -154,6 +152,28 @@
                             @endif
                         @endif
                         <td align="center">{{ $dataCutting->susut_cutting }}</td>
+                    </tr>
+                @endforeach --}}
+
+                @foreach (json_decode($dataCuttingArray) as $key => $dataCuttingArray)
+                    <tr>
+                        <td align="center">{{ $dataCuttingArray->number }}</td>
+                        <td align="center">{{ $dataCuttingArray->label }}</td>
+                        @if ($dataCuttingArray->reprocess_finish == 0)
+                            <td align="center">{{ $dataCuttingArray->product_finish }}</td>
+                        @elseif ($dataCuttingArray->reprocess_finish >= 1)
+                            <td align="center">{{ $dataCuttingArray->product_finish }} (R{{ $dataCuttingArray->reprocess_finish }})</td>
+                        @endif
+                        <td align="center">{{ $dataCuttingArray->netto_finish_sorting }}</td>
+                        <td align="center">{{ $dataCuttingArray->netto_finish }}</td>
+                        @if ($dataCuttingArray->reprocess_reject == 0)
+                            <td align="center">{{ $dataCuttingArray->product_reject }}</td>
+                        @elseif ($dataCuttingArray->reprocess_reject >= 1)
+                            <td align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
+                        @endif
+                        <td align="center">{{ $dataCuttingArray->netto_reject_sorting }}</td>
+                        <td align="center">{{ $dataCuttingArray->netto_reject }}</td>
+                        <td align="center">{{ $dataCuttingArray->shrink }}</td>
                     </tr>
                 @endforeach
             </tbody>
