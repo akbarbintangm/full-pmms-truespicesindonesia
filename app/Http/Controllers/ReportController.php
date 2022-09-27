@@ -99,9 +99,10 @@ class ReportController extends Controller
 
     public function sorting_day(Request $request)
     {
-        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new SortingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Sortir | '.$fetchLabel.'.xlsx');
-        if($printExcel) { return $printExcel; }
+        // $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        // $printExcel = (new SortingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Sortir | '.$fetchLabel.'.xlsx');
+        // if($printExcel) { return $printExcel; }
+        return view('report.sortir-global');
     }
 
     public function cutting_day(Request $request)
