@@ -673,8 +673,8 @@ class SortingController extends Controller
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.no_bagian', $get_no_bagian)
-                ->where('reprocesses.transfer_finish_sorting',0)
-                ->latest()
+                //->where('reprocesses.transfer_finish_sorting',0)
+                ->latest('reprocesses.id')
                 ->pluck('reprocesses.total_reproses')
                 ->first();
             if($pluck_reprocess) {
@@ -781,17 +781,18 @@ class SortingController extends Controller
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
                 } else if($transfer_reprocess) {
-                    $pluckLastNumber = DB::table('sortings')
+                    foreach ($products as $key=>$product) {
+                        $pluckLastNumber = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
                             ->where('sortings.id_production', $idp)
                             ->where('sortings.id_label', $idl)
                             ->where('sortings.no_bagian', $get_no_bagian)
+                            ->where('sortings.produk_bahan_baku', $product)
                             ->where('sortings.status_sorting',1)
-                            ->latest('sortings.id')
+                            /* ->latest('sortings.id') */
                             ->pluck('sortings.no_urut')
                             ->first();
-                    foreach ($products as $key=>$product) {
-                        $newKey = $key+1+$pluckLastNumber;
+                        $newKey = /* $key+1+ */$pluckLastNumber;
                         $dataSortingReprocess[] = [
                             'id_share_line' => $id,
                             'id_production' => $idp,
@@ -979,8 +980,8 @@ class SortingController extends Controller
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
                 ->where('reprocesses.no_bagian', $get_no_bagian)
-                ->where('reprocesses.transfer_reject_sorting',0)
-                ->latest()
+                //->where('reprocesses.transfer_reject_sorting',0)
+                ->latest('reprocesses.id')
                 ->pluck('reprocesses.total_reproses')
                 ->first();
             if($pluck_reprocess) {
@@ -1088,17 +1089,18 @@ class SortingController extends Controller
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                         } */
                     } else if($transfer_reprocess) {
-                        $pluckLastNumber = DB::table('sortings')
-                            ->where('sortings.id_share_line', $id)
-                            ->where('sortings.id_production', $idp)
-                            ->where('sortings.id_label', $idl)
-                            ->where('sortings.no_bagian', $get_no_bagian)
-                            ->where('sortings.status_sorting',0)
-                            ->latest('sortings.id')
-                            ->pluck('sortings.no_urut')
-                            ->first();
                         foreach ($products as $key=>$product) {
-                            $newKey = $key+1+$pluckLastNumber;
+                            $pluckLastNumber = DB::table('sortings')
+                                ->where('sortings.id_share_line', $id)
+                                ->where('sortings.id_production', $idp)
+                                ->where('sortings.id_label', $idl)
+                                ->where('sortings.no_bagian', $get_no_bagian)
+                                ->where('sortings.produk_bahan_baku', $product)
+                                ->where('sortings.status_sorting',0)
+                                /* ->latest('sortings.id') */
+                                ->pluck('sortings.no_urut')
+                                ->first();
+                            $newKey = /* $key+1+ */$pluckLastNumber;
                             $dataSortingReprocess[] = [
                                 'id_share_line' => $id,
                                 'id_production' => $idp,

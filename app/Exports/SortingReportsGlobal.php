@@ -258,8 +258,10 @@ class SortingReportsGlobal implements FromView, WithStyles
             ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
-            ->where('sortings.status_sorting',1)
-            ->whereNot('sortings.status',[2])
+            ->where('sortings.status_sorting', 1)
+            ->where('sortings.total_reproses', 0)
+            ->whereNot('sortings.status',2)
+            ->whereNot('sortings.total_reproses','>=',1)
             ->groupBy(['sortings.produk_bahan_baku'])
             ->pluck('sortings.no_urut')
             ->count();
@@ -268,8 +270,10 @@ class SortingReportsGlobal implements FromView, WithStyles
             ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
-            ->where('sortings.status_sorting',0)
-            ->whereNot('sortings.status',[2])
+            ->where('sortings.status_sorting', 0)
+            ->where('sortings.total_reproses', 0)
+            ->whereNot('sortings.status',2)
+            ->whereNot('sortings.total_reproses','>=',1)
             ->groupBy(['sortings.produk_bahan_baku'])
             ->pluck('sortings.no_urut')
             ->count();
@@ -286,21 +290,25 @@ class SortingReportsGlobal implements FromView, WithStyles
         if($totalMaxFinish >= $totalMaxReject) {
             $numberID = $totalMaxFinish;
             $fetchSortings = DB::table('sortings')
-                ->select('sortings.no_bagian','sortings.no_urut')
+                ->select('sortings.produk_bahan_baku','sortings.no_bagian','sortings.no_urut')
                 ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 ->where('sortings.status_sorting', 1)
+                ->where('sortings.total_reproses', 0)
+                ->whereNot('sortings.status',2)
                 ->whereNot('sortings.total_reproses','>=',1)
                 ->get();
         } else if ($totalMaxFinish <= $totalMaxReject) {
             $numberID = $totalMaxReject;
             $fetchSortings = DB::table('sortings')
-                ->select('sortings.no_bagian','sortings.no_urut')
+                ->select('sortings.produk_bahan_baku','sortings.no_bagian','sortings.no_urut')
                 ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
                 ->where('sortings.status_sorting', 0)
+                ->where('sortings.total_reproses', 0)
+                ->whereNot('sortings.status',2)
                 ->whereNot('sortings.total_reproses','>=',1)
                 ->get();
         }
@@ -333,7 +341,8 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ->where('sortings.status_sorting',1)
                 ->where('sortings.no_bagian', $fetchSortings->no_bagian)
                 ->where('sortings.no_urut', $fetchSortings->no_urut)
-                ->whereNot('sortings.status',[2])
+                ->where('sortings.total_reproses',0)
+                ->whereNot('sortings.status',2)
                 ->pluck('sortings.produk_bahan_baku')
                 ->first();
             $getNettoFinish = DB::table('sortings')
@@ -344,7 +353,7 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ->where('sortings.no_bagian', $fetchSortings->no_bagian)
                 //->where('sortings.no_urut', $fetchSortings->no_urut)
                 ->where('sortings.produk_bahan_baku',$getProductFinish)
-                ->whereNot('sortings.status',[2])
+                ->whereNot('sortings.status',2)
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $getProductReject = DB::table('sortings')
@@ -354,7 +363,8 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ->where('sortings.status_sorting',0)
                 ->where('sortings.no_bagian', $fetchSortings->no_bagian)
                 ->where('sortings.no_urut', $fetchSortings->no_urut)
-                ->whereNot('sortings.status',[2])
+                ->where('sortings.total_reproses',0)
+                ->whereNot('sortings.status',2)
                 ->pluck('sortings.produk_bahan_baku')
                 ->first();
             $getNettoReject = DB::table('sortings')
@@ -365,7 +375,7 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ->where('sortings.no_bagian', $fetchSortings->no_bagian)
                 //->where('sortings.no_urut', $fetchSortings->no_urut)
                 ->where('sortings.produk_bahan_baku',$getProductReject)
-                ->whereNot('sortings.status',[2])
+                ->whereNot('sortings.status',2)
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $shrinkSorting = DB::table('sortings')

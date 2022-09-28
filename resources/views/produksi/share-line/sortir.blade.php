@@ -201,7 +201,7 @@
                                                                 <div class="col-sm-4">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
-                                                                            <b class="total-reject"></b>
+                                                                            <b class="total-reject">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
