@@ -1303,14 +1303,13 @@
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();
-                // var id_share_line = '{{ $dataForPrintSorting->id }}';
-                // var id_production = '{{ $dataForPrintSorting->id_production }}';
-                // var id_label = '{{ $dataForPrintSorting->id_label }}';
-                var url = '{{ route('sorting-day') }}';
-                // var url = '{{ route('sorting-day') }}?share_line=:share_line&production=:production&label=:label';
-                // url = url.replace(':share_line', id_share_line);
-                // url = url.replace(':production', id_production);
-                // url = url.replace(':label', id_label);
+                var id_share_line = '{{ $dataForPrintSorting->id }}';
+                var id_production = '{{ $dataForPrintSorting->id_production }}';
+                var id_label = '{{ $dataForPrintSorting->id_label }}';
+                var url = '{{ route('sorting-day') }}?share_line=:share_line&production=:production&label=:label';
+                url = url.replace(':share_line', id_share_line);
+                url = url.replace(':production', id_production);
+                url = url.replace(':label', id_label);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table-finish').DataTable().ajax.reload(null, false);

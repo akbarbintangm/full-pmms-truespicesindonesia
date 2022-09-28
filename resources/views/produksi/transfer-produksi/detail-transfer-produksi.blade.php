@@ -294,44 +294,6 @@
             document.getElementById("searchbarcode").focus();
         }
 
-        function reloadCountDetailTransferProduction(data) {
-            $.ajaxSetup({
-                headers: {
-                    'csrftoken': '{{ csrf_token() }}'
-                }
-            });
-            var token = '{{ Session::token() }}';
-            $.ajax({
-                url: '{{ route('count-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
-                method: 'GET',
-                _token: token,
-                data: {},
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {
-                    $('.total-sack').html();
-                },
-                success: function(data) {
-                    $('.total-sack').html(data.count);
-                    var data_permintaan = parseInt($('.total-demand').html());
-                    var total_sack = parseInt($('.total-sack').html());
-                    if ((total_sack >= data_permintaan)) {
-                        $('.searchbarcode').attr('disabled', 'disabled');
-                    } else if (total_sack == data_permintaan) {
-                        $('.searchbarcode').attr('disabled', 'disabled');
-                    } else if ((total_sack <= data_permintaan)) {
-                        $('.searchbarcode').removeAttr('disabled', 'disabled');
-                    }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
-                }
-            });
-            return data;
-        }
-
         function reloadSumTotalSusut(data) {
             $.ajaxSetup({
                 headers: {
@@ -382,6 +344,42 @@
                 success: function(data) {
                     $('.total-demand').html(data.count);
                     $('.get-demand').val(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadCountDetailTransferProduction(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-detail-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sack').html();
+                },
+                success: function(data) {
+                    $('.total-sack').html(data.count);
+                    var data_permintaan = parseInt($('.total-demand').html());
+                    var total_sack = parseInt($('.total-sack').html());
+                    if ((total_sack >= data_permintaan || data_permintaan == total_sack)) {
+                        $('.searchbarcode').attr('disabled', 'disabled');
+                    } else if ((total_sack <= data_permintaan)) {
+                        $('.searchbarcode').removeAttr('disabled', 'disabled');
+                    }
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -781,13 +779,13 @@
             $(document).on('click', '.add-karung', function(e) {
                 e.preventDefault();
                 reloadTotalDemand();
+                reloadCountDetailTransferProduction();
             });
             $(document).on('click', '.button-add-demand', function(e) {
                 e.preventDefault();
                 var url_update_demand = '{{ route('update-demand-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
                 var get_demand = $('.get-demand').val();
                 var add_demand = $('.add-demand').val();
-                reloadTotalDemand();
                 $.ajax({
                     url: url_update_demand,
                     type: 'GET',

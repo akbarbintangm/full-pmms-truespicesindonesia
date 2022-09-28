@@ -107,18 +107,20 @@
                     <tr>
                         <td align="center">{{ $dataCuttingArray->number }}</td>
                         <td align="center">{{ $dataCuttingArray->label }}</td>
-                        @if ($dataCuttingArray->reprocess_finish == 0)
+                        {{-- @if ($dataCuttingArray->reprocess_finish == 0)
                             <td align="center">{{ $dataCuttingArray->product_finish }}</td>
                         @elseif ($dataCuttingArray->reprocess_finish >= 1)
                             <td align="center">{{ $dataCuttingArray->product_finish }} (R{{ $dataCuttingArray->reprocess_finish }})</td>
-                        @endif
+                        @endif --}}
+                        <td align="center">{{ $dataCuttingArray->product_finish }}</td>
                         <td align="center">{{ $dataCuttingArray->netto_finish_sorting }}</td>
                         <td align="center">{{ $dataCuttingArray->netto_finish }}</td>
-                        @if ($dataCuttingArray->reprocess_reject == 0)
+                        {{-- @if ($dataCuttingArray->reprocess_reject == 0)
                             <td align="center">{{ $dataCuttingArray->product_reject }}</td>
                         @elseif ($dataCuttingArray->reprocess_reject >= 1)
                             <td align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
-                        @endif
+                        @endif --}}
+                        <td align="center">{{ $dataCuttingArray->product_reject }}</td>
                         <td align="center">{{ $dataCuttingArray->netto_reject_sorting }}</td>
                         <td align="center">{{ $dataCuttingArray->netto_reject }}</td>
                         <td align="center">{{ $dataCuttingArray->shrink }}</td>

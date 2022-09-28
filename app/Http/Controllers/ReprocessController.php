@@ -419,6 +419,13 @@ class ReprocessController extends Controller
                     ->where('id_label', $idl)
                     ->pluck('no_bagian')
                     ->first();
+                $pluck_no_urut[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('no_urut')
+                    ->first();
                 $pluck_product[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
@@ -445,6 +452,7 @@ class ReprocessController extends Controller
                     'id_production' => $idp,
                     'id_label' => $idl,
                     'no_bagian' => $pluck_no_bagian[$key],
+                    'no_urut' => $pluck_no_urut[$key],
                     'produk_bahan_baku' => $pluck_product[$key],
                     'berat_bruto_reproses' => 0,
                     'berat_keranjang_reproses' => 0,
@@ -491,6 +499,7 @@ class ReprocessController extends Controller
                     ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
                     ->where('sortings.id_label', $idl)
+                    ->where('sortings.status', 0)
                     ->update(array(
                         'status' => 2,
                         'updated_by' => Auth::user()->id,
@@ -577,7 +586,7 @@ class ReprocessController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                     ));
-                    if ($shrinkReprocess) {
+                    //if ($shrinkReprocess) {
                         $dataSelectedReprocess = DB::table('reprocesses')
                             ->where('id', $zid)
                             ->where('id_share_line', $id)
@@ -617,9 +626,9 @@ class ReprocessController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Simpan Reproses gagal']);
                         }
-                    } else {
+                    /* } else {
                         return json_encode(['code' => 0, 'message' => 'Simpan Reproses gagal']);
-                    }
+                    } */
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan Reproses gagal']);
                 }
@@ -641,6 +650,14 @@ class ReprocessController extends Controller
                 ->where('no_bagian', $sid)
                 ->pluck('produk_bahan_baku')
                 ->first();
+            $pluck_number = DB::table('reprocesses')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('no_urut')
+                ->first();
             $deleteReprocess = DB::table('reprocesses')
                 ->where('reprocesses.id', $zid)
                 ->where('reprocesses.id_production', $idp)
@@ -660,6 +677,7 @@ class ReprocessController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->where('sortings.no_bagian', $sid)
+                ->where('sortings.no_urut',$pluck_number)
                 ->where('sortings.produk_bahan_baku', $pluck_product)
                 ->update(array(
                     'status' => 0,

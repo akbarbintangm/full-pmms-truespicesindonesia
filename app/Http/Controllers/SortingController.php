@@ -660,6 +660,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_share_line', $id)
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.no_bagian', $get_no_bagian)
                 ->where('reprocesses.transfer_finish_sorting',0)
                 ->first();
             $pluck_reprocess = DB::table('reprocesses')
@@ -671,6 +672,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_share_line', $id)
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.no_bagian', $get_no_bagian)
                 ->where('reprocesses.transfer_finish_sorting',0)
                 ->latest()
                 ->pluck('reprocesses.total_reproses')
@@ -757,7 +759,7 @@ class SortingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                         ));
-                        if($calcShrinkSorting) {
+                        //if($calcShrinkSorting) {
                             DB::table('histories')->insert($historyDataSorting);
                             DB::table('histories')
                                 ->insert([
@@ -772,9 +774,9 @@ class SortingController extends Controller
                                     'updated_at' => Carbon::now()
                                 ]);
                             return json_encode(['code' => 1, 'message' => 'Tambah By Product Berhasil: ' . $barcode]);
-                        } else {
+                        /* } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
-                        }
+                        } */
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
@@ -821,12 +823,13 @@ class SortingController extends Controller
                             'updated_at' => Carbon::now()
                         ];
                     }
-                    $addSortingReprocess[] = DB::table('sortings')->insert($dataSortingReprocess);
+                    $addSortingReprocess = DB::table('sortings')->insert($dataSortingReprocess);
                     if($addSortingReprocess) {
                         $updateReprocess = DB::table('reprocesses')
                             ->where('id_share_line', $id)
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
+                            ->where('no_bagian', $get_no_bagian)
                             ->where('transfer_finish_sorting',0)
                             ->update(array(
                                 'transfer_finish_sorting' => 1,
@@ -873,7 +876,7 @@ class SortingController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                         ));
-                        if($calcShrinkSortingReprocess) {
+                        //if($calcShrinkSortingReprocess) {
                             DB::table('histories')->insert($historyDataSortingReprocess);
                             DB::table('histories')
                                 ->insert([
@@ -888,9 +891,9 @@ class SortingController extends Controller
                                     'updated_at' => Carbon::now()
                                 ]);
                             return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: ' . $barcode]);
-                        } else {
+                        /* } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
-                        }
+                        } */
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
@@ -963,6 +966,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_share_line', $id)
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.no_bagian', $get_no_bagian)
                 ->where('reprocesses.transfer_reject_sorting',0)
                 ->first();
             $pluck_reprocess = DB::table('reprocesses')
@@ -974,6 +978,7 @@ class SortingController extends Controller
                 ->where('reprocesses.id_share_line', $id)
                 ->where('reprocesses.id_production', $idp)
                 ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.no_bagian', $get_no_bagian)
                 ->where('reprocesses.transfer_reject_sorting',0)
                 ->latest()
                 ->pluck('reprocesses.total_reproses')
@@ -1061,7 +1066,7 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                             ));
-                            if($calcShrinkSorting) {
+                            //if($calcShrinkSorting) {
                                 DB::table('histories')->insert($historyDataSorting);
                                 DB::table('histories')
                                     ->insert([
@@ -1079,9 +1084,9 @@ class SortingController extends Controller
                             } else {
                                 return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                             }
-                        } else {
+                        /* } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
-                        }
+                        } */
                     } else if($transfer_reprocess) {
                         $pluckLastNumber = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
@@ -1125,12 +1130,13 @@ class SortingController extends Controller
                                 'updated_at' => Carbon::now()
                             ];
                         }
-                        $addSortingReprocess[] = DB::table('sortings')->insert($dataSortingReprocess);
+                        $addSortingReprocess = DB::table('sortings')->insert($dataSortingReprocess);
                         if($addSortingReprocess) {
                             $updateReprocess = DB::table('reprocesses')
                                 ->where('id_share_line', $id)
                                 ->where('id_production', $idp)
                                 ->where('id_label', $idl)
+                                ->where('no_bagian', $get_no_bagian)
                                 ->where('transfer_reject_sorting',0)
                                 ->update(array(
                                     'transfer_reject_sorting' => 1,
@@ -1177,7 +1183,7 @@ class SortingController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                             ));
-                            if($calcShrinkSortingReprocess) {
+                            //if($calcShrinkSortingReprocess) {
                                 DB::table('histories')->insert($historyDataSortingReprocess);
                                 DB::table('histories')
                                     ->insert([
@@ -1192,9 +1198,9 @@ class SortingController extends Controller
                                         'updated_at' => Carbon::now()
                                     ]);
                                 return json_encode(['code' => 1, 'message' => 'Tambah By Product dari Reproses Berhasil: ' . $barcode]);
-                            } else {
+                            /* } else {
                                 return json_encode(['code' => 0, 'message' => 'Tambah By Product dari Reproses Gagal: ' . $barcode]);
-                            }
+                            } */
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                         }
@@ -1424,6 +1430,7 @@ class SortingController extends Controller
                     ->where('reprocesses.id_share_line', $id)
                     ->where('reprocesses.id_production', $idp)
                     ->where('reprocesses.id_label', $idl)
+                    ->where('reprocesses.no_bagian', $sid)
                     ->where('reprocesses.total_reproses',$pluck_reprocess_status)
                     ->update(array(
                         'transfer_finish_sorting' => 0,
@@ -1448,6 +1455,7 @@ class SortingController extends Controller
                     ->where('reprocesses.id_share_line', $id)
                     ->where('reprocesses.id_production', $idp)
                     ->where('reprocesses.id_label', $idl)
+                    ->where('reprocesses.no_bagian', $sid)
                     ->where('reprocesses.total_reproses',$pluck_reprocess_status)
                     ->update(array(
                         'transfer_reject_sorting' => 0,

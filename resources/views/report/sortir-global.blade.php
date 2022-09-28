@@ -27,7 +27,7 @@
 
 <body class="A4 landscape">
     {{-- Desain PDF --}}
-    <section class="sheet padding-10mm">
+    {{-- <section class="sheet padding-10mm">
         <div class="mx-auto" align="center">
             <img src="{{ asset('lib/images/logo-full.png') }}" width="100" class="mb-2" alt="">
             <h4>PT. Truespice Indonesia</h4>
@@ -180,10 +180,10 @@
                 </tbody>
             </table>
         </div>
-    </section>
+    </section> --}}
 
     {{-- Desain Excel --}}
-    {{-- <div class="table-responsive my-5 px-5">
+    <div class="table-responsive my-5 px-5">
         <table class="table">
             <thead class="table-dark text-center">
                 <tr>
@@ -282,24 +282,26 @@
                         <td align="center">{{ $dataSortingArray->label }}</td>
                         <td align="center">{{ $dataSortingArray->cracking_weight }}</td>
                         <td align="center">{{ $dataSortingArray->sack_weight }}</td>
-                        @if ($dataSortingArray->reprocess_finish == 0)
+                        {{-- @if ($dataSortingArray->reprocess_finish == 0)
                             <td align="center">{{ $dataSortingArray->product_finish }}</td>
                         @elseif ($dataSortingArray->reprocess_finish >= 1)
                             <td align="center">{{ $dataSortingArray->product_finish }} (R{{ $dataSortingArray->reprocess_finish }})</td>
-                        @endif
+                        @endif --}}
+                        <td align="center">{{ $dataSortingArray->product_finish }}</td>
                         <td align="center">{{ $dataSortingArray->netto_finish }}</td>
-                        @if ($dataSortingArray->reprocess_reject == 0)
+                        {{-- @if ($dataSortingArray->reprocess_reject == 0)
                             <td align="center">{{ $dataSortingArray->product_reject }}</td>
                         @elseif ($dataSortingArray->reprocess_reject >= 1)
                             <td align="center">{{ $dataSortingArray->product_reject }} (R{{ $dataSortingArray->reprocess_reject }})</td>
-                        @endif
+                        @endif --}}
+                        <td align="center">{{ $dataSortingArray->product_reject }}</td>
                         <td align="center">{{ $dataSortingArray->netto_reject }}</td>
                         <td align="center">{{ $dataSortingArray->shrink }}</td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
-    </div> --}}
+    </div>
 </body>
 
 </html>

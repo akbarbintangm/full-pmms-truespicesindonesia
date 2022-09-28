@@ -217,126 +217,136 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('crackings.id_production', $this->production)
             ->where('crackings.id_label', $this->label)
             ->get();
-        $pluckNumberCutting = DB::table('cuttings')
-            ->select('cuttings.no_urut','cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.total_reproses')
-            ->where('cuttings.id_share_line', $this->share_line)
-            ->where('cuttings.id_production', $this->production)
-            ->where('cuttings.id_label', $this->label)
-            ->get();
-        $dataCuttingArray = [];
-        $dataCuttingArray = array_fill_keys(array_keys($dataCuttingArray), 0);
-        foreach($pluckNumberCutting as $key=>$pluckNumberCutting) {
-            $newNumber = $key;
-            $labelCutting = DB::table('cuttings')
+        $dataSortingArray = [];
+        $dataSortingArray = array_fill_keys(array_keys($dataSortingArray), 0);
+        $dataMax = [];
+        $dataMax = array_fill_keys(array_keys($dataMax), 0);
+        $pluckMaxNumberFinish = DB::table('cuttings')
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->where('sortings.status_sorting',1)
+            ->whereNot('sortings.status',[2])
+            ->pluck('sortings.no_urut')
+            ->count();
+        $pluckMaxNumberReject = DB::table('cuttings')
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->where('sortings.status_sorting',0)
+            ->whereNot('sortings.status',[2])
+            ->pluck('sortings.no_urut')
+            ->count();
+        array_push($dataMax, [
+            'number_finish' => $pluckMaxNumberFinish,
+            'number_reject' => $pluckMaxNumberReject
+        ]);
+        $totalMaxFinish = 0;
+        $totalMaxReject = 0;
+        foreach ($dataMax as $key=>$dataMax) {
+            $totalMaxFinish += $pluckMaxNumberFinish;
+            $totalMaxReject += $pluckMaxNumberReject;
+        }
+        if($totalMaxFinish >= $totalMaxReject) {
+            $numberID = $totalMaxFinish;
+            $fetchCuttings = DB::table('cuttings')
+                ->select('cuttings.no_bagian','cuttings.no_urut')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.status_sorting', 1)
+                ->get();
+        } else if ($totalMaxFinish <= $totalMaxReject) {
+            $numberID = $totalMaxReject;
+            $fetchCuttings = DB::table('cuttings')
+                ->select('cuttings.no_bagian','cuttings.no_urut')
+                ->where('cuttings.id_share_line', $this->share_line)
+                ->where('cuttings.id_production', $this->production)
+                ->where('cuttings.id_label', $this->label)
+                ->where('cuttings.status_sorting', 0)
+                ->get();
+        }
+        foreach($fetchCuttings as $key=>$fetchCuttings) {
+            $labelSorting = DB::table('cuttings')
                 ->join('label_details', 'label_details.id_label', 'cuttings.id_label')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->where('label_details.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
+                ->where('label_details.no_bagian', $fetchCuttings->no_bagian)
+                ->where('cuttings.no_bagian',$fetchCuttings->no_bagian)
+                ->where('cuttings.no_urut',$fetchCuttings->no_urut)
                 ->pluck('label_details.label_detail')
                 ->first();
-            $productFinishCutting = DB::table('cuttings')
+            $totalCracking = DB::table('crackings')
+                ->where('crackings.id_production', $this->production)
+                ->where('crackings.id_label', $this->label)
+                ->where('crackings.no_bagian',$fetchCuttings->no_bagian)
+                ->pluck('crackings.berat_netto_cracking')
+                ->first();
+            $sackWeight = DB::table('label_details')
+                ->where('label_details.id_label', $this->label)
+                ->pluck('label_details.berat_sak')
+                ->first();
+            $getProductFinish = DB::table('cuttings')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
                 ->where('cuttings.status_sorting',1)
+                ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
+                ->where('cuttings.no_urut', $fetchCuttings->no_urut)
+                ->whereNot('cuttings.status',[2])
                 ->pluck('cuttings.produk_bahan_baku')
                 ->first();
-            $nettoFinishSorting = DB::table('sortings')
-                ->where('sortings.id_share_line', $this->share_line)
-                ->where('sortings.id_production', $this->production)
-                ->where('sortings.id_label', $this->label)
-                ->where('sortings.id',$pluckNumberCutting->produk_bahan_baku)
-                ->where('sortings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('sortings.total_reproses',$pluckNumberCutting->total_reproses)
-                ->where('sortings.status_sorting',1)
-                ->pluck('sortings.berat_netto_sorting')
-                ->first();
-            $nettoFinishCutting = DB::table('cuttings')
+            $getNettoFinish = DB::table('cuttings')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
                 ->where('cuttings.status_sorting',1)
-                ->pluck('cuttings.berat_netto_cutting')
+                ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
+                ->where('cuttings.no_urut', $fetchCuttings->no_urut)
+                ->whereNot('cuttings.status',[2])
+                ->pluck('cuttings.berat_netto_sorting')
                 ->first();
-            $reprocessFinishCutting = DB::table('cuttings')
+            $getProductReject = DB::table('cuttings')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
-                ->where('cuttings.status_sorting',1)
-                ->pluck('cuttings.total_reproses')
-                ->first();
-            $productRejectCutting = DB::table('cuttings')
-                ->where('cuttings.id_share_line', $this->share_line)
-                ->where('cuttings.id_production', $this->production)
-                ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
                 ->where('cuttings.status_sorting',0)
+                ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
+                ->where('cuttings.no_urut', $fetchCuttings->no_urut)
+                ->whereNot('cuttings.status',[2])
                 ->pluck('cuttings.produk_bahan_baku')
                 ->first();
-            $nettoRejectSorting = DB::table('sortings')
-                ->where('sortings.id_share_line', $this->share_line)
-                ->where('sortings.id_production', $this->production)
-                ->where('sortings.id_label', $this->label)
-                ->where('sortings.id',$pluckNumberCutting->produk_bahan_baku)
-                ->where('sortings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('sortings.total_reproses',$pluckNumberCutting->total_reproses)
-                ->where('sortings.status_sorting',0)
-                ->pluck('sortings.berat_netto_sorting')
-                ->first();
-            $nettoRejectCutting = DB::table('cuttings')
+            $getNettoReject = DB::table('cuttings')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
                 ->where('cuttings.status_sorting',0)
-                ->pluck('cuttings.berat_netto_cutting')
+                ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
+                ->where('cuttings.no_urut', $fetchCuttings->no_urut)
+                ->whereNot('cuttings.status',[2])
+                ->pluck('cuttings.berat_netto_sorting')
                 ->first();
-            $reprocessRejectCutting = DB::table('cuttings')
+            $shrinkSorting = DB::table('cuttings')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_urut',$pluckNumberCutting->no_urut)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->where('cuttings.total_reproses',$pluckNumberCutting->total_reproses)
-                ->where('cuttings.status_sorting',0)
-                ->pluck('cuttings.total_reproses')
+                ->where('cuttings.no_bagian',$fetchCuttings->no_bagian)
+                ->pluck('cuttings.susut_sorting')
                 ->first();
-            $shrinkCutting = DB::table('cuttings')
-                ->where('cuttings.id_share_line', $this->share_line)
-                ->where('cuttings.id_production', $this->production)
-                ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.no_bagian',$pluckNumberCutting->no_bagian)
-                ->pluck('cuttings.susut_cutting')
-                ->first();
-            array_push($dataCuttingArray, [
-                'number' => $pluckNumberCutting->no_bagian,
-                'label' => $labelCutting,
-                'product_finish' => $productFinishCutting,
-                'netto_finish_sorting' => $nettoFinishSorting,
-                'netto_finish' => $nettoFinishCutting,
-                'reprocess_finish' => $reprocessFinishCutting,
-                'product_reject' => $productRejectCutting,
-                'netto_reject_sorting' => $nettoRejectSorting,
-                'netto_reject' => $nettoRejectCutting,
-                'reprocess_reject' => $reprocessRejectCutting,
-                'shrink' => $shrinkCutting
+            array_push($dataSortingArray, [
+                'number' => $fetchCuttings->no_bagian,
+                'label' => $labelSorting,
+                'cracking_weight' => $totalCracking,
+                'sack_weight' => $sackWeight,
+                'product_finish' => $getProductFinish,
+                'netto_finish' => $getNettoFinish,
+                'reprocess_finish' => '',
+                'product_reject' => $getProductReject,
+                'netto_reject' => $getNettoReject,
+                'reprocess_reject' => '',
+                'shrink' => $shrinkSorting
             ]);
         }
         $pluckLastSorting = DB::table('sortings')
