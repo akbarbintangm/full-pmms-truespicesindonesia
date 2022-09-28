@@ -222,7 +222,7 @@
                 </tr>
                 <tr>
                     <th align="left">Supervisor / Line</th>
-                    <td align="left">: {{ $dataShareLine->supervisor }} / {{ $dataShareLine->leader }}</td>
+                    <td align="left">: {{ $dataShareLine->supervisor }} / {{ $dataShareLine->line }}</td>
                     <td></td>
                     <td align="left" colspan="2">Pulang Awal</td>
                 </tr>

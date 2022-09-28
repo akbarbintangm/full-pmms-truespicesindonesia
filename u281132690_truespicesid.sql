@@ -2,10 +2,10 @@
 -- version 5.1.1
 -- https://www.phpmyadmin.net/
 --
--- Host: 127.0.0.1:3306
--- Generation Time: Sep 27, 2022 at 03:32 PM
--- Server version: 10.5.12-MariaDB-cll-lve
--- PHP Version: 7.2.34
+-- Host: 127.0.0.1
+-- Generation Time: Sep 28, 2022 at 09:01 AM
+-- Server version: 10.4.22-MariaDB
+-- PHP Version: 8.1.2
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `u281132690_truespicesdev`
+-- Database: `u281132690_truespicesid`
 --
 
 -- --------------------------------------------------------
@@ -1670,7 +1670,58 @@ INSERT INTO `histories` (`id`, `name_history`, `content_history`, `alert_history
 (1514, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/1', 'info', 'printer-fill', 1, 5, 5, '2022-09-27 22:26:10', '2022-09-27 22:26:10'),
 (1515, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/1', 'warning', 'edit', 1, 5, 5, '2022-09-27 22:27:27', '2022-09-27 22:27:27'),
 (1516, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/1', 'info', 'printer-fill', 1, 5, 5, '2022-09-27 22:27:27', '2022-09-27 22:27:27'),
-(1517, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2022-09-27 22:30:08', '2022-09-27 22:30:08');
+(1517, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2022-09-27 22:30:08', '2022-09-27 22:30:08'),
+(1518, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - Cloves Ab', 'warning', 'edit', 1, 5, 5, '2022-09-27 15:55:10', '2022-09-27 15:55:10'),
+(1519, 'Delete Ultraviolet', 'Delete Ultraviolet - X.OLV.RZA.1 - Cloves Ab', 'danger', 'trash', 1, 5, 5, '2022-09-27 15:55:10', '2022-09-27 15:55:10'),
+(1520, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - Cloves Kulit', 'warning', 'edit', 1, 5, 5, '2022-09-27 15:55:11', '2022-09-27 15:55:11'),
+(1521, 'Delete Ultraviolet', 'Delete Ultraviolet - X.OLV.RZA.1 - Cloves Kulit', 'danger', 'trash', 1, 5, 5, '2022-09-27 15:55:11', '2022-09-27 15:55:11'),
+(1522, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - Cloves Ss', 'warning', 'edit', 1, 5, 5, '2022-09-27 15:55:12', '2022-09-27 15:55:12'),
+(1523, 'Delete Ultraviolet', 'Delete Ultraviolet - X.OLV.RZA.1 - Cloves Ss', 'danger', 'trash', 1, 5, 5, '2022-09-27 15:55:12', '2022-09-27 15:55:12'),
+(1524, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 4 - Cloves Ss', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:09:42', '2022-09-27 16:09:42'),
+(1525, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 3 - Cloves Ss', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:09:43', '2022-09-27 16:09:43'),
+(1526, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:09:48', '2022-09-27 16:09:48'),
+(1527, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:09:55', '2022-09-27 16:09:55'),
+(1528, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:09:56', '2022-09-27 16:09:56'),
+(1529, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 4 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:03', '2022-09-27 16:10:03'),
+(1530, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 4 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-27 16:10:03', '2022-09-27 16:10:03'),
+(1531, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:05', '2022-09-27 16:10:05'),
+(1532, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-27 16:10:05', '2022-09-27 16:10:05'),
+(1533, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 3 - BWP', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:26', '2022-09-27 16:10:26'),
+(1534, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 3 - JAMUR', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:33', '2022-09-27 16:10:33'),
+(1535, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 4 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:35', '2022-09-27 16:10:35'),
+(1536, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 3 - DEBU', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:40', '2022-09-27 16:10:40'),
+(1537, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 3 - Kulit Tempel', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:42', '2022-09-27 16:10:42'),
+(1538, 'Update Reprocess', 'Update Reproses - X.OLV.RZA.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:10:49', '2022-09-27 16:10:49'),
+(1539, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:11:00', '2022-09-27 16:11:00'),
+(1540, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 3 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-27 16:11:00', '2022-09-27 16:11:00'),
+(1541, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.OLV.RZA.1 - 1 - Pala Utuh', 'success', 'plus', 1, 5, 5, '2022-09-27 16:11:57', '2022-09-27 16:11:57'),
+(1542, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.OLV.RZA.1 - 3 - Pala Utuh', 'success', 'plus', 1, 5, 5, '2022-09-27 16:11:57', '2022-09-27 16:11:57'),
+(1543, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.OLV.RZA.1 - 4 - Pala Utuh', 'success', 'plus', 1, 5, 5, '2022-09-27 16:11:57', '2022-09-27 16:11:57'),
+(1544, 'Update Sorting Reject', 'Update Sortir Reject - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:11:57', '2022-09-27 16:11:57'),
+(1545, 'Update Sorting Reject', 'Update Sortir Reject - X.OLV.RZA.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:11:57', '2022-09-27 16:11:57'),
+(1546, 'Update Sorting Reject', 'Update Sortir Reject - X.OLV.RZA.1 - 4 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:11:57', '2022-09-27 16:11:57'),
+(1547, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.OLV.RZA.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:13:37', '2022-09-27 16:13:37'),
+(1548, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.OLV.RZA.1 - 2 - Pala Utuh', 'success', 'plus', 1, 5, 5, '2022-09-27 16:13:53', '2022-09-27 16:13:53'),
+(1549, 'Update Sorting Reject', 'Update Sortir Reject - X.OLV.RZA.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:13:53', '2022-09-27 16:13:53'),
+(1550, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:14:03', '2022-09-27 16:14:03'),
+(1551, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:14:12', '2022-09-27 16:14:12'),
+(1552, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.OLV.RZA.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:14:16', '2022-09-27 16:14:16'),
+(1553, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.OLV.RZA.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:14:21', '2022-09-27 16:14:21'),
+(1554, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.OLV.RZA.1 - 4 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-27 16:14:28', '2022-09-27 16:14:28'),
+(1555, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.OLV.RZA.1 - 4 - JAMUR', 'success', 'plus', 1, 5, 5, '2022-09-28 06:53:08', '2022-09-28 06:53:08'),
+(1556, 'Update Sorting Reject', 'Update Sortir Reject - X.OLV.RZA.1 - 4 - JAMUR', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:53:08', '2022-09-28 06:53:08'),
+(1557, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 4 - JAMUR', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:54:59', '2022-09-28 06:54:59'),
+(1558, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 4 - JAMUR', 'danger', 'trash', 1, 5, 5, '2022-09-28 06:54:59', '2022-09-28 06:54:59'),
+(1559, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:55:01', '2022-09-28 06:55:01'),
+(1560, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-28 06:55:01', '2022-09-28 06:55:01'),
+(1561, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:55:02', '2022-09-28 06:55:02'),
+(1562, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 2 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-28 06:55:02', '2022-09-28 06:55:02'),
+(1563, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:55:03', '2022-09-28 06:55:03'),
+(1564, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 3 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-28 06:55:03', '2022-09-28 06:55:03'),
+(1565, 'Update Sorting', 'Update Sortir - X.OLV.RZA.1 - 4 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:55:04', '2022-09-28 06:55:04'),
+(1566, 'Delete Reprocess', 'Delete Reproses - X.OLV.RZA.1 - 4 - Pala Utuh', 'danger', 'trash', 1, 5, 5, '2022-09-28 06:55:04', '2022-09-28 06:55:04'),
+(1567, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.OLV.RZA.1 - 1 - Pala Utuh', 'success', 'plus', 1, 5, 5, '2022-09-28 06:55:09', '2022-09-28 06:55:09'),
+(1568, 'Update Sorting Reject', 'Update Sortir Reject - X.OLV.RZA.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 5, 5, '2022-09-28 06:55:09', '2022-09-28 06:55:09');
 
 -- --------------------------------------------------------
 
@@ -2097,6 +2148,7 @@ CREATE TABLE `reprocesses` (
   `id_label` bigint(20) NOT NULL,
   `id_share_line` bigint(20) NOT NULL,
   `no_bagian` bigint(20) NOT NULL,
+  `no_urut` bigint(20) DEFAULT NULL,
   `produk_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `berat_bruto_reproses` double(10,2) NOT NULL,
   `berat_keranjang_reproses` double(10,2) NOT NULL,
@@ -2117,10 +2169,8 @@ CREATE TABLE `reprocesses` (
 -- Dumping data for table `reprocesses`
 --
 
-INSERT INTO `reprocesses` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `produk_bahan_baku`, `berat_bruto_reproses`, `berat_keranjang_reproses`, `berat_netto_reproses`, `susut_reproses`, `total_reproses`, `transfer_finish_sorting`, `transfer_reject_sorting`, `status_sorting`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(31, 1, 1, 1, 1, 'Pala Utuh', 26.00, 1.00, 25.00, 1.00, 1, 1, 0, 0, 2, 1, 1, '2022-09-27 21:15:50', '2022-09-27 21:16:00'),
-(34, 1, 1, 1, 3, 'Pala Utuh', 26.00, 1.00, 25.00, 1.00, 1, 1, 1, 0, 2, 1, 1, '2022-09-27 21:25:57', '2022-09-27 21:27:38'),
-(35, 1, 1, 1, 4, 'Pala Utuh', 26.00, 1.00, 25.00, 1.00, 1, 1, 0, 0, 2, 1, 1, '2022-09-27 21:36:14', '2022-09-27 21:37:22');
+INSERT INTO `reprocesses` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `no_urut`, `produk_bahan_baku`, `berat_bruto_reproses`, `berat_keranjang_reproses`, `berat_netto_reproses`, `susut_reproses`, `total_reproses`, `transfer_finish_sorting`, `transfer_reject_sorting`, `status_sorting`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
+(41, 1, 1, 1, 1, 2, 'Pala Utuh', 0.00, 0.00, 0.00, 0.00, 1, NULL, NULL, 0, 2, 5, 5, '2022-09-28 06:55:09', '2022-09-28 06:55:09');
 
 -- --------------------------------------------------------
 
@@ -2234,49 +2284,38 @@ CREATE TABLE `sortings` (
 --
 
 INSERT INTO `sortings` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `no_urut`, `produk_bahan_baku`, `berat_bruto_sorting`, `berat_keranjang_sorting`, `berat_netto_sorting`, `susut_sorting`, `total_reproses`, `status_sorting`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(298, 1, 1, 1, 1, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 22.00, 0, 1, 3, 1, 1, '2022-09-27 21:14:19', '2022-09-27 22:05:29'),
-(299, 1, 1, 1, 1, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 22.00, 0, 1, 3, 1, 1, '2022-09-27 21:14:19', '2022-09-27 22:05:37'),
-(300, 1, 1, 1, 1, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 22.00, 0, 1, 3, 1, 1, '2022-09-27 21:14:19', '2022-09-27 22:05:22'),
-(301, 1, 1, 1, 1, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 22.00, 0, 0, 0, 1, 1, '2022-09-27 21:15:11', '2022-09-27 21:41:31'),
-(302, 1, 1, 1, 1, 2, 'Pala Utuh', 27.00, 1.00, 26.00, 22.00, 0, 0, 0, 1, 1, '2022-09-27 21:15:11', '2022-09-27 21:41:42'),
-(303, 1, 1, 1, 1, 3, 'JAMUR', 2.00, 1.00, 1.00, 22.00, 0, 0, 0, 1, 1, '2022-09-27 21:15:11', '2022-09-27 21:41:31'),
-(304, 1, 1, 1, 1, 4, 'DEBU', 2.00, 1.00, 1.00, 22.00, 0, 0, 0, 1, 1, '2022-09-27 21:15:11', '2022-09-27 21:41:31'),
-(305, 1, 1, 1, 1, 5, 'BWP', 6.00, 1.00, 5.00, 22.00, 0, 0, 0, 1, 1, '2022-09-27 21:15:11', '2022-09-27 21:41:31'),
-(306, 1, 1, 1, 1, 4, 'Cloves Ss', 6.00, 1.00, 5.00, 22.00, 1, 1, 3, 1, 1, '2022-09-27 21:16:00', '2022-09-27 22:05:29'),
-(307, 1, 1, 1, 1, 1, 'Pala Utuh', 20.00, 1.00, 19.00, 22.00, 1, 0, 0, 1, 1, '2022-09-27 21:16:28', '2022-09-27 21:41:42'),
-(309, 1, 1, 1, 1, 1, 'Pala Utuh', 14.00, 1.00, 13.00, 22.00, 2, 0, 0, 1, 1, '2022-09-27 21:17:41', '2022-09-27 21:41:42'),
-(322, 1, 1, 1, 2, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 35.00, 0, 1, 3, 1, 1, '2022-09-27 21:20:53', '2022-09-27 22:05:29'),
-(323, 1, 1, 1, 2, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 35.00, 0, 1, 3, 1, 1, '2022-09-27 21:20:53', '2022-09-27 22:05:37'),
-(324, 1, 1, 1, 2, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 35.00, 0, 1, 3, 1, 1, '2022-09-27 21:20:53', '2022-09-27 22:05:22'),
-(325, 1, 1, 1, 2, 1, 'Kulit Tempel', 0.00, 0.00, 0.00, 35.00, 0, 0, 0, 1, 1, '2022-09-27 21:21:46', '2022-09-27 21:21:46'),
-(326, 1, 1, 1, 2, 2, 'Pala Utuh', 0.00, 0.00, 0.00, 35.00, 0, 0, 0, 1, 1, '2022-09-27 21:21:46', '2022-09-27 21:21:46'),
-(327, 1, 1, 1, 2, 3, 'JAMUR', 0.00, 0.00, 0.00, 35.00, 0, 0, 0, 1, 1, '2022-09-27 21:21:46', '2022-09-27 21:21:46'),
-(328, 1, 1, 1, 2, 4, 'DEBU', 0.00, 0.00, 0.00, 35.00, 0, 0, 0, 1, 1, '2022-09-27 21:21:46', '2022-09-27 21:21:46'),
-(329, 1, 1, 1, 2, 5, 'BWP', 0.00, 0.00, 0.00, 35.00, 0, 0, 0, 1, 1, '2022-09-27 21:21:46', '2022-09-27 21:21:46'),
-(330, 1, 1, 1, 3, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 11.00, 0, 1, 3, 1, 1, '2022-09-27 21:24:49', '2022-09-27 22:05:29'),
-(331, 1, 1, 1, 3, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 11.00, 0, 1, 3, 1, 1, '2022-09-27 21:24:49', '2022-09-27 22:05:37'),
-(332, 1, 1, 1, 3, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 11.00, 0, 1, 3, 1, 1, '2022-09-27 21:24:49', '2022-09-27 22:05:22'),
-(333, 1, 1, 1, 3, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 11.00, 0, 0, 0, 1, 1, '2022-09-27 21:25:13', '2022-09-27 21:27:56'),
-(334, 1, 1, 1, 3, 2, 'Pala Utuh', 27.00, 1.00, 26.00, 11.00, 0, 0, 2, 1, 1, '2022-09-27 21:25:13', '2022-09-27 21:27:56'),
-(335, 1, 1, 1, 3, 3, 'JAMUR', 2.00, 1.00, 1.00, 11.00, 0, 0, 0, 1, 1, '2022-09-27 21:25:13', '2022-09-27 21:27:56'),
-(336, 1, 1, 1, 3, 4, 'DEBU', 2.00, 1.00, 1.00, 11.00, 0, 0, 0, 1, 1, '2022-09-27 21:25:13', '2022-09-27 21:27:56'),
-(337, 1, 1, 1, 3, 5, 'BWP', 6.00, 1.00, 5.00, 11.00, 0, 0, 0, 1, 1, '2022-09-27 21:25:13', '2022-09-27 21:27:56'),
-(338, 1, 1, 1, 3, 4, 'Cloves Ss', 6.00, 1.00, 5.00, 11.00, 1, 1, 3, 1, 1, '2022-09-27 21:26:13', '2022-09-27 22:05:29'),
-(340, 1, 1, 1, 3, 6, 'Kulit Tempel', 2.00, 1.00, 1.00, 11.00, 1, 0, 0, 1, 1, '2022-09-27 21:27:38', '2022-09-27 21:27:56'),
-(341, 1, 1, 1, 3, 7, 'Pala Utuh', 6.00, 1.00, 5.00, 11.00, 1, 0, 0, 1, 1, '2022-09-27 21:27:38', '2022-09-27 21:27:56'),
-(342, 1, 1, 1, 3, 8, 'JAMUR', 2.00, 1.00, 1.00, 11.00, 1, 0, 0, 1, 1, '2022-09-27 21:27:38', '2022-09-27 21:27:56'),
-(343, 1, 1, 1, 3, 9, 'DEBU', 2.00, 1.00, 1.00, 11.00, 1, 0, 0, 1, 1, '2022-09-27 21:27:38', '2022-09-27 21:27:56'),
-(344, 1, 1, 1, 3, 10, 'BWP', 4.00, 1.00, 3.00, 11.00, 1, 0, 0, 1, 1, '2022-09-27 21:27:38', '2022-09-27 21:27:56'),
-(345, 1, 1, 1, 4, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 5.00, 0, 1, 3, 1, 1, '2022-09-27 21:34:38', '2022-09-27 22:05:29'),
-(346, 1, 1, 1, 4, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 5.00, 0, 1, 3, 1, 1, '2022-09-27 21:34:38', '2022-09-27 22:05:37'),
-(347, 1, 1, 1, 4, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 5.00, 0, 1, 3, 1, 1, '2022-09-27 21:34:38', '2022-09-27 22:05:22'),
-(348, 1, 1, 1, 4, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 5.00, 0, 0, 0, 1, 1, '2022-09-27 21:35:23', '2022-09-27 21:37:30'),
-(349, 1, 1, 1, 4, 2, 'Pala Utuh', 27.00, 1.00, 26.00, 5.00, 0, 0, 2, 1, 1, '2022-09-27 21:35:23', '2022-09-27 21:37:30'),
-(350, 1, 1, 1, 4, 3, 'JAMUR', 2.00, 1.00, 1.00, 5.00, 0, 0, 0, 1, 1, '2022-09-27 21:35:23', '2022-09-27 21:37:30'),
-(351, 1, 1, 1, 4, 4, 'DEBU', 2.00, 1.00, 1.00, 5.00, 0, 0, 0, 1, 1, '2022-09-27 21:35:23', '2022-09-27 21:37:30'),
-(352, 1, 1, 1, 4, 5, 'BWP', 6.00, 1.00, 5.00, 5.00, 0, 0, 0, 1, 1, '2022-09-27 21:35:23', '2022-09-27 21:37:30'),
-(353, 1, 1, 1, 4, 1, 'Pala Utuh', 16.00, 1.00, 15.00, 5.00, 1, 0, 0, 1, 1, '2022-09-27 21:36:45', '2022-09-27 21:37:30'),
-(354, 1, 1, 1, 4, 4, 'Cloves Ss', 8.00, 1.00, 7.00, 5.00, 1, 1, 3, 1, 1, '2022-09-27 21:37:22', '2022-09-27 22:05:29');
+(298, 1, 1, 1, 1, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 1.00, 0, 1, 0, 1, 5, '2022-09-27 21:14:19', '2022-09-27 16:09:56'),
+(299, 1, 1, 1, 1, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 1.00, 0, 1, 0, 1, 5, '2022-09-27 21:14:19', '2022-09-27 16:09:56'),
+(300, 1, 1, 1, 1, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 1.00, 0, 1, 0, 1, 5, '2022-09-27 21:14:19', '2022-09-27 16:09:56'),
+(301, 1, 1, 1, 1, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 1.00, 0, 0, 0, 1, 5, '2022-09-27 21:15:11', '2022-09-27 16:09:56'),
+(302, 1, 1, 1, 1, 2, 'Pala Utuh', 27.00, 1.00, 26.00, 1.00, 0, 0, 2, 1, 5, '2022-09-27 21:15:11', '2022-09-28 06:55:09'),
+(303, 1, 1, 1, 1, 3, 'JAMUR', 2.00, 1.00, 1.00, 1.00, 0, 0, 0, 1, 5, '2022-09-27 21:15:11', '2022-09-27 16:09:56'),
+(304, 1, 1, 1, 1, 4, 'DEBU', 2.00, 1.00, 1.00, 1.00, 0, 0, 0, 1, 5, '2022-09-27 21:15:11', '2022-09-27 16:09:56'),
+(305, 1, 1, 1, 1, 5, 'BWP', 6.00, 1.00, 5.00, 1.00, 0, 0, 0, 1, 5, '2022-09-27 21:15:11', '2022-09-27 16:09:56'),
+(322, 1, 1, 1, 2, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 31.00, 0, 1, 0, 1, 5, '2022-09-27 21:20:53', '2022-09-27 16:13:37'),
+(323, 1, 1, 1, 2, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 31.00, 0, 1, 0, 1, 5, '2022-09-27 21:20:53', '2022-09-27 16:13:37'),
+(324, 1, 1, 1, 2, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 31.00, 0, 1, 0, 1, 5, '2022-09-27 21:20:53', '2022-09-27 16:13:37'),
+(325, 1, 1, 1, 2, 1, 'Kulit Tempel', 0.00, 0.00, 0.00, 31.00, 0, 0, 0, 1, 5, '2022-09-27 21:21:46', '2022-09-27 16:13:37'),
+(326, 1, 1, 1, 2, 2, 'Pala Utuh', 5.00, 1.00, 4.00, 31.00, 0, 0, 0, 1, 5, '2022-09-27 21:21:46', '2022-09-28 06:55:02'),
+(327, 1, 1, 1, 2, 3, 'JAMUR', 0.00, 0.00, 0.00, 31.00, 0, 0, 0, 1, 5, '2022-09-27 21:21:46', '2022-09-27 16:13:37'),
+(328, 1, 1, 1, 2, 4, 'DEBU', 0.00, 0.00, 0.00, 31.00, 0, 0, 0, 1, 5, '2022-09-27 21:21:46', '2022-09-27 16:13:37'),
+(329, 1, 1, 1, 2, 5, 'BWP', 0.00, 0.00, 0.00, 31.00, 0, 0, 0, 1, 5, '2022-09-27 21:21:46', '2022-09-27 16:13:37'),
+(330, 1, 1, 1, 3, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 27.00, 0, 1, 0, 1, 5, '2022-09-27 21:24:49', '2022-09-27 16:10:49'),
+(331, 1, 1, 1, 3, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 27.00, 0, 1, 0, 1, 5, '2022-09-27 21:24:49', '2022-09-27 16:10:49'),
+(332, 1, 1, 1, 3, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 27.00, 0, 1, 0, 1, 5, '2022-09-27 21:24:49', '2022-09-27 16:10:49'),
+(333, 1, 1, 1, 3, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:25:13', '2022-09-27 16:10:49'),
+(334, 1, 1, 1, 3, 2, 'Pala Utuh', 27.00, 1.00, 26.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:25:13', '2022-09-28 06:55:03'),
+(335, 1, 1, 1, 3, 3, 'JAMUR', 2.00, 1.00, 1.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:25:13', '2022-09-27 16:10:49'),
+(336, 1, 1, 1, 3, 4, 'DEBU', 2.00, 1.00, 1.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:25:13', '2022-09-27 16:10:49'),
+(337, 1, 1, 1, 3, 5, 'BWP', 6.00, 1.00, 5.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:25:13', '2022-09-27 16:10:49'),
+(345, 1, 1, 1, 4, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 27.00, 0, 1, 0, 1, 5, '2022-09-27 21:34:38', '2022-09-27 16:10:35'),
+(346, 1, 1, 1, 4, 2, 'Cloves Kulit', 21.00, 1.00, 20.00, 27.00, 0, 1, 0, 1, 5, '2022-09-27 21:34:38', '2022-09-27 16:10:35'),
+(347, 1, 1, 1, 4, 3, 'Cloves Ab', 21.00, 1.00, 20.00, 27.00, 0, 1, 0, 1, 5, '2022-09-27 21:34:38', '2022-09-27 16:10:35'),
+(348, 1, 1, 1, 4, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:35:23', '2022-09-27 16:10:35'),
+(349, 1, 1, 1, 4, 2, 'Pala Utuh', 27.00, 1.00, 26.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:35:23', '2022-09-28 06:55:04'),
+(350, 1, 1, 1, 4, 3, 'JAMUR', 2.00, 1.00, 1.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:35:23', '2022-09-28 06:54:59'),
+(351, 1, 1, 1, 4, 4, 'DEBU', 2.00, 1.00, 1.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:35:23', '2022-09-27 16:10:35'),
+(352, 1, 1, 1, 4, 5, 'BWP', 6.00, 1.00, 5.00, 27.00, 0, 0, 0, 1, 5, '2022-09-27 21:35:23', '2022-09-27 16:10:35');
 
 -- --------------------------------------------------------
 
@@ -2352,18 +2391,6 @@ CREATE TABLE `ultraviolets` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `ultraviolets`
---
-
-INSERT INTO `ultraviolets` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `produk_bahan_baku`, `berat_bruto_ultraviolet`, `berat_keranjang_ultraviolet`, `berat_netto_ultraviolet`, `susut_ultraviolet`, `status_sorting`, `status_final`, `total_berat`, `ketentuan_karung`, `hasil_bagi_karung`, `sisa_hasil_berat`, `status_ultraviolet`, `label_ultraviolet`, `label_ultraviolet_barcode`, `status`, `status_wip`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(15, 1, 1, 1, 1, 'Cloves Ab', 80.00, 1.00, 79.00, 1.00, 1, 1, 80.00, NULL, NULL, NULL, 0, NULL, NULL, 0, 0, 1, 1, '2022-09-27 22:05:22', '2022-09-27 22:05:22'),
-(16, 1, 1, 1, 1, 'Jamur UV Cloves Ab', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, NULL, 0, NULL, NULL, 0, 0, 1, 1, '2022-09-27 22:05:22', '2022-09-27 22:05:22'),
-(17, 1, 1, 1, 2, 'Cloves Ss', 97.00, 1.00, 96.00, 1.00, 1, 1, 97.00, NULL, NULL, NULL, 0, NULL, NULL, 0, 0, 1, 1, '2022-09-27 22:05:29', '2022-09-27 22:05:29'),
-(18, 1, 1, 1, 2, 'Jamur UV Cloves Ss', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, NULL, 0, NULL, NULL, 0, 0, 1, 1, '2022-09-27 22:05:29', '2022-09-27 22:05:29'),
-(19, 1, 1, 1, 3, 'Cloves Kulit', 80.00, 1.00, 79.00, 1.00, 1, 1, 80.00, NULL, NULL, NULL, 0, NULL, NULL, 0, 0, 1, 1, '2022-09-27 22:05:37', '2022-09-27 22:05:37'),
-(20, 1, 1, 1, 3, 'Jamur UV Cloves Kulit', 1.00, 0.00, 1.00, 1.00, 0, 0, 1.00, NULL, NULL, NULL, 0, NULL, NULL, 0, 0, 1, 1, '2022-09-27 22:05:37', '2022-09-27 22:05:37');
 
 -- --------------------------------------------------------
 
@@ -2723,7 +2750,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `histories`
 --
 ALTER TABLE `histories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1518;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1569;
 
 --
 -- AUTO_INCREMENT for table `labels`
@@ -2825,7 +2852,7 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `reprocesses`
 --
 ALTER TABLE `reprocesses`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `sack_weights`
