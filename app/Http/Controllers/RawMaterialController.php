@@ -678,18 +678,17 @@ class RawMaterialController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
-                /* DB::table('raw_materials')
-                ->where('id', $id)
-                ->orWhere('id', $request['id'])
-                ->delete(); */
                 $deleteRawMaterial = DB::table('raw_materials')
-                ->where('id', $id)
-                ->orWhere('id', $request['id'])
-                ->update(array(
-                    'status'=>0,
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
+                    ->where('id', $id)
+                    ->delete();
+                /* $deleteRawMaterial = DB::table('raw_materials')
+                    ->where('id', $id)
+                    ->orWhere('id', $request['id'])
+                    ->update(array(
+                        'status'=>0,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    )); */
                 if ($deleteRawMaterial) {
                     return json_encode(['code'=>1,'message'=>'Hapus Bahan Baku berhasil.<br>'.$newCode.' - '.$newName]);
                 } else {

@@ -99,8 +99,8 @@ class TransferReportsSummary implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
-        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
+        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
         $dataSummary = DB::table('productions')
             ->join('labels','labels.id','productions.id_label')
             ->join('label_details', 'label_details.id_label', 'productions.id_label')
@@ -110,18 +110,18 @@ class TransferReportsSummary implements FromView, WithStyles
                 'label_details.label_detail',
                 'raw_materials.nama_bahan_baku'
             )
-            ->where('productions.id', $this->idl)
-            ->where('label_details.id_label', $pluckLabelTransfer)
-            ->where('labels.id',$pluckLabelTransfer)
+            ->where('productions.id',$pluckProductionTransfer)
+            ->where('label_details.id_label',$this->idl)
+            ->where('labels.id',$this->idl)
             ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
             ->where('raw_materials.id',$pluckRawMaterialTransfer)
             //->where('productions.tanggal_permintaan', $this->date)
             ->first();
-        $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.berat_sak_tf')->count();
-        $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.berat_netto_tf')->sum();
-        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.berat_bersih')->sum();
-        $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('production_details.id_production', $this->idl)->where('production_details.id_label',$pluckLabelTransfer)->pluck('production_details.susut')->sum();
-        $pluckDataLabel = DB::table('labels')->select('labels.label')->where('labels.id', $pluckLabelTransfer)->pluck('labels.label')->first();
+        $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_sak_tf')->count();
+        $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_netto_tf')->sum();
+        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_bersih')->sum();
+        $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.susut')->sum();
+        $pluckDataLabel = DB::table('labels')->select('labels.label')->where('labels.id', $this->idl)->pluck('labels.label')->first();
         $pluckDataProductName = DB::table('raw_materials')->select('raw_materials.nama_bahan_baku')->where('raw_materials.id', $pluckRawMaterialTransfer)->pluck('raw_materials.nama_bahan_baku')->first();
         return view('report.transfer-summary', [
             'dataSummary' => $dataSummary,
@@ -130,7 +130,8 @@ class TransferReportsSummary implements FromView, WithStyles
             'sumBersihTotal' => $sumBersihTotal,
             'sumSusutTotal' => $sumSusutTotal,
             'pluckDataLabel' => $pluckDataLabel,
-            'pluckDataProductName' => $pluckDataProductName
+            'pluckDataProductName' => $pluckDataProductName,
+            'dateDemand' => $this->date,
         ]);
     }
 }

@@ -23,7 +23,7 @@ class CrackingController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        $dataForPrintCracking = DB::table('crackings')->select('crackings.*')->first();
+        $dataForPrintCracking = DB::table('crackings')->select('crackings.*')->where('crackings.id_production',$id)->where('crackings.id_label',$sid)->first();
         $dataCracking = DB::table('productions')
             ->join('users as users1', 'users1.id', 'productions.created_by')
             ->join('labels', 'labels.id', 'productions.id_label')

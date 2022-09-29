@@ -287,8 +287,8 @@ class SupplierController extends Controller
             if(!$checkDataLabel) {
                 DB::table('histories')
                 ->insert([
-                    'name_history'=>'Deactivate Supplier',
-                    'content_history'=>'Nonaktif Supplier: '.$newCode.' - '.$newName,
+                    'name_history'=>'Delete Supplier',
+                    'content_history'=>'Hapus Supplier: '.$newCode.' - '.$newName,
                     'alert_history'=>'danger',
                     'action_history'=>'trash',
                     'status'=>1,
@@ -297,17 +297,16 @@ class SupplierController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
+                /* $deleteSupplier = DB::table('suppliers')
+                    ->where('id', $id)
+                    ->update(array(
+                        'status'=>0,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    )); */
                 $deleteSupplier = DB::table('suppliers')
-                ->where('id', $id)
-                ->update(array(
-                    'status'=>0,
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
-                /* $deleteData = DB::table('suppliers')
                     ->where('suppliers.id', $id)
-                    //->orWhere('suppliers.id', $request['id'])
-                    ->delete(); */
+                    ->delete();
                 if ($deleteSupplier) {
                     return json_encode(['code'=>1,'message'=>'Hapus Supplier berhasil. <br>'.$newCode.' - '.$newName]);
                 } else {

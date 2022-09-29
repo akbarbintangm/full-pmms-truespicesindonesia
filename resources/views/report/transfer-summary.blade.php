@@ -54,7 +54,7 @@
                 </tr>
                 <tr>
                     <th>Tgl. Permintaan</th>
-                    <td>: {{ date('l, d M Y', strtotime($dataSummary->tanggal_permintaan)) }}</td>
+                    <td>: {{ date('l, d M Y', strtotime($dateDemand)) }}</td>
                 </tr>
             </thead>
         </table>

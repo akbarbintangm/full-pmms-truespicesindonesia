@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Sep 28, 2022 at 08:13 AM
+-- Generation Time: Sep 29, 2022 at 04:39 AM
 -- Server version: 10.5.12-MariaDB-cll-lve
 -- PHP Version: 7.2.34
 
@@ -75,9 +75,11 @@ CREATE TABLE `crackings` (
 --
 
 INSERT INTO `crackings` (`id`, `id_production`, `id_label`, `no_bagian`, `berat_kusam_cracking`, `berat_tidak_kusam_cracking`, `berat_bruto_tf_cracking`, `berat_sak_tf_cracking`, `berat_bruto_cracking`, `berat_netto_cracking`, `berat_bersih_cracking`, `susut_cracking`, `label_cracking`, `label_cracking_barcode`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 1, 0.00, 0.00, 82.00, 1.00, 81.00, 80.00, 0.00, 1.00, '0', '0', 1, 1, 1, '2022-09-28 14:14:48', '2022-09-28 14:42:26'),
-(2, 1, 1, 2, 0.00, 0.00, 82.00, 1.00, 81.00, 80.00, 0.00, 1.00, '0', '0', 1, 1, 1, '2022-09-28 14:14:52', '2022-09-28 14:58:53'),
-(3, 1, 1, 3, 0.00, 0.00, 82.00, 1.00, 81.00, 80.00, 0.00, 1.00, '0', '0', 1, 1, 1, '2022-09-28 14:14:55', '2022-09-28 15:05:52');
+(1, 5, 1, 1, 0.00, 0.00, 97.00, 1.00, 96.00, 95.00, 0.00, 1.00, '0', '0', 1, 6, 6, '2022-09-29 10:41:23', '2022-09-29 10:53:05'),
+(2, 5, 1, 2, 0.00, 0.00, 97.00, 1.00, 96.00, 95.00, 0.00, 1.00, '0', '0', 1, 6, 6, '2022-09-29 10:41:33', '2022-09-29 11:01:56'),
+(3, 5, 1, 3, 0.00, 0.00, 97.00, 1.00, 96.00, 95.00, 0.00, 1.00, '0', '0', 1, 6, 6, '2022-09-29 10:41:40', '2022-09-29 11:03:18'),
+(4, 7, 2, 1, 0.00, 0.00, 20.00, 1.00, 19.00, 18.00, 0.00, 1.00, '0', '0', 0, 6, 6, '2022-09-29 10:48:31', '2022-09-29 10:48:42'),
+(5, 7, 2, 2, 0.00, 0.00, 20.00, 1.00, 19.00, 18.00, 0.00, 1.00, '0', '0', 0, 6, 6, '2022-09-29 10:48:34', '2022-09-29 10:48:53');
 
 -- --------------------------------------------------------
 
@@ -111,9 +113,12 @@ CREATE TABLE `cuttings` (
 --
 
 INSERT INTO `cuttings` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `no_urut`, `produk_bahan_baku`, `berat_bruto_cutting`, `berat_keranjang_cutting`, `berat_netto_cutting`, `susut_cutting`, `total_reproses`, `status_sorting`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 1, 1, 3, 'Cloves Kulit', 14.00, 1.00, 13.00, 2.00, 0, 1, 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:11:59'),
-(2, 1, 1, 1, 2, 3, 'Cloves Kulit', 14.00, 1.00, 13.00, 2.00, 0, 1, 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:12:16'),
-(3, 1, 1, 1, 3, 3, 'Cloves Kulit', 16.00, 1.00, 15.00, 0.00, 0, 1, 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:12:27');
+(4, 5, 1, 1, 1, 2, 'Cloves Kulit', 15.00, 1.00, 14.00, 1.00, 0, 1, 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:44'),
+(5, 5, 1, 1, 2, 2, 'Cloves Kulit', 15.00, 1.00, 14.00, 1.00, 0, 1, 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:49'),
+(6, 5, 1, 1, 3, 2, 'Cloves Kulit', 15.00, 1.00, 14.00, 1.00, 0, 1, 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:53'),
+(7, 5, 1, 1, 1, 4, 'BWP', 4.00, 1.00, 3.00, 2.00, 0, 0, 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:16'),
+(8, 5, 1, 1, 2, 4, 'BWP', 4.00, 1.00, 3.00, 1.00, 0, 0, 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:18'),
+(9, 5, 1, 1, 3, 4, 'BWP', 4.00, 1.00, 3.00, 2.00, 0, 0, 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:20');
 
 -- --------------------------------------------------------
 
@@ -165,237 +170,245 @@ INSERT INTO `histories` (`id`, `name_history`, `content_history`, `alert_history
 (8, 'Unconfirm User', 'Akun Anda belum diverifikasi', 'danger', 'user-remove', 1, 4, 4, '2022-09-28 07:03:58', '2022-09-28 07:03:58'),
 (9, 'Register', 'Pendaftaran Akun berhasil', 'success', 'user-add', 1, 5, 5, '2022-09-28 07:03:58', '2022-09-28 07:03:58'),
 (10, 'Confirm User', 'Akun Anda Terkonfirmasi', 'success', 'user-add', 1, 5, 5, '2022-09-28 07:03:58', '2022-09-28 07:03:58'),
-(11, 'Add Raw Materials', 'Tambah Bahan Baku: KUE - Kue Bolu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:10:23', '2022-09-28 14:10:23'),
-(12, 'Add Pallet Production', 'Tambah Pallet pada P/1', 'success', 'plus', 1, 1, 1, '2022-09-28 14:11:52', '2022-09-28 14:11:52'),
-(13, 'Add Pallet Production', 'Tambah Pallet pada P/2', 'success', 'plus', 1, 1, 1, '2022-09-28 14:11:53', '2022-09-28 14:11:53'),
-(14, 'Add Shift', 'Tambah Shift 1, dengan Jam Kerja: 07:00 - 10:30', 'success', 'plus', 1, 1, 1, '2022-09-28 14:12:03', '2022-09-28 14:12:03'),
-(15, 'Add Shift', 'Tambah Shift 2, dengan Jam Kerja: 12:00 - 14:00', 'success', 'plus', 1, 1, 1, '2022-09-28 14:12:09', '2022-09-28 14:12:09'),
-(16, 'Add Shift', 'Tambah Shift 3, dengan Jam Kerja: 16:00 - 18:00', 'success', 'plus', 1, 1, 1, '2022-09-28 14:12:15', '2022-09-28 14:12:15'),
-(17, 'Add Lines', 'Tambah Line A', 'success', 'plus', 1, 1, 1, '2022-09-28 14:12:19', '2022-09-28 14:12:19'),
-(18, 'Add Lines', 'Tambah Line B', 'success', 'plus', 1, 1, 1, '2022-09-28 14:12:22', '2022-09-28 14:12:22'),
-(19, 'Add Supplier', 'Tambah Supplier: GHF - Ghofur', 'success', 'plus', 1, 1, 1, '2022-09-28 14:12:35', '2022-09-28 14:12:35'),
-(20, 'Add Label', 'Tambah Label Berhasil - X.KUE.GHF.1', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:01', '2022-09-28 14:13:01'),
-(21, 'Add Sack Weight', 'Tambah Berat Sak - 1 Kg', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:08', '2022-09-28 14:13:08'),
-(22, 'Add Detail Label', 'Tambah Detail Label - X.KUE.GHF.1/1', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:14', '2022-09-28 14:13:14'),
-(23, 'Update Detail Label', 'Update Detail Label - X.KUE.GHF.1/1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:13:20', '2022-09-28 14:13:20'),
-(24, 'Print Detail Label', 'Print Detail Label - X.KUE.GHF.1/1', 'info', 'printer-fill', 1, 1, 1, '2022-09-28 14:13:20', '2022-09-28 14:13:20'),
-(25, 'Add Detail Label', 'Tambah Detail Label - X.KUE.GHF.1/2', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:22', '2022-09-28 14:13:22'),
-(26, 'Update Detail Label', 'Update Detail Label - X.KUE.GHF.1/2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:13:25', '2022-09-28 14:13:25'),
-(27, 'Print Detail Label', 'Print Detail Label - X.KUE.GHF.1/2', 'info', 'printer-fill', 1, 1, 1, '2022-09-28 14:13:25', '2022-09-28 14:13:25'),
-(28, 'Add Detail Label', 'Tambah Detail Label - X.KUE.GHF.1/3', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:27', '2022-09-28 14:13:27'),
-(29, 'Update Detail Label', 'Update Detail Label - X.KUE.GHF.1/3', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:13:30', '2022-09-28 14:13:30'),
-(30, 'Print Detail Label', 'Print Detail Label - X.KUE.GHF.1/3', 'info', 'printer-fill', 1, 1, 1, '2022-09-28 14:13:30', '2022-09-28 14:13:30'),
-(31, 'Add Detail Label', 'Tambah Detail Label - X.KUE.GHF.1/4', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:33', '2022-09-28 14:13:33'),
-(32, 'Update Detail Label', 'Update Detail Label - X.KUE.GHF.1/4', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:13:36', '2022-09-28 14:13:36'),
-(33, 'Print Detail Label', 'Print Detail Label - X.KUE.GHF.1/4', 'info', 'printer-fill', 1, 1, 1, '2022-09-28 14:13:36', '2022-09-28 14:13:36'),
-(34, 'Add Detail Label', 'Tambah Detail Label - X.KUE.GHF.1/5', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:38', '2022-09-28 14:13:38'),
-(35, 'Update Detail Label', 'Update Detail Label - X.KUE.GHF.1/5', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:13:42', '2022-09-28 14:13:42'),
-(36, 'Print Detail Label', 'Print Detail Label - X.KUE.GHF.1/5', 'info', 'printer-fill', 1, 1, 1, '2022-09-28 14:13:42', '2022-09-28 14:13:42'),
-(37, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KUE.GHF.1 - 15-03-34', 'success', 'plus', 1, 1, 1, '2022-09-28 14:13:53', '2022-09-28 14:13:53'),
-(38, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KUE.GHF.1 - 2', 'success', 'plus', 1, 1, 1, '2022-09-28 14:14:21', '2022-09-28 14:14:21'),
-(39, 'Update Label Detail', 'Update Label Detail - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:14:21', '2022-09-28 14:14:21'),
-(40, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KUE.GHF.1 - 3', 'success', 'plus', 1, 1, 1, '2022-09-28 14:14:22', '2022-09-28 14:14:22'),
-(41, 'Update Label Detail', 'Update Label Detail - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:14:22', '2022-09-28 14:14:22'),
-(42, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KUE.GHF.1 - 1', 'success', 'plus', 1, 1, 1, '2022-09-28 14:14:36', '2022-09-28 14:14:36'),
-(43, 'Update Label Detail', 'Update Label Detail - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:14:36', '2022-09-28 14:14:36'),
-(44, 'Update Transfer Production', 'Update Transfer Produksi - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:14:48', '2022-09-28 14:14:48'),
-(45, 'Save Cracking', 'Simpan Cracking - X.KUE.GHF.1 - 1', 'success', 'plus', 1, 1, 1, '2022-09-28 14:14:48', '2022-09-28 14:14:48'),
-(46, 'Update Transfer Production', 'Update Transfer Produksi - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:14:52', '2022-09-28 14:14:52'),
-(47, 'Save Cracking', 'Simpan Cracking - X.KUE.GHF.1 - 2', 'success', 'plus', 1, 1, 1, '2022-09-28 14:14:52', '2022-09-28 14:14:52'),
-(48, 'Update Transfer Production', 'Update Transfer Produksi - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:14:55', '2022-09-28 14:14:55'),
-(49, 'Save Cracking', 'Simpan Cracking - X.KUE.GHF.1 - 3', 'success', 'plus', 1, 1, 1, '2022-09-28 14:14:55', '2022-09-28 14:14:55'),
-(50, 'Save Cracking', 'Simpan Cracking Berhasil - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:05', '2022-09-28 14:15:05'),
-(51, 'Save Cracking', 'Simpan Cracking Berhasil - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:07', '2022-09-28 14:15:07'),
-(52, 'Save Cracking', 'Simpan Cracking Berhasil - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:10', '2022-09-28 14:15:10'),
-(53, 'Add Share Line', 'Tambah Share Line - X.KUE.GHF.1', 'success', 'plus', 1, 1, 1, '2022-09-28 14:15:24', '2022-09-28 14:15:24'),
-(54, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 1 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 14:15:39', '2022-09-28 14:15:39'),
-(55, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 1 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 14:15:39', '2022-09-28 14:15:39'),
-(56, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 1 - Cloves Kulit', 'success', 'plus', 1, 1, 1, '2022-09-28 14:15:39', '2022-09-28 14:15:39'),
-(57, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:39', '2022-09-28 14:15:39'),
-(58, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:48', '2022-09-28 14:15:48'),
-(59, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:50', '2022-09-28 14:15:50'),
-(60, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:15:55', '2022-09-28 14:15:55'),
-(61, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:16:11'),
-(62, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Kulit Tempel', 'success', 'plus', 1, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:16:11'),
-(63, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - JAMUR', 'success', 'plus', 1, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:16:11'),
-(64, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - BWP', 'success', 'plus', 1, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:16:11'),
-(65, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:16:11'),
-(66, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:15', '2022-09-28 14:16:15'),
-(67, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Kulit Tempel', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:17', '2022-09-28 14:16:17'),
-(68, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - JAMUR', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:18', '2022-09-28 14:16:18'),
-(69, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - BWP', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:22', '2022-09-28 14:16:22'),
-(70, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:16:36', '2022-09-28 14:16:36'),
-(71, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:36', '2022-09-28 14:16:36'),
-(72, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:43', '2022-09-28 14:16:43'),
-(73, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:16:52', '2022-09-28 14:16:52'),
-(74, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:52', '2022-09-28 14:16:52'),
-(75, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:16:56', '2022-09-28 14:16:56'),
-(76, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 14:17:51', '2022-09-28 14:17:51'),
-(77, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:17:51', '2022-09-28 14:17:51'),
-(78, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:17:59', '2022-09-28 14:17:59'),
-(79, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:18:39', '2022-09-28 14:18:39'),
-(80, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:18:39', '2022-09-28 14:18:39'),
-(81, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:18:45', '2022-09-28 14:18:45'),
-(82, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:18:57', '2022-09-28 14:18:57'),
-(83, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:18:57', '2022-09-28 14:18:57'),
-(84, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:19:13', '2022-09-28 14:19:13'),
-(85, 'Delete Sortir', 'Delete Sortir - X.KUE.GHF.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 1, 1, '2022-09-28 14:19:27', '2022-09-28 14:19:27'),
-(86, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:19:44', '2022-09-28 14:19:44'),
-(87, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:19:44', '2022-09-28 14:19:44'),
-(88, 'Delete Sortir', 'Delete Sortir - X.KUE.GHF.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 1, 1, '2022-09-28 14:19:50', '2022-09-28 14:19:50'),
-(89, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:19:52', '2022-09-28 14:19:52'),
-(90, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:19:58', '2022-09-28 14:19:58'),
-(91, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:19:58', '2022-09-28 14:19:58'),
-(92, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:19:58', '2022-09-28 14:19:58'),
-(93, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:21:18', '2022-09-28 14:21:18'),
-(94, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:21:20', '2022-09-28 14:21:20'),
-(95, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:21:25', '2022-09-28 14:21:25'),
-(96, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:21:25', '2022-09-28 14:21:25'),
-(97, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:21:29', '2022-09-28 14:21:29'),
-(98, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:21:35', '2022-09-28 14:21:35'),
-(99, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:21:35', '2022-09-28 14:21:35'),
-(100, 'Delete Sortir', 'Delete Sortir - X.KUE.GHF.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 1, 1, '2022-09-28 14:33:05', '2022-09-28 14:33:05'),
-(101, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:33:36', '2022-09-28 14:33:36'),
-(102, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:33:36', '2022-09-28 14:33:36'),
-(103, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:33:53', '2022-09-28 14:33:53'),
-(104, 'Delete Sortir', 'Delete Sortir - X.KUE.GHF.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 1, 1, '2022-09-28 14:33:56', '2022-09-28 14:33:56'),
-(105, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:34:05', '2022-09-28 14:34:05'),
-(106, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:34:05', '2022-09-28 14:34:05'),
-(107, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:34:14', '2022-09-28 14:34:14'),
-(108, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:34:14', '2022-09-28 14:34:14'),
-(109, 'Delete Sortir', 'Delete Sortir - X.KUE.GHF.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 1, 1, '2022-09-28 14:34:17', '2022-09-28 14:34:17'),
-(110, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:36:40', '2022-09-28 14:36:40'),
-(111, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:00', '2022-09-28 14:39:00'),
-(112, 'Update Sorting', 'Update Sortir - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:04', '2022-09-28 14:39:04'),
-(113, 'Delete Reprocess', 'Delete Reproses - X.KUE.GHF.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 1, 1, '2022-09-28 14:39:04', '2022-09-28 14:39:04'),
-(114, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:39:10', '2022-09-28 14:39:10'),
-(115, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:10', '2022-09-28 14:39:10'),
-(116, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:16', '2022-09-28 14:39:16'),
-(117, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 14:39:24', '2022-09-28 14:39:24'),
-(118, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:24', '2022-09-28 14:39:24'),
-(119, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:29', '2022-09-28 14:39:29'),
-(120, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:39:36', '2022-09-28 14:39:36'),
-(121, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:36', '2022-09-28 14:39:36'),
-(122, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:47', '2022-09-28 14:39:47'),
-(123, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:39:54', '2022-09-28 14:39:54'),
-(124, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:39:54', '2022-09-28 14:39:54'),
-(125, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:40:22', '2022-09-28 14:40:22'),
-(126, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:40:49', '2022-09-28 14:40:49'),
-(127, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:40:49', '2022-09-28 14:40:49'),
-(128, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:40:54', '2022-09-28 14:40:54'),
-(129, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 14:41:05', '2022-09-28 14:41:05'),
-(130, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:05', '2022-09-28 14:41:05'),
-(131, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:11', '2022-09-28 14:41:11'),
-(132, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:17', '2022-09-28 14:41:17'),
-(133, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 14:41:20', '2022-09-28 14:41:20'),
-(134, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:20', '2022-09-28 14:41:20'),
-(135, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:28', '2022-09-28 14:41:28'),
-(136, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:41:43', '2022-09-28 14:41:43'),
-(137, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:43', '2022-09-28 14:41:43'),
-(138, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:41:52', '2022-09-28 14:41:52'),
-(139, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:42:03', '2022-09-28 14:42:03'),
-(140, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 1 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:42:15', '2022-09-28 14:42:15'),
-(141, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:42:15', '2022-09-28 14:42:15'),
-(142, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:42:19', '2022-09-28 14:42:19'),
-(143, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 1 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:42:26', '2022-09-28 14:42:26'),
-(144, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 1', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:42:26', '2022-09-28 14:42:26'),
-(145, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:42:58', '2022-09-28 14:42:58'),
-(146, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 2 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 14:45:46', '2022-09-28 14:45:46'),
-(147, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 2 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 14:45:46', '2022-09-28 14:45:46'),
-(148, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 2 - Cloves Kulit', 'success', 'plus', 1, 1, 1, '2022-09-28 14:45:46', '2022-09-28 14:45:46'),
-(149, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:45:46', '2022-09-28 14:45:46'),
-(150, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 2 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:46:04', '2022-09-28 14:46:04'),
-(151, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:46:07', '2022-09-28 14:46:07'),
-(152, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 2 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:46:10', '2022-09-28 14:46:10'),
-(153, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KUE.GHF.1 - 2022-09-28', 'success', 'plus', 1, 5, 5, '2022-09-28 14:46:38', '2022-09-28 14:46:38'),
-(154, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:47:27'),
-(155, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - Kulit Tempel', 'success', 'plus', 1, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:47:27'),
-(156, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - JAMUR', 'success', 'plus', 1, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:47:27'),
-(157, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - BWP', 'success', 'plus', 1, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:47:27'),
-(158, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:47:27'),
-(159, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:47:37', '2022-09-28 14:47:37'),
-(160, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - Kulit Tempel', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:47:42', '2022-09-28 14:47:42'),
-(161, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - JAMUR', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:47:45', '2022-09-28 14:47:45'),
-(162, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - BWP', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:47:53', '2022-09-28 14:47:53'),
-(163, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:48:11', '2022-09-28 14:48:11'),
-(164, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:48:11', '2022-09-28 14:48:11'),
-(165, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:48:18', '2022-09-28 14:48:18'),
-(166, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:54:15', '2022-09-28 14:54:15'),
-(167, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:54:15', '2022-09-28 14:54:15'),
-(168, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:54:46', '2022-09-28 14:54:46'),
-(169, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 2 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 14:55:21', '2022-09-28 14:55:21'),
-(170, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:55:21', '2022-09-28 14:55:21'),
-(171, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 2 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:55:27', '2022-09-28 14:55:27'),
-(172, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 2 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 14:55:39', '2022-09-28 14:55:39'),
-(173, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:55:39', '2022-09-28 14:55:39'),
-(174, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:55:48', '2022-09-28 14:55:48'),
-(175, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:55:56', '2022-09-28 14:55:56'),
-(176, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:55:56', '2022-09-28 14:55:56'),
-(177, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:56:09', '2022-09-28 14:56:09'),
-(178, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:57:05', '2022-09-28 14:57:05'),
-(179, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:57:05', '2022-09-28 14:57:05'),
-(180, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:57:23', '2022-09-28 14:57:23'),
-(181, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 2 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 14:57:42', '2022-09-28 14:57:42'),
-(182, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:57:42', '2022-09-28 14:57:42'),
-(183, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 2 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:57:48', '2022-09-28 14:57:48'),
-(184, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 2 - JAMUR', 'success', 'plus', 1, 1, 1, '2022-09-28 14:57:55', '2022-09-28 14:57:55'),
-(185, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:57:55', '2022-09-28 14:57:55'),
-(186, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - JAMUR', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:58:03', '2022-09-28 14:58:03'),
-(187, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 2 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 14:58:53', '2022-09-28 14:58:53'),
-(188, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 2', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:58:53', '2022-09-28 14:58:53'),
-(189, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 14:59:02', '2022-09-28 14:59:02'),
-(190, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 3 - Cloves Ss', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:00:10'),
-(191, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 3 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:00:10'),
-(192, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KUE.GHF.1 - 3 - Cloves Kulit', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:00:10'),
-(193, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:00:10'),
-(194, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:25', '2022-09-28 15:00:25'),
-(195, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 3 - Cloves Ss', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:30', '2022-09-28 15:00:30'),
-(196, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 3 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:34', '2022-09-28 15:00:34'),
-(197, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:00:48'),
-(198, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - Kulit Tempel', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:00:48'),
-(199, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - JAMUR', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:00:48'),
-(200, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - BWP', 'success', 'plus', 1, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:00:48'),
-(201, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:00:48'),
-(202, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:56', '2022-09-28 15:00:56'),
-(203, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Kulit Tempel', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:00:59', '2022-09-28 15:00:59'),
-(204, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - JAMUR', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:01:01', '2022-09-28 15:01:01'),
-(205, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - BWP', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:01:08', '2022-09-28 15:01:08'),
-(206, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 15:01:37', '2022-09-28 15:01:37'),
-(207, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:01:37', '2022-09-28 15:01:37'),
-(208, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:02:00', '2022-09-28 15:02:00'),
-(209, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 15:02:16', '2022-09-28 15:02:16'),
-(210, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:02:16', '2022-09-28 15:02:16'),
-(211, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:02:30', '2022-09-28 15:02:30'),
-(212, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 3 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 15:02:41', '2022-09-28 15:02:41'),
-(213, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:02:41', '2022-09-28 15:02:41'),
-(214, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 3 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:02:55', '2022-09-28 15:02:55'),
-(215, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 3 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 15:03:16', '2022-09-28 15:03:16'),
-(216, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:03:16', '2022-09-28 15:03:16'),
-(217, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:03:22', '2022-09-28 15:03:22'),
-(218, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 15:03:30', '2022-09-28 15:03:30'),
-(219, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:03:30', '2022-09-28 15:03:30'),
-(220, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:04:11', '2022-09-28 15:04:11'),
-(221, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 15:04:27', '2022-09-28 15:04:27'),
-(222, 'Update Sorting Reject', 'Update Sortir Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:04:27', '2022-09-28 15:04:27'),
-(223, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:04:39', '2022-09-28 15:04:39'),
-(224, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 3 - Cloves Ab', 'success', 'plus', 1, 1, 1, '2022-09-28 15:04:59', '2022-09-28 15:04:59'),
-(225, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:04:59', '2022-09-28 15:04:59'),
-(226, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KUE.GHF.1 - 3 - Cloves Ab', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:05:21', '2022-09-28 15:05:21'),
-(227, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KUE.GHF.1 - 3 - Debu', 'success', 'plus', 1, 1, 1, '2022-09-28 15:05:32', '2022-09-28 15:05:32'),
-(228, 'Update Reprocess', 'Update Reproses - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:05:32', '2022-09-28 15:05:32'),
-(229, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Debu', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:05:41', '2022-09-28 15:05:41'),
-(230, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KUE.GHF.1 - 3 - Pala Utuh', 'success', 'plus', 1, 1, 1, '2022-09-28 15:05:52', '2022-09-28 15:05:52'),
-(231, 'Update Cracking', 'Update Cracking - X.KUE.GHF.1 - 3', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:05:52', '2022-09-28 15:05:52'),
-(232, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KUE.GHF.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:06:06', '2022-09-28 15:06:06'),
-(233, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KUE.GHF.1 - 1 - Cloves Kulit', 'success', 'plus', 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:10:21'),
-(234, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KUE.GHF.1 - 2 - Cloves Kulit', 'success', 'plus', 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:10:21'),
-(235, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KUE.GHF.1 - 3 - Cloves Kulit', 'success', 'plus', 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:10:21'),
-(236, 'Update Sorting Finish', 'Update Sortir Finish - X.KUE.GHF.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:10:21'),
-(237, 'Update Sorting Finish', 'Update Sortir Finish - X.KUE.GHF.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:10:21'),
-(238, 'Update Sorting Finish', 'Update Sortir Finish - X.KUE.GHF.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:10:21', '2022-09-28 15:10:21'),
-(239, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.KUE.GHF.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:11:59', '2022-09-28 15:11:59'),
-(240, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.KUE.GHF.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:12:16', '2022-09-28 15:12:16'),
-(241, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.KUE.GHF.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 1, 1, '2022-09-28 15:12:27', '2022-09-28 15:12:27');
+(11, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2022-09-29 10:19:28', '2022-09-29 10:19:28'),
+(12, 'Register', 'Pendaftaran Akun berhasil', 'success', 'user-add', 1, 6, 6, '2022-09-29 10:21:47', '2022-09-29 10:21:47'),
+(13, 'Login', 'Login berhasil', 'success', 'user-check', 1, 1, 1, '2022-09-29 10:21:57', '2022-09-29 10:21:57'),
+(14, 'Confirm User', 'Konfirmasi User robert@gmail.com', 'success', 'user-check', 1, 1, 1, '2022-09-29 10:22:03', '2022-09-29 10:22:03'),
+(15, 'Confirm User', 'Akun Anda Terkonfirmasi', 'success', 'user-check', 1, 6, 6, '2022-09-29 10:22:03', '2022-09-29 10:22:03'),
+(16, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 1, 1, '2022-09-29 10:22:06', '2022-09-29 10:22:06'),
+(17, 'Login', 'Login berhasil', 'success', 'user-check', 1, 6, 6, '2022-09-29 10:22:16', '2022-09-29 10:22:16'),
+(18, 'Add Raw Materials', 'Tambah Bahan Baku: BNG - Benang', 'success', 'plus', 1, 6, 6, '2022-09-29 10:22:34', '2022-09-29 10:22:34'),
+(19, 'Edit Raw Material', 'Edit Bahan Baku: BNG - Benang Merah', 'success', 'edit', 1, 6, 6, '2022-09-29 10:22:45', '2022-09-29 10:22:45'),
+(20, 'Deactivate Raw Material', 'Nonaktif Bahan Baku: BNG - Benang Merah', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:22:49', '2022-09-29 10:22:49'),
+(21, 'Add Raw Materials', 'Tambah Bahan Baku: BNG - Benang Putih', 'success', 'plus', 1, 6, 6, '2022-09-29 10:23:03', '2022-09-29 10:23:03'),
+(22, 'Deactivate Raw Material', 'Nonaktif Bahan Baku: BNG - Benang Putih', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:23:09', '2022-09-29 10:23:09'),
+(23, 'Add Raw Materials', 'Tambah Bahan Baku: BNG - Benang Putih', 'success', 'plus', 1, 6, 6, '2022-09-29 10:23:18', '2022-09-29 10:23:18'),
+(24, 'Deactivate Raw Material', 'Nonaktif Bahan Baku: BNG - Benang Putih', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:23:21', '2022-09-29 10:23:21'),
+(25, 'Add Raw Materials', 'Tambah Bahan Baku: KAY - Kayu', 'success', 'plus', 1, 6, 6, '2022-09-29 10:23:53', '2022-09-29 10:23:53'),
+(26, 'Add Sack Weight', 'Tambah Berat Sak - 2 Kg', 'success', 'plus', 1, 6, 6, '2022-09-29 10:23:57', '2022-09-29 10:23:57'),
+(27, 'Edit Sack Weight', 'Edit Berat Sak - 3 Kg', 'success', 'edit', 1, 6, 6, '2022-09-29 10:24:00', '2022-09-29 10:24:00'),
+(28, 'Delete Sack Weight', 'Hapus Berat Sak - 3 Kg', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:24:02', '2022-09-29 10:24:02'),
+(29, 'Add Sack Weight', 'Tambah Berat Sak - 3 Kg', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:05', '2022-09-29 10:24:05'),
+(30, 'Delete Sack Weight', 'Hapus Berat Sak - 3 Kg', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:24:07', '2022-09-29 10:24:07'),
+(31, 'Add Sack Weight', 'Tambah Berat Sak - 1 Kg', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:10', '2022-09-29 10:24:10'),
+(32, 'Add Pallet Production', 'Tambah Pallet pada P/1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:16', '2022-09-29 10:24:16'),
+(33, 'Add Pallet Production', 'Tambah Pallet pada P/2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:20', '2022-09-29 10:24:20'),
+(34, 'Add Shift', 'Tambah Shift 1, dengan Jam Kerja: 06:00 - 10:00', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:34', '2022-09-29 10:24:34'),
+(35, 'Add Shift', 'Tambah Shift 2, dengan Jam Kerja: 12:00 - 15:00', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:40', '2022-09-29 10:24:40'),
+(36, 'Delete Shift', 'Hapus Shift 1, dengan Jam Kerja:  - ', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:24:44', '2022-09-29 10:24:44'),
+(37, 'Delete Shift', 'Hapus Shift 2, dengan Jam Kerja:  - ', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:24:50', '2022-09-29 10:24:50'),
+(38, 'Add Shift', 'Tambah Shift 1, dengan Jam Kerja: 08:00 - 10:00', 'success', 'plus', 1, 6, 6, '2022-09-29 10:24:59', '2022-09-29 10:24:59'),
+(39, 'Add Shift', 'Tambah Shift 2, dengan Jam Kerja: 11:00 - 13:00', 'success', 'plus', 1, 6, 6, '2022-09-29 10:25:08', '2022-09-29 10:25:08'),
+(40, 'Add Lines', 'Tambah Line A', 'success', 'plus', 1, 6, 6, '2022-09-29 10:25:13', '2022-09-29 10:25:13'),
+(41, 'Add Lines', 'Tambah Line B', 'success', 'plus', 1, 6, 6, '2022-09-29 10:25:15', '2022-09-29 10:25:15'),
+(42, 'Add Supplier', 'Tambah Supplier: HMZ - Hamzah', 'success', 'plus', 1, 6, 6, '2022-09-29 10:25:24', '2022-09-29 10:25:24'),
+(43, 'Delete Supplier', 'Hapus Supplier: HMZ - Hamzah', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:25:26', '2022-09-29 10:25:26'),
+(44, 'Add Supplier', 'Tambah Supplier: HMZ - Hamzah', 'success', 'plus', 1, 6, 6, '2022-09-29 10:25:31', '2022-09-29 10:25:31'),
+(45, 'Edit Supplier', 'Edit Supplier: EFT - Elfath', 'success', 'edit', 1, 6, 6, '2022-09-29 10:25:41', '2022-09-29 10:25:41'),
+(46, 'Add Label', 'Tambah Label Berhasil - X.KAY.EFT.1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:25:50', '2022-09-29 10:25:50'),
+(47, 'Add Sack Weight', 'Tambah Berat Sak - 2 Kg', 'success', 'plus', 1, 6, 6, '2022-09-29 10:26:44', '2022-09-29 10:26:44'),
+(48, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:26:50', '2022-09-29 10:26:50'),
+(49, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:26:54', '2022-09-29 10:26:54'),
+(50, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/1', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:26:54', '2022-09-29 10:26:54'),
+(51, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:27:03', '2022-09-29 10:27:03'),
+(52, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:27:06', '2022-09-29 10:27:06'),
+(53, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/2', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:27:06', '2022-09-29 10:27:06'),
+(54, 'Delete Detail Label', 'Delete Detail Label - X.KAY.EFT.1', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:27:35', '2022-09-29 10:27:35'),
+(55, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:34:37', '2022-09-29 10:34:37'),
+(56, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:34:41', '2022-09-29 10:34:41'),
+(57, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/1', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:34:41', '2022-09-29 10:34:41'),
+(58, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:34:43', '2022-09-29 10:34:43'),
+(59, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:34:46', '2022-09-29 10:34:46'),
+(60, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/2', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:34:46', '2022-09-29 10:34:46'),
+(61, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/3', 'success', 'plus', 1, 6, 6, '2022-09-29 10:34:48', '2022-09-29 10:34:48'),
+(62, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/3', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:34:51', '2022-09-29 10:34:51'),
+(63, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/3', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:34:51', '2022-09-29 10:34:51'),
+(64, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/4', 'success', 'plus', 1, 6, 6, '2022-09-29 10:34:53', '2022-09-29 10:34:53'),
+(65, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/4', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:34:56', '2022-09-29 10:34:56'),
+(66, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/4', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:34:56', '2022-09-29 10:34:56'),
+(67, 'Add Detail Label', 'Tambah Detail Label - X.KAY.EFT.1/5', 'success', 'plus', 1, 6, 6, '2022-09-29 10:34:58', '2022-09-29 10:34:58'),
+(68, 'Update Detail Label', 'Update Detail Label - X.KAY.EFT.1/5', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:35:01', '2022-09-29 10:35:01'),
+(69, 'Print Detail Label', 'Print Detail Label - X.KAY.EFT.1/5', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:35:01', '2022-09-29 10:35:01'),
+(70, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-29', 'success', 'plus', 1, 6, 6, '2022-09-29 10:35:54', '2022-09-29 10:35:54'),
+(71, 'Delete Transfer Production', 'Hapus Transfer Produksi Berhasil - 2022-09-29', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:36:09', '2022-09-29 10:36:09'),
+(72, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-29', 'success', 'plus', 1, 6, 6, '2022-09-29 10:36:19', '2022-09-29 10:36:19'),
+(73, 'Delete Transfer Production', 'Hapus Transfer Produksi Berhasil - 2022-09-29', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:37:56', '2022-09-29 10:37:56'),
+(74, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-29', 'success', 'plus', 1, 5, 5, '2022-09-29 10:39:11', '2022-09-29 10:39:11'),
+(75, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-29', 'success', 'plus', 1, 5, 5, '2022-09-29 10:39:11', '2022-09-29 10:39:11'),
+(76, 'Delete Transfer Production', 'Hapus Transfer Produksi Berhasil - 2022-09-29', 'danger', 'trash', 1, 5, 5, '2022-09-29 10:39:15', '2022-09-29 10:39:15'),
+(77, 'Delete Transfer Production', 'Hapus Transfer Produksi Berhasil - 2022-09-29', 'danger', 'trash', 1, 5, 5, '2022-09-29 10:39:33', '2022-09-29 10:39:33'),
+(78, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-29', 'success', 'plus', 1, 6, 6, '2022-09-29 10:40:21', '2022-09-29 10:40:21'),
+(79, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KAY.EFT.1 - 1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:40:36', '2022-09-29 10:40:36'),
+(80, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:40:36', '2022-09-29 10:40:36'),
+(81, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KAY.EFT.1 - 2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:40:39', '2022-09-29 10:40:39'),
+(82, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:40:39', '2022-09-29 10:40:39'),
+(83, 'Add Demand', 'Tambah Permintaan 1 karung pada X.KAY.EFT.1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:40:51', '2022-09-29 10:40:51'),
+(84, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KAY.EFT.1 - 3', 'success', 'plus', 1, 6, 6, '2022-09-29 10:40:56', '2022-09-29 10:40:56'),
+(85, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:40:56', '2022-09-29 10:40:56'),
+(86, 'Delete Transfer Production', 'Hapus Transfer Produksi - X.KAY.EFT.1 - 3', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:40:59', '2022-09-29 10:40:59'),
+(87, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:40:59', '2022-09-29 10:40:59'),
+(88, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KAY.EFT.1 - 3', 'success', 'plus', 1, 6, 6, '2022-09-29 10:41:07', '2022-09-29 10:41:07'),
+(89, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:41:07', '2022-09-29 10:41:07'),
+(90, 'Update Transfer Production', 'Update Transfer Produksi - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:41:23', '2022-09-29 10:41:23'),
+(91, 'Save Cracking', 'Simpan Cracking - X.KAY.EFT.1 - 1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:41:23', '2022-09-29 10:41:23'),
+(92, 'Update Transfer Production', 'Update Transfer Produksi - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:41:33', '2022-09-29 10:41:33'),
+(93, 'Save Cracking', 'Simpan Cracking - X.KAY.EFT.1 - 2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:41:33', '2022-09-29 10:41:33'),
+(94, 'Update Transfer Production', 'Update Transfer Produksi - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:41:40', '2022-09-29 10:41:40'),
+(95, 'Save Cracking', 'Simpan Cracking - X.KAY.EFT.1 - 3', 'success', 'plus', 1, 6, 6, '2022-09-29 10:41:40', '2022-09-29 10:41:40'),
+(96, 'Add Transfer Production', 'Tambah Transfer Produksi. X.KAY.EFT.1 - 2022-09-29', 'success', 'plus', 1, 6, 6, '2022-09-29 10:41:49', '2022-09-29 10:41:49'),
+(97, 'Add Transfer Production', 'Tambah Transfer Produksi - X.KAY.EFT.1 - 4', 'success', 'plus', 1, 6, 6, '2022-09-29 10:42:02', '2022-09-29 10:42:02'),
+(98, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1 - 4', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:42:02', '2022-09-29 10:42:02'),
+(99, 'Delete Transfer Production', 'Hapus Transfer Produksi - X.KAY.EFT.1 - 4', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:43:07', '2022-09-29 10:43:07'),
+(100, 'Update Label Detail', 'Update Label Detail - X.KAY.EFT.1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:43:07', '2022-09-29 10:43:07'),
+(101, 'Delete Transfer Production', 'Hapus Transfer Produksi Berhasil - 2022-09-29', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:43:13', '2022-09-29 10:43:13'),
+(102, 'Save Cracking', 'Simpan Cracking Berhasil - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:43:25', '2022-09-29 10:43:25'),
+(103, 'Save Cracking', 'Simpan Cracking Berhasil - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:43:29', '2022-09-29 10:43:29'),
+(104, 'Save Cracking', 'Simpan Cracking Berhasil - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:43:39', '2022-09-29 10:43:39'),
+(105, 'Add Raw Materials', 'Tambah Bahan Baku: OLV - Olive', 'success', 'plus', 1, 6, 6, '2022-09-29 10:47:19', '2022-09-29 10:47:19'),
+(106, 'Add Supplier', 'Tambah Supplier: RZA - Reza', 'success', 'plus', 1, 6, 6, '2022-09-29 10:47:33', '2022-09-29 10:47:33'),
+(107, 'Add Label', 'Tambah Label Berhasil - X.OLV.RZA.1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:47:45', '2022-09-29 10:47:45'),
+(108, 'Add Detail Label', 'Tambah Detail Label - X.OLV.RZA.1/1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:47:51', '2022-09-29 10:47:51'),
+(109, 'Update Detail Label', 'Update Detail Label - X.OLV.RZA.1/1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:47:53', '2022-09-29 10:47:53'),
+(110, 'Print Detail Label', 'Print Detail Label - X.OLV.RZA.1/1', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:47:54', '2022-09-29 10:47:54'),
+(111, 'Add Detail Label', 'Tambah Detail Label - X.OLV.RZA.1/2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:47:56', '2022-09-29 10:47:56'),
+(112, 'Update Detail Label', 'Update Detail Label - X.OLV.RZA.1/2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:47:57', '2022-09-29 10:47:57'),
+(113, 'Print Detail Label', 'Print Detail Label - X.OLV.RZA.1/2', 'info', 'printer-fill', 1, 6, 6, '2022-09-29 10:47:58', '2022-09-29 10:47:58'),
+(114, 'Add Transfer Production', 'Tambah Transfer Produksi. X.OLV.RZA.1 - 2022-09-29', 'success', 'plus', 1, 6, 6, '2022-09-29 10:48:05', '2022-09-29 10:48:05'),
+(115, 'Add Transfer Production', 'Tambah Transfer Produksi - X.OLV.RZA.1 - 1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:48:23', '2022-09-29 10:48:23'),
+(116, 'Update Label Detail', 'Update Label Detail - X.OLV.RZA.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:48:23', '2022-09-29 10:48:23'),
+(117, 'Add Transfer Production', 'Tambah Transfer Produksi - X.OLV.RZA.1 - 2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:48:26', '2022-09-29 10:48:26'),
+(118, 'Update Label Detail', 'Update Label Detail - X.OLV.RZA.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:48:26', '2022-09-29 10:48:26'),
+(119, 'Update Transfer Production', 'Update Transfer Produksi - X.OLV.RZA.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:48:31', '2022-09-29 10:48:31'),
+(120, 'Save Cracking', 'Simpan Cracking - X.OLV.RZA.1 - 1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:48:31', '2022-09-29 10:48:31'),
+(121, 'Update Transfer Production', 'Update Transfer Produksi - X.OLV.RZA.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:48:34', '2022-09-29 10:48:34'),
+(122, 'Save Cracking', 'Simpan Cracking - X.OLV.RZA.1 - 2', 'success', 'plus', 1, 6, 6, '2022-09-29 10:48:34', '2022-09-29 10:48:34'),
+(123, 'Save Cracking', 'Simpan Cracking Berhasil - X.OLV.RZA.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:48:42', '2022-09-29 10:48:42'),
+(124, 'Save Cracking', 'Simpan Cracking Berhasil - X.OLV.RZA.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:48:53', '2022-09-29 10:48:53'),
+(125, 'Add Share Line', 'Tambah Share Line - X.KAY.EFT.1', 'success', 'plus', 1, 6, 6, '2022-09-29 10:50:51', '2022-09-29 10:50:51'),
+(126, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 1 - Cloves Ss', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:10', '2022-09-29 10:51:10'),
+(127, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 1 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:10', '2022-09-29 10:51:10'),
+(128, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 1 - Cloves Ab', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:10', '2022-09-29 10:51:10'),
+(129, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:10', '2022-09-29 10:51:10'),
+(130, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:16', '2022-09-29 10:51:16'),
+(131, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:19', '2022-09-29 10:51:19'),
+(132, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 1 - Cloves Ab', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:22', '2022-09-29 10:51:22'),
+(133, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 1 - Kulit Tempel', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:51:41'),
+(134, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 1 - JAMUR', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:51:41'),
+(135, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 1 - DEBU', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:51:41'),
+(136, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 1 - BWP', 'success', 'plus', 1, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:51:41'),
+(137, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:51:41'),
+(138, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 1 - Kulit Tempel', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:46', '2022-09-29 10:51:46'),
+(139, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 1 - JAMUR', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:48', '2022-09-29 10:51:48'),
+(140, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 1 - DEBU', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:50', '2022-09-29 10:51:50'),
+(141, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 1 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:51:52', '2022-09-29 10:51:52'),
+(142, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 10:52:04', '2022-09-29 10:52:04'),
+(143, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:52:04', '2022-09-29 10:52:04'),
+(144, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:52:09', '2022-09-29 10:52:09'),
+(145, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 10:52:18', '2022-09-29 10:52:18'),
+(146, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:52:18', '2022-09-29 10:52:18'),
+(147, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:52:26', '2022-09-29 10:52:26'),
+(148, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KAY.EFT.1 - 1 - Cloves Ss', 'success', 'plus', 1, 6, 6, '2022-09-29 10:52:45', '2022-09-29 10:52:45'),
+(149, 'Update Reprocess', 'Update Reproses - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:52:45', '2022-09-29 10:52:45'),
+(150, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 1 - Cloves Ss', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:52:49', '2022-09-29 10:52:49'),
+(151, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 10:53:05', '2022-09-29 10:53:05'),
+(152, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 1', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:53:05', '2022-09-29 10:53:05'),
+(153, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:53:11', '2022-09-29 10:53:11'),
+(154, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 10:53:52', '2022-09-29 10:53:52'),
+(155, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:53:52', '2022-09-29 10:53:52'),
+(156, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:53:57', '2022-09-29 10:53:57'),
+(157, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:54:02', '2022-09-29 10:54:02'),
+(158, 'Delete Reprocess', 'Delete Reproses - X.KAY.EFT.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 6, 6, '2022-09-29 10:54:02', '2022-09-29 10:54:02'),
+(159, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 2 - Cloves Ss', 'success', 'plus', 1, 6, 6, '2022-09-29 10:59:33', '2022-09-29 10:59:33'),
+(160, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 2 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 10:59:33', '2022-09-29 10:59:33'),
+(161, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 2 - Cloves Ab', 'success', 'plus', 1, 6, 6, '2022-09-29 10:59:33', '2022-09-29 10:59:33'),
+(162, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:59:33', '2022-09-29 10:59:33'),
+(163, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 2 - Cloves Ab', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:59:38', '2022-09-29 10:59:38'),
+(164, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 2 - Cloves Ss', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:59:43', '2022-09-29 10:59:43'),
+(165, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 10:59:46', '2022-09-29 10:59:46'),
+(166, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 2 - Kulit Tempel', 'success', 'plus', 1, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:00:06'),
+(167, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 2 - JAMUR', 'success', 'plus', 1, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:00:06'),
+(168, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 2 - DEBU', 'success', 'plus', 1, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:00:06'),
+(169, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 2 - BWP', 'success', 'plus', 1, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:00:06'),
+(170, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:00:06'),
+(171, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 2 - Kulit Tempel', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:12', '2022-09-29 11:00:12'),
+(172, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 2 - JAMUR', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:14', '2022-09-29 11:00:14'),
+(173, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 2 - DEBU', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:16', '2022-09-29 11:00:16'),
+(174, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 2 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:22', '2022-09-29 11:00:22'),
+(175, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 2 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:00:29', '2022-09-29 11:00:29'),
+(176, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:29', '2022-09-29 11:00:29'),
+(177, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:00:38', '2022-09-29 11:00:38'),
+(178, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:01:05', '2022-09-29 11:01:05'),
+(179, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:05', '2022-09-29 11:01:05'),
+(180, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 1 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:08', '2022-09-29 11:01:08'),
+(181, 'Delete Reprocess', 'Delete Reproses - X.KAY.EFT.1 - 1 - Pala Utuh', 'danger', 'trash', 1, 6, 6, '2022-09-29 11:01:08', '2022-09-29 11:01:08'),
+(182, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KAY.EFT.1 - 2 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:01:24', '2022-09-29 11:01:24'),
+(183, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:24', '2022-09-29 11:01:24'),
+(184, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:29', '2022-09-29 11:01:29'),
+(185, 'Add Sorting Finish from Reprocess', 'Tambah By Product (Sortir) dari Reproses - X.KAY.EFT.1 - 2 - Cloves Ss', 'success', 'plus', 1, 6, 6, '2022-09-29 11:01:41', '2022-09-29 11:01:41'),
+(186, 'Update Reprocess', 'Update Reproses - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:41', '2022-09-29 11:01:41'),
+(187, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 2 - Cloves Ss', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:48', '2022-09-29 11:01:48'),
+(188, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 2 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:01:56', '2022-09-29 11:01:56'),
+(189, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 2', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:01:56', '2022-09-29 11:01:56'),
+(190, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:06', '2022-09-29 11:02:06'),
+(191, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KAY.EFT.1 - 2 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:17', '2022-09-29 11:02:17'),
+(192, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:17', '2022-09-29 11:02:17'),
+(193, 'Save Reprocess Reject', 'Simpan Reproses Reject Berhasil - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:21', '2022-09-29 11:02:21'),
+(194, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 2 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:22', '2022-09-29 11:02:22'),
+(195, 'Delete Reprocess', 'Delete Reproses - X.KAY.EFT.1 - 2 - Pala Utuh', 'danger', 'trash', 1, 6, 6, '2022-09-29 11:02:22', '2022-09-29 11:02:22'),
+(196, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 3 - Cloves Ss', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:02:35'),
+(197, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 3 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:02:35'),
+(198, 'Add Sorting Finish', 'Tambah By Product (Sortir) - X.KAY.EFT.1 - 3 - Cloves Ab', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:02:35'),
+(199, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:02:35'),
+(200, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:42', '2022-09-29 11:02:42'),
+(201, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 3 - Cloves Ab', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:45', '2022-09-29 11:02:45'),
+(202, 'Save Sorting Finish', 'Simpan Sortir Finish Berhasil - X.KAY.EFT.1 - 3 - Cloves Ss', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:48', '2022-09-29 11:02:48'),
+(203, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 3 - Kulit Tempel', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:02:59'),
+(204, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 3 - JAMUR', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:02:59'),
+(205, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 3 - DEBU', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:02:59'),
+(206, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 3 - BWP', 'success', 'plus', 1, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:02:59'),
+(207, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:02:59'),
+(208, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 3 - Kulit Tempel', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:05', '2022-09-29 11:03:05'),
+(209, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 3 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:07', '2022-09-29 11:03:07'),
+(210, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 3 - JAMUR', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:09', '2022-09-29 11:03:09'),
+(211, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 3 - DEBU', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:11', '2022-09-29 11:03:11'),
+(212, 'Add Sorting Reject', 'Tambah Sortir Reject - X.KAY.EFT.1 - 3 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:03:18', '2022-09-29 11:03:18'),
+(213, 'Update Cracking', 'Update Cracking - X.KAY.EFT.1 - 3', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:18', '2022-09-29 11:03:18'),
+(214, 'Save Sorting Reject', 'Simpan Sortir Reject Berhasil - X.KAY.EFT.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:24', '2022-09-29 11:03:24'),
+(215, 'Add Reprocess Reject', 'Tambah Reproses Reject - X.KAY.EFT.1 - 3 - Pala Utuh', 'success', 'plus', 1, 6, 6, '2022-09-29 11:03:40', '2022-09-29 11:03:40'),
+(216, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:40', '2022-09-29 11:03:40'),
+(217, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 3 - Pala Utuh', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:03:47', '2022-09-29 11:03:47'),
+(218, 'Delete Reprocess', 'Delete Reproses - X.KAY.EFT.1 - 3 - Pala Utuh', 'danger', 'trash', 1, 6, 6, '2022-09-29 11:03:47', '2022-09-29 11:03:47'),
+(219, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KAY.EFT.1 - 1 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:05:27', '2022-09-29 11:05:27'),
+(220, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KAY.EFT.1 - 2 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:05:27', '2022-09-29 11:05:27'),
+(221, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KAY.EFT.1 - 3 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:05:27', '2022-09-29 11:05:27'),
+(222, 'Update Sorting Finish', 'Update Sortir Finish - X.KAY.EFT.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:27', '2022-09-29 11:05:27'),
+(223, 'Update Sorting Finish', 'Update Sortir Finish - X.KAY.EFT.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:27', '2022-09-29 11:05:27'),
+(224, 'Update Sorting Finish', 'Update Sortir Finish - X.KAY.EFT.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:27', '2022-09-29 11:05:27'),
+(225, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:29', '2022-09-29 11:05:29'),
+(226, 'Delete Cutting', 'Delete Cutting - X.KAY.EFT.1 - 1 - Cloves Kulit', 'danger', 'trash', 1, 6, 6, '2022-09-29 11:05:29', '2022-09-29 11:05:29'),
+(227, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:30', '2022-09-29 11:05:30'),
+(228, 'Delete Cutting', 'Delete Cutting - X.KAY.EFT.1 - 2 - Cloves Kulit', 'danger', 'trash', 1, 6, 6, '2022-09-29 11:05:30', '2022-09-29 11:05:30'),
+(229, 'Update Sorting', 'Update Sortir - X.KAY.EFT.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:31', '2022-09-29 11:05:31'),
+(230, 'Delete Cutting', 'Delete Cutting - X.KAY.EFT.1 - 3 - Cloves Kulit', 'danger', 'trash', 1, 6, 6, '2022-09-29 11:05:31', '2022-09-29 11:05:31'),
+(231, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KAY.EFT.1 - 1 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:37'),
+(232, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KAY.EFT.1 - 2 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:37'),
+(233, 'Add Cutting Finish', 'Tambah Cutting Finish - X.KAY.EFT.1 - 3 - Cloves Kulit', 'success', 'plus', 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:37'),
+(234, 'Update Sorting Finish', 'Update Sortir Finish - X.KAY.EFT.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:37'),
+(235, 'Update Sorting Finish', 'Update Sortir Finish - X.KAY.EFT.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:37'),
+(236, 'Update Sorting Finish', 'Update Sortir Finish - X.KAY.EFT.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:37', '2022-09-29 11:05:37'),
+(237, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.KAY.EFT.1 - 1 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:44', '2022-09-29 11:05:44'),
+(238, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.KAY.EFT.1 - 2 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:49', '2022-09-29 11:05:49'),
+(239, 'Save Cutting Finish', 'Simpan Cutting Finish Berhasil - X.KAY.EFT.1 - 3 - Cloves Kulit', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:05:53', '2022-09-29 11:05:53'),
+(240, 'Add Cutting Reject', 'Tambah Cutting Reject - X.KAY.EFT.1 - 1 - BWP', 'success', 'plus', 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:08'),
+(241, 'Add Cutting Reject', 'Tambah Cutting Reject - X.KAY.EFT.1 - 2 - BWP', 'success', 'plus', 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:08'),
+(242, 'Add Cutting Reject', 'Tambah Cutting Reject - X.KAY.EFT.1 - 3 - BWP', 'success', 'plus', 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:08'),
+(243, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 1 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:08'),
+(244, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 2 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:08'),
+(245, 'Update Sorting Reject', 'Update Sortir Reject - X.KAY.EFT.1 - 3 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:06:08', '2022-09-29 11:06:08'),
+(246, 'Save Cutting Reject', 'Simpan Cutting Reject Berhasil - X.KAY.EFT.1 - 1 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:06:16', '2022-09-29 11:06:16'),
+(247, 'Save Cutting Reject', 'Simpan Cutting Reject Berhasil - X.KAY.EFT.1 - 2 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:06:18', '2022-09-29 11:06:18'),
+(248, 'Save Cutting Reject', 'Simpan Cutting Reject Berhasil - X.KAY.EFT.1 - 3 - BWP', 'warning', 'edit', 1, 6, 6, '2022-09-29 11:06:20', '2022-09-29 11:06:20'),
+(249, 'Logout', 'Logout berhasil', 'success', 'user-remove', 1, 6, 6, '2022-09-29 11:10:33', '2022-09-29 11:10:33');
 
 -- --------------------------------------------------------
 
@@ -423,7 +436,8 @@ CREATE TABLE `labels` (
 --
 
 INSERT INTO `labels` (`id`, `label`, `label_barcode`, `berat_estimasi`, `no_po`, `id_bahan_baku`, `id_supplier`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'X.KUE.GHF.1', 'XKUEGHF1', 1000, '1', 1, 1, 1, 1, 1, '2022-09-28 14:13:01', '2022-09-28 14:13:01');
+(1, 'X.KAY.EFT.1', 'XKAYEFT1', 1000, '1', 4, 2, 1, 6, 6, '2022-09-29 10:25:50', '2022-09-29 10:25:50'),
+(2, 'X.OLV.RZA.1', 'XOLVRZA1', 200, '1', 5, 3, 1, 6, 6, '2022-09-29 10:47:45', '2022-09-29 10:47:45');
 
 -- --------------------------------------------------------
 
@@ -452,11 +466,13 @@ CREATE TABLE `label_details` (
 --
 
 INSERT INTO `label_details` (`id`, `id_label`, `no_bagian`, `berat_bruto`, `berat_sak`, `berat_netto`, `label_detail`, `label_detail_barcode`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 83.00, 1.00, 82.00, 'X.KUE.GHF.1/1', 'XKUEGHF11', 1, 1, 1, '2022-09-28 14:13:14', '2022-09-28 14:14:36'),
-(2, 1, 2, 83.00, 1.00, 82.00, 'X.KUE.GHF.1/2', 'XKUEGHF12', 1, 1, 1, '2022-09-28 14:13:22', '2022-09-28 14:14:21'),
-(3, 1, 3, 83.00, 1.00, 82.00, 'X.KUE.GHF.1/3', 'XKUEGHF13', 1, 1, 1, '2022-09-28 14:13:27', '2022-09-28 14:14:22'),
-(4, 1, 4, 83.00, 1.00, 82.00, 'X.KUE.GHF.1/4', 'XKUEGHF14', 0, 1, 1, '2022-09-28 14:13:33', '2022-09-28 14:13:36'),
-(5, 1, 5, 83.00, 1.00, 82.00, 'X.KUE.GHF.1/5', 'XKUEGHF15', 0, 1, 1, '2022-09-28 14:13:38', '2022-09-28 14:13:42');
+(3, 1, 1, 98.00, 1.00, 97.00, 'X.KAY.EFT.1/1', 'XKAYEFT11', 1, 6, 6, '2022-09-29 10:34:37', '2022-09-29 10:40:36'),
+(4, 1, 2, 98.00, 1.00, 97.00, 'X.KAY.EFT.1/2', 'XKAYEFT12', 1, 6, 6, '2022-09-29 10:34:43', '2022-09-29 10:40:39'),
+(5, 1, 3, 98.00, 1.00, 97.00, 'X.KAY.EFT.1/3', 'XKAYEFT13', 1, 6, 6, '2022-09-29 10:34:48', '2022-09-29 10:41:07'),
+(6, 1, 4, 98.00, 1.00, 97.00, 'X.KAY.EFT.1/4', 'XKAYEFT14', 0, 6, 6, '2022-09-29 10:34:53', '2022-09-29 10:43:07'),
+(7, 1, 5, 98.00, 1.00, 97.00, 'X.KAY.EFT.1/5', 'XKAYEFT15', 0, 6, 6, '2022-09-29 10:34:58', '2022-09-29 10:35:01'),
+(8, 2, 1, 21.00, 1.00, 20.00, 'X.OLV.RZA.1/1', 'XOLVRZA11', 1, 6, 6, '2022-09-29 10:47:51', '2022-09-29 10:48:23'),
+(9, 2, 2, 21.00, 1.00, 20.00, 'X.OLV.RZA.1/2', 'XOLVRZA12', 1, 6, 6, '2022-09-29 10:47:56', '2022-09-29 10:48:26');
 
 -- --------------------------------------------------------
 
@@ -479,8 +495,8 @@ CREATE TABLE `lines` (
 --
 
 INSERT INTO `lines` (`id`, `line`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'A', 1, 1, 1, '2022-09-28 14:12:19', '2022-09-28 14:12:19'),
-(2, 'B', 1, 1, 1, '2022-09-28 14:12:22', '2022-09-28 14:12:22');
+(1, 'A', 1, 6, 6, '2022-09-29 10:25:13', '2022-09-29 10:25:13'),
+(2, 'B', 1, 6, 6, '2022-09-29 10:25:15', '2022-09-29 10:25:15');
 
 -- --------------------------------------------------------
 
@@ -598,8 +614,8 @@ CREATE TABLE `pallet_productions` (
 --
 
 INSERT INTO `pallet_productions` (`id`, `pallet_code`, `pallet_content`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'P/1', 0, 1, 1, 1, '2022-09-28 14:11:52', '2022-09-28 14:11:52'),
-(2, 'P/2', 0, 1, 1, 1, '2022-09-28 14:11:53', '2022-09-28 14:11:53');
+(1, 'P/1', 0, 1, 6, 6, '2022-09-29 10:24:16', '2022-09-29 10:24:16'),
+(2, 'P/2', 0, 1, 6, 6, '2022-09-29 10:24:20', '2022-09-29 10:24:20');
 
 -- --------------------------------------------------------
 
@@ -689,8 +705,8 @@ CREATE TABLE `productions` (
 --
 
 INSERT INTO `productions` (`id`, `tanggal_permintaan`, `id_label`, `shift`, `jumlah_permintaan`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, '0000-00-00', 1, 1, 3, 1, 1, 1, '2022-09-28 14:13:53', '2022-09-28 14:13:53'),
-(2, '2022-09-28', 1, 3, 20, 1, 5, 5, '2022-09-28 14:46:38', '2022-09-28 14:46:38');
+(5, '2022-09-29', 1, 3, 3, 1, 6, 6, '2022-09-29 10:40:21', '2022-09-29 10:40:51'),
+(7, '2022-09-29', 2, 3, 2, 1, 6, 6, '2022-09-29 10:48:05', '2022-09-29 10:48:05');
 
 -- --------------------------------------------------------
 
@@ -720,9 +736,11 @@ CREATE TABLE `production_details` (
 --
 
 INSERT INTO `production_details` (`id`, `id_production`, `id_label`, `no_bagian`, `berat_bruto_tf`, `berat_sak_tf`, `berat_netto_tf`, `berat_bersih`, `susut`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 2, 82.00, 1.00, 82.00, 81.00, 1.00, 1, 1, 1, '2022-09-28 14:14:21', '2022-09-28 14:14:52'),
-(2, 1, 1, 3, 82.00, 1.00, 82.00, 81.00, 1.00, 1, 1, 1, '2022-09-28 14:14:22', '2022-09-28 14:14:55'),
-(3, 1, 1, 1, 82.00, 1.00, 82.00, 81.00, 1.00, 1, 1, 1, '2022-09-28 14:14:36', '2022-09-28 14:14:48');
+(1, 5, 1, 1, 97.00, 1.00, 97.00, 96.00, 1.00, 1, 6, 6, '2022-09-29 10:40:36', '2022-09-29 10:41:23'),
+(2, 5, 1, 2, 97.00, 1.00, 97.00, 96.00, 1.00, 1, 6, 6, '2022-09-29 10:40:39', '2022-09-29 10:41:33'),
+(4, 5, 1, 3, 97.00, 1.00, 97.00, 96.00, 1.00, 1, 6, 6, '2022-09-29 10:41:07', '2022-09-29 10:41:40'),
+(6, 7, 2, 1, 20.00, 1.00, 20.00, 19.00, 1.00, 1, 6, 6, '2022-09-29 10:48:23', '2022-09-29 10:48:31'),
+(7, 7, 2, 2, 20.00, 1.00, 20.00, 19.00, 1.00, 1, 6, 6, '2022-09-29 10:48:26', '2022-09-29 10:48:34');
 
 -- --------------------------------------------------------
 
@@ -772,7 +790,8 @@ CREATE TABLE `raw_materials` (
 --
 
 INSERT INTO `raw_materials` (`id`, `no_kode_bahan_baku`, `kode_bahan_baku`, `nama_bahan_baku`, `produk_bahan_baku`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 'KUE', 'Kue Bolu', 'Cloves Ss,Cloves Ab,Cloves Kulit,Debu,Kulit Tempel,Pala Utuh,JAMUR,BWP', 1, 1, 1, '2022-09-28 14:10:23', '2022-09-28 14:10:23');
+(4, 1, 'KAY', 'Kayu', 'Cloves Ss,Cloves Kulit,Cloves Ab,Pala Utuh,Kulit Tempel,JAMUR,DEBU,BWP', 1, 6, 6, '2022-09-29 10:23:53', '2022-09-29 10:23:53'),
+(5, 2, 'OLV', 'Olive', 'Cloves Ss,Cloves Ab,Cloves Kulit', 1, 6, 6, '2022-09-29 10:47:19', '2022-09-29 10:47:19');
 
 -- --------------------------------------------------------
 
@@ -823,12 +842,8 @@ CREATE TABLE `reprocesses` (
 --
 
 INSERT INTO `reprocesses` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `no_urut`, `produk_bahan_baku`, `berat_bruto_reproses`, `berat_keranjang_reproses`, `berat_netto_reproses`, `susut_reproses`, `total_reproses`, `transfer_finish_sorting`, `transfer_reject_sorting`, `status_sorting`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(2, 1, 1, 1, 1, 1, 'Pala Utuh', 26.00, 1.00, 25.00, 1.00, 1, 1, 1, 0, 2, 1, 1, '2022-09-28 14:39:10', '2022-09-28 14:39:36'),
-(3, 1, 1, 1, 1, 1, 'Pala Utuh', 13.00, 1.00, 12.00, 1.00, 2, 1, 1, 0, 2, 1, 1, '2022-09-28 14:40:49', '2022-09-28 14:42:15'),
-(4, 1, 1, 1, 2, 1, 'Pala Utuh', 25.00, 1.00, 24.00, 1.00, 1, 1, 1, 0, 2, 1, 1, '2022-09-28 14:54:15', '2022-09-28 14:55:39'),
-(5, 1, 1, 1, 2, 1, 'Pala Utuh', 22.00, 1.00, 21.00, 1.00, 2, 1, 1, 0, 2, 1, 1, '2022-09-28 14:57:05', '2022-09-28 14:57:55'),
-(6, 1, 1, 1, 3, 1, 'Pala Utuh', 25.00, 1.00, 24.00, 1.00, 1, 1, 1, 0, 2, 1, 1, '2022-09-28 15:02:16', '2022-09-28 15:03:16'),
-(7, 1, 1, 1, 3, 1, 'Pala Utuh', 22.00, 1.00, 21.00, 1.00, 2, 1, 1, 0, 2, 1, 1, '2022-09-28 15:04:27', '2022-09-28 15:05:32');
+(1, 5, 1, 1, 1, 1, 'Pala Utuh', 40.00, 1.00, 39.00, 1.00, 1, 1, 0, 0, 2, 6, 6, '2022-09-29 10:52:18', '2022-09-29 10:52:45'),
+(4, 5, 1, 1, 2, 1, 'Pala Utuh', 40.00, 1.00, 39.00, 1.00, 1, 1, 0, 0, 2, 6, 6, '2022-09-29 11:01:24', '2022-09-29 11:01:41');
 
 -- --------------------------------------------------------
 
@@ -851,7 +866,8 @@ CREATE TABLE `sack_weights` (
 --
 
 INSERT INTO `sack_weights` (`id`, `sack_weight`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1.00, 1, 1, 1, '2022-09-28 14:13:08', '2022-09-28 14:13:08');
+(3, 1.00, 1, 6, 6, '2022-09-29 10:24:10', '2022-09-29 10:24:10'),
+(4, 2.00, 1, 6, 6, '2022-09-29 10:26:44', '2022-09-29 10:26:44');
 
 -- --------------------------------------------------------
 
@@ -880,7 +896,7 @@ CREATE TABLE `share_lines` (
 --
 
 INSERT INTO `share_lines` (`id`, `id_production`, `id_label`, `line`, `id_leader`, `id_user_line`, `id_supervisor`, `shift`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 'A', 1, '2,3', 5, 1, 1, 1, 1, '2022-09-28 14:15:24', '2022-09-28 14:15:24');
+(1, 5, 1, 'A', 1, '2,3', 6, 3, 1, 6, 6, '2022-09-29 10:50:51', '2022-09-29 10:50:51');
 
 -- --------------------------------------------------------
 
@@ -905,9 +921,8 @@ CREATE TABLE `shifts` (
 --
 
 INSERT INTO `shifts` (`id`, `shift`, `work_hour_first`, `work_hour_last`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'Shift 1', '07:00:00', '10:30:00', 1, 1, 1, '2022-09-28 14:12:03', '2022-09-28 14:12:03'),
-(2, 'Shift 2', '12:00:00', '14:00:00', 1, 1, 1, '2022-09-28 14:12:09', '2022-09-28 14:12:09'),
-(3, 'Shift 3', '16:00:00', '18:00:00', 1, 1, 1, '2022-09-28 14:12:15', '2022-09-28 14:12:15');
+(3, 'Shift 1', '08:00:00', '10:00:00', 1, 6, 6, '2022-09-29 10:24:59', '2022-09-29 10:24:59'),
+(4, 'Shift 2', '11:00:00', '13:00:00', 1, 6, 6, '2022-09-29 10:25:08', '2022-09-29 10:25:08');
 
 -- --------------------------------------------------------
 
@@ -941,48 +956,34 @@ CREATE TABLE `sortings` (
 --
 
 INSERT INTO `sortings` (`id`, `id_production`, `id_label`, `id_share_line`, `no_bagian`, `no_urut`, `produk_bahan_baku`, `berat_bruto_sorting`, `berat_keranjang_sorting`, `berat_netto_sorting`, `susut_sorting`, `total_reproses`, `status_sorting`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 1, 1, 1, 1, 1, 'Cloves Ss', 16.00, 1.00, 15.00, 9.00, 0, 1, 0, 1, 1, '2022-09-28 14:15:39', '2022-09-28 14:42:58'),
-(2, 1, 1, 1, 1, 2, 'Cloves Ab', 16.00, 1.00, 15.00, 9.00, 0, 1, 0, 1, 1, '2022-09-28 14:15:39', '2022-09-28 14:42:58'),
-(3, 1, 1, 1, 1, 3, 'Cloves Kulit', 16.00, 1.00, 15.00, 9.00, 0, 1, 1, 1, 1, '2022-09-28 14:15:39', '2022-09-28 15:10:21'),
-(4, 1, 1, 1, 1, 1, 'Debu', 2.00, 1.00, 1.00, 9.00, 0, 0, 0, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:42:58'),
-(5, 1, 1, 1, 1, 2, 'Kulit Tempel', 2.00, 1.00, 1.00, 9.00, 0, 0, 0, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:42:58'),
-(6, 1, 1, 1, 1, 3, 'JAMUR', 2.00, 1.00, 1.00, 9.00, 0, 0, 0, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:42:58'),
-(7, 1, 1, 1, 1, 4, 'BWP', 5.00, 1.00, 4.00, 9.00, 0, 0, 0, 1, 1, '2022-09-28 14:16:11', '2022-09-28 14:42:58'),
-(8, 1, 1, 1, 1, 1, 'Pala Utuh', 27.00, 1.00, 26.00, 9.00, 0, 0, 2, 1, 1, '2022-09-28 14:16:36', '2022-09-28 14:42:58'),
-(20, 1, 1, 1, 1, 4, 'Cloves Ss', 11.00, 1.00, 10.00, 9.00, 1, 1, 0, 1, 1, '2022-09-28 14:39:24', '2022-09-28 14:42:58'),
-(21, 1, 1, 1, 1, 2, 'Debu', 2.00, 1.00, 1.00, 9.00, 1, 0, 0, 1, 1, '2022-09-28 14:39:36', '2022-09-28 14:42:58'),
-(22, 1, 1, 1, 1, 1, 'Pala Utuh', 14.00, 1.00, 13.00, 9.00, 1, 0, 2, 1, 1, '2022-09-28 14:39:54', '2022-09-28 14:42:58'),
-(24, 1, 1, 1, 1, 5, 'Cloves Ss', 2.00, 1.00, 1.00, 9.00, 2, 1, 0, 1, 1, '2022-09-28 14:41:20', '2022-09-28 14:42:58'),
-(26, 1, 1, 1, 1, 2, 'Debu', 2.00, 1.00, 1.00, 9.00, 2, 0, 0, 1, 1, '2022-09-28 14:42:15', '2022-09-28 14:42:58'),
-(27, 1, 1, 1, 1, 1, 'Pala Utuh', 7.00, 1.00, 6.00, 9.00, 2, 0, 0, 1, 1, '2022-09-28 14:42:26', '2022-09-28 14:42:58'),
-(28, 1, 1, 1, 2, 1, 'Cloves Ss', 16.00, 1.00, 15.00, 4.00, 0, 1, 0, 1, 1, '2022-09-28 14:45:46', '2022-09-28 14:59:02'),
-(29, 1, 1, 1, 2, 2, 'Cloves Ab', 16.00, 1.00, 15.00, 4.00, 0, 1, 0, 1, 1, '2022-09-28 14:45:46', '2022-09-28 14:59:02'),
-(30, 1, 1, 1, 2, 3, 'Cloves Kulit', 16.00, 1.00, 15.00, 4.00, 0, 1, 1, 1, 1, '2022-09-28 14:45:46', '2022-09-28 15:10:21'),
-(31, 1, 1, 1, 2, 1, 'Debu', 2.00, 1.00, 1.00, 4.00, 0, 0, 0, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:59:02'),
-(32, 1, 1, 1, 2, 2, 'Kulit Tempel', 2.00, 1.00, 1.00, 4.00, 0, 0, 0, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:59:02'),
-(33, 1, 1, 1, 2, 3, 'JAMUR', 2.00, 1.00, 1.00, 4.00, 0, 0, 0, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:59:02'),
-(34, 1, 1, 1, 2, 4, 'BWP', 5.00, 1.00, 4.00, 4.00, 0, 0, 0, 1, 1, '2022-09-28 14:47:27', '2022-09-28 14:59:02'),
-(35, 1, 1, 1, 2, 1, 'Pala Utuh', 26.00, 1.00, 25.00, 4.00, 0, 0, 2, 1, 1, '2022-09-28 14:48:11', '2022-09-28 14:59:02'),
-(36, 1, 1, 1, 2, 4, 'Cloves Ab', 2.00, 1.00, 1.00, 4.00, 1, 1, 0, 1, 1, '2022-09-28 14:55:21', '2022-09-28 14:59:02'),
-(37, 1, 1, 1, 2, 2, 'Debu', 2.00, 1.00, 1.00, 4.00, 1, 0, 0, 1, 1, '2022-09-28 14:55:39', '2022-09-28 14:59:02'),
-(38, 1, 1, 1, 2, 1, 'Pala Utuh', 23.00, 1.00, 22.00, 4.00, 1, 0, 2, 1, 1, '2022-09-28 14:55:56', '2022-09-28 14:59:02'),
-(39, 1, 1, 1, 2, 5, 'Cloves Ab', 3.00, 1.00, 2.00, 4.00, 2, 1, 0, 1, 1, '2022-09-28 14:57:42', '2022-09-28 14:59:02'),
-(40, 1, 1, 1, 2, 2, 'JAMUR', 2.00, 1.00, 1.00, 4.00, 2, 0, 0, 1, 1, '2022-09-28 14:57:55', '2022-09-28 14:59:02'),
-(41, 1, 1, 1, 2, 1, 'Pala Utuh', 20.00, 1.00, 19.00, 4.00, 2, 0, 0, 1, 1, '2022-09-28 14:58:53', '2022-09-28 14:59:02'),
-(42, 1, 1, 1, 3, 1, 'Cloves Ss', 16.00, 1.00, 15.00, 1.00, 0, 1, 0, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:06:06'),
-(43, 1, 1, 1, 3, 2, 'Cloves Ab', 16.00, 1.00, 15.00, 1.00, 0, 1, 0, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:06:06'),
-(44, 1, 1, 1, 3, 3, 'Cloves Kulit', 16.00, 1.00, 15.00, 1.00, 0, 1, 1, 1, 1, '2022-09-28 15:00:10', '2022-09-28 15:10:21'),
-(45, 1, 1, 1, 3, 1, 'Debu', 2.00, 1.00, 1.00, 1.00, 0, 0, 0, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:06:06'),
-(46, 1, 1, 1, 3, 2, 'Kulit Tempel', 2.00, 1.00, 1.00, 1.00, 0, 0, 0, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:06:06'),
-(47, 1, 1, 1, 3, 3, 'JAMUR', 2.00, 1.00, 1.00, 1.00, 0, 0, 0, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:06:06'),
-(48, 1, 1, 1, 3, 4, 'BWP', 6.00, 1.00, 5.00, 1.00, 0, 0, 0, 1, 1, '2022-09-28 15:00:48', '2022-09-28 15:06:06'),
-(49, 1, 1, 1, 3, 1, 'Pala Utuh', 26.00, 1.00, 25.00, 1.00, 0, 0, 2, 1, 1, '2022-09-28 15:01:37', '2022-09-28 15:06:06'),
-(50, 1, 1, 1, 3, 4, 'Cloves Ab', 6.00, 1.00, 5.00, 1.00, 1, 1, 0, 1, 1, '2022-09-28 15:02:41', '2022-09-28 15:06:06'),
-(51, 1, 1, 1, 3, 2, 'Debu', 2.00, 1.00, 1.00, 1.00, 1, 0, 0, 1, 1, '2022-09-28 15:03:16', '2022-09-28 15:06:06'),
-(52, 1, 1, 1, 3, 1, 'Pala Utuh', 23.00, 1.00, 22.00, 1.00, 1, 0, 2, 1, 1, '2022-09-28 15:03:30', '2022-09-28 15:06:06'),
-(53, 1, 1, 1, 3, 5, 'Cloves Ab', 6.00, 1.00, 5.00, 1.00, 2, 1, 0, 1, 1, '2022-09-28 15:04:59', '2022-09-28 15:06:06'),
-(54, 1, 1, 1, 3, 2, 'Debu', 2.00, 1.00, 1.00, 1.00, 2, 0, 0, 1, 1, '2022-09-28 15:05:32', '2022-09-28 15:06:06'),
-(55, 1, 1, 1, 3, 1, 'Pala Utuh', 15.00, 1.00, 14.00, 1.00, 2, 0, 0, 1, 1, '2022-09-28 15:05:52', '2022-09-28 15:06:06');
+(1, 5, 1, 1, 1, 1, 'Cloves Ss', 16.00, 1.00, 15.00, 5.00, 0, 1, 0, 6, 6, '2022-09-29 10:51:10', '2022-09-29 10:53:11'),
+(2, 5, 1, 1, 1, 2, 'Cloves Kulit', 16.00, 1.00, 15.00, 5.00, 0, 1, 1, 6, 6, '2022-09-29 10:51:10', '2022-09-29 11:05:37'),
+(3, 5, 1, 1, 1, 3, 'Cloves Ab', 16.00, 1.00, 15.00, 5.00, 0, 1, 0, 6, 6, '2022-09-29 10:51:10', '2022-09-29 10:53:11'),
+(4, 5, 1, 1, 1, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 5.00, 0, 0, 0, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:53:11'),
+(5, 5, 1, 1, 1, 2, 'JAMUR', 2.00, 1.00, 1.00, 5.00, 0, 0, 0, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:53:11'),
+(6, 5, 1, 1, 1, 3, 'DEBU', 2.00, 1.00, 1.00, 5.00, 0, 0, 0, 6, 6, '2022-09-29 10:51:41', '2022-09-29 10:53:11'),
+(7, 5, 1, 1, 1, 4, 'BWP', 6.00, 1.00, 5.00, 5.00, 0, 0, 1, 6, 6, '2022-09-29 10:51:41', '2022-09-29 11:06:08'),
+(8, 5, 1, 1, 1, 1, 'Pala Utuh', 41.00, 1.00, 40.00, 5.00, 0, 0, 2, 6, 6, '2022-09-29 10:52:04', '2022-09-29 10:53:11'),
+(9, 5, 1, 1, 1, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 5.00, 1, 1, 0, 6, 6, '2022-09-29 10:52:45', '2022-09-29 10:53:11'),
+(10, 5, 1, 1, 1, 1, 'Pala Utuh', 18.00, 1.00, 17.00, 5.00, 1, 0, 2, 6, 6, '2022-09-29 10:53:05', '2022-09-29 11:01:05'),
+(11, 5, 1, 1, 2, 1, 'Cloves Ss', 16.00, 1.00, 15.00, 6.00, 0, 1, 0, 6, 6, '2022-09-29 10:59:33', '2022-09-29 11:02:06'),
+(12, 5, 1, 1, 2, 2, 'Cloves Kulit', 16.00, 1.00, 15.00, 6.00, 0, 1, 1, 6, 6, '2022-09-29 10:59:33', '2022-09-29 11:05:37'),
+(13, 5, 1, 1, 2, 3, 'Cloves Ab', 16.00, 1.00, 15.00, 6.00, 0, 1, 0, 6, 6, '2022-09-29 10:59:33', '2022-09-29 11:02:06'),
+(14, 5, 1, 1, 2, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 6.00, 0, 0, 0, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:02:06'),
+(15, 5, 1, 1, 2, 2, 'JAMUR', 2.00, 1.00, 1.00, 6.00, 0, 0, 0, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:02:06'),
+(16, 5, 1, 1, 2, 3, 'DEBU', 2.00, 1.00, 1.00, 6.00, 0, 0, 0, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:02:06'),
+(17, 5, 1, 1, 2, 4, 'BWP', 5.00, 1.00, 4.00, 6.00, 0, 0, 1, 6, 6, '2022-09-29 11:00:06', '2022-09-29 11:06:08'),
+(18, 5, 1, 1, 2, 1, 'Pala Utuh', 41.00, 1.00, 40.00, 6.00, 0, 0, 2, 6, 6, '2022-09-29 11:00:29', '2022-09-29 11:02:06'),
+(19, 5, 1, 1, 2, 1, 'Cloves Ss', 21.00, 1.00, 20.00, 6.00, 1, 1, 0, 6, 6, '2022-09-29 11:01:41', '2022-09-29 11:02:06'),
+(20, 5, 1, 1, 2, 1, 'Pala Utuh', 18.00, 1.00, 17.00, 6.00, 1, 0, 2, 6, 6, '2022-09-29 11:01:56', '2022-09-29 11:02:17'),
+(21, 5, 1, 1, 3, 1, 'Cloves Ss', 16.00, 1.00, 15.00, 3.00, 0, 1, 0, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:03:24'),
+(22, 5, 1, 1, 3, 2, 'Cloves Kulit', 16.00, 1.00, 15.00, 3.00, 0, 1, 1, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:05:37'),
+(23, 5, 1, 1, 3, 3, 'Cloves Ab', 16.00, 1.00, 15.00, 3.00, 0, 1, 0, 6, 6, '2022-09-29 11:02:35', '2022-09-29 11:03:24'),
+(24, 5, 1, 1, 3, 1, 'Kulit Tempel', 2.00, 1.00, 1.00, 3.00, 0, 0, 0, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:03:24'),
+(25, 5, 1, 1, 3, 2, 'JAMUR', 2.00, 1.00, 1.00, 3.00, 0, 0, 0, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:03:24'),
+(26, 5, 1, 1, 3, 3, 'DEBU', 2.00, 1.00, 1.00, 3.00, 0, 0, 0, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:03:24'),
+(27, 5, 1, 1, 3, 4, 'BWP', 6.00, 1.00, 5.00, 3.00, 0, 0, 1, 6, 6, '2022-09-29 11:02:59', '2022-09-29 11:06:08'),
+(28, 5, 1, 1, 3, 1, 'Pala Utuh', 40.00, 1.00, 39.00, 3.00, 0, 0, 2, 6, 6, '2022-09-29 11:03:18', '2022-09-29 11:03:40');
 
 -- --------------------------------------------------------
 
@@ -1007,7 +1008,8 @@ CREATE TABLE `suppliers` (
 --
 
 INSERT INTO `suppliers` (`id`, `nama_supplier`, `kode_supplier`, `no_kode_supplier`, `status`, `created_by`, `updated_by`, `created_at`, `updated_at`) VALUES
-(1, 'Ghofur', 'GHF', 1, 1, 1, 1, '2022-09-28 14:12:35', '2022-09-28 14:12:35');
+(2, 'Elfath', 'EFT', 1, 1, 6, 6, '2022-09-29 10:25:31', '2022-09-29 10:25:41'),
+(3, 'Reza', 'RZA', 2, 1, 6, 6, '2022-09-29 10:47:33', '2022-09-29 10:47:33');
 
 -- --------------------------------------------------------
 
@@ -1106,7 +1108,8 @@ INSERT INTO `users` (`id`, `name`, `phone`, `staff_code`, `status_sdm`, `status`
 (2, 'Developer', NULL, NULL, NULL, 1, 'SA', 'developer@gmail.com', NULL, '$2y$10$PdfBmhSVofeabhGxWd/gi.r3CDAQxiKhY9AvqRm8YOUCqum2zhJ4K', NULL, NULL, NULL, 2, 2, NULL, '2022-09-28 07:03:55', '2022-09-28 07:03:55'),
 (3, 'Programmer', NULL, NULL, NULL, 1, 'SA', 'programmer@gmail.com', NULL, '$2y$10$wcZ6lBRYNJvfHQPlaYQ0je2wDMjCxfWC4zJw52DD0RII54L9Fmhia', NULL, NULL, NULL, 3, 3, NULL, '2022-09-28 07:03:55', '2022-09-28 07:03:55'),
 (4, 'User', NULL, NULL, NULL, 0, 'FIN', 'user@gmail.com', NULL, '$2y$10$aO8hbFxoAnymKvhWopx5V.op0m5UkTfwehpCxLySd6g83bUpuooCy', NULL, NULL, NULL, 4, 4, NULL, '2022-09-28 07:03:56', '2022-09-28 07:03:56'),
-(5, 'Akbar Bintang Mahendra', NULL, NULL, NULL, 1, 'SA', 'akbarbintangmahendra@gmail.com', NULL, '$2y$10$2qP5wT/qk2rmT0yqpVJ.Ye1I0MPB5axqLMvqMlVx8rwyo5i2NUyhm', NULL, NULL, NULL, 5, 5, NULL, '2022-09-28 07:03:56', '2022-09-28 07:03:56');
+(5, 'Akbar Bintang Mahendra', NULL, NULL, NULL, 1, 'SA', 'akbarbintangmahendra@gmail.com', NULL, '$2y$10$2qP5wT/qk2rmT0yqpVJ.Ye1I0MPB5axqLMvqMlVx8rwyo5i2NUyhm', NULL, NULL, NULL, 5, 5, NULL, '2022-09-28 07:03:56', '2022-09-28 07:03:56'),
+(6, 'Robert', NULL, NULL, NULL, 1, 'FIN', 'robert@gmail.com', NULL, '$2y$10$xIDLlCiXZfahvN4sl/HdH.yvHHMQQ.0WxhfVmzMQW6JfwSFGlk.a6', NULL, NULL, NULL, 6, 1, NULL, '2022-09-29 10:21:47', '2022-09-29 10:22:03');
 
 -- --------------------------------------------------------
 
@@ -1397,13 +1400,13 @@ ALTER TABLE `activity_log`
 -- AUTO_INCREMENT for table `crackings`
 --
 ALTER TABLE `crackings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `cuttings`
 --
 ALTER TABLE `cuttings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `failed_jobs`
@@ -1415,19 +1418,19 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT for table `histories`
 --
 ALTER TABLE `histories`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=242;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=250;
 
 --
 -- AUTO_INCREMENT for table `labels`
 --
 ALTER TABLE `labels`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `label_details`
 --
 ALTER TABLE `label_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `lines`
@@ -1481,13 +1484,13 @@ ALTER TABLE `pre_crackings`
 -- AUTO_INCREMENT for table `productions`
 --
 ALTER TABLE `productions`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `production_details`
 --
 ALTER TABLE `production_details`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `rackings`
@@ -1505,7 +1508,7 @@ ALTER TABLE `rapid_tests`
 -- AUTO_INCREMENT for table `raw_materials`
 --
 ALTER TABLE `raw_materials`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `reports`
@@ -1517,13 +1520,13 @@ ALTER TABLE `reports`
 -- AUTO_INCREMENT for table `reprocesses`
 --
 ALTER TABLE `reprocesses`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `sack_weights`
 --
 ALTER TABLE `sack_weights`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `share_lines`
@@ -1535,19 +1538,19 @@ ALTER TABLE `share_lines`
 -- AUTO_INCREMENT for table `shifts`
 --
 ALTER TABLE `shifts`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `sortings`
 --
 ALTER TABLE `sortings`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
 
 --
 -- AUTO_INCREMENT for table `suppliers`
 --
 ALTER TABLE `suppliers`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `transactions`
@@ -1571,7 +1574,7 @@ ALTER TABLE `ultraviolet_details`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `websites`

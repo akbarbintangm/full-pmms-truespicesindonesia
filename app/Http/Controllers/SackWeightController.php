@@ -179,8 +179,8 @@ class SackWeightController extends Controller
             if((!$checkDataDetailLabel) && (!$checkDataDetailProduction) && (!$checkDataCracking)) {
                 DB::table('histories')
                 ->insert([
-                    'name_history'=>'Deactivate Sack Weight',
-                    'content_history'=>'Nonaktif Berat Sak - '.$newWeight.' Kg',
+                    'name_history'=>'Delete Sack Weight',
+                    'content_history'=>'Hapus Berat Sak - '.$newWeight.' Kg',
                     'alert_history'=>'danger',
                     'action_history'=>'trash',
                     'status'=>1,
@@ -189,17 +189,16 @@ class SackWeightController extends Controller
                     'updated_by'=>Auth::user()->id,
                     'updated_at'=>Carbon::now()
                 ]);
-                /* DB::table('raw_materials')
-                ->where('id', $id)
-                ->orWhere('id', $request['id'])
-                ->delete(); */
                 $deleteSackWeight = DB::table('sack_weights')
-                ->where('id', $id)
-                ->update(array(
-                    'status'=>0,
-                    'updated_by'=>Auth::user()->id,
-                    'updated_at'=>Carbon::now()
-                ));
+                    ->where('id', $id)
+                    ->delete();
+                /* $deleteSackWeight = DB::table('sack_weights')
+                    ->where('id', $id)
+                    ->update(array(
+                        'status'=>0,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    )); */
                 if ($deleteSackWeight) {
                     return json_encode(['code'=>1,'message'=>'Hapus Berat Sak berhasil. <br> Berat: '.$newWeight.' Kg']);
                 } else {

@@ -81,9 +81,9 @@ class TransferReportsGlobal implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckLabelTransfer = DB::table('productions')->where('productions.id',$this->idl)->pluck('productions.id_label')->first();
-        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$pluckLabelTransfer)->pluck('labels.id_bahan_baku')->first();
-        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $this->idl)->where('production_details.id_label', $pluckLabelTransfer)->pluck('production_details.berat_bersih')->sum();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
+        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
+        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
         $dataGlobal = DB::table('production_details')
             ->join('productions', 'productions.id', 'production_details.id_production')
             ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
@@ -104,11 +104,11 @@ class TransferReportsGlobal implements FromView, WithStyles
                 'label_details.label_detail_barcode',
                 'raw_materials.nama_bahan_baku',
             )
-            ->where('production_details.id_production', $this->idl)
-            ->where('production_details.id_label', $pluckLabelTransfer)
-            ->where('productions.id', $this->idl)
-            ->where('label_details.id_label', $pluckLabelTransfer)
-            ->where('labels.id',$pluckLabelTransfer)
+            ->where('production_details.id_production', $pluckProductionTransfer)
+            ->where('production_details.id_label', $this->idl)
+            ->where('productions.id', $pluckProductionTransfer)
+            ->where('label_details.id_label', $this->idl)
+            ->where('labels.id',$this->idl)
             ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
             ->where('raw_materials.id',$pluckRawMaterialTransfer)
             ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
