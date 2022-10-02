@@ -137,9 +137,9 @@
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
-                                                                    <b class="total-sack">0</b> Bag
+                                                                    <b class="total-sack">{{ $countTotalDetailProduction }}</b> Bag
                                                                 </h5>
-                                                                <p class="card-text">Permintaan : <span class="total-demand">0</span> Karung</p>
+                                                                <p class="card-text">Permintaan : <span class="total-demand">{{ $dataDetailProductions->jumlah_permintaan }}</span> Karung</p>
                                                             </div>
                                                         </div>
                                                         <div class="mt-3">
@@ -190,7 +190,9 @@
                                                                 <input autocomplete="off" type="text" name="searchbarcode" id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
                                                                     placeholder="Klik disini, untuk melakukan scan label" autocomplete="off"
-                                                                    @if ($dataDetailProductions->jumlah_permintaan >= $countTotalDetailProduction) @elseif ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction || $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction)
+                                                                    @if ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction ||
+                                                                        $countTotalDetailProduction == $dataDetailProductions->jumlah_permintaan ||
+                                                                        $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction)
                                                                         disabled="disabled" @endif>
                                                                 <div class="input-group-append">
                                                                     <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
@@ -375,10 +377,14 @@
                     $('.total-sack').html(data.count);
                     var data_permintaan = parseInt($('.total-demand').html());
                     var total_sack = parseInt($('.total-sack').html());
-                    if ((total_sack <= data_permintaan)) {
-                        $('.searchbarcode').removeAttr('disabled', 'disabled');
-                    } else if ((total_sack >= data_permintaan || data_permintaan == total_sack)) {
+                    if (data_permintaan == total_sack) {
                         $('.searchbarcode').attr('disabled', 'disabled');
+                    } else if (total_sack == data_permintaan) {
+                        $('.searchbarcode').attr('disabled', 'disabled');
+                    } else if ((total_sack >= data_permintaan) || (total_sack == data_permintaan) || (data_permintaan == total_sack)) {
+                        $('.searchbarcode').attr('disabled', 'disabled');
+                    } else if ((total_sack <= data_permintaan) || (data_permintaan >= total_sack)) {
+                        $('.searchbarcode').removeAttr('disabled', 'disabled');
                     }
                 },
                 error: function(data, xhr, status, error) {
