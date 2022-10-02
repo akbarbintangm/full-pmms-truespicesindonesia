@@ -241,8 +241,8 @@ class ShareLineController extends Controller
                         ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $date = date('d F Y', strtotime($tag->tanggal_permintaan));
-                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' (Shift '.$tag->shift.') '.$date];
+                    $date = date('d M Y', strtotime($tag->tanggal_permintaan));
+                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' [Shift '.$tag->shift.' - '.$date .']'];
                 }
                 return response()->json($formatted_tags);
             }
@@ -253,8 +253,8 @@ class ShareLineController extends Controller
                         ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $date = date('d F Y', strtotime($tag->tanggal_permintaan));
-                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' (Shift '.$tag->shift.') '.$date];
+                $date = date('d M Y', strtotime($tag->tanggal_permintaan));
+                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' [Shift '.$tag->shift.' - '.$date .']'];
             }
             return response()->json($formatted_tags);
         } else {
