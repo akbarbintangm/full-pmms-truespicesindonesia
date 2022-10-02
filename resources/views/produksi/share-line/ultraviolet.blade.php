@@ -258,6 +258,12 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
                                                     </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-history">History UV</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-tidak-lolos">Tidak Lolos</a>
+                                                    </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
@@ -290,30 +296,44 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    <div class="tab-pane" id="tab-reject">
-                                                        <div class="row">
-                                                            <div class="col-lg text-right">
-                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
-                                                                    <em class="icon ni ni-printer"></em>
-                                                                    <span>Print Label (Z)</span>
-                                                                </button>
-                                                            </div>
-                                                        </div>
+                                                    <div class="tab-pane" id="tab-history">
+                                                        
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-reject">
+                                                            <table class="display table w-100">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
-                                                                                    id="reject-check-all">
-                                                                                <label class="custom-control-label" for="reject-check-all"></label>
-                                                                            </div>
-                                                                        </th>
                                                                         <th>No.</th>
                                                                         <th>By Product</th>
+                                                                        <th>Total Berat</th>
+                                                                        <th>Lolos/Tidak Lolos</th>
                                                                         <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut (Kg)</th>
                                                                         <th>Status</th>
+                                                                        <th>Keterangan</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="table-body"></tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab-tidak-lolos">
+                                                        
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>No.</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Total Berat</th>
+                                                                        <th>Lolos/Tidak Lolos</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut (Kg)</th>
+                                                                        <th>Status</th>
+                                                                        <th>Keterangan</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
