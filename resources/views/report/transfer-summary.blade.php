@@ -107,7 +107,7 @@
                     <td align="center">(Staff Warehouse)</td>
                     <td align="center">(Purchasing/Adm. Stock)</td>
                     <td align="center">(Finance)</td>
-                    <td align="center">(Direktur)</td>
+                    <td align="center">(General Manager)</td>
                 </tr>
             </tbody>
         </table>

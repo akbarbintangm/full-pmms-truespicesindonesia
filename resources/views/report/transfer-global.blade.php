@@ -54,6 +54,7 @@
                     <th align="center">Berat Bruto (Kg)</th>
                     <th align="center">Berat Sak (Kg)</th>
                     <th align="center">Berat Bersih (Kg)</th>
+                    <th align="center">Susut (Kg)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -67,11 +68,13 @@
                         <td align="center">{{ $dataGlobal->berat_bruto_tf }}</td>
                         <td align="center">{{ $dataGlobal->berat_sak_tf }}</td>
                         <td align="center">{{ $dataGlobal->berat_bersih }}</td>
+                        <td align="center">{{ $dataGlobal->susut }}</td>
                     </tr>
                 @endforeach
                 <tr>
                     <th align="left" colspan="7">GRAND TOTAL</th>
                     <th align="center">{{ $sumBersihTotal }}</th>
+                    <th align="center">{{ $sumSusutTotal }}</th>
                 </tr>
             </tbody>
         </table>

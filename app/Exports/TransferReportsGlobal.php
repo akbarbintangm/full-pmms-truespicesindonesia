@@ -64,11 +64,12 @@ class TransferReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('F6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('G6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('H6')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'H') as $column) {
+        $sheet->getStyle('I6')->getFont()->setBold(true)->setSize('12');
+        foreach (range('A', 'I') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Global - Incoming');
-        $sheet->getStyle('A6:H6')->applyFromArray([
+        $sheet->getStyle('A6:I6')->applyFromArray([
             'borders' => [
                 'outline' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -83,7 +84,9 @@ class TransferReportsGlobal implements FromView, WithStyles
     {
         $pluckProductionTransfer = DB::table('productions')->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
-        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
+        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production',
+        $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
+        $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.susut')->sum();
         $dataGlobal = DB::table('production_details')
             ->join('productions', 'productions.id', 'production_details.id_production')
             ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
@@ -116,6 +119,7 @@ class TransferReportsGlobal implements FromView, WithStyles
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
             'sumBersihTotal' => $sumBersihTotal,
+            'sumSusutTotal' => $sumSusutTotal,
         ]);
     }
 }

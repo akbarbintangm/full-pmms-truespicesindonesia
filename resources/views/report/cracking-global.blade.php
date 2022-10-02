@@ -73,6 +73,11 @@
                         <td align="center">{{ $dataGlobal->susut_cracking }}</td>
                     </tr>
                 @endforeach
+                 <tr>
+                    <th align="left" colspan="5">GRAND TOTAL</th>
+                    <th align="center">{{ $sumNettoTotal }}</th>
+                    <th align="center">{{ $sumSusutTotal }}</th>
+                </tr>
             </tbody>
         </table>
     </div>
