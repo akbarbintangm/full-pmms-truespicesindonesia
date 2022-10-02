@@ -81,7 +81,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $sheet->setTitle('Cutting | ' . $fetchLabel);
         $sheet->getStyle('D3')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -89,7 +89,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('C14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -97,7 +97,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('D14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -105,7 +105,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -113,7 +113,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('F14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -121,7 +121,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('G14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -129,7 +129,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('H14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -137,7 +137,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -146,7 +146,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         // Border Column Table
         $sheet->getStyle('A13:A14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -154,7 +154,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('B13:B14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -162,7 +162,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('C13:E13')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -170,7 +170,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('F13:H13')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -178,7 +178,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('I13:I14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

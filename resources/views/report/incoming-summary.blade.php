@@ -94,11 +94,11 @@
             </thead>
             <tbody>
                 <tr>
-                    <td align="center">{{ $sumSackTotal }}</td>
-                    <td align="center">{{ $sumBrutoTotal }}</td>
-                    <td align="center">{{ $pluckDataSack }}</td>
-                    <td align="center">{{ $sumNettoTotal }}</td>
-                    <td align="center">{{ $deviationTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumSackTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumBrutoTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $pluckDataSack }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $deviationTotal }}</td>
                 </tr>
             </tbody>
         </table>

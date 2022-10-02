@@ -73,12 +73,12 @@
             </thead>
             <tbody>
                 <tr>
-                    <td align="center">{{ $pluckDataProductName }}</td>
-                    <td align="center">{{ $pluckDataLabel }}</td>
-                    <td align="center">{{ $sumSackTotal }}</td>
-                    <td align="center">{{ $sumNettoTotal }}</td>
-                    <td align="center">{{ $sumBersihTotal }}</td>
-                    <td align="center">{{ $sumSusutTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $pluckDataProductName }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $pluckDataLabel }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumSackTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumBersihTotal }}</td>
+                    <td style="border: 1px solid #000000" align="center">{{ $sumSusutTotal }}</td>
                 </tr>
             </tbody>
         </table>

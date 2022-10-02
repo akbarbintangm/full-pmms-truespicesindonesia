@@ -64,7 +64,7 @@ class WIPReports implements FromView, WithStyles
         $sheet->setTitle('WIP '. $replaceCodePallet . ' | ' . date('d M Y', strtotime($this->date)));
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

@@ -104,12 +104,12 @@
                 @foreach (json_decode($dataUVArray) as $key => $dataUVArray)
                     @if ($dataUVArray->shrink != '' || $dataUVArray->shrink != null)
                         <tr>
-                            <td align="center">{{ $dataUVArray->number }}</td>
-                            <td align="center">{{ $dataUVArray->product_finish }}</td>
-                            <td align="center">{{ $dataUVArray->finish_total }}</td>
-                            <td align="center">{{ $dataUVArray->finish_netto }}</td>
-                            <td align="center">{{ $dataUVArray->product_reject }}</td>
-                            <td align="center">{{ $dataUVArray->reject_total }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->number }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_finish }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_total }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_reject }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->reject_total }}</td>
                             {{-- <td align="center">{{ $dataUVArray->shrink }}</td> --}}
                         </tr>
                     @endif

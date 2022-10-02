@@ -17,6 +17,11 @@
     {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
     <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
     <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}"> --}}
+    <style>
+        .cell-border {
+            border: 1px solid #000000;
+        }
+    </style>
 </head>
 
 <body class="bg-white p-1">
@@ -60,21 +65,21 @@
             <tbody class="text-center">
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
-                        <td align="center">{{ $dataGlobal->no_bagian }}</td>
-                        <td align="center">{{ $dataGlobal->tanggal_permintaan }}</td>
-                        <td align="center">{{ $dataGlobal->label_detail }}</td>
-                        <td align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
-                        <td align="center">{{ $dataGlobal->berat_netto_tf }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bruto_tf }}</td>
-                        <td align="center">{{ $dataGlobal->berat_sak_tf }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bersih }}</td>
-                        <td align="center">{{ $dataGlobal->susut }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->tanggal_permintaan }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->label_detail }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_netto_tf }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_bruto_tf }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_sak_tf }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_bersih }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->susut }}</td>
                     </tr>
                 @endforeach
                 <tr>
-                    <th align="left" colspan="7">GRAND TOTAL</th>
-                    <th align="center">{{ $sumBersihTotal }}</th>
-                    <th align="center">{{ $sumSusutTotal }}</th>
+                    <th style="border: 1px solid #000000" align="left" colspan="7">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumBersihTotal }}</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumSusutTotal }}</th>
                 </tr>
             </tbody>
         </table>

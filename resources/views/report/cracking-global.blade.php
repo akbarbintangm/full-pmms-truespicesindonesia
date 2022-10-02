@@ -64,19 +64,19 @@
             <tbody class="text-center">
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
-                        <td align="center">{{ $dataGlobal->no_bagian }}</td>
-                        <td align="center">{{ $pluckLabelTransfer }}/{{ $dataGlobal->no_bagian }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bruto_tf_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->berat_sak_tf_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bruto_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->berat_netto_cracking }}</td>
-                        <td align="center">{{ $dataGlobal->susut_cracking }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $pluckLabelTransfer }}/{{ $dataGlobal->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_bruto_tf_cracking }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_sak_tf_cracking }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_bruto_cracking }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_netto_cracking }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->susut_cracking }}</td>
                     </tr>
                 @endforeach
                  <tr>
-                    <th align="left" colspan="5">GRAND TOTAL</th>
-                    <th align="center">{{ $sumNettoTotal }}</th>
-                    <th align="center">{{ $sumSusutTotal }}</th>
+                    <th  style="border: 1px solid #000000" align="left" colspan="5">GRAND TOTAL</th>
+                    <th  style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</th>
+                    <th  style="border: 1px solid #000000" align="center">{{ $sumSusutTotal }}</th>
                 </tr>
             </tbody>
         </table>

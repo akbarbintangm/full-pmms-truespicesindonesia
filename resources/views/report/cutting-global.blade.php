@@ -105,25 +105,25 @@
             <tbody class="text-center">
                 @foreach (json_decode($dataCuttingArray) as $key => $dataCuttingArray)
                     <tr>
-                        <td align="center">{{ $dataCuttingArray->number }}</td>
-                        <td align="center">{{ $dataCuttingArray->label }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->number }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->label }}</td>
                         {{-- @if ($dataCuttingArray->reprocess_finish == 0)
-                            <td align="center">{{ $dataCuttingArray->product_finish }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }}</td>
                         @elseif ($dataCuttingArray->reprocess_finish >= 1)
-                            <td align="center">{{ $dataCuttingArray->product_finish }} (R{{ $dataCuttingArray->reprocess_finish }})</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }} (R{{ $dataCuttingArray->reprocess_finish }})</td>
                         @endif --}}
-                        <td align="center">{{ $dataCuttingArray->product_finish }}</td>
-                        <td align="center">{{ $dataCuttingArray->netto_finish_sorting }}</td>
-                        <td align="center">{{ $dataCuttingArray->netto_finish }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->netto_finish_sorting }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->netto_finish }}</td>
                         {{-- @if ($dataCuttingArray->reprocess_reject == 0)
-                            <td align="center">{{ $dataCuttingArray->product_reject }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }}</td>
                         @elseif ($dataCuttingArray->reprocess_reject >= 1)
-                            <td align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
                         @endif --}}
-                        <td align="center">{{ $dataCuttingArray->product_reject }}</td>
-                        <td align="center">{{ $dataCuttingArray->netto_reject_sorting }}</td>
-                        <td align="center">{{ $dataCuttingArray->netto_reject }}</td>
-                        <td align="center">{{ $dataCuttingArray->shrink }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->netto_reject_sorting }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->netto_reject }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->shrink }}</td>
                     </tr>
                 @endforeach
             </tbody>

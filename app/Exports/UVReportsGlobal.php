@@ -82,7 +82,7 @@ class UVReportsGlobal implements FromView, WithStyles
 
         $sheet->getStyle('D3')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -90,7 +90,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('B14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -98,7 +98,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('C14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -106,7 +106,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('D14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -114,7 +114,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -122,7 +122,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('F14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -130,7 +130,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         // $sheet->getStyle('G14')->applyFromArray([
         //     'borders' => [
-        //         'outline' => [
+        //         'allBorders' => [
         //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
         //             'color' => ['argb' => '000000'],
         //         ],
@@ -138,7 +138,7 @@ class UVReportsGlobal implements FromView, WithStyles
         // ]);
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -147,7 +147,7 @@ class UVReportsGlobal implements FromView, WithStyles
         // Border Column Table
         $sheet->getStyle('A13:A14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -155,7 +155,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('B13:D13')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -163,7 +163,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E13:F13')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -171,7 +171,7 @@ class UVReportsGlobal implements FromView, WithStyles
         ]);
         // $sheet->getStyle('G13:G14')->applyFromArray([
         //     'borders' => [
-        //         'outline' => [
+        //         'allBorders' => [
         //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
         //             'color' => ['argb' => '000000'],
         //         ],

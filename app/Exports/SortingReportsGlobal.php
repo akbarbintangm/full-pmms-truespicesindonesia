@@ -81,7 +81,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         $sheet->setTitle('Sortir | ' . $fetchLabel );
         $sheet->getStyle('D3')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -89,7 +89,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E3:F3')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -97,7 +97,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -105,7 +105,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('G3:H3')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -113,7 +113,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('F14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -121,7 +121,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('G14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -129,7 +129,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('H14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -137,7 +137,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -145,7 +145,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E4:F11')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -153,7 +153,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('G4:H11')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -162,7 +162,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         // Border Column Table
         $sheet->getStyle('A13:A14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -170,7 +170,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('B13:B14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -178,7 +178,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('C13:C14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -186,7 +186,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('D13:D14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -194,7 +194,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('E13:F13')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -202,7 +202,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('G13:H13')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -210,7 +210,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('I13:I14')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

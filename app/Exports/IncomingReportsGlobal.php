@@ -65,7 +65,7 @@ class IncomingReportsGlobal implements FromView, WithStyles
         $sheet->setTitle('Global - Incoming');
         $sheet->getStyle('A7:G7')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

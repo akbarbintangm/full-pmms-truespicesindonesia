@@ -62,7 +62,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         $sheet->setTitle('Cracking | ' . $pluckLabelTransfer);
         $sheet->getStyle('A7:G7')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -70,7 +70,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('A6:B6')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -78,7 +78,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         ]);
         $sheet->getStyle('C6:D6')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

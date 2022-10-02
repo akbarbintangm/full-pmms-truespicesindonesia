@@ -71,7 +71,7 @@ class TransferReportsGlobal implements FromView, WithStyles
         $sheet->setTitle('Global - Trf. Produksi');
         $sheet->getStyle('A6:I6')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

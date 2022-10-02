@@ -83,11 +83,11 @@
             <tbody>
                 @foreach ($dataDetailWIP as $dataDetailWIP)
                     <tr>
-                        <td align="center">{{ $dataDetailWIP->no_bagian }}</td>
-                        <td align="center">{{ $dataDetailWIP->label_ultraviolet }}/{{ $dataDetailWIP->no_bagian }}</td>
-                        <td align="center">{{ $dataDetailWIP->ketentuan_karung }}</td>
-                        <td align="center">{{ date('d/m/Y', strtotime($dataDetailWIP->created_at)) }}</td>
-                        <td align="center"></td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailWIP->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailWIP->label_ultraviolet }}/{{ $dataDetailWIP->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataDetailWIP->ketentuan_karung }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ date('d/m/Y', strtotime($dataDetailWIP->created_at)) }}</td>
+                        <td style="border: 1px solid #000000" align="center"></td>
                     </tr>
                 @endforeach
 

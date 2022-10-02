@@ -62,18 +62,18 @@
             <tbody class="text-center">
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
-                        <td align="center">{{ date('l, d M Y', strtotime($dataGlobal->created_at)) }}</td>
-                        <td align="center">{{ $dataGlobal->no_bagian }}</td>
-                        <td align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
-                        <td align="center">{{ $dataGlobal->label_detail }}</td>
-                        <td align="center">{{ $dataGlobal->berat_bruto }}</td>
-                        <td align="center">{{ $dataGlobal->berat_sak }}</td>
-                        <td align="center">{{ $dataGlobal->berat_netto }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ date('l, d M Y', strtotime($dataGlobal->created_at)) }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->label_detail }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_bruto }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_sak }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_netto }}</td>
                     </tr>
                 @endforeach
                 <tr>
-                    <th align="left" colspan="6">GRAND TOTAL</th>
-                    <th align="center">{{ $sumNettoTotal }}</th>
+                    <th style="border: 1px solid #000000" align="left" colspan="6">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</th>
                 </tr>
             </tbody>
         </table>

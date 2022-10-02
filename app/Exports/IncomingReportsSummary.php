@@ -83,7 +83,7 @@ class IncomingReportsSummary implements FromView, WithStyles
         $sheet->setTitle('Summary - Incoming | '. date('d M Y', strtotime($this->date)));
         $sheet->getStyle('A15:E15')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -91,7 +91,7 @@ class IncomingReportsSummary implements FromView, WithStyles
         ]);
         $sheet->getStyle('A16:E16')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],

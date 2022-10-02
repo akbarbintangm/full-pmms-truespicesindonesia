@@ -67,7 +67,7 @@ class TransferReportsSummary implements FromView, WithStyles
         $sheet->setTitle('Summary - Transfer | ' . date('d M Y', strtotime($this->date)));
         $sheet->getStyle('A10:F10')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
@@ -75,7 +75,7 @@ class TransferReportsSummary implements FromView, WithStyles
         ]);
         $sheet->getStyle('A11:F11')->applyFromArray([
             'borders' => [
-                'outline' => [
+                'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
                     'color' => ['argb' => '000000'],
                 ],
