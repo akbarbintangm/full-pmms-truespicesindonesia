@@ -64,7 +64,7 @@ class TransferReportsSummary implements FromView, WithStyles
         foreach (range('A', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Summary - Transfer | ' . date('d-m-Y'));
+        $sheet->setTitle('Summary - Transfer | ' . date('d M Y', strtotime($this->date)));
         $sheet->getStyle('A10:F10')->applyFromArray([
             'borders' => [
                 'outline' => [

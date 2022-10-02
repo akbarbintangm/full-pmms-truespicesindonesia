@@ -41,6 +41,9 @@ class WIPReports implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
+        $fetchCodePallet = DB::table('pallet_productions')->where('id', $this->wip)->pluck('pallet_code')->first();
+        $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
+
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
         $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
@@ -58,7 +61,7 @@ class WIPReports implements FromView, WithStyles
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Summary - Transfer | ' . date('d-m-Y'));
+        $sheet->setTitle('WIP '. $replaceCodePallet . ' | ' . date('d M Y', strtotime($this->date)));
         $sheet->getStyle('A12:E12')->applyFromArray([
             'borders' => [
                 'outline' => [

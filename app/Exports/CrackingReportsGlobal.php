@@ -41,6 +41,8 @@ class CrackingReportsGlobal implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
+        $pluckLabelTransfer = DB::table('labels')->where('id', $this->label)->pluck('label')->first();
+
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
         $sheet->getStyle('A2')->getFont()->setBold(false)->setSize('14');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
@@ -57,7 +59,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Global - Incoming');
+        $sheet->setTitle('Cracking | ' . $pluckLabelTransfer);
         $sheet->getStyle('A7:G7')->applyFromArray([
             'borders' => [
                 'outline' => [

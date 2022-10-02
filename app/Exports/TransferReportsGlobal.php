@@ -68,7 +68,7 @@ class TransferReportsGlobal implements FromView, WithStyles
         foreach (range('A', 'I') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Global - Incoming');
+        $sheet->setTitle('Global - Trf. Produksi');
         $sheet->getStyle('A6:I6')->applyFromArray([
             'borders' => [
                 'outline' => [

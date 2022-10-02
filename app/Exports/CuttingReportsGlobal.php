@@ -48,6 +48,8 @@ class CuttingReportsGlobal implements FromView, WithStyles
 
     public function styles(Worksheet $sheet)
     {
+        $fetchLabel = DB::table('labels')->where('id', $this->label)->pluck('label')->first();
+
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
         $sheet->getStyle('A3')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('12');
@@ -76,7 +78,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         foreach (range('A', 'J') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Global - Cutting');
+        $sheet->setTitle('Cutting | ' . $fetchLabel);
         $sheet->getStyle('D3')->applyFromArray([
             'borders' => [
                 'outline' => [
