@@ -99,9 +99,6 @@
             <thead>
                 <tr>
                     <td align="center">Dibuat oleh,</td>
-                    <td align="center">PIC Checking Pallet (2 ORANG),</td>
-                    <td align="center">Diperiksa oleh,</td>
-                    <td align="center">Diketahui oleh,</td>
                 </tr>
             </thead>
             <tbody>
@@ -116,9 +113,6 @@
                 </tr>
                 <tr>
                     <td align="center">(Staff Warehouse)</td>
-                    <td align="center">(Warehouse)</td>
-                    <td align="center">(Finance)</td>
-                    <td align="center">(Direktur)</td>
                 </tr>
             </tbody>
         </table>
