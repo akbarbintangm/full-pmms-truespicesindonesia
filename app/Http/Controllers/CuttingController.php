@@ -28,6 +28,7 @@ class CuttingController extends Controller
             1 in Cutting
             2 in Reprocess
             3 in Ultraviolets
+            4 in New Product (Cutting)
     */
 
     public function index(Request $request, $id, $idp, $idl)
@@ -38,9 +39,10 @@ class CuttingController extends Controller
         $lastName = $name_array[count($name_array) - 1];
         $dataForPrintCutting = DB::table('share_lines')->select('share_lines.*')->where('share_lines.id',$id)->where('share_lines.id_label',$idl)->where('share_lines.id_production',$idp)->first();
         $dataShareLine = DB::table('share_lines')
+                            ->join('shifts','shifts.id','share_lines.shift')
                             ->join('users as leader','leader.id','share_lines.id_leader')
                             ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
-                            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
+                            ->select('share_lines.*','shifts.shift','leader.name as leader','supervisor.name as supervisor')
                             ->where('share_lines.id',$id)
                             ->first();
         $pluckDataUserShareLine = DB::table('share_lines')

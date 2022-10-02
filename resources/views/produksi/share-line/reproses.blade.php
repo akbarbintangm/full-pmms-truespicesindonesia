@@ -174,7 +174,7 @@
                                                                     </li>
                                                                 </h5>
                                                                 <div class="card-title">
-                                                                    <span class="badge badge-outline-secondary">Shift {{ $dataShareLine->shift }}</span>
+                                                                    <span class="badge badge-outline-secondary">{{ $dataShareLine->shift }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>

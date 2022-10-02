@@ -295,9 +295,10 @@ class UVReportsGlobal implements FromView, WithStyles
             ->pluck('ultraviolets.created_at')
             ->first();
         $dataShareLine = DB::table('share_lines')
+            ->join('shifts','shifts.id','share_lines.shift')
             ->join('users as leader','leader.id','share_lines.id_leader')
             ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
-            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
+            ->select('share_lines.*','shifts.shift','leader.name as leader','supervisor.name as supervisor')
             ->where('share_lines.id',$this->share_line)
             ->first();
         $pluckDataUserShareLine = DB::table('share_lines')

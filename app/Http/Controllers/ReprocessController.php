@@ -23,11 +23,12 @@ class ReprocessController extends Controller
         A. For Status Sorting for Sorting, Cutting, Reprocess, and Ultraviolets:
             0 are Rejected
             1 are Finished Good
-        B. For Status in Cutting
+        B. For Status in Reprocess
             0 in Sorting
             1 in Cutting
             2 in Reprocess
             3 in Ultraviolets
+            4 in New Product (Cutting)
     */
     public function index(Request $request, $id, $idp, $idl)
     {
@@ -36,9 +37,10 @@ class ReprocessController extends Controller
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
         $dataShareLine = DB::table('share_lines')
+                            ->join('shifts','shifts.id','share_lines.shift')
                             ->join('users as leader','leader.id','share_lines.id_leader')
                             ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
-                            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
+                            ->select('share_lines.*','shifts.shift','leader.name as leader','supervisor.name as supervisor')
                             ->where('share_lines.id',$id)
                             ->first();
         $pluckDataUserShareLine = DB::table('share_lines')
@@ -656,6 +658,7 @@ class ReprocessController extends Controller
                 ->where('id_production', $idp)
                 ->where('id_label', $idl)
                 ->where('no_bagian', $sid)
+                ->where('produk_bahan_baku', $pluck_product)
                 ->pluck('total_reproses')
                 ->first();
             $pluck_number = DB::table('reprocesses')
@@ -664,18 +667,10 @@ class ReprocessController extends Controller
                 ->where('id_production', $idp)
                 ->where('id_label', $idl)
                 ->where('no_bagian', $sid)
+                ->where('produk_bahan_baku', $pluck_product)
+                ->where('total_reproses', $pluck_reprocess)
                 ->pluck('no_urut')
                 ->first();
-            $deleteReprocess = DB::table('reprocesses')
-                ->where('reprocesses.id', $zid)
-                ->where('reprocesses.id_production', $idp)
-                ->where('reprocesses.id_label', $idl)
-                ->where('reprocesses.no_bagian', $sid)
-                ->where('reprocesses.no_urut', $pluck_number)
-                ->where('reprocesses.total_reproses', $pluck_reprocess)
-                ->where('reprocesses.produk_bahan_baku', $pluck_product)
-                ->select('reprocesses.status_sorting')
-                ->delete();
             $dataReprocessForDelete = DB::table('reprocesses')
                 ->where('reprocesses.id', $zid)
                 ->where('reprocesses.id_production', $idp)
@@ -686,15 +681,24 @@ class ReprocessController extends Controller
                 ->where('reprocesses.produk_bahan_baku', $pluck_product)
                 ->select('reprocesses.status_sorting')
                 ->first();
-            if(!$dataReprocessForDelete) {
+            $deleteReprocess = DB::table('reprocesses')
+                ->where('reprocesses.id', $zid)
+                ->where('reprocesses.id_production', $idp)
+                ->where('reprocesses.id_label', $idl)
+                ->where('reprocesses.no_bagian', $sid)
+                ->where('reprocesses.no_urut', $pluck_number)
+                ->where('reprocesses.total_reproses', $pluck_reprocess)
+                ->where('reprocesses.produk_bahan_baku', $pluck_product)
+                ->delete();
+            if($dataReprocessForDelete) {
                 DB::table('sortings')
-                ->where('sortings.id_production', $idp)
-                ->where('sortings.id_label', $idl)
-                ->where('sortings.no_bagian', $sid)
-                ->where('sortings.no_urut',$pluck_number)
-                ->where('sortings.produk_bahan_baku', $pluck_product)
-                ->where('sortings.total_reproses',$pluck_reprocess)
-                ->where('sortings.status_sorting',0)
+                ->where('id_production',$idp)
+                ->where('id_label',$idl)
+                ->where('no_bagian',$sid)
+                ->where('no_urut',$pluck_number)
+                ->where('produk_bahan_baku',$pluck_product)
+                ->where('total_reproses',$pluck_reprocess-1)
+                ->where('status_sorting',0)
                 ->update(array(
                     'status' => 0,
                     'updated_by' => Auth::user()->id,

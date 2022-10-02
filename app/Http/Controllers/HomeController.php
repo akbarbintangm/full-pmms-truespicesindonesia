@@ -79,34 +79,35 @@ class HomeController extends Controller
     {
         if ($request->ajax()) {
             $dataHome = DB::table('share_lines')
-                                ->join('productions','productions.id','share_lines.id_production')
-                                ->join('labels','labels.id','share_lines.id_label')
-                                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
-                                ->join('suppliers','suppliers.id','labels.id_supplier')
-                                ->join('users as users1','users1.id','share_lines.created_by')
-                                ->join('users as users_leader','users_leader.id','share_lines.id_leader')
-                                ->join('users as users_line','users_line.id','share_lines.id_user_line')
-                                ->join('users as users_supervisor','users_supervisor.id','share_lines.id_supervisor')
-                                ->select(
-                                    'share_lines.id',
-                                    'share_lines.id_production',
-                                    'share_lines.id_label',
-                                    'labels.label',
-                                    'raw_materials.kode_bahan_baku as kode_bahan_baku',
-                                    'raw_materials.nama_bahan_baku as nama_bahan_baku',
-                                    'suppliers.kode_supplier as kode_supplier',
-                                    'suppliers.nama_supplier as nama_supplier',
-                                    'share_lines.line',
-                                    'users_leader.name as user_leader',
-                                    'users_line.name as user_line',
-                                    'users_supervisor.name as user_supervisor',
-                                    'share_lines.shift',
-                                    'share_lines.status',
-                                    'share_lines.created_at',
-                                    'users1.name as created_by'
-                                )
-                                ->where('share_lines.created_at', '>=', Carbon::now()->today())
-                                ;
+                ->join('shifts','shifts.id','share_lines.shift')
+                ->join('productions','productions.id','share_lines.id_production')
+                ->join('labels','labels.id','share_lines.id_label')
+                ->join('raw_materials','raw_materials.id','labels.id_bahan_baku')
+                ->join('suppliers','suppliers.id','labels.id_supplier')
+                ->join('users as users1','users1.id','share_lines.created_by')
+                ->join('users as users_leader','users_leader.id','share_lines.id_leader')
+                ->join('users as users_line','users_line.id','share_lines.id_user_line')
+                ->join('users as users_supervisor','users_supervisor.id','share_lines.id_supervisor')
+                ->select(
+                    'share_lines.id',
+                    'share_lines.id_production',
+                    'share_lines.id_label',
+                    'labels.label',
+                    'raw_materials.kode_bahan_baku as kode_bahan_baku',
+                    'raw_materials.nama_bahan_baku as nama_bahan_baku',
+                    'suppliers.kode_supplier as kode_supplier',
+                    'suppliers.nama_supplier as nama_supplier',
+                    'share_lines.line',
+                    'users_leader.name as user_leader',
+                    'users_line.name as user_line',
+                    'users_supervisor.name as user_supervisor',
+                    'shifts.shift',
+                    'share_lines.status',
+                    'share_lines.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('share_lines.created_at', '>=', Carbon::now()->today())
+                ;
             return Datatables::of($dataHome)
                     ->addIndexColumn()
                     ->addColumn('label', function($row){

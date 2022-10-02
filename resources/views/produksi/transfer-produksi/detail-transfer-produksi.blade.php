@@ -375,10 +375,10 @@
                     $('.total-sack').html(data.count);
                     var data_permintaan = parseInt($('.total-demand').html());
                     var total_sack = parseInt($('.total-sack').html());
-                    if ((total_sack >= data_permintaan || data_permintaan == total_sack)) {
-                        $('.searchbarcode').attr('disabled', 'disabled');
-                    } else if ((total_sack <= data_permintaan)) {
+                    if ((total_sack <= data_permintaan)) {
                         $('.searchbarcode').removeAttr('disabled', 'disabled');
+                    } else if ((total_sack >= data_permintaan || data_permintaan == total_sack)) {
+                        $('.searchbarcode').attr('disabled', 'disabled');
                     }
                 },
                 error: function(data, xhr, status, error) {

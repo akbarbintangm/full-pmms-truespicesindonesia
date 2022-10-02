@@ -34,26 +34,27 @@ class ShareLineController extends Controller
     {
         if ($request->ajax()) {
             $dataShareLine = DB::table('share_lines')
-                                ->join('productions','productions.id','share_lines.id_production')
-                                ->join('labels','labels.id','share_lines.id_label')
-                                ->join('users as users1','users1.id','share_lines.created_by')
-                                ->join('users as users_leader','users_leader.id','share_lines.id_leader')
-                                ->join('users as users_line','users_line.id','share_lines.id_user_line')
-                                ->join('users as users_supervisor','users_supervisor.id','share_lines.id_supervisor')
-                                ->select(
-                                    'share_lines.id',
-                                    'share_lines.id_production',
-                                    'share_lines.id_label',
-                                    'labels.label',
-                                    'share_lines.line',
-                                    'users_leader.name as user_leader',
-                                    'share_lines.id_user_line as user_line',
-                                    'users_supervisor.name as user_supervisor',
-                                    'share_lines.shift',
-                                    'share_lines.status',
-                                    'share_lines.created_at',
-                                    'users1.name as created_by'
-                                );
+                ->join('shifts','shifts.id','share_lines.shift')
+                ->join('productions','productions.id','share_lines.id_production')
+                ->join('labels','labels.id','share_lines.id_label')
+                ->join('users as users1','users1.id','share_lines.created_by')
+                ->join('users as users_leader','users_leader.id','share_lines.id_leader')
+                ->join('users as users_line','users_line.id','share_lines.id_user_line')
+                ->join('users as users_supervisor','users_supervisor.id','share_lines.id_supervisor')
+                ->select(
+                    'share_lines.id',
+                    'share_lines.id_production',
+                    'share_lines.id_label',
+                    'labels.label',
+                    'share_lines.line',
+                    'users_leader.name as user_leader',
+                    'share_lines.id_user_line as user_line',
+                    'users_supervisor.name as user_supervisor',
+                    'shifts.shift',
+                    'share_lines.status',
+                    'share_lines.created_at',
+                    'users1.name as created_by'
+                );
             return Datatables::of($dataShareLine)
                     ->addIndexColumn()
                     ->addColumn('label', function($row){
@@ -177,7 +178,7 @@ class ShareLineController extends Controller
     }
 
     public function get_lines_update_share_line(Request $request)
-                    {
+    {
         if ($request->ajax()) {
             $dataLines = DB::table('lines')
                 ->select('lines.line','lines.id')
@@ -236,25 +237,27 @@ class ShareLineController extends Controller
             $term = trim($request->q);
             if (empty($term)) {
                 $tags = DB::table('productions')
+                        ->join('shifts','shifts.id','productions.shift')
                         ->join('labels','labels.id','productions.id_label')
-                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','productions.shift as shift','productions.id_label as ids','labels.label as labels')
+                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','shifts.shift as shift','productions.id_label as ids','labels.label as labels')
                         ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $date = date('d M Y', strtotime($tag->tanggal_permintaan));
-                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' [Shift '.$tag->shift.' - '.$date .']'];
+                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' ['.$tag->shift.' - '.$date .']'];
                 }
                 return response()->json($formatted_tags);
             }
             $tags = DB::table('productions')
+                        ->join('shifts','shifts.id','productions.shift')
                         ->join('labels','labels.id','productions.id_label')
-                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','productions.shift as shift','productions.id_label as ids','labels.label as labels')
+                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','shifts.shift as shift','productions.id_label as ids','labels.label as labels')
                         ->where('labels.label', 'LIKE', "%$term%")
                         ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
                 $date = date('d M Y', strtotime($tag->tanggal_permintaan));
-                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' [Shift '.$tag->shift.' - '.$date .']'];
+                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' ['.$tag->shift.' - '.$date .']'];
             }
             return response()->json($formatted_tags);
         } else {

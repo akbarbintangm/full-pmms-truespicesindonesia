@@ -28,6 +28,7 @@ class SortingController extends Controller
             1 in Cutting
             2 in Reprocess
             3 in Ultraviolets
+            4 in New Product (Cutting)
     */
 
     public function index(Request $request, $id, $idp, $idl)
@@ -38,9 +39,10 @@ class SortingController extends Controller
         $lastName = $name_array[count($name_array) - 1];
         $dataForPrintSorting = DB::table('share_lines')->select('share_lines.*')->where('share_lines.id',$id)->where('share_lines.id_label',$idl)->where('share_lines.id_production',$idp)->first();
         $dataShareLine = DB::table('share_lines')
+                            ->join('shifts','shifts.id','share_lines.shift')
                             ->join('users as leader','leader.id','share_lines.id_leader')
                             ->join('users as supervisor','supervisor.id','share_lines.id_supervisor')
-                            ->select('share_lines.*','leader.name as leader','supervisor.name as supervisor')
+                            ->select('share_lines.*','shifts.shift','leader.name as leader','supervisor.name as supervisor')
                             ->where('share_lines.id',$id)
                             ->first();
         $pluckDataUserShareLine = DB::table('share_lines')
@@ -267,6 +269,7 @@ class SortingController extends Controller
                     'sortings.id_production',
                     'sortings.id_label',
                     'sortings.no_bagian',
+                    'sortings.no_urut',
                     'label_details.label_detail',
                     'sortings.produk_bahan_baku',
                     'sortings.berat_bruto_sorting',
@@ -377,6 +380,7 @@ class SortingController extends Controller
                     'sortings.id_production',
                     'sortings.id_label',
                     'sortings.no_bagian',
+                    'sortings.no_urut',
                     'label_details.label_detail',
                     'sortings.produk_bahan_baku',
                     'sortings.berat_bruto_sorting',
@@ -831,6 +835,7 @@ class SortingController extends Controller
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
                             ->where('no_bagian', $get_no_bagian)
+                            ->where('total_reproses', $pluck_total_reprocess)
                             ->where('transfer_finish_sorting',0)
                             ->update(array(
                                 'transfer_finish_sorting' => 1,
@@ -984,6 +989,18 @@ class SortingController extends Controller
                 ->latest('reprocesses.id')
                 ->pluck('reprocesses.total_reproses')
                 ->first();
+            $get_total_reprocesses = DB::table('sortings')
+                ->select('sortings.*')
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian', $get_no_bagian)
+                ->where('sortings.status_sorting', 0)
+                ->where('sortings.status', 0)
+                ->whereIn('sortings.produk_bahan_baku', $products)
+                ->where('sortings.total_reproses', $pluck_reprocess-1)
+                ->pluck('sortings.produk_bahan_baku')
+                ->first();
             if($pluck_reprocess) {
                 $pluck_total_reprocess = $pluck_reprocess;
             } else {
@@ -991,7 +1008,7 @@ class SortingController extends Controller
             }
             if($check_data) {
                 if($check_finish_sorting) {
-                    if(!$get_id_sorting) {
+                    if(!$get_id_sorting && $get_total_reprocesses) {
                         foreach ($products as $key=>$product) {
                             $newKey = $key+1;
                             $dataSorting[] = [
@@ -1139,6 +1156,7 @@ class SortingController extends Controller
                                 ->where('id_production', $idp)
                                 ->where('id_label', $idl)
                                 ->where('no_bagian', $get_no_bagian)
+                                ->where('total_reproses', $pluck_total_reprocess)
                                 ->where('transfer_reject_sorting',0)
                                 ->update(array(
                                     'transfer_reject_sorting' => 1,

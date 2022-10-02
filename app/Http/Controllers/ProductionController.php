@@ -98,6 +98,7 @@ class ProductionController extends Controller
     public function get_all_trf_production(Request $request) {
         if ($request->ajax()) {
             $dataTransferProduction = DB::table('productions')
+                    ->join('shifts','shifts.id','productions.shift')
                     ->join('users as users1','users1.id','productions.created_by')
                     ->join('labels','labels.id','productions.id_label')
                     ->select(
@@ -105,7 +106,7 @@ class ProductionController extends Controller
                         'productions.id_label',
                         'productions.tanggal_permintaan',
                         'labels.label as labels',
-                        'productions.shift',
+                        'shifts.shift',
                         'productions.jumlah_permintaan',
                         'productions.created_at',
                         'users1.name as created_by'

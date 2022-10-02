@@ -186,8 +186,7 @@
                                                                     </li>
                                                                 </h5>
                                                                 <div class="card-title">
-                                                                    <span class="badge badge-outline-secondary">Shift
-                                                                        {{ $dataShareLine->shift }}</span>
+                                                                    <span class="badge badge-outline-secondary">{{ $dataShareLine->shift }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -262,7 +261,7 @@
                                                         <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-history">History UV</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-tidak-lolos">Tidak Lolos</a>
+                                                        <a class="nav-link tab-not-passed-toggler" data-toggle="tab" href="#tab-not-passed">Tidak Lolos</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -296,10 +295,47 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    <div class="tab-pane" id="tab-history">
-                                                        
+                                                    <div class="tab-pane" id="tab-reject">
+                                                        <div class="row">
+                                                            <div class="col-lg text-right">
+                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Z)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100">
+                                                            <table class="display table w-100 table-reject">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
+                                                                                    id="reject-check-all">
+                                                                                <label class="custom-control-label" for="reject-check-all"></label>
+                                                                            </div>
+                                                                        </th>
+                                                                        <th>No.</th>
+                                                                        <th>By Product</th>
+                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Status</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="table-body"></tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab-history">
+                                                        <div class="row">
+                                                            <div class="col text-right">
+                                                                <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Y)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100 table-history">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
@@ -318,10 +354,17 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    <div class="tab-pane" id="tab-tidak-lolos">
-                                                        
+                                                    <div class="tab-pane" id="tab-not-passed">
+                                                        <div class="row">
+                                                            <div class="col text-right">
+                                                                <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Y)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100">
+                                                            <table class="display table w-100 table-not-passed">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
@@ -333,7 +376,8 @@
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
-                                                                        <th>Keterangan</th>
+                                                                        <th>Simpan</th>
+                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -908,31 +952,11 @@
                         orderable: true,
                         searchable: true
                     },
-                    /* {
-                        data: 'cart',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'netto',
-                        orderable: true,
-                        searchable: true
-                    }, */
                     {
                         data: 'status',
                         orderable: true,
                         searchable: true
                     },
-                    /* {
-                        data: 'save',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'reset',
-                        orderable: true,
-                        searchable: true
-                    } */
                 ]
             });
             var popupWindow = null;
@@ -949,6 +973,28 @@
                 $('.reject-check-all').prop('checked', false);
             });
             $(document).on('click', '.tab-reject-toggler', function(e) {
+                e.preventDefault();
+                reloadTableFinish();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                $('.ultraviolet-finish-check-all').prop('checked', false);
+                $('.reject-check-all').prop('checked', false);
+            });
+            $(document).on('click', '.tab-history-toggler', function(e) {
+                e.preventDefault();
+                reloadTableFinish();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                $('.ultraviolet-finish-check-all').prop('checked', false);
+                $('.reject-check-all').prop('checked', false);
+            });
+            $(document).on('click', '.tab-not-passed-toggler', function(e) {
                 e.preventDefault();
                 reloadTableFinish();
                 $('.table-reject').DataTable().ajax.reload(null, false);
@@ -1247,7 +1293,8 @@
                     checksackdata.push($(this).data('idx'));
                     products.push($(this).data('products'));
                 });
-                var url_print_all_reject = "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all_reject =
+                    "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
