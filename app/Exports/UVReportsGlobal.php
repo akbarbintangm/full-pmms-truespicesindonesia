@@ -67,13 +67,13 @@ class UVReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('E14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('G13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('G13')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('H13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('H14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('J13')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'G') as $column) {
+        foreach (range('A', 'H') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Global - Ultraviolet');
@@ -125,14 +125,14 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('G14')->applyFromArray([
-            'borders' => [
-                'outline' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
+        // $sheet->getStyle('G14')->applyFromArray([
+        //     'borders' => [
+        //         'outline' => [
+        //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+        //             'color' => ['argb' => '000000'],
+        //         ],
+        //     ]
+        // ]);
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
                 'outline' => [
@@ -166,14 +166,14 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('G13:G14')->applyFromArray([
-            'borders' => [
-                'outline' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
+        // $sheet->getStyle('G13:G14')->applyFromArray([
+        //     'borders' => [
+        //         'outline' => [
+        //             'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+        //             'color' => ['argb' => '000000'],
+        //         ],
+        //     ]
+        // ]);
         return $sheet;
     }
 

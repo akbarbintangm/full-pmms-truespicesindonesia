@@ -90,7 +90,7 @@
                     <th align="center" rowspan="2">No.</th>
                     <th align="center" colspan="3">Finish Goods</th>
                     <th align="center" colspan="2">Reject</th>
-                    <th align="center" rowspan="2">Susut</th>
+                    {{-- <th align="center" rowspan="2">Susut</th> --}}
                 </tr>
                 <tr>
                     <th align="center">Nama</th>
@@ -110,7 +110,7 @@
                             <td align="center">{{ $dataUVArray->finish_netto }}</td>
                             <td align="center">{{ $dataUVArray->product_reject }}</td>
                             <td align="center">{{ $dataUVArray->reject_total }}</td>
-                            <td align="center">{{ $dataUVArray->shrink }}</td>
+                            {{-- <td align="center">{{ $dataUVArray->shrink }}</td> --}}
                         </tr>
                     @endif
                 @endforeach
