@@ -195,7 +195,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="default-06" class="form-label">By Product</label>
+                        <label for="default-06" class="form-label">Product</label>
                         <input autocomplete="off" id="produk_bahan_baku" name="produk_bahan_baku" style="text-transform: capitalize" data-role="tagsinput" type="text"
                             class="form-control form-tags" required placeholder="Cth: Produk Cloves 1, dst">
                     </div>
@@ -245,12 +245,12 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label for="default-06" class="form-label">By Product (Data Lama)</label>
+                        <label for="default-06" class="form-label">Product (Data Lama)</label>
                         <input autocomplete="off" id="old_produk_bahan_baku_update" style="text-transform: capitalize" {{-- data-role="tagsinput" --}} type="text" class="form-control {{-- form-tags --}}"
                             placeholder="Cth: Produk Cloves 1, dst" readonly>
                     </div>
                     <div class="form-group">
-                        <label for="default-06" class="form-label">By Product (Data Baru)</label>
+                        <label for="default-06" class="form-label">Product (Data Baru)</label>
                         <input autocomplete="off" id="produk_bahan_baku_update" name="produk_bahan_baku" style="text-transform: capitalize" data-role="tagsinput" type="text"
                             class="form-control form-tags" required placeholder="Cth: Produk Cloves 1, dst">
                     </div>
