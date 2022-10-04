@@ -80,7 +80,7 @@ class IncomingReportsSummary implements FromView, WithStyles
         foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Summary - Incoming | '. date('d M Y', strtotime($this->date)));
+        $sheet->setTitle('Summary - Incoming');
         $sheet->getStyle('A15:E15')->applyFromArray([
             'borders' => [
                 'allBorders' => [
