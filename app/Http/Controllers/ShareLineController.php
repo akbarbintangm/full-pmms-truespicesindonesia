@@ -251,25 +251,25 @@ class ShareLineController extends Controller
                 $tags = DB::table('productions')
                         ->join('shifts','shifts.id','productions.shift')
                         ->join('labels','labels.id','productions.id_label')
-                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','shifts.shift as shift','productions.id_label as ids','labels.label as labels')
+                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','shifts.shift as shift','productions.id_label as ids','labels.label as labels', 'productions.updated_at' )
                         ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $date = date('d M Y', strtotime($tag->tanggal_permintaan));
-                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' ['.$tag->shift.' - '.$date .']'];
+                    $date = date('d M Y H:i:s', strtotime($tag->updated_at));
+                    $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' ['.$tag->shift.' - '.$date .' WIB]'];
                 }
                 return response()->json($formatted_tags);
             }
             $tags = DB::table('productions')
                         ->join('shifts','shifts.id','productions.shift')
                         ->join('labels','labels.id','productions.id_label')
-                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','shifts.shift as shift','productions.id_label as ids','labels.label as labels')
+                        ->select('productions.id as id','productions.tanggal_permintaan as tanggal_permintaan','shifts.shift as shift','productions.id_label as ids','labels.label as labels', 'productions.updated_at' )
                         ->where('labels.label', 'LIKE', "%$term%")
                         ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $date = date('d M Y', strtotime($tag->tanggal_permintaan));
-                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' ['.$tag->shift.' - '.$date .']'];
+                $date = date('d M Y H:i:s', strtotime($tag->updated_at));
+                $formatted_tags[] = ['id' => $tag->id.'-'.$tag->ids, 'text' => $tag->labels . ' ['.$tag->shift.' - '.$date .' WIB]'];
             }
             return response()->json($formatted_tags);
         } else {
