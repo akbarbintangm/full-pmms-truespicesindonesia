@@ -210,7 +210,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->join('productions', 'productions.id', 'cuttings.id_production')
             ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
             ->join('crackings', 'crackings.no_bagian', 'cuttings.no_bagian')
-            ->select('cuttings.*','label_details.label_detail','label_details.berat_sak','crackings.berat_netto_cracking',)
+            ->select('cuttings.*','label_details.label_detail','label_details.berat_sak','crackings.berat_netto_cracking')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
@@ -219,6 +219,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('share_lines.id', $this->share_line)
             ->where('crackings.id_production', $this->production)
             ->where('crackings.id_label', $this->label)
+            ->whereNot('cuttings.status',99)
             ->get();
         $dataCuttingArray = [];
         $dataCuttingArray = array_fill_keys(array_keys($dataCuttingArray), 0);
@@ -231,7 +232,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('cuttings.id_label', $this->label)
             ->where('cuttings.status_sorting', 1)
             ->where('cuttings.total_reproses', 0)
-            ->whereNot('cuttings.status',2)
+            ->whereNotIn('cuttings.status',[2,99])
             ->whereNot('cuttings.total_reproses','>=',1)
             ->groupBy(['cuttings.produk_bahan_baku'])
             ->pluck('cuttings.no_urut')
@@ -243,7 +244,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('cuttings.id_label', $this->label)
             ->where('cuttings.status_sorting', 0)
             ->where('cuttings.total_reproses', 0)
-            ->whereNot('cuttings.status',2)
+            ->whereNotIn('cuttings.status',[2,99])
             ->whereNot('cuttings.total_reproses','>=',1)
             ->groupBy(['cuttings.produk_bahan_baku'])
             ->pluck('cuttings.no_urut')
@@ -261,37 +262,37 @@ class CuttingReportsGlobal implements FromView, WithStyles
         if ($totalMaxFinish == $totalMaxReject) {
             $numberID = $totalMaxFinish;
             $fetchCuttings = DB::table('cuttings')
-                ->select('cuttings.produk_bahan_baku','cuttings.no_bagian')
+                ->select('cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.status','cuttings.finish_tracing','cuttings.reject_tracing')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->where('cuttings.status_sorting', 1)
                 ->where('cuttings.total_reproses', 0)
-                ->whereNot('cuttings.status',2)
+                ->whereNotIn('cuttings.status',[2,99])
                 ->whereNot('cuttings.total_reproses','>=',1)
                 ->get();
         } else if($totalMaxFinish >= $totalMaxReject) {
             $numberID = $totalMaxFinish;
             $fetchCuttings = DB::table('cuttings')
-                ->select('cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.no_urut')
+                ->select('cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.no_urut','cuttings.status','cuttings.finish_tracing','cuttings.reject_tracing')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->where('cuttings.status_sorting', 1)
                 ->where('cuttings.total_reproses', 0)
-                ->whereNot('cuttings.status',2)
+                ->whereNotIn('cuttings.status',[2,99])
                 ->whereNot('cuttings.total_reproses','>=',1)
                 ->get();
         } else if ($totalMaxFinish <= $totalMaxReject) {
             $numberID = $totalMaxReject;
             $fetchCuttings = DB::table('cuttings')
-                ->select('cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.no_urut')
+                ->select('cuttings.produk_bahan_baku','cuttings.no_bagian','cuttings.no_urut','cuttings.status','cuttings.finish_tracing','cuttings.reject_tracing')
                 ->where('cuttings.id_share_line', $this->share_line)
                 ->where('cuttings.id_production', $this->production)
                 ->where('cuttings.id_label', $this->label)
                 ->where('cuttings.status_sorting', 0)
                 ->where('cuttings.total_reproses', 0)
-                ->whereNot('cuttings.status',2)
+                ->whereNotIn('cuttings.status',[2,99])
                 ->whereNot('cuttings.total_reproses','>=',1)
                 ->get();
         }
@@ -306,7 +307,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.total_reproses',0)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.no_urut')
                     ->first();
                 $getNumberReject = DB::table('cuttings')
@@ -317,7 +318,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.total_reproses',0)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.no_urut')
                     ->first();
                 $labelCutting = DB::table('cuttings')
@@ -349,20 +350,46 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.total_reproses',0)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
-                $getNettoFinishSorting = DB::table('sortings')
-                    ->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    ->where('sortings.status_sorting',1)
-                    ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
-                    ->where('sortings.no_urut', $getNumberFinish)
-                    ->where('sortings.produk_bahan_baku',$getProductFinish)
-                    ->whereNot('sortings.status',[2])
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
+                if($fetchCuttings->status == 1) {
+                    $getNettoFinishSorting = DB::table('sortings')
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->where('sortings.status_sorting',1)
+                        ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
+                        ->where('sortings.no_urut', $getNumberFinish)
+                        ->where('sortings.produk_bahan_baku',$getProductFinish)
+                        ->whereNot('sortings.status',[2])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                } else if($fetchCuttings->status == 4) {
+                    $getFinishTracing = DB::table('sortings')
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->where('sortings.status_sorting',1)
+                        ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
+                        ->where('sortings.no_urut', $getNumberFinish)
+                        ->where('sortings.produk_bahan_baku',$fetchCuttings->finish_tracing)
+                        ->whereNot('sortings.status',[2])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    $getRejectTracing = DB::table('sortings')
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->where('sortings.status_sorting',0)
+                        ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
+                        ->where('sortings.no_urut', $getNumberFinish)
+                        ->where('sortings.produk_bahan_baku',$fetchCuttings->reject_tracing)
+                        ->whereNot('sortings.status',[2])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    $getNettoFinishSorting = $getFinishTracing + $getRejectTracing;
+                }
                 $getNettoFinish = DB::table('cuttings')
                     ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
@@ -371,7 +398,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.produk_bahan_baku',$getProductFinish)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 $getProductReject = DB::table('cuttings')
@@ -382,7 +409,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.total_reproses',0)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
                 $getNettoRejectSorting = DB::table('sortings')
@@ -404,7 +431,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.produk_bahan_baku',$getProductReject)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 $shrinkCutting = DB::table('cuttings')
@@ -445,20 +472,43 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     ->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.total_reproses',0)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
-                $getNettoFinishSorting = DB::table('sortings')
-                    ->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    ->where('sortings.status_sorting',1)
-                    ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
-                    //->where('sortings.no_urut', $fetchCuttings->no_urut)
-                    ->where('sortings.produk_bahan_baku',$getProductFinish)
-                    ->whereNot('sortings.status',[2])
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
+                if($fetchCuttings->status == 1) {
+                    $getNettoFinishSorting = DB::table('sortings')
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->where('sortings.status_sorting',1)
+                        ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
+                        ->where('sortings.produk_bahan_baku',$getProductFinish)
+                        ->whereNot('sortings.status',[2])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                } else if($fetchCuttings->status == 4) {
+                    $getFinishTracing = DB::table('sortings')
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->where('sortings.status_sorting',1)
+                        ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
+                        ->where('sortings.produk_bahan_baku',$fetchCuttings->finish_tracing)
+                        ->whereNot('sortings.status',[2])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    $getRejectTracing = DB::table('sortings')
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->where('sortings.status_sorting',0)
+                        ->where('sortings.no_bagian', $fetchCuttings->no_bagian)
+                        ->where('sortings.produk_bahan_baku',$fetchCuttings->reject_tracing)
+                        ->whereNot('sortings.status',[2])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->first();
+                    $getNettoFinishSorting = $getFinishTracing + $getRejectTracing;
+                }
                 $getNettoFinish = DB::table('cuttings')
                     ->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
@@ -467,7 +517,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.produk_bahan_baku',$getProductFinish)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 $getProductReject = DB::table('cuttings')
@@ -478,7 +528,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     ->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.total_reproses',0)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
                 $getNettoRejectSorting = DB::table('sortings')
@@ -500,7 +550,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->where('cuttings.no_bagian', $fetchCuttings->no_bagian)
                     //->where('cuttings.no_urut', $fetchCuttings->no_urut)
                     ->where('cuttings.produk_bahan_baku',$getProductReject)
-                    ->whereNot('cuttings.status',2)
+                    ->whereNotIn('cuttings.status',[2,99])
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 $shrinkCutting = DB::table('cuttings')
@@ -520,9 +570,9 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 'netto_finish' => $getNettoFinish,
                 'netto_finish_sorting' => $getNettoFinishSorting,
                 'reprocess_finish' => '',
-                'product_reject' => $getProductReject,
-                'netto_reject' => $getNettoReject,
-                'netto_reject_sorting' => $getNettoRejectSorting,
+                'product_reject' => /* $getProductReject */'',
+                'netto_reject' => /* $getNettoReject */'',
+                'netto_reject_sorting' => /* $getNettoRejectSorting */'',
                 'reprocess_reject' => '',
                 'shrink' => $shrinkCutting
             ]);

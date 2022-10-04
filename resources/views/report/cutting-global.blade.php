@@ -47,7 +47,7 @@
                     <th align="left">Tgl. Produksi / Shift</th>
                     <td align="left">: {{ date('l, d F Y', strtotime($dataShareLine->created_at)) }} / {{ $dataShareLine->shift }}</td>
                     <td></td>
-                    <td align="left" rowspan="7" style="vertical-align:text-top; width: 100%">
+                    <td align="left" rowspan="7" style="vertical-align:top; width: 100%">
                         @foreach ($usersForLine as $key => $usersForLine)
                             {{ $key + 2 }}. {{ $usersForLine->name }} (Anggota) <br>
                         @endforeach
@@ -90,7 +90,7 @@
                     <th align="center" rowspan="2">No Sak.</th>
                     <th align="center" rowspan="2">Label</th>
                     <th align="center" colspan="3">Finish Goods</th>
-                    <th align="center" colspan="3">Reject</th>
+                    <th align="center" colspan="2">Reject</th>
                     <th align="center" rowspan="2">Susut</th>
                 </tr>
                 <tr>
@@ -98,8 +98,7 @@
                     <th align="center">Berat Sebelum (Kg)</th>
                     <th align="center">Berat Setelah (Kg)</th>
                     <th align="center">Nama</th>
-                    <th align="center">Berat Sebelum (Kg)</th>
-                    <th align="center">Berat Setelah (Kg)</th>
+                    <th align="center">Berat (Kg)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -121,7 +120,6 @@
                             <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
                         @endif --}}
                         <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->netto_reject_sorting }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->netto_reject }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->shrink }}</td>
                     </tr>

@@ -903,9 +903,9 @@ class SortingController extends Controller
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
-                } else if(!$transfer_reprocess) {
+                } /* else if(!$transfer_reprocess) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
-                } else if($get_id_sorting) {
+                } */ else if($get_id_sorting) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                 } else if($check_lines) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : '. $barcode]);
@@ -1224,9 +1224,9 @@ class SortingController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                         }
-                    } else if(!$transfer_reprocess) {
+                    } /* else if(!$transfer_reprocess) {
                         return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
-                    } else if($get_id_sorting) {
+                    } */ else if($get_id_sorting /* && !$get_total_reprocesses */) {
                         return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                     }
                 } else {

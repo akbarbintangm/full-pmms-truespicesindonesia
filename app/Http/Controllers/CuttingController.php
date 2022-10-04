@@ -124,6 +124,7 @@ class CuttingController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',1)
+                ->whereNot('cuttings.status',4)
                 ->select('cuttings.berat_netto_cutting')
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
@@ -145,6 +146,7 @@ class CuttingController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',0)
+                ->whereNot('cuttings.status',4)
                 ->select('cuttings.berat_netto_cutting')
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
@@ -166,7 +168,7 @@ class CuttingController extends Controller
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                ->whereNotIn('cuttings.status',[2])
+                ->whereNot('cuttings.status',4)
                 ->pluck('cuttings.susut_cutting')
                 ->sum();
             if ($sumTotalShrinkCutting) {
@@ -211,7 +213,8 @@ class CuttingController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->where('label_details.id_label', $idl)
                 ->where('productions.id', $idp)
-                ->where('share_lines.id', $id);
+                ->where('share_lines.id', $id)
+                ->whereNot('cuttings.status',4);
             return Datatables::of($dataFinishCutting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
@@ -343,7 +346,8 @@ class CuttingController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->where('label_details.id_label', $idl)
                 ->where('productions.id', $idp)
-                ->where('share_lines.id', $id);
+                ->where('share_lines.id', $id)
+                ->whereNot('cuttings.status',4);
             return Datatables::of($dataRejectCutting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
@@ -443,6 +447,78 @@ class CuttingController extends Controller
         }
     }
 
+    public function get_all_reject_view_cutting(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataRejectCutting = DB::table('cuttings')
+                ->join('users as users1', 'users1.id', 'cuttings.created_by')
+                ->join('label_details','label_details.no_bagian', 'cuttings.no_bagian')
+                ->join('productions', 'productions.id', 'cuttings.id_production')
+                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                ->select(
+                    'cuttings.id',
+                    'cuttings.id_share_line',
+                    'cuttings.id_production',
+                    'cuttings.id_label',
+                    'cuttings.no_bagian',
+                    'label_details.label_detail',
+                    'cuttings.produk_bahan_baku',
+                    'cuttings.berat_bruto_cutting',
+                    'cuttings.berat_keranjang_cutting',
+                    'cuttings.berat_netto_cutting',
+                    'cuttings.susut_cutting',
+                    'cuttings.total_reproses',
+                    'cuttings.status_sorting',
+                    'cuttings.status',
+                    'cuttings.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('cuttings.status_sorting',1)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id)
+                ->whereNot('cuttings.status',4);
+            return Datatables::of($dataRejectCutting)
+                ->addIndexColumn()
+                ->addColumn('no_bagian', function ($row) {
+                    $data = '';
+                    $data .= $row->no_bagian;
+                    return $data;
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $data = '';
+                    $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $data = '';
+                    if($row->total_reproses == 0 || $row->total_reproses == null) {
+                        $data .= 'Reject ' . $row->produk_bahan_baku . ' (Cutting)';
+                        return $data;
+                    } else {
+                        $data .= 'Reject ' . $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
+                        return $data;
+                    }
+                })
+                ->addColumn('susut_cutting', function ($row) {
+                    return $row->susut_cutting . ' Kg';
+                })
+                ->rawColumns([
+                    'no_bagian',
+                    'label_detail',
+                    'produk_bahan_baku',
+                    'susut_cutting',
+                ])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_shrink_cutting(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -474,7 +550,8 @@ class CuttingController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->where('label_details.id_label', $idl)
                 ->where('productions.id', $idp)
-                ->where('share_lines.id', $id);
+                ->where('share_lines.id', $id)
+                ->whereNot('cuttings.status',4);
             return Datatables::of($dataShrinkCutting)
                 ->addIndexColumn()
                 ->addColumn('no_bagian', function ($row) {
@@ -568,6 +645,203 @@ class CuttingController extends Controller
                     'reject_netto',
                     'sorting_netto',
                     'susut'
+                ])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_tracing_cutting(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataTracingCutting = DB::table('cuttings')
+                ->join('users as users1', 'users1.id', 'cuttings.created_by')
+                ->join('label_details','label_details.no_bagian', 'cuttings.no_bagian')
+                ->join('productions', 'productions.id', 'cuttings.id_production')
+                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                ->select(
+                    'cuttings.id',
+                    'cuttings.id_share_line',
+                    'cuttings.id_production',
+                    'cuttings.id_label',
+                    'cuttings.no_bagian',
+                    'cuttings.no_urut',
+                    'label_details.label_detail',
+                    'cuttings.produk_bahan_baku',
+                    'cuttings.berat_bruto_cutting',
+                    'cuttings.berat_keranjang_cutting',
+                    'cuttings.berat_netto_cutting',
+                    'cuttings.susut_cutting',
+                    'cuttings.total_reproses',
+                    'cuttings.status_sorting',
+                    'cuttings.status',
+                    'cuttings.created_at',
+                    'users1.name as created_by'
+                )
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->where('label_details.id_label', $idl)
+                ->where('productions.id', $idp)
+                ->where('share_lines.id', $id)
+                ->whereNot('cuttings.berat_bruto_cutting',0)
+                ->whereNot('cuttings.berat_keranjang_cutting',0)
+                ->whereNot('cuttings.berat_netto_cutting',0)
+                ->whereNot('cuttings.status',99)
+                /* ->groupBy('cuttings.no_bagian') */;
+            return Datatables::of($dataTracingCutting)
+                ->addIndexColumn()
+                ->addColumn('no_bagian', function ($row) {
+                    $data = '';
+                    $data .= $row->no_bagian;
+                    return $data;
+                })
+                ->addColumn('label_detail', function ($row) {
+                    $data = '';
+                    $data .= $row->label_detail;
+                    return $data;
+                })
+                ->addColumn('produk_bahan_baku', function ($row) {
+                    $productTracingCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line',$row->id_share_line)
+                        ->where('cuttings.id_production',$row->id_production)
+                        ->where('cuttings.id_label',$row->id_label)
+                        ->where('cuttings.no_bagian',$row->no_bagian)
+                        ->where('cuttings.no_urut',$row->no_urut)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.status',4)
+                        ->whereNot('cuttings.status',99)
+                        ->pluck('cuttings.produk_bahan_baku')
+                        ->first();
+                    if($productTracingCutting) {
+                        $data = '';
+                        $data .= $productTracingCutting;
+                        return $data;
+                    } else {
+                        $dataTracingCutting['id'] = $row->id;
+                        $dataTracingCutting['no_bagian'] = $row->no_bagian;
+                        $dataTracingCutting['status'] = $row->status;
+                        $dataTracingCutting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        return view('components.production.cutting.tracing.product', $dataTracingCutting);
+                    }
+                })
+                ->addColumn('berat_total', function ($row) {
+                    $nettoTracingCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line',$row->id_share_line)
+                        ->where('cuttings.id_production',$row->id_production)
+                        ->where('cuttings.id_label',$row->id_label)
+                        ->where('cuttings.no_bagian',$row->no_bagian)
+                        ->where('cuttings.no_urut',$row->no_urut)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.status',4)
+                        ->whereNot('cuttings.status',99)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->first();
+                    if($nettoTracingCutting) {
+                        $data = '';
+                        $data .= $nettoTracingCutting . ' Kg';
+                        return $data;
+                    } else {
+                        return null;
+                    }
+                })
+                ->addColumn('finish_cutting', function ($row) {
+                    $productTracingCutting = DB::table('cuttings')
+                        ->select('cuttings.*')
+                        ->where('cuttings.id_share_line',$row->id_share_line)
+                        ->where('cuttings.id_production',$row->id_production)
+                        ->where('cuttings.id_label',$row->id_label)
+                        ->where('cuttings.no_bagian',$row->no_bagian)
+                        ->where('cuttings.no_urut',$row->no_urut)
+                        ->where('cuttings.status',4)
+                        ->whereNot('cuttings.status',99)
+                        ->pluck('cuttings.finish_tracing')
+                        ->first();
+                    if($productTracingCutting) {
+                        $data = '';
+                        $data .= $productTracingCutting;
+                        return $data;
+                    } else {
+                        $newProductTracingCutting = DB::table('cuttings')
+                            ->where('cuttings.id_share_line',$row->id_share_line)
+                            ->where('cuttings.id_production',$row->id_production)
+                            ->where('cuttings.id_label',$row->id_label)
+                            ->where('cuttings.no_bagian',$row->no_bagian)
+                            ->where('cuttings.status_sorting',1)
+                            ->whereNot('cuttings.status',4)
+                            ->whereNot('cuttings.status',99)
+                            ->select('cuttings.produk_bahan_baku')
+                            ->get();
+                        $dataTracingCutting['id'] = $row->id;
+                        $dataTracingCutting['no_bagian'] = $row->no_bagian;
+                        $dataTracingCutting['produk_cutting'] = $newProductTracingCutting;
+                        return view('components.production.cutting.tracing.select-finish', $dataTracingCutting);
+                    }
+                })
+                ->addColumn('reject_cutting', function ($row) {
+                    $productTracingCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line',$row->id_share_line)
+                        ->where('cuttings.id_production',$row->id_production)
+                        ->where('cuttings.id_label',$row->id_label)
+                        ->where('cuttings.no_bagian',$row->no_bagian)
+                        ->where('cuttings.no_urut',$row->no_urut)
+                        ->where('cuttings.status',4)
+                        ->whereNot('cuttings.status',99)
+                        ->pluck('cuttings.reject_tracing')
+                        ->first();
+                    if($productTracingCutting) {
+                        $data = '';
+                        $data .= $productTracingCutting;
+                        return $data;
+                    } else {
+                        $product = DB::table('cuttings')
+                            ->select('cuttings.*')
+                            ->where('cuttings.id_share_line',$row->id_share_line)
+                            ->where('cuttings.id_production',$row->id_production)
+                            ->where('cuttings.id_label',$row->id_label)
+                            ->where('cuttings.no_bagian',$row->no_bagian)
+                            ->where('cuttings.status_sorting',0)
+                            ->whereNot('cuttings.status',4)
+                            ->whereNot('cuttings.status',99)
+                            ->select('cuttings.produk_bahan_baku')
+                            ->get();
+                        $dataTracingCutting['id'] = $row->id;
+                        $dataTracingCutting['no_bagian'] = $row->no_bagian;
+                        $dataTracingCutting['produk_cutting'] = $product;
+                        return view('components.production.cutting.tracing.select-reject', $dataTracingCutting);
+                    }
+                })
+                ->addColumn('status', function ($row) {
+                    $dataTracingCutting['id'] = $row->id;
+                    $dataTracingCutting['no_bagian'] = $row->no_bagian;
+                    $dataTracingCutting['status'] = $row->status;
+                    return view('components.production.cutting.tracing.status', $dataTracingCutting);
+                })
+                ->addColumn('save', function ($row) {
+                    $dataTracingCutting['id'] = $row->id;
+                    $dataTracingCutting['no_bagian'] = $row->no_bagian;
+                    $dataTracingCutting['status'] = $row->status;
+                    $dataTracingCutting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    return view('components.production.cutting.tracing.button-save', $dataTracingCutting);
+                })
+                ->addColumn('reset', function ($row) {
+                    $dataTracingCutting['id'] = $row->id;
+                    $dataTracingCutting['no_bagian'] = $row->no_bagian;
+                    $dataTracingCutting['status'] = $row->status;
+                    return view('components.production.cutting.tracing.button-reset', $dataTracingCutting);
+                })
+                ->rawColumns([
+                    'no_bagian',
+                    'label_detail',
+                    'produk_bahan_baku',
+                    'berat_total',
+                    'finish_cutting',
+                    'reject_cutting',
+                    'status',
+                    'save',
+                    'reset'
                 ])
                 ->escapeColumns([])
                 ->make();
@@ -1147,6 +1421,250 @@ class CuttingController extends Controller
         }
     }
 
+    public function store_tracing(Request $request, $id, $idp, $idl, $sid, $zid)
+    {
+        if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+            $newProduct = $request['new_product'];
+            if(str_contains($newProduct, ' ')) {
+                $newProductTitle = Str::squish(Str::title($newProduct));
+                $newProductUpper = null;
+            } else if(!str_contains($newProduct, ' ')) {
+                $newProductTitle = null;
+                $newProductUpper = Str::squish(Str::upper($newProduct));
+            } else {
+                $newProductTitle = null;
+                $newProductUpper = null;
+            }
+            $finishProduct = $request['finish_product'];
+            $rejectProduct = $request['reject_product'];
+            $newNumber = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',1)
+                ->pluck('no_urut')
+                ->first();
+            if($newNumber) {
+                $newNumberForTracing = $newNumber;
+            } else {
+                $newNumberForTracing = 1;
+            }
+            $pluckFinishReprocess = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',1)
+                ->where('produk_bahan_baku',$finishProduct)
+                ->pluck('total_reproses')
+                ->first();
+            $pluckRejectReprocess = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',0)
+                ->where('produk_bahan_baku',$rejectProduct)
+                ->pluck('total_reproses')
+                ->first();
+            $getBrutoFinishCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',1)
+                ->where('produk_bahan_baku',$finishProduct)
+                ->pluck('berat_bruto_cutting')
+                ->first();
+            $getBrutoRejectCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',0)
+                ->where('produk_bahan_baku',$rejectProduct)
+                ->pluck('berat_bruto_cutting')
+                ->first();
+            $sumBrutoForTracing = $getBrutoFinishCutting + $getBrutoRejectCutting;
+            $getCartFinishCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',1)
+                ->where('produk_bahan_baku',$finishProduct)
+                ->pluck('berat_keranjang_cutting')
+                ->first();
+            $getCartRejectCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',0)
+                ->where('produk_bahan_baku',$rejectProduct)
+                ->pluck('berat_keranjang_cutting')
+                ->first();
+            $sumCartForTracing = $getCartFinishCutting /* + $getCartRejectCutting */;
+            $getNettoFinishCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',1)
+                ->where('produk_bahan_baku',$finishProduct)
+                ->pluck('berat_netto_cutting')
+                ->first();
+            $getNettoRejectCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',0)
+                ->where('produk_bahan_baku',$rejectProduct)
+                ->pluck('berat_netto_cutting')
+                ->first();
+            $sumNettoForTracing = $getNettoFinishCutting + $getNettoRejectCutting;
+            $getShrinkFinishCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',1)
+                ->where('produk_bahan_baku',$finishProduct)
+                ->pluck('susut_cutting')
+                ->first();
+            $getShrinkRejectCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status_sorting',0)
+                ->where('produk_bahan_baku',$rejectProduct)
+                ->pluck('susut_cutting')
+                ->first();
+            $sumShrinkForTracing = $getShrinkFinishCutting + $getShrinkRejectCutting;
+            if($newProductTitle) {
+                $dataTracingCutting = [
+                    'id_share_line' => $id,
+                    'id_production' => $idp,
+                    'id_label' => $idl,
+                    'no_bagian' => $sid,
+                    'no_urut' => $newNumberForTracing,
+                    'produk_bahan_baku' => $newProductTitle,
+                    'berat_bruto_cutting' => $sumBrutoForTracing,
+                    'berat_keranjang_cutting' => $sumCartForTracing,
+                    'berat_netto_cutting' => $sumNettoForTracing,
+                    'susut_cutting' => $sumShrinkForTracing,
+                    'total_reproses' => $pluckRejectReprocess,
+                    'status_sorting' => 1,
+                    'finish_tracing' => $finishProduct,
+                    'reject_tracing' => $rejectProduct,
+                    'status' => 4,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ];
+            } else if($newProductUpper) {
+                $dataTracingCutting = [
+                    'id_share_line' => $id,
+                    'id_production' => $idp,
+                    'id_label' => $idl,
+                    'no_bagian' => $sid,
+                    'no_urut' => $newNumberForTracing,
+                    'produk_bahan_baku' => $newProductUpper,
+                    'berat_bruto_cutting' => $sumBrutoForTracing,
+                    'berat_keranjang_cutting' => $sumCartForTracing,
+                    'berat_netto_cutting' => $sumNettoForTracing,
+                    'susut_cutting' => $sumShrinkForTracing,
+                    'total_reproses' => $pluckRejectReprocess,
+                    'status_sorting' => 1,
+                    'finish_tracing' => $finishProduct,
+                    'reject_tracing' => $rejectProduct,
+                    'status' => 4,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ];
+            }
+            $addTracingCutting = DB::table('cuttings')->insert($dataTracingCutting);
+            if($addTracingCutting) {
+                DB::table('histories')
+                    ->insert([
+                        'name_history' => 'Save Cutting Tracing',
+                        'content_history' => 'Simpan Cutting Produk Baru Berhasil - '.$pluck_label.' - '.$sid.' - '.$newProduct,
+                        'alert_history' => 'success',
+                        'action_history' => 'plus',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                $updateFinishCutting = DB::table('cuttings')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('no_bagian', $sid)
+                    ->where('status_sorting',1)
+                    ->where('produk_bahan_baku',$finishProduct)
+                    ->update(array(
+                        'status' => 99,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                $updateRejectCutting = DB::table('cuttings')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('no_bagian', $sid)
+                    ->where('status_sorting',0)
+                    ->where('produk_bahan_baku',$rejectProduct)
+                    ->update(array(
+                        'status' => 99,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                if($updateFinishCutting && $updateRejectCutting) {
+                    DB::table('histories')
+                    ->insert([
+                        'name_history' => 'Update Cutting Old Finish Product',
+                        'content_history' => 'Update Cutting Produk Finish Lama Berhasil - '.$pluck_label.' - '.$sid.' - '.$finishProduct,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                    DB::table('histories')
+                    ->insert([
+                        'name_history' => 'Update Cutting Old Reject Product',
+                        'content_history' => 'Update Cutting Produk Reject Lama Berhasil - '.$pluck_label.' - '.$sid.' - '.$rejectProduct,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                    return json_encode(['code' => 1, 'message' => 'Simpan Cutting Produk Baru Berhasil - '.$pluck_label.' - '.$sid.' - '.$newProduct]);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Update Cutting produk Lama gagal']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Simpan Cutting produk Baru gagal']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function destroy(Request $request, $id, $idp, $idl, $sid, $zid)
     {
         if ($request->ajax()) {
@@ -1159,6 +1677,22 @@ class CuttingController extends Controller
                 ->where('no_bagian', $sid)
                 ->pluck('produk_bahan_baku')
                 ->first();
+            $pluckFinishProductTracing = DB::table('cuttings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('finish_tracing')
+                ->first();
+            $pluckRejectProductTracing = DB::table('cuttings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('reject_tracing')
+                ->first();
             $pluck_reprocess = DB::table('cuttings')
                 ->where('id', $zid)
                 ->where('id_share_line', $id)
@@ -1168,22 +1702,59 @@ class CuttingController extends Controller
                 ->pluck('total_reproses')
                 ->first();
             $delete_cutting = DB::table('cuttings')
-                ->where('cuttings.id', $zid)
-                ->where('cuttings.id_share_line', $id)
-                ->where('cuttings.id_production', $idp)
-                ->where('cuttings.id_label', $idl)
-                ->where('cuttings.no_bagian', $sid)
-                ->where('cuttings.id', $zid)
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
                 ->delete();
             $dataCuttingForDelete = DB::table('cuttings')
-                ->where('cuttings.id_share_line', $id)
-                ->where('cuttings.id_production', $idp)
-                ->where('cuttings.id_label', $idl)
-                ->where('cuttings.no_bagian', $sid)
-                ->where('cuttings.id', $zid)
-                ->select('cuttings.status_sorting')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('id', $zid)
+                ->select('status_sorting')
                 ->first();
-            if(!$dataCuttingForDelete) {
+            if($pluckFinishProductTracing != null && $pluckRejectProductTracing != null) {
+                $updateFinishCutting = DB::table('cuttings')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('no_bagian', $sid)
+                    ->where('produk_bahan_baku', $pluckFinishProductTracing)
+                    ->where('status_sorting',1)
+                    ->update(array(
+                        'status' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                $updateRejectCutting = DB::table('cuttings')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('no_bagian', $sid)
+                    ->where('produk_bahan_baku', $pluckRejectProductTracing)
+                    ->where('status_sorting',0)
+                    ->update(array(
+                        'status' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                DB::table('histories')
+                    ->insert([
+                        'name_history' => 'Update Cutting',
+                        'content_history' => 'Update Cutting - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Cutting Produk Bary berhasil. Cutting. - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+            } else if(!$dataCuttingForDelete) {
                 DB::table('sortings')
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
@@ -1191,23 +1762,23 @@ class CuttingController extends Controller
                 ->where('sortings.no_bagian', $sid)
                 ->where('sortings.produk_bahan_baku', $pluck_product)
                 ->where('sortings.total_reproses',$pluck_reprocess)
-                ->update(array(
-                    'status' => 0,
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
-                ));
+                    ->update(array(
+                        'status' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
                 DB::table('histories')
-                ->insert([
-                    'name_history' => 'Update Sorting',
-                    'content_history' => 'Update Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
-                    'alert_history' => 'warning',
-                    'action_history' => 'edit',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now()
-                ]);
+                    ->insert([
+                        'name_history' => 'Update Sorting',
+                        'content_history' => 'Update Sortir - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
                 if ($delete_cutting) {
                     DB::table('histories')
                     ->insert([

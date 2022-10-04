@@ -7,5 +7,7 @@
         Reprocess
     @elseif($status == 3)
         UV
+    @elseif($status == 4 || $status == 99)
+        Tracing
     @endif
 </span>

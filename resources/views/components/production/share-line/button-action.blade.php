@@ -5,8 +5,8 @@
             <ul class="link-list-opt no-bdr">
                 <li>
                     <a class="edit-data justify" data-toggle="modal" data-target="#modal-edit" style="cursor:pointer;" data-id="{{ $id }}" data-id-production="{{ $id_production }}"
-                        data-label="{{ $label }}" data-shift="{{ $shift }}" data-line="{{ $line }}" data-user-line="{{ $user_line }}" data-user-leader="{{ $user_leader }}"
-                        data-user-supervisor="{{ $user_supervisor }}">
+                        data-label="{{ $label }}" data-shift="{{ $shift }}" data-line="{{ $line }}"
+                        data-user-line="@foreach ($user_line as $user_line){{ $user_line->name }}, @endforeach" data-user-leader="{{ $user_leader }}" data-user-supervisor="{{ $user_supervisor }}">
                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                     </a>
                 </li>

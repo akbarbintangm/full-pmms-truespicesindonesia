@@ -251,27 +251,27 @@
                             <h4>Data Lama</h4>
                             <div class="form-group">
                                 <label class="form-label">Label</label>
-                                <input autocomplete="off" class="old-label-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text" class="old-label-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Line</label>
-                                <input autocomplete="off" class="old-line-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text" class="old-line-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Leader</label>
-                                <input autocomplete="off" class="old-leader-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text" class="old-leader-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Anggota Line</label>
-                                <input autocomplete="off" class="old-lines-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text" class="old-lines-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Jam Kerja</label>
-                                <input autocomplete="off" class="old-work-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text" class="old-work-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Supervisor</label>
-                                <input autocomplete="off" class="old-supervisor-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text" class="old-supervisor-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
                             </div>
                         </div>
                         <div class="col-lg-8">
@@ -692,14 +692,8 @@
                 $('.old-leader-update').val(id_leader);
                 $('.old-lines-update').val(id_user_line);
                 $('.old-supervisor-update').val(id_supervisor);
+                $('.old-work-update').val(shift);
                 $('#id').val(id);
-                if (shift == 1) {
-                    var shift_morning = 'Shift 1 (08.00 - 16.00 WIB)';
-                    $('.old-work-update').val(shift_morning);
-                } else if (shift == 2) {
-                    var shift_evening = 'Shift 2 (15.00 - 20.00 WIB)';
-                    $('.old-work-update').val(shift_evening);
-                }
             });
             $(document).on('click', '.button-update', function(e) {
                 e.preventDefault();

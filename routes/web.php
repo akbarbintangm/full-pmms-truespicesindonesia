@@ -313,7 +313,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting', 'index')->name('cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-finish', 'get_all_finish_cutting')->name('all-finish-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-reject', 'get_all_reject_cutting')->name('all-reject-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-reject-view', 'get_all_reject_view_cutting')->name('all-reject-view-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-shrink', 'get_all_shrink_cutting')->name('all-shrink-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/all-tracing', 'get_all_tracing_cutting')->name('all-tracing-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-finish', 'get_all_finish_sorting')->name('sorting-finish-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-reject', 'get_all_reject_sorting')->name('sorting-reject-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/sorting-finish/add', 'add_finish_sorting')->name('add-sorting-finish-cutting');
@@ -323,6 +325,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/reject', 'get_reject_cutting')->name('reject-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/shrink', 'get_shrink_cutting')->name('shrink-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/tracing/{sid}/add/{zid}', 'store_tracing')->name('tambah-tracing-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
     });
     /* Reprocess */
@@ -348,6 +351,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/get-complete-finish', 'get_complete_finish_ultraviolet')->name('complete-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-reject', 'get_all_reject_ultraviolet')->name('all-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-history', 'get_all_history_ultraviolet')->name('all-history-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-not-passed', 'get_all_not_passed_ultraviolet')->name('all-not-passed-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');

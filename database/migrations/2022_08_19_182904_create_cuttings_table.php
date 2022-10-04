@@ -27,8 +27,8 @@ return new class extends Migration
             $table->float('susut_cutting', 10, 2)->nullable();
             $table->integer('total_reproses')->nullable();
             $table->integer('status_sorting');
-            /* $table->string('label_cutting')->nullable();
-            $table->string('label_cutting_barcode')->nullable(); */
+            $table->string('finish_tracing')->nullable();
+            $table->string('reject_tracing')->nullable();
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

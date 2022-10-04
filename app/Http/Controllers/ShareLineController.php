@@ -51,6 +51,8 @@ class ShareLineController extends Controller
                     'share_lines.id_user_line as user_line',
                     'users_supervisor.name as user_supervisor',
                     'shifts.shift',
+                    'shifts.work_hour_first',
+                    'shifts.work_hour_last',
                     'share_lines.status',
                     'share_lines.created_at',
                     'users1.name as created_by'
@@ -94,12 +96,22 @@ class ShareLineController extends Controller
                         return view('components.production.share-line.sorting', $dataShareLine);
                     })
                     ->addColumn('action', function($row){
+                        $shiftShareLine = $row->work_hour_first . ' - ' . $row->work_hour_last;
+                        $getUserShareLine = DB::table('share_lines')
+                            ->where('share_lines.id',$row->id)
+                            ->pluck('share_lines.id_user_line')
+                            ->first();
+                        $explodedUserLine = explode(',',$getUserShareLine);
+                        $userShareLine = DB::table('users')
+                            ->select('users.name')
+                            ->whereIn('users.id',$explodedUserLine)
+                            ->get();
                         $dataShareLine['id'] = $row->id;
                         $dataShareLine['id_production'] = $row->id_production;
                         $dataShareLine['label'] = $row->label;
-                        $dataShareLine['shift'] = $row->shift;
+                        $dataShareLine['shift'] = $shiftShareLine;
                         $dataShareLine['line'] = $row->line;
-                        $dataShareLine['user_line'] = $row->user_line;
+                        $dataShareLine['user_line'] = $userShareLine;
                         $dataShareLine['user_leader'] = $row->user_leader;
                         $dataShareLine['user_supervisor'] = $row->user_supervisor;
                         return view('components.production.share-line.button-action', $dataShareLine);
