@@ -47,7 +47,7 @@
                     <th align="left">Tgl. Produksi / Shift</th>
                     <td align="left">: {{ date('l, d F Y', strtotime($dataShareLine->created_at)) }} / {{ $dataShareLine->shift }}</td>
                     <td></td>
-                    <td align="left" rowspan="7" style="vertical-align:text-top; width: 100%">
+                    <td align="left" rowspan="7" style="vertical-align: top;">
                         @foreach ($usersForLine as $key => $usersForLine)
                             {{ $key + 2 }}. {{ $usersForLine->name }} (Anggota) <br>
                         @endforeach
