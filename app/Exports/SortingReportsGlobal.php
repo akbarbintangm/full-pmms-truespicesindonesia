@@ -216,6 +216,8 @@ class SortingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
+
+        $sheet->mergeCells('G4:H11');
         return $sheet;
     }
 
