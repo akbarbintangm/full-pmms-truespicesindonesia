@@ -711,8 +711,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian',$row->no_bagian)
                         ->where('cuttings.no_urut',$row->no_urut)
                         ->where('cuttings.status_sorting',1)
-                        ->where('cuttings.status',4)
-                        ->whereNot('cuttings.status',99)
+                        ->whereIn('cuttings.status',[3,4])
+                        ->whereNotIn('cuttings.status',[1,99])
                         ->pluck('cuttings.produk_bahan_baku')
                         ->first();
                     if($productTracingCutting) {
@@ -735,8 +735,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian',$row->no_bagian)
                         ->where('cuttings.no_urut',$row->no_urut)
                         ->where('cuttings.status_sorting',1)
-                        ->where('cuttings.status',4)
-                        ->whereNot('cuttings.status',99)
+                        ->whereIn('cuttings.status',[3,4])
+                        ->whereNotIn('cuttings.status',[1,99])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->first();
                     if($nettoTracingCutting) {
@@ -755,8 +755,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label',$row->id_label)
                         ->where('cuttings.no_bagian',$row->no_bagian)
                         ->where('cuttings.no_urut',$row->no_urut)
-                        ->where('cuttings.status',4)
-                        ->whereNot('cuttings.status',99)
+                        ->whereIn('cuttings.status',[3,4])
+                        ->whereNotIn('cuttings.status',[1,99])
                         ->pluck('cuttings.finish_tracing')
                         ->first();
                     if($productTracingCutting) {
@@ -770,9 +770,10 @@ class CuttingController extends Controller
                             ->where('cuttings.id_label',$row->id_label)
                             ->where('cuttings.no_bagian',$row->no_bagian)
                             ->where('cuttings.status_sorting',1)
-                            ->whereNot('cuttings.status',4)
+                            ->whereNotIn('cuttings.status',[3,4])
                             ->whereNot('cuttings.status',99)
                             ->select('cuttings.produk_bahan_baku')
+                            ->groupBy('cuttings.produk_bahan_baku')
                             ->get();
                         $dataTracingCutting['id'] = $row->id;
                         $dataTracingCutting['no_bagian'] = $row->no_bagian;
@@ -787,8 +788,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label',$row->id_label)
                         ->where('cuttings.no_bagian',$row->no_bagian)
                         ->where('cuttings.no_urut',$row->no_urut)
-                        ->where('cuttings.status',4)
-                        ->whereNot('cuttings.status',99)
+                        ->whereIn('cuttings.status',[3,4])
+                        ->whereNotIn('cuttings.status',[1,99])
                         ->pluck('cuttings.reject_tracing')
                         ->first();
                     if($productTracingCutting) {
@@ -803,9 +804,10 @@ class CuttingController extends Controller
                             ->where('cuttings.id_label',$row->id_label)
                             ->where('cuttings.no_bagian',$row->no_bagian)
                             ->where('cuttings.status_sorting',0)
-                            ->whereNot('cuttings.status',4)
+                            ->whereNotIn('cuttings.status',[3,4])
                             ->whereNot('cuttings.status',99)
                             ->select('cuttings.produk_bahan_baku')
+                            ->groupBy('cuttings.produk_bahan_baku')
                             ->get();
                         $dataTracingCutting['id'] = $row->id;
                         $dataTracingCutting['no_bagian'] = $row->no_bagian;
@@ -1451,7 +1453,7 @@ class CuttingController extends Controller
             } else {
                 $newNumberForTracing = 1;
             }
-            $pluckFinishReprocess = DB::table('cuttings')
+            /* $pluckFinishReprocess = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
                 ->where('id_label', $idl)
@@ -1468,7 +1470,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',0)
                 ->where('produk_bahan_baku',$rejectProduct)
                 ->pluck('total_reproses')
-                ->first();
+                ->first(); */
             $getBrutoFinishCutting = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
@@ -1477,7 +1479,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',1)
                 ->where('produk_bahan_baku',$finishProduct)
                 ->pluck('berat_bruto_cutting')
-                ->first();
+                ->sum();
             $getBrutoRejectCutting = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
@@ -1486,7 +1488,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',0)
                 ->where('produk_bahan_baku',$rejectProduct)
                 ->pluck('berat_bruto_cutting')
-                ->first();
+                ->sum();
             $sumBrutoForTracing = $getBrutoFinishCutting + $getBrutoRejectCutting;
             $getCartFinishCutting = DB::table('cuttings')
                 ->where('id_share_line', $id)
@@ -1515,7 +1517,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',1)
                 ->where('produk_bahan_baku',$finishProduct)
                 ->pluck('berat_netto_cutting')
-                ->first();
+                ->sum();
             $getNettoRejectCutting = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
@@ -1524,7 +1526,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',0)
                 ->where('produk_bahan_baku',$rejectProduct)
                 ->pluck('berat_netto_cutting')
-                ->first();
+                ->sum();
             $sumNettoForTracing = $getNettoFinishCutting + $getNettoRejectCutting;
             $getShrinkFinishCutting = DB::table('cuttings')
                 ->where('id_share_line', $id)
@@ -1534,7 +1536,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',1)
                 ->where('produk_bahan_baku',$finishProduct)
                 ->pluck('susut_cutting')
-                ->first();
+                ->sum();
             $getShrinkRejectCutting = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
@@ -1543,7 +1545,7 @@ class CuttingController extends Controller
                 ->where('status_sorting',0)
                 ->where('produk_bahan_baku',$rejectProduct)
                 ->pluck('susut_cutting')
-                ->first();
+                ->sum();
             $sumShrinkForTracing = $getShrinkFinishCutting + $getShrinkRejectCutting;
             if($newProductTitle) {
                 $dataTracingCutting = [
@@ -1557,7 +1559,7 @@ class CuttingController extends Controller
                     'berat_keranjang_cutting' => $sumCartForTracing,
                     'berat_netto_cutting' => $sumNettoForTracing,
                     'susut_cutting' => $sumShrinkForTracing,
-                    'total_reproses' => $pluckRejectReprocess,
+                    'total_reproses' => 0,
                     'status_sorting' => 1,
                     'finish_tracing' => $finishProduct,
                     'reject_tracing' => $rejectProduct,
@@ -1579,7 +1581,7 @@ class CuttingController extends Controller
                     'berat_keranjang_cutting' => $sumCartForTracing,
                     'berat_netto_cutting' => $sumNettoForTracing,
                     'susut_cutting' => $sumShrinkForTracing,
-                    'total_reproses' => $pluckRejectReprocess,
+                    'total_reproses' => 0,
                     'status_sorting' => 1,
                     'finish_tracing' => $finishProduct,
                     'reject_tracing' => $rejectProduct,

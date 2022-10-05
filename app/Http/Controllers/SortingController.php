@@ -1008,7 +1008,7 @@ class SortingController extends Controller
             }
             if($check_data) {
                 if($check_finish_sorting) {
-                    if(!$get_id_sorting && $get_total_reprocesses) {
+                    if(!$get_id_sorting || $get_total_reprocesses) {
                         foreach ($products as $key=>$product) {
                             $newKey = $key+1;
                             $dataSorting[] = [

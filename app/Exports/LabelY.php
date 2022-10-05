@@ -61,6 +61,7 @@ class LabelY implements FromView/* , WithStyles */
             ->where('ultraviolets.id_production', $this->idp)
             ->where('ultraviolets.id_label', $this->idl)
             ->where('ultraviolets.status_sorting', 1)
+            ->where('ultraviolets.status_final',1)
             ->whereIn('ultraviolets.no_bagian', $this->number)
             ->get();
         foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
@@ -69,6 +70,7 @@ class LabelY implements FromView/* , WithStyles */
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
                 ->pluck('ultraviolets.hasil_bagi_karung')
                 ->first();
@@ -79,6 +81,7 @@ class LabelY implements FromView/* , WithStyles */
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
@@ -87,6 +90,7 @@ class LabelY implements FromView/* , WithStyles */
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
                 ->first();
@@ -95,6 +99,7 @@ class LabelY implements FromView/* , WithStyles */
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();

@@ -324,6 +324,7 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->whereIn('cuttings.status',[1,4])
+                ->whereNot('cuttings.status',99)
                 ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
             $dataFinishArray = [];
@@ -453,6 +454,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku',$dataFinishArray['produk_bahan_baku'])
                     ->whereIn('cuttings.status',[1,4])
+                    ->whereNot('cuttings.status',99)
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 if($dataFinishSorting && !$dataFinishCutting) {
@@ -967,6 +969,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
                 ->whereIn('ultraviolets.no_bagian', $request['data_finish'])
                 ->select('ultraviolets.*')
                 ->get();
@@ -975,6 +978,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
                 ->whereIn('ultraviolets.no_bagian', $request['data_finish'])
                 ->pluck('label_ultraviolet')
                 ->first();
