@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class LabelX implements FromView/* , WithStyles */
+class LabelX implements FromView , WithStyles 
 {
     use Exportable;
 
@@ -38,6 +38,17 @@ class LabelX implements FromView/* , WithStyles */
         $this->number = $number;
         return $this;
     }
+
+      public function styles(Worksheet $sheet) {
+
+        $fetchLabel = DB::table('labels')->where('id', $this->idl)->pluck('label')->first();
+
+        foreach (range('A', 'C') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+        $sheet->setTitle('Label X - ' . $fetchLabel);
+        return $sheet;
+      }
 
     public function view(): View
     {
