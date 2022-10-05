@@ -23,7 +23,7 @@ use Maatwebsite\Excel\Concerns\FromCollection;
 use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 
-class LabelZ implements FromView/* , WithStyles */
+class LabelZ implements FromView , WithStyles
 {
     use Exportable;
 
@@ -49,6 +49,15 @@ class LabelZ implements FromView/* , WithStyles */
     {
         $this->number = $number;
         return $this;
+    }
+
+    public function styles(Worksheet $sheet)
+    {
+        foreach (range('A', 'C') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+        $sheet->setTitle('Label Z - Reject UV');
+        return $sheet;
     }
 
     public function view(): View
