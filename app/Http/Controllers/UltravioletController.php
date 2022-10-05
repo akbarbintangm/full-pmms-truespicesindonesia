@@ -1739,6 +1739,7 @@ class UltravioletController extends Controller
                     'ultraviolets.label_ultraviolet',
                     'ultraviolets.label_ultraviolet_barcode',
                     'ultraviolets.created_at',
+                    'ultraviolets.status',
                     'users1.name as created_by'
                 )
                 ->where('ultraviolets.status_sorting',0)
@@ -1751,6 +1752,8 @@ class UltravioletController extends Controller
                     ->addColumn('check', function($row){
                         $dataFinishUltraviolet['id'] = $row->id;
                         $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                        $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
+                        $dataFinishUltraviolet['status'] = 'ultraviolet';
                         return view('components.production.by-product.reject.check', $dataFinishUltraviolet);
                     })
                     ->addColumn('label', function($row){
@@ -1844,7 +1847,7 @@ class UltravioletController extends Controller
                     $newKey = $key+1;
                     $check = '
                     <div class="custom-control custom-control-sm custom-checkbox">
-                        <input data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->no_bagian.'" id="sorting-cutting-reject-check-'.$dataRejectUltraviolet->id.'" name="check[]" type="checkbox"
+                        <input data-status="sorting" data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->no_bagian.'" data-products="'.$dataRejectUltraviolet->produk_bahan_baku.'" id="sorting-cutting-reject-check-'.$dataRejectUltraviolet->id.'" name="check[]" type="checkbox"
                             class="sorting-cutting-reject-check-'.$dataRejectUltraviolet->no_bagian.' checker sorting-cutting-reject-checker custom-control-input form-control">
                         <label class="custom-control-label" for="sorting-cutting-reject-check-'.$dataRejectUltraviolet->no_bagian.'"></label>
                     </div>

@@ -56,7 +56,7 @@ class LabelY_by_product implements FromView , WithStyles
         foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Label Y - Finish By Product');
+        $sheet->setTitle('Label Y - UV');
         return $sheet;
     }
 

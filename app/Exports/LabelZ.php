@@ -51,13 +51,25 @@ class LabelZ implements FromView , WithStyles
         return $this;
     }
 
+    public function status(string $status)
+    {
+        $this->status = $status;
+        return $this;
+    }
+
+
     public function styles(Worksheet $sheet)
     {
         foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
-        $sheet->setTitle('Label Z - Reject UV');
-        return $sheet;
+        if($this->status == 'ultraviolet') {
+            $sheet->setTitle('Label Z - Reject UV');
+            return $sheet;
+        } if($this->status == 'sorting') {
+            $sheet->setTitle('Label Z - Reject Sortir');
+            return $sheet;
+        }
     }
 
     public function view(): View

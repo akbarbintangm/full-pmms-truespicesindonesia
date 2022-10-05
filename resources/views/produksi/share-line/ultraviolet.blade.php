@@ -1445,13 +1445,14 @@
                 var url_print_all_reject =
                     "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
-                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number&status=:status";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':number', new_checksackdata);
                 url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
                 url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
                 url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
+                url_print_all = url_print_all.replace(':status', 'ultraviolet');
                 $.ajax({
                     url: url_print_all_reject,
                     type: 'GET',

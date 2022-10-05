@@ -525,11 +525,12 @@
                 e.preventDefault();
                 var checksackdata = $(this).data('idx');
                 //var url_print_all = '{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}';
-                var url_print_all = "{{ route('print-label-y-by-product') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                var url_print_all = "{{ route('print-label-y-by-product') }}?share_line=:share_line&production=:production&label=:label&number=:number&status=:status";
                 url_print_all = url_print_all.replace(':number', checksackdata);
                 url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
                 url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
                 url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
+                url_print_all = url_print_all.replace(':status', 'sorting');
                 //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                 location.href = url_print_all;
                 reloadDotsNotifications();
@@ -583,21 +584,37 @@
                 var checksackdata = [];
                 var products = [];
                 var weightdata = [];
+                var status = [];
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                     products.push($(this).data('products'));
                     weightdata.push($(this).data('weights'));
+                    status.push($(this).data('status'));
                 });
+                var sentence = ['ultraviolet'];
+                /* let found = products.every((item) => string.includes(item));
+                let status = found ? "ultraviolet" : "sorting";
+                console.log(status); */
+                for (var index = 0; index < sentence.length; index++) {
+                    for (var outerIndex = 0; outerIndex < status.length; outerIndex++) {
+                        if (sentence[index].includes(status[outerIndex])) {
+                            print_status = 'ultraviolet';
+                        } else {
+                            print_status = 'sorting';
+                        }
+                    }
+                }
                 var url_print_all_reject =
                     "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
-                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number&status=:status";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':number', new_checksackdata);
                 url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
                 url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
                 url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
+                url_print_all = url_print_all.replace(':status', print_status);
                 $.ajax({
                     url: url_print_all_reject,
                     type: 'GET',

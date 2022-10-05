@@ -65,11 +65,17 @@ class ReportController extends Controller
 
     public function label_z(Request $request)
     {
+        $statusRequest = $request['status'];
         $number = str_replace('-',',',$request['number']);
         $numbers = explode(',',$number);
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Reject Ultraviolet | '.$fetchLabel.'.xlsx');
-        if($printExcel) { return $printExcel; }
+        if($statusRequest == 'ultraviolet') {
+            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Data Reject UV | '.$fetchLabel.'.xlsx');
+            if($printExcel) { return $printExcel; }
+        } else if($statusRequest == 'sorting') {
+            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Data Reject Sortir | '.$fetchLabel.'.xlsx');
+            if($printExcel) { return $printExcel; }
+        }
     }
 
     public function incoming_global(Request $request)
