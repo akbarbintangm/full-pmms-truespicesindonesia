@@ -525,7 +525,7 @@
                 e.preventDefault();
                 var checksackdata = $(this).data('idx');
                 //var url_print_all = '{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}';
-                var url_print_all = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                var url_print_all = "{{ route('print-label-y-by-product') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 url_print_all = url_print_all.replace(':number', checksackdata);
                 url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
                 url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');

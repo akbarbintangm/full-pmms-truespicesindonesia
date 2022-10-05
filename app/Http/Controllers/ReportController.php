@@ -14,6 +14,7 @@ use App\Exports\WIPReports;
 
 use App\Exports\LabelX;
 use App\Exports\LabelY;
+use App\Exports\LabelY_by_product;
 use App\Exports\LabelZ;
 
 use Illuminate\Http\Request;
@@ -49,6 +50,17 @@ class ReportController extends Controller
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
         $printExcel = (new LabelY)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Finish Ultraviolet | '.$fetchLabel.'.xlsx');
         if($printExcel) { return $printExcel; }
+    }
+
+    public function label_y_byproduct(Request $request)
+    {
+        $number = str_replace('-', ',', $request['number']);
+        $numbers = explode(',', $number);
+        $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
+        $printExcel = (new LabelY_by_product)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Finish By Product | ' . $fetchLabel . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
     }
 
     public function label_z(Request $request)

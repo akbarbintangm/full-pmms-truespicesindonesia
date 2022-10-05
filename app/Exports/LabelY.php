@@ -53,8 +53,6 @@ class LabelY implements FromView , WithStyles
 
     public function styles(Worksheet $sheet)
     {
-
-
         foreach (range('A', 'C') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
