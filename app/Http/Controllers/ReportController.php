@@ -48,7 +48,7 @@ class ReportController extends Controller
         $number = str_replace('-',',',$request['number']);
         $numbers = explode(',',$number);
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new LabelY)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Finish Ultraviolet | '.$fetchLabel.'.xlsx');
+        $printExcel = (new LabelY)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Finish Goods Label Y - UV | '.$fetchLabel.'.xlsx');
         if($printExcel) { return $printExcel; }
     }
 
@@ -57,7 +57,7 @@ class ReportController extends Controller
         $number = str_replace('-', ',', $request['number']);
         $numbers = explode(',', $number);
         $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
-        $printExcel = (new LabelY_by_product)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Data Finish By Product | ' . $fetchLabel . '.xlsx');
+        $printExcel = (new LabelY_by_product)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Finish By Product | ' . $fetchLabel . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
@@ -70,10 +70,10 @@ class ReportController extends Controller
         $numbers = explode(',',$number);
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
         if($statusRequest == 'ultraviolet') {
-            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Data Reject UV | '.$fetchLabel.'.xlsx');
+            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Label Z - UV | '.$fetchLabel.'.xlsx');
             if($printExcel) { return $printExcel; }
         } else if($statusRequest == 'sorting') {
-            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Data Reject Sortir | '.$fetchLabel.'.xlsx');
+            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Sortir | '.$fetchLabel.'.xlsx');
             if($printExcel) { return $printExcel; }
         }
     }
