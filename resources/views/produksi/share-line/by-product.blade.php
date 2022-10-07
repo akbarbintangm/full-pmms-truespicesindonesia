@@ -71,24 +71,7 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    <li class="nk-block-tools-opt">
-                                                        <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em
-                                                                    class="icon ni ni-printer mr-2"></em>Export</a>
-                                                            <div class="dropdown-menu dropdown-menu-right">
-                                                                <ul class="link-list-opt no-bdr">
-                                                                    <li>
-                                                                        <a href="#" class="justify"><span><em class="icon ni ni-file-pdf mr-2 "></em>PDF</span></a>
-                                                                    </li>
-                                                                    <li>
-                                                                        <a href="#" class="justify">
-                                                                            <span><em class="icon ni ni-view-panel-sq mr-2"></em>Excel</span>
-                                                                        </a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </li>
+                                                    
                                                 </ul>
                                             </div>
                                         </div>
