@@ -178,6 +178,7 @@ class HomeController extends Controller
                     'ultraviolets.id',
                     'ultraviolets.no_bagian',
                     'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.total_berat',
                     'ultraviolets.ketentuan_karung',
                     'ultraviolets.sisa_hasil_berat',
                     'ultraviolets.hasil_bagi_karung',
@@ -198,6 +199,8 @@ class HomeController extends Controller
                 ->addColumn('check', function ($row) {
                     $dataFinishUltraviolet['id'] = $row->id;
                     $dataFinishUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataFinishUltraviolet['total_berat'] = $row->total_berat;
+                    $dataFinishUltraviolet['produk_bahan_baku'] = $row->produk_bahan_baku;
                     return view('components.home.finish.check-button', $dataFinishUltraviolet);
                 })
                 ->addColumn('label_ultraviolet', function ($row) {

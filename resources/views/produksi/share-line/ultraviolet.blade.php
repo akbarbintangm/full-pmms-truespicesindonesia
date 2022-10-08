@@ -1208,8 +1208,7 @@
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all =
-                    "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all = "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all_without_save = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
                 var url_print_all_without_save = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
