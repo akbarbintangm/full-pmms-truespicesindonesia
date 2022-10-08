@@ -1,3 +1,3 @@
-<span class="badge badge-circle badge-success text-dark">
+<span class="badge badge-circle badge-danger text-light">
     UV
 </span>

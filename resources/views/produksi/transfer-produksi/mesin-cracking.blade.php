@@ -183,6 +183,10 @@
                                             <div class="card-inner">
                                                 <div class="row">
                                                     <div class="col-lg text-right">
+                                                        <button type="button" class="button-not-cracking btn btn-dark mb-4 btn-xl" style="font-size: 1.2em">
+                                                            <em class="icon ni ni-check"></em>
+                                                            <span>Tanpa Cracking</span>
+                                                        </button>
                                                         <button type="button" class="save-all-row btn btn-primary mb-4 btn-xl" style="font-size: 1.2em">
                                                             <em class="icon ni ni-chevron-right-fill-c"></em>
                                                             <span>Simpan</span>
@@ -601,6 +605,12 @@
                 var url_save_all =
                     '{{ route('share-line', ['success' => 'Simpan Cracking berhasil. Mohon isi data Share Line.']) }}';
                 window.location.href = url_save_all;
+            });
+            $(document).on('click', '.button-not-cracking', function(e) {
+                e.preventDefault();
+                var url_save_all_without_cracking =
+                    '{{ route('save-all-without-cracking', ['id' => $dataCracking->id, 'sid' => $dataCracking->id_label, 'success' => 'Simpan Transfer tanpa Cracking berhasil. Mohon isi data Share Line.']) }}';
+                window.location.href = url_save_all_without_cracking;
             });
         });
     </script>

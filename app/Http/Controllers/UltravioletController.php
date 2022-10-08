@@ -391,11 +391,19 @@ class UltravioletController extends Controller
                                 class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->susut_ultraviolet.'" disabled>
                         </div>
                     ';
-                    $statusUV = '
-                        <span class="badge badge-circle badge-success text-dark">
-                            UV
-                        </span>
-                    ';
+                    if($dataFinishUltraviolet->status_wip == '0') {
+                        $statusUV = '
+                            <span class="badge badge-circle badge-danger text-light">
+                                UV
+                            </span>
+                        ';
+                    } else {
+                        $statusUV = '
+                            <span class="badge badge-circle badge-success text-dark">
+                                WIP
+                            </span>
+                        ';
+                    }
                     $save = '
                         <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-print-button-'.$dataFinishUltraviolet->id.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block btn-disabled" disabled>
                             <em class="icon ni ni-check"></em>
@@ -475,7 +483,7 @@ class UltravioletController extends Controller
                 ';
                 $statusFinal = '
                     <select name="status_final" class="select-status select-status-'.$newKey.' form-control form-control-lg" id="select-status-'.$newKey.'">
-                        <option value="0" selected disabled>- Pilih Status -</option>
+                        <option selected disabled>- Pilih Status -</option>
                         <option value="1">Lolos</option>
                         <option value="0">Tidak Lolos</option>
                     </select>
@@ -505,7 +513,7 @@ class UltravioletController extends Controller
                     </div>
                 ';
                 $statusUV = '
-                    <span class="badge badge-circle badge-success text-dark">
+                    <span class="badge badge-circle badge-danger text-light">
                         UV
                     </span>
                 ';
@@ -612,6 +620,7 @@ class UltravioletController extends Controller
                     'ultraviolets.berat_netto_ultraviolet',
                     'ultraviolets.susut_ultraviolet',
                     'ultraviolets.status',
+                    'ultraviolets.status_wip',
                     'ultraviolets.created_at'
                 )->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.id_share_line', $id)
@@ -648,7 +657,19 @@ class UltravioletController extends Controller
                     return $row->susut_ultraviolet.' Kg';
                 })
                 ->addColumn('status', function ($row) {
-                    return 'UV';
+                    if($row->status_wip == '0') {
+                        return '
+                            <span class="badge badge-circle badge-danger text-light">
+                                UV
+                            </span>
+                        ';
+                    } else {
+                        return '
+                            <span class="badge badge-circle badge-success text-dark">
+                                WIP
+                            </span>
+                        ';
+                    }
                 })
                 ->addColumn('keterangan', function ($row) {
                     return $row->created_at;
@@ -678,6 +699,7 @@ class UltravioletController extends Controller
                     'ultraviolets.berat_netto_ultraviolet',
                     'ultraviolets.susut_ultraviolet',
                     'ultraviolets.status',
+                    'ultraviolets.status_wip',
                     'ultraviolets.status_sorting',
                     'ultraviolets.created_at'
                 )->where('ultraviolets.status_sorting',1)
@@ -701,7 +723,7 @@ class UltravioletController extends Controller
                 })
                 ->addColumn('status_final', function ($row) {
                     return '<select name="status_final" class="select-status select-status-'.$row->no_bagian.' form-control form-control-lg" id="select-status-'.$row->no_bagian.'">
-                        <option value="0" selected disabled>- Pilih Status -</option>
+                        <option selected disabled>- Pilih Status -</option>
                         <option value="1">Lolos</option>
                         <option value="0">Tidak Lolos</option>
                     </select>';
@@ -731,7 +753,19 @@ class UltravioletController extends Controller
                     </div>';
                 })
                 ->addColumn('status', function ($row) {
-                    return 'UV';
+                    if($row->status_wip == '0') {
+                        return '
+                            <span class="badge badge-circle badge-danger text-light">
+                                UV
+                            </span>
+                        ';
+                    } else {
+                        return '
+                            <span class="badge badge-circle badge-success text-dark">
+                                WIP
+                            </span>
+                        ';
+                    }
                 })
                 ->addColumn('save', function ($row) {
                     return '<button data-id="'.$row->no_bagian.'" data-idx="'.$row->no_bagian.'" id="not-passed-print-button-'.$row->no_bagian.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
@@ -754,100 +788,76 @@ class UltravioletController extends Controller
     public function store(Request $request, $id, $idp, $idl/* , $sid */)
     {
         if ($request->ajax()) {
-            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
-            $pluck_number_ultraviolet = DB::table('ultraviolets')
-                ->where('id_share_line', $id)
-                ->where('id_production', $idp)
-                ->where('id_label', $idl)
-                //->where('no_bagian', $sid)
-                ->latest('no_bagian')
-                ->pluck('no_bagian')
-                ->first();
-            if($pluck_number_ultraviolet) {
-                $sid = $pluck_number_ultraviolet + 1;
+            $requestProduct = $request['produk_bahan_baku'];
+            $requestBruto = $request['berat_bruto_ultraviolet'];
+            $requestCart = $request['berat_keranjang_ultraviolet'];
+            $requestNetto = $request['berat_netto_ultraviolet'];
+            $requestShrink = $request['susut_ultraviolet'];
+            $requestStatusSorting = $request['status_sorting'];
+            $requestStatusFinal = $request['status_final'];
+            if ($requestProduct == '' || $requestBruto == '' || $requestCart == '' || $requestNetto == '' || $requestShrink == '' || $requestStatusSorting == '' || $requestStatusFinal == '') {
+                return json_encode(['code' => 0, 'message' => 'Input tidak diijinkan ada yang kosong.']);
             } else {
-                $sid = 1;
-            }
-            $ultravioletDataBefore = DB::table('ultraviolets')
-                ->where('id_share_line', $id)
-                ->where('id_production', $idp)
-                ->where('id_label', $idl)
-                ->where('produk_bahan_baku',$request['produk_bahan_baku'])
-                ->where('status_sorting',$request['status_sorting'])
-                ->select('total_berat','no_bagian','produk_bahan_baku')
-                ->first();
-            if ($ultravioletDataBefore) {
-                $ultraviolet_update = DB::table('ultraviolets')
+                $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+                $pluck_number_ultraviolet = DB::table('ultraviolets')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    //->where('no_bagian', $sid)
+                    ->latest('no_bagian')
+                    ->pluck('no_bagian')
+                    ->first();
+                if($pluck_number_ultraviolet) {
+                    $sid = $pluck_number_ultraviolet + 1;
+                } else {
+                    $sid = 1;
+                }
+                $ultravioletDataBefore = DB::table('ultraviolets')
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
                     ->where('produk_bahan_baku',$request['produk_bahan_baku'])
                     ->where('status_sorting',$request['status_sorting'])
-                    ->update(array(
-                        'status_ultraviolet' => 99,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
-                    ));
-                $ultraviolet_add = DB::table('ultraviolets')
-                    ->insert([
-                        'id_share_line' => $id,
-                        'id_production' => $idp,
-                        'id_label' => $idl,
-                        'no_bagian' => $ultravioletDataBefore->no_bagian,
-                        'produk_bahan_baku' => $ultravioletDataBefore->produk_bahan_baku,
-                        'berat_bruto_ultraviolet' => $request['berat_bruto_ultraviolet'],
-                        'berat_keranjang_ultraviolet' => $request['berat_keranjang_ultraviolet'],
-                        'berat_netto_ultraviolet' => $request['berat_netto_ultraviolet'],
-                        'susut_ultraviolet' => $request['susut_ultraviolet'],
-                        'status_sorting' => $request['status_sorting'],
-                        'status_final' => $request['status_final'],
-                        'total_berat' => $ultravioletDataBefore->total_berat,
-                        'status' => 0,
-                        'status_wip'=> 0,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
-                    ]);
-                if($ultraviolet_add) {
-                    DB::table('histories')
+                    ->select('total_berat','no_bagian','produk_bahan_baku')
+                    ->first();
+                if ($ultravioletDataBefore) {
+                    $ultraviolet_update = DB::table('ultraviolets')
+                        ->where('id_share_line', $id)
+                        ->where('id_production', $idp)
+                        ->where('id_label', $idl)
+                        ->where('produk_bahan_baku',$request['produk_bahan_baku'])
+                        ->where('status_sorting',$request['status_sorting'])
+                        ->update(array(
+                            'status_ultraviolet' => 99,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                    $ultraviolet_add = DB::table('ultraviolets')
                         ->insert([
-                            'name_history' => 'Save Finish Ultraviolet',
-                            'content_history' => 'Simpan Finish Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
-                            'alert_history' => 'success',
-                            'action_history' => 'plus',
-                            'status' => 1,
+                            'id_share_line' => $id,
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $ultravioletDataBefore->no_bagian,
+                            'produk_bahan_baku' => $ultravioletDataBefore->produk_bahan_baku,
+                            'berat_bruto_ultraviolet' => $request['berat_bruto_ultraviolet'],
+                            'berat_keranjang_ultraviolet' => $request['berat_keranjang_ultraviolet'],
+                            'berat_netto_ultraviolet' => $request['berat_netto_ultraviolet'],
+                            'susut_ultraviolet' => $request['susut_ultraviolet'],
+                            'status_sorting' => $request['status_sorting'],
+                            'status_final' => $request['status_final'],
+                            'total_berat' => $ultravioletDataBefore->total_berat,
+                            'status' => 0,
+                            'status_wip'=> 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ]);
-                    if($request['status_final'] == 1) {
-                        $addRejectUltraviolet = DB::table('ultraviolets')
-                            ->insert([
-                                'id_share_line' => $id,
-                                'id_production' => $idp,
-                                'id_label' => $idl,
-                                'no_bagian' => $ultravioletDataBefore->no_bagian,
-                                'produk_bahan_baku' => 'Jamur UV '.$request['produk_bahan_baku'],
-                                'berat_bruto_ultraviolet' => $request['susut_ultraviolet'],
-                                'berat_keranjang_ultraviolet' => 0,
-                                'berat_netto_ultraviolet' => $request['susut_ultraviolet'],
-                                'susut_ultraviolet' => $request['susut_ultraviolet'],
-                                'status_sorting' => 0,
-                                'status_final' => 0,
-                                'total_berat' => $request['susut_ultraviolet'],
-                                'status' => 0,
-                                'status_wip'=> 0,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                            ]);
+                    if($ultraviolet_add) {
                         DB::table('histories')
                             ->insert([
-                                'name_history' => 'Save Reject Ultraviolet',
-                                'content_history' => 'Simpan Reject Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
+                                'name_history' => 'Save Finish Ultraviolet',
+                                'content_history' => 'Simpan Finish Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
                                 'alert_history' => 'success',
                                 'action_history' => 'plus',
                                 'status' => 1,
@@ -856,104 +866,139 @@ class UltravioletController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                             ]);
+                        if($request['status_final'] == 1) {
+                            $addRejectUltraviolet = DB::table('ultraviolets')
+                                ->insert([
+                                    'id_share_line' => $id,
+                                    'id_production' => $idp,
+                                    'id_label' => $idl,
+                                    'no_bagian' => $ultravioletDataBefore->no_bagian,
+                                    'produk_bahan_baku' => 'Jamur UV '.$request['produk_bahan_baku'],
+                                    'berat_bruto_ultraviolet' => $request['susut_ultraviolet'],
+                                    'berat_keranjang_ultraviolet' => 0,
+                                    'berat_netto_ultraviolet' => $request['susut_ultraviolet'],
+                                    'susut_ultraviolet' => $request['susut_ultraviolet'],
+                                    'status_sorting' => 0,
+                                    'status_final' => 0,
+                                    'total_berat' => $request['susut_ultraviolet'],
+                                    'status' => 0,
+                                    'status_wip'=> 0,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                            DB::table('histories')
+                                ->insert([
+                                    'name_history' => 'Save Reject Ultraviolet',
+                                    'content_history' => 'Simpan Reject Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                        }
+                        return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$request['produk_bahan_baku'].' Berhasil.']);
                     }
-                    return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$request['produk_bahan_baku'].' Berhasil.']);
-                }
-            } else {
-                $ultraviolet_update = DB::table('ultraviolets')
-                    ->insert([
-                        'id_share_line' => $id,
-                        'id_production' => $idp,
-                        'id_label' => $idl,
-                        'no_bagian' => $sid,
-                        'produk_bahan_baku' => $request['produk_bahan_baku'],
-                        'berat_bruto_ultraviolet' => $request['berat_bruto_ultraviolet'],
-                        'berat_keranjang_ultraviolet' => $request['berat_keranjang_ultraviolet'],
-                        'berat_netto_ultraviolet' => $request['berat_netto_ultraviolet'],
-                        'susut_ultraviolet' => $request['susut_ultraviolet'],
-                        'status_sorting' => $request['status_sorting'],
-                        'status_final' => $request['status_final'],
-                        'total_berat' => $request['total_berat'],
-                        'status' => 0,
-                        'status_wip'=> 0,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
-                    ]);
-                if($ultraviolet_update) {
-                    DB::table('histories')
-                        ->insert([
-                            'name_history' => 'Save Finish Ultraviolet',
-                            'content_history' => 'Simpan Finish Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
-                            'alert_history' => 'success',
-                            'action_history' => 'plus',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ]);
-                    $updateSorting = DB::table('sortings')
-                        ->where('id_share_line', $id)
-                        ->where('id_production', $idp)
-                        ->where('id_label', $idl)
-                        ->whereNot('status', 1)
-                        ->where('produk_bahan_baku', $request['produk_bahan_baku'])
-                        ->update(array(
-                            'status' => 3,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ));
-                    $updateCutting = DB::table('cuttings')
-                        ->where('id_share_line', $id)
-                        ->where('id_production', $idp)
-                        ->where('id_label', $idl)
-                        ->whereNot('status', 2)
-                        ->where('produk_bahan_baku', $request['produk_bahan_baku'])
-                        ->update(array(
-                            'status' => 3,
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ));
-                    if($request['status_final'] == 1) {
-                        $addRejectUltraviolet = DB::table('ultraviolets')
-                            ->insert([
-                                'id_share_line' => $id,
-                                'id_production' => $idp,
-                                'id_label' => $idl,
-                                'no_bagian' => $sid,
-                                'produk_bahan_baku' => 'Jamur UV '.$request['produk_bahan_baku'],
-                                'berat_bruto_ultraviolet' => $request['susut_ultraviolet'],
-                                'berat_keranjang_ultraviolet' => 0,
-                                'berat_netto_ultraviolet' => $request['susut_ultraviolet'],
-                                'susut_ultraviolet' => $request['susut_ultraviolet'],
-                                'status_sorting' => 0,
-                                'status_final' => 0,
-                                'total_berat' => $request['susut_ultraviolet'],
-                                'status' => 0,
-                                'status_wip'=> 0,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                            ]);
-                        DB::table('histories')
-                            ->insert([
-                                'name_history' => 'Save Reject Ultraviolet',
-                                'content_history' => 'Simpan Reject Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now()
-                            ]);
-                    }
-                    return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$request['produk_bahan_baku'].' Berhasil.']);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Update Ultraviolet '.$request['produk_bahan_baku'].' Gagal']);
+                    $ultraviolet_update = DB::table('ultraviolets')
+                        ->insert([
+                            'id_share_line' => $id,
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $sid,
+                            'produk_bahan_baku' => $request['produk_bahan_baku'],
+                            'berat_bruto_ultraviolet' => $request['berat_bruto_ultraviolet'],
+                            'berat_keranjang_ultraviolet' => $request['berat_keranjang_ultraviolet'],
+                            'berat_netto_ultraviolet' => $request['berat_netto_ultraviolet'],
+                            'susut_ultraviolet' => $request['susut_ultraviolet'],
+                            'status_sorting' => $request['status_sorting'],
+                            'status_final' => $request['status_final'],
+                            'total_berat' => $request['total_berat'],
+                            'status' => 0,
+                            'status_wip'=> 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    if($ultraviolet_update) {
+                        DB::table('histories')
+                            ->insert([
+                                'name_history' => 'Save Finish Ultraviolet',
+                                'content_history' => 'Simpan Finish Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                        $updateSorting = DB::table('sortings')
+                            ->where('id_share_line', $id)
+                            ->where('id_production', $idp)
+                            ->where('id_label', $idl)
+                            ->whereNot('status', 1)
+                            ->where('produk_bahan_baku', $request['produk_bahan_baku'])
+                            ->update(array(
+                                'status' => 3,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ));
+                        $updateCutting = DB::table('cuttings')
+                            ->where('id_share_line', $id)
+                            ->where('id_production', $idp)
+                            ->where('id_label', $idl)
+                            ->whereNot('status', 2)
+                            ->where('produk_bahan_baku', $request['produk_bahan_baku'])
+                            ->update(array(
+                                'status' => 3,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ));
+                        if($request['status_final'] == 1) {
+                            $addRejectUltraviolet = DB::table('ultraviolets')
+                                ->insert([
+                                    'id_share_line' => $id,
+                                    'id_production' => $idp,
+                                    'id_label' => $idl,
+                                    'no_bagian' => $sid,
+                                    'produk_bahan_baku' => 'Jamur UV '.$request['produk_bahan_baku'],
+                                    'berat_bruto_ultraviolet' => $request['susut_ultraviolet'],
+                                    'berat_keranjang_ultraviolet' => 0,
+                                    'berat_netto_ultraviolet' => $request['susut_ultraviolet'],
+                                    'susut_ultraviolet' => $request['susut_ultraviolet'],
+                                    'status_sorting' => 0,
+                                    'status_final' => 0,
+                                    'total_berat' => $request['susut_ultraviolet'],
+                                    'status' => 0,
+                                    'status_wip'=> 0,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                            DB::table('histories')
+                                ->insert([
+                                    'name_history' => 'Save Reject Ultraviolet',
+                                    'content_history' => 'Simpan Reject Ultraviolet - ' . $request['produk_bahan_baku'] . ' - ' . $pluck_label . ' - ' . $sid,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                        }
+                        return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$request['produk_bahan_baku'].' Berhasil.']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Update Ultraviolet '.$request['produk_bahan_baku'].' Gagal']);
+                    }
                 }
             }
         } else {
@@ -1478,25 +1523,51 @@ class UltravioletController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->where('sortings.produk_bahan_baku', $sid)
-                ->whereNot('sortings.status', 1)
                 ->where('sortings.status_sorting', $pluck_ultraviolet)
+                ->whereNot('sortings.status', 1)
                 ->update(array(
                     'status' => 0,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
-            $updateCutting = DB::table('cuttings')
+            $checkDataTracing = DB::table('cuttings')
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.produk_bahan_baku', $sid)
-                ->whereNot('cuttings.status', 2)
                 ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                ->whereNot('cuttings.status', 2)
+                ->whereNot('cuttings.finish_tracing',null)
+                ->whereNot('cuttings.reject_tracing',null)
+                ->pluck('cuttings.produk_bahan_baku')
+                ->first();
+            if($checkDataTracing) {
+                $updateCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->where('cuttings.produk_bahan_baku', $sid)
+                ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                ->whereNot('cuttings.status', 2)
+                ->update(array(
+                    'status' => 4,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+            } else {
+                $updateCutting = DB::table('cuttings')
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->where('cuttings.produk_bahan_baku', $sid)
+                ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                ->whereNot('cuttings.status', 2)
                 ->update(array(
                     'status' => 1,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
+            }
             if($updateSorting) {
                 $historyUpdateSorting = DB::table('histories')
                 ->insert([

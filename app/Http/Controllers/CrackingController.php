@@ -283,6 +283,35 @@ class CrackingController extends Controller
         return redirect()->route('share-line')->with('success', 'Simpan Cracking berhasil. Mohon isi data Share Line.');
     }
 
+    public function save_all_without_cracking(Request $request, $id, $sid)
+    {
+        $getDetailTransfer = DB::table('production_details')
+            ->join('productions', 'productions.id', 'production_details.id_production')
+            ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
+            ->select('production_details.*')
+            ->where('production_details.id_production', $id)
+            ->where('productions.id', $id)
+            ->where('production_details.id_label', $sid)
+            ->where('label_details.id_label', $sid)
+            ->get();
+        foreach ($getDetailTransfer as $key => $getDetailTransfer) {
+            $crackings_update = DB::table('crackings')
+                ->where('id_production', $id)
+                ->where('id_label', $sid)
+                ->where('no_bagian', $getDetailTransfer->no_bagian)
+                ->update(array(
+                    'berat_bruto_tf_cracking' => $getDetailTransfer->berat_bruto_tf,
+                    'berat_sak_tf_cracking' => $getDetailTransfer->berat_sak_tf,
+                    'berat_bruto_cracking' => $getDetailTransfer->berat_bruto_tf,
+                    'berat_netto_cracking' => $getDetailTransfer->berat_netto_tf,
+                    'susut_cracking' => $getDetailTransfer->susut,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ));
+        }
+        return redirect()->route('share-line')->with('success', 'Simpan Transfer tanpa Cracking berhasil. Mohon isi data Share Line.');
+    }
+
     public function destroy(Request $request, $id, $sid, $tid)
     {
         if ($request->ajax()) {

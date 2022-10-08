@@ -954,6 +954,14 @@ class SortingController extends Controller
                 ->where('id_share_line',$id)
                 ->where('status_sorting',1)
                 ->first();
+            $check_lines = DB::table('sortings')
+                ->select('sortings.*')
+                //->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian', $get_no_bagian)
+                ->where('sortings.status_sorting', 0)
+                ->first();
             $check_data = DB::table('label_details')
                 ->join('users as users1', 'users1.id', 'label_details.created_by')
                 ->join('labels', 'labels.id', 'label_details.id_label')
@@ -1008,7 +1016,7 @@ class SortingController extends Controller
             }
             if($check_data) {
                 if($check_finish_sorting) {
-                    if(!$get_id_sorting || $get_total_reprocesses) {
+                    if(!$get_id_sorting && !$check_lines) {
                         foreach ($products as $key=>$product) {
                             $newKey = $key+1;
                             $dataSorting[] = [
@@ -1105,7 +1113,7 @@ class SortingController extends Controller
                         /* } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
                         } */
-                    } else if($transfer_reprocess) {
+                    } else if($transfer_reprocess && $get_total_reprocesses) {
                         foreach ($products as $key=>$product) {
                             $pluckLastNumber = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
