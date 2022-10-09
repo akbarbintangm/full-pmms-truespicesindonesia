@@ -184,16 +184,14 @@
                                                     Klik disini, untuk memulai scan label!
                                                 </p>
                                                 <div class="row form-group">
-                                                    <div class="col-9 col-lg-9">
+                                                    <div class="col-6 col-lg-6">
                                                         <div class=" form-control-wrap">
                                                             <div class="input-group">
                                                                 <input autocomplete="off" type="text" name="searchbarcode" id="searchbarcode"
                                                                     class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label" autocomplete="off"
-                                                                    @if ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction ||
+                                                                    placeholder="Klik disini, untuk melakukan scan label" autocomplete="off" @if ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction ||
                                                                         $countTotalDetailProduction == $dataDetailProductions->jumlah_permintaan ||
-                                                                        $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction)
-                                                                        disabled="disabled" @endif>
+                                                                        $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction) disabled="disabled" @endif>
                                                                 <div class="input-group-append">
                                                                     <button class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button" aria-haspopup="true"
                                                                         aria-expanded="false">Cari</button>
@@ -202,13 +200,19 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-3 col-lg-3">
+                                                        <button type="button" class="button-not-cracking btn btn-dark mb-4 btn-xl">
+                                                            <em class="icon ni ni-check"></em>
+                                                            <span>Tanpa Cracking</span>
+                                                        </button>
+                                                    </div>
+                                                    <div class="col-3 col-lg-3">
                                                         @if (empty($countTotalDetailProduction))
-                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary btn-block" disabled="disabled">
+                                                            <button type="button" class="save-all-row btn btn-xl btn-primary btn-block" disabled="disabled">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Next Cracking</span>
                                                             </button>
                                                         @else
-                                                            <button type="button" class="save-all-row btn btn-xl btn-secondary btn-block">
+                                                            <button type="button" class="save-all-row btn btn-xl btn-primary btn-block">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Next Cracking</span>
                                                             </button>
@@ -847,6 +851,12 @@
                 e.preventDefault();
                 var url_save_all = '{{ route('save-transfer-produksi', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label]) }}';
                 window.location.href = url_save_all;
+            });
+            $(document).on('click', '.button-not-cracking', function(e) {
+                e.preventDefault();
+                var url_save_all_without_cracking =
+                    '{{ route('save-all-without-cracking', ['id' => $dataDetailProductions->id, 'sid' => $dataDetailProductions->id_label, 'success' => 'Simpan Transfer tanpa Cracking berhasil. Mohon isi data Share Line.']) }}';
+                window.location.href = url_save_all_without_cracking;
             });
         });
     </script>

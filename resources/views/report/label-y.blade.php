@@ -65,6 +65,7 @@
                     <th>By Product</th>
                     <th>Label Detail</th>
                     <th>Code Barcode</th>
+                    <th>Berat Netto (Kg)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -73,6 +74,7 @@
                         <td>{{ $dataReturnLabel->produk_bahan_baku }}</td>
                         <td>{{ $dataReturnLabel->label_ultraviolet }}</td>
                         <td>{{ $dataReturnLabel->label_ultraviolet_barcode }}</td>
+                        <td>{{ $dataReturnLabel->berat_netto_ultraviolet }}</td>
                     </tr>
                 @endforeach
             </tbody>

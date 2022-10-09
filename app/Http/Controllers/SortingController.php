@@ -1016,7 +1016,7 @@ class SortingController extends Controller
             }
             if($check_data) {
                 if($check_finish_sorting) {
-                    if(!$get_id_sorting && !$check_lines) {
+                    if(!$get_id_sorting && !$check_lines || !$transfer_reprocess) {
                         foreach ($products as $key=>$product) {
                             $newKey = $key+1;
                             $dataSorting[] = [
@@ -1107,13 +1107,13 @@ class SortingController extends Controller
                                         'updated_at' => Carbon::now()
                                     ]);
                                 return json_encode(['code' => 1, 'message' => 'Tambah Sortir Reject Berhasil: ' . $barcode]);
-                            } else {
+                            /* } else {
                                 return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
-                            }
-                        /* } else {
+                            } */
+                        } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah Sortir Gagal: ' . $barcode]);
-                        } */
-                    } else if($transfer_reprocess && $get_total_reprocesses) {
+                        }
+                    } else if($transfer_reprocess || $get_total_reprocesses) {
                         foreach ($products as $key=>$product) {
                             $pluckLastNumber = DB::table('sortings')
                                 ->where('sortings.id_share_line', $id)
@@ -1232,9 +1232,7 @@ class SortingController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                         }
-                    } /* else if(!$transfer_reprocess) {
-                        return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
-                    } */ else if($get_id_sorting /* && !$get_total_reprocesses */) {
+                    } else if($get_id_sorting /* || !$get_total_reprocesses */) {
                         return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                     }
                 } else {

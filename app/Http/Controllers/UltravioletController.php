@@ -313,6 +313,10 @@ class UltravioletController extends Controller
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
                 ->whereIn('sortings.status',[0])
+                ->whereNot('sortings.berat_bruto_sorting',0)
+                ->whereNot('sortings.berat_keranjang_sorting',0)
+                ->whereNot('sortings.berat_netto_sorting',0)
+                ->whereNot('sortings.susut_sorting',null)
                 ->groupBy('sortings.produk_bahan_baku')
                 ->get();
             $dataFinishCutting = DB::table('share_lines')
@@ -325,6 +329,10 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->whereIn('cuttings.status',[1,4])
                 ->whereNot('cuttings.status',99)
+                ->whereNot('cuttings.berat_bruto_cutting',0)
+                ->whereNot('cuttings.berat_keranjang_cutting',0)
+                ->whereNot('cuttings.berat_netto_cutting',0)
+                ->whereNot('cuttings.susut_cutting',null)
                 ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
             $dataFinishArray = [];
@@ -453,6 +461,10 @@ class UltravioletController extends Controller
                     ->where('sortings.id_label', $idl)
                     ->where('sortings.produk_bahan_baku',$dataFinishArray['produk_bahan_baku'])
                     ->whereIn('sortings.status',[0])
+                    ->whereNot('sortings.berat_bruto_sorting',0)
+                    ->whereNot('sortings.berat_keranjang_sorting',0)
+                    ->whereNot('sortings.berat_netto_sorting',0)
+                    ->whereNot('sortings.susut_sorting',null)
                     ->pluck('sortings.berat_netto_sorting')
                     ->sum();
                 $dataFinishCutting = DB::table('cuttings')
@@ -463,6 +475,10 @@ class UltravioletController extends Controller
                     ->where('cuttings.produk_bahan_baku',$dataFinishArray['produk_bahan_baku'])
                     ->whereIn('cuttings.status',[1,4])
                     ->whereNot('cuttings.status',99)
+                    ->whereNot('cuttings.berat_bruto_cutting',0)
+                    ->whereNot('cuttings.berat_keranjang_cutting',0)
+                    ->whereNot('cuttings.berat_netto_cutting',0)
+                    ->whereNot('cuttings.susut_cutting',null)
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 if($dataFinishSorting && !$dataFinishCutting) {

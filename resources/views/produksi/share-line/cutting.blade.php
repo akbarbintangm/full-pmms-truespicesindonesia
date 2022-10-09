@@ -649,6 +649,83 @@
             });
             return data;
         }
+
+        function reloadTableTracing() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('all-tracing-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    var table_tracing = $('.table-tracing').DataTable();
+                    table_tracing.destroy();
+                },
+                success: function(data) {
+                    table_tracing = $('.table-tracing').DataTable({
+                        data: data,
+                        columns: [{
+                                data: 'number',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'label',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'product',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'total_weight',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'finish_tracing',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'reject_tracing',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'status',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'save',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'reset',
+                                orderable: false,
+                                searchable: false
+                            }
+                        ]
+                    });
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+        }
+
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -660,6 +737,9 @@
             reloadSumFinishCutting();
             reloadSumRejectCutting();
             reloadSumShrinkCutting();
+            /* var table_tracing = $('.table-tracing').DataTable();
+            table_tracing.destroy();
+            reloadTableTracing(); */
             var table_finish = $('.table-finish').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -883,71 +963,6 @@
                 ],
                 rowsGroup: [0, 1]
             });
-            var table_tracing = $('.table-tracing').DataTable({
-                autoWidth: false,
-                processing: true,
-                serverSide: true,
-                ajax: '{{ route('all-tracing-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
-                headers: {
-                    'CSRFToken': token
-                },
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'produk_bahan_baku',
-                        name: 'cuttings.produk_bahan_baku',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'berat_total',
-                        name: 'cuttings.berat_netto_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'finish_cutting',
-                        name: 'finish_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'reject_cutting',
-                        name: 'reject_cutting',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'status',
-                        name: 'cuttings.status',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'save',
-                        name: 'save',
-                        orderable: false,
-                        searchable: false
-                    },
-                    {
-                        data: 'reset',
-                        name: 'reset',
-                        orderable: false,
-                        searchable: false
-                    }
-                ],
-                rowsGroup: [0, 1]
-            });
             var table_finish_sorting = $('.table-finish-sorting').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -1072,7 +1087,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1086,7 +1102,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1100,7 +1117,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1114,7 +1132,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1128,7 +1147,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1142,7 +1162,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1156,7 +1177,8 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-reject-view').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
-                $('.table-tracing').DataTable().ajax.reload(null, false);
+                //$('.table-tracing').DataTable().ajax.reload(null, false);
+                reloadTableTracing();
                 $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                 $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                 reloadCountCutting();
@@ -1228,7 +1250,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1250,7 +1273,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1305,7 +1329,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1327,7 +1352,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1472,7 +1498,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1494,7 +1521,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1563,7 +1591,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1585,7 +1614,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1650,7 +1680,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
@@ -1672,7 +1703,8 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-reject-view').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
-                            $('.table-tracing').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
                             $('.table-finish-sorting').DataTable().ajax.reload(null, false);
                             $('.table-reject-sorting').DataTable().ajax.reload(null, false);
                             reloadCountCutting();
