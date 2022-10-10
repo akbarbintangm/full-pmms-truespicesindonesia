@@ -53,7 +53,7 @@ class LabelY_by_product implements FromView , WithStyles
 
     public function styles(Worksheet $sheet)
     {
-        foreach (range('A', 'C') as $column) {
+        foreach (range('A', 'D') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Label Y - UV');
@@ -107,11 +107,21 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.no_bagian', $this->number[$key])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
+            $explodedNettoNew = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->id)
+            ->where('ultraviolets.id_production', $this->idp)
+            ->where('ultraviolets.id_label', $this->idl)
+            ->where('ultraviolets.status_sorting', 1)
+            ->where('ultraviolets.status_final', 1)
+            ->where('ultraviolets.no_bagian', $this->number[$key])
+            ->pluck('ultraviolets.ketentuan_karung')
+            ->first();
             for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
                 $dataReturnLabel[] = [
                     'produk_bahan_baku' => $explodedProductNew,
                     'label_ultraviolet' => $explodedLabelNew.'/'.$valueKey+1,
-                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1
+                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1,
+                    'ketentuan_karung' => $explodedNettoNew
                 ];
             }
         }

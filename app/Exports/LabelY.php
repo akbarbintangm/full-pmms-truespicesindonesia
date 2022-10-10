@@ -53,7 +53,7 @@ class LabelY implements FromView , WithStyles
 
     public function styles(Worksheet $sheet)
     {
-        foreach (range('A', 'C') as $column) {
+        foreach (range('A', 'D') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Label Y - Finish UV');
@@ -119,14 +119,14 @@ class LabelY implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
-                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->pluck('ultraviolets.ketentuan_karung')
                 ->first();
             for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
                 $dataReturnLabel[] = [
                     'produk_bahan_baku' => $explodedProductNew,
                     'label_ultraviolet' => $explodedLabelNew.'/'.$valueKey+1,
                     'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1,
-                    'berat_netto_ultraviolet' => $explodedNettoNew
+                    'ketentuan_karung' => $explodedNettoNew
                 ];
             }
         }

@@ -74,7 +74,7 @@
                         <td>{{ $dataReturnLabel->produk_bahan_baku }}</td>
                         <td>{{ $dataReturnLabel->label_ultraviolet }}</td>
                         <td>{{ $dataReturnLabel->label_ultraviolet_barcode }}</td>
-                        <td>{{ $dataReturnLabel->berat_netto_ultraviolet }}</td>
+                        <td>{{ $dataReturnLabel->ketentuan_karung }}</td>
                     </tr>
                 @endforeach
             </tbody>
