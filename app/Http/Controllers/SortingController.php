@@ -627,17 +627,6 @@ class SortingController extends Controller
                 ->where('crackings.no_bagian', $get_no_bagian)
                 ->pluck('crackings.berat_netto_cracking')
                 ->first();
-            $get_id_sorting = DB::table('sortings')
-                ->select('sortings.*')
-                ->where('sortings.id_share_line', $id)
-                ->where('sortings.id_production', $idp)
-                ->where('sortings.id_label', $idl)
-                ->where('sortings.no_bagian', $get_no_bagian)
-                ->where('sortings.status_sorting', 1)
-                ->where('sortings.status', 0)
-                ->whereIn('sortings.produk_bahan_baku', $products)
-                ->pluck('sortings.produk_bahan_baku')
-                ->first();
             $check_data = DB::table('label_details')
                 ->join('users as users1', 'users1.id', 'label_details.created_by')
                 ->join('labels', 'labels.id', 'label_details.id_label')
@@ -647,16 +636,7 @@ class SortingController extends Controller
                 ->where('label_details.label_detail_barcode', $barcode)
                 ->get()
                 ->toArray();
-            $check_lines = DB::table('sortings')
-                ->select('sortings.*')
-                //->where('sortings.id_share_line', $id)
-                ->where('sortings.id_production', $idp)
-                ->where('sortings.id_label', $idl)
-                ->where('sortings.no_bagian', $get_no_bagian)
-                ->where('sortings.status_sorting', 1)
-                ->first();
             $transfer_reprocess = DB::table('reprocesses')
-                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
                 ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
                 ->select('reprocesses.*', 'label_details.label_detail')
                 ->where('label_details.id_label', $idl)
@@ -668,9 +648,7 @@ class SortingController extends Controller
                 ->where('reprocesses.transfer_finish_sorting',0)
                 ->first();
             $pluck_reprocess = DB::table('reprocesses')
-                ->join('users as users1', 'users1.id', 'reprocesses.created_by')
                 ->join('label_details', 'label_details.id_label', 'reprocesses.id_label')
-                ->select('reprocesses.*', 'label_details.label_detail')
                 ->where('label_details.id_label', $idl)
                 ->where('label_details.label_detail_barcode', $barcode)
                 ->where('reprocesses.id_share_line', $id)
@@ -681,13 +659,36 @@ class SortingController extends Controller
                 ->latest('reprocesses.id')
                 ->pluck('reprocesses.total_reproses')
                 ->first();
+            $get_id_sorting = DB::table('sortings')
+                ->select('sortings.*')
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian', $get_no_bagian)
+                ->where('sortings.status_sorting', 1)
+                ->where('sortings.status', 0)
+                ->where('sortings.total_reproses',$pluck_reprocess)
+                ->whereIn('sortings.produk_bahan_baku', $products)
+                ->get();
+            $check_lines = DB::table('sortings')
+                ->join('label_details', 'label_details.id_label', 'sortings.id_label')
+                ->select('sortings.*','label_details.label_detail')
+                //->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->where('sortings.no_bagian', $get_no_bagian)
+                ->where('sortings.status_sorting', 1)
+                ->where('sortings.total_reproses',$pluck_reprocess)
+                ->whereIn('sortings.produk_bahan_baku', $products)
+                ->where('label_details.label_detail_barcode', $barcode)
+                ->get();
             if($pluck_reprocess) {
                 $pluck_total_reprocess = $pluck_reprocess;
             } else {
                 $pluck_total_reprocess = 0;
             }
             if($check_data) {
-                if(!$get_id_sorting && !$check_lines) {
+                if(!$get_id_sorting && !$check_lines || !$transfer_reprocess) {
                     foreach ($products as $key=>$product) {
                         $newKey = $key+1;
                         $dataSorting[] = [
@@ -784,7 +785,7 @@ class SortingController extends Controller
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
-                } else if($transfer_reprocess) {
+                } else if($transfer_reprocess /* && $get_id_sorting */ /* || !$check_lines */) {
                     foreach ($products as $key=>$product) {
                         $pluckLastNumber = DB::table('sortings')
                             ->where('sortings.id_share_line', $id)
@@ -903,9 +904,7 @@ class SortingController extends Controller
                     } else {
                         return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                     }
-                } /* else if(!$transfer_reprocess) {
-                    return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
-                } */ else if($get_id_sorting) {
+                } else if($get_id_sorting) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                 } else if($check_lines) {
                     return json_encode(['code' => 2, 'message' => 'By Product Sudah Digunakan di Share Line Lainnya : '. $barcode]);
@@ -1232,7 +1231,7 @@ class SortingController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Tambah By Product Gagal: ' . $barcode]);
                         }
-                    } else if($get_id_sorting /* || !$get_total_reprocesses */) {
+                    } else if($get_id_sorting || !$get_total_reprocesses) {
                         return json_encode(['code' => 2, 'message' => 'By Product Sudah Ada : ' . $productLists .' - '. $barcode]);
                     }
                 } else {

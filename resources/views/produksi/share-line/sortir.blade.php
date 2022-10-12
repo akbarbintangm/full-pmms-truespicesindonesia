@@ -245,7 +245,7 @@
                                                     <div class="col-8 text-left">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
-                                                                <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                                <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods / By Product</a>
                                                             </li>
                                                             <li class="nav-item">
                                                                 <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
