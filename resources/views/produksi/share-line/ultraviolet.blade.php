@@ -57,7 +57,8 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}" style="cursor: pointer;">
+                                            <a href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}"
+                                                style="cursor: pointer;">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             UV
@@ -65,19 +66,24 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print-detail" data-toggle="dropdown"><em
-                                                                    class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="modal" data-target="#print-detail"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -89,31 +95,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -123,7 +134,8 @@
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataUltraviolet->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -132,11 +144,13 @@
                                                                 <h5 class="card-title">
                                                                     {{ $dataUltraviolet->kode_bahan_baku }} -
                                                                     {{ $dataUltraviolet->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->kode_supplier }}
                                                                     - {{ $dataUltraviolet->nama_supplier }}
                                                                 </p>
                                                                 <p class="card-text"><em class="icon ni ni-panel mr-2"></em>
-                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">{{ $dataShareLine->line }}</button>
+                                                                    <button class="btn btn-sm btn-outline-secondary"
+                                                                        type="button">{{ $dataShareLine->line }}</button>
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
@@ -146,7 +160,9 @@
                                                                 <h5 class="card-title">
                                                                     <li>
                                                                         <div class="drodown">
-                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
                                                                                     class="icon ni ni-users mr-2"></em>
                                                                                 Lihat Anggota</a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
@@ -155,7 +171,8 @@
                                                                                         <a class="justify">
                                                                                             <span>
                                                                                                 <strong>{{ $dataShareLine->supervisor }}</strong>
-                                                                                                <figcaption class="blockquote-footer">
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
                                                                                                     Supervisor</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -164,7 +181,8 @@
                                                                                         <a class="justify">
                                                                                             <span>
                                                                                                 <strong>{{ $dataShareLine->leader }}</strong>
-                                                                                                <figcaption class="blockquote-footer">
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
                                                                                                     Leader</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -174,7 +192,8 @@
                                                                                             <a class="justify">
                                                                                                 <span>
                                                                                                     <strong>{{ $usersForLine->name }}</strong>
-                                                                                                    <figcaption class="blockquote-footer">
+                                                                                                    <figcaption
+                                                                                                        class="blockquote-footer">
                                                                                                         Anggota</figcaption>
                                                                                                 </span>
                                                                                             </a>
@@ -186,41 +205,49 @@
                                                                     </li>
                                                                 </h5>
                                                                 <div class="card-title">
-                                                                    <span class="badge badge-outline-secondary">{{ $dataShareLine->shift }}</span>
+                                                                    <span
+                                                                        class="badge badge-outline-secondary">{{ $dataShareLine->shift }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-xl-4">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-4">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Jamur (UV)</div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-4">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total Berat Susut</div>
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-archived text-primary"></em>Total
+                                                                            Berat Susut</div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -233,7 +260,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataUltraviolet->created_at)) }}
                                                                 </p>
                                                             </div>
@@ -246,29 +274,36 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                <button type="button"
+                                                    class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
                                                     <em class="icon ni ni-masonry"></em>
                                                     <span>WIP Produksi</span>
                                                 </button>
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab"
+                                                            href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab"
+                                                            href="#tab-reject">Reject</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-history">History UV</a>
+                                                        <a class="nav-link tab-history-toggler" data-toggle="tab"
+                                                            href="#tab-history">History UV</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-not-passed-toggler" data-toggle="tab" href="#tab-not-passed">Tidak Lolos</a>
+                                                        <a class="nav-link tab-not-passed-toggler" data-toggle="tab"
+                                                            href="#tab-not-passed">Tidak Lolos</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button type="button" class=" btn mx-2 btn-success mb-4"
+                                                                    data-toggle="modal"
+                                                                    data-target="#modal-print-table-y">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
@@ -298,7 +333,9 @@
                                                     <div class="tab-pane" id="tab-reject">
                                                         <div class="row">
                                                             <div class="col-lg text-right">
-                                                                <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
+                                                                <button type="button"
+                                                                    class="print-all-reject btn mx-2 btn-danger mb-4"
+                                                                    data-toggle="modal" data-target="#modal-print-z">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
                                                                 </button>
@@ -309,10 +346,13 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
-                                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
+                                                                            <div
+                                                                                class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input autocomplete="off" type="checkbox"
+                                                                                    class="custom-control-input reject-check-all form-control"
                                                                                     id="reject-check-all">
-                                                                                <label class="custom-control-label" for="reject-check-all"></label>
+                                                                                <label class="custom-control-label"
+                                                                                    for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
                                                                         <th>No.</th>
@@ -328,7 +368,9 @@
                                                     <div class="tab-pane" id="tab-history">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button type="button" class=" btn mx-2 btn-success mb-4"
+                                                                    data-toggle="modal"
+                                                                    data-target="#modal-print-table-y">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
@@ -357,7 +399,9 @@
                                                     <div class="tab-pane" id="tab-not-passed">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button type="button" class=" btn mx-2 btn-success mb-4"
+                                                                    data-toggle="modal"
+                                                                    data-target="#modal-print-table-y">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
@@ -416,8 +460,11 @@
                                         <tr>
                                             <th>
                                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input autocomplete="off" type="checkbox" class="custom-control-input ultraviolet-finish-check-all form-control" id="ultraviolet-finish-check-all">
-                                                    <label class="custom-control-label" for="ultraviolet-finish-check-all"></label>
+                                                    <input autocomplete="off" type="checkbox"
+                                                        class="custom-control-input ultraviolet-finish-check-all form-control"
+                                                        id="ultraviolet-finish-check-all">
+                                                    <label class="custom-control-label"
+                                                        for="ultraviolet-finish-check-all"></label>
                                                 </div>
                                             </th>
                                             <th>No.</th>
@@ -437,8 +484,10 @@
                         </div>
                     </div>
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="button-cancel-view btn btn-lg btn-outline-light">Batal</button>
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-y" class="button-add-finish btn btn-lg btn-primary">Next<em
+                        <button type="button" data-dismiss="modal" data-toggle="modal"
+                            class="button-cancel-view btn btn-lg btn-outline-light">Batal</button>
+                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-y"
+                            class="button-add-finish btn btn-lg btn-primary">Next<em
                                 class="icon ni ni-arrow-long-right ml-2"></em></button>
                     </div>
                 </div>
@@ -461,9 +510,12 @@
                 <div class="modal-body">
                     <div class="print-finish"></div>
                     <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-table-y" class="button-cancel-print btn btn-lg btn-outline-light"><em
+                        <button type="button" data-dismiss="modal" data-toggle="modal"
+                            data-target="#modal-print-table-y"
+                            class="button-cancel-print btn btn-lg btn-outline-light"><em
                                 class="icon ni ni-arrow-long-left mr-2"></em>Kembali</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
+                        <button type="submit" class="button-save btn btn-lg btn-primary"><em
+                                class="icon ni ni-printer mr-2"></em>Print</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -605,7 +657,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -816,7 +869,25 @@
                                 orderable: false,
                                 searchable: false
                             }
-                        ]
+                        ],
+                        columnDefs: [{
+                                width: 200,
+                                targets: 4
+                            },
+                            {
+                                width: 50,
+                                targets: 5
+                            },
+                            {
+                                width: 200,
+                                targets: 6
+                            },
+                            {
+                                width: 200,
+                                targets: 7
+                            }
+                        ],
+                        // fixedColumns: true
                     });
                 },
                 error: function(data, xhr, status, error) {
@@ -1208,15 +1279,21 @@
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('idx'));
                 });
-                var url_print_all = "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_print_all =
+                    "{{ route('view-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all_without_save = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
-                var url_print_all_without_save = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                var url_print_all_without_save =
+                    "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
-                url_print_all_without_save = url_print_all_without_save.replace(':number', new_checksackdata);
-                url_print_all_without_save = url_print_all_without_save.replace(':share_line', '{{ $dataShareLine->id }}');
-                url_print_all_without_save = url_print_all_without_save.replace(':production', '{{ $dataUltraviolet->id }}');
-                url_print_all_without_save = url_print_all_without_save.replace(':label', '{{ $dataUltraviolet->id_label }}');
+                url_print_all_without_save = url_print_all_without_save.replace(':number',
+                    new_checksackdata);
+                url_print_all_without_save = url_print_all_without_save.replace(':share_line',
+                    '{{ $dataShareLine->id }}');
+                url_print_all_without_save = url_print_all_without_save.replace(':production',
+                    '{{ $dataUltraviolet->id }}');
+                url_print_all_without_save = url_print_all_without_save.replace(':label',
+                    '{{ $dataUltraviolet->id_label }}');
                 $.ajax({
                     url: url_print_all,
                     type: 'GET',
@@ -1355,9 +1432,11 @@
                     total_sack.push(parseInt($(this).find('.total-sack').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
                 });
-                var url_update_all = "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
+                var url_update_all =
+                    "{{ route('store-print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
-                var url_print_all = "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
+                var url_print_all =
+                    "{{ route('print-label-y') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = sid.join(separator);
                 url_print_all = url_print_all.replace(':number', new_checksackdata);
@@ -1444,7 +1523,8 @@
                 var url_print_all_reject =
                     "{{ route('store-print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
                 //var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}";
-                var url_print_all = "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number&status=:status";
+                var url_print_all =
+                    "{{ route('print-label-z') }}?share_line=:share_line&production=:production&label=:label&number=:number&status=:status";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
                 url_print_all = url_print_all.replace(':number', new_checksackdata);
@@ -1570,10 +1650,13 @@
                 });
                 var not_passed_berat_netto_sorting = parseFloat($('#not-passed-berat-netto-sorting-' + idx)
                     .val()) || 0;
-                var not_passed_berat_bruto = parseFloat($('#not-passed-berat-bruto-ultraviolet-' + idx).val()) || 0;
-                var not_passed_berat_timbangan = parseFloat($('#not-passed-berat-keranjang-ultraviolet-' + idx)
+                var not_passed_berat_bruto = parseFloat($('#not-passed-berat-bruto-ultraviolet-' + idx)
                     .val()) || 0;
-                var not_passed_berat_netto = parseFloat($('#not-passed-berat-netto-ultraviolet-' + idx).val()) || 0;
+                var not_passed_berat_timbangan = parseFloat($('#not-passed-berat-keranjang-ultraviolet-' +
+                        idx)
+                    .val()) || 0;
+                var not_passed_berat_netto = parseFloat($('#not-passed-berat-netto-ultraviolet-' + idx)
+                    .val()) || 0;
                 var not_passed_susut = parseFloat($('#not-passed-susut-ultraviolet-' + idx).val()) || 0;
                 var not_passed_total_weight = parseFloat($('#not-passed-total-weight-' + idx).html()) || 0;
                 total_netto_not_passed = not_passed_berat_bruto - not_passed_berat_timbangan;
@@ -1609,7 +1692,8 @@
                     });
                     $('#not-passed-berat-netto-ultraviolet-' + idx).val(total_netto_not_passed);
                     $('#not-passed-susut-ultraviolet-' + idx).val(total_susut_reject);
-                    $('#not-passed-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                    $('#not-passed-print-button-' + idx).removeClass('disabled').removeAttr(
+                        'disabled',
                         'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
@@ -1621,10 +1705,12 @@
                 var total_weight = $(this).closest('tr').find('.total-weight').html();
                 var product_name = $(this).closest('tr').find('.product-name').html();
                 var berat_bruto_ultraviolet = $(this).closest('tr').find('.berat-bruto-ultraviolet').val();
-                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet').val();
+                var berat_keranjang_ultraviolet = $(this).closest('tr').find('.berat-keranjang-ultraviolet')
+                    .val();
                 var berat_netto_ultraviolet = $(this).closest('tr').find('.berat-netto-ultraviolet').val();
                 var susut_ultraviolet = $(this).closest('tr').find('.susut-ultraviolet').val();
-                var url_save = '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}';
+                var url_save =
+                    '{{ route('tambah-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}';
                 //url_save = url_save.replace(':sid', sid);
                 $.ajax({
                     url: url_save,
@@ -1774,7 +1860,8 @@
                 var id_share_line = '{{ $dataForPrintUltraviolet->id }}';
                 var id_production = '{{ $dataForPrintUltraviolet->id_production }}';
                 var id_label = '{{ $dataForPrintUltraviolet->id_label }}';
-                var url = '{{ route('ultraviolet-day') }}?share_line=:share_line&production=:production&label=:label';
+                var url =
+                    '{{ route('ultraviolet-day') }}?share_line=:share_line&production=:production&label=:label';
                 url = url.replace(':share_line', id_share_line);
                 url = url.replace(':production', id_production);
                 url = url.replace(':label', id_label);
