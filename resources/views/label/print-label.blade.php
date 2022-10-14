@@ -33,7 +33,7 @@
         }
 
         .lot-number {
-            font-size: 5.5mm;
+            font-size: 5mm;
             font-weight: 500;
             line-height: 10mm;
 
@@ -53,7 +53,7 @@
             <small class="good-name">{{ $printDetailLabel->nama_bahan_baku }}</small>
             <hr>
             <small class="lot-number"><b>Lot Number :</b> {{ $printDetailLabel->label_detail }}</small>
-            <div class="code">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 2.3, 80) !!}</div>
+            <div class="code">{!! DNS1D::getBarcodeSVG($printDetailLabel->label_detail_barcode, 'C128', 1.7, 80) !!}</div>
         </div>
     </section>
 
