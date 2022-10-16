@@ -1601,30 +1601,10 @@
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                     $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
                 }).on('keyup', function() {
-                    let inputStart, inputStop;
-                    $('#finish-berat-keranjang-ultraviolet-' + idx)[0].onpaste = e => e
-                        .preventDefault();
-                    var lastInput;
-                    let checkValidity = () => {
-                        if ($('#finish-berat-keranjang-ultraviolet-' + idx).val().length < 1) {
-                            $('#finish-berat-keranjang-ultraviolet-' + idx).val('');
-                        } else {}
-                        timeout = false;
-                    }
-                    let timeout = false;
-                    $('#finish-berat-keranjang-ultraviolet-' + idx).keypress(function(e) {
-                        if (performance.now() - lastInput > 50) {
-                            $('#finish-berat-keranjang-ultraviolet-' + idx).val('');
-                        }
-                        lastInput = performance.now();
-                        if (!timeout) {
-                            timeout = setTimeout(checkValidity, 50);
-                        }
-                    });
+                    $('#finish-berat-keranjang-ultraviolet-' + idx)[0].onpaste = e => e.preventDefault();
                     $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                     $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
-                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
-                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 var not_passed_berat_netto_sorting = parseFloat($('#not-passed-berat-netto-sorting-' + idx)
                     .val()) || 0;
@@ -1679,31 +1659,10 @@
                     $('#not-passed-berat-netto-ultraviolet-' + idx).val(total_netto_not_passed);
                     $('#not-passed-susut-ultraviolet-' + idx).val(total_susut_reject);
                 }).on('keyup', function() {
-                    let inputStart, inputStop;
-                    $('#not-passed-berat-keranjang-ultraviolet-' + idx)[0].onpaste = e => e
-                        .preventDefault();
-                    var lastInput;
-                    let checkValidity = () => {
-                        if ($('#not-passed-berat-keranjang-ultraviolet-' + idx).val().length < 1) {
-                            $('#not-passed-berat-keranjang-ultraviolet-' + idx).val('');
-                        } else {}
-                        timeout = false;
-                    }
-                    let timeout = false;
-                    $('#not-passed-berat-keranjang-ultraviolet-' + idx).keypress(function(e) {
-                        if (performance.now() - lastInput > 50) {
-                            $('#not-passed-berat-keranjang-ultraviolet-' + idx).val('');
-                        }
-                        lastInput = performance.now();
-                        if (!timeout) {
-                            timeout = setTimeout(checkValidity, 50);
-                        }
-                    });
+                    $('#not-passed-berat-keranjang-ultraviolet-' + idx)[0].onpaste = e => e.preventDefault();
                     $('#not-passed-berat-netto-ultraviolet-' + idx).val(total_netto_not_passed);
                     $('#not-passed-susut-ultraviolet-' + idx).val(total_susut_reject);
-                    $('#not-passed-print-button-' + idx).removeClass('disabled').removeAttr(
-                        'disabled',
-                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#not-passed-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
             $(document).on('click', '.printed', function(e) {
