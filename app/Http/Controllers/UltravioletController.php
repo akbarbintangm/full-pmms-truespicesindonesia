@@ -507,13 +507,13 @@ class UltravioletController extends Controller
                 $brutoUV = '
                     <div class="form-group">
                         <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-berat-bruto-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][berat_bruto_ultraviolet]" type="number"
-                            class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0">
+                            class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0">
                     </div>
                 ';
                 $cartUV = '
                     <div class="form-group">
                         <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-berat-keranjang-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][berat_keranjang_ultraviolet]" type="number"
-                            class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0">
+                            class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0">
                     </div>
                 ';
                 $nettoUV = '
@@ -747,13 +747,13 @@ class UltravioletController extends Controller
                 ->addColumn('bruto', function ($row) {
                     return '<div class="form-group">
                         <input data-id="'.$row->no_bagian.'" data-idx="'.$row->no_bagian.'" id="not-passed-berat-bruto-ultraviolet-'.$row->no_bagian.'" name="ultraviolet['.$row->no_bagian.'][berat_bruto_ultraviolet]" type="number"
-                            class="berat-bruto-ultraviolet input-control input-not-passed form-control form-control-lg form-control-outlined" placeholder="0" value="0">
+                            class="berat-bruto-ultraviolet input-control input-not-passed form-control form-control-lg form-control-outlined" placeholder="0">
                     </div>';
                 })
                 ->addColumn('keranjang', function ($row) {
                     return '<div class="form-group">
                         <input data-id="'.$row->no_bagian.'" data-idx="'.$row->no_bagian.'" id="not-passed-berat-keranjang-ultraviolet-'.$row->no_bagian.'" name="ultraviolet['.$row->no_bagian.'][berat_keranjang_ultraviolet]" type="number"
-                            class="berat-keranjang-ultraviolet input-control input-not-passed form-control form-control-lg form-control-outlined" placeholder="0" value="0">
+                            class="berat-keranjang-ultraviolet input-control input-not-passed form-control form-control-lg form-control-outlined" placeholder="0">
                     </div>';
                 })
                 ->addColumn('netto', function ($row) {

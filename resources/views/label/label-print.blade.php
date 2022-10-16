@@ -230,7 +230,7 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="number" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="text" class="form-control">
                                     </div>
                                 </div>
                             </div>
