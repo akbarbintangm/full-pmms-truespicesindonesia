@@ -293,13 +293,14 @@
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        {{-- <th>No. Sak</th>
+                                                                        <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
@@ -314,13 +315,14 @@
                                                             <table class="display table w-100 table-reject">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        {{-- <th>No. Sak</th>
+                                                                        <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
@@ -335,8 +337,8 @@
                                                             <table class="display table w-100 table-reject-view">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        {{-- <th>No. Sak</th>
+                                                                        <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                     </tr>
@@ -350,8 +352,8 @@
                                                             <table class="display table w-100 table-susut">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        {{-- <th>No. Sak</th>
+                                                                        <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
@@ -434,12 +436,12 @@
                                                             <label class="custom-control-label" for="finish-check-all"></label>
                                                         </div>
                                                     </th>
-                                                    <th>No. Sak</th>
-                                                    <th>Barcode</th>
+                                                    {{-- <th>No. Sak</th>
+                                                    <th>Barcode</th> --}}
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto (Kg)</th>
-                                                    <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Kg)</th>
+                                                    <th>Total Berat Bruto (Kg)</th>
+                                                    <th>Total Berat Keranjang (Kg)</th>
+                                                    <th>Total Berat Netto (Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
@@ -463,11 +465,11 @@
                                                         </div>
                                                     </th>
                                                     <th>No. Sak</th>
-                                                    <th>Barcode</th>
-                                                    <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
-                                                    <th>Berat Keranjang (Kg)</th>
-                                                    <th>Berat Netto (Setelah Sortir = Kg)</th>
+                                                    {{-- <th>Barcode</th>
+                                                    <th>By Product</th> --}}
+                                                    <th>Total Berat Bruto (Setelah Sortir = Kg)</th>
+                                                    <th>Total Berat Keranjang (Kg)</th>
+                                                    <th>Total Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
                                             </thead>
@@ -748,18 +750,19 @@
                 headers: {
                     'CSRFToken': token
                 },
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
+                columns: [
+                    /* {
+                                            data: 'no_bagian',
+                                            name: 'cuttings.no_bagian',
+                                            orderable: true,
+                                            searchable: true
+                                        },
+                                        {
+                                            data: 'label_detail',
+                                            name: 'label_details.label_detail',
+                                            orderable: true,
+                                            searchable: true
+                                        }, */
                     {
                         data: 'produk_bahan_baku',
                         name: 'cuttings.produk_bahan_baku',
@@ -787,6 +790,12 @@
                     {
                         data: 'berat_netto_cutting',
                         name: 'cuttings.berat_netto_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut_cutting',
+                        name: 'cuttings.susut_cutting',
                         orderable: true,
                         searchable: true
                     },
@@ -819,18 +828,19 @@
                 headers: {
                     'CSRFToken': token
                 },
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
+                columns: [
+                    /* {
+                                            data: 'no_bagian',
+                                            name: 'cuttings.no_bagian',
+                                            orderable: true,
+                                            searchable: true
+                                        },
+                                        {
+                                            data: 'label_detail',
+                                            name: 'label_details.label_detail',
+                                            orderable: true,
+                                            searchable: true
+                                        }, */
                     {
                         data: 'produk_bahan_baku',
                         name: 'cuttings.produk_bahan_baku',
@@ -858,6 +868,12 @@
                     {
                         data: 'berat_netto_cutting',
                         name: 'cuttings.berat_netto_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut_cutting',
+                        name: 'cuttings.susut_cutting',
                         orderable: true,
                         searchable: true
                     },
@@ -890,18 +906,19 @@
                 headers: {
                     'CSRFToken': token
                 },
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
+                columns: [
+                    /* {
+                                            data: 'no_bagian',
+                                            name: 'cuttings.no_bagian',
+                                            orderable: true,
+                                            searchable: true
+                                        },
+                                        {
+                                            data: 'label_detail',
+                                            name: 'label_details.label_detail',
+                                            orderable: true,
+                                            searchable: true
+                                        }, */
                     {
                         data: 'produk_bahan_baku',
                         name: 'cuttings.produk_bahan_baku',
@@ -922,18 +939,19 @@
                 processing: true,
                 serverSide: true,
                 ajax: '{{ route('all-shrink-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
-                columns: [{
-                        data: 'no_bagian',
-                        name: 'cuttings.no_bagian',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'label_detail',
-                        name: 'label_details.label_detail',
-                        orderable: true,
-                        searchable: true
-                    },
+                columns: [
+                    /* {
+                                            data: 'no_bagian',
+                                            name: 'cuttings.no_bagian',
+                                            orderable: true,
+                                            searchable: true
+                                        },
+                                        {
+                                            data: 'label_detail',
+                                            name: 'label_details.label_detail',
+                                            orderable: true,
+                                            searchable: true
+                                        }, */
                     {
                         data: 'produk_bahan_baku',
                         name: 'cuttings.produk_bahan_baku',
@@ -977,7 +995,7 @@
                         orderable: false,
                         searchable: false
                     },
-                    {
+                    /* {
                         data: 'no_bagian',
                         name: 'sortings.no_bagian',
                         orderable: true,
@@ -988,7 +1006,7 @@
                         name: 'label_details.label_detail',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'produk_bahan_baku',
                         name: 'sortings.produk_bahan_baku',
@@ -1036,7 +1054,7 @@
                         orderable: false,
                         searchable: false
                     },
-                    {
+                    /* {
                         data: 'no_bagian',
                         name: 'sortings.no_bagian',
                         orderable: true,
@@ -1047,7 +1065,7 @@
                         name: 'label_details.label_detail',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'produk_bahan_baku',
                         name: 'sortings.produk_bahan_baku',
@@ -1394,15 +1412,18 @@
                     idxmax = idxmax < value ? value : idxmax;
                 });
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-cutting-' + idx).val()) || 0;
-                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-cutting-' + idx)
-                    .val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-cutting-' + idx).val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-cutting-' + idx).val()) || 0;
+                var finish_total_sorting = parseFloat($('#finish-netto-sorting-' + idx).html()) || 0;
                 total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                total_susut_finish = finish_total_sorting - total_netto_finish;
                 $('#finish-berat-netto-cutting-' + idx).val(total_netto_finish);
+                $('#finish-susut-cutting-' + idx).val(total_susut_finish);
                 $('#finish-berat-bruto-cutting-' + idx).on('click', function() {
                     $(this).select().val('');
                 }).on('change', function() {
                     $('#finish-berat-netto-cutting-' + idx).val(total_netto_finish);
+                    $('#finish-susut-cutting-' + idx).val(total_susut_finish);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#finish-berat-bruto-cutting-' + idx)[0].onpaste = e => e.preventDefault();
@@ -1424,6 +1445,7 @@
                         }
                     });
                     $('#finish-berat-netto-cutting-' + idx).val(total_netto_finish);
+                    $('#finish-susut-cutting-' + idx).val(total_susut_finish);
                     $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
                         'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
@@ -1431,12 +1453,16 @@
                 var reject_berat_timbangan = parseFloat($('#reject-berat-keranjang-cutting-' + idx)
                     .val()) || 0;
                 var reject_berat_netto = parseFloat($('#reject-berat-netto-cutting-' + idx).val()) || 0;
+                var reject_total_sorting = parseFloat($('#reject-netto-sorting-' + idx).html()) || 0;
                 total_netto_reject = reject_berat_bruto - reject_berat_timbangan;
+                total_susut_reject = reject_total_sorting - total_netto_reject;
                 $('#reject-berat-netto-cutting-' + idx).val(total_netto_reject);
+                $('#reject-susut-cutting-' + idx).val(total_susut_reject);
                 $('#reject-berat-bruto-cutting-' + idx).on('click', function() {
                     $(this).select().val('');
                 }).on('change', function() {
                     $('#reject-berat-netto-cutting-' + idx).val(total_netto_reject);
+                    $('#reject-susut-cutting-' + idx).val(total_susut_reject);
                 }).on('keyup', function() {
                     let inputStart, inputStop;
                     $('#reject-berat-bruto-cutting-' + idx)[0].onpaste = e => e.preventDefault();
@@ -1458,6 +1484,7 @@
                         }
                     });
                     $('#reject-berat-netto-cutting-' + idx).val(total_netto_reject);
+                    $('#reject-susut-cutting-' + idx).val(total_susut_reject);
                     $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
                         'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });

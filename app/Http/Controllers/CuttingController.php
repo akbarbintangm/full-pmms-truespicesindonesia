@@ -220,7 +220,7 @@ class CuttingController extends Controller
                 ->whereNot('cuttings.status',4);
             return Datatables::of($dataFinishCutting)
                 ->addIndexColumn()
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $data = '';
                     $data .= $row->no_bagian;
                     return $data;
@@ -229,16 +229,17 @@ class CuttingController extends Controller
                     $data = '';
                     $data .= $row->label_detail;
                     return $data;
-                })
+                }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $data = '';
+                    /* $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
                         $data .= $row->produk_bahan_baku . ' (Cutting)';
                         return $data;
                     } else {
                         $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
-                    }
+                    } */
+                    return $row->produk_bahan_baku;
                 })
                 ->addColumn('sorting_netto', function ($row) {
                     $sortingNetto = DB::table('sortings')
@@ -246,15 +247,15 @@ class CuttingController extends Controller
                         ->where('sortings.id_share_line',$row->id_share_line)
                         ->where('sortings.id_production',$row->id_production)
                         ->where('sortings.id_label',$row->id_label)
-                        ->where('sortings.no_bagian',$row->no_bagian)
+                        //->where('sortings.no_bagian',$row->no_bagian)
                         ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.total_reproses',$row->total_reproses)
+                        //->where('sortings.total_reproses',$row->total_reproses)
                         ->where('sortings.status_sorting',1)
                         ->pluck('sortings.berat_netto_sorting')
-                        ->first();
+                        ->sum();
                     if($sortingNetto) {
                         $data = '';
-                        $data .= $sortingNetto.' Kg';
+                        $data .= '<b id="finish-netto-sorting-'.$row->id.'">'.$sortingNetto.'</b> <b>Kg</b>';
                         return $data;
                     } else {
                         $data = '0 Kg';
@@ -279,6 +280,12 @@ class CuttingController extends Controller
                     $dataFinishCutting['berat_netto_cutting'] = $row->berat_netto_cutting;
                     return view('components.production.cutting.finish.berat-netto-cutting', $dataFinishCutting);
                 })
+                ->addColumn('susut_cutting', function ($row) {
+                    $dataFinishCutting['id'] = $row->id;
+                    $dataFinishCutting['no_bagian'] = $row->no_bagian;
+                    $dataFinishCutting['susut_cutting'] = $row->susut_cutting;
+                    return view('components.production.cutting.finish.susut-cutting', $dataFinishCutting);
+                })
                 ->addColumn('status', function ($row) {
                     $dataFinishCutting['id'] = $row->id;
                     $dataFinishCutting['no_bagian'] = $row->no_bagian;
@@ -299,13 +306,14 @@ class CuttingController extends Controller
                     return view('components.production.cutting.finish.button-reset', $dataFinishCutting);
                 })
                 ->rawColumns([
-                    'no_bagian',
-                    'label_detail',
+                    /* 'no_bagian',
+                    'label_detail', */
                     'produk_bahan_baku',
                     'sorting_netto',
                     'berat_bruto_cutting',
                     'berat_keranjang_cutting',
                     'berat_netto_cutting',
+                    'susut_cutting',
                     'status',
                     'save',
                     'reset'
@@ -355,7 +363,7 @@ class CuttingController extends Controller
                 ->whereNot('cuttings.status',4);
             return Datatables::of($dataRejectCutting)
                 ->addIndexColumn()
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $data = '';
                     $data .= $row->no_bagian;
                     return $data;
@@ -364,16 +372,17 @@ class CuttingController extends Controller
                     $data = '';
                     $data .= $row->label_detail;
                     return $data;
-                })
+                }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $data = '';
+                    /* $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
                         $data .= $row->produk_bahan_baku . ' (Cutting)';
                         return $data;
                     } else {
                         $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
-                    }
+                    } */
+                    return $row->produk_bahan_baku;
                 })
                 ->addColumn('sorting_netto', function ($row) {
                     $sortingNetto = DB::table('sortings')
@@ -381,15 +390,15 @@ class CuttingController extends Controller
                         ->where('sortings.id_share_line',$row->id_share_line)
                         ->where('sortings.id_production',$row->id_production)
                         ->where('sortings.id_label',$row->id_label)
-                        ->where('sortings.no_bagian',$row->no_bagian)
+                        //->where('sortings.no_bagian',$row->no_bagian)
                         ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.total_reproses',$row->total_reproses)
+                        //->where('sortings.total_reproses',$row->total_reproses)
                         ->where('sortings.status_sorting',0)
                         ->pluck('sortings.berat_netto_sorting')
-                        ->first();
+                        ->sum();
                     if($sortingNetto) {
                         $data = '';
-                        $data .= $sortingNetto.' Kg';
+                        $data .= '<b id="reject-netto-sorting-'.$row->id.'">'.$sortingNetto.'</b> <b>Kg</b>';
                         return $data;
                     } else {
                         $data = '0 Kg';
@@ -414,6 +423,12 @@ class CuttingController extends Controller
                     $dataRejectCutting['berat_netto_cutting'] = $row->berat_netto_cutting;
                     return view('components.production.cutting.reject.berat-netto-cutting', $dataRejectCutting);
                 })
+                ->addColumn('susut_cutting', function ($row) {
+                    $dataRejectCutting['id'] = $row->id;
+                    $dataRejectCutting['no_bagian'] = $row->no_bagian;
+                    $dataRejectCutting['susut_cutting'] = $row->susut_cutting;
+                    return view('components.production.cutting.reject.susut-cutting', $dataRejectCutting);
+                })
                 ->addColumn('status', function ($row) {
                     $dataRejectCutting['id'] = $row->id;
                     $dataRejectCutting['no_bagian'] = $row->no_bagian;
@@ -434,13 +449,14 @@ class CuttingController extends Controller
                     return view('components.production.cutting.reject.button-reset', $dataRejectCutting);
                 })
                 ->rawColumns([
-                    'no_bagian',
-                    'label_detail',
+                    /* 'no_bagian',
+                    'label_detail', */
                     'produk_bahan_baku',
                     'sorting_netto',
                     'berat_bruto_cutting',
                     'berat_keranjang_cutting',
                     'berat_netto_cutting',
+                    'susut_cutting',
                     'status',
                     'save',
                     'reset'
@@ -490,7 +506,7 @@ class CuttingController extends Controller
                 ->whereNot('cuttings.status',4);
             return Datatables::of($dataRejectCutting)
                 ->addIndexColumn()
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $data = '';
                     $data .= $row->no_bagian;
                     return $data;
@@ -499,7 +515,7 @@ class CuttingController extends Controller
                     $data = '';
                     $data .= $row->label_detail;
                     return $data;
-                })
+                }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
@@ -514,8 +530,8 @@ class CuttingController extends Controller
                     return $row->susut_cutting . ' Kg';
                 })
                 ->rawColumns([
-                    'no_bagian',
-                    'label_detail',
+                    /* 'no_bagian',
+                    'label_detail', */
                     'produk_bahan_baku',
                     'susut_cutting',
                 ])
@@ -561,7 +577,7 @@ class CuttingController extends Controller
                 ->whereNot('cuttings.status',4);
             return Datatables::of($dataShrinkCutting)
                 ->addIndexColumn()
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $data = '';
                     $data .= $row->no_bagian;
                     return $data;
@@ -570,7 +586,7 @@ class CuttingController extends Controller
                     $data = '';
                     $data .= $row->label_detail;
                     return $data;
-                })
+                }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
                     $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
@@ -629,12 +645,12 @@ class CuttingController extends Controller
                         ->where('sortings.id_share_line', $row->id_share_line)
                         ->where('sortings.id_production', $row->id_production)
                         ->where('sortings.id_label', $row->id_label)
-                        ->where('sortings.no_bagian',$row->no_bagian)
+                        //->where('sortings.no_bagian',$row->no_bagian)
                         ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.total_reproses',$row->total_reproses)
+                        //->where('sortings.total_reproses',$row->total_reproses)
                         ->whereNotIn('sortings.status',[2])
                         ->pluck('sortings.berat_netto_sorting')
-                        ->first();
+                        ->sum();
                     $data = '';
                     $data .= $sortingNettoShrink.' Kg';
                     return $data;
@@ -645,8 +661,8 @@ class CuttingController extends Controller
                     return $data;
                 })
                 ->rawColumns([
-                    'no_bagian',
-                    'label_detail',
+                    /* 'no_bagian',
+                    'label_detail', */
                     'produk_bahan_baku',
                     'finish_netto',
                     'reject_netto',
@@ -841,7 +857,8 @@ class CuttingController extends Controller
                 ->whereNot('sortings.berat_bruto_sorting',0)
                 ->whereNot('sortings.berat_keranjang_sorting',0)
                 ->whereNot('sortings.berat_netto_sorting',0)
-                ->whereNotIn('sortings.status',[1,2,3]);
+                ->whereNotIn('sortings.status',[1,2,3])
+                ->groupBy('sortings.produk_bahan_baku');
             return Datatables::of($dataFinishSorting)
                 ->addIndexColumn()
                 ->addColumn('check', function($row){
@@ -849,7 +866,7 @@ class CuttingController extends Controller
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     return view('components.production.cutting.finish-sorting.check-button', $dataFinishSorting);
                 })
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $data = '';
                     $data .= $row->no_bagian;
                     return $data;
@@ -858,33 +875,40 @@ class CuttingController extends Controller
                     $data = '';
                     $data .= $row->label_detail;
                     return $data;
-                })
+                }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $data = '';
+                    /* $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
                         $data .= $row->produk_bahan_baku;
                         return $data;
                     } else {
                         $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
                         return $data;
-                    }
+                    } */
+                    return $row->produk_bahan_baku;
                 })
                 ->addColumn('berat_bruto_sorting', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
-                    $dataFinishSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
+                    $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    $totalBruto = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',1)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_bruto_sorting')->sum();
+                    $dataFinishSorting['berat_bruto_sorting'] = $totalBruto;
                     return view('components.production.cutting.finish-sorting.berat-bruto-sortir', $dataFinishSorting);
                 })
                 ->addColumn('berat_keranjang_sorting', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
-                    $dataFinishSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
+                    $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    $totalCart = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',1)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_keranjang_sorting')->first();
+                    $dataFinishSorting['berat_keranjang_sorting'] = $totalCart;
                     return view('components.production.cutting.finish-sorting.berat-keranjang-sortir', $dataFinishSorting);
                 })
                 ->addColumn('berat_netto_sorting', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
-                    $dataFinishSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
+                    $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
+                    $totalNetto = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',1)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_netto_sorting')->sum();
+                    $dataFinishSorting['berat_netto_sorting'] = $totalNetto;
                     return view('components.production.cutting.finish-sorting.berat-netto-sortir', $dataFinishSorting);
                 })
                 ->addColumn('status', function ($row) {
@@ -895,8 +919,8 @@ class CuttingController extends Controller
                 })
                 ->rawColumns([
                     'check',
-                    'no_bagian',
-                    'label_detail',
+                    /* 'no_bagian',
+                    'label_detail', */
                     'produk_bahan_baku',
                     'berat_bruto_sorting',
                     'berat_keranjang_sorting',
@@ -946,7 +970,8 @@ class CuttingController extends Controller
                 ->whereNot('sortings.berat_bruto_sorting',0)
                 ->whereNot('sortings.berat_keranjang_sorting',0)
                 ->whereNot('sortings.berat_netto_sorting',0)
-                ->whereNotIn('sortings.status',[1,2,3]);
+                ->whereNotIn('sortings.status',[1,2,3])
+                ->groupBy('sortings.produk_bahan_baku');
             return Datatables::of($dataRejectSorting)
                 ->addIndexColumn()
                 ->addColumn('check', function($row){
@@ -954,7 +979,7 @@ class CuttingController extends Controller
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     return view('components.production.cutting.reject-sorting.check-button', $dataRejectSorting);
                 })
-                ->addColumn('no_bagian', function ($row) {
+                /* ->addColumn('no_bagian', function ($row) {
                     $data = '';
                     $data .= $row->no_bagian;
                     return $data;
@@ -963,33 +988,37 @@ class CuttingController extends Controller
                     $data = '';
                     $data .= $row->label_detail;
                     return $data;
-                })
+                }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $data = '';
+                    /* $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
                         $data .= $row->produk_bahan_baku;
                         return $data;
                     } else {
                         $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.')';
                         return $data;
-                    }
+                    } */
+                    return $row->produk_bahan_baku;
                 })
                 ->addColumn('berat_bruto_sorting', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
-                    $dataRejectSorting['berat_bruto_sorting'] = $row->berat_bruto_sorting;
+                    $totalBruto = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',0)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_bruto_sorting')->sum();
+                    $dataRejectSorting['berat_bruto_sorting'] = $totalBruto;
                     return view('components.production.cutting.reject-sorting.berat-bruto-sortir', $dataRejectSorting);
                 })
                 ->addColumn('berat_keranjang_sorting', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
-                    $dataRejectSorting['berat_keranjang_sorting'] = $row->berat_keranjang_sorting;
+                    $totalCart = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',0)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_keranjang_sorting')->sum();
+                    $dataRejectSorting['berat_keranjang_sorting'] = $totalCart;
                     return view('components.production.cutting.reject-sorting.berat-keranjang-sortir', $dataRejectSorting);
                 })
                 ->addColumn('berat_netto_sorting', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
-                    $dataRejectSorting['berat_netto_sorting'] = $row->berat_netto_sorting;
+                    $totalNetto = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',0)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_netto_sorting')->sum();
+                    $dataRejectSorting['berat_netto_sorting'] = $totalNetto;
                     return view('components.production.cutting.reject-sorting.berat-netto-sortir', $dataRejectSorting);
                 })
                 ->addColumn('status', function ($row) {
@@ -1000,8 +1029,8 @@ class CuttingController extends Controller
                 })
                 ->rawColumns([
                     'check',
-                    'no_bagian',
-                    'label_detail',
+                    /* 'no_bagian',
+                    'label_detail', */
                     'produk_bahan_baku',
                     'berat_bruto_sorting',
                     'berat_keranjang_sorting',
@@ -1022,20 +1051,7 @@ class CuttingController extends Controller
             $productLists = implode(',',$products);
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             foreach ($products as $key=>$product) {
-                $pluck_no_bagian[] = DB::table('sortings')
-                    ->where('id', $product)
-                    ->where('id_share_line', $id)
-                    ->where('id_production', $idp)
-                    ->where('id_label', $idl)
-                    ->pluck('no_bagian')
-                    ->first();
-                $pluck_no_urut[] = DB::table('sortings')
-                    ->where('id', $product)
-                    ->where('id_share_line', $id)
-                    ->where('id_production', $idp)
-                    ->where('id_label', $idl)
-                    ->pluck('no_urut')
-                    ->first();
+                $newKey = $key+1;
                 $pluck_product[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
@@ -1043,34 +1059,49 @@ class CuttingController extends Controller
                     ->where('id_label', $idl)
                     ->pluck('produk_bahan_baku')
                     ->first();
-                $pluck_status_sorting[] = DB::table('sortings')
+                /* $pluck_no_bagian[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
+                    ->pluck('no_bagian')
+                    ->first(); */
+                /* $pluck_no_urut[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('no_urut')
+                    ->first(); */
+                /* $pluck_product[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('produk_bahan_baku')
+                    ->first(); */
+                $pluck_status_sorting[] = DB::table('sortings')
+                    /* ->where('id', $product) */
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('produk_bahan_baku',$pluck_product[$key])
                     ->pluck('status_sorting')
                     ->first();
                 $get_latest_reprocess[] = DB::table('sortings')
+                    /* ->where('id', $product) */
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
-                    ->where('id', $product)
+                    ->where('produk_bahan_baku',$pluck_product[$key])
                     ->pluck('total_reproses')
-                    ->first();
-                $get_netto_sorting[] = DB::table('sortings')
-                    ->select('sortings.*')
-                    ->where('sortings.id_share_line', $id)
-                    ->where('sortings.id_production', $idp)
-                    ->where('sortings.id_label', $idl)
-                    ->where('sortings.id',$product)
-                    ->pluck('sortings.berat_netto_sorting')
                     ->first();
                 $dataCutting[] = [
                     'id_share_line' => $id,
                     'id_production' => $idp,
                     'id_label' => $idl,
-                    'no_bagian' => $pluck_no_bagian[$key],
-                    'no_urut' => $pluck_no_urut[$key],
+                    'no_bagian' => /* $pluck_no_bagian[$key] */ $newKey,
+                    'no_urut' => /* $pluck_no_urut[$key] */ $newKey,
                     'produk_bahan_baku' => $pluck_product[$key],
                     'berat_bruto_cutting' => 0,
                     'berat_keranjang_cutting' => 0,
@@ -1086,7 +1117,7 @@ class CuttingController extends Controller
                 ];
                 $historyDataCutting[] = [
                     'name_history' => 'Add Cutting Finish',
-                    'content_history' => 'Tambah Cutting Finish - '.$pluck_label.' - '.$pluck_no_bagian[$key].' - '.$pluck_product[$key],
+                    'content_history' => 'Tambah Cutting Finish - '.$pluck_label.' - './* $pluck_no_bagian[$key] */ $newKey.' - '.$pluck_product[$key],
                     'alert_history' => 'success',
                     'action_history' => 'plus',
                     'status' => 1,
@@ -1097,7 +1128,7 @@ class CuttingController extends Controller
                 ];
                 $historyDataUpdateSorting[] = [
                     'name_history' => 'Update Sorting Finish',
-                    'content_history' => 'Update Sortir Finish - '.$pluck_label.' - '.$pluck_no_bagian[$key].' - '.$pluck_product[$key],
+                    'content_history' => 'Update Sortir Finish - '.$pluck_label.' - './* $pluck_no_bagian[$key] */ $newKey.' - '.$pluck_product[$key],
                     'alert_history' => 'warning',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -1107,13 +1138,13 @@ class CuttingController extends Controller
                     'updated_at' => Carbon::now()
                 ];
             }
-            $noBagianArray = implode(',',$pluck_no_bagian);
+            $noBagianArray = /* implode(',',$pluck_no_bagian) */ '';
             $productArray = implode(',',$pluck_product);
             $addCutting[] = DB::table('cuttings')->insert($dataCutting);
             if($addCutting) {
                 $historyCutting[] = DB::table('histories')->insert($historyDataCutting);
-                $updateSorting = DB::table('sortings')
-                    ->whereIn('sortings.id', $products)
+                /* $updateSorting = DB::table('sortings')
+                    ->whereIn('sortings.id', $product)
                     ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
                     ->where('sortings.id_label', $idl)
@@ -1121,7 +1152,28 @@ class CuttingController extends Controller
                         'status' => 1,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
-                    ));
+                    )); */
+                foreach ($products as $key=>$product) {
+                    $pluck_product[] = DB::table('sortings')
+                        ->where('id', $product)
+                        ->where('id_share_line', $id)
+                        ->where('id_production', $idp)
+                        ->where('id_label', $idl)
+                        ->where('status_sorting',1)
+                        ->pluck('produk_bahan_baku')
+                        ->first();
+                    $updateSorting = DB::table('sortings')
+                        ->where('sortings.id_share_line', $id)
+                        ->where('sortings.id_production', $idp)
+                        ->where('sortings.id_label', $idl)
+                        ->where('sortings.status_sorting',1)
+                        ->where('sortings.produk_bahan_baku', $pluck_product[$key])
+                        ->update(array(
+                            'status' => 1,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                }
                 if($updateSorting) {
                     $historySorting[] = DB::table('histories')->insert($historyDataUpdateSorting);
                     return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. '.$pluck_label.' - '.$noBagianArray.' - '.$productArray]);
@@ -1143,20 +1195,7 @@ class CuttingController extends Controller
             $productLists = implode(',',$products);
             $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
             foreach ($products as $key=>$product) {
-                $pluck_no_bagian[] = DB::table('sortings')
-                    ->where('id', $product)
-                    ->where('id_share_line', $id)
-                    ->where('id_production', $idp)
-                    ->where('id_label', $idl)
-                    ->pluck('no_bagian')
-                    ->first();
-                $pluck_no_urut[] = DB::table('sortings')
-                    ->where('id', $product)
-                    ->where('id_share_line', $id)
-                    ->where('id_production', $idp)
-                    ->where('id_label', $idl)
-                    ->pluck('no_urut')
-                    ->first();
+                $newKey = $key+1;
                 $pluck_product[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
@@ -1164,34 +1203,49 @@ class CuttingController extends Controller
                     ->where('id_label', $idl)
                     ->pluck('produk_bahan_baku')
                     ->first();
-                $pluck_status_sorting[] = DB::table('sortings')
+                /* $pluck_no_bagian[] = DB::table('sortings')
                     ->where('id', $product)
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
+                    ->pluck('no_bagian')
+                    ->first(); */
+                /* $pluck_no_urut[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('no_urut')
+                    ->first(); */
+                /* $pluck_product[] = DB::table('sortings')
+                    ->where('id', $product)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->pluck('produk_bahan_baku')
+                    ->first(); */
+                $pluck_status_sorting[] = DB::table('sortings')
+                    /* ->where('id', $product) */
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('produk_bahan_baku', $pluck_product[$key])
                     ->pluck('status_sorting')
                     ->first();
                 $get_latest_reprocess[] = DB::table('sortings')
+                    /* ->where('id', $product) */
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
-                    ->where('id', $product)
+                    ->where('produk_bahan_baku', $pluck_product[$key])
                     ->pluck('total_reproses')
-                    ->first();
-                $get_netto_sorting[] = DB::table('sortings')
-                    ->select('sortings.*')
-                    ->where('sortings.id_share_line', $id)
-                    ->where('sortings.id_production', $idp)
-                    ->where('sortings.id_label', $idl)
-                    ->where('sortings.id',$product)
-                    ->pluck('sortings.berat_netto_sorting')
                     ->first();
                 $dataCutting[] = [
                     'id_share_line' => $id,
                     'id_production' => $idp,
                     'id_label' => $idl,
-                    'no_bagian' => $pluck_no_bagian[$key],
-                    'no_urut' => $pluck_no_urut[$key],
+                    'no_bagian' => /* $pluck_no_bagian[$key] */ $newKey,
+                    'no_urut' => /* $pluck_no_urut[$key] */ $newKey,
                     'produk_bahan_baku' => $pluck_product[$key],
                     'berat_bruto_cutting' => 0,
                     'berat_keranjang_cutting' => 0,
@@ -1207,7 +1261,7 @@ class CuttingController extends Controller
                 ];
                 $historyDataCutting[] = [
                     'name_history' => 'Add Cutting Reject',
-                    'content_history' => 'Tambah Cutting Reject - '.$pluck_label.' - '.$pluck_no_bagian[$key].' - '.$pluck_product[$key],
+                    'content_history' => 'Tambah Cutting Reject - '.$pluck_label.' - './* $pluck_no_bagian[$key] */ $newKey.' - '.$pluck_product[$key],
                     'alert_history' => 'success',
                     'action_history' => 'plus',
                     'status' => 1,
@@ -1218,7 +1272,7 @@ class CuttingController extends Controller
                 ];
                 $historyDataUpdateSorting[] = [
                     'name_history' => 'Update Sorting Reject',
-                    'content_history' => 'Update Sortir Reject - '.$pluck_label.' - '.$pluck_no_bagian[$key].' - '.$pluck_product[$key],
+                    'content_history' => 'Update Sortir Reject - '.$pluck_label.' - './* $pluck_no_bagian[$key] */ $newKey.' - '.$pluck_product[$key],
                     'alert_history' => 'warning',
                     'action_history' => 'edit',
                     'status' => 1,
@@ -1228,12 +1282,12 @@ class CuttingController extends Controller
                     'updated_at' => Carbon::now()
                 ];
             }
-            $noBagianArray = implode(',',$pluck_no_bagian);
+            $noBagianArray = /* implode(',',$pluck_no_bagian) */ '';
             $productArray = implode(',',$pluck_product);
             $addCutting[] = DB::table('cuttings')->insert($dataCutting);
             if($addCutting) {
                 $historyCutting[] = DB::table('histories')->insert($historyDataCutting);
-                $updateSorting = DB::table('sortings')
+                /* $updateSorting = DB::table('sortings')
                     ->whereIn('sortings.id', $products)
                     ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
@@ -1242,7 +1296,28 @@ class CuttingController extends Controller
                         'status' => 1,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
-                    ));
+                    )); */
+                foreach ($products as $key=>$product) {
+                    $pluck_product[] = DB::table('sortings')
+                        ->where('id', $product)
+                        ->where('id_share_line', $id)
+                        ->where('id_production', $idp)
+                        ->where('id_label', $idl)
+                        ->where('status_sorting',0)
+                        ->pluck('produk_bahan_baku')
+                        ->first();
+                    $updateSorting = DB::table('sortings')
+                        ->where('sortings.id_share_line', $id)
+                        ->where('sortings.id_production', $idp)
+                        ->where('sortings.id_label', $idl)
+                        ->where('sortings.status_sorting',0)
+                        ->where('sortings.produk_bahan_baku', $pluck_product[$key])
+                        ->update(array(
+                            'status' => 1,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                }
                 if($updateSorting) {
                     $historySorting[] = DB::table('histories')->insert($historyDataUpdateSorting);
                     return json_encode(['code' => 1, 'message' => 'Data Berhasil Masuk. '.$pluck_label.' - '.$noBagianArray.' - '.$productArray]);
@@ -1276,14 +1351,14 @@ class CuttingController extends Controller
                 ->where('id_label', $idl)
                 ->where('no_bagian', $sid)
                 ->get();
-            $pluck_reprocess = DB::table('cuttings')
+            /* $pluck_reprocess = DB::table('cuttings')
                 ->where('id', $zid)
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
                 ->where('id_label', $idl)
                 ->where('no_bagian', $sid)
                 ->pluck('total_reproses')
-                ->first();
+                ->first(); */
             if (!$cutting_data) {
                 return json_encode(['code' => 0, 'message' => 'Tambah data Cutting gagal']);
             } else {
@@ -1293,7 +1368,7 @@ class CuttingController extends Controller
                     ->where('id_production', $idp)
                     ->where('id_label', $idl)
                     ->where('no_bagian', $sid)
-                    ->where('total_reproses',$pluck_reprocess)
+                    //->where('total_reproses',$pluck_reprocess)
                     ->update(array(
                         'berat_bruto_cutting' => $request['berat_bruto_cutting'],
                         'berat_keranjang_cutting' => $request['berat_keranjang_cutting'],
@@ -1307,11 +1382,11 @@ class CuttingController extends Controller
                         ->where('sortings.id_share_line', $id)
                         ->where('sortings.id_production', $idp)
                         ->where('sortings.id_label', $idl)
-                        ->where('sortings.no_bagian', $sid)
+                        //->where('sortings.no_bagian', $sid)
                         ->where('sortings.produk_bahan_baku',$pluck_product)
-                        ->where('sortings.total_reproses',$pluck_reprocess)
+                        //->where('sortings.total_reproses',$pluck_reprocess)
                         ->pluck('sortings.berat_netto_sorting')
-                        ->first();
+                        ->sum();
                     $shrinkCutting = $get_netto_sorting - $request['berat_netto_cutting'];
                     $calcShrinkCutting = DB::table('cuttings')
                         ->where('id',$zid)
@@ -1319,7 +1394,7 @@ class CuttingController extends Controller
                         ->where('id_production', $idp)
                         ->where('id_label', $idl)
                         ->where('no_bagian',$sid)
-                        ->where('total_reproses',$pluck_reprocess)
+                        //->where('total_reproses',$pluck_reprocess)
                         ->update(array(
                             'susut_cutting' => $shrinkCutting,
                             'updated_by' => Auth::user()->id,
@@ -1332,7 +1407,7 @@ class CuttingController extends Controller
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
                             ->where('no_bagian', $sid)
-                            ->where('total_reproses',$pluck_reprocess)
+                            //->where('total_reproses',$pluck_reprocess)
                             ->pluck('status_sorting')
                             ->first();
                         if ($dataSelectedCutting == 1) {
@@ -1393,6 +1468,11 @@ class CuttingController extends Controller
             }
             $finishProduct = $request['finish_product'];
             $rejectProduct = $request['reject_product'];
+            if($finishProduct == null) {
+                $finishProduct = '';
+            } else if($rejectProduct == null) {
+                $rejectProduct = '';
+            }
             $newNumber = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
@@ -1583,7 +1663,7 @@ class CuttingController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
-                if($updateFinishCutting && $updateRejectCutting) {
+                if($updateFinishCutting || $updateRejectCutting) {
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Update Cutting Old Finish Product',
@@ -1671,7 +1751,7 @@ class CuttingController extends Controller
                 ->where('id', $zid)
                 ->select('status_sorting')
                 ->first();
-            if($pluckFinishProductTracing != null && $pluckRejectProductTracing != null) {
+            if($pluckFinishProductTracing != null || $pluckRejectProductTracing != null) {
                 $updateFinishCutting = DB::table('cuttings')
                     ->where('id_share_line', $id)
                     ->where('id_production', $idp)
@@ -1714,9 +1794,9 @@ class CuttingController extends Controller
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
-                ->where('sortings.no_bagian', $sid)
+                //->where('sortings.no_bagian', $sid)
                 ->where('sortings.produk_bahan_baku', $pluck_product)
-                ->where('sortings.total_reproses',$pluck_reprocess)
+                //->where('sortings.total_reproses',$pluck_reprocess)
                     ->update(array(
                         'status' => 0,
                         'updated_by' => Auth::user()->id,
