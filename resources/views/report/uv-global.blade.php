@@ -87,7 +87,7 @@
                     <td colspan="7"></td>
                 </tr>
                 <tr>
-                    <th align="center" rowspan="2">No.</th>
+                    {{-- <th align="center" rowspan="2">No.</th> --}}
                     <th align="center" colspan="3">Finish Goods</th>
                     <th align="center" colspan="2">Reject</th>
                     {{-- <th align="center" rowspan="2">Susut</th> --}}
@@ -104,7 +104,7 @@
                 @foreach (json_decode($dataUVArray) as $key => $dataUVArray)
                     @if ($dataUVArray->shrink != '' || $dataUVArray->shrink != null)
                         <tr>
-                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->number }}</td>
+                            {{-- <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->number }}</td> --}}
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_finish }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_total }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
