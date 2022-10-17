@@ -318,7 +318,9 @@
                                                                         </th>
                                                                         <th>No.</th>
                                                                         <th>By Product</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Bruto(Kg)</th>
+                                                                        <th>Berat Aktual(Kg)</th>
+                                                                        <th>Loss (Kg)</th>
                                                                         <th>Status</th>
                                                                     </tr>
                                                                 </thead>
