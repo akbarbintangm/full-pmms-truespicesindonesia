@@ -340,7 +340,9 @@
                                                                         {{-- <th>No. Sak</th>
                                                                         <th>Barcode</th> --}}
                                                                         <th>By Product</th>
+                                                                        <th>Berat Sebelumnya (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>Simpan</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -926,8 +928,20 @@
                         searchable: true
                     },
                     {
-                        data: 'susut_cutting',
+                        data: 'shrink_before',
                         name: 'cuttings.susut_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'susut_cutting',
+                        name: 'susut_cutting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
                         orderable: true,
                         searchable: true
                     }
@@ -1492,6 +1506,31 @@
                     $('#tracing-product-cutting-' + idx)[0].onpaste = e => e.preventDefault();
                     $('#tracing-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
+                var reject_view_netto = parseFloat($('#reject-view-susut-cutting-' + idx).html()) || 0;
+                $('#reject-view-susut-cutting-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {}).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#reject-view-susut-cutting-' + idx)[0].onpaste = e => e.preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#reject-view-susut-cutting-' + idx).val().length < 1) {
+                            $('#reject-view-susut-cutting-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#reject-view-susut-cutting-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#reject-view-susut-cutting-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#reject-view-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
             });
             $(document).on('click', '.printed', function(e) {
                 e.preventDefault();
@@ -1585,6 +1624,85 @@
                     $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
                         'Anda harus mengisi dan print beberapa label terlebih dahulu');
                 }
+            });
+            $(document).on('click', '.reject-view-printed', function(e) {
+                e.preventDefault();
+                /* var sid = $(this).closest('tr').find('#loop-delete').val();
+                var zid = $(this).closest('tr').find('#zid').val(); */
+                var sid = $(this).data('idx');
+                var zid = $(this).data('id');
+                var susut_cutting = $(this).closest('tr').find('.susut-cutting').val();
+                var url_save = '{{ route('update-shrink-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label, ':sid', ':zid']) }}';
+                url_save = url_save.replace(':sid', sid);
+                url_save = url_save.replace(':zid', zid);
+                $.ajax({
+                    url: url_save,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        susut_cutting: susut_cutting,
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-reject-view').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-reject-view').DataTable().ajax.reload(null, false);
+                            $('.table-susut').DataTable().ajax.reload(null, false);
+                            //$('.table-tracing').DataTable().ajax.reload(null, false);
+                            reloadTableTracing();
+                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
+                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
+                            reloadCountCutting();
+                            reloadSumFinishCutting();
+                            reloadSumRejectCutting();
+                            reloadSumShrinkCutting();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+                $(this).closest('.reject-view-printed').html('<em class="icon ni ni-check"></em>');
             });
             $(document).on('click', '.tracing-printed', function(e) {
                 e.preventDefault();

@@ -326,6 +326,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/reject', 'get_reject_cutting')->name('reject-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/shrink', 'get_shrink_cutting')->name('shrink-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/add/{zid}', 'store')->name('tambah-cutting');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/add/{zid}/reject', 'store_reject_view')->name('update-shrink-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/tracing/{sid}/add/{zid}', 'store_tracing')->name('tambah-tracing-cutting');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/cutting/{sid}/destroy/{zid}', 'destroy')->name('hapus-cutting');
     });

@@ -239,7 +239,7 @@ class CuttingController extends Controller
                         $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     } */
-                    return $row->produk_bahan_baku;
+                    return $row->produk_bahan_baku.' (Cutting)';
                 })
                 ->addColumn('sorting_netto', function ($row) {
                     $sortingNetto = DB::table('sortings')
@@ -382,7 +382,7 @@ class CuttingController extends Controller
                         $data .= $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     } */
-                    return $row->produk_bahan_baku;
+                    return $row->produk_bahan_baku.' (Cutting)';
                 })
                 ->addColumn('sorting_netto', function ($row) {
                     $sortingNetto = DB::table('sortings')
@@ -517,23 +517,42 @@ class CuttingController extends Controller
                     return $data;
                 }) */
                 ->addColumn('produk_bahan_baku', function ($row) {
-                    $data = '';
+                    /* $data = '';
                     if($row->total_reproses == 0 || $row->total_reproses == null) {
                         $data .= 'Jamur ' . $row->produk_bahan_baku . ' (Cutting)';
                         return $data;
                     } else {
                         $data .= 'Jamur ' . $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
-                    }
+                    } */
+                    return 'Jamur ' . $row->produk_bahan_baku . ' (Cutting)';
+                })
+                ->addColumn('shrink_before', function ($row) {
+                    return $row->susut_cutting . ' Kg';
                 })
                 ->addColumn('susut_cutting', function ($row) {
-                    return $row->susut_cutting . ' Kg';
+                    // return $row->susut_cutting . ' Kg';
+                    $dataRejectCutting['id'] = $row->id;
+                    $dataRejectCutting['no_bagian'] = $row->no_bagian;
+                    $dataRejectCutting['status'] = $row->status;
+                    $dataRejectCutting['susut_cutting'] = $row->susut_cutting;
+                    return view('components.production.cutting.reject-view.susut-cutting', $dataRejectCutting);
+                })
+                ->addColumn('save', function ($row) {
+                    // return $row->susut_cutting . ' Kg';
+                    $dataRejectCutting['id'] = $row->id;
+                    $dataRejectCutting['no_bagian'] = $row->no_bagian;
+                    $dataRejectCutting['status'] = $row->status;
+                    $dataRejectCutting['susut_cutting'] = $row->susut_cutting;
+                    return view('components.production.cutting.reject-view.button-save', $dataRejectCutting);
                 })
                 ->rawColumns([
                     /* 'no_bagian',
                     'label_detail', */
                     'produk_bahan_baku',
+                    'shrink_before',
                     'susut_cutting',
+                    'save',
                 ])
                 ->escapeColumns([])
                 ->make();
@@ -1444,6 +1463,74 @@ class CuttingController extends Controller
                     } */
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Simpan Cutting gagal']);
+                }
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function store_reject_view(Request $request, $id, $idp, $idl, $sid, $zid)
+    {
+        if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+            $pluck_product = DB::table('cuttings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('produk_bahan_baku')
+                ->first();
+            $cutting_data = DB::table('cuttings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->get();
+            /* $pluck_reprocess = DB::table('cuttings')
+                ->where('id', $zid)
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->pluck('total_reproses')
+                ->first(); */
+            if (!$cutting_data) {
+                return json_encode(['code' => 0, 'message' => 'Tambah data Cutting gagal']);
+            } else {
+                $cutting_update = DB::table('cuttings')
+                    ->where('id', $zid)
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('no_bagian', $sid)
+                    //->where('total_reproses',$pluck_reprocess)
+                    ->update(array(
+                        'susut_cutting' => $request['susut_cutting'],
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                if($cutting_update) {
+                    /* check if debu ayakan exists */
+                    /* add debu ayakan */
+                    /* update debu ayakan */
+                    DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Save Cutting Jamur',
+                            'content_history' => 'Simpan Cutting Jamur Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    return json_encode(['code' => 1, 'message' => 'Simpan Cutting Jamur Berhasil - '.$pluck_label.' - '.$sid.' - '.$pluck_product]);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Simpan Cutting Jamur gagal']);
                 }
             }
         } else {
