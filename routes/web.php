@@ -361,6 +361,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/finish/store', 'store')->name('tambah-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject/store/{sid}', 'store_reject')->name('update-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
         // By Product
         Route::get('/share-line/{id}/{idp}/{idl}/by-product', 'by_product')->name('by-product');

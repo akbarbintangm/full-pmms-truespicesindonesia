@@ -256,7 +256,10 @@
                                                         <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject</a>
+                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject UV</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link tab-reject-all-toggler" data-toggle="tab" href="#tab-reject-all">Reject Sortir / Cutting</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-history">History UV</a>
@@ -318,10 +321,11 @@
                                                                         </th>
                                                                         <th>No.</th>
                                                                         <th>By Product</th>
-                                                                        <th>Berat Bruto(Kg)</th>
+                                                                        <th>Berat(Kg)</th>
                                                                         <th>Berat Aktual(Kg)</th>
-                                                                        <th>Loss (Kg)</th>
+                                                                        <th>Loss(Kg)</th>
                                                                         <th>Status</th>
+                                                                        <th>Save</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -475,113 +479,6 @@
             </div>
         </div>
     </div>
-
-    {{-- <div class="modal fade" id="modal-berat-ketentuan">
-        <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Timbang Ketentuan Berat Sak (Kg)</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="card card-bordered pricing">
-                        <div class="pricing-head">
-                            <div class="pricing-title">
-                                <h4 class="card-title title">AB</h4>
-                                <p class="sub-text">By Product</p>
-                            </div>
-                            <div class="card-text">
-                                <div class="row">
-                                    <div class="col-6"> <span class="h4 fw-500">75.6 Kg</span> <span class="sub-text">Total Berat (UV)</span> </div>
-                                    <div class="col-6"> <span class="h4 fw-500">0.6 Kg</span> <span class="sub-text">Sisa Hasil (UV)</span> </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="pricing-body">
-                            <div class="row">
-                                <div class="col-lg-9">
-                                    <div class="form-group">
-                                        <div class="form-control-wrap">
-                                            <select name="" class="form-control" id="">
-                                                <option value="" selected disabled>- Pilih Ketentuan Berat -</option>
-                                                <option value="">10 Kg</option>
-                                                <option value="">15 Kg</option>
-                                                <option value="">25 Kg</option>
-                                                <option value="">50 Kg</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-3">
-                                    <div class="form-group">
-                                        <button class="btn btn-primary"><em class="icon ni ni-plus mr-2"></em>Tambah
-                                            Karung</button>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <table class="display table w-100 table-finish mt-5">
-                                <thead>
-                                    <tr>
-                                        <th>Label</th>
-                                        <th>Berat By Product</th>
-                                        <th>Sisa Hasil (UV)</th>
-                                        <th>Simpan</th>
-                                        <th>Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="table-body">
-                                    <tr>
-
-                                        <td>Y.AB.EFT.1/060922/Ai.1/1</td>
-                                        <td><input autocomplete="off" type="number" class="form-control">
-                                        </td>
-                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
-                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
-                                        </td>
-                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-
-                                        <td>Y.AB.EFT.1/060922/Ai.1/2</td>
-                                        <td><input autocomplete="off" type="number" class="form-control">
-                                        </td>
-                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
-                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
-                                        </td>
-                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-
-                                        <td>Y.AB.EFT.1/060922/Ai.1/3</td>
-                                        <td><input autocomplete="off" type="number" class="form-control">
-                                        </td>
-                                        <td><input autocomplete="off" type="number" class="form-control" readonly></td>
-                                        <td><button class="btn btn-primary"><em class="icon ni ni-check"></em></button>
-                                        </td>
-                                        <td><button class="btn btn-danger"><em class="icon ni ni-undo"></em></button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" class="button-cancel-print btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light text-center">
-                    <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div> --}}
 
     <div class="modal fade" id="print-detail">
         <div class="modal-dialog" role="document">
@@ -974,7 +871,22 @@
                         searchable: true
                     },
                     {
+                        data: 'actual',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'lost',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
                         orderable: true,
                         searchable: true
                     },
@@ -1608,6 +1520,43 @@
                     $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
                     $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
+                var reject_berat_bruto = parseFloat($('#reject-berat-bruto-ultraviolet-' + idx).val()) || 0;
+                var reject_actual = parseFloat($('#reject-actual-ultraviolet-' + idx).val()) || 0;
+                var reject_lost = parseFloat($('#reject-lost-ultraviolet-' + idx).val()) || 0;
+                total_lost = reject_berat_bruto - reject_actual;
+                $('#reject-lost-ultraviolet-' + idx).val(total_lost);
+                $('#reject-actual-ultraviolet-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#reject-lost-ultraviolet-' + idx).val(total_lost);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#reject-actual-ultraviolet-' + idx)[0].onpaste = e => e
+                        .preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#reject-actual-ultraviolet-' + idx).val().length < 1) {
+                            $('#reject-actual-ultraviolet-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#reject-actual-ultraviolet-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#reject-actual-ultraviolet-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#reject-lost-ultraviolet-' + idx).val(total_lost);
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+                $('#reject-produk-bahan-baku-' + idx).on('click', function() {}).on('change', function() {}).on('keyup', function() {
+                    $('#reject-produk-bahan-baku-' + idx)[0].onpaste = e => e.preventDefault();
+                    $('#reject-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
                 var not_passed_berat_netto_sorting = parseFloat($('#not-passed-berat-netto-sorting-' + idx)
                     .val()) || 0;
                 var not_passed_berat_bruto = parseFloat($('#not-passed-berat-bruto-ultraviolet-' + idx)
@@ -1753,6 +1702,79 @@
                 $(this).closest('.printed').html('<em class="icon ni ni-check"></em>');
                 $(this).closest('.berat-bruto-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
+            });
+            $(document).on('click', '.printed-reject', function(e) {
+                e.preventDefault();
+                //var sid = $(this).closest('tr').find('#print-value').data('idx');
+                var actual_ultraviolet = $(this).closest('tr').find('.actual-ultraviolet').val();
+                var produk_bahan_baku = $(this).closest('tr').find('.produk-bahan-baku').val();
+                var sid = $(this).data('id');
+                var url_save = '{{ route('update-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
+                url_save = url_save.replace(':sid', sid);
+                //url_save = url_save.replace(':sid', sid);
+                $.ajax({
+                    url: url_save,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        actual_ultraviolet: actual_ultraviolet,
+                        produk_bahan_baku: produk_bahan_baku
+                    },
+                    dataType: 'json',
+                    async: true,
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+                $(this).closest('.printed-reject').html('<em class="icon ni ni-check"></em>');
             });
             $(document).on('click', '.reset-selected-row', function(e) {
                 e.preventDefault();

@@ -30,6 +30,7 @@ class CuttingController extends Controller
             2 in Reprocess
             3 in Ultraviolets
             4 in New Product (Cutting)
+            5 in Sieve Dust (Cutting)
     */
 
     public function index(Request $request, $id, $idp, $idl)
@@ -217,7 +218,7 @@ class CuttingController extends Controller
                 ->where('share_lines.id', $id)
                 ->where('cuttings.finish_tracing',null)
                 ->where('cuttings.reject_tracing',null)
-                ->whereNot('cuttings.status',4);
+                ->whereNotIn('cuttings.status',[4,5]);
             return Datatables::of($dataFinishCutting)
                 ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -360,7 +361,7 @@ class CuttingController extends Controller
                 ->where('share_lines.id', $id)
                 ->where('cuttings.finish_tracing',null)
                 ->where('cuttings.reject_tracing',null)
-                ->whereNot('cuttings.status',4);
+                ->whereNotIn('cuttings.status',[4,5]);
             return Datatables::of($dataRejectCutting)
                 ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -525,7 +526,11 @@ class CuttingController extends Controller
                         $data .= 'Jamur ' . $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     } */
-                    return 'Jamur ' . $row->produk_bahan_baku . ' (Cutting)';
+                    if($row->status == 1) {
+                        return 'Jamur ' . $row->produk_bahan_baku . ' (Cutting)';
+                    } else if($row->status == 5) {
+                        return 'Debu Ayakan ' . $row->produk_bahan_baku . ' (Cutting)';
+                    }
                 })
                 ->addColumn('shrink_before', function ($row) {
                     return $row->susut_cutting . ' Kg';
@@ -1430,6 +1435,34 @@ class CuttingController extends Controller
                             ->pluck('status_sorting')
                             ->first();
                         if ($dataSelectedCutting == 1) {
+                            $pluckDataCutting = DB::table('cuttings')
+                                ->where('id', $zid)
+                                ->where('id_share_line', $id)
+                                ->where('id_production', $idp)
+                                ->where('id_label', $idl)
+                                ->where('no_bagian', $sid)
+                                //->where('total_reproses',$pluck_reprocess)
+                                ->select('cuttings.*')
+                                ->first();
+                            $addSieveDust = DB::table('cuttings')->insert([
+                                'id_share_line' => $id,
+                                'id_production' => $idp,
+                                'id_label' => $idl,
+                                'no_bagian' => $sid,
+                                'no_urut' => $pluckDataCutting->no_urut,
+                                'produk_bahan_baku' => $pluckDataCutting->produk_bahan_baku,
+                                'berat_bruto_cutting' => 0,
+                                'berat_keranjang_cutting' => 0,
+                                'berat_netto_cutting' => 0,
+                                'susut_cutting' => 0,
+                                'total_reproses' => $pluckDataCutting->total_reproses,
+                                'status_sorting' => $pluckDataCutting->status_sorting,
+                                'status' => 5,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
                             DB::table('histories')
                                 ->insert([
                                     'name_history' => 'Save Cutting Finish',
@@ -1513,9 +1546,6 @@ class CuttingController extends Controller
                         'updated_at' => Carbon::now()
                     ));
                 if($cutting_update) {
-                    /* check if debu ayakan exists */
-                    /* add debu ayakan */
-                    /* update debu ayakan */
                     DB::table('histories')
                         ->insert([
                             'name_history' => 'Save Cutting Jamur',
@@ -1830,6 +1860,14 @@ class CuttingController extends Controller
                 ->where('id_label', $idl)
                 ->where('no_bagian', $sid)
                 ->delete();
+            $deleteSieveDustCutting = DB::table('cuttings')
+                ->where('id_share_line', $id)
+                ->where('id_production', $idp)
+                ->where('id_label', $idl)
+                ->where('no_bagian', $sid)
+                ->where('status',5)
+                ->where('produk_bahan_baku',$pluck_product)
+                ->delete();
             $dataCuttingForDelete = DB::table('cuttings')
                 ->where('id_share_line', $id)
                 ->where('id_production', $idp)
@@ -1901,7 +1939,7 @@ class CuttingController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ]);
-                if ($delete_cutting) {
+                if ($delete_cutting && $deleteSieveDustCutting) {
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Delete Cutting',
@@ -1919,7 +1957,7 @@ class CuttingController extends Controller
                     return json_encode(['code' => 0, 'message' => 'Cutting gagal dihapus, mohon coba sekali lagi.']);
                 }
             } else {
-                if ($delete_cutting) {
+                if ($delete_cutting && $deleteSieveDustCutting) {
                     DB::table('histories')
                     ->insert([
                         'name_history' => 'Delete Cutting',
