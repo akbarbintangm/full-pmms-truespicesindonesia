@@ -372,8 +372,8 @@
                                                             <table class="display table w-100 table-tracing">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No. Sak</th>
-                                                                        <th>Barcode</th>
+                                                                        {{-- <th>No. Sak</th>
+                                                                        <th>Barcode</th> --}}
                                                                         <th>Nama Produk Baru</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Finish Goods</th>
@@ -674,7 +674,7 @@
                 success: function(data) {
                     table_tracing = $('.table-tracing').DataTable({
                         data: data,
-                        columns: [{
+                        columns: [/* {
                                 data: 'number',
                                 orderable: false,
                                 searchable: false
@@ -683,7 +683,7 @@
                                 data: 'label',
                                 orderable: true,
                                 searchable: true
-                            },
+                            }, */
                             {
                                 data: 'product',
                                 orderable: true,

@@ -353,6 +353,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/get-complete-finish', 'get_complete_finish_ultraviolet')->name('complete-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-reject', 'get_all_reject_ultraviolet')->name('all-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-reject-product', 'get_all_reject_product_ultraviolet')->name('all-reject-product-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-history', 'get_all_history_ultraviolet')->name('all-history-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-not-passed', 'get_all_not_passed_ultraviolet')->name('all-not-passed-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
@@ -361,6 +362,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/finish/store', 'store')->name('tambah-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject/store/product', 'store_reject_product')->name('tambah-reject-product-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject/store/{sid}', 'store_reject')->name('update-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/{sid}/destroy/{zid}', 'destroy')->name('hapus-ultraviolet');
         // By Product

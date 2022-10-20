@@ -565,6 +565,280 @@ class UltravioletController extends Controller
         }
     }
 
+    public function get_all_reject_product_ultraviolet(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataRejectProductUltraviolet = DB::table('ultraviolets')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select('ultraviolets.*')
+                ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.status_final',1)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->get();
+            $dataRejectProductSorting = DB::table('share_lines')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('sortings', 'sortings.id_share_line', 'share_lines.id')
+                ->select('sortings.*')
+                ->where('sortings.status_sorting',0)
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->whereIn('sortings.status',[0])
+                ->whereNot('sortings.berat_bruto_sorting',0)
+                ->whereNot('sortings.berat_keranjang_sorting',0)
+                ->whereNot('sortings.berat_netto_sorting',0)
+                ->whereNot('sortings.susut_sorting',null)
+                ->groupBy('sortings.produk_bahan_baku')
+                ->get();
+            $dataRejectProductCutting = DB::table('share_lines')
+                ->join('productions', 'productions.id', 'share_lines.id_production')
+                ->join('cuttings', 'cuttings.id_share_line', 'share_lines.id')
+                ->select('cuttings.*')
+                ->where('cuttings.status_sorting',0)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->whereIn('cuttings.status',[1,4])
+                ->whereNot('cuttings.status',99)
+                ->whereNot('cuttings.berat_bruto_cutting',0)
+                ->whereNot('cuttings.berat_keranjang_cutting',0)
+                ->whereNot('cuttings.berat_netto_cutting',0)
+                ->whereNot('cuttings.susut_cutting',null)
+                ->groupBy('cuttings.produk_bahan_baku')
+                ->get();
+            $dataRejectProductArray = [];
+            $dataRejectProductArray = array_fill_keys(array_keys($dataRejectProductArray), 0);
+            foreach($dataRejectProductCutting as $key=>$dataRejectProductCutting) {
+                array_push($dataRejectProductArray, [
+                    'produk_bahan_baku' => $dataRejectProductCutting->produk_bahan_baku,
+                    'status_sorting' => $dataRejectProductCutting->status_sorting
+                ]);
+            }
+            foreach($dataRejectProductSorting as $key=>$dataRejectProductSorting) {
+                array_push($dataRejectProductArray, [
+                    'produk_bahan_baku' => $dataRejectProductSorting->produk_bahan_baku,
+                    'status_sorting' => $dataRejectProductSorting->status_sorting
+                ]);
+            }
+            $lastKeyRejectProduct = 0;
+            $lastKeyUVRejectProduct = 0;
+            if($dataRejectProductUltraviolet) {
+                foreach($dataRejectProductUltraviolet as $key=>$dataRejectProductUltraviolet) {
+                    $newKeyUVRejectProduct = $key+1;
+                    $productLists = '
+                        <input type="hidden" id="loop-delete" class="loop-delete" data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" data-product="'.$dataRejectProductUltraviolet->produk_bahan_baku.'" hidden>
+                        <b id="product-name-'.$dataRejectProductUltraviolet->id.'" class="product-name">'.$dataRejectProductUltraviolet->produk_bahan_baku.'</b>
+                    ';
+                    $totalWeights = '
+                        <input type="hidden" id="print-value" class="print-value" data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" data-status-sorting="'.$dataRejectProductUltraviolet->status_sorting.'" hidden>
+                        <b id="reject-product-total-weight-'.$dataRejectProductUltraviolet->id.'" class="reject-product-total-weight">'.$dataRejectProductUltraviolet->total_berat.'</b> Kg
+                    ';
+                    /* if($dataRejectProductUltraviolet->status_final == '1') {
+                        $statusFinal = '
+                            <select name="status_final" class="select-status select-status-'.$dataRejectProductUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataRejectProductUltraviolet->id.'" disabled>
+                                <option value="'.$dataRejectProductUltraviolet->status_final.'" selected disabled>Lolos</option>
+                            </select>
+                        ';
+                    } else {
+                        $statusFinal = '
+                            <select name="status_final" class="select-status select-status-'.$dataRejectProductUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataRejectProductUltraviolet->id.'" disabled>
+                                <option value="'.$dataRejectProductUltraviolet->status_final.'" selected disabled>Tidak Lolos</option>
+                            </select>
+                        ';
+                    } */
+                    $brutoUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reject-product-berat-bruto-ultraviolet-'.$dataRejectProductUltraviolet->id.'" name="ultraviolet['.$dataRejectProductUltraviolet->id.'][berat_bruto_ultraviolet]" type="number"
+                                class="berat-bruto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataRejectProductUltraviolet->berat_bruto_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $cartUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reject-product-berat-keranjang-ultraviolet-'.$dataRejectProductUltraviolet->id.'" name="ultraviolet['.$dataRejectProductUltraviolet->id.'][berat_keranjang_ultraviolet]" type="number"
+                                class="berat-keranjang-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataRejectProductUltraviolet->berat_keranjang_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $nettoUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reject-product-berat-netto-ultraviolet-'.$dataRejectProductUltraviolet->id.'" name="ultraviolet['.$dataRejectProductUltraviolet->id.'][berat_netto_ultraviolet]" type="number"
+                                class="berat-netto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataRejectProductUltraviolet->berat_netto_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    $shrinkUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reject-product-susut-ultraviolet-'.$dataRejectProductUltraviolet->id.'" name="ultraviolet['.$dataRejectProductUltraviolet->id.'][susut_ultraviolet]" type="number"
+                                class="susut-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataRejectProductUltraviolet->susut_ultraviolet.'" disabled>
+                        </div>
+                    ';
+                    if($dataRejectProductUltraviolet->status_wip == '0') {
+                        $statusUV = '
+                            <span class="badge badge-circle badge-danger text-light">
+                                UV
+                            </span>
+                        ';
+                    } else {
+                        $statusUV = '
+                            <span class="badge badge-circle badge-success text-dark">
+                                WIP
+                            </span>
+                        ';
+                    }
+                    $save = '
+                        <button data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reject-product-print-button-'.$dataRejectProductUltraviolet->id.'" class="text-light reject-product-printed btn btn-md btn-primary mb-3 text-right btn-block btn-disabled" disabled>
+                            <em class="icon ni ni-check"></em>
+                        </button>
+                    ';
+                    if($dataRejectProductUltraviolet->status_wip == '0') {
+                        $reset = '
+                            <button data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reset-row-'.$dataRejectProductUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                                <em class="icon ni ni-undo"></em>
+                            </button>
+                        ';
+                    } else {
+                        $reset = '
+                            <button data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reset-row-'.$dataRejectProductUltraviolet->id.'" class="text-light btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
+                                <em class="icon ni ni-undo"></em>
+                            </button>
+                        ';
+                    }
+                    $arrayDataRejectProduct[$key] = [
+                        'number'=>$newKeyUVRejectProduct,
+                        'product'=>$productLists,
+                        'total_weights'=>$totalWeights,
+                        /* 'status_final'=>$statusFinal, */
+                        'berat_bruto_ultraviolet'=>$brutoUV,
+                        'berat_keranjang_ultraviolet'=>$cartUV,
+                        'berat_netto_ultraviolet'=>$nettoUV,
+                        'susut_ultraviolet'=>$shrinkUV,
+                        'status'=>$statusUV,
+                        'save'=>$save,
+                        'reset'=>$reset,
+                        'code'=>1
+                    ];
+                    $lastKeyUVRejectProduct = $newKeyUVRejectProduct + 1;
+                }
+            }
+            foreach($dataRejectProductArray as $key=>$dataRejectProductArray) {
+                $lastKeyUVRejectProduct = $lastKeyUVRejectProduct;
+                if($lastKeyUVRejectProduct == 0) {
+                    $newKey = $key+$lastKeyUVRejectProduct+1;
+                } else {
+                    $newKey = $key+$lastKeyUVRejectProduct;
+                }
+                $dataRejectProductSorting = DB::table('sortings')
+                    ->where('sortings.status_sorting',0)
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.produk_bahan_baku',$dataRejectProductArray['produk_bahan_baku'])
+                    ->whereIn('sortings.status',[0])
+                    ->whereNot('sortings.berat_bruto_sorting',0)
+                    ->whereNot('sortings.berat_keranjang_sorting',0)
+                    ->whereNot('sortings.berat_netto_sorting',0)
+                    ->whereNot('sortings.susut_sorting',null)
+                    ->pluck('sortings.berat_netto_sorting')
+                    ->sum();
+                $dataRejectProductCutting = DB::table('cuttings')
+                    ->where('cuttings.status_sorting',0)
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku',$dataRejectProductArray['produk_bahan_baku'])
+                    ->whereIn('cuttings.status',[1,4])
+                    ->whereNot('cuttings.status',99)
+                    ->whereNot('cuttings.berat_bruto_cutting',0)
+                    ->whereNot('cuttings.berat_keranjang_cutting',0)
+                    ->whereNot('cuttings.berat_netto_cutting',0)
+                    ->whereNot('cuttings.susut_cutting',null)
+                    ->pluck('cuttings.berat_netto_cutting')
+                    ->sum();
+                if($dataRejectProductSorting && !$dataRejectProductCutting) {
+                    $calcRejectProduct = $dataRejectProductSorting;
+                } else if ($dataRejectProductSorting && $dataRejectProductCutting) {
+                    $calcRejectProduct = $dataRejectProductSorting + $dataRejectProductCutting;
+                } else if (!$dataRejectProductSorting && $dataRejectProductCutting) {
+                    $calcRejectProduct = $dataRejectProductCutting;
+                } else {
+                    $calcRejectProduct = 0;
+                }
+                $productLists = '
+                    <b id="product-name-'.$newKey.'" class="product-name">'.$dataRejectProductArray['produk_bahan_baku'].'</b>
+                ';
+                $totalWeights = '
+                    <input type="hidden" id="print-value" class="print-value" data-id="'.$newKey.'" data-idx="'.$newKey.'" data-status-sorting="'.$dataRejectProductArray['status_sorting'].'" hidden>
+                    <b id="reject-product-total-weight-'.$newKey.'" class="reject-product-total-weight">'.$calcRejectProduct.'</b> Kg
+                ';
+                /* $statusFinal = '
+                    <select name="status_final" class="select-status select-status-'.$newKey.' form-control form-control-lg" id="select-status-'.$newKey.'">
+                        <option selected disabled>- Pilih Status -</option>
+                        <option value="1">Lolos</option>
+                        <option value="0">Tidak Lolos</option>
+                    </select>
+                '; */
+                $brutoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reject-product-berat-bruto-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][berat_bruto_ultraviolet]" type="number"
+                            class="berat-bruto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0">
+                    </div>
+                ';
+                $cartUV = '
+                    <div class="form-group">
+                        <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reject-product-berat-keranjang-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][berat_keranjang_ultraviolet]" type="number"
+                            class="berat-keranjang-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0">
+                    </div>
+                ';
+                $nettoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reject-product-berat-netto-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][berat_netto_ultraviolet]" type="number"
+                            class="berat-netto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
+                    </div>
+                ';
+                $shrinkUV = '
+                    <div class="form-group">
+                        <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reject-product-susut-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][susut_ultraviolet]" type="number"
+                            class="susut-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
+                    </div>
+                ';
+                $statusUV = '
+                    <span class="badge badge-circle badge-danger text-light">
+                        UV
+                    </span>
+                ';
+                $save = '
+                    <button data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reject-product-print-button-'.$newKey.'" class="text-light reject-product-printed btn btn-md btn-primary mb-3 text-right btn-block">
+                        <em class="icon ni ni-check"></em>
+                    </button>
+                ';
+                $reset = '
+                    <button data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reset-row-'.$newKey.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
+                        <em class="icon ni ni-undo"></em>
+                    </button>
+                ';
+                $arrayDataRejectProduct[] = [
+                    'number'=>$newKey,
+                    'product'=>$productLists,
+                    'total_weights'=>$totalWeights,
+                    /* 'status_final'=>$statusFinal, */
+                    'berat_bruto_ultraviolet'=>$brutoUV,
+                    'berat_keranjang_ultraviolet'=>$cartUV,
+                    'berat_netto_ultraviolet'=>$nettoUV,
+                    'susut_ultraviolet'=>$shrinkUV,
+                    'status'=>$statusUV,
+                    'save'=>$save,
+                    'reset'=>$reset,
+                    'code'=>1
+                ];
+                $lastKeyRejectProduct = $newKey;
+            }
+            return json_encode($arrayDataRejectProduct);
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_reject_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -989,7 +1263,7 @@ class UltravioletController extends Controller
                             ->where('id_share_line', $id)
                             ->where('id_production', $idp)
                             ->where('id_label', $idl)
-                            ->whereNot('status', 2)
+                            ->whereNotIn('status', [2,5])
                             ->where('produk_bahan_baku', $request['produk_bahan_baku'])
                             ->update(array(
                                 'status' => 3,
@@ -1040,6 +1314,228 @@ class UltravioletController extends Controller
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
+    }
+
+    public function store_reject_product(Request $request, $id, $idp, $idl/* , $sid */)
+    {
+        //if ($request->ajax()) {
+            $requestProduct = $request['produk_bahan_baku'];
+            $requestBruto = $request['berat_bruto_ultraviolet'];
+            $requestCart = $request['berat_keranjang_ultraviolet'];
+            $requestNetto = $request['berat_netto_ultraviolet'];
+            $requestShrink = $request['susut_ultraviolet'];
+            $requestStatusSorting = $request['status_sorting'];
+            $requestStatusFinal = 1;
+            $totalWeights = $request['total_berat'];
+            if ($requestProduct == '' || $requestBruto == '' || $requestCart == '' || $requestNetto == '' || $requestShrink == '' || $requestStatusSorting == '') {
+                return json_encode(['code' => 0, 'message' => 'Input tidak diijinkan ada yang kosong.']);
+            } else {
+                $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+                $pluck_number_ultraviolet = DB::table('ultraviolets')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    //->where('no_bagian', $sid)
+                    ->latest('no_bagian')
+                    ->pluck('no_bagian')
+                    ->first();
+                if($pluck_number_ultraviolet) {
+                    $sid = $pluck_number_ultraviolet + 1;
+                } else {
+                    $sid = 1;
+                }
+                $ultravioletDataBefore = DB::table('ultraviolets')
+                    ->where('id_share_line', $id)
+                    ->where('id_production', $idp)
+                    ->where('id_label', $idl)
+                    ->where('produk_bahan_baku',$requestProduct)
+                    ->where('status_sorting',$requestStatusSorting)
+                    ->select('total_berat','no_bagian','produk_bahan_baku')
+                    ->first();
+                if ($ultravioletDataBefore) {
+                    $ultraviolet_update = DB::table('ultraviolets')
+                        ->where('id_share_line', $id)
+                        ->where('id_production', $idp)
+                        ->where('id_label', $idl)
+                        ->where('produk_bahan_baku',$requestProduct)
+                        ->where('status_sorting',$requestStatusSorting)
+                        ->update(array(
+                            'status_ultraviolet' => 99,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                    $ultraviolet_add = DB::table('ultraviolets')
+                        ->insert([
+                            'id_share_line' => $id,
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $ultravioletDataBefore->no_bagian,
+                            'produk_bahan_baku' => $ultravioletDataBefore->produk_bahan_baku,
+                            'berat_bruto_ultraviolet' => $requestBruto,
+                            'berat_keranjang_ultraviolet' => $requestCart,
+                            'berat_netto_ultraviolet' => $requestNetto,
+                            'susut_ultraviolet' => $requestShrink,
+                            'status_sorting' => $requestStatusSorting,
+                            'status_final' => $requestStatusFinal,
+                            'total_berat' => $ultravioletDataBefore->total_berat,
+                            'status' => 0,
+                            'status_wip'=> 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    if($ultraviolet_add) {
+                        DB::table('histories')
+                            ->insert([
+                                'name_history' => 'Save Finish Ultraviolet',
+                                'content_history' => 'Simpan Finish Ultraviolet - ' . $requestProduct . ' - ' . $pluck_label . ' - ' . $sid,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                        if($requestStatusFinal == 1) {
+                            $addRejectUltraviolet = DB::table('ultraviolets')
+                                ->insert([
+                                    'id_share_line' => $id,
+                                    'id_production' => $idp,
+                                    'id_label' => $idl,
+                                    'no_bagian' => $ultravioletDataBefore->no_bagian,
+                                    'produk_bahan_baku' => 'Jamur UV '.$requestProduct,
+                                    'berat_bruto_ultraviolet' => $requestShrink,
+                                    'berat_keranjang_ultraviolet' => 0,
+                                    'berat_netto_ultraviolet' => $requestShrink,
+                                    'susut_ultraviolet' => $requestShrink,
+                                    'status_sorting' => 0,
+                                    'status_final' => 0,
+                                    'total_berat' => $requestShrink,
+                                    'status' => 0,
+                                    'status_wip'=> 0,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                            DB::table('histories')
+                                ->insert([
+                                    'name_history' => 'Save Reject Ultraviolet',
+                                    'content_history' => 'Simpan Reject Ultraviolet - ' . $requestProduct . ' - ' . $pluck_label . ' - ' . $sid,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                        }
+                        return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$requestProduct.' Berhasil.']);
+                    }
+                } else {
+                    $ultraviolet_update = DB::table('ultraviolets')
+                        ->insert([
+                            'id_share_line' => $id,
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $sid,
+                            'produk_bahan_baku' => $requestProduct,
+                            'berat_bruto_ultraviolet' => $requestBruto,
+                            'berat_keranjang_ultraviolet' => $requestCart,
+                            'berat_netto_ultraviolet' => $requestNetto,
+                            'susut_ultraviolet' => $requestShrink,
+                            'status_sorting' => $requestStatusSorting,
+                            'status_final' => $requestStatusFinal,
+                            'total_berat' => $totalWeights,
+                            'status' => 0,
+                            'status_wip'=> 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    if($ultraviolet_update) {
+                        DB::table('histories')
+                            ->insert([
+                                'name_history' => 'Save Finish Ultraviolet',
+                                'content_history' => 'Simpan Finish Ultraviolet - ' . $requestProduct . ' - ' . $pluck_label . ' - ' . $sid,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                        $updateSorting = DB::table('sortings')
+                            ->where('id_share_line', $id)
+                            ->where('id_production', $idp)
+                            ->where('id_label', $idl)
+                            ->whereNot('status', 1)
+                            ->where('produk_bahan_baku', $requestProduct)
+                            ->update(array(
+                                'status' => 3,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ));
+                        $updateCutting = DB::table('cuttings')
+                            ->where('id_share_line', $id)
+                            ->where('id_production', $idp)
+                            ->where('id_label', $idl)
+                            ->whereNotIn('status', [2,5])
+                            ->where('produk_bahan_baku', $requestProduct)
+                            ->update(array(
+                                'status' => 3,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ));
+                        /* if($requestStatusFinal == 1) { */
+                            $addRejectUltraviolet = DB::table('ultraviolets')
+                                ->insert([
+                                    'id_share_line' => $id,
+                                    'id_production' => $idp,
+                                    'id_label' => $idl,
+                                    'no_bagian' => $sid,
+                                    'produk_bahan_baku' => 'Jamur UV '.$requestProduct,
+                                    'berat_bruto_ultraviolet' => $requestShrink,
+                                    'berat_keranjang_ultraviolet' => 0,
+                                    'berat_netto_ultraviolet' => $requestShrink,
+                                    'susut_ultraviolet' => $requestShrink,
+                                    'status_sorting' => 0,
+                                    'status_final' => 0,
+                                    'total_berat' => $requestShrink,
+                                    'status' => 0,
+                                    'status_wip'=> 0,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                            DB::table('histories')
+                                ->insert([
+                                    'name_history' => 'Save Reject Ultraviolet',
+                                    'content_history' => 'Simpan Reject Ultraviolet - ' . $requestProduct . ' - ' . $pluck_label . ' - ' . $sid,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now()
+                                ]);
+                        /* } */
+                        return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$requestProduct.' Berhasil.']);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Update Ultraviolet '.$requestProduct.' Gagal']);
+                    }
+                }
+            }
+        /* } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        } */
     }
 
     public function store_reject(Request $request, $id, $idp, $idl, $sid)
@@ -1635,7 +2131,7 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.produk_bahan_baku', $sid)
                 ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                ->whereNot('cuttings.status', 2)
+                ->whereNotIn('cuttings.status', [2,5])
                 ->whereNot('cuttings.finish_tracing',null)
                 ->whereNot('cuttings.reject_tracing',null)
                 ->pluck('cuttings.produk_bahan_baku')
@@ -1647,7 +2143,7 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.produk_bahan_baku', $sid)
                 ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                ->whereNot('cuttings.status', 2)
+                ->whereNotIn('cuttings.status', [2,5])
                 ->update(array(
                     'status' => 4,
                     'updated_by' => Auth::user()->id,
@@ -1660,7 +2156,7 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.produk_bahan_baku', $sid)
                 ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                ->whereNot('cuttings.status', 2)
+                ->whereNotIn('cuttings.status', [2,5])
                 ->update(array(
                     'status' => 1,
                     'updated_by' => Auth::user()->id,
