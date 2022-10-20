@@ -1318,7 +1318,7 @@ class UltravioletController extends Controller
 
     public function store_reject_product(Request $request, $id, $idp, $idl/* , $sid */)
     {
-        //if ($request->ajax()) {
+        if ($request->ajax()) {
             $requestProduct = $request['produk_bahan_baku'];
             $requestBruto = $request['berat_bruto_ultraviolet'];
             $requestCart = $request['berat_keranjang_ultraviolet'];
@@ -1398,7 +1398,7 @@ class UltravioletController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                             ]);
-                        if($requestStatusFinal == 1) {
+                        // if($requestStatusFinal == 1) {
                             $addRejectUltraviolet = DB::table('ultraviolets')
                                 ->insert([
                                     'id_share_line' => $id,
@@ -1432,7 +1432,7 @@ class UltravioletController extends Controller
                                     'updated_by' => Auth::user()->id,
                                     'updated_at' => Carbon::now()
                                 ]);
-                        }
+                        // }
                         return json_encode(['code' => 1, 'message' => 'Simpan Ultraviolet '.$requestProduct.' Berhasil.']);
                     }
                 } else {
@@ -1533,9 +1533,9 @@ class UltravioletController extends Controller
                     }
                 }
             }
-        /* } else {
+        } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
-        } */
+        }
     }
 
     public function store_reject(Request $request, $id, $idp, $idl, $sid)
