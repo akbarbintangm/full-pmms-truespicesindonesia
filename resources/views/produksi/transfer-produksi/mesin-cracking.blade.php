@@ -159,12 +159,12 @@
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label">
+                                                               <!-- <p class="form-label">
                                                                     <span>
                                                                         <em class="icon ni ni-info mr-2" data-toggle="tooltip" title="Berat Sak (Kg)"></em>
                                                                     </span>
                                                                     {{ $countTotalSackWeight->berat_sak }} Kg
-                                                                </p>
+                                                                </p> -->
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
