@@ -86,7 +86,7 @@
             <thead>
                 <tr>
                     <th align="center">Jumlah Sak</th>
-                    <th align="center">Berat Bruto (Kg)</th>
+                    <th align="center">Berat Timbangan (Kg)</th>
                     <th align="center">Berat Sak (Kg)</th>
                     <th align="center">Berat Netto (Kg)</th>
                     <th align="center">Deviasi (Kg)</th>

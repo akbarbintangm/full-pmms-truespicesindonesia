@@ -56,7 +56,7 @@
                     <th align="center">Label (X)</th>
                     <th align="center">Nama Bahan Baku</th>
                     <th align="center">Berat Netto Bahan Baku (Kg)</th>
-                    <th align="center">Berat Bruto (Kg)</th>
+                    <th align="center">Berat Timbangan (Kg)</th>
                     <th align="center">Berat Sak (Kg)</th>
                     <th align="center">Berat Bersih (Kg)</th>
                     <th align="center">Susut (Kg)</th>

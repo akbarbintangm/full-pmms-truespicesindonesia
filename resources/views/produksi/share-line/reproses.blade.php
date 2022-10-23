@@ -243,7 +243,7 @@
                                                                 <th>Label</th>
                                                                 <th>By Product</th>
                                                                 <th>Berat Netto (Sortir)</th>
-                                                                <th>Berat Bruto (Setelah Cracking)</th>
+                                                                <th>Berat Timbangan (Setelah Cracking)</th>
                                                                 <th>Berat Keranjang Kg</th>
                                                                 <th>Berat Netto (Re-Proses)</th>
                                                                 <th>Susut (Re-Proses)</th>
@@ -304,7 +304,7 @@
                                                     <th>No. Sak</th>
                                                     <th>Barcode</th>
                                                     <th>By Product</th>
-                                                    <th>Berat Bruto (Setelah Sortir = Kg)</th>
+                                                    <th>Berat Timbangan (Setelah Sortir = Kg)</th>
                                                     <th>Berat Keranjang (Kg)</th>
                                                     <th>Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>

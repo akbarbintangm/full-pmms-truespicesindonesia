@@ -297,7 +297,7 @@
                                                                         <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
@@ -319,7 +319,7 @@
                                                                         <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
@@ -441,7 +441,7 @@
                                                     {{-- <th>No. Sak</th>
                                                     <th>Barcode</th> --}}
                                                     <th>By Product</th>
-                                                    <th>Total Berat Bruto (Kg)</th>
+                                                    <th>Total Berat Timbangan (Kg)</th>
                                                     <th>Total Berat Keranjang (Kg)</th>
                                                     <th>Total Berat Netto (Kg)</th>
                                                     <th>Status</th>
@@ -469,7 +469,7 @@
                                                     <th>No. Sak</th>
                                                     {{-- <th>Barcode</th>
                                                     <th>By Product</th> --}}
-                                                    <th>Total Berat Bruto (Setelah Sortir = Kg)</th>
+                                                    <th>Total Berat Timbangan (Setelah Sortir = Kg)</th>
                                                     <th>Total Berat Keranjang (Kg)</th>
                                                     <th>Total Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>

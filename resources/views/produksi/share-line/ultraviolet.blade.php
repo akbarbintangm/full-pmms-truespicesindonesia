@@ -286,7 +286,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
@@ -349,7 +349,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         {{-- <th>Lolos/Tidak Lolos</th> --}}
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
@@ -408,7 +408,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
@@ -461,7 +461,7 @@
                                             <th>By Product</th>
                                             <th>Total Berat</th>
                                             <th>Lolos/Tidak Lolos</th>
-                                            <th>Berat Bruto (Kg)</th>
+                                            <th>Berat Timbangan (Kg)</th>
                                             <th>Berat Keranjang (Kg)</th>
                                             <th>Berat Netto (Kg)</th>
                                             <th>(%)</th>

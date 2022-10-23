@@ -199,9 +199,9 @@
                                                             <tr>
                                                                 <th>No. Sak</th>
                                                                 <th>Barcode</th>
-                                                                <th>Berat Bruto (Kg)</th>
+                                                                <th>Berat Timbangan (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
-                                                                <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                <th>Berat Timbangan (Setelah Cracking = Kg)</th>
                                                                 <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                 <th>Susut (Kg)</th>
                                                                 <th>Status</th>
