@@ -464,6 +464,7 @@
                                             <th>Berat Bruto (Kg)</th>
                                             <th>Berat Keranjang (Kg)</th>
                                             <th>Berat Netto (Kg)</th>
+                                            <th>(%)</th>
                                             <th>Susut (Kg)</th>
                                             <th>Status</th>
                                         </tr>
