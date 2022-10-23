@@ -255,11 +255,12 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
-                                                    <li class="nav-item">
-                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject UV</a>
-                                                    </li>
+                                                    
                                                     <li class="nav-item">
                                                         <a class="nav-link tab-reject-product-toggler" data-toggle="tab" href="#tab-reject-product">Reject Sortir / Cutting</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">Reject UV</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link tab-history-toggler" data-toggle="tab" href="#tab-history">History UV</a>
