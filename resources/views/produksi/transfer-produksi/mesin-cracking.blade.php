@@ -159,12 +159,12 @@
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                                <p class="form-label">
+                                                               <!-- <p class="form-label">
                                                                     <span>
                                                                         <em class="icon ni ni-info mr-2" data-toggle="tooltip" title="Berat Sak (Kg)"></em>
                                                                     </span>
                                                                     {{ $countTotalSackWeight->berat_sak }} Kg
-                                                                </p>
+                                                                </p> -->
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
@@ -199,9 +199,9 @@
                                                             <tr>
                                                                 <th>No. Sak</th>
                                                                 <th>Barcode</th>
-                                                                <th>Berat Bruto (Kg)</th>
+                                                                <th>Berat Timbangan (Kg)</th>
                                                                 <th>Berat Sak (Kg)</th>
-                                                                <th>Berat Bruto (Setelah Cracking = Kg)</th>
+                                                                <th>Berat Timbangan (Setelah Cracking = Kg)</th>
                                                                 <th>Berat Netto (Setelah Cracking = Kg)</th>
                                                                 <th>Susut (Kg)</th>
                                                                 <th>Status</th>

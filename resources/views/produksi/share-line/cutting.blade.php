@@ -297,7 +297,7 @@
                                                                         <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>
@@ -319,7 +319,7 @@
                                                                         <th>Barcode</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Sortir)</th>
-                                                                        <th>Berat Bruto (Kg)</th>
+                                                                        <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
                                                                         <th>Susut (Kg)</th>

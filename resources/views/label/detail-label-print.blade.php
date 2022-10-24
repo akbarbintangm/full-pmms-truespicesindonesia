@@ -225,7 +225,7 @@
                                                                 </div>
                                                             </th>
                                                             <th>No. Karung</th>
-                                                            <th>Berat Bruto (Kg)</th>
+                                                            <th>Berat Timbangan (Kg)</th>
                                                             <th>Berat Sak (Kg)</th>
                                                             <th>Berat Netto (Kg)</th>
                                                             <th>Status</th>

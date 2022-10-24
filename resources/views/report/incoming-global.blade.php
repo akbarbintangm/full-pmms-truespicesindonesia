@@ -54,7 +54,7 @@
                     <th align="center">No.</th>
                     <th align="center">Name Product</th>
                     <th align="center">Label (X)</th>
-                    <th align="center">Berat Bruto (Kg)</th>
+                    <th align="center">Berat Timbangan (Kg)</th>
                     <th align="center">Berat Sak (Kg)</th>
                     <th align="center">Berat Netto (Kg)</th>
                 </tr>

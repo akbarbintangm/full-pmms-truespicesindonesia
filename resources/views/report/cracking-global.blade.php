@@ -54,9 +54,9 @@
                 <tr>
                     <th align="center">No.</th>
                     <th align="center">Label (X)</th>
-                    <th align="center">Berat Bruto (Kg)</th>
+                    <th align="center">Berat Timbangan (Kg)</th>
                     <th align="center">Berat Sak (Kg)</th>
-                    <th align="center">Berat Bruto (Setelah Cracking)</th>
+                    <th align="center">Berat Timbangan (Setelah Cracking)</th>
                     <th align="center">Berat Netto (Setelah Cracking)</th>
                     <th align="center">Susut (Kg)</th>
                 </tr>
