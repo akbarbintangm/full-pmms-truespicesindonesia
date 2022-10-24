@@ -502,9 +502,9 @@ class CuttingController extends Controller
                 ->where('label_details.id_label', $idl)
                 ->where('productions.id', $idp)
                 ->where('share_lines.id', $id)
-                /* ->where('cuttings.finish_tracing',null)
-                ->where('cuttings.reject_tracing',null) */
-                ->whereNot('cuttings.status',4);
+                ->where('cuttings.finish_tracing',null)
+                ->where('cuttings.reject_tracing',null)
+                /* ->whereNot('cuttings.status',4) */;
             return Datatables::of($dataRejectCutting)
                 ->addIndexColumn()
                 /* ->addColumn('no_bagian', function ($row) {
@@ -930,14 +930,14 @@ class CuttingController extends Controller
                     $dataFinishSorting['berat_bruto_sorting'] = $totalBruto;
                     return view('components.production.cutting.finish-sorting.berat-bruto-sortir', $dataFinishSorting);
                 })
-                ->addColumn('berat_keranjang_sorting', function ($row) {
+                /* ->addColumn('berat_keranjang_sorting', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
                     $dataFinishSorting['produk_bahan_baku'] = $row->produk_bahan_baku;
                     $totalCart = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',1)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_keranjang_sorting')->first();
                     $dataFinishSorting['berat_keranjang_sorting'] = $totalCart;
                     return view('components.production.cutting.finish-sorting.berat-keranjang-sortir', $dataFinishSorting);
-                })
+                }) */
                 ->addColumn('berat_netto_sorting', function ($row) {
                     $dataFinishSorting['id'] = $row->id;
                     $dataFinishSorting['no_bagian'] = $row->no_bagian;
@@ -958,7 +958,7 @@ class CuttingController extends Controller
                     'label_detail', */
                     'produk_bahan_baku',
                     'berat_bruto_sorting',
-                    'berat_keranjang_sorting',
+                    /* 'berat_keranjang_sorting', */
                     'berat_netto_sorting',
                     'status'
                 ])
@@ -1042,13 +1042,13 @@ class CuttingController extends Controller
                     $dataRejectSorting['berat_bruto_sorting'] = $totalBruto;
                     return view('components.production.cutting.reject-sorting.berat-bruto-sortir', $dataRejectSorting);
                 })
-                ->addColumn('berat_keranjang_sorting', function ($row) {
+                /* ->addColumn('berat_keranjang_sorting', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
                     $totalCart = DB::table('sortings')->where('sortings.id_share_line',$row->id_share_line)->where('sortings.id_production',$row->id_production)->where('sortings.id_label',$row->id_label)->where('sortings.status_sorting',0)->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)->pluck('sortings.berat_keranjang_sorting')->sum();
                     $dataRejectSorting['berat_keranjang_sorting'] = $totalCart;
                     return view('components.production.cutting.reject-sorting.berat-keranjang-sortir', $dataRejectSorting);
-                })
+                }) */
                 ->addColumn('berat_netto_sorting', function ($row) {
                     $dataRejectSorting['id'] = $row->id;
                     $dataRejectSorting['no_bagian'] = $row->no_bagian;
@@ -1068,7 +1068,7 @@ class CuttingController extends Controller
                     'label_detail', */
                     'produk_bahan_baku',
                     'berat_bruto_sorting',
-                    'berat_keranjang_sorting',
+                    /* 'berat_keranjang_sorting', */
                     'berat_netto_sorting',
                     'status'
                 ])

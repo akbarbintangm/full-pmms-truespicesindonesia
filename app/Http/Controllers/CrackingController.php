@@ -126,6 +126,7 @@ class CrackingController extends Controller
                 })
                 ->addColumn('berat_sak_tf_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
+                    $dataCracking['status'] = $row->status;
                     $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
                     return view('components.production.cracking.berat-sak-tf', $dataCracking);
                 })

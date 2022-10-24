@@ -442,7 +442,7 @@
                                                     <th>Barcode</th> --}}
                                                     <th>By Product</th>
                                                     <th>Total Berat Bruto (Kg)</th>
-                                                    <th>Total Berat Keranjang (Kg)</th>
+                                                    {{-- <th>Total Berat Keranjang (Kg)</th> --}}
                                                     <th>Total Berat Netto (Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
@@ -470,7 +470,7 @@
                                                     {{-- <th>Barcode</th>
                                                     <th>By Product</th> --}}
                                                     <th>Total Berat Bruto (Setelah Sortir = Kg)</th>
-                                                    <th>Total Berat Keranjang (Kg)</th>
+                                                    {{-- <th>Total Berat Keranjang (Kg)</th> --}}
                                                     <th>Total Berat Netto (Setelah Sortir = Kg)</th>
                                                     <th>Status</th>
                                                 </tr>
@@ -1033,12 +1033,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'berat_keranjang_sorting',
                         name: 'sortings.berat_keranjang_sorting',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'berat_netto_sorting',
                         name: 'sortings.berat_netto_sorting',
@@ -1092,12 +1092,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'berat_keranjang_sorting',
                         name: 'sortings.berat_keranjang_sorting',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'berat_netto_sorting',
                         name: 'sortings.berat_netto_sorting',
