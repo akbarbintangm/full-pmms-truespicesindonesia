@@ -137,6 +137,46 @@ class UltravioletController extends Controller
         }
     }
 
+    public function get_sorting_cutting_ultraviolet(Request $request, $id, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $dataFinishSorting = DB::table('sortings')
+                ->where('sortings.status_sorting',1)
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->whereIn('sortings.status',[0,3])
+                ->whereNot('sortings.berat_bruto_sorting',0)
+                ->whereNot('sortings.berat_keranjang_sorting',0)
+                ->whereNot('sortings.berat_netto_sorting',0)
+                ->whereNot('sortings.susut_sorting',null)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $dataFinishCutting = DB::table('cuttings')
+                ->where('cuttings.status_sorting',1)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                ->whereIn('cuttings.status',[1,3])
+                ->orWhereIn('cuttings.status',[4,3])
+                ->whereNot('cuttings.status',99)
+                ->whereNot('cuttings.berat_bruto_cutting',0)
+                ->whereNot('cuttings.berat_keranjang_cutting',0)
+                ->whereNot('cuttings.berat_netto_cutting',0)
+                ->whereNot('cuttings.susut_cutting',null)
+                ->pluck('cuttings.berat_netto_cutting')
+                ->sum();
+            $calcFinish = $dataFinishSorting + $dataFinishCutting;
+            if ($calcFinish) {
+                return json_encode(['code' => 1, 'count' => $calcFinish]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_finish_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
@@ -205,6 +245,7 @@ class UltravioletController extends Controller
                     'berat_bruto_ultraviolet'=>'',
                     'berat_keranjang_ultraviolet'=>'',
                     'berat_netto_ultraviolet'=>'',
+                    'percent'=>'',
                     'susut_ultraviolet'=>'',
                     'status'=>'',
                     'code'=>1
@@ -259,6 +300,7 @@ class UltravioletController extends Controller
                                 class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
                         </div>
                     ';
+                    $percentUV = '0%';
                     $shrinkUV = '
                         <div class="form-group">
                             <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
@@ -279,6 +321,7 @@ class UltravioletController extends Controller
                         'berat_bruto_ultraviolet'=>$brutoUV,
                         'berat_keranjang_ultraviolet'=>$cartUV,
                         'berat_netto_ultraviolet'=>$nettoUV,
+                        'percent'=>$percentUV,
                         'susut_ultraviolet'=>$shrinkUV,
                         'status'=>$statusUV,
                         'code'=>1
@@ -375,6 +418,17 @@ class UltravioletController extends Controller
                             </select>
                         ';
                     }
+                    $statusDeviation = '
+                        <select name="finish-select-deviation" class="finish-select-deviation finish-select-deviation-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="finish-select-deviation-'.$dataFinishUltraviolet->id.'" disabled>
+                            <option selected disabled></option>
+                        </select>
+                    ';
+                    $newBrutoUV = '
+                        <div class="form-group">
+                            <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-new-berat-bruto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][new_berat_bruto_ultraviolet]" type="number"
+                                class="new-berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" disabled>
+                        </div>
+                    ';
                     $brutoUV = '
                         <div class="form-group">
                             <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-berat-bruto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_bruto_ultraviolet]" type="number"
@@ -393,6 +447,7 @@ class UltravioletController extends Controller
                                 class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
                         </div>
                     ';
+                    $percentUV = '0%';
                     $shrinkUV = '
                         <div class="form-group">
                             <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
@@ -435,9 +490,12 @@ class UltravioletController extends Controller
                         'product'=>$productLists,
                         'total_weights'=>$totalWeights,
                         'status_final'=>$statusFinal,
+                        'status_deviation'=>$statusDeviation,
+                        'new_bruto'=>$newBrutoUV,
                         'berat_bruto_ultraviolet'=>$brutoUV,
                         'berat_keranjang_ultraviolet'=>$cartUV,
                         'berat_netto_ultraviolet'=>$nettoUV,
+                        'percent'=>$percentUV,
                         'susut_ultraviolet'=>$shrinkUV,
                         'status'=>$statusUV,
                         'save'=>$save,
@@ -504,6 +562,20 @@ class UltravioletController extends Controller
                         <option value="0">Tidak Lolos</option>
                     </select>
                 ';
+                $statusDeviation = '
+                    <select name="finish-select-deviation" class="finish-select-deviation finish-select-deviation-'.$newKey.' form-control form-control-lg" id="finish-select-deviation-'.$newKey.'">
+                        <option selected disabled>- Status Penjumlahan -</option>
+                        <option value="0">Tetap</option>
+                        <option value="plus">Tambahkan</option>
+                        <option value="minus">Kurangkan</option>
+                    </select>
+                ';
+                $newBrutoUV = '
+                    <div class="form-group">
+                        <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-new-berat-bruto-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][new_berat_bruto_ultraviolet]" type="number"
+                            class="new-berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$calcFinish.'" readonly>
+                    </div>
+                ';
                 $brutoUV = '
                     <div class="form-group">
                         <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-berat-bruto-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][berat_bruto_ultraviolet]" type="number"
@@ -522,6 +594,7 @@ class UltravioletController extends Controller
                             class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
                     </div>
                 ';
+                $percentUV = '0%';
                 $shrinkUV = '
                     <div class="form-group">
                         <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="finish-susut-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][susut_ultraviolet]" type="number"
@@ -548,9 +621,12 @@ class UltravioletController extends Controller
                     'product'=>$productLists,
                     'total_weights'=>$totalWeights,
                     'status_final'=>$statusFinal,
+                    'status_deviation'=>$statusDeviation,
+                    'new_bruto'=>$newBrutoUV,
                     'berat_bruto_ultraviolet'=>$brutoUV,
                     'berat_keranjang_ultraviolet'=>$cartUV,
                     'berat_netto_ultraviolet'=>$nettoUV,
+                    'percent'=>$percentUV,
                     'susut_ultraviolet'=>$shrinkUV,
                     'status'=>$statusUV,
                     'save'=>$save,
@@ -667,6 +743,7 @@ class UltravioletController extends Controller
                                 class="berat-netto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataRejectProductUltraviolet->berat_netto_ultraviolet.'" disabled>
                         </div>
                     ';
+                    $percentUV = '0%';
                     $shrinkUV = '
                         <div class="form-group">
                             <input data-id="'.$dataRejectProductUltraviolet->id.'" data-idx="'.$dataRejectProductUltraviolet->no_bagian.'" id="reject-product-susut-ultraviolet-'.$dataRejectProductUltraviolet->id.'" name="ultraviolet['.$dataRejectProductUltraviolet->id.'][susut_ultraviolet]" type="number"
@@ -712,6 +789,7 @@ class UltravioletController extends Controller
                         'berat_bruto_ultraviolet'=>$brutoUV,
                         'berat_keranjang_ultraviolet'=>$cartUV,
                         'berat_netto_ultraviolet'=>$nettoUV,
+                        'percent'=>$percentUV,
                         'susut_ultraviolet'=>$shrinkUV,
                         'status'=>$statusUV,
                         'save'=>$save,
@@ -796,6 +874,7 @@ class UltravioletController extends Controller
                             class="berat-netto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
                     </div>
                 ';
+                $percentUV = '0%';
                 $shrinkUV = '
                     <div class="form-group">
                         <input data-id="'.$newKey.'" data-idx="'.$newKey.'" id="reject-product-susut-ultraviolet-'.$newKey.'" name="ultraviolet['.$newKey.'][susut_ultraviolet]" type="number"
@@ -825,6 +904,7 @@ class UltravioletController extends Controller
                     'berat_bruto_ultraviolet'=>$brutoUV,
                     'berat_keranjang_ultraviolet'=>$cartUV,
                     'berat_netto_ultraviolet'=>$nettoUV,
+                    'percent'=>$percentUV,
                     'susut_ultraviolet'=>$shrinkUV,
                     'status'=>$statusUV,
                     'save'=>$save,
@@ -885,6 +965,9 @@ class UltravioletController extends Controller
                     $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
                     return view('components.production.ultraviolet.reject.actual', $dataRejectUltraviolet);
                 })
+                ->addColumn('percent', function ($row) {
+                    return '0%';
+                })
                 ->addColumn('lost', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
@@ -905,7 +988,7 @@ class UltravioletController extends Controller
                     $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
                     return view('components.production.ultraviolet.reject.save', $dataRejectUltraviolet);
                 })
-                ->rawColumns(['check','number','product','bruto','actual','lost','status','save'])
+                ->rawColumns(['check','number','product','bruto','actual','percent','lost','status','save'])
                 ->escapeColumns([])
                 ->make();
         } else {
@@ -963,6 +1046,9 @@ class UltravioletController extends Controller
                 ->addColumn('netto', function ($row) {
                     return $row->berat_netto_ultraviolet.' Kg';
                 })
+                ->addColumn('percent', function ($row) {
+                    return '0%';
+                })
                 ->addColumn('susut', function ($row) {
                     return $row->susut_ultraviolet.' Kg';
                 })
@@ -984,7 +1070,7 @@ class UltravioletController extends Controller
                 ->addColumn('keterangan', function ($row) {
                     return $row->created_at;
                 })
-                ->rawColumns(['number','product','total_berat','status_final','bruto','keranjang','netto','susut','status','keterangan'])
+                ->rawColumns(['number','product','total_berat','status_final','bruto','keranjang','netto','percent','susut','status','keterangan'])
                 ->escapeColumns([])
                 ->make();
         } else {
@@ -1056,6 +1142,9 @@ class UltravioletController extends Controller
                             class="berat-netto-ultraviolet input-control input-not-passed form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
                     </div>';
                 })
+                ->addColumn('percent', function ($row) {
+                    return '0%';
+                })
                 ->addColumn('susut', function ($row) {
                     return '<div class="form-group">
                         <input data-id="'.$row->no_bagian.'" data-idx="'.$row->no_bagian.'" id="not-passed-susut-ultraviolet-'.$row->no_bagian.'" name="ultraviolet['.$row->no_bagian.'][susut_ultraviolet]" type="number"
@@ -1087,7 +1176,7 @@ class UltravioletController extends Controller
                         <em class="icon ni ni-undo"></em>
                     </button>';
                 })
-                ->rawColumns(['number','product','total_berat','status_final','bruto','keranjang','netto','susut','status','save','reset'])
+                ->rawColumns(['number','product','total_berat','status_final','bruto','keranjang','netto','percent','susut','status','save','reset'])
                 ->escapeColumns([])
                 ->make();
         } else {

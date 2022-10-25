@@ -192,7 +192,19 @@
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-xl-4">
+                                                                <div class="col-xl-3">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-sorting-cutting">0</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title">
+                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            Total Berat Sortir / Cutting
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-xl-3">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">0</b>
@@ -204,7 +216,7 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-xl-4">
+                                                                <div class="col-xl-3">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">0</b>
@@ -214,7 +226,7 @@
                                                                             Berat Jamur (UV)</div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-xl-4">
+                                                                <div class="col-xl-3">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">0</b>
@@ -255,7 +267,6 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
-                                                    
                                                     <li class="nav-item">
                                                         <a class="nav-link tab-reject-product-toggler" data-toggle="tab" href="#tab-reject-product">Reject Sortir / Cutting</a>
                                                     </li>
@@ -287,9 +298,12 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
+                                                                        <th>Penjumlahan</th>
+                                                                        <th>Bruto Baru (Kg)</th>
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -324,6 +338,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Berat(Kg)</th>
                                                                         <th>Berat Timbangan(Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Loss(Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Save</th>
@@ -353,6 +368,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -383,6 +399,7 @@
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Keterangan</th>
@@ -412,6 +429,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -586,6 +604,35 @@
             return data;
         }
 
+        function reloadSumFinishSortingCutting(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('sorting-cutting-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-sorting-cutting').html();
+                },
+                success: function(data) {
+                    $('.total-sorting-cutting').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
         function reloadSumFinishUltraviolet(data) {
             $.ajaxSetup({
                 headers: {
@@ -714,6 +761,16 @@
                                 searchable: true
                             },
                             {
+                                data: 'status_deviation',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'new_bruto',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
                                 data: 'berat_bruto_ultraviolet',
                                 orderable: true,
                                 searchable: true
@@ -725,6 +782,11 @@
                             },
                             {
                                 data: 'berat_netto_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'percent',
                                 orderable: true,
                                 searchable: true
                             },
@@ -829,6 +891,11 @@
                             },
                             {
                                 data: 'berat_netto_ultraviolet',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'percent',
                                 orderable: true,
                                 searchable: true
                             },
@@ -942,6 +1009,11 @@
                                 searchable: true
                             },
                             {
+                                data: 'percent',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
                                 data: 'susut_ultraviolet',
                                 orderable: true,
                                 searchable: true
@@ -969,6 +1041,7 @@
             });
             var token = '{{ Session::token() }}';
             reloadCountUltraviolet();
+            reloadSumFinishSortingCutting();
             reloadSumFinishUltraviolet();
             reloadSumRejectUltraviolet();
             reloadSumShrinkUltraviolet();
@@ -1011,6 +1084,11 @@
                     },
                     {
                         data: 'actual',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'percent',
                         orderable: true,
                         searchable: true
                     },
@@ -1071,6 +1149,11 @@
                     },
                     {
                         data: 'netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'percent',
                         orderable: true,
                         searchable: true
                     },
@@ -1141,6 +1224,11 @@
                         searchable: true
                     },
                     {
+                        data: 'percent',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'status',
                         orderable: true,
                         searchable: true
@@ -1169,6 +1257,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1184,6 +1273,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1199,6 +1289,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1214,6 +1305,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1229,6 +1321,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1244,6 +1337,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1259,6 +1353,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 $('.ultraviolet-finish-check-all').prop('checked', false);
@@ -1348,6 +1443,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1374,6 +1470,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1401,6 +1498,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1498,6 +1596,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1521,6 +1620,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1585,6 +1685,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1608,6 +1709,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1631,6 +1733,40 @@
                     }
                 });
             });
+            $(document).on('change', '.finish-select-deviation', function() {
+                var finish_new_berat_bruto = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-new-berat-bruto-ultraviolet').val()) || 0;
+                var finish_berat_netto_sorting = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-berat-netto-sorting').val()) || 0;
+                var finish_berat_bruto = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-berat-bruto-ultraviolet').val()) || 0;
+                var finish_berat_timbangan = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-berat-keranjang-ultraviolet').val()) || 0;
+                var finish_berat_netto = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-berat-netto-ultraviolet').val()) || 0;
+                var finish_susut = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-susut-ultraviolet').val()) || 0;
+                var finish_total_weight = parseFloat($('.finish-select-deviation').closest('tr').find('.total-weight').html()) || 0;
+                var selected = $(this).find("option:selected").val();
+                if (selected == 0) {
+                    $('.finish-new-berat-bruto-ultraviolet').val(finish_total_weight).attr('readonly', 'readonly');
+                    var total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                    var total_susut_finish = finish_total_weight - total_netto_finish;
+                    $('.finish-select-deviation').closest('tr').find('.finish-berat-netto-ultraviolet').val(total_netto_finish);
+                    $('.finish-select-deviation').closest('tr').find('.finish-susut-ultraviolet').val(total_susut_finish);
+                    console.log($(this).val());
+                } else if (selected == "plus") {
+                    $('.finish-new-berat-bruto-ultraviolet').val('').removeAttr('readonly', 'readonly');
+                    var new_total_weight = finish_new_berat_bruto + finish_berat_bruto;
+                    var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                    var total_susut_finish = new_total_weight - total_netto_finish;
+                    $('.finish-select-deviation').closest('tr').find('.finish-berat-netto-ultraviolet').val(total_netto_finish);
+                    $('.finish-select-deviation').closest('tr').find('.finish-susut-ultraviolet').val(total_susut_finish);
+                    console.log($(this).val());
+                } else if (selected == "minus") {
+                    $('.finish-new-berat-bruto-ultraviolet').val('').removeAttr('readonly', 'readonly');
+                    var new_total_weight = finish_new_berat_bruto - finish_berat_bruto;
+                    var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                    var total_susut_finish = new_total_weight - total_netto_finish;
+                    $('.finish-select-deviation').closest('tr').find('.finish-berat-netto-ultraviolet').val(total_netto_finish);
+                    $('.finish-select-deviation').closest('tr').find('.finish-susut-ultraviolet').val(total_susut_finish);
+                    console.log($(this).val());
+                }
+            });
             $(document).on('input', '.input-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -1638,14 +1774,85 @@
                     var value = $(this).attr("data-idx");
                     idxmax = idxmax < value ? value : idxmax;
                 });
+                var select_deviation = $('#finish-select-deviation-' + idx).val();
+                var finish_new_berat_bruto = parseFloat($('#finish-new-berat-bruto-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_netto_sorting = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
                 var finish_susut = parseFloat($('#finish-susut-ultraviolet-' + idx).val()) || 0;
                 var finish_total_weight = parseFloat($('#total-weight-' + idx).html()) || 0;
-                total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
-                total_susut_finish = finish_total_weight - total_netto_finish;
+                if (select_deviation == 0) {
+                    $('#finish-new-berat-bruto-ultraviolet-' + idx).val(finish_total_weight).attr('readonly', 'readonly');
+                    var total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                    var total_susut_finish = finish_total_weight - total_netto_finish;
+                    $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                } else if (select_deviation == 'plus') {
+                    $('#finish-new-berat-bruto-ultraviolet-' + idx).removeAttr('readonly', 'readonly');
+                    var new_total_weight = finish_new_berat_bruto + finish_berat_bruto;
+                    var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                    var total_susut_finish = new_total_weight - total_netto_finish;
+                    $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                } else if (select_deviation == 'minus') {
+                    $('#finish-new-berat-bruto-ultraviolet-' + idx).removeAttr('readonly', 'readonly');
+                    var new_total_weight = finish_new_berat_bruto - finish_berat_bruto;
+                    var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                    var total_susut_finish = new_total_weight - total_netto_finish;
+                    $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                }
+                $('#select-status-' + idx).on('change', function() {
+                    var selected = $('#finish-select-deviation-' + idx).find("option:selected").val();
+                    if (selected == 0) {
+                        $('#finish-new-berat-bruto-ultraviolet-' + idx).val(finish_total_weight).attr('readonly', 'readonly');
+                        var total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                        var total_susut_finish = finish_total_weight - total_netto_finish;
+                        $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                        $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    } else if (selected == "plus") {
+                        $('#finish-new-berat-bruto-ultraviolet-' + idx).val('').removeAttr('readonly', 'readonly');
+                        var new_total_weight = finish_new_berat_bruto + finish_berat_bruto;
+                        var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                        var total_susut_finish = new_total_weight - total_netto_finish;
+                        $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                        $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    } else if (selected == "minus") {
+                        $('#finish-new-berat-bruto-ultraviolet-' + idx).val('').removeAttr('readonly', 'readonly');
+                        var new_total_weight = finish_new_berat_bruto - finish_berat_bruto;
+                        var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                        var total_susut_finish = new_total_weight - total_netto_finish;
+                        $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                        $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    }
+                });
+                $('#finish-select-deviation-' + idx).on('change', function() {
+                    var selected = $(this).find("option:selected").val();
+                    if (selected == 0) {
+                        $('#finish-new-berat-bruto-ultraviolet-' + idx).val(finish_total_weight).attr('readonly', 'readonly');
+                        var total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                        var total_susut_finish = finish_total_weight - total_netto_finish;
+                        $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                        $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    } else if (selected == "plus") {
+                        $('#finish-new-berat-bruto-ultraviolet-' + idx).val('').removeAttr('readonly', 'readonly');
+                        var new_total_weight = finish_new_berat_bruto + finish_berat_bruto;
+                        var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                        var total_susut_finish = new_total_weight - total_netto_finish;
+                        $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                        $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    } else if (selected == "minus") {
+                        $('#finish-new-berat-bruto-ultraviolet-' + idx).val('').removeAttr('readonly', 'readonly');
+                        var new_total_weight = finish_new_berat_bruto - finish_berat_bruto;
+                        var total_netto_finish = new_total_weight - finish_berat_timbangan;
+                        var total_susut_finish = new_total_weight - total_netto_finish;
+                        $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                        $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    }
+                });
+                /* total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                total_susut_finish = finish_total_weight - total_netto_finish; */
                 $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                 $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
                 $('#finish-berat-bruto-ultraviolet-' + idx).on('click', function() {
@@ -1668,6 +1875,37 @@
                     $('#finish-berat-bruto-ultraviolet-' + idx).keypress(function(e) {
                         if (performance.now() - lastInput > 50) {
                             $('#finish-berat-bruto-ultraviolet-' + idx).val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 50);
+                        }
+                    });
+                    $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                    $('#finish-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                });
+                $('#finish-new-berat-bruto-ultraviolet-' + idx).on('click', function() {
+                    $(this).select().val('');
+                }).on('change', function() {
+                    $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
+                    $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
+                }).on('keyup', function() {
+                    let inputStart, inputStop;
+                    $('#finish-new-berat-bruto-ultraviolet-' + idx)[0].onpaste = e => e
+                        .preventDefault();
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('#finish-new-berat-bruto-ultraviolet-' + idx).val().length < 1) {
+                            $('#finish-new-berat-bruto-ultraviolet-' + idx).val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('#finish-new-berat-bruto-ultraviolet-' + idx).keypress(function(e) {
+                        if (performance.now() - lastInput > 50) {
+                            $('#finish-new-berat-bruto-ultraviolet-' + idx).val('');
                         }
                         lastInput = performance.now();
                         if (!timeout) {
@@ -1880,6 +2118,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1901,6 +2140,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1967,6 +2207,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -1988,6 +2229,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -2044,6 +2286,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -2065,6 +2308,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -2118,6 +2362,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -2139,6 +2384,7 @@
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
                             reloadSumFinishUltraviolet();
                             reloadSumRejectUltraviolet();
                             reloadSumShrinkUltraviolet();
@@ -2181,6 +2427,7 @@
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
                 reloadSumFinishUltraviolet();
                 reloadSumRejectUltraviolet();
                 reloadSumShrinkUltraviolet();

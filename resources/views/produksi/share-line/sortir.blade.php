@@ -186,7 +186,19 @@
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
-                                                                <div class="col-sm-4">
+                                                                <div class="col-sm-3">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                        <div class="amount text-dark">
+                                                                            <b class="total-cracking">0</b>
+                                                                            <small class="currenct currency-usd">Kg</small>
+                                                                        </div>
+                                                                        <div class="title">
+                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            Total Berat Cracking
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-sm-3">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">0</b>
@@ -198,7 +210,7 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-4">
+                                                                <div class="col-sm-3">
                                                                     <div class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">0</b>
@@ -208,7 +220,7 @@
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
-                                                                <div class="col-sm-4">
+                                                                <div class="col-sm-3">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">0</b>
@@ -363,6 +375,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
                                                                         <th>Aksi</th>
@@ -383,6 +396,7 @@
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
                                                                         <th>Berat Netto (Cracking)</th>
+                                                                        <th>(%)</th>
                                                                         <th>Susut</th>
                                                                     </tr>
                                                                 </thead>
@@ -468,6 +482,35 @@
                 },
                 success: function(data) {
                     $('.total-sack').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        function reloadSumCrackingSorting(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('cracking-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label]) }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.total-cracking').html();
+                },
+                success: function(data) {
+                    $('.total-cracking').html(data.count);
                 },
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
@@ -597,6 +640,7 @@
             var token = '{{ Session::token() }}';
             var popupWindow = null;
             reloadCountSorting();
+            reloadSumCrackingSorting();
             reloadSumFinishSorting();
             reloadSumRejectSorting();
             reloadSumShrinkSorting();
@@ -642,6 +686,12 @@
                     {
                         data: 'berat_netto_sorting',
                         name: 'sortings.berat_netto_sorting',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'percents',
+                        name: 'percents',
                         orderable: true,
                         searchable: true
                     },
@@ -711,6 +761,12 @@
                         searchable: true
                     },
                     {
+                        data: 'percents',
+                        name: 'percents',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'status',
                         name: 'sortings.status',
                         orderable: true,
@@ -771,12 +827,17 @@
                         searchable: true
                     },
                     {
+                        data: 'percents',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'susut',
                         orderable: true,
                         searchable: true
                     },
                 ],
-                rowsGroup: [0, 1, 5, 6]
+                rowsGroup: [0, 1, 5, 7]
             });
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
@@ -784,6 +845,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
+                reloadSumCrackingSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
@@ -795,6 +857,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
+                reloadSumCrackingSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
@@ -806,6 +869,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
+                reloadSumCrackingSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();
@@ -836,6 +900,7 @@
                                 $('.table-reject').DataTable().ajax.reload(null, false);
                                 $('.table-susut').DataTable().ajax.reload(null, false);
                                 reloadCountSorting();
+                                reloadSumCrackingSorting();
                                 reloadSumFinishSorting();
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
@@ -856,6 +921,7 @@
                                 $('.table-reject').DataTable().ajax.reload(null, false);
                                 $('.table-susut').DataTable().ajax.reload(null, false);
                                 reloadCountSorting();
+                                reloadSumCrackingSorting();
                                 reloadSumFinishSorting();
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
@@ -878,6 +944,7 @@
                                 $('.table-reject').DataTable().ajax.reload(null, false);
                                 $('.table-susut').DataTable().ajax.reload(null, false);
                                 reloadCountSorting();
+                                reloadSumCrackingSorting();
                                 reloadSumFinishSorting();
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
@@ -966,6 +1033,7 @@
                                 $('.table-reject').DataTable().ajax.reload(null, false);
                                 $('.table-susut').DataTable().ajax.reload(null, false);
                                 reloadCountSorting();
+                                reloadSumCrackingSorting();
                                 reloadSumFinishSorting();
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
@@ -986,6 +1054,7 @@
                                 $('.table-reject').DataTable().ajax.reload(null, false);
                                 $('.table-susut').DataTable().ajax.reload(null, false);
                                 reloadCountSorting();
+                                reloadSumCrackingSorting();
                                 reloadSumFinishSorting();
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
@@ -1008,6 +1077,7 @@
                                 $('.table-reject').DataTable().ajax.reload(null, false);
                                 $('.table-susut').DataTable().ajax.reload(null, false);
                                 reloadCountSorting();
+                                reloadSumCrackingSorting();
                                 reloadSumFinishSorting();
                                 reloadSumRejectSorting();
                                 reloadSumShrinkSorting();
@@ -1181,6 +1251,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
                             reloadCountSorting();
+                            reloadSumCrackingSorting();
                             reloadSumFinishSorting();
                             reloadSumRejectSorting();
                             reloadSumShrinkSorting();
@@ -1199,6 +1270,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
                             reloadCountSorting();
+                            reloadSumCrackingSorting();
                             reloadSumFinishSorting();
                             reloadSumRejectSorting();
                             reloadSumShrinkSorting();
@@ -1261,6 +1333,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
                             reloadCountSorting();
+                            reloadSumCrackingSorting();
                             reloadSumFinishSorting();
                             reloadSumRejectSorting();
                             reloadSumShrinkSorting();
@@ -1279,6 +1352,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-susut').DataTable().ajax.reload(null, false);
                             reloadCountSorting();
+                            reloadSumCrackingSorting();
                             reloadSumFinishSorting();
                             reloadSumRejectSorting();
                             reloadSumShrinkSorting();
@@ -1317,6 +1391,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-susut').DataTable().ajax.reload(null, false);
                 reloadCountSorting();
+                reloadSumCrackingSorting();
                 reloadSumFinishSorting();
                 reloadSumRejectSorting();
                 reloadSumShrinkSorting();

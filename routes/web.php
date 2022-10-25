@@ -301,6 +301,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/all-reject', 'get_all_reject_sorting')->name('all-reject-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/all-shrink', 'get_all_shrink_sorting')->name('all-shrink-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/count', 'get_count_sorting')->name('count-sortir');
+        Route::get('/share-line/{id}/{idp}/{idl}/sortir/cracking', 'get_cracking_sorting')->name('cracking-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/finish', 'get_finish_sorting')->name('finish-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/reject', 'get_reject_sorting')->name('reject-sortir');
         Route::get('/share-line/{id}/{idp}/{idl}/sortir/shrink', 'get_shrink_sorting')->name('shrink-sortir');
@@ -347,6 +348,7 @@ Route::middleware(['auth'])->group(function () {
         /* Ultraviolets */
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet', 'index')->name('ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/count', 'get_count_ultraviolet')->name('count-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/sorting-cutting', 'get_sorting_cutting_ultraviolet')->name('sorting-cutting-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/finish', 'get_finish_ultraviolet')->name('finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject', 'get_reject_ultraviolet')->name('reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/shrink', 'get_shrink_ultraviolet')->name('shrink-ultraviolet');
