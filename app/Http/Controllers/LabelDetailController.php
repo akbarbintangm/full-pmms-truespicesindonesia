@@ -97,7 +97,7 @@ class LabelDetailController extends Controller
                                     ->pluck('label_details.berat_netto')
                                     ->sum();
             if ($countTotalWeightEstimation) {
-                return json_encode(['code'=>1,'weights_label'=>$countTotalWeightEstimation]);
+                return json_encode(['code'=>1,'weights_label'=>number_format($countTotalWeightEstimation,2)]);
             } else {
                 return json_encode(['code'=>0,'weights_label'=>'0']);
             }

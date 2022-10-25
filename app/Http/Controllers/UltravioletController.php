@@ -128,7 +128,7 @@ class UltravioletController extends Controller
                 ->pluck('ultraviolets.susut_ultraviolet')
                 ->sum();
             if ($sumTotalShrinkUltraviolet) {
-                return json_encode(['code' => 1, 'count' => $sumTotalShrinkUltraviolet]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalShrinkUltraviolet,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -141,11 +141,11 @@ class UltravioletController extends Controller
     {
         if ($request->ajax()) {
             $dataFinishSorting = DB::table('sortings')
-                ->where('sortings.status_sorting',1)
+                //->where('sortings.status_sorting',1)
                 ->where('sortings.id_share_line', $id)
                 ->where('sortings.id_production', $idp)
                 ->where('sortings.id_label', $idl)
-                ->whereIn('sortings.status',[0,3])
+                ->whereIn('sortings.status',[/* 0, */3])
                 ->whereNot('sortings.berat_bruto_sorting',0)
                 ->whereNot('sortings.berat_keranjang_sorting',0)
                 ->whereNot('sortings.berat_netto_sorting',0)
@@ -153,12 +153,12 @@ class UltravioletController extends Controller
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $dataFinishCutting = DB::table('cuttings')
-                ->where('cuttings.status_sorting',1)
+                //->where('cuttings.status_sorting',1)
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                ->whereIn('cuttings.status',[1,3])
-                ->orWhereIn('cuttings.status',[4,3])
+                //->whereIn('cuttings.status',[/* 1, */3])
+                ->whereIn('cuttings.status',[4,3])
                 ->whereNot('cuttings.status',99)
                 ->whereNot('cuttings.berat_bruto_cutting',0)
                 ->whereNot('cuttings.berat_keranjang_cutting',0)
@@ -168,7 +168,7 @@ class UltravioletController extends Controller
                 ->sum();
             $calcFinish = $dataFinishSorting + $dataFinishCutting;
             if ($calcFinish) {
-                return json_encode(['code' => 1, 'count' => $calcFinish]);
+                return json_encode(['code' => 1, 'count' => number_format($calcFinish,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -190,7 +190,7 @@ class UltravioletController extends Controller
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             if ($sumTotalFinishUltraviolet) {
-                return json_encode(['code' => 1, 'count' => $sumTotalFinishUltraviolet]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalFinishUltraviolet,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -212,7 +212,7 @@ class UltravioletController extends Controller
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             if ($sumTotalRejectUltraviolet) {
-                return json_encode(['code' => 1, 'count' => $sumTotalRejectUltraviolet]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalRejectUltraviolet,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -300,7 +300,35 @@ class UltravioletController extends Controller
                                 class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
                         </div>
                     ';
-                    $percentUV = '0%';
+                    $dataFinishSorting = DB::table('sortings')
+                        //->where('sortings.status_sorting',1)
+                        ->where('sortings.id_share_line', $dataFinishUltraviolet->id_share_line)
+                        ->where('sortings.id_production', $dataFinishUltraviolet->id_production)
+                        ->where('sortings.id_label', $dataFinishUltraviolet->id_label)
+                        ->whereIn('sortings.status',[/* 0, */3])
+                        ->whereNot('sortings.berat_bruto_sorting',0)
+                        ->whereNot('sortings.berat_keranjang_sorting',0)
+                        ->whereNot('sortings.berat_netto_sorting',0)
+                        ->whereNot('sortings.susut_sorting',null)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $dataFinishCutting = DB::table('cuttings')
+                        //->where('cuttings.status_sorting',1)
+                        ->where('cuttings.id_share_line', $dataFinishUltraviolet->id_share_line)
+                        ->where('cuttings.id_production', $dataFinishUltraviolet->id_production)
+                        ->where('cuttings.id_label', $dataFinishUltraviolet->id_label)
+                        ->whereIn('cuttings.status',[/* 1, */3])
+                        ->orWhereIn('cuttings.status',[4,3])
+                        ->whereNot('cuttings.status',99)
+                        ->whereNot('cuttings.berat_bruto_cutting',0)
+                        ->whereNot('cuttings.berat_keranjang_cutting',0)
+                        ->whereNot('cuttings.berat_netto_cutting',0)
+                        ->whereNot('cuttings.susut_cutting',null)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $calcFinish = $dataFinishSorting + $dataFinishCutting;
+                    $calcPercents = number_format(($dataFinishUltraviolet->berat_netto_ultraviolet/$calcFinish)*100,2) . '%';
+                    $percentUV = $calcPercents;
                     $shrinkUV = '
                         <div class="form-group">
                             <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
@@ -447,7 +475,35 @@ class UltravioletController extends Controller
                                 class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
                         </div>
                     ';
-                    $percentUV = '0%';
+                    $dataFinishSorting = DB::table('sortings')
+                        //->where('sortings.status_sorting',1)
+                        ->where('sortings.id_share_line', $dataFinishUltraviolet->id_share_line)
+                        ->where('sortings.id_production', $dataFinishUltraviolet->id_production)
+                        ->where('sortings.id_label', $dataFinishUltraviolet->id_label)
+                        ->whereIn('sortings.status',[/* 0, */3])
+                        ->whereNot('sortings.berat_bruto_sorting',0)
+                        ->whereNot('sortings.berat_keranjang_sorting',0)
+                        ->whereNot('sortings.berat_netto_sorting',0)
+                        ->whereNot('sortings.susut_sorting',null)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $dataFinishCutting = DB::table('cuttings')
+                        //->where('cuttings.status_sorting',1)
+                        ->where('cuttings.id_share_line', $dataFinishUltraviolet->id_share_line)
+                        ->where('cuttings.id_production', $dataFinishUltraviolet->id_production)
+                        ->where('cuttings.id_label', $dataFinishUltraviolet->id_label)
+                        ->whereIn('cuttings.status',[/* 1, */3])
+                        ->orWhereIn('cuttings.status',[4,3])
+                        ->whereNot('cuttings.status',99)
+                        ->whereNot('cuttings.berat_bruto_cutting',0)
+                        ->whereNot('cuttings.berat_keranjang_cutting',0)
+                        ->whereNot('cuttings.berat_netto_cutting',0)
+                        ->whereNot('cuttings.susut_cutting',null)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $calcFinish = $dataFinishSorting + $dataFinishCutting;
+                    $calcPercents = number_format(($dataFinishUltraviolet->berat_netto_ultraviolet/$calcFinish)*100,2) . '%';
+                    $percentUV = $calcPercents;
                     $shrinkUV = '
                         <div class="form-group">
                             <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
@@ -966,7 +1022,35 @@ class UltravioletController extends Controller
                     return view('components.production.ultraviolet.reject.actual', $dataRejectUltraviolet);
                 })
                 ->addColumn('percent', function ($row) {
-                    return '0%';
+                    $dataFinishSorting = DB::table('sortings')
+                        //->where('sortings.status_sorting',1)
+                        ->where('sortings.id_share_line', $row->id_share_line)
+                        ->where('sortings.id_production', $row->id_production)
+                        ->where('sortings.id_label', $row->id_label)
+                        ->whereIn('sortings.status',[/* 0, */3])
+                        ->whereNot('sortings.berat_bruto_sorting',0)
+                        ->whereNot('sortings.berat_keranjang_sorting',0)
+                        ->whereNot('sortings.berat_netto_sorting',0)
+                        ->whereNot('sortings.susut_sorting',null)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $dataFinishCutting = DB::table('cuttings')
+                        //->where('cuttings.status_sorting',1)
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->whereIn('cuttings.status',[/* 1, */3])
+                        ->orWhereIn('cuttings.status',[4,3])
+                        ->whereNot('cuttings.status',99)
+                        ->whereNot('cuttings.berat_bruto_cutting',0)
+                        ->whereNot('cuttings.berat_keranjang_cutting',0)
+                        ->whereNot('cuttings.berat_netto_cutting',0)
+                        ->whereNot('cuttings.susut_cutting',null)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $calcFinish = $dataFinishSorting + $dataFinishCutting;
+                    $calcPercents = number_format(($row->berat_netto_ultraviolet/$calcFinish)*100,2) . '%';
+                    return $calcPercents;
                 })
                 ->addColumn('lost', function ($row) {
                     $dataRejectUltraviolet['id'] = $row->id;

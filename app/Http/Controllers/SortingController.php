@@ -211,7 +211,7 @@ class SortingController extends Controller
                 $totalCracking += $sumTotalCracking->berat_netto_cracking;
             }
             if ($totalCracking) {
-                return json_encode(['code' => 1, 'count' => $totalCracking]);
+                return json_encode(['code' => 1, 'count' => number_format($totalCracking,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -232,7 +232,7 @@ class SortingController extends Controller
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             if ($sumTotalFinishSorting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalFinishSorting]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalFinishSorting,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -253,7 +253,7 @@ class SortingController extends Controller
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             if ($sumTotalRejectSorting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalRejectSorting]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalRejectSorting,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -275,7 +275,7 @@ class SortingController extends Controller
                 ->pluck('sortings.susut_sorting')
                 ->sum();
             if ($sumTotalShrinkSorting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalShrinkSorting]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalShrinkSorting,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }

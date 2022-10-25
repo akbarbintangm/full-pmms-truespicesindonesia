@@ -298,8 +298,8 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
-                                                                        <th>Penjumlahan</th>
-                                                                        <th>Bruto Baru (Kg)</th>
+                                                                        {{-- <th>Penjumlahan</th>
+                                                                        <th>Bruto Baru (Kg)</th> --}}
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
@@ -368,7 +368,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
-                                                                        <th>(%)</th>
+                                                                        {{-- <th>(%)</th> --}}
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -399,7 +399,7 @@
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
-                                                                        <th>(%)</th>
+                                                                        {{-- <th>(%)</th> --}}
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Keterangan</th>
@@ -429,7 +429,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
-                                                                        <th>(%)</th>
+                                                                        {{-- <th>(%)</th> --}}
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -761,16 +761,6 @@
                                 searchable: true
                             },
                             {
-                                data: 'status_deviation',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
-                                data: 'new_bruto',
-                                orderable: true,
-                                searchable: true
-                            },
-                            {
                                 data: 'berat_bruto_ultraviolet',
                                 orderable: true,
                                 searchable: true
@@ -894,11 +884,11 @@
                                 orderable: true,
                                 searchable: true
                             },
-                            {
+                            /* {
                                 data: 'percent',
                                 orderable: true,
                                 searchable: true
-                            },
+                            }, */
                             {
                                 data: 'susut_ultraviolet',
                                 orderable: true,
@@ -1152,11 +1142,11 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'percent',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'susut',
                         orderable: true,
@@ -1223,11 +1213,11 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'percent',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'status',
                         orderable: true,
@@ -1733,7 +1723,7 @@
                     }
                 });
             });
-            $(document).on('change', '.finish-select-deviation', function() {
+            /* $(document).on('change', '.finish-select-deviation', function() {
                 var finish_new_berat_bruto = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-new-berat-bruto-ultraviolet').val()) || 0;
                 var finish_berat_netto_sorting = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-berat-netto-sorting').val()) || 0;
                 var finish_berat_bruto = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-berat-bruto-ultraviolet').val()) || 0;
@@ -1766,7 +1756,7 @@
                     $('.finish-select-deviation').closest('tr').find('.finish-susut-ultraviolet').val(total_susut_finish);
                     console.log($(this).val());
                 }
-            });
+            }); */
             $(document).on('input', '.input-control', function() {
                 var idx = $(this).data('idx');
                 var idxmax = 0;
@@ -1774,15 +1764,15 @@
                     var value = $(this).attr("data-idx");
                     idxmax = idxmax < value ? value : idxmax;
                 });
-                var select_deviation = $('#finish-select-deviation-' + idx).val();
-                var finish_new_berat_bruto = parseFloat($('#finish-new-berat-bruto-ultraviolet-' + idx).val()) || 0;
+                // var select_deviation = $('#finish-select-deviation-' + idx).val();
+                // var finish_new_berat_bruto = parseFloat($('#finish-new-berat-bruto-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_netto_sorting = parseFloat($('#finish-berat-netto-sorting-' + idx).val()) || 0;
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-ultraviolet-' + idx).val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-ultraviolet-' + idx).val()) || 0;
                 var finish_susut = parseFloat($('#finish-susut-ultraviolet-' + idx).val()) || 0;
                 var finish_total_weight = parseFloat($('#total-weight-' + idx).html()) || 0;
-                if (select_deviation == 0) {
+                /* if (select_deviation == 0) {
                     $('#finish-new-berat-bruto-ultraviolet-' + idx).val(finish_total_weight).attr('readonly', 'readonly');
                     var total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
                     var total_susut_finish = finish_total_weight - total_netto_finish;
@@ -1850,9 +1840,9 @@
                         $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                         $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
                     }
-                });
-                /* total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
-                total_susut_finish = finish_total_weight - total_netto_finish; */
+                }); */
+                total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
+                total_susut_finish = finish_total_weight - total_netto_finish;
                 $('#finish-berat-netto-ultraviolet-' + idx).val(total_netto_finish);
                 $('#finish-susut-ultraviolet-' + idx).val(total_susut_finish);
                 $('#finish-berat-bruto-ultraviolet-' + idx).on('click', function() {

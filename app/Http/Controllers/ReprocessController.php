@@ -124,7 +124,7 @@ class ReprocessController extends Controller
                                     ->pluck('reprocesses.berat_netto_reproses')
                                     ->sum();
             if ($sumTotalReprocess) {
-                return json_encode(['code' => 1, 'count' => $sumTotalReprocess]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalReprocess,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }

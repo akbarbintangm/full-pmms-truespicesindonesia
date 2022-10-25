@@ -121,12 +121,24 @@ class CrackingController extends Controller
                 })
                 ->addColumn('berat_bruto_tf_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
-                    $dataCracking['berat_bruto_tf_cracking'] = $row->berat_bruto_tf_cracking;
+                    $dataCracking['berat_bruto_cracking'] = $row->berat_bruto_cracking;
+                    $dataCracking['berat_bruto_tf'] = DB::table('production_details')
+                        ->join('productions', 'productions.id', 'production_details.id_production')
+                        ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
+                        ->where('production_details.id_production', $row->id_production)
+                        ->where('production_details.id_label', $row->id_label)
+                        ->where('productions.id', $row->id_production)
+                        ->where('label_details.id_label', $row->id_label)
+                        ->where('label_details.no_bagian',$row->no_bagian)
+                        ->where('production_details.no_bagian',$row->no_bagian)
+                        ->pluck('production_details.berat_bersih')
+                        ->first();
                     return view('components.production.cracking.berat-bruto-tf', $dataCracking);
                 })
                 ->addColumn('berat_sak_tf_cracking', function ($row) {
                     $dataCracking['no_bagian'] = $row->no_bagian;
                     $dataCracking['status'] = $row->status;
+                    $dataCracking['berat_netto_cracking'] = $row->berat_netto_cracking;
                     $dataCracking['berat_sak_tf_cracking'] = $row->berat_sak_tf_cracking;
                     return view('components.production.cracking.berat-sak-tf', $dataCracking);
                 })
@@ -220,7 +232,7 @@ class CrackingController extends Controller
                 ->pluck('crackings.susut_cracking')
                 ->sum();
             if ($countTotalSusutWeight) {
-                return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
+                return json_encode(['code' => 1, 'count' => number_format($countTotalSusutWeight,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }

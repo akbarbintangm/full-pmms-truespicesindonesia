@@ -131,7 +131,7 @@ class CuttingController extends Controller
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             if ($sumTotalFinishCutting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalFinishCutting]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalFinishCutting,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -153,7 +153,7 @@ class CuttingController extends Controller
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             if ($sumTotalRejectCutting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalRejectCutting]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalRejectCutting,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -174,7 +174,7 @@ class CuttingController extends Controller
                 ->pluck('cuttings.susut_cutting')
                 ->sum();
             if ($sumTotalShrinkCutting) {
-                return json_encode(['code' => 1, 'count' => $sumTotalShrinkCutting]);
+                return json_encode(['code' => 1, 'count' => number_format($sumTotalShrinkCutting,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }

@@ -128,7 +128,7 @@ class ProductionDetailController extends Controller
                 ->pluck('production_details.susut')
                 ->sum();
             if ($countTotalSusutWeight) {
-                return json_encode(['code' => 1, 'count' => $countTotalSusutWeight]);
+                return json_encode(['code' => 1, 'count' => number_format($countTotalSusutWeight,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -432,7 +432,7 @@ class ProductionDetailController extends Controller
                             'berat_kusam_cracking' => 0,
                             'berat_tidak_kusam_cracking' => 0,
                             'berat_bruto_tf_cracking' => $get_bruto_tf,
-                            'berat_sak_tf_cracking' => $get_sak_tf,
+                            'berat_sak_tf_cracking' => /* $get_sak_tf */0,
                             'berat_bruto_cracking' => 0,
                             'berat_netto_cracking' => 0,
                             'berat_bersih_cracking' => 0,
