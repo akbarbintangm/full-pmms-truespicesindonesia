@@ -73,9 +73,15 @@ class SortingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('G13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('H13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('H14')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'H14')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'I14')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'J14')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('K13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'I') as $column) {
+        foreach (range('A', 'K') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Sortir | ' . $fetchLabel );
@@ -128,6 +134,30 @@ class SortingReportsGlobal implements FromView, WithStyles
             ]
         ]);
         $sheet->getStyle('H14')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('J14')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('H13:J13')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('K13:K14')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,

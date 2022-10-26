@@ -26,161 +26,7 @@
 </head>
 
 <body class="A4 landscape">
-    {{-- Desain PDF --}}
-    {{-- <section class="sheet padding-10mm">
-        <div class="mx-auto" align="center">
-            <img src="{{ asset('lib/images/logo-full.png') }}" width="100" class="mb-2" alt="">
-            <h4>PT. Truespice Indonesia</h4>
-            <small>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency, East
-                Java
-                61261</small>
-        </div>
-        <div class="mx-auto my-3" align="center">
-            <p class="font-weight-bold">LAPORAN HARIAN PRODUKSI</p>
-        </div>
-        <div class="my-5">
-            <div class="row">
-                <div class="col-5 px-1">
-                    <table class="table-borderless">
-                        <tr>
-                            <th>Nama Bahan Baku</th>
-                            <td class="pl-2">: Kayu Manis</td>
-                        </tr>
-                        <tr>
-                            <th>Nama Supplier / No. PO</th>
-                            <td class="pl-2">: KDK - Kadek / 001</td>
-                        </tr>
-                        <tr>
-                            <th>Tgl. Produksi / Shift</th>
-                            <td class="pl-2">: {{ date('l, d M Y') }} / 1</td>
-                        </tr>
-                        <tr>
-                            <th>Supervisor / Line</th>
-                            <td class="pl-2">: Bernard Otto / A</td>
-                        </tr>
-                        <tr>
-                            <th>Proses Produksi</th>
-                            <td class="pl-2">: Sotir</td>
-                        </tr>
-                        <tr>
-                            <th>Jam Masuk - Selesai</th>
-                            <td class="pl-2">: {{ date('H.i - H.i') }} WIB</td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="col-7 px-1">
-                    <div class="row">
-                        <div class="col-sm">
-                            <div class="px-2">
-                                <table class="table-bordered">
-                                    <tr class="text-center">
-                                        <th>Anggota Line</th>
-                                        <th>Absensi</th>
-                                        <th class="px-5 w-175px">Catatan</th>
-                                    </tr>
-                                    <tr>
-                                        <td><b>Akbar Bintang Mahendra (Leader)</b></td>
-                                        <td>Tidak Masuk ..... <sub>Orang</sub></td>
-                                        <td rowspan="8" class="px-5 w-175px"><br></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 1 (Anggota)</td>
-                                        <td>Datang Telat ..... <sub>Orang</sub></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 2 (Anggota)</td>
-                                        <td>Pulang Awal ..... <sub>Orang</sub></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 3 (Anggota)</td>
-                                        <td>1.</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 4 (Anggota)</td>
-                                        <td>2.</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 5 (Anggota)</td>
-                                        <td>3.</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 6 (Anggota)</td>
-                                        <td>4.</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Anggota 7 (Anggota)</td>
-                                        <td>5.</td>
-                                    </tr>
-                                </table>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </div>
-        </div>
-        <div class="my-5">
-            <table class="table-bordered w-100 text-center">
-                <thead>
-                    <tr>
-                        <th rowspan="2">No. Sak</th>
-                        <th rowspan="2">Label</th>
-                        <th rowspan="2">Berat (Kg)</th>
-                        <th rowspan="2">Berat Sak(Kg)</th>
-                        <th colspan="2">Finish Goods</th>
-                        <th colspan="2">Reject</th>
-                        <th rowspan="2">Susut</th>
-                    </tr>
-                    <tr>
-                        <th>Nama</th>
-                        <th>Berat (Kg)</th>
-                        <th>Nama</th>
-                        <th>Berat (Kg)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td rowspan="5">1</td>
-                        <td rowspan="5">X.OLV.RZA.1/1</td>
-                        <td rowspan="5">80</td>
-                        <td rowspan="5">1</td>
-                        <td>Cloves SS</td>
-                        <td>20</td>
-                        <td>Cloves AB</td>
-                        <td>1</td>
-                        <td rowspan="5">-20</td>
-                    </tr>
-                    <tr>
-                        <td>Cloves SS</td>
-                        <td>20</td>
-                        <td>Cloves AB</td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td>Cloves SS</td>
-                        <td>20</td>
-                        <td>Cloves AB</td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td>Cloves SS</td>
-                        <td>20</td>
-                        <td>Cloves AB</td>
-                        <td>1</td>
-                    </tr>
-                    <tr>
-                        <td>Cloves SS</td>
-                        <td>20</td>
-                        <td>Cloves AB</td>
-                        <td>1</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section> --}}
+    
 
     {{-- Desain Excel --}}
     <div class="table-responsive my-5 px-5">
@@ -264,15 +110,17 @@
                     <th align="center" rowspan="2">Label</th>
                     <th align="center" rowspan="2">Berat (Kg)</th>
                     <th align="center" rowspan="2">Berat Sak (Kg)</th>
-                    <th align="center" colspan="2">Finish Goods</th>
-                    <th align="center" colspan="2">Reject</th>
+                    <th align="center" colspan="3">Finish Goods</th>
+                    <th align="center" colspan="3">Reject</th>
                     <th align="center" rowspan="2">Susut</th>
                 </tr>
                 <tr>
                     <th align="center">Nama</th>
                     <th align="center">Berat (Kg)</th>
+                    <th align="center">(%)</th>
                     <th align="center">Nama</th>
                     <th align="center">Berat (Kg)</th>
+                    <th align="center">(%)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -289,6 +137,7 @@
                         @endif --}}
                         <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_finish }}</td>
                         <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->netto_finish }}</td>
+                        <td  style="border: 1px solid #000000" align="center">percents</td>
                         {{-- @if ($dataSortingArray->reprocess_reject == 0)
                             <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }}</td>
                         @elseif ($dataSortingArray->reprocess_reject >= 1)
@@ -296,6 +145,7 @@
                         @endif --}}
                         <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }}</td>
                         <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->netto_reject }}</td>
+                        <td  style="border: 1px solid #000000" align="center">percents</td>
                         <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->shrink }}</td>
                     </tr>
                 @endforeach
