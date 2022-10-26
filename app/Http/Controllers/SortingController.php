@@ -359,27 +359,7 @@ class SortingController extends Controller
                     return view('components.production.sorting.finish.berat-netto-sortir', $dataFinishSorting);
                 })
                 ->addColumn('percents', function ($row) {
-                    $pluckShrink = DB::table('sortings')
-                        ->where('sortings.no_urut',$row->no_urut)
-                        ->where('sortings.no_bagian',$row->no_bagian)
-                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.status_sorting',1)
-                        ->where('sortings.id_share_line', $row->id_share_line)
-                        ->where('sortings.id_production', $row->id_production)
-                        ->where('sortings.id_label', $row->id_label)
-                        ->pluck('sortings.susut_sorting')
-                        ->first();
-                    $pluckNetto = DB::table('sortings')
-                        ->where('sortings.no_urut',$row->no_urut)
-                        ->where('sortings.no_bagian',$row->no_bagian)
-                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.status_sorting',1)
-                        ->where('sortings.id_share_line', $row->id_share_line)
-                        ->where('sortings.id_production', $row->id_production)
-                        ->where('sortings.id_label', $row->id_label)
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->first();
-                    if($pluckShrink <= 0) {
+                    if($row->susut_sorting <= 0) {
                         $sumNettoProduct = DB::table('sortings')
                             ->where('sortings.no_bagian',$row->no_bagian)
                             ->where('sortings.id_share_line', $row->id_share_line)
@@ -387,7 +367,9 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $row->id_label)
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
-                        $calcPercents = number_format(($pluckNetto/$sumNettoProduct)*100,2) . '%';
+                        $shrinkPercents = ($row->susut_sorting/$sumNettoProduct);
+                        $sumPercents = ((($row->berat_netto_sorting+$shrinkPercents)/$sumNettoProduct)*100)+$shrinkPercents;
+                        $calcPercents = number_format($sumPercents,2) . '%';
                         return $calcPercents;
                     } else {
                         $crackingNettoShrink = DB::table('crackings')
@@ -397,7 +379,7 @@ class SortingController extends Controller
                             ->where('crackings.no_bagian',$row->no_bagian)
                             ->pluck('crackings.berat_netto_cracking')
                             ->first();
-                        $calcPercents = number_format(($pluckNetto/$crackingNettoShrink)*100,2) . '%';
+                        $calcPercents = number_format(($row->berat_netto_sorting/$crackingNettoShrink)*100,2) . '%';
                         return $calcPercents;
                     }
                 })
@@ -514,27 +496,7 @@ class SortingController extends Controller
                     return view('components.production.sorting.reject.berat-netto-sortir', $dataRejectSorting);
                 })
                 ->addColumn('percents', function ($row) {
-                    $pluckShrink = DB::table('sortings')
-                        ->where('sortings.no_urut',$row->no_urut)
-                        ->where('sortings.no_bagian',$row->no_bagian)
-                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.status_sorting',0)
-                        ->where('sortings.id_share_line', $row->id_share_line)
-                        ->where('sortings.id_production', $row->id_production)
-                        ->where('sortings.id_label', $row->id_label)
-                        ->pluck('sortings.susut_sorting')
-                        ->first();
-                    $pluckNetto = DB::table('sortings')
-                        ->where('sortings.no_urut',$row->no_urut)
-                        ->where('sortings.no_bagian',$row->no_bagian)
-                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.status_sorting',0)
-                        ->where('sortings.id_share_line', $row->id_share_line)
-                        ->where('sortings.id_production', $row->id_production)
-                        ->where('sortings.id_label', $row->id_label)
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->first();
-                    if($pluckShrink <= 0) {
+                    if($row->susut_sorting <= 0) {
                         $sumNettoProduct = DB::table('sortings')
                             ->where('sortings.no_bagian',$row->no_bagian)
                             ->where('sortings.id_share_line', $row->id_share_line)
@@ -542,7 +504,9 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $row->id_label)
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
-                        $calcPercents = number_format(($pluckNetto/$sumNettoProduct)*100,2) . '%';
+                        $shrinkPercents = ($row->susut_sorting/$sumNettoProduct);
+                        $sumPercents = ((($row->berat_netto_sorting+$shrinkPercents)/$sumNettoProduct)*100)+$shrinkPercents;
+                        $calcPercents = number_format($sumPercents,2) . '%';
                         return $calcPercents;
                     } else {
                         $crackingNettoShrink = DB::table('crackings')
@@ -552,7 +516,7 @@ class SortingController extends Controller
                             ->where('crackings.no_bagian',$row->no_bagian)
                             ->pluck('crackings.berat_netto_cracking')
                             ->first();
-                        $calcPercents = number_format(($pluckNetto/$crackingNettoShrink)*100,2) . '%';
+                        $calcPercents = number_format(($row->berat_netto_sorting/$crackingNettoShrink)*100,2) . '%';
                         return $calcPercents;
                     }
                 })
@@ -706,22 +670,7 @@ class SortingController extends Controller
                     return $data;
                 })
                 ->addColumn('percents', function ($row) {
-                    $pluckShrink = DB::table('sortings')
-                        ->where('sortings.no_bagian',$row->no_bagian)
-                        ->where('sortings.id_share_line', $row->id_share_line)
-                        ->where('sortings.id_production', $row->id_production)
-                        ->where('sortings.id_label', $row->id_label)
-                        ->pluck('sortings.susut_sorting')
-                        ->first();
-                    $pluckNetto = DB::table('sortings')
-                        ->where('sortings.no_bagian',$row->no_bagian)
-                        ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
-                        ->where('sortings.id_share_line', $row->id_share_line)
-                        ->where('sortings.id_production', $row->id_production)
-                        ->where('sortings.id_label', $row->id_label)
-                        ->pluck('sortings.berat_netto_sorting')
-                        ->first();
-                    if($pluckShrink <= 0) {
+                    if($row->susut_sorting <= 0) {
                         $sumNettoProduct = DB::table('sortings')
                             ->where('sortings.no_bagian',$row->no_bagian)
                             ->where('sortings.id_share_line', $row->id_share_line)
@@ -729,7 +678,9 @@ class SortingController extends Controller
                             ->where('sortings.id_label', $row->id_label)
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
-                        $calcPercents = number_format(($pluckNetto/$sumNettoProduct)*100,2) . '%';
+                        $shrinkPercents = ($row->susut_sorting/$sumNettoProduct);
+                        $sumPercents = ((($row->berat_netto_sorting+$shrinkPercents)/$sumNettoProduct)*100)+$shrinkPercents;
+                        $calcPercents = number_format($sumPercents,2) . '%';
                         return $calcPercents;
                     } else {
                         $crackingNettoShrink = DB::table('crackings')
@@ -739,14 +690,32 @@ class SortingController extends Controller
                             ->where('crackings.no_bagian',$row->no_bagian)
                             ->pluck('crackings.berat_netto_cracking')
                             ->first();
-                        $calcPercents = number_format(($pluckNetto/$crackingNettoShrink)*100,2) . '%';
+                        $calcPercents = number_format(($row->berat_netto_sorting/$crackingNettoShrink)*100,2) . '%';
                         return $calcPercents;
                     }
                 })
                 ->addColumn('susut', function ($row) {
-                    $data = '';
-                    $data .= $row->susut_sorting.' Kg';
-                    return $data;
+                    if($row->susut_sorting <= 0) {
+                        $sumNettoProduct = DB::table('sortings')
+                            ->where('sortings.no_bagian',$row->no_bagian)
+                            ->where('sortings.id_share_line', $row->id_share_line)
+                            ->where('sortings.id_production', $row->id_production)
+                            ->where('sortings.id_label', $row->id_label)
+                            ->pluck('sortings.berat_netto_sorting')
+                            ->sum();
+                        $calcPercents = number_format(($row->susut_sorting/$sumNettoProduct)*100,2) . '%';
+                        return $row->susut_sorting.' Kg ('.$calcPercents.')';
+                    } else {
+                        $crackingNettoShrink = DB::table('crackings')
+                            ->select('crackings.*')
+                            ->where('crackings.id_production', $row->id_production)
+                            ->where('crackings.id_label', $row->id_label)
+                            ->where('crackings.no_bagian',$row->no_bagian)
+                            ->pluck('crackings.berat_netto_cracking')
+                            ->first();
+                        $calcPercents = number_format(($row->susut_sorting/$crackingNettoShrink)*100,2) . '%';
+                        return $row->susut_sorting.' Kg ('.$calcPercents.')';
+                    }
                 })
                 ->rawColumns([
                     'no_bagian',

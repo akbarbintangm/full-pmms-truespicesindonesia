@@ -159,12 +159,12 @@
                                                     <div class="card-footer border-top text-muted">
                                                         <div class="row">
                                                             <div class="col-xl-4">
-                                                               <!-- <p class="form-label">
-                                                                    <span>
-                                                                        <em class="icon ni ni-info mr-2" data-toggle="tooltip" title="Berat Sak (Kg)"></em>
-                                                                    </span>
-                                                                    {{ $countTotalSackWeight->berat_sak }} Kg
-                                                                </p> -->
+                                                                <!-- <p class="form-label">
+                                                                            <span>
+                                                                                <em class="icon ni ni-info mr-2" data-toggle="tooltip" title="Berat Sak (Kg)"></em>
+                                                                            </span>
+                                                                            {{ $countTotalSackWeight->berat_sak }} Kg
+                                                                        </p> -->
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
@@ -419,7 +419,7 @@
                 var net_berat_netto = parseFloat($('#net-berat-netto-cracking-' + idx).val()) || 0;
                 var net_berat_susut = parseFloat($('#net-berat-susut-cracking-' + idx).val()) || 0;
                 net_total_netto = net_berat_bruto - net_berat_sak_tf;
-                net_total_susut = net_berat_bruto_tf - net_berat_bruto;
+                net_total_susut = net_berat_bruto_tf - net_total_netto;
                 $('#net-berat-netto-cracking-' + idx).val(net_total_netto);
                 $('#net-berat-susut-cracking-' + idx).val(net_total_susut);
                 $('#net-berat-bruto-cracking-' + idx).on('click', function() {

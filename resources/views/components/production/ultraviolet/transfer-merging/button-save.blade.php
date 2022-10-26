@@ -1,0 +1,1 @@
+<button data-id="{{ $id }}" {{-- data-idx="{{ $no_bagian }}" id="print-button-{{ $no_bagian }}" --}} class="text-light transfer-printed btn btn-md btn-primary mb-3 text-right btn-block"><em class="icon ni ni-check"></em></button>

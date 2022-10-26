@@ -268,6 +268,9 @@
                                                         <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                     </li>
                                                     <li class="nav-item">
+                                                        <a class="nav-link tab-transfer-toggler" data-toggle="tab" href="#tab-transfer">Penggabungan</a>
+                                                    </li>
+                                                    <li class="nav-item">
                                                         <a class="nav-link tab-reject-product-toggler" data-toggle="tab" href="#tab-reject-product">Reject Sortir / Cutting</a>
                                                     </li>
                                                     <li class="nav-item">
@@ -307,6 +310,42 @@
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
+                                                                        <th>Aksi</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody class="table-body"></tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                    <div class="tab-pane" id="tab-transfer">
+                                                        <div class="row">
+                                                            <div class="col text-left">
+                                                                <button type="button" class="add-transfer-merging btn mx-2 btn-primary mb-4">
+                                                                    <em class="icon ni ni-plus"></em>
+                                                                    <span>Tambah Pemindahan</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="col text-right">
+                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Y)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="table-responsive-xl">
+                                                            <table class="display table w-100 table-transfer">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Produk Awal</th>
+                                                                        <th>Total Berat (Kg)</th>
+                                                                        <th>Metode</th>
+                                                                        <th>Produk Akhir</th>
+                                                                        <th>Ambil Berat (Kg)</th>
+                                                                        <th>Berat Keranjang (Kg)</th>
+                                                                        <th>Berat Netto (Kg)</th>
+                                                                        <th>Susut (Kg)</th>
+                                                                        {{-- <th>Status</th> --}}
+                                                                        {{-- <th>Simpan</th> --}}
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
@@ -396,6 +435,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         <th>Lolos/Tidak Lolos</th>
+                                                                        <th>Status Pemindahan</th>
                                                                         <th>Berat Bruto (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
@@ -1128,6 +1168,11 @@
                         searchable: true
                     },
                     {
+                        data: 'status_transfer',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'bruto',
                         orderable: true,
                         searchable: true
@@ -1236,7 +1281,463 @@
                 ],
                 rowsGroup: [0]
             });
+            var table_transfer_merging = $('.table-transfer').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-transfer-merging-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'first_product',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total_weight',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'calc_action',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'last_product',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'fetch_weight',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'cart',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'shrink',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        orderable: true,
+                        searchable: true
+                    },
+                    /* {
+                        data: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reset',
+                        orderable: true,
+                        searchable: true
+                    }, */
+                ]
+            });
             var popupWindow = null;
+            $(document).on('input', '.input-control', function() {
+                var action_select = $(this).closest('tr').find('.action-select').find("option:selected").val();
+                var first_product = $(this).closest('tr').find('.first-select').find("option:selected").val();
+                var total_weight = parseFloat($(this).closest('tr').find('.product-total-weight').val()) || 0;
+                var last_product = $(this).closest('tr').find('.last-select').find("option:selected").val();
+                var fetch_weight = parseFloat($(this).closest('tr').find('.product-fetch-weight').val()) || 0;
+                var cart = parseFloat($(this).closest('tr').find('.product-cart-weight').val()) || 0;
+                var netto = parseFloat($(this).closest('tr').find('.product-netto-weight').val()) || 0;
+                var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
+                if (action_select == 'plus') {
+                    var total_netto_transfer = ((total_weight + fetch_weight) - cart);
+                    var total_shrink_transfer = ((total_weight + fetch_weight) - total_netto_transfer);
+                } else if (action_select == 'minus') {
+                    var total_netto_transfer = total_weight - fetch_weight - cart;
+                    var total_shrink_transfer = total_weight - fetch_weight - total_netto_transfer;
+                }
+                $(this).closest('tr').find('.product-netto-weight').val(total_netto_transfer);
+                $(this).closest('tr').find('.product-shrink-weight').val(total_shrink_transfer);
+                $(document).on('keyup', '.product-fetch-weight', function() {
+                    $(this).closest('tr').find('.product-netto-weight').val(total_netto_transfer);
+                    $(this).closest('tr').find('.product-shrink-weight').val(total_shrink_transfer);
+                });
+                $(document).on('keyup', '.product-cart-weight', function() {
+                    $(this).closest('tr').find('.product-netto-weight').val(total_netto_transfer);
+                    $(this).closest('tr').find('.product-shrink-weight').val(total_shrink_transfer);
+                });
+            });
+            $(document).on('change', '.action-select', function() {
+                var action_select = $(this).find("option:selected").val();
+                var first_product = $(this).closest('tr').find('.first-select').find("option:selected").val();
+                var total_weight = parseFloat($(this).closest('tr').find('.product-total-weight').val()) || 0;
+                var last_product = $(this).closest('tr').find('.last-select').find("option:selected").val();
+                var fetch_weight = parseFloat($(this).closest('tr').find('.product-fetch-weight').val()) || 0;
+                var cart = parseFloat($(this).closest('tr').find('.product-cart-weight').val()) || 0;
+                var netto = parseFloat($(this).closest('tr').find('.product-netto-weight').val()) || 0;
+                var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
+                if (action_select == 'plus') {
+                    var total_netto_transfer = ((total_weight + fetch_weight) - cart);
+                    var total_shrink_transfer = ((total_weight + fetch_weight) - total_netto_transfer);
+                } else if (action_select == 'minus') {
+                    var total_netto_transfer = total_weight - fetch_weight - cart;
+                    var total_shrink_transfer = total_weight - fetch_weight - total_netto_transfer;
+                }
+                $(this).closest('tr').find('.product-netto-weight').val(total_netto_transfer);
+                $(this).closest('tr').find('.product-shrink-weight').val(total_shrink_transfer);
+            });
+            $(document).on('change', '.first-select', function() {
+                var id = $(this).find("option:selected").val();
+                var product = $(this).find("option:selected").data('product');
+                var total_weight_data = $(this).closest('tr').find('.product-total-weight').first();
+                $.ajax({
+                    url: '{{ route('get-total-weight-product', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                    method: 'GET',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    data: {
+                        id: id,
+                        product: product
+                    },
+                    beforeSend: function() {
+                        total_weight_data.val();
+                    },
+                    success: function(data) {
+                        total_weight_data.val(data.count);
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+                var action_select = $(this).closest('tr').find('.action-select').find("option:selected").val();
+                var first_product = $(this).closest('tr').find('.first-select').find("option:selected").val();
+                var total_weight = parseFloat($(this).closest('tr').find('.product-total-weight').val()) || 0;
+                var last_product = $(this).closest('tr').find('.last-select').find("option:selected").val();
+                var fetch_weight = parseFloat($(this).closest('tr').find('.product-fetch-weight').val()) || 0;
+                var cart = parseFloat($(this).closest('tr').find('.product-cart-weight').val()) || 0;
+                var netto = parseFloat($(this).closest('tr').find('.product-netto-weight').val()) || 0;
+                var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
+                if (action_select == 'plus') {
+                    var total_netto_transfer = ((total_weight + fetch_weight) - cart);
+                    var total_shrink_transfer = ((total_weight + fetch_weight) - total_netto_transfer);
+                } else if (action_select == 'minus') {
+                    var total_netto_transfer = total_weight - fetch_weight - cart;
+                    var total_shrink_transfer = total_weight - fetch_weight - total_netto_transfer;
+                }
+                $(this).closest('tr').find('.product-netto-weight').val(total_netto_transfer);
+                $(this).closest('tr').find('.product-shrink-weight').val(total_shrink_transfer);
+            });
+            $(document).on('click', '.transfer-printed', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var method = $(this).closest('tr').find('.action-select').find("option:selected").val();
+                var first_product = $(this).closest('tr').find('.first-select').find("option:selected").val();
+                var total_weight = parseFloat($(this).closest('tr').find('.product-total-weight').val()) || 0;
+                var last_product = $(this).closest('tr').find('.last-select').find("option:selected").val();
+                var fetch_weight = parseFloat($(this).closest('tr').find('.product-fetch-weight').val()) || 0;
+                var cart = parseFloat($(this).closest('tr').find('.product-cart-weight').val()) || 0;
+                var netto = parseFloat($(this).closest('tr').find('.product-netto-weight').val()) || 0;
+                var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
+                var url_update =
+                    '{{ route('update-transfer-merging-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'sid' => ':sid']) }}';
+                url_update = url_update.replace(':sid', id);
+                $.ajax({
+                    url: url_update,
+                    method: 'GET',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    data: {
+                        first_product: first_product,
+                        last_product: last_product,
+                        fetch_weight: fetch_weight,
+                        method: method,
+                        cart: cart,
+                        netto: netto,
+                        shrink: shrink
+                    },
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.transfer-printed-done', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url_done =
+                    '{{ route('done-transfer-merging-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'sid' => ':sid']) }}';
+                url_done = url_done.replace(':sid', id);
+                $.ajax({
+                    url: url_done,
+                    method: 'GET',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    data: {},
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.transfer-reset-selected-row', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url_destroy =
+                    '{{ route('destroy-transfer-merging-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'sid' => ':sid']) }}';
+                url_destroy = url_destroy.replace(':sid', id);
+                $.ajax({
+                    url: url_destroy,
+                    method: 'GET',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    data: {},
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.add-transfer-merging', function(e) {
+                e.preventDefault();
+                $.ajax({
+                    url: '{{ route('add-transfer-merging-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}',
+                    method: 'GET',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    data: {},
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            reloadTableFinish();
+                            reloadTableRejectProduct();
+                            $('.table-reject').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
+                            $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
+                            reloadTableFinishUV();
+                            reloadCountUltraviolet();
+                            reloadSumFinishSortingCutting();
+                            reloadSumFinishUltraviolet();
+                            reloadSumRejectUltraviolet();
+                            reloadSumShrinkUltraviolet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
             $('.print-all-reject').attr('disabled', 'disabled');
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();
@@ -1245,6 +1746,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1261,6 +1763,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1277,6 +1780,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1293,6 +1797,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1309,6 +1814,23 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                $('.ultraviolet-finish-check-all').prop('checked', false);
+                $('.reject-check-all').prop('checked', false);
+            });
+            $(document).on('click', '.tab-transfer-toggler', function(e) {
+                e.preventDefault();
+                reloadTableFinish();
+                reloadTableRejectProduct();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1325,6 +1847,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1341,6 +1864,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();
@@ -1431,6 +1955,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -1458,6 +1983,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -1486,6 +2012,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -1584,6 +2111,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -1608,6 +2136,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -1673,6 +2202,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -1697,6 +2227,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2106,6 +2637,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2128,6 +2660,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2195,6 +2728,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2217,6 +2751,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2274,6 +2809,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2296,6 +2832,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2350,6 +2887,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2372,6 +2910,7 @@
                             $('.table-reject').DataTable().ajax.reload(null, false);
                             $('.table-history').DataTable().ajax.reload(null, false);
                             $('.table-not-passed').DataTable().ajax.reload(null, false);
+                            $('.table-transfer').DataTable().ajax.reload(null, false);
                             reloadTableFinishUV();
                             reloadCountUltraviolet();
                             reloadSumFinishSortingCutting();
@@ -2415,6 +2954,7 @@
                 $('.table-reject').DataTable().ajax.reload(null, false);
                 $('.table-history').DataTable().ajax.reload(null, false);
                 $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
                 reloadTableFinishUV();
                 reloadCountUltraviolet();
                 reloadSumFinishSortingCutting();

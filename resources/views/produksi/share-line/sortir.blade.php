@@ -397,7 +397,7 @@
                                                                         <th>Berat Netto (Reject)</th>
                                                                         <th>Berat Netto (Cracking)</th>
                                                                         <th>(%)</th>
-                                                                        <th>Susut</th>
+                                                                        <th>Deviasi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
