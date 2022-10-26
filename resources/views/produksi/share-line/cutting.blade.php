@@ -666,6 +666,7 @@
                 method: 'GET',
                 _token: token,
                 async: true,
+                iDisplayLength: 100,
                 dataType: 'json',
                 beforeSend: function() {
                     var table_tracing = $('.table-tracing').DataTable();
@@ -748,6 +749,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('all-finish-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
                 headers: {
                     'CSRFToken': token
@@ -826,6 +828,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('all-reject-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
                 headers: {
                     'CSRFToken': token
@@ -904,6 +907,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('all-reject-view-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
                 headers: {
                     'CSRFToken': token
@@ -952,6 +956,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('all-shrink-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
                 columns: [
                     /* {
@@ -999,6 +1004,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('sorting-finish-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
                 headers: {
                     'CSRFToken': token
@@ -1058,6 +1064,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('sorting-reject-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}',
                 headers: {
                     'CSRFToken': token

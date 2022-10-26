@@ -407,6 +407,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('all-reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
                 headers: {
                     'CSRFToken': token
@@ -484,6 +485,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('sorting-reject-reproses', ['id' => $dataShareLine->id, 'idp' => $dataReprocess->id, 'idl' => $dataReprocess->id_label]) }}',
                 headers: {
                     'CSRFToken': token

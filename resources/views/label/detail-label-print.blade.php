@@ -456,6 +456,7 @@
                 processing: true,
                 serverSide: true,
                 ajax: url_table,
+                iDisplayLength: 100,
                 headers: {
                     'CSRFToken': token
                 },

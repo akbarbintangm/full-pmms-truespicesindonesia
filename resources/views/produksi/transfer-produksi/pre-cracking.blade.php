@@ -396,6 +396,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
+                iDisplayLength: 100,
                 ajax: '{{ route('all-pre-cracking', ['id' => $dataPreCracking->id, 'sid' => $dataPreCracking->id_label]) }}',
                 headers: {
                     'CSRFToken': token
