@@ -67,12 +67,12 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    <li>
+                                                    {{-- <li>
                                                         <div class="drodown">
                                                             <button data-toggle="modal" data-target="#add-karung" class="add-karung dropdown-toggle btn btn-primary " data-toggle="dropdown"><em
                                                                     class="d-none d-sm-inline icon ni ni-plus-c"></em><span><span class="d-none d-md-inline">Tambah Karung</span></button>
                                                         </div>
-                                                    </li>
+                                                    </li> --}}
                                                     {{-- <li>
                                                         <div class="drodown">
                                                             <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print-detail" data-toggle="dropdown"><em
