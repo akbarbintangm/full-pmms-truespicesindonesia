@@ -189,7 +189,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-10-04 15:34:37','2022-10-04 15:34:37'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-10-04 15:34:37','2022-10-04 15:34:37');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-10-27 07:40:11','2022-10-27 07:40:11'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-10-27 07:40:11','2022-10-27 07:40:11');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -261,34 +261,6 @@ LOCK TABLES `labels` WRITE;
 UNLOCK TABLES;
 
 --
--- Table structure for table `lines`
---
-
-DROP TABLE IF EXISTS `lines`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `lines` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `line` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` int(11) NOT NULL,
-  `created_by` bigint(20) DEFAULT NULL,
-  `updated_by` bigint(20) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `lines`
---
-
-LOCK TABLES `lines` WRITE;
-/*!40000 ALTER TABLE `lines` DISABLE KEYS */;
-/*!40000 ALTER TABLE `lines` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `menu_accesses`
 --
 
@@ -315,32 +287,8 @@ CREATE TABLE `menu_accesses` (
 
 LOCK TABLES `menu_accesses` WRITE;
 /*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
-INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-10-04 15:34:35','2022-10-04 15:34:35'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-10-04 15:34:35','2022-10-04 15:34:35'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-10-04 15:34:35','2022-10-04 15:34:35');
+INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-10-27 07:40:10','2022-10-27 07:40:10'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-10-27 07:40:10','2022-10-27 07:40:10'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-10-27 07:40:10','2022-10-27 07:40:10');
 /*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `methal_detectors`
---
-
-DROP TABLE IF EXISTS `methal_detectors`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `methal_detectors` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `methal_detectors`
---
-
-LOCK TABLES `methal_detectors` WRITE;
-/*!40000 ALTER TABLE `methal_detectors` DISABLE KEYS */;
-/*!40000 ALTER TABLE `methal_detectors` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -355,7 +303,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int(11) NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=38 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -364,61 +312,8 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_resets_table',1),(3,'2014_10_12_200000_add_two_factor_columns_to_users_table',1),(4,'2019_08_19_000000_create_failed_jobs_table',1),(5,'2019_12_14_000001_create_personal_access_tokens_table',1),(6,'2022_03_30_122740_create_activity_log_table',1),(7,'2022_03_30_122741_add_event_column_to_activity_log_table',1),(8,'2022_03_30_122742_add_batch_uuid_column_to_activity_log_table',1),(9,'2022_07_17_161027_create_labels_table',1),(10,'2022_07_17_161046_create_label_details_table',1),(11,'2022_07_17_161305_create_websites_table',1),(12,'2022_07_17_161312_create_raw_materials_table',1),(13,'2022_07_17_161321_create_productions_table',1),(14,'2022_07_17_161353_create_transactions_table',1),(15,'2022_07_17_161412_create_suppliers_table',1),(16,'2022_07_17_161449_create_reports_table',1),(17,'2022_07_17_161507_create_crackings_table',1),(18,'2022_07_17_161536_create_histories_table',1),(19,'2022_07_17_161543_create_menu_accesses_table',1),(20,'2022_07_22_003213_create_production_details_table',1),(21,'2022_08_09_223450_create_sack_weights_table',1),(22,'2022_08_12_220044_create_pre_crackings_table',1),(23,'2022_08_12_220136_create_share_lines_table',1),(24,'2022_08_19_182812_create_sortings_table',1),(25,'2022_08_19_182904_create_cuttings_table',1),(26,'2022_08_19_183026_create_work_in_progress_table',1),(27,'2022_08_19_183108_create_rapid_tests_table',1),(28,'2022_08_19_183333_create_ultraviolets_table',1),(29,'2022_08_30_232512_create_reprocesses_table',1),(30,'2022_08_30_232645_create_pallet_productions_table',1),(31,'2022_08_30_232725_create_pallet_warehouses_table',1),(32,'2022_09_07_203812_create_shifts_table',1),(33,'2022_09_07_203908_create_lines_table',1),(34,'2022_09_07_204017_create_methal_detectors_table',1),(35,'2022_09_07_204123_create_rackings_table',1),(36,'2022_09_15_005059_create_ultraviolet_details_table',1),(37,'2022_09_15_005125_create_work_in_progress_details_table',1);
+INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_resets_table',1),(3,'2014_10_12_200000_add_two_factor_columns_to_users_table',1),(4,'2019_08_19_000000_create_failed_jobs_table',1),(5,'2019_12_14_000001_create_personal_access_tokens_table',1),(6,'2022_03_30_122740_create_activity_log_table',1),(7,'2022_03_30_122741_add_event_column_to_activity_log_table',1),(8,'2022_03_30_122742_add_batch_uuid_column_to_activity_log_table',1),(9,'2022_07_17_161027_create_labels_table',1),(10,'2022_07_17_161046_create_label_details_table',1),(11,'2022_07_17_161305_create_websites_table',1),(12,'2022_07_17_161312_create_raw_materials_table',1),(13,'2022_07_17_161321_create_productions_table',1),(14,'2022_07_17_161353_create_transactions_table',1),(15,'2022_07_17_161412_create_suppliers_table',1),(16,'2022_07_17_161449_create_reports_table',1),(17,'2022_07_17_161507_create_crackings_table',1),(18,'2022_07_17_161536_create_histories_table',1),(19,'2022_07_17_161543_create_menu_accesses_table',1),(20,'2022_07_22_003213_create_production_details_table',1),(21,'2022_08_09_223450_create_sack_weights_table',1),(22,'2022_08_12_220044_create_pre_crackings_table',1),(23,'2022_08_12_220136_create_share_lines_table',1),(24,'2022_08_19_182812_create_sortings_table',1),(25,'2022_08_19_182904_create_cuttings_table',1),(26,'2022_08_19_183026_create_work_in_progress_table',1),(27,'2022_08_19_183108_create_rapid_tests_table',1);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `pallet_productions`
---
-
-DROP TABLE IF EXISTS `pallet_productions`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `pallet_productions` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `pallet_code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `pallet_content` int(11) NOT NULL,
-  `status` int(11) NOT NULL,
-  `created_by` bigint(20) DEFAULT NULL,
-  `updated_by` bigint(20) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `pallet_productions`
---
-
-LOCK TABLES `pallet_productions` WRITE;
-/*!40000 ALTER TABLE `pallet_productions` DISABLE KEYS */;
-/*!40000 ALTER TABLE `pallet_productions` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `pallet_warehouses`
---
-
-DROP TABLE IF EXISTS `pallet_warehouses`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `pallet_warehouses` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `pallet_warehouses`
---
-
-LOCK TABLES `pallet_warehouses` WRITE;
-/*!40000 ALTER TABLE `pallet_warehouses` DISABLE KEYS */;
-/*!40000 ALTER TABLE `pallet_warehouses` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -578,30 +473,6 @@ LOCK TABLES `productions` WRITE;
 UNLOCK TABLES;
 
 --
--- Table structure for table `rackings`
---
-
-DROP TABLE IF EXISTS `rackings`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `rackings` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `rackings`
---
-
-LOCK TABLES `rackings` WRITE;
-/*!40000 ALTER TABLE `rackings` DISABLE KEYS */;
-/*!40000 ALTER TABLE `rackings` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `rapid_tests`
 --
 
@@ -684,47 +555,6 @@ LOCK TABLES `reports` WRITE;
 UNLOCK TABLES;
 
 --
--- Table structure for table `reprocesses`
---
-
-DROP TABLE IF EXISTS `reprocesses`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `reprocesses` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `id_production` bigint(20) NOT NULL,
-  `id_label` bigint(20) NOT NULL,
-  `id_share_line` bigint(20) NOT NULL,
-  `no_bagian` bigint(20) NOT NULL,
-  `no_urut` bigint(20) NOT NULL,
-  `produk_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `berat_bruto_reproses` double(10,2) NOT NULL,
-  `berat_keranjang_reproses` double(10,2) NOT NULL,
-  `berat_netto_reproses` double(10,2) NOT NULL,
-  `susut_reproses` double(10,2) DEFAULT NULL,
-  `total_reproses` int(11) DEFAULT NULL,
-  `transfer_finish_sorting` int(11) DEFAULT NULL,
-  `transfer_reject_sorting` int(11) DEFAULT NULL,
-  `status_sorting` int(11) NOT NULL,
-  `status` int(11) NOT NULL,
-  `created_by` bigint(20) DEFAULT NULL,
-  `updated_by` bigint(20) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `reprocesses`
---
-
-LOCK TABLES `reprocesses` WRITE;
-/*!40000 ALTER TABLE `reprocesses` DISABLE KEYS */;
-/*!40000 ALTER TABLE `reprocesses` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `sack_weights`
 --
 
@@ -784,36 +614,6 @@ CREATE TABLE `share_lines` (
 LOCK TABLES `share_lines` WRITE;
 /*!40000 ALTER TABLE `share_lines` DISABLE KEYS */;
 /*!40000 ALTER TABLE `share_lines` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `shifts`
---
-
-DROP TABLE IF EXISTS `shifts`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `shifts` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `shift` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `work_hour_first` time NOT NULL,
-  `work_hour_last` time NOT NULL,
-  `status` int(11) NOT NULL,
-  `created_by` bigint(20) DEFAULT NULL,
-  `updated_by` bigint(20) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `shifts`
---
-
-LOCK TABLES `shifts` WRITE;
-/*!40000 ALTER TABLE `shifts` DISABLE KEYS */;
-/*!40000 ALTER TABLE `shifts` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -913,76 +713,6 @@ LOCK TABLES `transactions` WRITE;
 UNLOCK TABLES;
 
 --
--- Table structure for table `ultraviolet_details`
---
-
-DROP TABLE IF EXISTS `ultraviolet_details`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `ultraviolet_details` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ultraviolet_details`
---
-
-LOCK TABLES `ultraviolet_details` WRITE;
-/*!40000 ALTER TABLE `ultraviolet_details` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ultraviolet_details` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
--- Table structure for table `ultraviolets`
---
-
-DROP TABLE IF EXISTS `ultraviolets`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `ultraviolets` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `id_production` bigint(20) NOT NULL,
-  `id_label` bigint(20) NOT NULL,
-  `id_share_line` bigint(20) NOT NULL,
-  `no_bagian` bigint(20) NOT NULL,
-  `produk_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `berat_bruto_ultraviolet` double(10,2) NOT NULL,
-  `berat_keranjang_ultraviolet` double(10,2) NOT NULL,
-  `berat_netto_ultraviolet` double(10,2) NOT NULL,
-  `susut_ultraviolet` double(10,2) NOT NULL,
-  `status_sorting` int(11) NOT NULL,
-  `status_final` int(11) DEFAULT NULL,
-  `total_berat` double(10,2) DEFAULT NULL,
-  `ketentuan_karung` double(10,2) DEFAULT NULL,
-  `hasil_bagi_karung` int(11) DEFAULT NULL,
-  `sisa_hasil_berat` double(10,2) DEFAULT NULL,
-  `status_ultraviolet` int(11) NOT NULL,
-  `label_ultraviolet` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `label_ultraviolet_barcode` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `status` int(11) NOT NULL,
-  `status_wip` int(11) NOT NULL,
-  `created_by` bigint(20) DEFAULT NULL,
-  `updated_by` bigint(20) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `ultraviolets`
---
-
-LOCK TABLES `ultraviolets` WRITE;
-/*!40000 ALTER TABLE `ultraviolets` DISABLE KEYS */;
-/*!40000 ALTER TABLE `ultraviolets` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `users`
 --
 
@@ -1019,7 +749,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$gOdOEknW3Oy20EOJCqr6xOg..MsfeZWk07Eks/7/BaCH3CtGxG2yS',NULL,NULL,NULL,1,1,NULL,'2022-10-04 15:34:33','2022-10-04 15:34:33'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$RNb/UMfE2taKFL8dAm4PkeT0TsgafB4yaj.SwzTBjAfmegqHlPnja',NULL,NULL,NULL,2,2,NULL,'2022-10-04 15:34:34','2022-10-04 15:34:34'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$O9ZdKk1yWnbMa8zFrupGzOmJHy7QMUw9iK1hR6azPw8PGzd8DrXHe',NULL,NULL,NULL,3,3,NULL,'2022-10-04 15:34:34','2022-10-04 15:34:34'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$zwuX5Z1A3wxuFLDasF2yGu6it6kVxcbM56UYO059hUuVypZQZFOEC',NULL,NULL,NULL,4,4,NULL,'2022-10-04 15:34:34','2022-10-04 15:34:34'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$mEKr4fOA/RezQNwWK3b7KeplVVqmzedurBl5cO2gMxEGSLH/aL/va',NULL,NULL,NULL,5,5,NULL,'2022-10-04 15:34:34','2022-10-04 15:34:34');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$RtoJE8qMWxvQYkqTYWBEquzsvBTdtSFu3GNGYKe1wYhPeSQ1oXIIy',NULL,NULL,NULL,1,1,NULL,'2022-10-27 07:40:08','2022-10-27 07:40:08'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$MqLN.wqwsq5inekd.jAqqemoRe0BBGVpoe.Kn.MEkavYsxgTKZvDC',NULL,NULL,NULL,2,2,NULL,'2022-10-27 07:40:08','2022-10-27 07:40:08'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$MOU93IMr.eOf1WVsp9hIZ.WYUXnwRKJyphwzYXlOY1ZnyG4p8LIGm',NULL,NULL,NULL,3,3,NULL,'2022-10-27 07:40:08','2022-10-27 07:40:08'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$bJPHIK747MeYYm4ZrHBONuKn21IXwVimQHwXCXYNMmxTuPMWf300S',NULL,NULL,NULL,4,4,NULL,'2022-10-27 07:40:09','2022-10-27 07:40:09'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$qQIxRFzIOkQY7dZVO3FB.eYEbV/Bz99BuygPxrJhLpecexNiw3zmW',NULL,NULL,NULL,5,5,NULL,'2022-10-27 07:40:09','2022-10-27 07:40:09');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1081,37 +811,6 @@ LOCK TABLES `work_in_progress` WRITE;
 /*!40000 ALTER TABLE `work_in_progress` DISABLE KEYS */;
 /*!40000 ALTER TABLE `work_in_progress` ENABLE KEYS */;
 UNLOCK TABLES;
-
---
--- Table structure for table `work_in_progress_details`
---
-
-DROP TABLE IF EXISTS `work_in_progress_details`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8 */;
-CREATE TABLE `work_in_progress_details` (
-  `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
-  `id_work_in_progress` bigint(20) NOT NULL,
-  `id_pallet_production` bigint(20) NOT NULL,
-  `id_ultraviolet` bigint(20) NOT NULL,
-  `no_bagian` int(11) NOT NULL,
-  `status` int(11) NOT NULL,
-  `created_by` bigint(20) DEFAULT NULL,
-  `updated_by` bigint(20) DEFAULT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `work_in_progress_details`
---
-
-LOCK TABLES `work_in_progress_details` WRITE;
-/*!40000 ALTER TABLE `work_in_progress_details` DISABLE KEYS */;
-/*!40000 ALTER TABLE `work_in_progress_details` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -1122,4 +821,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-10-04 22:35:05
+-- Dump completed on 2022-10-27 14:40:25
