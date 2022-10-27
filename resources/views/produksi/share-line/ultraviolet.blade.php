@@ -429,6 +429,7 @@
                                                                         <th>Loss(Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Save</th>
+                                                                        <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -457,7 +458,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
-                                                                        {{-- <th>(%)</th> --}}
+                                                                        <th>(%)</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -989,11 +990,11 @@
                                 orderable: true,
                                 searchable: true
                             },
-                            /* {
+                            {
                                 data: 'percent',
                                 orderable: true,
                                 searchable: true
-                            }, */
+                            },
                             {
                                 data: 'susut_ultraviolet',
                                 orderable: true,
@@ -1201,6 +1202,11 @@
                     },
                     {
                         data: 'save',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reset',
                         orderable: true,
                         searchable: true
                     },
@@ -1517,8 +1523,8 @@
                     var total_netto_transfer = ((total_weight + fetch_weight) - cart);
                     var total_shrink_transfer = ((total_weight + fetch_weight) - total_netto_transfer);
                 } else if (action_select == 'minus') {
-                    var total_netto_transfer = total_weight - fetch_weight - cart;
-                    var total_shrink_transfer = total_weight - fetch_weight - total_netto_transfer;
+                    var total_netto_transfer = ((total_weight - fetch_weight) - cart);
+                    var total_shrink_transfer = ((total_weight - fetch_weight) - total_netto_transfer);
                 }
                 $(this).closest('tr').find('.product-netto-weight').val(total_netto_transfer);
                 $(this).closest('tr').find('.product-shrink-weight').val(total_shrink_transfer);

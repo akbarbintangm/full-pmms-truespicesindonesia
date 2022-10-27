@@ -495,7 +495,7 @@ class CuttingController extends Controller
                     'cuttings.created_at',
                     'users1.name as created_by'
                 )
-                ->where('cuttings.status_sorting',1)
+                ->where('cuttings.status_sorting',0)
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
@@ -1467,8 +1467,27 @@ class CuttingController extends Controller
                                 'berat_netto_cutting' => 0,
                                 'susut_cutting' => 0,
                                 'total_reproses' => $pluckDataCutting->total_reproses,
-                                'status_sorting' => $pluckDataCutting->status_sorting,
+                                'status_sorting' => 0,
                                 'status' => 5,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                            $addMushroomDust = DB::table('cuttings')->insert([
+                                'id_share_line' => $id,
+                                'id_production' => $idp,
+                                'id_label' => $idl,
+                                'no_bagian' => $sid,
+                                'no_urut' => $pluckDataCutting->no_urut,
+                                'produk_bahan_baku' => $pluckDataCutting->produk_bahan_baku,
+                                'berat_bruto_cutting' => 0,
+                                'berat_keranjang_cutting' => 0,
+                                'berat_netto_cutting' => 0,
+                                'susut_cutting' => $pluckDataCutting->susut_cutting,
+                                'total_reproses' => $pluckDataCutting->total_reproses,
+                                'status_sorting' => 0,
+                                'status' => 1,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,

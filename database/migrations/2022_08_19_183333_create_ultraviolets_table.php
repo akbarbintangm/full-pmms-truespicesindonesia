@@ -33,7 +33,6 @@ return new class extends Migration
             $table->bigInteger('produk_awal')->nullable();
             $table->bigInteger('produk_akhir')->nullable();
             $table->integer('metode')->nullable();
-            $table->float('sisa_hasil_berat', 10, 2)->nullable();
             $table->integer('status_ultraviolet');
             $table->string('label_ultraviolet')->nullable();
             $table->string('label_ultraviolet_barcode')->nullable();

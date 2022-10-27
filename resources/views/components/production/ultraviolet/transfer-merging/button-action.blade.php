@@ -15,11 +15,19 @@
                         </a>
                     </li>
                     <div class="dropdown-divider"></div>
-                    <li>
-                        <a class="justify disabled text-secondary">
-                            <span><em class="icon ni ni-trash-fill mr-2 text-secondary"></em>Delete</span>
-                        </a>
-                    </li>
+                    @if ($check_product == 0)
+                        <li>
+                            <a class="transfer-reset-selected-row justify" style="cursor: pointer;" data-id="{{ $id }}">
+                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                            </a>
+                        </li>
+                    @else
+                        <li>
+                            <a class="justify disabled text-secondary">
+                                <span><em class="icon ni ni-trash-fill mr-2 text-secondary"></em>Delete</span>
+                            </a>
+                        </li>
+                    @endif
                 @elseif ($status_ultraviolet == 98 && $berat_netto_ultraviolet == 0)
                     <li>
                         <a class="transfer-printed justify" style="cursor:pointer;" data-id="{{ $id }}">
