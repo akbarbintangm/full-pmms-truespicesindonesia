@@ -104,8 +104,8 @@
                     <td><br></td>
                 </tr>
                 <tr>
-                    <td align="center">(Staff Warehouse)</td>
-                    <td align="center">(Purchasing/Adm. Stock)</td>
+                    <td align="center">(Warehouse)</td>
+                    <td align="center">(Produksi)</td>
                     <td align="center">(Finance)</td>
                     <td align="center">(General Manager)</td>
                 </tr>

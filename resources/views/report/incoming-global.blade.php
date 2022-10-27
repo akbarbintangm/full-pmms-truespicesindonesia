@@ -78,6 +78,35 @@
             </tbody>
         </table>
     </div>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <td align="center">Dibuat oleh,</td>
+                    <td align="center">Diketahui oleh,</td>
+                    <td align="center">Diperiksa oleh,</td>
+                    <td align="center">Diketahui oleh,</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><br></td>
+                </tr>
+                <tr>
+                    <td><br></td>
+                </tr>
+                <tr>
+                    <td><br></td>
+                </tr>
+                <tr>
+                    <td align="center" style="border: 1px solid #000000">(Staff Warehouse)</td>
+                    <td align="center" style="border: 1px solid #000000">(Purchasing/Adm. Stock)</td>
+                    <td align="center" style="border: 1px solid #000000">(Finance)</td>
+                    <td align="center" style="border: 1px solid #000000">(General Manager)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </body>
 
 </html>

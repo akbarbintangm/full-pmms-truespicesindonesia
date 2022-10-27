@@ -84,8 +84,10 @@ class TransferReportsGlobal implements FromView, WithStyles
     {
         $pluckProductionTransfer = DB::table('productions')->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
-        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production',
-        $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
+        $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
+        $sumBrutoTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production',
+        $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bruto_tf')->sum();
+        $sumSakTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_sak_tf')->sum();
         $sumSusutTotal = DB::table('production_details')->select('production_details.susut')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.susut')->sum();
         $dataGlobal = DB::table('production_details')
             ->join('productions', 'productions.id', 'production_details.id_production')
@@ -118,6 +120,8 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->get();
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
+            'sumBrutoTotal' => $sumBrutoTotal,
+            'sumSakTotal' => $sumSakTotal,
             'sumBersihTotal' => $sumBersihTotal,
             'sumSusutTotal' => $sumSusutTotal,
         ]);

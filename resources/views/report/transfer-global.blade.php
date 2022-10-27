@@ -77,9 +77,40 @@
                     </tr>
                 @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000" align="left" colspan="7">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000" align="left" colspan="5">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumBrutoTotal }}</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumSakTotal }}</th>
                     <th style="border: 1px solid #000000" align="center">{{ $sumBersihTotal }}</th>
                     <th style="border: 1px solid #000000" align="center">{{ $sumSusutTotal }}</th>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <td align="center">Dibuat oleh,</td>
+                    <td align="center">Diketahui oleh,</td>
+                    <td align="center">Diperiksa oleh,</td>
+                    <td align="center">Diketahui oleh,</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><br></td>
+                </tr>
+                <tr>
+                    <td><br></td>
+                </tr>
+                <tr>
+                    <td><br></td>
+                </tr>
+                <tr>
+                    <td align="center" style="border: 1px solid #000000">(Warehouse)</td>
+                    <td align="center" style="border: 1px solid #000000">(Produksi)</td>
+                    <td align="center" style="border: 1px solid #000000">(Finance)</td>
+                    <td align="center" style="border: 1px solid #000000">(General Manager)</td>
                 </tr>
             </tbody>
         </table>
