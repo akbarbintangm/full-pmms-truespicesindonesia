@@ -59,6 +59,7 @@ class UVReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('D3')->getFont()->setBold(true)->setSize('12');
         // Column Table
         $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C13')->getFont()->setBold(true)->setSize('12');
@@ -69,13 +70,8 @@ class UVReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('E14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F14')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('G13')->getFont()->setBold(true)->setSize('12');
-        // $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('H13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('H14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('J13')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'H') as $column) {
+        $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
+        foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Ultraviolet | ' . $fetchLabel);
@@ -96,6 +92,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
+        
         $sheet->getStyle('C14')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -113,6 +110,22 @@ class UVReportsGlobal implements FromView, WithStyles
             ]
         ]);
         $sheet->getStyle('E14')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('F14')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('G14')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -146,7 +159,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('E13')->applyFromArray([
+        $sheet->getStyle('E13:G13')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,

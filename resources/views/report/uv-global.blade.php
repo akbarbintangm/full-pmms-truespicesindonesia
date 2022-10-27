@@ -88,16 +88,18 @@
                 </tr>
                 <tr>
                     {{-- <th align="center" rowspan="2">No.</th> --}}
-                    <th align="center" colspan="3">Finish Goods</th>
-                    <th align="center" colspan="2">Reject</th>
+                    <th align="center" colspan="4">Finish Goods</th>
+                    <th align="center" colspan="3">Reject</th>
                     {{-- <th align="center" rowspan="2">Susut</th> --}}
                 </tr>
                 <tr>
                     <th align="center">Nama</th>
                     <th align="center">Berat Sebelum (Kg)</th>
                     <th align="center">Berat Setelah (Kg)</th>
+                    <th align="center">(%)</th>
                     <th align="center">Nama</th>
                     <th align="center">Berat(Kg)</th>
+                    <th align="center">(%)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -108,8 +110,10 @@
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_finish }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_total }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
+                            <td style="border: 1px solid #000000" align="center">percent</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_reject }}</td>
-                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->reject_total }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
+                            <td style="border: 1px solid #000000" align="center">percent</td>
                             {{-- <td align="center">{{ $dataUVArray->shrink }}</td> --}}
                         </tr>
                     @endif
