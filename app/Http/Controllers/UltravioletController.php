@@ -1109,6 +1109,7 @@ class UltravioletController extends Controller
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status_sorting',0)
+                ->where('ultraviolets.status_final',0)
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
@@ -1139,6 +1140,7 @@ class UltravioletController extends Controller
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
                     $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
+                    $dataRejectUltraviolet['susut_ultraviolet'] = $row->susut_ultraviolet;
                     return view('components.production.ultraviolet.reject.bruto', $dataRejectUltraviolet);
                 })
                 ->addColumn('actual', function ($row) {
@@ -1850,9 +1852,9 @@ class UltravioletController extends Controller
                     ->select('ultraviolets.*')
                     ->first();
                 if($getDataTransferMerging->metode == 1) {
-                    $calcLastProduct = ($getDataLastProduct->total_berat - $getDataTransferMerging->berat_bruto_ultraviolet);
+                    $calcLastProduct = ($getDataLastProduct->total_berat - $getDataTransferMerging->susut_ultraviolet);
                 } else if($getDataTransferMerging->metode == 2) {
-                    $calcLastProduct = ($getDataLastProduct->total_berat + $getDataTransferMerging->berat_bruto_ultraviolet);
+                    $calcLastProduct = ($getDataLastProduct->total_berat + $getDataTransferMerging->susut_ultraviolet);
                 }
                 $updateFirstProductSorting = DB::table('sortings')
                     ->where('id_share_line', $id)
@@ -2543,8 +2545,8 @@ class UltravioletController extends Controller
                             'berat_keranjang_ultraviolet' => $requestCart,
                             'berat_netto_ultraviolet' => $requestNetto,
                             'susut_ultraviolet' => $requestShrink,
-                            'status_sorting' => $requestStatusSorting,
-                            'status_final' => $requestStatusFinal,
+                            'status_sorting' => 0,
+                            'status_final' => 1,
                             'total_berat' => $ultravioletDataBefore->total_berat,
                             'status' => 0,
                             'status_wip'=> 0,
@@ -2615,8 +2617,8 @@ class UltravioletController extends Controller
                             'berat_keranjang_ultraviolet' => $requestCart,
                             'berat_netto_ultraviolet' => $requestNetto,
                             'susut_ultraviolet' => $requestShrink,
-                            'status_sorting' => $requestStatusSorting,
-                            'status_final' => $requestStatusFinal,
+                            'status_sorting' => 0,
+                            'status_final' => 1,
                             'total_berat' => $totalWeights,
                             'status' => 0,
                             'status_wip'=> 0,

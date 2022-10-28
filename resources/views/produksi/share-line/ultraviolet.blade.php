@@ -1443,7 +1443,7 @@
                 var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
                 if (action_select == 'plus') {
                     var total_netto_transfer = ((total_weight + (fetch_weight - cart)));
-                    var total_shrink_transfer = (total_weight - total_netto_transfer);
+                    var total_shrink_transfer = (total_netto_transfer - total_weight);
                 } else if (action_select == 'minus') {
                     var total_netto_transfer = ((total_weight - (fetch_weight - cart)));
                     var total_shrink_transfer = (total_weight - total_netto_transfer);
@@ -1473,7 +1473,7 @@
                 var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
                 if (action_select == 'plus') {
                     var total_netto_transfer = ((total_weight + (fetch_weight - cart)));
-                    var total_shrink_transfer = (total_weight - total_netto_transfer);
+                    var total_shrink_transfer = (total_netto_transfer - total_weight);
                 } else if (action_select == 'minus') {
                     var total_netto_transfer = ((total_weight - (fetch_weight - cart)));
                     var total_shrink_transfer = (total_weight - total_netto_transfer);
@@ -1521,7 +1521,7 @@
                 var shrink = parseFloat($(this).closest('tr').find('.product-shrink-weight').val()) || 0;
                 if (action_select == 'plus') {
                     var total_netto_transfer = ((total_weight + (fetch_weight - cart)));
-                    var total_shrink_transfer = (total_weight - total_netto_transfer);
+                    var total_shrink_transfer = (total_netto_transfer - total_weight);
                 } else if (action_select == 'minus') {
                     var total_netto_transfer = ((total_weight - (fetch_weight - cart)));
                     var total_shrink_transfer = (total_weight - total_netto_transfer);
