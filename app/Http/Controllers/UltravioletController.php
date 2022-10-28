@@ -375,9 +375,9 @@ class UltravioletController extends Controller
                         ->whereIn('cuttings.status',[/* 1, */3])
                         ->orWhereIn('cuttings.status',[4,3])
                         ->whereNot('cuttings.status',99)
-                        ->whereNot('cuttings.berat_bruto_cutting',0)
+                        /* ->whereNot('cuttings.berat_bruto_cutting',0)
                         ->whereNot('cuttings.berat_keranjang_cutting',0)
-                        ->whereNot('cuttings.berat_netto_cutting',0)
+                        ->whereNot('cuttings.berat_netto_cutting',0) */
                         ->whereNot('cuttings.susut_cutting',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
@@ -607,9 +607,9 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id_share_line', $dataFinishUltraviolet->id_share_line)
                             ->where('ultraviolets.id_production', $dataFinishUltraviolet->id_production)
                             ->where('ultraviolets.id_label', $dataFinishUltraviolet->id_label)
-                            ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                            /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                             ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
-                            ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
+                            ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
                             ->whereNot('ultraviolets.susut_ultraviolet',null)
                             ->pluck('ultraviolets.berat_netto_ultraviolet')
                             ->sum();
@@ -917,9 +917,9 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.id_share_line', $dataRejectProductUltraviolet->id_share_line)
                         ->where('ultraviolets.id_production', $dataRejectProductUltraviolet->id_production)
                         ->where('ultraviolets.id_label', $dataRejectProductUltraviolet->id_label)
-                        ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                        /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                         ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
-                        ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
+                        ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
                         ->whereNot('ultraviolets.susut_ultraviolet',null)
                         ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
@@ -1155,9 +1155,9 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.id_share_line', $row->id_share_line)
                         ->where('ultraviolets.id_production', $row->id_production)
                         ->where('ultraviolets.id_label', $row->id_label)
-                        ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                        /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                         ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
-                        ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
+                        ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
                         ->whereNot('ultraviolets.susut_ultraviolet',null)
                         ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
