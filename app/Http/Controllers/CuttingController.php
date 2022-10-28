@@ -31,6 +31,7 @@ class CuttingController extends Controller
             3 in Ultraviolets
             4 in New Product (Cutting)
             5 in Sieve Dust (Cutting)
+            6 in Mushroom (Cutting)
     */
 
     public function index(Request $request, $id, $idp, $idl)
@@ -526,11 +527,12 @@ class CuttingController extends Controller
                         $data .= 'Jamur ' . $row->produk_bahan_baku . ' (R'.$row->total_reproses.') (Cutting)';
                         return $data;
                     } */
-                    if($row->status == 1 || $row->status == 99) {
+                    /* if($row->status == 1 || $row->status == 99 || $row->status == 6) {
                         return 'Jamur ' . $row->produk_bahan_baku . ' (Cutting)';
                     } else if($row->status == 5) {
                         return 'Debu Ayakan ' . $row->produk_bahan_baku . ' (Cutting)';
-                    }
+                    } */
+                    return $row->produk_bahan_baku . ' (Cutting)';
                 })
                 ->addColumn('shrink_before', function ($row) {
                     return $row->susut_cutting . ' Kg';
@@ -1461,7 +1463,7 @@ class CuttingController extends Controller
                                 'id_label' => $idl,
                                 'no_bagian' => $sid,
                                 'no_urut' => $pluckDataCutting->no_urut,
-                                'produk_bahan_baku' => $pluckDataCutting->produk_bahan_baku,
+                                'produk_bahan_baku' => 'Debu Ayakan '.$pluckDataCutting->produk_bahan_baku,
                                 'berat_bruto_cutting' => 0,
                                 'berat_keranjang_cutting' => 0,
                                 'berat_netto_cutting' => 0,
@@ -1480,14 +1482,14 @@ class CuttingController extends Controller
                                 'id_label' => $idl,
                                 'no_bagian' => $sid,
                                 'no_urut' => $pluckDataCutting->no_urut,
-                                'produk_bahan_baku' => $pluckDataCutting->produk_bahan_baku,
+                                'produk_bahan_baku' => 'Jamur '.$pluckDataCutting->produk_bahan_baku,
                                 'berat_bruto_cutting' => 0,
                                 'berat_keranjang_cutting' => 0,
                                 'berat_netto_cutting' => 0,
                                 'susut_cutting' => $pluckDataCutting->susut_cutting,
                                 'total_reproses' => $pluckDataCutting->total_reproses,
                                 'status_sorting' => 0,
-                                'status' => 1,
+                                'status' => 6,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,

@@ -846,7 +846,7 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
-                ->whereIn('cuttings.status',[1,4])
+                ->whereIn('cuttings.status',[1,4,6])
                 ->whereNot('cuttings.status',99)
                 /* ->whereNot('cuttings.berat_bruto_cutting',0)
                 ->whereNot('cuttings.berat_keranjang_cutting',0)
@@ -1006,7 +1006,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku',$dataRejectProductArray['produk_bahan_baku'])
-                    ->whereIn('cuttings.status',[1,4])
+                    ->whereIn('cuttings.status',[1,4,6])
                     ->whereNot('cuttings.status',99)
                     /* ->whereNot('cuttings.berat_bruto_cutting',0)
                     ->whereNot('cuttings.berat_keranjang_cutting',0)
@@ -3304,9 +3304,20 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                    ->whereNotIn('cuttings.status', [2,5])
+                    ->whereNotIn('cuttings.status', [2,5,6])
                     ->whereNot('cuttings.finish_tracing',null)
                     ->whereNot('cuttings.reject_tracing',null)
+                    ->pluck('cuttings.produk_bahan_baku')
+                    ->first();
+                $checkDataMushroomCutting = DB::table('cuttings')
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku', $sid)
+                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.finish_tracing',null)
+                    ->where('cuttings.reject_tracing',null)
+                    ->whereNotIn('cuttings.status', [2,5])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
                 if($checkDataTracing) {
@@ -3316,9 +3327,24 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                    ->whereNotIn('cuttings.status', [2,5])
+                    ->whereNotIn('cuttings.status', [2,5,6])
                     ->update(array(
                         'status' => 4,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                } else if($checkDataMushroomCutting) {
+                    $updateCutting = DB::table('cuttings')
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku', $sid)
+                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.finish_tracing',null)
+                    ->where('cuttings.reject_tracing',null)
+                    ->whereNotIn('cuttings.status', [1,2,4,5])
+                    ->update(array(
+                        'status' => 6,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -3329,7 +3355,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                    ->whereNotIn('cuttings.status', [2,5])
+                    ->whereNotIn('cuttings.status', [2,5,6])
                     ->update(array(
                         'status' => 1,
                         'updated_by' => Auth::user()->id,
