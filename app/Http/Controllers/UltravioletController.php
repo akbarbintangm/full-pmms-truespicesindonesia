@@ -603,15 +603,15 @@ class UltravioletController extends Controller
                             </div>
                         ';
                         $dataFinishSorting = DB::table('ultraviolets')
-                            //->where('ultraviolet.status_ultraviolet',1)
-                            ->where('ultraviolet.id_share_line', $dataFinishUltraviolet->id_share_line)
-                            ->where('ultraviolet.id_production', $dataFinishUltraviolet->id_production)
-                            ->where('ultraviolet.id_label', $dataFinishUltraviolet->id_label)
-                            ->whereNot('ultraviolet.berat_bruto_ultraviolet',0)
-                            ->whereNot('ultraviolet.berat_keranjang_ultraviolet',0)
-                            ->whereNot('ultraviolet.berat_netto_ultraviolet',0)
-                            ->whereNot('ultraviolet.susut_ultraviolet',null)
-                            ->pluck('ultraviolet.berat_netto_ultraviolet')
+                            //->where('ultraviolets.status_ultraviolet',1)
+                            ->where('ultraviolets.id_share_line', $dataFinishUltraviolet->id_share_line)
+                            ->where('ultraviolets.id_production', $dataFinishUltraviolet->id_production)
+                            ->where('ultraviolets.id_label', $dataFinishUltraviolet->id_label)
+                            ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                            ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
+                            ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
+                            ->whereNot('ultraviolets.susut_ultraviolet',null)
+                            ->pluck('ultraviolets.berat_netto_ultraviolet')
                             ->sum();
                         $calcPercents = number_format(($dataFinishUltraviolet->berat_netto_ultraviolet/$dataFinishSorting)*100,2) . '%';
                         $percentUV = $calcPercents;
@@ -913,15 +913,15 @@ class UltravioletController extends Controller
                         </div>
                     ';
                     $dataRejectSorting = DB::table('ultraviolets')
-                        //->where('ultraviolet.status_ultraviolet',1)
-                        ->where('ultraviolet.id_share_line', $dataRejectProductUltraviolet->id_share_line)
-                        ->where('ultraviolet.id_production', $dataRejectProductUltraviolet->id_production)
-                        ->where('ultraviolet.id_label', $dataRejectProductUltraviolet->id_label)
-                        ->whereNot('ultraviolet.berat_bruto_ultraviolet',0)
-                        ->whereNot('ultraviolet.berat_keranjang_ultraviolet',0)
-                        ->whereNot('ultraviolet.berat_netto_ultraviolet',0)
-                        ->whereNot('ultraviolet.susut_ultraviolet',null)
-                        ->pluck('ultraviolet.berat_netto_ultraviolet')
+                        //->where('ultraviolets.status_ultraviolet',1)
+                        ->where('ultraviolets.id_share_line', $dataRejectProductUltraviolet->id_share_line)
+                        ->where('ultraviolets.id_production', $dataRejectProductUltraviolet->id_production)
+                        ->where('ultraviolets.id_label', $dataRejectProductUltraviolet->id_label)
+                        ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                        ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
+                        ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
+                        ->whereNot('ultraviolets.susut_ultraviolet',null)
+                        ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
                     $calcPercents = number_format(($dataRejectProductUltraviolet->berat_netto_ultraviolet/$dataRejectSorting)*100,2) . '%';
                     $percentUV = $calcPercents;
@@ -1149,15 +1149,15 @@ class UltravioletController extends Controller
                 })
                 ->addColumn('percent', function ($row) {
                     $dataRejectSorting = DB::table('ultraviolets')
-                        //->where('ultraviolet.status_ultraviolet',1)
-                        ->where('ultraviolet.id_share_line', $row->id_share_line)
-                        ->where('ultraviolet.id_production', $row->id_production)
-                        ->where('ultraviolet.id_label', $row->id_label)
-                        ->whereNot('ultraviolet.berat_bruto_ultraviolet',0)
-                        ->whereNot('ultraviolet.berat_keranjang_ultraviolet',0)
-                        ->whereNot('ultraviolet.berat_netto_ultraviolet',0)
-                        ->whereNot('ultraviolet.susut_ultraviolet',null)
-                        ->pluck('ultraviolet.berat_netto_ultraviolet')
+                        //->where('ultraviolets.status_ultraviolet',1)
+                        ->where('ultraviolets.id_share_line', $row->id_share_line)
+                        ->where('ultraviolets.id_production', $row->id_production)
+                        ->where('ultraviolets.id_label', $row->id_label)
+                        ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                        ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
+                        ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
+                        ->whereNot('ultraviolets.susut_ultraviolet',null)
+                        ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
                     $calcPercents = number_format(($row->berat_netto_ultraviolet/$dataRejectSorting)*100,2) . '%';
                     return $calcPercents;
