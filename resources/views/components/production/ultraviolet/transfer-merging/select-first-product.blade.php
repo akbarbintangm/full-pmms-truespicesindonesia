@@ -1,7 +1,7 @@
 <select class="first-select form-control" aria-hidden="true" data-ui="xl" data-search="on">
-    @if (!$produk_awal)
-        <option value="0" selected disabled>Produk</option>
-    @elseif ($produk_awal)
+    {{-- @if (!$produk_awal)
+        <option value="0" selected disabled>Produk</option> --}}
+    @if ($produk_awal)
         <option value="{{ $produk_awal }}" selected disabled>{{ $produk_awal }}</option>
     @elseif($first_product)
         <option value="0" selected disabled>Produk</option>

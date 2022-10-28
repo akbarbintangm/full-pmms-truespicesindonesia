@@ -1518,6 +1518,8 @@ class UltravioletController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->join('productions', 'productions.id', 'ultraviolets.id_production')
                 ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                //->join('ultraviolets as produk_awal', 'produk_awal.id', 'ultraviolets.produk_awal')
+                //->join('ultraviolets as produk_akhir', 'produk_akhir.id', 'ultraviolets.produk_akhir')
                 ->select(
                     'ultraviolets.id',
                     'ultraviolets.id_production',
@@ -1538,7 +1540,9 @@ class UltravioletController extends Controller
                     'ultraviolets.produk_awal',
                     'ultraviolets.produk_akhir',
                     'ultraviolets.metode',
-                    'ultraviolets.created_at'
+                    'ultraviolets.created_at',
+                    /* 'produk_awal.produk_bahan_baku',
+                    'produk_akhir.produk_bahan_baku' */
                 )->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
                 ->whereIn('ultraviolets.status_ultraviolet',[98,97])

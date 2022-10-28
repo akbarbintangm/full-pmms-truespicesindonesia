@@ -1,7 +1,7 @@
 <select class="last-select form-control" aria-hidden="true" data-ui="xl" data-search="on">
-    @if (!$produk_akhir)
-        <option value="0" selected disabled>Produk</option>
-    @elseif ($produk_akhir)
+    {{-- @if (!$produk_akhir)
+        <option value="0" selected disabled>Produk</option> --}}
+    @if ($produk_akhir)
         <option value="{{ $produk_akhir }}" selected disabled>{{ $produk_akhir }}</option>
     @elseif($last_product)
         <option value="0" selected disabled>Produk</option>
