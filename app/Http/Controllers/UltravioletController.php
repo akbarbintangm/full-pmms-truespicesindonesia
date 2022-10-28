@@ -1850,9 +1850,9 @@ class UltravioletController extends Controller
                     ->select('ultraviolets.*')
                     ->first();
                 if($getDataTransferMerging->metode == 1) {
-                    $calcLastProduct = ($getDataLastProduct->total_berat - $getDataTransferMerging->berat_netto_ultraviolet);
+                    $calcLastProduct = ($getDataLastProduct->total_berat - $getDataTransferMerging->berat_bruto_ultraviolet);
                 } else if($getDataTransferMerging->metode == 2) {
-                    $calcLastProduct = ($getDataLastProduct->total_berat + $getDataTransferMerging->berat_netto_ultraviolet);
+                    $calcLastProduct = ($getDataLastProduct->total_berat + $getDataTransferMerging->berat_bruto_ultraviolet);
                 }
                 $updateFirstProductSorting = DB::table('sortings')
                     ->where('id_share_line', $id)
