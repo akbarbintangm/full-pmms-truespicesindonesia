@@ -602,7 +602,7 @@ class UltravioletController extends Controller
                                     class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataFinishUltraviolet->berat_netto_ultraviolet.'" disabled>
                             </div>
                         ';
-                        $dataFinishSorting = DB::table('ultraviolet')
+                        $dataFinishSorting = DB::table('ultraviolets')
                             //->where('ultraviolet.status_ultraviolet',1)
                             ->where('ultraviolet.id_share_line', $dataFinishUltraviolet->id_share_line)
                             ->where('ultraviolet.id_production', $dataFinishUltraviolet->id_production)
@@ -912,7 +912,7 @@ class UltravioletController extends Controller
                                 class="berat-netto-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="'.$dataRejectProductUltraviolet->berat_netto_ultraviolet.'" disabled>
                         </div>
                     ';
-                    $dataRejectSorting = DB::table('ultraviolet')
+                    $dataRejectSorting = DB::table('ultraviolets')
                         //->where('ultraviolet.status_ultraviolet',1)
                         ->where('ultraviolet.id_share_line', $dataRejectProductUltraviolet->id_share_line)
                         ->where('ultraviolet.id_production', $dataRejectProductUltraviolet->id_production)
@@ -1148,7 +1148,7 @@ class UltravioletController extends Controller
                     return view('components.production.ultraviolet.reject.actual', $dataRejectUltraviolet);
                 })
                 ->addColumn('percent', function ($row) {
-                    $dataRejectSorting = DB::table('ultraviolet')
+                    $dataRejectSorting = DB::table('ultraviolets')
                         //->where('ultraviolet.status_ultraviolet',1)
                         ->where('ultraviolet.id_share_line', $row->id_share_line)
                         ->where('ultraviolet.id_production', $row->id_production)
