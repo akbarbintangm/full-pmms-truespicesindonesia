@@ -1,0 +1,116 @@
+<?php
+
+namespace App\Exports;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+
+use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\FromQuery;
+use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Concerns\WithDrawings;
+use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use Maatwebsite\Excel\Concerns\FromCollection;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+
+class ProductionReportsSummary implements FromView, WithStyles
+{
+    use Exportable;
+
+    // public function label(int $idl)
+    // {
+    //     $this->idl = $idl;
+    //     return $this;
+    // }
+
+
+    public function styles(Worksheet $sheet)
+    {
+        $sheet->getStyle('A1')->getFont()->setBold(true)->setSize('18');
+        // Header 
+        $sheet->getStyle('A3')->getFont()->setBold(
+        true)->setSize('12');
+        $sheet->getStyle('A4')->getFont()->setBold(
+        true)->setSize('12');
+        $sheet->getStyle('A5')->getFont()->setBold(
+        true)->setSize('12');
+        $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'D3')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'D4')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'D5')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('D6')->getFont()->setBold(true)->setSize('12');
+        
+        // Column Table
+        // $sheet->getStyle('A15')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('B15')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('C15')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('D15')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('E15')->getFont()->setBold(true)->setSize('12');
+        // // Table TTD
+        // $sheet->getStyle('A22')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('B22')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('C22')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('D22')->getFont()->setBold(true)->setSize('12');
+        // $sheet->getStyle('E22')->getFont()->setBold(true)->setSize('12');
+        foreach (range('A', 'E') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+        $sheet->setTitle('PROD. NMSA - 1 | '. date('d-m-Y'));
+        
+        $sheet->getStyle('A8:E13')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        return $sheet;
+    }
+
+
+    public function view(): View
+    {
+        // $dataSummary = DB::table('labels')
+        //     ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+        //     ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+        //     ->select(
+        //         'labels.*',
+        //         'raw_materials.nama_bahan_baku',
+        //         'suppliers.nama_supplier'
+        //     )
+        //     ->where('labels.id', $this->idl)
+        //     //->where('labels.created_at', $this->date)
+        //     ->first();
+        // $sumSackTotal = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->count();
+        // $sumBrutoTotal = DB::table('label_details')->select('label_details.berat_bruto')->where('id_label', $this->idl)->pluck('label_details.berat_bruto')->sum();
+        // $pluckDataSack = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->first();
+        // $sumNettoTotal = DB::table('label_details')->select('label_details.berat_netto')->where('id_label', $this->idl)->pluck('label_details.berat_netto')->sum();
+        // $deviationTotal = $dataSummary->berat_estimasi - $sumNettoTotal;
+        // return view('report.incoming-summary', [
+        //     'dataSummary' => $dataSummary,
+        //     'sumSackTotal' => $sumSackTotal,
+        //     'sumBrutoTotal' => $sumBrutoTotal,
+        //     'pluckDataSack' => $pluckDataSack,
+        //     'sumNettoTotal' => $sumNettoTotal,
+        //     'deviationTotal' => $deviationTotal,
+        //     'truckNumber' => $this->truck_number,
+        //     'container' => $this->container
+        // ]);
+
+        return view('report.production-summary');
+    }
+}

@@ -16,7 +16,7 @@ use App\Exports\LabelX;
 use App\Exports\LabelY;
 use App\Exports\LabelY_by_product;
 use App\Exports\LabelZ;
-
+use App\Exports\ProductionReportsSummary;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -91,6 +91,15 @@ class ReportController extends Controller
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('Summary Report - Incoming | '. date($date). '.xlsx');
         if($printExcel) { return $printExcel; }
+    }
+
+    public function production_summary(Request $request)
+    {
+        // $date = date('Y-m-d', strtotime($request['date']));
+        $printExcel = (new ProductionReportsSummary)->download('LAP. PROD | NMSA-1 (LIYUS) '. date('d-m-Y').'.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
     }
 
     public function transfer_global(Request $request)

@@ -74,6 +74,10 @@
                                                                 Form</span>
                                                         </button>
                                                     </li>
+                                                    <li class="nk-block-tools-opt">
+                                                        <button type="button" data-toggle="modal" data-target="#modal-print" class="add-form btn btn-secondary"><em class="icon ni ni-printer"></em><span>Print Report Summary</span>
+                                                        </button>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -337,6 +341,42 @@
                 </div>
                 <div class="modal-footer bg-light text-center">
                     <p class="text-left">&copy; 2019 TruSpice Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-print">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Harian Produksi - Summary</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">No. PO / Label</label>
+                            <div class="form-control-wrap">
+                                <select class="label-select label-select-summary form-control" data-search="on"></select>
+                            </div>
+                        </div>
+                       
+                        
+                        <div class="row text-right">
+                            
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                 </div>
             </div>
         </div>
@@ -845,6 +885,31 @@
                             toast: true
                         });
                     }
+                });
+            });
+
+            $(document).on('click', '.btn-summary-print', function(e) {
+                e.preventDefault();
+                // var label = $('.label-select-summary').val();
+                // var date = $('.date').val();
+                // var truck_number = $('.truck-number').val();
+                // var container = $('.container').val();
+                var url =
+                    '{{ route('production-summary') }}';
+                // url = url.replace(':label', label);
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountLabel();
+                reloadDotsNotifications();
+                resetInputForm();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
         });

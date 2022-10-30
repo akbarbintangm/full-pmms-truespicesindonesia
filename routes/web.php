@@ -408,6 +408,8 @@ Route::middleware(['auth'])->group(function () {
         /* Incoming */
         Route::get('/reports/incoming/global', 'incoming_global')->name('incoming-global');
         Route::get('/reports/incoming/summary', 'incoming_summary')->name('incoming-summary');
+        // Production
+        Route::get('/reports/production/summary', 'production_summary')->name('production-summary');
         /* Transfer */
         Route::get('/reports/transfer/global', 'transfer_global')->name('transfer-global');
         Route::get('/reports/transfer/summary', 'transfer_summary')->name('transfer-summary');
