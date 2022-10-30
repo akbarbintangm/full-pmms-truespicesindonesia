@@ -887,14 +887,14 @@
                         searchable: true
                     },
                     {
-                        data: 'susut_cutting',
-                        name: 'cuttings.susut_cutting',
+                        data: 'percents',
+                        name: 'percents',
                         orderable: true,
                         searchable: true
                     },
                     {
-                        data: 'percents',
-                        name: 'percents',
+                        data: 'susut_cutting',
+                        name: 'cuttings.susut_cutting',
                         orderable: true,
                         searchable: true
                     },
@@ -1011,12 +1011,6 @@
                     },
                     {
                         data: 'sorting_netto',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'percents',
-                        name: 'percents',
                         orderable: true,
                         searchable: true
                     },
