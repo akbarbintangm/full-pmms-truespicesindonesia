@@ -59,8 +59,12 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D3')->getFont()->setBold(true)->setSize('12');
         // Column Table
-        $sheet->getStyle('A13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B13')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A13')->
+        getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('A14')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle(
+        'B13')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('B14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('C14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D14')->getFont()->setBold(true)->setSize('12');
@@ -71,11 +75,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('F14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('G13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('H13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('H14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('J13')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'J') as $column) {
+        foreach (range('A', 'G') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Cutting | ' . $fetchLabel);
@@ -127,14 +127,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('H14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
+        
         $sheet->getStyle('D4:D11')->applyFromArray([
             'borders' => [
                 'allBorders' => [
@@ -168,7 +161,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('F13:H13')->applyFromArray([
+        $sheet->getStyle('F13:G13')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -176,14 +169,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ],
             ]
         ]);
-        $sheet->getStyle('I13:I14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
+        
         return $sheet;
     }
 
@@ -608,12 +594,13 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->whereIn('users.id',$explodedUserLine)
             ->get();
         return view('report.cutting-global',[
-            'dataCutting' => $dataCutting,
+            // 'dataCutting' => $dataCutting,
             'getLabels' => $getLabels,
             'dataShareLine' => $dataShareLine,
             'usersForLine' => $usersForLine,
             'pluckLastSorting' => $pluckLastSorting,
             'pluckLastCutting' => $pluckLastCutting
         ])->with('dataCuttingArray', json_encode($dataCuttingArray, true));
+        // return view('report.cutting-global');
     }
 }
