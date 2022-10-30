@@ -300,6 +300,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>%</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -322,6 +323,7 @@
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>Berat Keranjang (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>%</th>
                                                                         <th>Susut (Kg)</th>
                                                                         <th>Status</th>
                                                                         <th>Simpan</th>
@@ -342,6 +344,7 @@
                                                                         <th>By Product</th>
                                                                         <th>Berat Sebelumnya (Kg)</th>
                                                                         <th>Berat Netto (Kg)</th>
+                                                                        <th>%</th>
                                                                         <th>Simpan</th>
                                                                     </tr>
                                                                 </thead>
@@ -360,6 +363,7 @@
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
                                                                         <th>Berat Netto (Sortir)</th>
+                                                                        <th>%</th>
                                                                         <th>Susut</th>
                                                                     </tr>
                                                                 </thead>
@@ -798,6 +802,12 @@
                         searchable: true
                     },
                     {
+                        data: 'percents',
+                        name: 'percents',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'susut_cutting',
                         name: 'cuttings.susut_cutting',
                         orderable: true,
@@ -883,6 +893,12 @@
                         searchable: true
                     },
                     {
+                        data: 'percents',
+                        name: 'percents',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'status',
                         name: 'cuttings.status',
                         orderable: true,
@@ -944,6 +960,12 @@
                         searchable: true
                     },
                     {
+                        data: 'percents',
+                        name: 'percents',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'save',
                         name: 'save',
                         orderable: true,
@@ -989,6 +1011,12 @@
                     },
                     {
                         data: 'sorting_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'percents',
+                        name: 'percents',
                         orderable: true,
                         searchable: true
                     },
@@ -1517,7 +1545,7 @@
                 $('#reject-view-susut-cutting-' + idx).on('click', function() {
                     $(this).select().val('');
                 }).on('change', function() {}).on('keyup', function() {
-                    let inputStart, inputStop;
+                    /* let inputStart, inputStop;
                     $('#reject-view-susut-cutting-' + idx)[0].onpaste = e => e.preventDefault();
                     var lastInput;
                     let checkValidity = () => {
@@ -1535,7 +1563,7 @@
                         if (!timeout) {
                             timeout = setTimeout(checkValidity, 50);
                         }
-                    });
+                    }); */
                     $('#reject-view-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
             });
