@@ -365,6 +365,7 @@
                                                                         <th>Berat Netto (Sortir)</th>
                                                                         <th>%</th>
                                                                         <th>Susut</th>
+                                                                        <th>Total Susut</th>
                                                                     </tr>
                                                                 </thead>
                                                                 <tbody class="table-body"></tbody>
@@ -831,8 +832,8 @@
                         orderable: false,
                         searchable: false
                     }
-                ],
-                rowsGroup: [0, 1]
+                ]/* ,
+                rowsGroup: [0, 1] */
             });
             var table_reject = $('.table-reject').DataTable({
                 autoWidth: true,
@@ -916,8 +917,8 @@
                         orderable: false,
                         searchable: false
                     }
-                ],
-                rowsGroup: [0, 1]
+                ]/* ,
+                rowsGroup: [0, 1] */
             });
             var table_reject_view = $('.table-reject-view').DataTable({
                 autoWidth: true,
@@ -971,8 +972,8 @@
                         orderable: true,
                         searchable: true
                     }
-                ],
-                rowsGroup: [0, 1]
+                ]/* ,
+                rowsGroup: [0, 1] */
             });
             var table_susut = $('.table-susut').DataTable({
                 autoWidth: true,
@@ -1015,12 +1016,23 @@
                         searchable: true
                     },
                     {
+                        data: 'percents',
+                        name: 'percents',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'susut',
                         orderable: true,
                         searchable: true
                     },
+                    {
+                        data: 'total_susut',
+                        orderable: true,
+                        searchable: true
+                    },
                 ],
-                rowsGroup: [0, 1]
+                rowsGroup: [6]
             });
             var table_finish_sorting = $('.table-finish-sorting').DataTable({
                 autoWidth: true,

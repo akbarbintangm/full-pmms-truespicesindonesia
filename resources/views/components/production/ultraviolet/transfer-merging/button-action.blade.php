@@ -18,13 +18,25 @@
                     @if ($check_product == 0)
                         <li>
                             <a class="transfer-reset-selected-row justify" style="cursor: pointer;" data-id="{{ $id }}">
-                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                                <span><em class="icon ni ni-trash-fill mr-2"></em>Hapus</span>
+                            </a>
+                        </li>
+                        <div class="dropdown-divider"></div>
+                        <li>
+                            <a class="transfer-delete-selected-row justify" style="cursor: pointer;" data-id="{{ $id }}">
+                                <span><em class="icon ni ni-stop-fill mr-2"></em>Hapus 2 Produk Penggabungan</span>
                             </a>
                         </li>
                     @else
                         <li>
                             <a class="justify disabled text-secondary">
-                                <span><em class="icon ni ni-trash-fill mr-2 text-secondary"></em>Delete</span>
+                                <span><em class="icon ni ni-trash-fill mr-2 text-secondary"></em>Hapus</span>
+                            </a>
+                        </li>
+                        <div class="dropdown-divider"></div>
+                        <li>
+                            <a class="transfer-delete-selected-row justify" style="cursor: pointer;" data-id="{{ $id }}">
+                                <span><em class="icon ni ni-stop-fill mr-2"></em>Hapus 2 Produk Penggabungan</span>
                             </a>
                         </li>
                     @endif
@@ -42,7 +54,13 @@
                     <div class="dropdown-divider"></div>
                     <li>
                         <a class="transfer-reset-selected-row justify" style="cursor: pointer;" data-id="{{ $id }}">
-                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                            <span><em class="icon ni ni-trash-fill mr-2"></em>Hapus</span>
+                        </a>
+                    </li>
+                    <div class="dropdown-divider"></div>
+                    <li>
+                        <a class="justify disabled text-secondary" style="cursor: pointer;">
+                            <span><em class="icon ni ni-stop-fill mr-2 text-secondary"></em>Hapus 2 Produk Penggabungan</span>
                         </a>
                     </li>
                 @elseif ($status_ultraviolet == 98 && $berat_netto_ultraviolet != 0)
@@ -59,7 +77,13 @@
                     <div class="dropdown-divider"></div>
                     <li>
                         <a class="transfer-reset-selected-row justify" style="cursor: pointer;" data-id="{{ $id }}">
-                            <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                            <span><em class="icon ni ni-trash-fill mr-2"></em>Hapus</span>
+                        </a>
+                    </li>
+                    <div class="dropdown-divider"></div>
+                    <li>
+                        <a class="justify disabled text-secondary" style="cursor: pointer;">
+                            <span><em class="icon ni ni-stop-fill mr-2 text-secondary"></em>Hapus 2 Produk Penggabungan</span>
                         </a>
                     </li>
                 @endif

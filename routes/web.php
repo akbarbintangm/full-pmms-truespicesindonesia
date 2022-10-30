@@ -364,6 +364,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/transfer/merging/update/{sid}', 'update_transfer_merging_ultraviolet')->name('update-transfer-merging-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/transfer/merging/done/{sid}', 'done_transfer_merging_ultraviolet')->name('done-transfer-merging-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/transfer/merging/destroy/{sid}', 'destroy_transfer_merging_ultraviolet')->name('destroy-transfer-merging-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/transfer/merging/delete/{sid}', 'delete_transfer_merging_ultraviolet')->name('delete-transfer-merging-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');

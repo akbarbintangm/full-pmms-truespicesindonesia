@@ -454,10 +454,10 @@
                                                                     <tr>
                                                                         <th>No. Sak</th>
                                                                         <th>Barcode</th>
+                                                                        <th>Berat Netto (Cracking)</th>
                                                                         <th>By Product</th>
                                                                         <th>Berat Netto (Finish Goods)</th>
                                                                         <th>Berat Netto (Reject)</th>
-                                                                        <th>Berat Netto (Cracking)</th>
                                                                         <th>(%)</th>
                                                                         <th>Deviasi</th>
                                                                     </tr>
@@ -872,6 +872,11 @@
                         searchable: true
                     },
                     {
+                        data: 'cracking_netto',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'produk_bahan_baku',
                         name: 'sortings.produk_bahan_baku',
                         orderable: true,
@@ -884,11 +889,6 @@
                     },
                     {
                         data: 'reject_netto',
-                        orderable: true,
-                        searchable: true
-                    },
-                    {
-                        data: 'cracking_netto',
                         orderable: true,
                         searchable: true
                     },

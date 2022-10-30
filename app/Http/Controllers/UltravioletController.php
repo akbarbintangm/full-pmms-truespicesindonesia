@@ -145,6 +145,22 @@ class UltravioletController extends Controller
     public function get_total_weight_product(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
+                $dataFinishUltraviolet = DB::table('ultraviolets')
+                    ->where('ultraviolets.id_share_line', $id)
+                    ->where('ultraviolets.id_production', $idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('ultraviolets.id', $request['id'])
+                    ->where('ultraviolets.produk_bahan_baku', $request['product'])
+                    ->where('ultraviolets.status_sorting',1)
+                    ->where('ultraviolets.status_final',1)
+                    ->where('ultraviolets.status',0)
+                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                    /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                    ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
+                    ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
+                    ->whereNot('ultraviolets.susut_ultraviolet',null)
+                    ->pluck('ultraviolets.total_berat')
+                    ->first();
                 $dataFinishSorting = DB::table('sortings')
                     ->where('sortings.status_sorting',1)
                     ->where('sortings.id_share_line', $id)
@@ -178,6 +194,8 @@ class UltravioletController extends Controller
                     $calcFinish = $dataFinishSorting + $dataFinishCutting;
                 } else if (!$dataFinishSorting && $dataFinishCutting) {
                     $calcFinish = $dataFinishCutting;
+                } else if($dataFinishUltraviolet) {
+                    $calcFinish = $dataFinishUltraviolet;
                 } else {
                     $calcFinish = 0;
                 }
@@ -379,6 +397,7 @@ class UltravioletController extends Controller
                         ->whereNot('cuttings.berat_keranjang_cutting',0)
                         ->whereNot('cuttings.berat_netto_cutting',0) */
                         ->whereNot('cuttings.susut_cutting',null)
+                        ->whereNotIn('cuttings.status',[96,97,98,99])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $calcFinish = $dataFinishSorting + $dataFinishCutting;
@@ -483,21 +502,22 @@ class UltravioletController extends Controller
                     if($dataFinishUltraviolet->status_ultraviolet == 96) {
                         $newKeyUVFinish = $key+1;
                         $productLists = '
-                            <b id="product-name-'.$newKeyUVFinish.'" class="product-name">'.$dataFinishUltraviolet->produk_bahan_baku.'</b>
+                            <input type="hidden" id="loop-delete" class="loop-delete" data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" data-product="'.$dataFinishUltraviolet->produk_bahan_baku.'" hidden>
+                            <b id="product-name-'.$dataFinishUltraviolet->id.'" class="product-name">'.$dataFinishUltraviolet->produk_bahan_baku.'</b>
                         ';
                         $totalWeights = '
-                            <input type="hidden" id="print-value" class="print-value" data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" data-status-sorting="'.$dataFinishUltraviolet->status_sorting.'" hidden>
-                            <b id="total-weight-'.$newKeyUVFinish.'" class="total-weight">'.$dataFinishUltraviolet->total_berat.'</b> Kg
+                            <input type="hidden" id="print-value" class="print-value" data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" data-status-sorting="'.$dataFinishUltraviolet->status_sorting.'" hidden>
+                            <b id="total-weight-'.$dataFinishUltraviolet->id.'" class="total-weight">'.$dataFinishUltraviolet->total_berat.'</b> Kg
                         ';
                         $statusFinal = '
-                            <select name="status_final" class="select-status select-status-'.$newKeyUVFinish.' form-control form-control-lg" id="select-status-'.$newKeyUVFinish.'">
-                                <option selected disabled>- Pilih Status -</option>
-                                <option value="1">Lolos</option>
+                            <select name="status_final" class="select-status select-status-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="select-status-'.$dataFinishUltraviolet->id.'">
+                                <option disabled>- Pilih Status -</option>
+                                <option value="1" selected>Lolos</option>
                                 <option value="0">Tidak Lolos</option>
                             </select>
                         ';
                         /* $statusDeviation = '
-                            <select name="finish-select-deviation" class="finish-select-deviation finish-select-deviation-'.$newKeyUVFinish.' form-control form-control-lg" id="finish-select-deviation-'.$newKeyUVFinish.'">
+                            <select name="finish-select-deviation" class="finish-select-deviation finish-select-deviation-'.$dataFinishUltraviolet->id.' form-control form-control-lg" id="finish-select-deviation-'.$dataFinishUltraviolet->id.'">
                                 <option selected disabled>- Status Penjumlahan -</option>
                                 <option value="0">Tetap</option>
                                 <option value="plus">Tambahkan</option>
@@ -506,32 +526,32 @@ class UltravioletController extends Controller
                         ';
                         $newBrutoUV = '
                             <div class="form-group">
-                                <input data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="finish-new-berat-bruto-ultraviolet-'.$newKeyUVFinish.'" name="ultraviolet['.$newKeyUVFinish.'][new_berat_bruto_ultraviolet]" type="number"
+                                <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-new-berat-bruto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][new_berat_bruto_ultraviolet]" type="number"
                                     class="new-berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="'.$calcFinish.'" readonly>
                             </div>
                         '; */
                         $brutoUV = '
                             <div class="form-group">
-                                <input data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="finish-berat-bruto-ultraviolet-'.$newKeyUVFinish.'" name="ultraviolet['.$newKeyUVFinish.'][berat_bruto_ultraviolet]" type="number"
+                                <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-berat-bruto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_bruto_ultraviolet]" type="number"
                                     class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0">
                             </div>
                         ';
                         $cartUV = '
                             <div class="form-group">
-                                <input data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="finish-berat-keranjang-ultraviolet-'.$newKeyUVFinish.'" name="ultraviolet['.$newKeyUVFinish.'][berat_keranjang_ultraviolet]" type="number"
+                                <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-berat-keranjang-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_keranjang_ultraviolet]" type="number"
                                     class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0">
                             </div>
                         ';
                         $nettoUV = '
                             <div class="form-group">
-                                <input data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="finish-berat-netto-ultraviolet-'.$newKeyUVFinish.'" name="ultraviolet['.$newKeyUVFinish.'][berat_netto_ultraviolet]" type="number"
+                                <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-berat-netto-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][berat_netto_ultraviolet]" type="number"
                                     class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
                             </div>
                         ';
                         $percentUV = '0%';
                         $shrinkUV = '
                             <div class="form-group">
-                                <input data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="finish-susut-ultraviolet-'.$newKeyUVFinish.'" name="ultraviolet['.$newKeyUVFinish.'][susut_ultraviolet]" type="number"
+                                <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
                                     class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
                             </div>
                         ';
@@ -541,12 +561,12 @@ class UltravioletController extends Controller
                             </span>
                         ';
                         $save = '
-                            <button data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="finish-print-button-'.$newKeyUVFinish.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
+                            <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-print-button-'.$dataFinishUltraviolet->id.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block">
                                 <em class="icon ni ni-check"></em>
                             </button>
                         ';
                         $reset = '
-                            <button data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="reset-row-'.$newKeyUVFinish.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
+                            <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
                                 <em class="icon ni ni-undo"></em>
                             </button>
                         ';
@@ -611,6 +631,7 @@ class UltravioletController extends Controller
                             ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                             ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
                             ->whereNot('ultraviolets.susut_ultraviolet',null)
+                            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                             ->pluck('ultraviolets.berat_netto_ultraviolet')
                             ->sum();
                         $calcPercents = number_format(($dataFinishUltraviolet->berat_netto_ultraviolet/$dataFinishSorting)*100,2) . '%';
@@ -725,8 +746,8 @@ class UltravioletController extends Controller
                 ';
                 $statusFinal = '
                     <select name="status_final" class="select-status select-status-'.$newKey.' form-control form-control-lg" id="select-status-'.$newKey.'">
-                        <option selected disabled>- Pilih Status -</option>
-                        <option value="1">Lolos</option>
+                        <option disabled>- Pilih Status -</option>
+                        <option value="1" selected>Lolos</option>
                         <option value="0">Tidak Lolos</option>
                     </select>
                 ';
@@ -921,6 +942,7 @@ class UltravioletController extends Controller
                         ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                         ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
                         ->whereNot('ultraviolets.susut_ultraviolet',null)
+                        ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                         ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
                     $calcPercents = number_format(($dataRejectProductUltraviolet->berat_netto_ultraviolet/$dataRejectSorting)*100,2) . '%';
@@ -1159,6 +1181,7 @@ class UltravioletController extends Controller
                         ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                         ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
                         ->whereNot('ultraviolets.susut_ultraviolet',null)
+                        ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                         ->pluck('ultraviolets.berat_netto_ultraviolet')
                         ->sum();
                     $calcPercents = number_format(($row->berat_netto_ultraviolet/$dataRejectSorting)*100,2) . '%';
@@ -1289,7 +1312,7 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.produk_akhir', $row->id)
                         ->pluck('ultraviolets.metode')
                         ->first();
-                    $checkBrutoFirstTransfer = DB::table('ultraviolets')
+                    $checkShrinkFirstTransfer = DB::table('ultraviolets')
                         ->where('ultraviolets.status_sorting',1)
                         ->where('ultraviolets.status_ultraviolet',97)
                         ->where('ultraviolets.status_final',1)
@@ -1297,9 +1320,9 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.id_production', $row->id_production)
                         ->where('ultraviolets.id_label', $row->id_label)
                         ->where('ultraviolets.produk_awal', $row->id)
-                        ->pluck('ultraviolets.berat_bruto_ultraviolet')
+                        ->pluck('ultraviolets.susut_ultraviolet')
                         ->first();
-                    $checkBrutoLastTransfer = DB::table('ultraviolets')
+                    $checkShrinkLastTransfer = DB::table('ultraviolets')
                         ->where('ultraviolets.status_sorting',1)
                         ->where('ultraviolets.status_ultraviolet',97)
                         ->where('ultraviolets.status_final',1)
@@ -1307,7 +1330,7 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.id_production', $row->id_production)
                         ->where('ultraviolets.id_label', $row->id_label)
                         ->where('ultraviolets.produk_akhir', $row->id)
-                        ->pluck('ultraviolets.berat_bruto_ultraviolet')
+                        ->pluck('ultraviolets.susut_ultraviolet')
                         ->first();
                     $checkNettoFirstTransfer = DB::table('ultraviolets')
                         ->where('ultraviolets.status_sorting',1)
@@ -1340,10 +1363,14 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id', $checkIDFirstTransfer)
                             ->select('ultraviolets.*')
                             ->first();
-                        if($checkMethodFirstTransfer == 1) {
-                            return 'Penambahan dari <b>'.$getLastTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkBrutoFirstTransfer.'</b> Kg. Menjadi <b>'.$checkNettoFirstTransfer.'</b> Kg';
-                        } else if($checkMethodFirstTransfer == 2) {
-                            return 'Pengurangan dari <b>'.$getLastTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkBrutoFirstTransfer.'</b> Kg. Menjadi <b>'.$checkNettoFirstTransfer.'</b> Kg';
+                        if($getLastTransfer) {
+                            if($checkMethodFirstTransfer == 1) {
+                                return 'Penambahan dari <b>'.$getLastTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkShrinkFirstTransfer.'</b> Kg. Menjadi <b>'.$checkNettoFirstTransfer.'</b> Kg';
+                            } else if($checkMethodFirstTransfer == 2) {
+                                return 'Pengurangan dari <b>'.$getLastTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkShrinkFirstTransfer.'</b> Kg. Menjadi <b>'.$checkNettoFirstTransfer.'</b> Kg';
+                            }
+                        } else {
+                            return 'Terjadi gagal kalkulasi, karena salah satu produk dari penggabungan dari produk lain dihapus. Catatan: Lakukan penghapusan pada produk yang digabung.';
                         }
                     } else if($checkIDLastTransfer) {
                         $getFirstTransfer = DB::table('ultraviolets')
@@ -1356,10 +1383,14 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id', $checkIDLastTransfer)
                             ->select('ultraviolets.*')
                             ->first();
-                        if($checkMethodLastTransfer == 1) {
-                            return 'Pengurangan dari <b>'.$getFirstTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkBrutoLastTransfer.'</b> Kg. Menjadi <b>'.$checkNettoLastTransfer.'</b> Kg';
-                        } else if($checkMethodLastTransfer == 2) {
-                            return 'Penambahan dari <b>'.$getFirstTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkBrutoLastTransfer.'</b> Kg. Menjadi <b>'.$checkNettoLastTransfer.'</b> Kg';
+                        if($getFirstTransfer) {
+                            if($checkMethodLastTransfer == 1) {
+                                return 'Pengurangan dari <b>'.$getFirstTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkShrinkLastTransfer.'</b> Kg. Menjadi <b>'.$checkNettoLastTransfer.'</b> Kg';
+                            } else if($checkMethodLastTransfer == 2) {
+                                return 'Penambahan dari <b>'.$getFirstTransfer->produk_bahan_baku.'</b> Sebesar <b>'.$checkShrinkLastTransfer.'</b> Kg. Menjadi <b>'.$checkNettoLastTransfer.'</b> Kg';
+                            }
+                        } else {
+                            return 'Terjadi gagal kalkulasi, karena salah satu produk dari penggabungan dari produk lain dihapus. Catatan: Lakukan penghapusan pada produk yang digabung.';
                         }
                     } else {
                         return 'Tidak ada status pemindahan.';
@@ -1448,8 +1479,8 @@ class UltravioletController extends Controller
                 })
                 ->addColumn('status_final', function ($row) {
                     return '<select name="status_final" class="select-status select-status-'.$row->no_bagian.' form-control form-control-lg" id="select-status-'.$row->no_bagian.'">
-                        <option selected disabled>- Pilih Status -</option>
-                        <option value="1">Lolos</option>
+                        <option disabled>- Pilih Status -</option>
+                        <option value="1" selected>Lolos</option>
                         <option value="0">Tidak Lolos</option>
                     </select>';
                 })
@@ -1576,10 +1607,15 @@ class UltravioletController extends Controller
                     if($getSelectedProduct) {
                         $dataTransferUltraviolet['produk_awal'] = $getSelectedProduct;
                     } else {
-                        $dataTransferUltraviolet['produk_awal'] = 0;
+                        $dataTransferUltraviolet['produk_awal'] = $row->produk_awal;
+                    }
+                    if($getProductUltraviolet) {
+                        $dataTransferUltraviolet['first_product'] = $getProductUltraviolet;
+                    } else {
+                        $dataTransferUltraviolet['first_product'] = 0;
                     }
                     $dataTransferUltraviolet['id'] = $row->id;
-                    $dataTransferUltraviolet['first_product'] = $getProductUltraviolet;
+                    
                     $dataTransferUltraviolet['status_ultraviolet'] = $row->status_ultraviolet;
                     return view('components.production.ultraviolet.transfer-merging.select-first-product', $dataTransferUltraviolet);
                 })
@@ -1594,8 +1630,12 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.id_label', $row->id_label)
                         ->pluck('ultraviolets.total_berat')
                         ->first();
+                    if($getSelectedTotalWeight) {
+                        $dataTransferUltraviolet['total_weight'] = $getSelectedTotalWeight;
+                    } else {
+                        $dataTransferUltraviolet['total_weight'] = 0;
+                    }
                     $dataTransferUltraviolet['id'] = $row->id;
-                    $dataTransferUltraviolet['total_weight'] = $getSelectedTotalWeight;
                     $dataTransferUltraviolet['total_berat'] = $row->total_berat;
                     $dataTransferUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
                     return view('components.production.ultraviolet.transfer-merging.total-weight', $dataTransferUltraviolet);
@@ -1624,9 +1664,17 @@ class UltravioletController extends Controller
                         ->where('ultraviolets.id_label', $row->id_label)
                         ->pluck('ultraviolets.produk_bahan_baku')
                         ->first();
+                    if($getSelectedProduct) {
+                        $dataTransferUltraviolet['produk_akhir'] = $getSelectedProduct;
+                    } else {
+                        $dataTransferUltraviolet['produk_akhir'] = $row->produk_akhir;
+                    }
+                    if($getProductUltraviolet) {
+                        $dataTransferUltraviolet['last_product'] = $getProductUltraviolet;
+                    } else {
+                        $dataTransferUltraviolet['last_product'] = 0;
+                    }
                     $dataTransferUltraviolet['id'] = $row->id;
-                    $dataTransferUltraviolet['last_product'] = $getProductUltraviolet;
-                    $dataTransferUltraviolet['produk_akhir'] = $getSelectedProduct;
                     $dataTransferUltraviolet['status_ultraviolet'] = $row->status_ultraviolet;
                     return view('components.production.ultraviolet.transfer-merging.select-last-product', $dataTransferUltraviolet);
                 })
@@ -2127,6 +2175,299 @@ class UltravioletController extends Controller
                         'updated_at' => Carbon::now()
                     ));
             } */
+            $deleteUV = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.id', $sid)
+                ->delete();
+            if ($deleteUV) {
+                DB::table('histories')
+                ->insert([
+                    'name_history' => 'Delete Transfer Ultraviolet',
+                    'content_history' => 'Delete Penggabungan Gabung Ultraviolet - ' . $sid,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Penggabungan Ultraviolet berhasil. Label. : ' . $sid]);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Penggabungan Ultraviolet gagal dihapus, mohon coba sekali lagi.']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function delete_transfer_merging_ultraviolet(Request $request, $id, $idp, $idl, $sid)
+    {
+        if ($request->ajax()) {
+            $pluck_label = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
+            $pluckFirstProduct = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.id', $sid)
+                ->pluck('ultraviolets.produk_awal')
+                ->first();
+            $getFirstProduct = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.id', $pluckFirstProduct)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $pluckLastProduct = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.id', $sid)
+                ->pluck('ultraviolets.produk_akhir')
+                ->first();
+            $getLastProduct = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.id', $pluckLastProduct)
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $firstPluckUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id', $pluckFirstProduct)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $getFirstProduct)
+                ->pluck('ultraviolets.status_sorting')
+                ->first();
+            $firstPluckUltraviolet_2 = DB::table('ultraviolets')
+                ->where('ultraviolets.id', $pluckFirstProduct)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur Uv%')
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            $lastPluckUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id', $pluckFirstProduct)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $getFirstProduct)
+                ->pluck('ultraviolets.status_sorting')
+                ->first();
+            $lastPluckUltraviolet2 = DB::table('ultraviolets')
+                ->where('ultraviolets.id', $pluckFirstProduct)
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur Uv%')
+                ->pluck('ultraviolets.produk_bahan_baku')
+                ->first();
+            if((($firstPluckUltraviolet == 1) || ($firstPluckUltraviolet == 0 && $firstPluckUltraviolet_2 == $zid)) && (($lastPluckUltraviolet == 1) || ($lastPluckUltraviolet == 0 && $lastPluckUltraviolet2 == $zid))) {
+                $firstUpdateSorting = DB::table('sortings')
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.produk_bahan_baku', $getFirstProduct)
+                    ->where('sortings.status_sorting', $firstPluckUltraviolet)
+                    ->whereNot('sortings.status', 1)
+                    ->update(array(
+                        'status' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                $firstCheckDataTracing = DB::table('cuttings')
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku', $getFirstProduct)
+                    ->where('cuttings.status_sorting', $firstPluckUltraviolet)
+                    ->whereNotIn('cuttings.status', [2,5,6])
+                    ->whereNot('cuttings.finish_tracing',null)
+                    ->whereNot('cuttings.reject_tracing',null)
+                    ->pluck('cuttings.produk_bahan_baku')
+                    ->first();
+                $firstCheckDataMushroomCutting = DB::table('cuttings')
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku', $getFirstProduct)
+                    ->where('cuttings.status_sorting', $firstPluckUltraviolet)
+                    ->where('cuttings.finish_tracing',null)
+                    ->where('cuttings.reject_tracing',null)
+                    ->whereNotIn('cuttings.status', [2,4,5])
+                    ->pluck('cuttings.produk_bahan_baku')
+                    ->first();
+                $lastUpdateSorting = DB::table('sortings')
+                    ->where('sortings.id_share_line', $id)
+                    ->where('sortings.id_production', $idp)
+                    ->where('sortings.id_label', $idl)
+                    ->where('sortings.produk_bahan_baku', $getLastProduct)
+                    ->where('sortings.status_sorting', $lastPluckUltraviolet)
+                    ->whereNot('sortings.status', 1)
+                    ->update(array(
+                        'status' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                $lastCheckDataTracing = DB::table('cuttings')
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku', $getLastProduct)
+                    ->where('cuttings.status_sorting', $lastPluckUltraviolet)
+                    ->whereNotIn('cuttings.status', [2,5,6])
+                    ->whereNot('cuttings.finish_tracing',null)
+                    ->whereNot('cuttings.reject_tracing',null)
+                    ->pluck('cuttings.produk_bahan_baku')
+                    ->first();
+                $lastCheckDataMushroomCutting = DB::table('cuttings')
+                    ->where('cuttings.id_share_line', $id)
+                    ->where('cuttings.id_production', $idp)
+                    ->where('cuttings.id_label', $idl)
+                    ->where('cuttings.produk_bahan_baku', $getLastProduct)
+                    ->where('cuttings.status_sorting', $lastPluckUltraviolet)
+                    ->where('cuttings.finish_tracing',null)
+                    ->where('cuttings.reject_tracing',null)
+                    ->whereNotIn('cuttings.status', [2,4,5])
+                    ->pluck('cuttings.produk_bahan_baku')
+                    ->first();
+                if($firstCheckDataTracing && $lastCheckDataTracing) {
+                    $firstUpdateCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.produk_bahan_baku', $getFirstProduct)
+                        ->where('cuttings.status_sorting', $firstPluckUltraviolet)
+                        ->whereNotIn('cuttings.status', [2,5,6])
+                        ->update(array(
+                            'status' => 4,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                    $lastUpdateCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.produk_bahan_baku', $getLastProduct)
+                        ->where('cuttings.status_sorting', $lastPluckUltraviolet)
+                        ->whereNotIn('cuttings.status', [2,5,6])
+                        ->update(array(
+                            'status' => 4,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                } else if($firstCheckDataMushroomCutting && $lastCheckDataMushroomCutting) {
+                    $firstUpdateCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.produk_bahan_baku', $getFirstProduct)
+                        ->where('cuttings.status_sorting', $firstPluckUltraviolet)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status', [1,2,4,5])
+                        ->update(array(
+                            'status' => 6,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                    $lastUpdateCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.produk_bahan_baku', $getLastProduct)
+                        ->where('cuttings.status_sorting', $lastPluckUltraviolet)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status', [1,2,4,5])
+                        ->update(array(
+                            'status' => 6,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                } else {
+                    $firstUpdateCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.produk_bahan_baku', $getFirstProduct)
+                        ->where('cuttings.status_sorting', $firstPluckUltraviolet)
+                        ->whereNotIn('cuttings.status', [2,4,5,6])
+                        ->update(array(
+                            'status' => 1,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                    $lastUpdateCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $id)
+                        ->where('cuttings.id_production', $idp)
+                        ->where('cuttings.id_label', $idl)
+                        ->where('cuttings.produk_bahan_baku', $getLastProduct)
+                        ->where('cuttings.status_sorting', $lastPluckUltraviolet)
+                        ->whereNotIn('cuttings.status', [2,4,5,6])
+                        ->update(array(
+                            'status' => 1,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                }
+                if($firstUpdateSorting && $lastUpdateSorting) {
+                    $historyUpdateSorting = DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Update Sorting',
+                            'content_history' => 'Update Sortir - ' . $pluck_label . ' - ' . $sid,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                } else if ($firstUpdateCutting && $lastUpdateCutting) {
+                    $historyUpdateCutting = DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Update Cutting',
+                            'content_history' => 'Update Cutting - ' . $pluck_label . ' - ' . $sid,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                }
+            }
+            $deleteFirstProduct = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $getFirstProduct)
+                ->delete();
+            $deleteRejectFirstUV = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'Jamur UV '.$getFirstProduct)
+                ->delete();
+            $deleteLastProduct = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $getLastProduct)
+                ->delete();
+            $deleteRejectLastUV = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', 'Jamur UV '.$getLastProduct)
+                ->delete();
             $deleteUV = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
@@ -3323,7 +3664,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status', [2,5])
+                    ->whereNotIn('cuttings.status', [2,4,5])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
                 if($checkDataTracing) {
@@ -3361,7 +3702,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                    ->whereNotIn('cuttings.status', [2,5,6])
+                    ->whereNotIn('cuttings.status', [2,4,5,6])
                     ->update(array(
                         'status' => 1,
                         'updated_by' => Auth::user()->id,

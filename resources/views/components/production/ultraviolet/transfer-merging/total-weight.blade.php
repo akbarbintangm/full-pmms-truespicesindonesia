@@ -8,7 +8,6 @@
                 <input autocomplete="off" {{-- data-id="{{ $id }}" data-idx="{{ $no_bagian }}" --}} id="product-total-weight-{{-- {{ $id }} --}}" name="transfer[{{-- {{ $id }} --}}][product-total-weight]" type="number"
                     class="product-total-weight input-control input-transfer form-control form-control-md form-control-outlined" placeholder="0" readonly>
             @endif
-
             {{-- <div class="input-group-append">
                 <span class="input-group-text" id="basic-addon2">Kg</span>
             </div> --}}
