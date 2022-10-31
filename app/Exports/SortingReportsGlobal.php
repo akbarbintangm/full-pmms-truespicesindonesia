@@ -81,7 +81,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         'J14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('K13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'K') as $column) {
+        foreach (range('A', 'L') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Sortir | ' . $fetchLabel );
@@ -239,6 +239,14 @@ class SortingReportsGlobal implements FromView, WithStyles
             ]
         ]);
         $sheet->getStyle('I13:I14')->applyFromArray([
+            'borders' => [
+                'allBorders' => [
+                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
+                    'color' => ['argb' => '000000'],
+                ],
+            ]
+        ]);
+        $sheet->getStyle('L13:L14')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -434,6 +442,32 @@ class SortingReportsGlobal implements FromView, WithStyles
                     ->where('sortings.no_bagian',$fetchSortings->no_bagian)
                     ->pluck('sortings.susut_sorting')
                     ->first();
+                if($shrinkSorting <= 0) {
+                    $sumNettoProduct = DB::table('sortings')
+                        ->where('sortings.no_bagian',$fetchSortings->no_bagian)
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $shrinkFinishPercents = ($shrinkSorting/$sumNettoProduct);
+                    $sumFinishPercents = ((($getNettoFinish+$shrinkFinishPercents)/$sumNettoProduct)*100)+$shrinkFinishPercents;
+                    $calcFinishPercents = number_format($sumFinishPercents,2) . '%';
+                    $shrinkRejectPercents = ($shrinkSorting/$sumNettoProduct);
+                    $sumRejectPercents = ((($getNettoReject+$shrinkRejectPercents)/$sumNettoProduct)*100)+$shrinkRejectPercents;
+                    $calcRejectPercents = number_format($sumRejectPercents,2) . '%';
+                    $calcShrinkPercents = number_format(($shrinkSorting/$sumNettoProduct)*100,2) . '%';
+                } else {
+                    $crackingNettoShrink = DB::table('crackings')
+                        ->where('crackings.id_production', $this->production)
+                        ->where('crackings.id_label', $this->label)
+                        ->where('crackings.no_bagian',$fetchSortings->no_bagian)
+                        ->pluck('crackings.berat_netto_cracking')
+                        ->first();
+                    $calcFinishPercents = number_format(($getNettoFinish/$crackingNettoShrink)*100,2) . '%';
+                    $calcRejectPercents = number_format(($getNettoReject/$crackingNettoShrink)*100,2) . '%';
+                    $calcShrinkPercents = number_format(($shrinkSorting/$crackingNettoShrink)*100,2) . '%';
+                }
             } else {
                 $labelSorting = DB::table('sortings')
                     ->join('label_details', 'label_details.id_label', 'sortings.id_label')
@@ -507,6 +541,32 @@ class SortingReportsGlobal implements FromView, WithStyles
                     ->where('sortings.no_bagian',$fetchSortings->no_bagian)
                     ->pluck('sortings.susut_sorting')
                     ->first();
+                if($shrinkSorting <= 0) {
+                    $sumNettoProduct = DB::table('sortings')
+                        ->where('sortings.no_bagian',$fetchSortings->no_bagian)
+                        ->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $shrinkFinishPercents = ($shrinkSorting/$sumNettoProduct);
+                    $sumFinishPercents = ((($getNettoFinish+$shrinkFinishPercents)/$sumNettoProduct)*100)+$shrinkFinishPercents;
+                    $calcFinishPercents = number_format($sumFinishPercents,2) . '%';
+                    $shrinkRejectPercents = ($shrinkSorting/$sumNettoProduct);
+                    $sumRejectPercents = ((($getNettoReject+$shrinkRejectPercents)/$sumNettoProduct)*100)+$shrinkRejectPercents;
+                    $calcRejectPercents = number_format($sumRejectPercents,2) . '%';
+                    $calcShrinkPercents = number_format(($shrinkSorting/$sumNettoProduct)*100,2) . '%';
+                } else {
+                    $crackingNettoShrink = DB::table('crackings')
+                        ->where('crackings.id_production', $this->production)
+                        ->where('crackings.id_label', $this->label)
+                        ->where('crackings.no_bagian',$fetchSortings->no_bagian)
+                        ->pluck('crackings.berat_netto_cracking')
+                        ->first();
+                    $calcFinishPercents = number_format(($getNettoFinish/$crackingNettoShrink)*100,2) . '%';
+                    $calcRejectPercents = number_format(($getNettoReject/$crackingNettoShrink)*100,2) . '%';
+                    $calcShrinkPercents = number_format(($shrinkSorting/$crackingNettoShrink)*100,2) . '%';
+                }
             }
             array_push($dataSortingArray, [
                 'number' => $fetchSortings->no_bagian,
@@ -519,7 +579,10 @@ class SortingReportsGlobal implements FromView, WithStyles
                 'product_reject' => $getProductReject,
                 'netto_reject' => $getNettoReject,
                 'reprocess_reject' => '',
-                'shrink' => $shrinkSorting
+                'shrink' => $shrinkSorting,
+                'percent_finish' => $calcFinishPercents,
+                'percent_reject' => $calcRejectPercents,
+                'deviation' => $calcShrinkPercents,
             ]);
         }
         $pluckLastSorting = DB::table('sortings')

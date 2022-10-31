@@ -903,7 +903,7 @@
                         searchable: true
                     },
                 ],
-                rowsGroup: [0, 1, 5, 7]
+                rowsGroup: [0, 1, 2, 7]
             });
             $(document).on('click', '.tab-finish-toggler', function(e) {
                 e.preventDefault();

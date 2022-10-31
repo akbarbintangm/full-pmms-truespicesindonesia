@@ -260,6 +260,20 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
                 ->pluck('ultraviolets.total_berat')
                 ->first();
+            $dataSumNetto = DB::table('ultraviolets')
+                //->where('ultraviolets.status_ultraviolet',1)
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
+                ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
+                //->whereNot('ultraviolets.susut_ultraviolet',null)
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum();
+            $calcFinishPercents = number_format(($nettoWeightFinishUltraviolet/$dataSumNetto)*100,2) . '%';
+            $calcRejectPercents = number_format(($nettoWeightRejectUltraviolet/$dataSumNetto)*100,2) . '%';
             array_push($dataUVArray, [
                 'number' => $newNumber,
                 'product_finish' => $productFinishUltraviolet,
@@ -268,6 +282,8 @@ class UVReportsGlobal implements FromView, WithStyles
                 'product_reject' => $productRejectUltraviolet,
                 'reject_total' => $totalWeightRejectUltraviolet,
                 'shrink' => $shrinkFinishUltraviolet,
+                'percent_finish' => $calcFinishPercents,
+                'percent_reject' => $calcRejectPercents
             ]);
         }
         $pluckFirstUltraviolet = DB::table('ultraviolets')

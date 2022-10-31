@@ -110,10 +110,10 @@
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_finish }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_total }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
-                            <td style="border: 1px solid #000000" align="center">percent</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->percent_finish }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_reject }}</td>
-                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
-                            <td style="border: 1px solid #000000" align="center">percent</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->reject_netto }}</td>
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->percent_reject }}</td>
                             {{-- <td align="center">{{ $dataUVArray->shrink }}</td> --}}
                         </tr>
                     @endif

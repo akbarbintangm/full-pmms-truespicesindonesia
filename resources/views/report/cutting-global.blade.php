@@ -86,7 +86,7 @@
                 <tr>
                     <td colspan="7"></td>
                 </tr>
-                <tr>
+                {{-- <tr>
                     <th align="center" colspan="2">Input Bahan</th>
                     <th align="center" colspan="2">Produk</th>
                     <th align="center" colspan="2">Reject</th>
@@ -99,30 +99,86 @@
                     <th align="center">Berat (Kg)</th>
                     <th align="center">Nama</th>
                     <th align="center">Berat (Kg)</th>
-                </tr>
+                </tr> --}}
             </thead>
             <tbody class="text-center">
-                @foreach (json_decode($dataCuttingArray) as $key => $dataCuttingArray)
+                <tr>
+                    <td>INPUT</td>
+                    <td>{{ $dataInputTotalWeight }} Kg</td>
+                </tr>
+                <tr>
+                    <td>MATERIAL PRODUK</td>
+                    <td>TARGET</td>
+                    <td>BERAT (KG)</td>
+                    <td>PROSENTASE (%)</td>
+                    <td>DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataCuttingProduct) as $key => $dataCuttingProduct)
+                    <tr>
+                        <td>{{ $dataCuttingProduct->product }}</td>
+                        <td>{{ $dataCuttingProduct->target }}</td>
+                        <td>{{ $dataCuttingProduct->netto }} Kg</td>
+                        <td>{{ $dataCuttingProduct->percent }} %</td>
+                        <td>{{-- {{ $dataCuttingProduct->deviation }} % --}}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td>SUB TOTAL</td>
+                    <td></td>
+                    <td>{{ $subTotalProductNetto }} Kg</td>
+                    <td>{{ $subTotalProductPercent }} %</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>MATERIAL PRODUK</td>
+                    <td>TARGET</td>
+                    <td>BERAT (KG)</td>
+                    <td>PROSENTASE (%)</td>
+                    <td>DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataCuttingByProduct) as $key => $dataCuttingByProduct)
+                    <tr>
+                        <td>{{ $dataCuttingByProduct->product }}</td>
+                        <td>{{ $dataCuttingByProduct->target }}</td>
+                        <td>{{ $dataCuttingByProduct->netto }} Kg</td>
+                        <td>{{ $dataCuttingByProduct->percent }} %</td>
+                        <td>{{-- {{ $dataCuttingByProduct->deviation }} % --}}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td>SUB TOTAL</td>
+                    <td></td>
+                    <td>{{ $subTotalByProductNetto }} Kg</td>
+                    <td>{{ $subTotalByProductPercent }} %</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td colspan="2">SUSUT = </td>
+                    <td>{{ $finalSumShrink }} Kg</td>
+                    <td>{{ $calcPercentsShrink }} %</td>
+                    <td></td>
+                </tr>
+                {{-- @foreach (json_decode($dataCuttingArray) as $key => $dataCuttingArray)
                     <tr>
                         <td style="border: 1px solid #000000" align="center">nama</td>
                         <td style="border: 1px solid #000000" align="center">berat</td>
-                        {{-- @if ($dataCuttingArray->reprocess_finish == 0)
+                        @if ($dataCuttingArray->reprocess_finish == 0)
                             <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }}</td>
                         @elseif ($dataCuttingArray->reprocess_finish >= 1)
                             <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }} (R{{ $dataCuttingArray->reprocess_finish }})</td>
-                        @endif --}}
+                        @endif
                         <td style="border: 1px solid #000000" align="center">nama</td>
                         <td style="border: 1px solid #000000" align="center">berat</td>
                         <td style="border: 1px solid #000000" align="center">nama</td>
-                        {{-- @if ($dataCuttingArray->reprocess_reject == 0)
+                        @if ($dataCuttingArray->reprocess_reject == 0)
                             <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }}</td>
                         @elseif ($dataCuttingArray->reprocess_reject >= 1)
                             <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
-                        @endif --}}
+                        @endif
                         <td style="border: 1px solid #000000" align="center">berat</td>
                         <td style="border: 1px solid #000000" align="center">susut</td>
                     </tr>
-                @endforeach
+                @endforeach --}}
             </tbody>
         </table>
     </div>

@@ -303,17 +303,48 @@ class CuttingController extends Controller
                     return view('components.production.cutting.finish.berat-netto-cutting', $dataFinishCutting);
                 })
                 ->addColumn('percents', function ($row) {
-                    $sumNettoProduct = DB::table('cuttings')
+                    $sumTotalShrinkCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $row->id_share_line)
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
-                        ->whereNotIn('cuttings.status', [4/* ,99 */])
+                        ->where('cuttings.status_sorting',1)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $sumNettoProduct = DB::table('sortings')
+                        ->where('sortings.id_share_line', $row->id_share_line)
+                        ->where('sortings.id_production', $row->id_production)
+                        ->where('sortings.id_label', $row->id_label)
+                        //->where('sortings.no_bagian', $row->no_bagian)
+                        //->where('sortings.no_urut', $row->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercent = $sumNettoProduct - $finalSumCutting;
                     if($sumNettoProduct) {
-                        $calcPercents = number_format(($row->berat_netto_cutting/$sumNettoProduct)*100,2) . '%';
+                        $calcPercents = number_format($row->berat_netto_cutting/$sumNettoProduct*100,2) . '%';
                         return $calcPercents;
                     } else {
                         return '0%';
@@ -492,17 +523,48 @@ class CuttingController extends Controller
                     return view('components.production.cutting.reject.berat-netto-cutting', $dataRejectCutting);
                 })
                 ->addColumn('percents', function ($row) {
-                    $sumNettoProduct = DB::table('cuttings')
+                    $sumTotalShrinkCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $row->id_share_line)
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
-                        ->whereNotIn('cuttings.status', [4/* ,99 */])
+                        ->where('cuttings.status_sorting',1)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $sumNettoProduct = DB::table('sortings')
+                        ->where('sortings.id_share_line', $row->id_share_line)
+                        ->where('sortings.id_production', $row->id_production)
+                        ->where('sortings.id_label', $row->id_label)
+                        //->where('sortings.no_bagian', $row->no_bagian)
+                        //->where('sortings.no_urut', $row->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercent = $sumNettoProduct - $finalSumCutting;
                     if($sumNettoProduct) {
-                        $calcPercents = number_format(($row->berat_netto_cutting/$sumNettoProduct)*100,2) . '%';
+                        $calcPercents = number_format($row->berat_netto_cutting/$sumNettoProduct*100,2) . '%';
                         return $calcPercents;
                     } else {
                         return '0%';
@@ -631,17 +693,48 @@ class CuttingController extends Controller
                     return view('components.production.cutting.reject-view.susut-cutting', $dataRejectCutting);
                 })
                 ->addColumn('percents', function ($row) {
-                    $sumNettoProduct = DB::table('cuttings')
+                    $sumTotalShrinkCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $row->id_share_line)
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
-                        ->whereNotIn('cuttings.status', [4/* ,99 */])
+                        ->where('cuttings.status_sorting',1)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->where('cuttings.id_share_line', $row->id_share_line)
+                        ->where('cuttings.id_production', $row->id_production)
+                        ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $sumNettoProduct = DB::table('sortings')
+                        ->where('sortings.id_share_line', $row->id_share_line)
+                        ->where('sortings.id_production', $row->id_production)
+                        ->where('sortings.id_label', $row->id_label)
+                        //->where('sortings.no_bagian', $row->no_bagian)
+                        //->where('sortings.no_urut', $row->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercent = $sumNettoProduct - $finalSumCutting;
                     if($sumNettoProduct) {
-                        $calcPercents = number_format(($row->berat_netto_cutting/$sumNettoProduct)*100,2) . '%';
+                        $calcPercents = number_format($row->berat_netto_cutting/$sumNettoProduct*100,2) . '%';
                         return $calcPercents;
                     } else {
                         return '0%';
@@ -797,14 +890,18 @@ class CuttingController extends Controller
                         ->where('cuttings.id_share_line', $row->id_share_line)
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',1)
                         ->whereNotIn('cuttings.status',[4,5])
-                        ->pluck('cuttings.berat_netto_cutting')
+                        ->pluck('cuttings.susut_cutting')
                         ->sum();
                     $sumTotalShrinkRejectCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $row->id_share_line)
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',0)
                         ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.berat_netto_cutting')
@@ -813,22 +910,24 @@ class CuttingController extends Controller
                         ->where('cuttings.id_share_line', $row->id_share_line)
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
-                        ->whereIn('cuttings.status',[5])
-                        ->pluck('cuttings.susut_cutting')
+                        ->where('cuttings.no_bagian', $row->no_bagian)
+                        ->where('cuttings.no_urut', $row->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                     $sumNettoProduct = DB::table('sortings')
                         ->where('sortings.id_share_line', $row->id_share_line)
                         ->where('sortings.id_production', $row->id_production)
                         ->where('sortings.id_label', $row->id_label)
-                        ->where('sortings.no_bagian', $row->no_bagian)
-                        ->where('sortings.no_urut', $row->no_urut)
+                        //->where('sortings.no_bagian', $row->no_bagian)
+                        //->where('sortings.no_urut', $row->no_urut)
                         ->whereIn('sortings.status', [1])
                         ->pluck('sortings.berat_netto_sorting')
                         ->sum();
                     $calcForPercent = $sumNettoProduct - $finalSumCutting;
                     if($sumNettoProduct) {
-                        $calcPercents = number_format(($row->berat_netto_cutting/$sumNettoProduct)*100,2) . '%';
+                        $calcPercents = number_format($row->berat_netto_cutting/$sumNettoProduct*100,2) . '%';
                         return $calcPercents;
                     } else {
                         return '0%';
@@ -857,7 +956,7 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.status_sorting',1)
                         ->whereNotIn('cuttings.status',[4,5])
-                        ->pluck('cuttings.berat_netto_cutting')
+                        ->pluck('cuttings.susut_cutting')
                         ->sum();
                     $sumTotalShrinkRejectCutting = DB::table('cuttings')
                         ->where('cuttings.id_share_line', $row->id_share_line)
@@ -872,22 +971,22 @@ class CuttingController extends Controller
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
                         ->whereIn('cuttings.status',[5])
-                        ->pluck('cuttings.susut_cutting')
+                        ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $sumNettoProduct = DB::table('sortings')
                         ->where('sortings.id_share_line', $row->id_share_line)
                         ->where('sortings.id_production', $row->id_production)
                         ->where('sortings.id_label', $row->id_label)
-                        ->where('sortings.no_bagian', $row->no_bagian)
-                        ->where('sortings.no_urut', $row->no_urut)
+                        //->where('sortings.no_bagian', $row->no_bagian)
+                        //->where('sortings.no_urut', $row->no_urut)
                         ->whereIn('sortings.status', [1])
                         ->pluck('sortings.berat_netto_sorting')
                         ->sum();
                     if($sumNettoProduct) {
                         $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                         $finalSum = number_format($finalSumCutting,2) . ' Kg ';
-                        $calcPercents = number_format(($finalSumCutting/$sumNettoProduct)*100,2) . '%';
-                        return $finalSum . $calcPercents;
+                        $calcPercents = number_format($finalSumCutting/$sumNettoProduct*100,2) . '%';
+                        return $finalSum . '<br>' . $calcPercents;
                     } else {
                         return null;
                     }
