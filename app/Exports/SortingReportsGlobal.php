@@ -81,6 +81,7 @@ class SortingReportsGlobal implements FromView, WithStyles
         'J14')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('K13')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I13')->getFont()->setBold(true)->setSize('12');
+        $sheet->getStyle('L13')->getFont()->setBold(true)->setSize('12');
         foreach (range('A', 'L') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }

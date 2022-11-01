@@ -7,16 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     {{-- CSRF Token --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    {{-- <title>{{ config('app.name', 'TruSpices Indonesia') }}</title> --}}
     <title>TruSpices Indonesia</title>
-    {{-- <link rel="shortcut icon" href="{{ asset('lib/images/logo-full.png') }}"> --}}
-    {{-- Fonts --}}
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-    {{-- StyleSheets --}}
-    {{-- <link rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/dashlite.css?ver=2.9.1') }}">
-    <link id="skin-default" rel="stylesheet" href="{{ asset('lib/css/dashlite-dashboard/theme.css?ver=2.9.1') }}">
-    <link rel="stylesheet" href="{{ asset('lib/css/main.css') }}"> --}}
 </head>
 
 <body class="bg-white p-1">
@@ -86,99 +79,67 @@
                 <tr>
                     <td colspan="7"></td>
                 </tr>
-                {{-- <tr>
-                    <th align="center" colspan="2">Input Bahan</th>
-                    <th align="center" colspan="2">Produk</th>
-                    <th align="center" colspan="2">Reject</th>
-                    <th align="center" rowspan="2">Susut</th>
-                </tr>
-                <tr>
-                    <th align="center">Nama</th>
-                    <th align="center">Berat (Kg)</th>
-                    <th align="center">Nama</th>
-                    <th align="center">Berat (Kg)</th>
-                    <th align="center">Nama</th>
-                    <th align="center">Berat (Kg)</th>
-                </tr> --}}
+                
             </thead>
             <tbody class="text-center">
                 <tr>
-                    <td>INPUT</td>
-                    <td>{{ $dataInputTotalWeight }} Kg</td>
+                    <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold;">{{ $dataInputTotalWeight }} Kg</td>
                 </tr>
                 <tr>
-                    <td>MATERIAL PRODUK</td>
-                    <td>TARGET</td>
-                    <td>BERAT (KG)</td>
-                    <td>PROSENTASE (%)</td>
-                    <td>DEVIASI (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6;">MATERIAL PRODUK</td>
+                    {{-- <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6">TARGET</td> --}}
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6">PRESENTASE (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6">DEVIASI (%)</td>
                 </tr>
                 @foreach (json_decode($dataCuttingProduct) as $key => $dataCuttingProduct)
                     <tr>
-                        <td>{{ $dataCuttingProduct->product }}</td>
-                        <td>{{ $dataCuttingProduct->target }}</td>
-                        <td>{{ $dataCuttingProduct->netto }} Kg</td>
-                        <td>{{ $dataCuttingProduct->percent }} %</td>
-                        <td>{{-- {{ $dataCuttingProduct->deviation }} % --}}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->product }}</td>
+                        {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->target }}</td> --}}
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->percent }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->deviation }}</td>
                     </tr>
                 @endforeach
                 <tr>
-                    <td>SUB TOTAL</td>
-                    <td></td>
-                    <td>{{ $subTotalProductNetto }} Kg</td>
-                    <td>{{ $subTotalProductPercent }} %</td>
-                    <td></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    {{-- <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td> --}}
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalProductNetto }} Kg</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalProductPercent }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
-                    <td>MATERIAL PRODUK</td>
-                    <td>TARGET</td>
-                    <td>BERAT (KG)</td>
-                    <td>PROSENTASE (%)</td>
-                    <td>DEVIASI (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6;">MATERIAL BY PRODUK</td>
+                    {{-- <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6;">TARGET</td> --}}
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6;">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6;">PRESENTASE (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #A6A6A6;">DEVIASI (%)</td>
                 </tr>
                 @foreach (json_decode($dataCuttingByProduct) as $key => $dataCuttingByProduct)
                     <tr>
-                        <td>{{ $dataCuttingByProduct->product }}</td>
-                        <td>{{ $dataCuttingByProduct->target }}</td>
-                        <td>{{ $dataCuttingByProduct->netto }} Kg</td>
-                        <td>{{ $dataCuttingByProduct->percent }} %</td>
-                        <td>{{-- {{ $dataCuttingByProduct->deviation }} % --}}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->product }}</td>
+                        {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->target }}</td> --}}
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->percent }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->deviation }}</td>
                     </tr>
                 @endforeach
                 <tr>
-                    <td>SUB TOTAL</td>
-                    <td></td>
-                    <td>{{ $subTotalByProductNetto }} Kg</td>
-                    <td>{{ $subTotalByProductPercent }} %</td>
-                    <td></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    {{-- <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td> --}}
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductNetto }}</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductPercent }}</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
-                    <td colspan="2">SUSUT = </td>
-                    <td>{{ $finalSumShrink }} Kg</td>
-                    <td>{{ $calcPercentsShrink }} %</td>
-                    <td></td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold;">SUSUT</td>
+                    {{-- <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold" ></td> --}}
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $finalSumShrink }}</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $calcPercentsShrink }}</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold" ></td>
                 </tr>
-                {{-- @foreach (json_decode($dataCuttingArray) as $key => $dataCuttingArray)
-                    <tr>
-                        <td style="border: 1px solid #000000" align="center">nama</td>
-                        <td style="border: 1px solid #000000" align="center">berat</td>
-                        @if ($dataCuttingArray->reprocess_finish == 0)
-                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }}</td>
-                        @elseif ($dataCuttingArray->reprocess_finish >= 1)
-                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_finish }} (R{{ $dataCuttingArray->reprocess_finish }})</td>
-                        @endif
-                        <td style="border: 1px solid #000000" align="center">nama</td>
-                        <td style="border: 1px solid #000000" align="center">berat</td>
-                        <td style="border: 1px solid #000000" align="center">nama</td>
-                        @if ($dataCuttingArray->reprocess_reject == 0)
-                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }}</td>
-                        @elseif ($dataCuttingArray->reprocess_reject >= 1)
-                            <td style="border: 1px solid #000000" align="center">{{ $dataCuttingArray->product_reject }} (R{{ $dataCuttingArray->reprocess_reject }})</td>
-                        @endif
-                        <td style="border: 1px solid #000000" align="center">berat</td>
-                        <td style="border: 1px solid #000000" align="center">susut</td>
-                    </tr>
-                @endforeach --}}
+                
             </tbody>
         </table>
     </div>
