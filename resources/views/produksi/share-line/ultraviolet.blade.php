@@ -212,7 +212,7 @@
                                                                         </div>
                                                                         <div class="title">
                                                                             <em class="icon ni ni-archive text-success"></em>
-                                                                            Total Berat Finish Goods
+                                                                            Total Berat Produk
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -2260,6 +2260,40 @@
                         //clearconsole();
                     }
                 });
+            });
+            $(document).on('click', '.finish-printed', function(e) {
+                e.preventDefault();
+                var sid = [];
+                sid.push($(this).data('idx'));
+                var url_print_all =
+                    "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'data' => ':data']) }}";
+                separator = '-';
+                var new_checksackdata = sid.join(separator);
+                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadTableFinish();
+                reloadTableRejectProduct();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                reloadSumShrinkUltraviolet();
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print per Label berhasil, cek Jendela Print',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+                //success.play();
+                //clearconsole();
             });
             $(document).on('click', '.print-all-reject', function(e) {
                 e.preventDefault();

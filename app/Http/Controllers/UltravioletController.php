@@ -124,16 +124,47 @@ class UltravioletController extends Controller
     public function get_shrink_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
-            $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
+            $dataInputTotalWeight = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                //->where('ultraviolets.status_sorting',1)
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum();
+            $subTotalProductNetto = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_sorting',[1,0])
+                ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+                ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum();
+            $subTotalByProductNetto = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_sorting',[0])
+                ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum();
+            $finalSumShrink = ($dataInputTotalWeight - ($subTotalProductNetto + $subTotalByProductNetto));
+            /* $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line',$id)
                 ->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->where('ultraviolets.status_sorting',1)
                 ->whereNotIn('ultraviolets.status_ultraviolet', [96,97,98,99])
                 ->pluck('ultraviolets.susut_ultraviolet')
-                ->sum();
-            if ($sumTotalShrinkUltraviolet) {
-                return json_encode(['code' => 1, 'count' => number_format($sumTotalShrinkUltraviolet,2)]);
+                ->sum(); */
+            if ($dataInputTotalWeight) {
+                return json_encode(['code' => 1, 'count' => number_format($finalSumShrink,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -252,7 +283,7 @@ class UltravioletController extends Controller
     public function get_finish_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
-            $sumTotalFinishUltraviolet = DB::table('ultraviolets')
+            /* $sumTotalFinishUltraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
@@ -260,9 +291,20 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet', [96,97,98,99])
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum(); */
+            $subTotalProductNetto = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_sorting',[1,0])
+                ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+                ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
-            if ($sumTotalFinishUltraviolet) {
-                return json_encode(['code' => 1, 'count' => number_format($sumTotalFinishUltraviolet,2)]);
+            if ($subTotalProductNetto) {
+                return json_encode(['code' => 1, 'count' => number_format($subTotalProductNetto,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -274,7 +316,7 @@ class UltravioletController extends Controller
     public function get_reject_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
-            $sumTotalRejectUltraviolet = DB::table('ultraviolets')
+            /* $sumTotalRejectUltraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line',$id)
                 ->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
@@ -282,9 +324,19 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet', [96,97,98,99])
                 ->select('ultraviolets.berat_netto_ultraviolet')
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum(); */
+            $subTotalByProductNetto = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $id)
+                ->where('ultraviolets.id_production', $idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_sorting',[0])
+                ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
-            if ($sumTotalRejectUltraviolet) {
-                return json_encode(['code' => 1, 'count' => number_format($sumTotalRejectUltraviolet,2)]);
+            if ($subTotalByProductNetto) {
+                return json_encode(['code' => 1, 'count' => number_format($subTotalByProductNetto,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -660,11 +712,20 @@ class UltravioletController extends Controller
                                 </span>
                             ';
                         }
-                        $save = '
-                            <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-print-button-'.$dataFinishUltraviolet->id.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block btn-disabled" disabled>
-                                <em class="icon ni ni-check"></em>
-                            </button>
-                        ';
+                        if($dataFinishUltraviolet->ketentuan_karung != null || $dataFinishUltraviolet->hasil_bagi_karung != null || $dataFinishUltraviolet->sisa_hasil_berat != null || $dataFinishUltraviolet->label_ultraviolet != null || $dataFinishUltraviolet->label_ultraviolet_barcode != null) {
+                            $save = '
+                                <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-printed-button-'.$dataFinishUltraviolet->id.'" class="text-light finish-printed btn btn-md btn-primary mb-3 text-right btn-block">
+                                    <em class="icon ni ni-printer"></em>
+                                </button>
+                            ';
+                        } else {
+                            $save = '
+                                <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-print-button-'.$dataFinishUltraviolet->id.'" class="text-light printed btn btn-md btn-primary mb-3 text-right btn-block btn-disabled" disabled>
+                                    <em class="icon ni ni-check"></em>
+                                </button>
+                            ';
+                        }
+                        
                         if($dataFinishUltraviolet->status_wip == '0') {
                             $reset = '
                                 <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
@@ -3527,8 +3588,9 @@ class UltravioletController extends Controller
     public function print_finish_ultraviolet(Request $request, $id, $idp, $idl, $data)
     {
         $pluckLabel = DB::table('labels')->where('labels.id', $idl)->pluck('labels.label')->first();
-        $newData = str_replace('-',',',$data);
-        $arrayData = explode(',',$newData);
+        /* $newData = str_replace('-',',',$data);
+        $arrayData = explode(',',$newData); */
+        $arrayData = $data;
         $printAllFinishLabel = DB::table('ultraviolets')
             ->join('labels', 'labels.id', 'ultraviolets.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
@@ -3537,7 +3599,7 @@ class UltravioletController extends Controller
             ->where('ultraviolets.id_production', $idp)
             ->where('ultraviolets.id_label', $idl)
             ->where('ultraviolets.status_sorting', 1)
-            ->whereIn('ultraviolets.no_bagian', $arrayData)
+            ->whereIn('ultraviolets.no_bagian', [$arrayData])
             ->whereNotIn('ultraviolets.status',[96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->get();
@@ -3655,15 +3717,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.produk_bahan_baku', $sid)
                 ->pluck('ultraviolets.status_sorting')
                 ->first();
-            $pluck_ultraviolet_2 = DB::table('ultraviolets')
-                ->where('ultraviolets.id', $zid)
-                ->where('ultraviolets.id_share_line', $id)
-                ->where('ultraviolets.id_production', $idp)
-                ->where('ultraviolets.id_label', $idl)
-                ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur Uv%')
-                ->pluck('ultraviolets.produk_bahan_baku')
-                ->first();
-            if(($pluck_ultraviolet == 1) || ($pluck_ultraviolet == 0 && $pluck_ultraviolet_2 == $zid)) {
+            if($pluck_ultraviolet == 1 || $pluck_ultraviolet == 0) {
                 $updateSorting = DB::table('sortings')
                     ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
@@ -3682,7 +3736,8 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
-                    ->whereIn('cuttings.status', [4])
+                    //->whereIn('cuttings.status', [4])
+                    ->whereIn('cuttings.status', [3])
                     ->whereNot('cuttings.finish_tracing',null)
                     ->whereNot('cuttings.reject_tracing',null)
                     ->pluck('cuttings.produk_bahan_baku')
@@ -3695,7 +3750,8 @@ class UltravioletController extends Controller
                     ->where('cuttings.status_sorting', $pluck_ultraviolet)
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
-                    ->whereIn('cuttings.status', [6])
+                    //->whereIn('cuttings.status', [6])
+                    ->whereIn('cuttings.status', [3])
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
                 if($checkDataTracing) {
