@@ -60,22 +60,32 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="add-form btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="add-form btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-print" class="add-form btn btn-secondary"><em class="icon ni ni-printer"></em><span>Print Report Summary</span>
+                                                        <button type="button" data-toggle="modal"
+                                                            data-target="#modal-print"
+                                                            class="add-form btn btn-secondary"><em
+                                                                class="icon ni ni-printer"></em><span>Print Report
+                                                                Summary</span>
                                                         </button>
                                                     </li>
                                                 </ul>
@@ -86,31 +96,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -129,7 +144,8 @@
                                                         <div class="data-group">
                                                             <div class="amount total-production"></div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -197,7 +213,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Leader</label>
                                 <div class="form-control-wrap">
-                                    <select class="leader-select form-control form-control-lg" aria-hidden="true" data-search="on">
+                                    <select class="leader-select form-control form-control-lg" aria-hidden="true"
+                                        data-search="on">
                                         <option value="default_option" disabled>- Pilih Team Lead -</option>
                                     </select>
                                 </div>
@@ -207,7 +224,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="default-07">Anggota Line</label>
                                 <div class="form-control-wrap">
-                                    <select class="user-select form-control form-control-lg" data-placeholder="Pilih Anggota" multiple="" data-search="on">
+                                    <select class="user-select form-control form-control-lg"
+                                        data-placeholder="Pilih Anggota" multiple="" data-search="on">
                                         <option value="option_select0" disabled>- Pilih Anggota -</option>
                                     </select>
                                 </div>
@@ -217,7 +235,8 @@
                     <div class="form-group mt-3">
                         <label class="form-label" for="fv-phone">Jam Kerja</label>
                         <div class="form-control-wrap">
-                            <select name="shifts" id="shift" class="shift-select form-control form-control-lg" data-search="on">
+                            <select name="shifts" id="shift" class="shift-select form-control form-control-lg"
+                                data-search="on">
                                 <option value="default_option" disabled selected>- Pilih Shift -</option>
                             </select>
                         </div>
@@ -255,35 +274,49 @@
                             <h4>Data Lama</h4>
                             <div class="form-group">
                                 <label class="form-label">Label</label>
-                                <input autocomplete="off" type="text" class="old-label-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text"
+                                    class="old-label-update form-control form-control-lg" style="cursor: pointer;"
+                                    disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Line</label>
-                                <input autocomplete="off" type="text" class="old-line-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text"
+                                    class="old-line-update form-control form-control-lg" style="cursor: pointer;"
+                                    disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Leader</label>
-                                <input autocomplete="off" type="text" class="old-leader-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text"
+                                    class="old-leader-update form-control form-control-lg" style="cursor: pointer;"
+                                    disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Anggota Line</label>
-                                <input autocomplete="off" type="text" class="old-lines-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text"
+                                    class="old-lines-update form-control form-control-lg" style="cursor: pointer;"
+                                    disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Jam Kerja</label>
-                                <input autocomplete="off" type="text" class="old-work-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text"
+                                    class="old-work-update form-control form-control-lg" style="cursor: pointer;"
+                                    disabled="disabled">
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Supervisor</label>
-                                <input autocomplete="off" type="text" class="old-supervisor-update form-control form-control-lg" style="cursor: pointer;" disabled="disabled">
+                                <input autocomplete="off" type="text"
+                                    class="old-supervisor-update form-control form-control-lg" style="cursor: pointer;"
+                                    disabled="disabled">
                             </div>
                         </div>
                         <div class="col-lg-8">
                             <h4>Data Baru</h4>
-                            <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
+                            <input autocomplete="off" type="number" name="id" id="id" class="form-control"
+                                hidden>
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Label</label>
-                                <select class="label-select label-select-update form-control form-control-lg" style="cursor: pointer;">
+                                <select class="label-select label-select-update form-control form-control-lg"
+                                    style="cursor: pointer;">
                                     <option value="default_option" disabled selected>- Cari Label -</option>
                                 </select>
                             </div>
@@ -300,7 +333,8 @@
                                     <div class="form-group">
                                         <label class="form-label" for="email-address">Leader</label>
                                         <div class="form-control-wrap">
-                                            <select class="leader-select leader-select-update form-control form-control-lg" aria-hidden="true" data-search="on">
+                                            <select class="leader-select leader-select-update form-control form-control-lg"
+                                                aria-hidden="true" data-search="on">
                                                 <option value="default_option" disabled>- Pilih Team Lead -</option>
                                             </select>
                                         </div>
@@ -310,7 +344,8 @@
                                     <div class="form-group">
                                         <label class="form-label" for="default-07">Anggota Line</label>
                                         <div class="form-control-wrap">
-                                            <select class="user-select user-select-update form-control form-control-lg" data-placeholder="Pilih Anggota" multiple="" data-search="on">
+                                            <select class="user-select user-select-update form-control form-control-lg"
+                                                data-placeholder="Pilih Anggota" multiple="" data-search="on">
                                                 <option value="option_select0" disabled>- Pilih Anggota -</option>
                                             </select>
                                         </div>
@@ -320,7 +355,9 @@
                             <div class="form-group mt-3">
                                 <label class="form-label" for="fv-phone">Jam Kerja</label>
                                 <div class="form-control-wrap">
-                                    <select name="shifts" id="shift_update" class="shift-select shift-select-update form-control form-control-lg" data-search="on">
+                                    <select name="shifts" id="shift_update"
+                                        class="shift-select shift-select-update form-control form-control-lg"
+                                        data-search="on">
                                         <option value="default_option" disabled selected>- Pilih Shift -</option>
                                     </select>
                                 </div>
@@ -328,7 +365,8 @@
                             <div class="form-group">
                                 <label class="form-label" for="email-address">Supervisor</label>
                                 <div class="form-control-wrap">
-                                    <select class="supervisor-select supervisor-select-update form-control form-control-lg" data-search="on">
+                                    <select class="supervisor-select supervisor-select-update form-control form-control-lg"
+                                        data-search="on">
                                         <option value="default_option" disabled>- Pilih Supervisor -</option>
                                     </select>
                                 </div>
@@ -363,13 +401,29 @@
                                 <select class="label-select label-select-summary form-control" data-search="on"></select>
                             </div>
                         </div>
-                       
-                        
+                        <div class="row">
+                            <div class="col-lg">
+                                <label class="form-label">Shift</label>
+                                <div class="form-control-wrap">
+                                    <select class="shift-select label-select-summary form-control"
+                                        data-search="on"></select>
+                                </div>
+                            </div>
+                            <div class="col-lg">
+                                <label class="form-label">Supervisor</label>
+                                <div class="form-control-wrap">
+                                    <select class="supervisor-select label-select-summary form-control"
+                                        data-search="on"></select>
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="row text-right">
-                            
+
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
