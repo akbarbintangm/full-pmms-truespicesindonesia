@@ -58,77 +58,13 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('A8')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('D3')->getFont()->setBold(true)->setSize('12');
-        // Column Table
-        $sheet->getStyle('A13')->
-        getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('A14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle(
-        'B13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('B14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('C14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('D13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('E13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('E14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('F13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('F14')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('G13')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('G14')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'G') as $column) {
+        
+        foreach (range('A', 'E') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Cutting | ' . $fetchLabel);
-        $sheet->getStyle('D3')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('C14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('D14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('E14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('F14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('G14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
         
-        $sheet->getStyle('D4:D11')->applyFromArray([
+        $sheet->getStyle('D3:D11')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
@@ -137,38 +73,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ]
         ]);
         // Border Column Table
-        $sheet->getStyle('A13:A14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('B13:B14')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('C13:E13')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
-        $sheet->getStyle('F13:G13')->applyFromArray([
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
-                    'color' => ['argb' => '000000'],
-                ],
-            ]
-        ]);
         
         return $sheet;
     }
