@@ -407,7 +407,7 @@ class UltravioletController extends Controller
                     } else {
                         $percentUV = '0%';
                     }
-                    
+
                     $shrinkUV = '
                         <div class="form-group">
                             <input data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="finish-susut-ultraviolet-'.$dataFinishUltraviolet->id.'" name="ultraviolet['.$dataFinishUltraviolet->id.'][susut_ultraviolet]" type="number"
@@ -1620,7 +1620,7 @@ class UltravioletController extends Controller
                         $dataTransferUltraviolet['first_product'] = 0;
                     }
                     $dataTransferUltraviolet['id'] = $row->id;
-                    
+
                     $dataTransferUltraviolet['status_ultraviolet'] = $row->status_ultraviolet;
                     return view('components.production.ultraviolet.transfer-merging.select-first-product', $dataTransferUltraviolet);
                 })
@@ -3127,6 +3127,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->whereIn('ultraviolets.no_bagian', $request['data_finish'])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->select('ultraviolets.*')
                 ->get();
             $checkExistsLabel = DB::table('ultraviolets')
@@ -3136,6 +3138,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->whereIn('ultraviolets.no_bagian', $request['data_finish'])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('label_ultraviolet')
                 ->first();
             if($checkExistsLabel != null) {
@@ -3270,6 +3274,8 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.no_bagian', $idUVExplode)
+                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->pluck('ultraviolets.produk_bahan_baku')
                     ->first();
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
@@ -3282,6 +3288,8 @@ class UltravioletController extends Controller
                                     ->where('ultraviolets.id_label', $idl)
                                     ->where('ultraviolets.status_sorting', 1)
                                     ->where('ultraviolets.no_bagian', $idUVExplode)
+                                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                                     ->update(array(
                                         'ketentuan_karung' => $sackSelect[$key],
                                         'hasil_bagi_karung' => $totalSack[$key],
@@ -3334,6 +3342,7 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->where('ultraviolets.status_sorting', 0)
                     ->whereIn('ultraviolets.no_bagian', $idUV)
+                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
                     ->get();
                 $checkLabel = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
@@ -3341,6 +3350,7 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->where('ultraviolets.status_sorting', 0)
                     ->whereIn('ultraviolets.no_bagian', $idUV)
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->first();
                 if(!$checkLabel || $checkLabel == null) {
                     foreach($idUV as $key=>$newIDReject) {
@@ -3438,6 +3448,8 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id_label', $idl)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.id', $savePrintRejectLabel->id)
+                            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                             ->pluck('ultraviolets.produk_bahan_baku')
                             ->first();
                         $pluckProductName = abbreviate($savePrintRejectLabel->produk_bahan_baku);
@@ -3477,6 +3489,8 @@ class UltravioletController extends Controller
                             ->where('ultraviolets.id_label', $idl)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.id', $savePrintRejectLabel->id)
+                            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                             ->update(array(
                                 'label_ultraviolet' => $newLabelUltraviolet,
                                 'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
@@ -3524,6 +3538,8 @@ class UltravioletController extends Controller
             ->where('ultraviolets.id_label', $idl)
             ->where('ultraviolets.status_sorting', 1)
             ->whereIn('ultraviolets.no_bagian', $arrayData)
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->get();
         foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
             $explodedSack[] = DB::table('ultraviolets')
@@ -3532,6 +3548,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.hasil_bagi_karung')
                 ->first();
             $updateHistoryPrint[] = [
@@ -3553,6 +3571,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
             $explodedLabelBarcodeNew = DB::table('ultraviolets')
@@ -3561,6 +3581,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
                 ->first();
             $explodedProductNew = DB::table('ultraviolets')
@@ -3569,6 +3591,8 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
             for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
@@ -3599,6 +3623,8 @@ class UltravioletController extends Controller
             ->where('ultraviolets.id_label', $idl)
             ->where('ultraviolets.status_sorting', 0)
             ->whereIn('ultraviolets.no_bagian', $arrayData)
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->get();
         DB::table('histories')
             ->insert([

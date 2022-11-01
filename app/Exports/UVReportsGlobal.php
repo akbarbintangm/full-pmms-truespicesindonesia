@@ -200,7 +200,7 @@ class UVReportsGlobal implements FromView, WithStyles
             ->where('productions.id', $this->production)
             ->where('share_lines.id', $this->share_line)
             ->get();
-        $pluckNumberUltraviolet = DB::table('ultraviolets')
+        /* $pluckNumberUltraviolet = DB::table('ultraviolets')
             ->select('ultraviolets.no_bagian')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -265,9 +265,9 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.id_share_line', $this->share_line)
                 ->where('ultraviolets.id_production', $this->production)
                 ->where('ultraviolets.id_label', $this->label)
-                /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
+                ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                 ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
-                ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
+                ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
                 //->whereNot('ultraviolets.susut_ultraviolet',null)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -284,6 +284,164 @@ class UVReportsGlobal implements FromView, WithStyles
                 'shrink' => $shrinkFinishUltraviolet,
                 'percent_finish' => $calcFinishPercents,
                 'percent_reject' => $calcRejectPercents
+            ]);
+        } */
+        $dataUltravioletProduct = [];
+        $dataUltravioletProduct = array_fill_keys(array_keys($dataUltravioletProduct), 0);
+        $dataUltravioletByProduct = [];
+        $dataUltravioletByProduct = array_fill_keys(array_keys($dataUltravioletByProduct), 0);
+        $dataInputTotalWeight = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            //->where('ultraviolets.status_sorting',1)
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->pluck('ultraviolets.berat_netto_ultraviolet')
+            ->sum();
+
+
+
+
+        $sumFinishSorting = DB::table('sortings')
+            //->where('sortings.status_sorting',1)
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status',[/* 0, */3])
+            ->whereNot('sortings.berat_bruto_sorting',0)
+            ->whereNot('sortings.berat_keranjang_sorting',0)
+            ->whereNot('sortings.berat_netto_sorting',0)
+            ->whereNot('sortings.susut_sorting',null)
+            ->pluck('sortings.berat_netto_sorting')
+            ->sum();
+        $sumFinishCutting = DB::table('cuttings')
+            //->where('cuttings.status_sorting',1)
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            //->whereIn('cuttings.status',[/* 1, */3])
+            ->whereIn('cuttings.status',[4,3])
+            ->whereNot('cuttings.status',99)
+            ->whereNot('cuttings.berat_bruto_cutting',0)
+            ->whereNot('cuttings.berat_keranjang_cutting',0)
+            ->whereNot('cuttings.berat_netto_cutting',0)
+            ->whereNot('cuttings.susut_cutting',null)
+            ->pluck('cuttings.berat_netto_cutting')
+            ->sum();
+        $calcSortingCutting = $sumFinishSorting + $sumFinishCutting;
+
+
+
+        $subTotalProductNetto = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->whereIn('ultraviolets.status_sorting',[1,0])
+            ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+            ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->pluck('ultraviolets.berat_netto_ultraviolet')
+            ->sum();
+        $subTotalProductPercent = number_format($subTotalProductNetto/$dataInputTotalWeight*100,2);
+        $subTotalByProductNetto = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->whereIn('ultraviolets.status_sorting',[0])
+            ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->pluck('ultraviolets.berat_netto_ultraviolet')
+            ->sum();
+        $subTotalByProductPercent = number_format($subTotalByProductNetto/$dataInputTotalWeight*100,2);
+        $finalSumShrink = ($dataInputTotalWeight - ($subTotalProductNetto + $subTotalByProductNetto));
+        $calcPercentsShrink = number_format($finalSumShrink/$dataInputTotalWeight*100,2);
+        $getDataUltravioletProduct = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->whereIn('ultraviolets.status_sorting',[1,0])
+            ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+            ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->select('ultraviolets.*')
+            ->get();
+        foreach($getDataUltravioletProduct as $key=>$getDataUltravioletProduct) {
+            $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
+                ->where('ultraviolets.status_sorting',1)
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->pluck('ultraviolets.susut_ultraviolet')
+                ->sum();
+            $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
+                ->where('ultraviolets.status_sorting',0)
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum();
+            $finalSumUltraviolet = $sumTotalShrinkUltraviolet - $sumTotalShrinkRejectUltraviolet;
+            $calcForPercent = $dataInputTotalWeight - $finalSumUltraviolet;
+            $calcPercents = number_format($getDataUltravioletProduct->berat_netto_ultraviolet/$dataInputTotalWeight*100,2);
+            array_push($dataUltravioletProduct, [
+                'number' => $getDataUltravioletProduct->no_bagian,
+                'product' => $getDataUltravioletProduct->produk_bahan_baku,
+                'target' => '-',
+                'netto' => $getDataUltravioletProduct->berat_netto_ultraviolet,
+                'percent' => $calcPercents,
+                'deviation' => '0%',
+            ]);
+        }
+        $getDataUltravioletByProduct = DB::table('ultraviolets')
+            ->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->whereIn('ultraviolets.status_sorting',[0])
+            ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
+            //->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->select('ultraviolets.*')
+            ->get();
+        foreach($getDataUltravioletByProduct as $key=>$getDataUltravioletByProduct) {
+            $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
+                ->where('ultraviolets.status_sorting',1)
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.susut_ultraviolet')
+                ->sum();
+            $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line', $this->share_line)
+                ->where('ultraviolets.id_production', $this->production)
+                ->where('ultraviolets.id_label', $this->label)
+                ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
+                ->where('ultraviolets.status_sorting',0)
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->pluck('ultraviolets.berat_netto_ultraviolet')
+                ->sum();
+            $finalSumUltraviolet = $sumTotalShrinkUltraviolet - $sumTotalShrinkRejectUltraviolet;
+            $calcForPercent = $dataInputTotalWeight - $finalSumUltraviolet;
+            $calcPercents = number_format($getDataUltravioletByProduct->berat_netto_ultraviolet/$dataInputTotalWeight*100,2);
+            array_push($dataUltravioletByProduct, [
+                'number' => $getDataUltravioletByProduct->no_bagian,
+                'product' => $getDataUltravioletByProduct->produk_bahan_baku,
+                'target' => '-',
+                'netto' => $getDataUltravioletByProduct->berat_netto_ultraviolet,
+                'percent' => $calcPercents,
+                'deviation' => '0%',
             ]);
         }
         $pluckFirstUltraviolet = DB::table('ultraviolets')
@@ -322,7 +480,19 @@ class UVReportsGlobal implements FromView, WithStyles
             'usersForLine' => $usersForLine,
             'pluckFirstUltraviolet' => $pluckFirstUltraviolet,
             'pluckLastUltraviolet' => $pluckLastUltraviolet,
-            'dataUltraviolet' => $dataUltraviolet
-        ])->with('dataUVArray', json_encode($dataUVArray, true));
+            /* 'dataUltraviolet' => $dataUltraviolet */
+            'dataInputTotalWeight' => $dataInputTotalWeight,
+            'finalSumShrink' => $finalSumShrink,
+            'calcPercentsShrink' => $calcPercentsShrink,
+            'subTotalProductNetto' => $subTotalProductNetto,
+            'subTotalProductPercent' => $subTotalProductPercent,
+            'subTotalByProductNetto' => $subTotalByProductNetto,
+            'subTotalByProductPercent' => $subTotalByProductPercent,
+            'dataUltravioletProduct' => $dataUltravioletProduct,
+            'dataUltravioletByProduct' => $dataUltravioletByProduct,
+        ])
+        ->with('dataUltravioletProduct', json_encode($dataUltravioletProduct, true))
+        ->with('dataUltravioletByProduct', json_encode($dataUltravioletByProduct, true))
+        ;
     }
 }

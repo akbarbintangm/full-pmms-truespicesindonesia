@@ -86,11 +86,11 @@
                 <tr>
                     <td colspan="7"></td>
                 </tr>
-                <tr>
-                    {{-- <th align="center" rowspan="2">No.</th> --}}
+                {{-- <tr>
+                    <th align="center" rowspan="2">No.</th>
                     <th align="center" colspan="4">Finish Goods</th>
                     <th align="center" colspan="3">Reject</th>
-                    {{-- <th align="center" rowspan="2">Susut</th> --}}
+                    <th align="center" rowspan="2">Susut</th>
                 </tr>
                 <tr>
                     <th align="center">Nama</th>
@@ -100,13 +100,69 @@
                     <th align="center">Nama</th>
                     <th align="center">Berat(Kg)</th>
                     <th align="center">(%)</th>
-                </tr>
+                </tr> --}}
             </thead>
             <tbody class="text-center">
-                @foreach (json_decode($dataUVArray) as $key => $dataUVArray)
+                <tr>
+                    <td>INPUT</td>
+                    <td>{{ $dataInputTotalWeight }} Kg</td>
+                </tr>
+                <tr>
+                    <td>MATERIAL PRODUK</td>
+                    <td>TARGET</td>
+                    <td>BERAT (KG)</td>
+                    <td>PROSENTASE (%)</td>
+                    <td>DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataUltravioletProduct) as $key => $dataUltravioletProduct)
+                    <tr>
+                        <td>{{ $dataUltravioletProduct->product }}</td>
+                        <td>{{ $dataUltravioletProduct->target }}</td>
+                        <td>{{ $dataUltravioletProduct->netto }} Kg</td>
+                        <td>{{ $dataUltravioletProduct->percent }} %</td>
+                        <td>{{-- {{ $dataUltravioletProduct->deviation }} % --}}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td>SUB TOTAL</td>
+                    <td></td>
+                    <td>{{ $subTotalProductNetto }} Kg</td>
+                    <td>{{ $subTotalProductPercent }} %</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>MATERIAL PRODUK</td>
+                    <td>TARGET</td>
+                    <td>BERAT (KG)</td>
+                    <td>PROSENTASE (%)</td>
+                    <td>DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataUltravioletByProduct) as $key => $dataUltravioletByProduct)
+                    <tr>
+                        <td>{{ $dataUltravioletByProduct->product }}</td>
+                        <td>{{ $dataUltravioletByProduct->target }}</td>
+                        <td>{{ $dataUltravioletByProduct->netto }} Kg</td>
+                        <td>{{ $dataUltravioletByProduct->percent }} %</td>
+                        <td>{{-- {{ $dataUltravioletByProduct->deviation }} % --}}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td>SUB TOTAL</td>
+                    <td></td>
+                    <td>{{ $subTotalByProductNetto }} Kg</td>
+                    <td>{{ $subTotalByProductPercent }} %</td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td colspan="2">SUSUT = </td>
+                    <td>{{ $finalSumShrink }} Kg</td>
+                    <td>{{ $calcPercentsShrink }} %</td>
+                    <td></td>
+                </tr>
+                {{-- @foreach (json_decode($dataUVArray) as $key => $dataUVArray)
                     @if ($dataUVArray->shrink != '' || $dataUVArray->shrink != null)
                         <tr>
-                            {{-- <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->number }}</td> --}}
+                            <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->number }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_finish }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_total }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->finish_netto }}</td>
@@ -114,10 +170,10 @@
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->product_reject }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->reject_netto }}</td>
                             <td style="border: 1px solid #000000" align="center">{{ $dataUVArray->percent_reject }}</td>
-                            {{-- <td align="center">{{ $dataUVArray->shrink }}</td> --}}
+                            <td align="center">{{ $dataUVArray->shrink }}</td>
                         </tr>
                     @endif
-                @endforeach
+                @endforeach --}}
             </tbody>
         </table>
     </div>

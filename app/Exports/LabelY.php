@@ -72,6 +72,8 @@ class LabelY implements FromView , WithStyles
             ->where('ultraviolets.status_sorting', 1)
             ->where('ultraviolets.status_final',1)
             ->whereIn('ultraviolets.no_bagian', $this->number)
+            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->get();
         foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
             $explodedSack[] = DB::table('ultraviolets')
@@ -81,6 +83,8 @@ class LabelY implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.hasil_bagi_karung')
                 ->first();
         }
@@ -92,6 +96,8 @@ class LabelY implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
             $explodedLabelBarcodeNew = DB::table('ultraviolets')
@@ -101,6 +107,8 @@ class LabelY implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
                 ->first();
             $explodedProductNew = DB::table('ultraviolets')
@@ -110,6 +118,8 @@ class LabelY implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
             $explodedNettoNew = DB::table('ultraviolets')
@@ -119,6 +129,8 @@ class LabelY implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.no_bagian', $this->number[$key])
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.ketentuan_karung')
                 ->first();
             for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
