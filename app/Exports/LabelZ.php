@@ -82,7 +82,7 @@ class LabelZ implements FromView , WithStyles
             ->where('ultraviolets.id_production', $this->idp)
             ->where('ultraviolets.id_label', $this->idl)
             ->where('ultraviolets.status_sorting', 0)
-            ->whereIn('ultraviolets.no_bagian', $this->number)
+            ->whereIn('ultraviolets.id', $this->number)
             ->get();
         return view('report.label-z', [
             'printAllRejectLabel' => $printAllRejectLabel

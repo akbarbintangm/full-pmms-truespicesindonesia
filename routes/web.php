@@ -370,6 +370,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject-product/{data}', 'print_reject_product_ultraviolet')->name('print-reject-product-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/finish/store', 'store')->name('tambah-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject/store/product', 'store_reject_product')->name('tambah-reject-product-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject/store/{sid}', 'store_reject')->name('update-reject-ultraviolet');

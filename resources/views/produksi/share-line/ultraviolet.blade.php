@@ -391,7 +391,8 @@
                                                     <div class="tab-pane" id="tab-reject-product">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class="print-all-reject-product btn mx-2 btn-danger mb-4" data-toggle="modal" data-target="#modal-print-z">
+                                                                <button type="button" class="print-all-reject{{-- -product --}} btn mx-2 btn-danger mb-4" data-toggle="modal"
+                                                                    data-target="#modal-print-z">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
                                                                 </button>
@@ -401,7 +402,14 @@
                                                             <table class="display table w-100 table-reject-product">
                                                                 <thead>
                                                                     <tr>
-                                                                        <th>No.</th>
+                                                                        <th>
+                                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-product-check-all form-control"
+                                                                                    id="reject-product-check-all">
+                                                                                <label class="custom-control-label" for="reject-product-check-all"></label>
+                                                                            </div>
+                                                                        </th>
+                                                                        {{-- <th>No.</th> --}}
                                                                         <th>By Product</th>
                                                                         <th>Total Berat</th>
                                                                         {{-- <th>Lolos/Tidak Lolos</th> --}}
@@ -893,10 +901,15 @@
                         data: data,
                         iDisplayLength: 100,
                         columns: [{
-                                data: 'number',
+                                data: 'check',
                                 orderable: false,
                                 searchable: false
                             },
+                            /* {
+                                data: 'number',
+                                orderable: false,
+                                searchable: false
+                            }, */
                             {
                                 data: 'product',
                                 orderable: true,
@@ -2007,6 +2020,24 @@
                     $('.print-all-reject').attr('disabled', 'disabled');
                 }
             });
+            $('.table tbody').on('click', '.reject-product-checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.reject-product-check-all').prop('checked', false);
+                }
+                let all_checked = $('.table tbody .reject-product-checker:checked');
+                let status_print = (all_checked.length > 0);
+                $('.print-all-reject').prop('disabled', !status_print);
+            });
+            $(document).on('click', '.reject-product-check-all', function() {
+                var checkAll = $('.reject-product-check-all').prop('checked');
+                if (checkAll) {
+                    $('.reject-product-checker').prop('checked', true);
+                    $('.print-all-reject').removeAttr('disabled', 'disabled');
+                } else {
+                    $('.reject-product-checker').prop('checked', false);
+                    $('.print-all-reject').attr('disabled', 'disabled');
+                }
+            });
             $(document).on('click', '.button-add-finish', function(e) {
                 e.preventDefault();
                 var checksackdata = [];
@@ -2300,7 +2331,7 @@
                 var checksackdata = [];
                 var products = [];
                 $('.checker:checked').each(function(e) {
-                    checksackdata.push($(this).data('idx'));
+                    checksackdata.push($(this).data('id'));
                     products.push($(this).data('products'));
                 });
                 var url_print_all_reject =
@@ -2385,6 +2416,39 @@
                         //clearconsole();
                     }
                 });
+            });
+            $(document).on('click', '.reject-product-printed', function(e) {
+                e.preventDefault();
+                var sid = [];
+                sid.push($(this).data('id'));
+                var url_print_all = "{{ route('print-reject-product-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'data' => ':data']) }}";
+                separator = '-';
+                var new_checksackdata = sid.join(separator);
+                url_print_all = url_print_all.replace(':data', new_checksackdata);
+                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                reloadTableFinish();
+                reloadTableRejectProduct();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                reloadSumShrinkUltraviolet();
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print per Label berhasil, cek Jendela Print',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
+                });
+                //success.play();
+                //clearconsole();
             });
             /* $(document).on('change', '.finish-select-deviation', function() {
                 var finish_new_berat_bruto = parseFloat($('.finish-select-deviation').closest('tr').find('.finish-new-berat-bruto-ultraviolet').val()) || 0;
@@ -2847,7 +2911,7 @@
                 $(this).closest('.berat-bruto-ultraviolet').attr('readonly', 'readonly');
                 $(this).closest('.berat-keranjang-ultraviolet').attr('readonly', 'readonly');
             });
-            $(document).on('click', '.reject-product-printed', function(e) {
+            $(document).on('click', '.reject-product-print', function(e) {
                 e.preventDefault();
                 //var sid = $(this).closest('tr').find('#print-value').data('idx');
                 var sorting_status = $(this).closest('tr').find('#print-value').data('status-sorting');
@@ -2945,10 +3009,12 @@
                 var actual_ultraviolet = $(this).closest('tr').find('.actual-ultraviolet').val();
                 var produk_bahan_baku = $(this).closest('tr').find('.produk-bahan-baku').val();
                 var sid = $(this).data('id');
-                var url_save =
-                    '{{ route('update-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
+                var url_save = '{{ route('update-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':sid']) }}';
                 url_save = url_save.replace(':sid', sid);
-                //url_save = url_save.replace(':sid', sid);
+                var url_print_all = "{{ route('print-reject-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'data' => ':data']) }}";
+                /* separator = '-';
+                var new_checksackdata = sid.join(separator); */
+                url_print_all = url_print_all.replace(':data', sid);
                 $.ajax({
                     url: url_save,
                     type: 'GET',
@@ -2986,6 +3052,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
+                            centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
                             reloadTableFinish();
                             reloadTableRejectProduct();
                             $('.table-reject').DataTable().ajax.reload(null, false);
