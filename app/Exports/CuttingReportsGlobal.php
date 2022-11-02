@@ -470,7 +470,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
         $dataCuttingProduct = array_fill_keys(array_keys($dataCuttingProduct), 0);
         $dataCuttingByProduct = [];
         $dataCuttingByProduct = array_fill_keys(array_keys($dataCuttingByProduct), 0);
-        $dataInputTotalWeight = DB::table('cuttings')
+        /* $dataInputTotalWeight = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
@@ -479,6 +479,18 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('cuttings.reject_tracing',null)
             ->whereNot('cuttings.status',4)
             ->pluck('cuttings.berat_netto_cutting')
+            ->sum(); */
+        $dataInputTotalWeight = DB::table('sortings')
+            //->where('sortings.status_sorting',1)
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status',[/* 0, */1])
+            ->whereNot('sortings.berat_bruto_sorting',0)
+            ->whereNot('sortings.berat_keranjang_sorting',0)
+            ->whereNot('sortings.berat_netto_sorting',0)
+            ->whereNot('sortings.susut_sorting',null)
+            ->pluck('sortings.berat_netto_sorting')
             ->sum();
         $sumTotalShrinkCutting = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
@@ -509,7 +521,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->where('cuttings.reject_tracing',null)
             ->pluck('cuttings.berat_netto_cutting')
             ->sum();
-        $sumNettoProduct = DB::table('sortings')
+        /* $sumNettoProduct = DB::table('sortings')
             ->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
@@ -517,20 +529,43 @@ class CuttingReportsGlobal implements FromView, WithStyles
             //->where('sortings.no_urut', $row->no_urut)
             ->whereIn('sortings.status', [1])
             ->pluck('sortings.berat_netto_sorting')
-            ->sum();
+            ->sum(); */
         $finalSumShrink = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-        $calcPercentsShrink = number_format($finalSumShrink/$sumNettoProduct*100,2);
-        $subTotalProductNetto = DB::table('cuttings')
+        $calcPercentsShrink = number_format($finalSumShrink/$dataInputTotalWeight*100,2);
+        $subTotalProductDustNetto = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
-            ->whereIn('cuttings.status_sorting',[1,0])
-            ->whereIn('cuttings.status',[1,3,5,99])
+            ->whereIn('cuttings.status_sorting',[0])
+            ->whereIn('cuttings.status',[5])
+            ->where('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
             ->where('cuttings.finish_tracing',null)
             ->where('cuttings.reject_tracing',null)
             ->pluck('cuttings.berat_netto_cutting')
             ->sum();
-        $subTotalProductPercent = number_format($subTotalProductNetto/$sumNettoProduct*100,2);
+        $subTotalProductTracingNetto = DB::table('cuttings')
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            ->whereIn('cuttings.status_sorting',[1])
+            ->whereIn('cuttings.status',[3,4])
+            //->whereNot('cuttings.status',[1,99])
+            ->whereNot('cuttings.finish_tracing',null)
+            ->whereNot('cuttings.reject_tracing',null)
+            ->pluck('cuttings.berat_netto_cutting')
+            ->sum();
+        $subTotalProductFinishNetto = DB::table('cuttings')
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            ->whereIn('cuttings.status_sorting',[1])
+            ->whereIn('cuttings.status',[1,3])
+            ->where('cuttings.finish_tracing',null)
+            ->where('cuttings.reject_tracing',null)
+            ->pluck('cuttings.berat_netto_cutting')
+            ->sum();
+        $subTotalProductNetto = $subTotalProductDustNetto+$subTotalProductTracingNetto+$subTotalProductFinishNetto;
+        $subTotalProductPercent = number_format($subTotalProductNetto/$dataInputTotalWeight*100,2);
         $subTotalByProductNetto = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
@@ -542,11 +577,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->whereNot('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
             ->pluck('cuttings.berat_netto_cutting')
             ->sum();
-        $subTotalByProductPercent = number_format($subTotalByProductNetto/$sumNettoProduct*100,2);
-
-
-
-
+        $subTotalByProductPercent = number_format($subTotalByProductNetto/$dataInputTotalWeight*100,2);
         $getDataCuttingTracingProduct = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
@@ -596,7 +627,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-                $sumNettoProduct = DB::table('sortings')
+                $dataInputTotalWeight = DB::table('sortings')
                     ->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
                     ->where('sortings.id_label', $this->label)
@@ -605,8 +636,8 @@ class CuttingReportsGlobal implements FromView, WithStyles
                     ->whereIn('sortings.status', [1])
                     ->pluck('sortings.berat_netto_sorting')
                     ->sum();
-                $calcForPercent = $sumNettoProduct - $finalSumCutting;
-                $calcPercents = number_format($getDataCuttingTracingProduct->berat_netto_cutting/$sumNettoProduct*100,2);
+                $calcForPercent = $dataInputTotalWeight - $finalSumCutting;
+                $calcPercents = number_format($getDataCuttingTracingProduct->berat_netto_cutting/$dataInputTotalWeight*100,2);
                 array_push($dataCuttingProduct, [
                     'number' => $getDataCuttingTracingProduct->no_bagian,
                     'product' => $getDataCuttingTracingProduct->produk_bahan_baku,
@@ -617,9 +648,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ]);
             }
         }
-
-
-
         $getDataCuttingProduct = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
@@ -668,7 +696,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-            $sumNettoProduct = DB::table('sortings')
+            $dataInputTotalWeight = DB::table('sortings')
                 ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
@@ -677,8 +705,8 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ->whereIn('sortings.status', [1])
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
-            $calcForPercent = $sumNettoProduct - $finalSumCutting;
-            $calcPercents = number_format($getDataCuttingProduct->berat_netto_cutting/$sumNettoProduct*100,2);
+            $calcForPercent = $dataInputTotalWeight - $finalSumCutting;
+            $calcPercents = number_format($getDataCuttingProduct->berat_netto_cutting/$dataInputTotalWeight*100,2);
             array_push($dataCuttingProduct, [
                 'number' => $getDataCuttingProduct->no_bagian,
                 'product' => $getDataCuttingProduct->produk_bahan_baku,
@@ -688,9 +716,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 'deviation' => '0%',
             ]);
         }
-
-
-
         $getDataCuttingDustProduct = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
@@ -740,7 +765,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-            $sumNettoProduct = DB::table('sortings')
+            $dataInputTotalWeight = DB::table('sortings')
                 ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
@@ -749,8 +774,8 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ->whereIn('sortings.status', [1])
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
-            $calcForPercent = $sumNettoProduct - $finalSumCutting;
-            $calcPercents = number_format($getDataCuttingDustProduct->berat_netto_cutting/$sumNettoProduct*100,2);
+            $calcForPercent = $dataInputTotalWeight - $finalSumCutting;
+            $calcPercents = number_format($getDataCuttingDustProduct->berat_netto_cutting/$dataInputTotalWeight*100,2);
             array_push($dataCuttingProduct, [
                 'number' => $getDataCuttingDustProduct->no_bagian,
                 'product' => $getDataCuttingDustProduct->produk_bahan_baku,
@@ -760,10 +785,6 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 'deviation' => '0%',
             ]);
         }
-
-
-
-
         $getDataCuttingByProduct = DB::table('cuttings')
             ->where('cuttings.id_share_line', $this->share_line)
             ->where('cuttings.id_production', $this->production)
@@ -813,7 +834,7 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-            $sumNettoProduct = DB::table('sortings')
+            $dataInputTotalWeight = DB::table('sortings')
                 ->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
@@ -822,8 +843,8 @@ class CuttingReportsGlobal implements FromView, WithStyles
                 ->whereIn('sortings.status', [1])
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
-            $calcForPercent = $sumNettoProduct - $finalSumCutting;
-            $calcPercents = number_format($getDataCuttingByProduct->berat_netto_cutting/$sumNettoProduct*100,2);
+            $calcForPercent = $dataInputTotalWeight - $finalSumCutting;
+            $calcPercents = number_format($getDataCuttingByProduct->berat_netto_cutting/$dataInputTotalWeight*100,2);
             array_push($dataCuttingByProduct, [
                 'number' => $getDataCuttingByProduct->no_bagian,
                 'product' => $getDataCuttingByProduct->produk_bahan_baku,

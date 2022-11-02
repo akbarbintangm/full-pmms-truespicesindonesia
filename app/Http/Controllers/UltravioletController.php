@@ -124,6 +124,33 @@ class UltravioletController extends Controller
     public function get_shrink_ultraviolet(Request $request, $id, $idp, $idl)
     {
         if ($request->ajax()) {
+            $dataFinishSorting = DB::table('sortings')
+                //->where('sortings.status_sorting',1)
+                ->where('sortings.id_share_line', $id)
+                ->where('sortings.id_production', $idp)
+                ->where('sortings.id_label', $idl)
+                ->whereIn('sortings.status',[/* 0, */3])
+                ->whereNot('sortings.berat_bruto_sorting',0)
+                ->whereNot('sortings.berat_keranjang_sorting',0)
+                ->whereNot('sortings.berat_netto_sorting',0)
+                ->whereNot('sortings.susut_sorting',null)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $dataFinishCutting = DB::table('cuttings')
+                //->where('cuttings.status_sorting',1)
+                ->where('cuttings.id_share_line', $id)
+                ->where('cuttings.id_production', $idp)
+                ->where('cuttings.id_label', $idl)
+                //->whereIn('cuttings.status',[/* 1, */3])
+                ->whereIn('cuttings.status',[4,3])
+                ->whereNot('cuttings.status',99)
+                ->whereNot('cuttings.berat_bruto_cutting',0)
+                ->whereNot('cuttings.berat_keranjang_cutting',0)
+                ->whereNot('cuttings.berat_netto_cutting',0)
+                ->whereNot('cuttings.susut_cutting',null)
+                ->pluck('cuttings.berat_netto_cutting')
+                ->sum();
+            $calcFinish = $dataFinishSorting + $dataFinishCutting;
             $dataInputTotalWeight = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
@@ -154,7 +181,7 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
-            $finalSumShrink = ($dataInputTotalWeight - ($subTotalProductNetto + $subTotalByProductNetto));
+            $finalSumShrink = ($calcFinish - ($subTotalProductNetto + $subTotalByProductNetto));
             /* $sumTotalShrinkUltraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line',$id)
                 ->where('ultraviolets.id_production',$idp)
@@ -163,7 +190,7 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet', [96,97,98,99])
                 ->pluck('ultraviolets.susut_ultraviolet')
                 ->sum(); */
-            if ($dataInputTotalWeight) {
+            if ($calcFinish) {
                 return json_encode(['code' => 1, 'count' => number_format($finalSumShrink,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
@@ -186,13 +213,14 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.status_final',1)
                     ->where('ultraviolets.status',0)
                     ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     /* ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                     ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                     ->whereNot('ultraviolets.berat_netto_ultraviolet',0) */
-                    ->whereNot('ultraviolets.susut_ultraviolet',null)
+                    //->whereNot('ultraviolets.susut_ultraviolet',null)
                     ->pluck('ultraviolets.total_berat')
                     ->first();
-                $dataFinishSorting = DB::table('sortings')
+                /* $dataFinishSorting = DB::table('sortings')
                     ->where('sortings.status_sorting',1)
                     ->where('sortings.id_share_line', $id)
                     ->where('sortings.id_production', $idp)
@@ -218,8 +246,8 @@ class UltravioletController extends Controller
                     ->whereNot('cuttings.berat_netto_cutting',0)
                     ->whereNot('cuttings.susut_cutting',null)
                     ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                if($dataFinishSorting && !$dataFinishCutting) {
+                    ->sum(); */
+                /* if($dataFinishSorting && !$dataFinishCutting) {
                     $calcFinish = $dataFinishSorting;
                 } else if ($dataFinishSorting && $dataFinishCutting) {
                     $calcFinish = $dataFinishSorting + $dataFinishCutting;
@@ -229,9 +257,9 @@ class UltravioletController extends Controller
                     $calcFinish = $dataFinishUltraviolet;
                 } else {
                     $calcFinish = 0;
-                }
-            if ($calcFinish) {
-                return json_encode(['code' => 1, 'count' => number_format($calcFinish,2)]);
+                } */
+            if ($dataFinishUltraviolet) {
+                return json_encode(['code' => 1, 'count' => number_format($dataFinishUltraviolet,2)]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }
@@ -623,7 +651,7 @@ class UltravioletController extends Controller
                             </button>
                         ';
                         $reset = '
-                            <button data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="reset-row-'.$newKeyUVFinish.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                            <button data-id="'.$newKeyUVFinish.'" data-idx="'.$newKeyUVFinish.'" id="reset-row-'.$newKeyUVFinish.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block disabled" disabled>
                                 <em class="icon ni ni-undo"></em>
                             </button>
                         ';

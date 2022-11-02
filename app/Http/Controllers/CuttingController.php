@@ -167,36 +167,33 @@ class CuttingController extends Controller
     {
         if ($request->ajax()) {
             $sumTotalShrinkCutting = DB::table('cuttings')
-                ->select('cuttings.*')
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',1)
+                ->whereNotIn('cuttings.status',[4,5])
                 ->where('cuttings.finish_tracing',null)
                 ->where('cuttings.reject_tracing',null)
-                ->whereNotIn('cuttings.status',[4,5])
-                ->pluck('cuttings.berat_netto_cutting')
+                ->pluck('cuttings.susut_cutting')
                 ->sum();
             $sumTotalShrinkRejectCutting = DB::table('cuttings')
-                ->select('cuttings.*')
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',0)
+                ->whereNotIn('cuttings.status',[4,5])
                 ->where('cuttings.finish_tracing',null)
                 ->where('cuttings.reject_tracing',null)
-                ->whereNotIn('cuttings.status',[4,5])
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $sumTotalShrinkDustCutting = DB::table('cuttings')
-                ->select('cuttings.*')
                 ->where('cuttings.id_share_line', $id)
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->whereIn('cuttings.status',[5])
                 ->where('cuttings.finish_tracing',null)
                 ->where('cuttings.reject_tracing',null)
-                ->pluck('cuttings.susut_cutting')
+                ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
             if ($finalSumCutting) {

@@ -194,7 +194,34 @@ class UVReportsGlobal implements FromView, WithStyles
         $dataUltravioletProduct = array_fill_keys(array_keys($dataUltravioletProduct), 0);
         $dataUltravioletByProduct = [];
         $dataUltravioletByProduct = array_fill_keys(array_keys($dataUltravioletByProduct), 0);
-        $dataInputTotalWeight = DB::table('ultraviolets')
+        $dataFinishSorting = DB::table('sortings')
+            //->where('sortings.status_sorting',1)
+            ->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status',[/* 0, */3])
+            ->whereNot('sortings.berat_bruto_sorting',0)
+            ->whereNot('sortings.berat_keranjang_sorting',0)
+            ->whereNot('sortings.berat_netto_sorting',0)
+            ->whereNot('sortings.susut_sorting',null)
+            ->pluck('sortings.berat_netto_sorting')
+            ->sum();
+        $dataFinishCutting = DB::table('cuttings')
+            //->where('cuttings.status_sorting',1)
+            ->where('cuttings.id_share_line', $this->share_line)
+            ->where('cuttings.id_production', $this->production)
+            ->where('cuttings.id_label', $this->label)
+            //->whereIn('cuttings.status',[/* 1, */3])
+            ->whereIn('cuttings.status',[4,3])
+            ->whereNot('cuttings.status',99)
+            ->whereNot('cuttings.berat_bruto_cutting',0)
+            ->whereNot('cuttings.berat_keranjang_cutting',0)
+            ->whereNot('cuttings.berat_netto_cutting',0)
+            ->whereNot('cuttings.susut_cutting',null)
+            ->pluck('cuttings.berat_netto_cutting')
+            ->sum();
+        $calcFinish = $dataFinishSorting + $dataFinishCutting;
+        /* $dataInputTotalWeight = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
@@ -202,7 +229,7 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereNotIn('ultraviolets.status',[96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->pluck('ultraviolets.berat_netto_ultraviolet')
-            ->sum();
+            ->sum(); */
         $subTotalProductNetto = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -214,7 +241,7 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum();
-        $subTotalProductPercent = number_format($subTotalProductNetto/$dataInputTotalWeight*100,2);
+        $subTotalProductPercent = number_format($subTotalProductNetto/$calcFinish*100,2);
         $subTotalByProductNetto = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -225,9 +252,9 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum();
-        $subTotalByProductPercent = number_format($subTotalByProductNetto/$dataInputTotalWeight*100,2);
-        $finalSumShrink = ($dataInputTotalWeight - ($subTotalProductNetto + $subTotalByProductNetto));
-        $calcPercentsShrink = number_format($finalSumShrink/$dataInputTotalWeight*100,2);
+        $subTotalByProductPercent = number_format($subTotalByProductNetto/$calcFinish*100,2);
+        $finalSumShrink = ($calcFinish - ($subTotalProductNetto + $subTotalByProductNetto));
+        $calcPercentsShrink = number_format($finalSumShrink/$calcFinish*100,2);
         $getDataUltravioletProduct = DB::table('ultraviolets')
             ->where('ultraviolets.id_share_line', $this->share_line)
             ->where('ultraviolets.id_production', $this->production)
@@ -259,8 +286,8 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             $finalSumUltraviolet = $sumTotalShrinkUltraviolet - $sumTotalShrinkRejectUltraviolet;
-            $calcForPercent = $dataInputTotalWeight - $finalSumUltraviolet;
-            $calcPercents = number_format($getDataUltravioletProduct->berat_netto_ultraviolet/$dataInputTotalWeight*100,2);
+            $calcForPercent = $calcFinish - $finalSumUltraviolet;
+            $calcPercents = number_format($getDataUltravioletProduct->berat_netto_ultraviolet/$calcFinish*100,2);
             array_push($dataUltravioletProduct, [
                 'number' => $getDataUltravioletProduct->no_bagian,
                 'product' => $getDataUltravioletProduct->produk_bahan_baku,
@@ -303,8 +330,8 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             $finalSumUltraviolet = $sumTotalShrinkUltraviolet - $sumTotalShrinkRejectUltraviolet;
-            $calcForPercent = $dataInputTotalWeight - $finalSumUltraviolet;
-            $calcPercents = number_format($getDataUltravioletByProduct->berat_netto_ultraviolet/$dataInputTotalWeight*100,2);
+            $calcForPercent = $calcFinish - $finalSumUltraviolet;
+            $calcPercents = number_format($getDataUltravioletByProduct->berat_netto_ultraviolet/$calcFinish*100,2);
             array_push($dataUltravioletByProduct, [
                 'number' => $getDataUltravioletByProduct->no_bagian,
                 'product' => $getDataUltravioletByProduct->produk_bahan_baku,
@@ -351,7 +378,7 @@ class UVReportsGlobal implements FromView, WithStyles
             'pluckFirstUltraviolet' => $pluckFirstUltraviolet,
             'pluckLastUltraviolet' => $pluckLastUltraviolet,
             /* 'dataUltraviolet' => $dataUltraviolet */
-            'dataInputTotalWeight' => $dataInputTotalWeight,
+            'dataInputTotalWeight' => $calcFinish,
             'finalSumShrink' => $finalSumShrink,
             'calcPercentsShrink' => $calcPercentsShrink,
             'subTotalProductNetto' => $subTotalProductNetto,
