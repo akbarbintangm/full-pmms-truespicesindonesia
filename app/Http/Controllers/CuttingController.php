@@ -172,6 +172,8 @@ class CuttingController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',1)
+                ->where('cuttings.finish_tracing',null)
+                ->where('cuttings.reject_tracing',null)
                 ->whereNotIn('cuttings.status',[4,5])
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
@@ -181,6 +183,8 @@ class CuttingController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',0)
+                ->where('cuttings.finish_tracing',null)
+                ->where('cuttings.reject_tracing',null)
                 ->whereNotIn('cuttings.status',[4,5])
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
@@ -190,6 +194,8 @@ class CuttingController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->whereIn('cuttings.status',[5])
+                ->where('cuttings.finish_tracing',null)
+                ->where('cuttings.reject_tracing',null)
                 ->pluck('cuttings.susut_cutting')
                 ->sum();
             $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
@@ -311,6 +317,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',1)
                         ->whereNotIn('cuttings.status',[4,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.susut_cutting')
                         ->sum();
                     $sumTotalShrinkRejectCutting = DB::table('cuttings')
@@ -321,6 +329,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',0)
                         ->whereNotIn('cuttings.status',[4,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $sumTotalShrinkDustCutting = DB::table('cuttings')
@@ -330,6 +340,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->whereIn('cuttings.status',[3,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
@@ -530,6 +542,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.susut_cutting')
                         ->sum();
@@ -540,6 +554,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
@@ -549,6 +565,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->whereIn('cuttings.status',[3,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
@@ -652,6 +670,7 @@ class CuttingController extends Controller
                 ->where('share_lines.id', $id)
                 ->where('cuttings.finish_tracing',null)
                 ->where('cuttings.reject_tracing',null)
+                ->where('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
                 ->whereNotIn('cuttings.status',[1,4,6]);
             return Datatables::of($dataRejectCutting)
                 ->addIndexColumn()
@@ -700,6 +719,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.susut_cutting')
                         ->sum();
@@ -710,6 +731,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->whereNotIn('cuttings.status',[4,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
@@ -719,6 +742,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->whereIn('cuttings.status',[3,5])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
@@ -798,6 +823,8 @@ class CuttingController extends Controller
                 ->where('productions.id', $idp)
                 ->where('share_lines.id', $id)
                 ->whereNotIn('cuttings.status',[4])
+                ->where('cuttings.finish_tracing',null)
+                ->where('cuttings.reject_tracing',null)
                 ->orderBy('cuttings.no_urut', 'asc');
             return Datatables::of($dataShrinkCutting)
                 ->addIndexColumn()
@@ -894,6 +921,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',1)
                         ->whereNotIn('cuttings.status',[4,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.susut_cutting')
                         ->sum();
                     $sumTotalShrinkRejectCutting = DB::table('cuttings')
@@ -904,6 +933,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->where('cuttings.status_sorting',0)
                         ->whereNotIn('cuttings.status',[4,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $sumTotalShrinkDustCutting = DB::table('cuttings')
@@ -913,6 +944,8 @@ class CuttingController extends Controller
                         ->where('cuttings.no_bagian', $row->no_bagian)
                         ->where('cuttings.no_urut', $row->no_urut)
                         ->whereIn('cuttings.status',[3,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
@@ -942,6 +975,8 @@ class CuttingController extends Controller
                         ->where('cuttings.produk_bahan_baku',$row->produk_bahan_baku)
                         //->where('cuttings.total_reproses',$row->total_reproses)
                         ->whereIn('cuttings.status',[5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.susut_cutting')
                         ->first();
                     $finalShrink = $row->susut_cutting - $cuttingShrinkSieveDust;
@@ -956,6 +991,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.status_sorting',1)
                         ->whereNotIn('cuttings.status',[4,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.susut_cutting')
                         ->sum();
                     $sumTotalShrinkRejectCutting = DB::table('cuttings')
@@ -964,6 +1001,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_label', $row->id_label)
                         ->where('cuttings.status_sorting',0)
                         ->whereNotIn('cuttings.status',[4,5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $sumTotalShrinkDustCutting = DB::table('cuttings')
@@ -971,6 +1010,8 @@ class CuttingController extends Controller
                         ->where('cuttings.id_production', $row->id_production)
                         ->where('cuttings.id_label', $row->id_label)
                         ->whereIn('cuttings.status',[5])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $sumNettoProduct = DB::table('sortings')

@@ -725,7 +725,7 @@ class UltravioletController extends Controller
                                 </button>
                             ';
                         }
-                        
+
                         if($dataFinishUltraviolet->status_wip == '0') {
                             $reset = '
                                 <button data-id="'.$dataFinishUltraviolet->id.'" data-idx="'.$dataFinishUltraviolet->no_bagian.'" id="reset-row-'.$dataFinishUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
@@ -3735,7 +3735,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
-                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.status_sorting', 1)
                     //->whereIn('cuttings.status', [4])
                     ->whereIn('cuttings.status', [3])
                     ->whereNot('cuttings.finish_tracing',null)
@@ -3747,11 +3747,12 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
-                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.status_sorting', 0)
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
                     //->whereIn('cuttings.status', [6])
                     ->whereIn('cuttings.status', [3])
+                    ->whereNot('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
                     ->pluck('cuttings.produk_bahan_baku')
                     ->first();
                 if($checkDataTracing) {
@@ -3760,7 +3761,9 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
-                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.status_sorting', 1)
+                    ->whereNot('cuttings.finish_tracing',null)
+                    ->whereNot('cuttings.reject_tracing',null)
                     ->whereNotIn('cuttings.status', [2,5,6])
                     ->update(array(
                         'status' => 4,
@@ -3773,7 +3776,7 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
-                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.status_sorting', 0)
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
                     ->whereNotIn('cuttings.status', [1,2,4,5])
@@ -3788,7 +3791,9 @@ class UltravioletController extends Controller
                     ->where('cuttings.id_production', $idp)
                     ->where('cuttings.id_label', $idl)
                     ->where('cuttings.produk_bahan_baku', $sid)
-                    ->where('cuttings.status_sorting', $pluck_ultraviolet)
+                    ->where('cuttings.status_sorting', 1)
+                    ->where('cuttings.finish_tracing',null)
+                    ->where('cuttings.reject_tracing',null)
                     ->whereNotIn('cuttings.status', [2,4,5,6])
                     ->update(array(
                         'status' => 1,
