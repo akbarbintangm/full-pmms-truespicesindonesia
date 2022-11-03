@@ -138,7 +138,7 @@
                         @endif --}}
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_finish }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->netto_finish }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->percent_finish }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->percent_finish }} %</td>
                         {{-- @if ($dataSortingArray->reprocess_reject == 0)
                             <td  style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }}</td>
                         @elseif ($dataSortingArray->reprocess_reject >= 1)
@@ -146,9 +146,9 @@
                         @endif --}}
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->product_reject }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->netto_reject }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->percent_reject }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->percent_reject }} %</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->shrink }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->deviation }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataSortingArray->deviation }} %</td>
                     </tr>
                 @endforeach
             </tbody>

@@ -109,7 +109,7 @@
                         <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->product }}</td>
                         {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->target }}</td> --}}
                         <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->netto }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->percent }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->percent }} %</td>
                         <td align="center" style="border: 1px solid #000000;">{{-- {{ $dataUltravioletProduct->deviation }} % --}}</td>
                     </tr>
                 @endforeach
@@ -132,7 +132,7 @@
                         <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->product }}</td>
                         {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->target }}</td> --}}
                         <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->netto }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->percent }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->percent }} %</td>
                         <td align="center" style="border: 1px solid #000000;">{{-- {{ $dataUltravioletByProduct->deviation }}  --}}</td>
                     </tr>
                 @endforeach

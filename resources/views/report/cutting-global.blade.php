@@ -98,8 +98,8 @@
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->product }}</td>
                         {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->target }}</td> --}}
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->netto }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->percent }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->deviation }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->deviation }} %</td>
                     </tr>
                 @endforeach
                 <tr>
@@ -121,15 +121,15 @@
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->product }}</td>
                         {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->target }}</td> --}}
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->netto }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->percent }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->percent }} %</td>
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->deviation }}</td>
                     </tr>
                 @endforeach
                 <tr>
                     <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
                     {{-- <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td> --}}
-                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductNetto }}</td>
-                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductPercent }}</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductNetto }} Kg</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductPercent }} %</td>
                     <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
