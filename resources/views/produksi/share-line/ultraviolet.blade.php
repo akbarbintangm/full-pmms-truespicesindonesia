@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    UV
+    UV [ {{ $dataShareLine->line }} ]
 @endsection
 
 @section('body')
@@ -390,6 +390,14 @@
                                                     </div>
                                                     <div class="tab-pane" id="tab-reject-product">
                                                         <div class="row">
+                                                            <div class="col">
+                                                                <p class="form-label text-danger blink">
+                                                            <span class="iconify mr-1"
+                                                                data-icon="clarity:warning-standard-solid"
+                                                                data-width="20"></span>
+                                                            Apabila ingin mencetak label, maka cek list produk yg dipilih!
+                                                        </p>
+                                                            </div>
                                                             <div class="col text-right">
                                                                 <button type="button" class="print-all-reject{{-- -product --}} btn mx-2 btn-danger mb-4" data-toggle="modal"
                                                                     data-target="#modal-print-z">

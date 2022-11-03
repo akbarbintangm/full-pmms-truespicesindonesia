@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Cutting
+    Cutting [ {{ $dataShareLine->line }} ]
 @endsection
 
 @section('body')

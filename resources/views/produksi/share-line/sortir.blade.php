@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Sortir
+    Sortir [ {{ $dataShareLine->line }} ]
 @endsection
 
 @section('body')
