@@ -89,12 +89,10 @@
                 <tr>
                     <td colspan="7"></td>
                 </tr>
-
             </thead>
             <tbody class="text-center">
                 <tr>
                     <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
-
                     <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold;">{{ $dataInputTotalWeight }} Kg</td>
                 </tr>
                 <tr>

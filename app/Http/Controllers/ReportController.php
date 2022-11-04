@@ -17,6 +17,7 @@ use App\Exports\LabelY;
 use App\Exports\LabelY_by_product;
 use App\Exports\LabelZ;
 use App\Exports\ProductionReportsSummary;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -54,10 +55,10 @@ class ReportController extends Controller
 
     public function label_y_byproduct(Request $request)
     {
-        $number = str_replace('-', ',', $request['number']);
-        $numbers = explode(',', $number);
+        /* $number = str_replace('-', ',', $request['number']);
+        $numbers = explode(',', $number); */
         $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
-        $printExcel = (new LabelY_by_product)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Finish By Product | ' . $fetchLabel . '.xlsx');
+        $printExcel = (new LabelY_by_product)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($request['number'])->download('Finish By Product | ' . $fetchLabel . '.xlsx');
         if ($printExcel) {
             return $printExcel;
         }
@@ -95,11 +96,10 @@ class ReportController extends Controller
 
     public function production_summary(Request $request)
     {
-        // $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new ProductionReportsSummary)->download('LAP. PROD | NMSA-1 (LIYUS) '. date('d-m-Y').'.xlsx');
-        if ($printExcel) {
-            return $printExcel;
-        }
+        $exploded = str_replace('-',',',$request['label']);
+        $labels = explode(',',$exploded);
+        $printExcel = (new ProductionReportsSummary)->production($labels[0])->label($labels[1])->shift($request['shift'])->supervisor($request['supervisor'])->download('LAP. PROD | NMSA-1 (LIYUS) '. date('d-m-Y').'.xlsx');
+        if ($printExcel) { return $printExcel; }
     }
 
     public function transfer_global(Request $request)

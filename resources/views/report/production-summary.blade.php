@@ -39,44 +39,41 @@
     <div class="table-responsive my-5 px-5">
         <table class="table-borderless">
             <thead class="text-left">
-
                 <tr>
                     <th colspan="5" align="center">
                         <h4>LAPORAN HARIAN PRODUKSI</h4>
                     </th>
                 </tr>
-
                 <tr>
                     <td colspan="5"></td>
                 </tr>
                 <tr>
                     <th>NAMA BAHAN BAKU</th>
-                    <td>: Nutmeg In Shell A</td>
+                    <td>: {{ $rawMaterials->nama_bahan_baku }}</td>
                     <th></th>
                     <th>SUPERVISOR</th>
-                    <td>: LIYUS</td>
+                    <td>: {{ $supervisor->name }}</td>
                 </tr>
-
                 <tr>
                     <th>NO. PO</th>
-                    <td>: 125</td>
+                    <td>: {{ $labels->no_po }}</td>
                     <th></th>
                     <th>SHIFT</th>
-                    <td>: 1</td>
+                    <td>: {{ $shift->shift }}</td>
                 </tr>
                 <tr>
                     <th>NAMA SUPPLIER</th>
-                    <td>: BSL</td>
+                    <td>: {{ $supplier->nama_supplier }}</td>
                     <th></th>
                     <th>JUMLAH MANPOWER</th>
-                    <td>: 19 Orang</td>
+                    <td>: {{ $totalManPower }} Orang</td>
                 </tr>
                 <tr>
                     <th>TANGGAL. PRODUKSI</th>
                     <td>: {{ date('l, d M Y') }}</td>
                     <th></th>
                     <th>JAM KERJA</th>
-                    <td>: 8 JAM</td>
+                    <td>: {{ $workHours }} JAM</td>
                 </tr>
             </thead>
         </table>
@@ -86,15 +83,14 @@
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center" colspan="5">
                         PROSES CRACKING</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <th style="font-weight: bold" align="center">INPUT</th>
-                    <td align="center">700 KG</td>
+                    <td style="font-weight: bold" align="center">{{ $totalSumCrackingByLabelAndShift }} KG</td>
                     <td style="font-weight: bold" align="center">WAKTU</td>
                     <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
                 </tr>
@@ -105,36 +101,34 @@
                         BERAT (KG)</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
                         PRESENTASE (%)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center"
-                        colspan="2">KETERANGAN</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="2">KETERANGAN</th>
                 </tr>
-                <tr>
-                    <th style="border: 1px solid #000000" align="center">Nutmeg In Shell A</th>
-                    <td style="border: 1px solid #000000" align="center">700</td>
-                    <td style="border: 1px solid #000000" align="center">0.01</td>
-                    <td style="border: 1px solid #000000" align="center" colspan="2" rowspan="2"></td>
-                </tr>
+                @foreach (json_decode($dataCrackingProduct) as $key => $dataCrackingProduct)
+                    <tr>
+                        <th style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->product }}</th>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->netto }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->percent }}</td>
+                        <td style="border: 1px solid #000000" align="center" colspan="2" rowspan="2"></td>
+                    </tr>
+                @endforeach
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">TOTAL</th>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;font-weight: bold;" align="center">700</td>
+                    <td style="border: 1px solid #000000; background-color:#C0DAD9;font-weight: bold;" align="center">{{ $sumCrackingByLabelAndShift }}</td>
                     <td style="border: 1px solid #000000; background-color:#C0DAD9;font-weight: bold;" align="center"></td>
                 </tr>
                 <tr>
                     <th style="font-weight: bold" align="center">SUSUT</th>
-                    <td style="font-weight: bold; background-color:#C0DAD9;" align="center">700 KG</td>
-                    <td style="font-weight: bold; background-color:#C0DAD9;" align="center">0.01 %</td>
+                    <td style="font-weight: bold; background-color:#C0DAD9;" align="center">{{ $sumShrinkCrackingByLabelAndShift }} KG</td>
+                    <td style="font-weight: bold; background-color:#C0DAD9;" align="center">{{ $calcForShrinkPercents }} %</td>
                     <td style="border: 1px solid #000000" align="center" colspan="2"></td>
-
                 </tr>
             </tbody>
         </table>
-
         {{-- Sortir --}}
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center" colspan="5">
                         PROSES SORTIR</th>
                 </tr>
             </thead>
@@ -178,11 +172,9 @@
                         TARGET</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
                         BERAT (KG)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;"
-                        align="center">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
                         PRESENTASE (%)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;"
-                        align="center">DEVIASI (%)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">DEVIASI (%)</th>
                 </tr>
                 <tr>
                     <th style="border: 1px solid #000000" align="center">Nutmeg 80/85</th>
@@ -203,181 +195,158 @@
                     <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">-3,14 KG</td>
                     <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">0,41 %</td>
                     <td style="border: 1px solid #000000" align="center" colspan="2"></td>
-
                 </tr>
             </tbody>
         </table>
-
         {{-- Cutting --}}
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center" colspan="5">
                         PROSES CUTTING</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="text-center">
                 <tr>
-                    <th style="font-weight: bold" align="center">INPUT</th>
-                    <td align="center">700 KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
+                    <td style="font-weight: bold;" align="center">{{ $dataInputTotalWeightCutting }} KG</td>
                     <td style="font-weight: bold" align="center">WAKTU</td>
                     <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        MATERIAL PRODUK</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        TARGET</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        BERAT (KG)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        PRESENTASE (%)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        DEVIASI (%)</th>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL PRODUK</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">TARGET</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">PRESENTASE (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataCuttingProduct) as $key => $dataCuttingProduct)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->deviation }}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalProductNettoCutting }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalProductPercentCutting }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000" align="center">Nutmeg 80/85</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">40,47</td>
-                    <td style="border: 1px solid #000000" align="center">53,51%</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL BY PRODUK</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">TARGET</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">PRESENTASE (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataCuttingByProduct) as $key => $dataCuttingByProduct)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->deviation }}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductNettoCutting }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductPercentCutting }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center"></td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">720,76</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">94,50%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        MATERIAL BY PRODUK</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        TARGET</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        BERAT (KG)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;"
-                        align="center">
-                        PRESENTASE (%)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;"
-                        align="center">DEVIASI (%)</th>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000" align="center">Nutmeg 80/85</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">40,47</td>
-                    <td style="border: 1px solid #000000" align="center">53,51%</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center"></td>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center">720,76</td>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center">94,50%</td>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold" align="center">SUSUT</th>
-                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">-3,14 KG</td>
-                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">0,41 %</td>
-                    <td style="border: 1px solid #000000" align="center" colspan="2"></td>
-
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold;">SUSUT</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold"></td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $finalSumShrinkCutting }}</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $calcPercentsShrinkCutting }} %</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold"></td>
                 </tr>
             </tbody>
         </table>
-
         {{-- UV --}}
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center" colspan="5">
                         PROSES UV</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody class="text-center">
                 <tr>
-                    <th style="font-weight: bold" align="center">INPUT</th>
-                    <td style="background-color: #C0DAD9;" align="center">700 KG</td>
-                    <td style="background-color: #C0DAD9;" align="center">JML TENAGA UV = 6 ORANG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
+                    <td style="font-weight: bold;" align="center" >{{ $dataInputTotalWeightUltraviolet }} KG</td>
                     <td style="font-weight: bold" align="center">WAKTU</td>
-                    <td style="background-color: #C0DAD9;" align="center">07:00 - 07:15</td>
+                    <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        MATERIAL PRODUK</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        TARGET</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        BERAT (KG)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        PRESENTASE (%)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        DEVIASI (%)</th>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL PRODUK</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">TARGET</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">PRESENTASE (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9">DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataUltravioletProduct) as $key => $dataUltravioletProduct)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletProduct->deviation }}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalProductNettoUltraviolet }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalProductPercentUltraviolet }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000" align="center">Nutmeg 80/85</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">40,47</td>
-                    <td style="border: 1px solid #000000" align="center">53,51%</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL BY PRODUK</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">TARGET</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">BERAT (KG)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">PROSENTASE (%)</td>
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">DEVIASI (%)</td>
+                </tr>
+                @foreach (json_decode($dataUltravioletByProduct) as $key => $dataUltravioletByProduct)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataUltravioletByProduct->deviation }}</td>
+                    </tr>
+                @endforeach
+                <tr>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductNettoUltraviolet }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalByProductPercentUltraviolet }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center"></td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">720,76</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">94,50%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        MATERIAL BY PRODUK</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        TARGET</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
-                        BERAT (KG)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;"
-                        align="center">
-                        PRESENTASE (%)</th>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;"
-                        align="center">DEVIASI (%)</th>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000" align="center">Nutmeg 80/85</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center">40,47</td>
-                    <td style="border: 1px solid #000000" align="center">53,51%</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center"></td>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center">720,76</td>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center">94,50%</td>
-                    <td style="border: 1px solid #000000; background-color:#C0DAD9;" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="font-weight: bold" align="center">SUSUT</th>
-                    <td style="font-weight: bold; background-color:#C0DAD9;" align="center">-3,14 KG</td>
-                    <td style="font-weight: bold; background-color:#C0DAD9;" align="center">0,41 %</td>
-                    <td style="border: 1px solid #000000" align="center" colspan="2"></td>
-
+                    <td align="center" style="border: 1px solid #000000; font-weight: bold;">SUSUT</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold"></td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $finalSumShrinkUltraviolet }} KG</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $calcPercentsShrinkUltraviolet }} %</td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold"></td>
                 </tr>
             </tbody>
         </table>
-
-        {{-- LAIN - LAIN--}}
+        {{-- LAIN - LAIN --}}
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#FFFF00;" align="center" colspan="5">
                         LAIN - LAIN</th>
                 </tr>
             </thead>
             <tbody>
-               
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
                         ITEMS</th>
@@ -404,21 +373,17 @@
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                 </tr>
-                
             </tbody>
         </table>
-
         {{-- SUMMARY --}}
         <table>
             <thead>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#92D050;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#92D050;" align="center" colspan="5">
                         SUMMARY</th>
                 </tr>
             </thead>
             <tbody>
-               
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
                         ITEMS</th>
@@ -432,8 +397,7 @@
                         DEVIASI (%)</th>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#A6A6A6;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         PRODUK</th>
                 </tr>
                 <tr>
@@ -451,8 +415,7 @@
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#A6A6A6;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         BY PRODUK</th>
                 </tr>
                 <tr>
@@ -470,8 +433,7 @@
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#A6A6A6;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         PENYUSUTAN</th>
                 </tr>
                 <tr>
@@ -489,8 +451,7 @@
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                 </tr>
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#A6A6A6;" align="center"
-                        colspan="5">
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         LAIN - LAIN</th>
                 </tr>
                 <tr>
@@ -507,13 +468,10 @@
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                 </tr>
-                
             </tbody>
         </table>
-
         <table>
             <tbody>
-               
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
                         ITEMS</th>
@@ -533,10 +491,8 @@
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
                 </tr>
-                
             </tbody>
         </table>
-
     </div>
     <div>
         <table style=" border-collapse: collapse;">
@@ -558,7 +514,6 @@
             </tbody>
         </table>
     </div>
-
 </body>
 
 </html>
