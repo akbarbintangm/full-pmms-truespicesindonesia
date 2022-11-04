@@ -173,7 +173,150 @@ class ProductionReportsSummary implements FromView, WithStyles
             'deviation' => '0%',
         ]);
         /* Sorting */
-
+        $dataSortingProduct = [];
+        $dataSortingProduct = array_fill_keys(array_keys($dataSortingProduct), 0);
+        $dataSortingByProduct = [];
+        $dataSortingByProduct = array_fill_keys(array_keys($dataSortingByProduct), 0);
+        $dataInputTotalWeightSorting = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.status_sorting',1)
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            //->whereIn('sortings.status',[/* 0, */1])
+            ->whereNot('sortings.berat_bruto_sorting',0)
+            ->whereNot('sortings.berat_keranjang_sorting',0)
+            ->whereNot('sortings.berat_netto_sorting',0)
+            ->whereNot('sortings.susut_sorting',null)
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->pluck('sortings.berat_netto_sorting')
+            ->sum();
+        $subTotalProductNettoSorting = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting',[1])
+            ->whereNotIn('sortings.status',[96,97,98,99])
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->pluck('sortings.berat_netto_sorting')
+            ->sum();
+        $subTotalProductPercentSorting = number_format($subTotalProductNettoSorting/$dataInputTotalWeightSorting*100,2);
+        $subTotalByProductNettoSorting = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting',[0])
+            ->whereNotIn('sortings.status',[96,97,98,99])
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->pluck('sortings.berat_netto_sorting')
+            ->sum();
+        $subTotalByProductPercentSorting = number_format($subTotalByProductNettoSorting/$dataInputTotalWeightSorting*100,2);
+        $finalSumShrinkSorting = ($dataInputTotalWeightSorting - ($subTotalProductNettoSorting + $subTotalByProductNettoSorting));
+        $calcPercentsShrinkSorting = number_format($finalSumShrinkSorting/$dataInputTotalWeightSorting*100,2);
+        $getDataSortingProduct = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting',[1])
+            ->whereNotIn('sortings.status',[96,97,98,99])
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->select('sortings.*')
+            ->get();
+        foreach($getDataSortingProduct as $key=>$getDataSortingProduct) {
+            $sumTotalShrinkSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
+                ->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.status_sorting',1)
+                ->whereNotIn('sortings.status',[96,97,98,99])
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.susut_sorting')
+                ->sum();
+            $sumTotalShrinkRejectSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
+                ->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.status_sorting',0)
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
+            $calcForPercentSorting = $dataInputTotalWeightSorting - $finalSumSorting;
+            $calcPercentsSorting = number_format($getDataSortingProduct->berat_netto_sorting/$dataInputTotalWeightSorting*100,2);
+            array_push($dataSortingProduct, [
+                'number' => $getDataSortingProduct->no_bagian,
+                'product' => $getDataSortingProduct->produk_bahan_baku,
+                'target' => '-',
+                'netto' => $getDataSortingProduct->berat_netto_sorting,
+                'percent' => $calcPercentsSorting,
+                'deviation' => '0%',
+            ]);
+        }
+        $getDataSortingByProduct = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting',[0])
+            ->whereNotIn('sortings.status',[96,97,98,99])
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->select('sortings.*')
+            ->get();
+        foreach($getDataSortingByProduct as $key=>$getDataSortingByProduct) {
+            $sumTotalShrinkSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
+                ->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.status_sorting',1)
+                ->whereNotIn('sortings.status',[96,97,98,99])
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.susut_sorting')
+                ->sum();
+            $sumTotalShrinkRejectSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                ->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
+                ->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.status_sorting',0)
+                ->whereNotIn('sortings.status',[96,97,98,99])
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
+            $calcForPercentSorting = $dataInputTotalWeightSorting - $finalSumSorting;
+            $calcPercentsSorting = number_format($getDataSortingByProduct->berat_netto_sorting/$dataInputTotalWeightSorting*100,2);
+            array_push($dataSortingByProduct, [
+                'number' => $getDataSortingByProduct->no_bagian,
+                'product' => $getDataSortingByProduct->produk_bahan_baku,
+                'target' => '-',
+                'netto' => $getDataSortingByProduct->berat_netto_sorting,
+                'percent' => $calcPercentsSorting,
+                'deviation' => '0%',
+            ]);
+        }
         /* Cutting */
         $dataCuttingProduct = [];
         $dataCuttingProduct = array_fill_keys(array_keys($dataCuttingProduct), 0);
@@ -630,7 +773,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ]);
         }
         /* UV */
-                $dataUltravioletProduct = [];
+        $dataUltravioletProduct = [];
         $dataUltravioletProduct = array_fill_keys(array_keys($dataUltravioletProduct), 0);
         $dataUltravioletByProduct = [];
         $dataUltravioletByProduct = array_fill_keys(array_keys($dataUltravioletByProduct), 0);
@@ -821,7 +964,15 @@ class ProductionReportsSummary implements FromView, WithStyles
             'calcForShrinkPercents' => $calcForShrinkPercents,
             'dataCrackingProduct' => $dataCrackingProduct,
             /* Sorting */
-
+            'dataInputTotalWeightSorting' => $dataInputTotalWeightSorting,
+            'finalSumShrinkSorting' => $finalSumShrinkSorting,
+            'calcPercentsShrinkSorting' => $calcPercentsShrinkSorting,
+            'subTotalProductNettoSorting' => $subTotalProductNettoSorting,
+            'subTotalProductPercentSorting' => $subTotalProductPercentSorting,
+            'subTotalByProductNettoSorting' => $subTotalByProductNettoSorting,
+            'subTotalByProductPercentSorting' => $subTotalByProductPercentSorting,
+            'dataSortingProduct' => $dataSortingProduct,
+            'dataSortingByProduct' => $dataSortingByProduct,
             /* Cutting */
             'dataInputTotalWeightCutting' => $dataInputTotalWeightCutting,
             'finalSumShrinkCutting' => $finalSumShrinkCutting,
@@ -844,6 +995,9 @@ class ProductionReportsSummary implements FromView, WithStyles
             'dataUltravioletByProduct' => $dataUltravioletByProduct,
         ])
         ->with('dataCrackingProduct', json_encode($dataCrackingProduct, true))
+
+        ->with('dataSortingProduct', json_encode($dataSortingProduct, true))
+        ->with('dataSortingByProduct', json_encode($dataSortingByProduct, true))
 
         ->with('dataCuttingProduct', json_encode($dataCuttingProduct, true))
         ->with('dataCuttingByProduct', json_encode($dataCuttingByProduct, true))
