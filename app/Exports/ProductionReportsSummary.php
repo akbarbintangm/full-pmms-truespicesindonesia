@@ -177,13 +177,13 @@ class ProductionReportsSummary implements FromView, WithStyles
         $dataSortingProduct = array_fill_keys(array_keys($dataSortingProduct), 0);
         $dataSortingByProduct = [];
         $dataSortingByProduct = array_fill_keys(array_keys($dataSortingByProduct), 0);
-        $dataInputTotalWeightSorting = DB::table('sortings')
+        /* $sumCrackingByLabelAndShift = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             //->where('sortings.status_sorting',1)
             //->where('sortings.id_share_line', $this->share_line)
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
-            //->whereIn('sortings.status',[/* 0, */1])
+            //->whereIn('sortings.status',[0,1])
             ->whereNot('sortings.berat_bruto_sorting',0)
             ->whereNot('sortings.berat_keranjang_sorting',0)
             ->whereNot('sortings.berat_netto_sorting',0)
@@ -191,7 +191,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
-            ->sum();
+            ->sum(); */
         $subTotalProductNettoSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             //->where('sortings.id_share_line', $this->share_line)
@@ -203,7 +203,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
             ->sum();
-        $subTotalProductPercentSorting = number_format($subTotalProductNettoSorting/$dataInputTotalWeightSorting*100,2);
+        $subTotalProductPercentSorting = number_format($subTotalProductNettoSorting/$sumCrackingByLabelAndShift*100,2);
         $subTotalByProductNettoSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             //->where('sortings.id_share_line', $this->share_line)
@@ -215,9 +215,9 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
             ->sum();
-        $subTotalByProductPercentSorting = number_format($subTotalByProductNettoSorting/$dataInputTotalWeightSorting*100,2);
-        $finalSumShrinkSorting = ($dataInputTotalWeightSorting - ($subTotalProductNettoSorting + $subTotalByProductNettoSorting));
-        $calcPercentsShrinkSorting = number_format($finalSumShrinkSorting/$dataInputTotalWeightSorting*100,2);
+        $subTotalByProductPercentSorting = number_format($subTotalByProductNettoSorting/$sumCrackingByLabelAndShift*100,2);
+        $finalSumShrinkSorting = ($sumCrackingByLabelAndShift - ($subTotalProductNettoSorting + $subTotalByProductNettoSorting));
+        $calcPercentsShrinkSorting = number_format($finalSumShrinkSorting/$sumCrackingByLabelAndShift*100,2);
         $getDataSortingProduct = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             //->where('sortings.id_share_line', $this->share_line)
@@ -256,8 +256,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
-            $calcForPercentSorting = $dataInputTotalWeightSorting - $finalSumSorting;
-            $calcPercentsSorting = number_format($getDataSortingProduct->berat_netto_sorting/$dataInputTotalWeightSorting*100,2);
+            $calcForPercentSorting = $sumCrackingByLabelAndShift - $finalSumSorting;
+            $calcPercentsSorting = number_format($getDataSortingProduct->berat_netto_sorting/$sumCrackingByLabelAndShift*100,2);
             array_push($dataSortingProduct, [
                 'number' => $getDataSortingProduct->no_bagian,
                 'product' => $getDataSortingProduct->produk_bahan_baku,
@@ -306,8 +306,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
-            $calcForPercentSorting = $dataInputTotalWeightSorting - $finalSumSorting;
-            $calcPercentsSorting = number_format($getDataSortingByProduct->berat_netto_sorting/$dataInputTotalWeightSorting*100,2);
+            $calcForPercentSorting = $sumCrackingByLabelAndShift - $finalSumSorting;
+            $calcPercentsSorting = number_format($getDataSortingByProduct->berat_netto_sorting/$sumCrackingByLabelAndShift*100,2);
             array_push($dataSortingByProduct, [
                 'number' => $getDataSortingByProduct->no_bagian,
                 'product' => $getDataSortingByProduct->produk_bahan_baku,
@@ -497,7 +497,6 @@ class ProductionReportsSummary implements FromView, WithStyles
                     ->sum();
                 $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
                 $dataInputTotalWeightCutting = DB::table('sortings')
-                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                     //->where('sortings.id_share_line', $this->share_line)
                     ->where('sortings.id_production', $this->production)
@@ -964,7 +963,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             'calcForShrinkPercents' => $calcForShrinkPercents,
             'dataCrackingProduct' => $dataCrackingProduct,
             /* Sorting */
-            'dataInputTotalWeightSorting' => $dataInputTotalWeightSorting,
+            'dataInputTotalWeightSorting' => $sumCrackingByLabelAndShift,
             'finalSumShrinkSorting' => $finalSumShrinkSorting,
             'calcPercentsShrinkSorting' => $calcPercentsShrinkSorting,
             'subTotalProductNettoSorting' => $subTotalProductNettoSorting,
