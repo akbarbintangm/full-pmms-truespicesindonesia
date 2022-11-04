@@ -3464,6 +3464,7 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.status_sorting', 0)
                     ->whereIn('ultraviolets.id', $idUV)
                     ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->get();
                 $checkLabel = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
@@ -3471,6 +3472,7 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->where('ultraviolets.status_sorting', 0)
                     ->whereIn('ultraviolets.id', $idUV)
+                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->first();
                 if(!$checkLabel || $checkLabel == null) {
@@ -4029,6 +4031,8 @@ class UltravioletController extends Controller
                                     ->where('ultraviolets.id_label',$idl)
                                     ->where('ultraviolets.status_sorting',1)
                                     ->where('ultraviolets.status_final',1)
+                                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                                     ->count();
             if ($countTotalFinishUltraviolet) {
                 return json_encode(['code' => 1, 'count' => $countTotalFinishUltraviolet]);
@@ -4049,6 +4053,8 @@ class UltravioletController extends Controller
                                     ->where('ultraviolets.id_production',$idp)
                                     ->where('ultraviolets.id_label',$idl)
                                     ->where('ultraviolets.status_sorting',0)
+                                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                                     ->count();
             if ($countTotalRejectUltraviolet) {
                 return json_encode(['code' => 1, 'count' => $countTotalRejectUltraviolet]);
@@ -4083,7 +4089,9 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
-                ->where('ultraviolets.status_final',1);
+                ->where('ultraviolets.status_final',1)
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99]);
             return Datatables::of($dataFinishUltraviolet)
                     ->addIndexColumn()
                     ->addColumn('product', function($row){
@@ -4147,7 +4155,9 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
-                ->whereNot('ultraviolets.produk_bahan_baku', 'NOT LIKE', '%Jamur UV%');
+                ->whereNot('ultraviolets.produk_bahan_baku', 'NOT LIKE', '%Jamur UV%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99]);
             return Datatables::of($dataFinishUltraviolet)
                     ->addIndexColumn()
                     ->addColumn('check', function($row){
@@ -4196,12 +4206,16 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.produk_bahan_baku', 'NOT LIKE', '%Jamur UV%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->get();
             $getLastIDUltraviolet = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.produk_bahan_baku', 'LIKE', '%Jamur UV%')
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->latest('ultraviolets.no_bagian')
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
@@ -4248,9 +4262,9 @@ class UltravioletController extends Controller
                     $newKey = $key+1;
                     $check = '
                     <div class="custom-control custom-control-sm custom-checkbox">
-                        <input data-status="sorting" data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->no_bagian.'" data-products="'.$dataRejectUltraviolet->produk_bahan_baku.'" id="sorting-cutting-reject-product-check-'.$dataRejectUltraviolet->id.'" name="check[]" type="checkbox"
-                            class="sorting-cutting-reject-product-check-'.$dataRejectUltraviolet->no_bagian.' checker sorting-cutting-reject-product-checker custom-control-input form-control">
-                        <label class="custom-control-label" for="sorting-cutting-reject-product-check-'.$dataRejectUltraviolet->no_bagian.'"></label>
+                        <input data-status="sorting" data-id="'.$dataRejectUltraviolet->id.'" data-idx="'.$dataRejectUltraviolet->no_bagian.'" data-products="'.$dataRejectUltraviolet->produk_bahan_baku.'" id="sorting-cutting-reject-check-'.$dataRejectUltraviolet->id.'" name="check[]" type="checkbox"
+                            class="sorting-cutting-reject-check-'.$dataRejectUltraviolet->no_bagian.' checker sorting-cutting-reject-checker custom-control-input form-control">
+                        <label class="custom-control-label" for="sorting-cutting-reject-check-'.$dataRejectUltraviolet->no_bagian.'"></label>
                     </div>
                     ';
                     $labelUltraviolets = '
@@ -4310,9 +4324,9 @@ class UltravioletController extends Controller
                 }
                 $check = '
                     <div class="custom-control custom-control-sm custom-checkbox">
-                        <input data-weights="'.$calcReject.'" data-products="'.$dataRejectArray['produk_bahan_baku'].'" data-id="'.$newKey.'" data-idx="'.$newKey.'" id="sorting-cutting-reject-product-check-'.$newKey.'" name="check[]" type="checkbox"
-                            class="sorting-cutting-reject-product-check-'.$newKey.' checker sorting-cutting-reject-product-checker custom-control-input form-control">
-                        <label class="custom-control-label" for="sorting-cutting-reject-product-check-'.$newKey.'"></label>
+                        <input data-weights="'.$calcReject.'" data-products="'.$dataRejectArray['produk_bahan_baku'].'" data-id="'.$newKey.'" data-idx="'.$newKey.'" id="sorting-cutting-reject-check-'.$newKey.'" name="check[]" type="checkbox"
+                            class="sorting-cutting-reject-check-'.$newKey.' checker sorting-cutting-reject-checker custom-control-input form-control">
+                        <label class="custom-control-label" for="sorting-cutting-reject-check-'.$newKey.'"></label>
                     </div>
                 ';
                 $labelUltraviolets = '

@@ -71,7 +71,7 @@
                                                                     class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -506,7 +506,7 @@
             });
             $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
-                var checksackdata = $(this).data('idx');
+                var checksackdata = $(this).data('id');
                 //var url_print_all = '{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, ':data']) }}';
                 var url_print_all = "{{ route('print-label-y-by-product') }}?share_line=:share_line&production=:production&label=:label&number=:number&status=:status";
                 url_print_all = url_print_all.replace(':number', checksackdata);
@@ -569,7 +569,7 @@
                 var weightdata = [];
                 var status = [];
                 $('.checker:checked').each(function(e) {
-                    checksackdata.push($(this).data('idx'));
+                    checksackdata.push($(this).data('id'));
                     products.push($(this).data('products'));
                     weightdata.push($(this).data('weights'));
                     status.push($(this).data('status'));
