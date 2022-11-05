@@ -2378,7 +2378,7 @@
             $(document).on('click', '.finish-printed', function(e) {
                 e.preventDefault();
                 var sid = [];
-                sid.push($(this).data('idx'));
+                sid.push($(this).data('id'));
                 var url_print_all =
                     "{{ route('print-finish-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'data' => ':data']) }}";
                 separator = '-';

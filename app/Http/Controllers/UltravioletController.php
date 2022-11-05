@@ -3252,7 +3252,6 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->select('ultraviolets.*')
                 ->get();
-
             $checkExistsLabel = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
@@ -3669,37 +3668,37 @@ class UltravioletController extends Controller
             ->whereIn('ultraviolets.id', [$arrayData])
             ->whereNotIn('ultraviolets.status',[96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
-            ->get();
-        foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
+            ->first();
+        $updateHistoryPrint[] = [
+            'name_history'=>'Print Finish Ultraviolet',
+            'content_history'=>'Print Finish Ultraviolet - By Product '.$printAllFinishLabel->produk_bahan_baku.', Label '.$printAllFinishLabel->label_ultraviolet.', '.$printAllFinishLabel->hasil_bagi_karung.' Karung.',
+            'alert_history'=>'info',
+            'action_history'=>'printer-fill',
+            'status'=>1,
+            'created_by'=>Auth::user()->id,
+            'created_at'=>Carbon::now(),
+            'updated_by'=>Auth::user()->id,
+            'updated_at'=>Carbon::now()
+        ];
+        /* foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
             $explodedSack[] = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.hasil_bagi_karung')
                 ->first();
-            $updateHistoryPrint[] = [
-                'name_history'=>'Print Finish Ultraviolet',
-                'content_history'=>'Print Finish Ultraviolet - By Product '.$printAllFinishLabel->produk_bahan_baku.', Label '.$printAllFinishLabel->label_ultraviolet.', '.$explodedSack[$key].' Karung.',
-                'alert_history'=>'info',
-                'action_history'=>'printer-fill',
-                'status'=>1,
-                'created_by'=>Auth::user()->id,
-                'created_at'=>Carbon::now(),
-                'updated_by'=>Auth::user()->id,
-                'updated_at'=>Carbon::now()
-            ];
-        }
-        foreach ($explodedSack as $key => $explodedLabel) {
+        } */
+        for ($value = 0; $value < $printAllFinishLabel->hasil_bagi_karung; $value++) {
             $explodedLabelNew = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet')
@@ -3709,7 +3708,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
@@ -3719,18 +3718,23 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
-            for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
+            $dataReturnLabel[] = [
+                'produk_bahan_baku' => $explodedProductNew,
+                'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
+                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1
+            ];
+            /* for($valueKey = 0; $valueKey < $printAllFinishLabel->hasil_bagi_karung; $valueKey++) {
                 $dataReturnLabel[] = [
                     'produk_bahan_baku' => $explodedProductNew,
                     'label_ultraviolet' => $explodedLabelNew.'/'.$valueKey+1,
                     'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1
                 ];
-            }
+            } */
         }
         DB::table('histories')->insert($updateHistoryPrint);
         return view('produksi/share-line/print-semua-finish-ultraviolet',

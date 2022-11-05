@@ -143,7 +143,8 @@ class LabelY implements FromView , WithStyles
             }
         }
         return view('report.label-y', [
-            'printAllFinishLabel' => $printAllFinishLabel
+            'printAllFinishLabel' => $printAllFinishLabel,
+            'dataReturnLabel' => $dataReturnLabel
         ])->with('dataReturnLabel', json_encode($dataReturnLabel, true));
     }
 }

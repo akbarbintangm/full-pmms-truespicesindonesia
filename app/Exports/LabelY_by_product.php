@@ -45,7 +45,7 @@ class LabelY_by_product implements FromView , WithStyles
         return $this;
     }
 
-    public function number($number)
+    public function number(string $number)
     {
         $this->number = $number;
         return $this;
@@ -65,7 +65,6 @@ class LabelY_by_product implements FromView , WithStyles
         $printAllFinishLabel = DB::table('ultraviolets')
             ->join('labels', 'labels.id', 'ultraviolets.id_label')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
-            ->select('ultraviolets.*','raw_materials.nama_bahan_baku')
             ->where('ultraviolets.id_share_line', $this->id)
             ->where('ultraviolets.id_production', $this->idp)
             ->where('ultraviolets.id_label', $this->idl)
@@ -73,26 +72,15 @@ class LabelY_by_product implements FromView , WithStyles
             ->whereIn('ultraviolets.id', [$this->number])
             ->whereNotIn('ultraviolets.status',[96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
-            ->get();
-        foreach($printAllFinishLabel as $key=>$printAllFinishLabel) {
-            $explodedSack[] = DB::table('ultraviolets')
-                ->where('ultraviolets.id_share_line', $this->id)
-                ->where('ultraviolets.id_production', $this->idp)
-                ->where('ultraviolets.id_label', $this->idl)
-                ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $this->number[$key])
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
-                ->pluck('ultraviolets.hasil_bagi_karung')
-                ->first();
-        }
-        foreach ($explodedSack as $key => $explodedLabel) {
+            ->select('ultraviolets.*'/* ,'raw_materials.nama_bahan_baku' */)
+            ->first();
+        for ($value = 0; $value < $printAllFinishLabel->hasil_bagi_karung; $value++) {
             $explodedLabelNew = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $this->id)
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $this->number[$key])
+                ->where('ultraviolets.id', $printAllFinishLabel->id)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet')
@@ -102,7 +90,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $this->number[$key])
+                ->where('ultraviolets.id', $printAllFinishLabel->id)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
@@ -112,34 +100,33 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.id', $this->number[$key])
+                ->where('ultraviolets.id', $printAllFinishLabel->id)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
-            $explodedNettoNew = DB::table('ultraviolets')
+            $explodedSackNew = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $this->id)
                 ->where('ultraviolets.id_production', $this->idp)
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
-                ->where('ultraviolets.id', $this->number[$key])
+                ->where('ultraviolets.id', $printAllFinishLabel->id)
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.ketentuan_karung')
                 ->first();
-            for($valueKey = 0; $valueKey < $explodedSack[$key]; $valueKey++) {
-                $dataReturnLabel[] = [
-                    'produk_bahan_baku' => $explodedProductNew,
-                    'label_ultraviolet' => $explodedLabelNew.'/'.$valueKey+1,
-                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1,
-                    'ketentuan_karung' => $explodedNettoNew
-                ];
-            }
+            $dataReturnLabel[] = [
+                'produk_bahan_baku' => $explodedProductNew,
+                'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
+                'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1,
+                'ketentuan_karung' => $explodedSackNew
+            ];
         }
         return view('report.label-y', [
             'printAllFinishLabel' => $printAllFinishLabel,
             'dataReturnLabel' => $dataReturnLabel
         ])->with('dataReturnLabel', json_encode($dataReturnLabel, true));
+
     }
 }
