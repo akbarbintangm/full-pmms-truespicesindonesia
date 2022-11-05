@@ -3252,6 +3252,7 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->select('ultraviolets.*')
                 ->get();
+
             $checkExistsLabel = DB::table('ultraviolets')
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
@@ -3268,109 +3269,113 @@ class UltravioletController extends Controller
             } else {
                 if(($request['data_finish'] != null) || ($request['data_finish'])) {
                     foreach($viewPrintAllFinishLabel as $key=>$viewPrintAllFinishLabel) {
-                        $pluckProductName = abbreviate($viewPrintAllFinishLabel->produk_bahan_baku);
-                        $setProductCode = Str::upper($pluckProductName);
-                        $setCodeFinish = 'Y';
-                        $pluckLabel = DB::table('labels')
-                            ->where('labels.id', $idl)
-                            ->pluck('labels.label')
-                            ->first();
-                        $pluckDate = DB::table('share_lines')
-                            ->where('share_lines.id', $id)
-                            ->where('share_lines.id_production', $idp)
-                            ->where('share_lines.id_label', $idl)
-                            ->pluck('share_lines.created_at')
-                            ->first();
-                        $newDate = Carbon::parse($pluckDate)->format('dmy');
-                        $pluckShareLine = DB::table('share_lines')
-                            ->where('share_lines.id', $id)
-                            ->where('share_lines.id_production', $idp)
-                            ->where('share_lines.id_label', $idl)
-                            ->pluck('share_lines.line')
-                            ->first();
-                        $setCodeIO = 'i';
-                        $pluckShift = DB::table('share_lines')
-                            ->where('share_lines.id', $id)
-                            ->where('share_lines.id_production', $idp)
-                            ->where('share_lines.id_label', $idl)
-                            ->pluck('share_lines.shift')
-                            ->first();
-                        $replaceLabel = str_replace(['/'], '.', $pluckLabel);
-                        $explodedLabel = explode('.', $replaceLabel);
-                        $newLabelUltraviolet = $setCodeFinish.'.'.$setProductCode.'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine.$setCodeIO.'.'.$pluckShift;
-                        $newLabelBarcodeUltraviolet = $setCodeFinish.$setProductCode.$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine.$setCodeIO.$pluckShift;
-                        $totalWeights = $viewPrintAllFinishLabel->berat_netto_ultraviolet;
-                        $idLoop = $viewPrintAllFinishLabel->no_bagian;
-                        $BladeElement = '
-                            <div class="card card-preview loop-print-finish" data-id="'.$idLoop.'" data-label="'.$newLabelUltraviolet.'">
-                                <div class="card-inner">
-                                    <div class="text-primary bg-white font-weight-bold mb-3 row">
-                                        <div class="col-lg">
-                                            <h3>
-                                                <em class="icon ni ni-scan mr-2"></em><b class="data-label">'.$newLabelUltraviolet.'/1</b>
-                                            </h3>
-                                        </div>
-                                        <div class="col-lg">
-                                            <h3>
-                                                <em class="icon ni ni-scan mr-2"></em><b class="total-weights">'.$totalWeights.'</b> Kg
-                                            </h3>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-lg">
-                                            <div class="form-group">
-                                                <label class="form-label">Ketentuan Karung (Kg)</label>
-                                                <div class="form-control-wrap">
-                                                    <select class="form-select form-control sack-select" id="sack-select-'.$idLoop.'" data-search="on">
-                                                        <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
-                                                        <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                        <option value="10">10 Kg</option>
-                                                        <optgroup label="Shell"></optgroup>
-                                                        <option value="15">15 Kg</option>
-                                                        <optgroup label="Pala"></optgroup>
-                                                        <option value="25">25 Kg</option>
-                                                        <option value="50">50 Kg</option>
-                                                    </select>
-                                                </div>
+                        if($viewPrintAllFinishLabel->berat_netto_ultraviolet >= 10) {
+                            $pluckProductName = abbreviate($viewPrintAllFinishLabel->produk_bahan_baku);
+                            $setProductCode = Str::upper($pluckProductName);
+                            $setCodeFinish = 'Y';
+                            $pluckLabel = DB::table('labels')
+                                ->where('labels.id', $idl)
+                                ->pluck('labels.label')
+                                ->first();
+                            $pluckDate = DB::table('share_lines')
+                                ->where('share_lines.id', $id)
+                                ->where('share_lines.id_production', $idp)
+                                ->where('share_lines.id_label', $idl)
+                                ->pluck('share_lines.created_at')
+                                ->first();
+                            $newDate = Carbon::parse($pluckDate)->format('dmy');
+                            $pluckShareLine = DB::table('share_lines')
+                                ->where('share_lines.id', $id)
+                                ->where('share_lines.id_production', $idp)
+                                ->where('share_lines.id_label', $idl)
+                                ->pluck('share_lines.line')
+                                ->first();
+                            $setCodeIO = 'i';
+                            $pluckShift = DB::table('share_lines')
+                                ->where('share_lines.id', $id)
+                                ->where('share_lines.id_production', $idp)
+                                ->where('share_lines.id_label', $idl)
+                                ->pluck('share_lines.shift')
+                                ->first();
+                            $replaceLabel = str_replace(['/'], '.', $pluckLabel);
+                            $explodedLabel = explode('.', $replaceLabel);
+                            $newLabelUltraviolet = $setCodeFinish.'.'.$setProductCode.'.'.$explodedLabel[2].'.'.$explodedLabel[3].'/'.$newDate.'/'.$pluckShareLine.$setCodeIO.'.'.$pluckShift;
+                            $newLabelBarcodeUltraviolet = $setCodeFinish.$setProductCode.$explodedLabel[2].$explodedLabel[3].$newDate.$pluckShareLine.$setCodeIO.$pluckShift;
+                            $totalWeights = $viewPrintAllFinishLabel->berat_netto_ultraviolet;
+                            $idLoop = $viewPrintAllFinishLabel->no_bagian;
+                            $BladeElement = '
+                                <div class="card card-preview loop-print-finish" data-id="'.$idLoop.'" data-label="'.$newLabelUltraviolet.'">
+                                    <div class="card-inner">
+                                        <div class="text-primary bg-white font-weight-bold mb-3 row">
+                                            <div class="col-lg">
+                                                <h3>
+                                                    <em class="icon ni ni-scan mr-2"></em><b class="data-label">'.$newLabelUltraviolet.'/1</b>
+                                                </h3>
+                                            </div>
+                                            <div class="col-lg">
+                                                <h3>
+                                                    <em class="icon ni ni-scan mr-2"></em><b class="total-weights">'.$totalWeights.'</b> Kg
+                                                </h3>
                                             </div>
                                         </div>
-                                        <div class="col-lg">
-                                            <div class="form-group">
-                                                <label class="form-label">Hasil Pembagian</label>
-                                                <div class="input-group">
-                                                    <input type="number" name="total_sack" id="total-sack-'.$idLoop.'" class="total-sack form-control" placeholder="0" readonly>
-                                                    <div class="input-group-append">
-                                                        <span class="input-group-text">Karung
-                                                        </span>
+                                        <div class="row">
+                                            <div class="col-lg">
+                                                <div class="form-group">
+                                                    <label class="form-label">Ketentuan Karung (Kg)</label>
+                                                    <div class="form-control-wrap">
+                                                        <select class="form-select form-control sack-select" id="sack-select-'.$idLoop.'" data-search="on">
+                                                            <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
+                                                            <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                            <option value="10">10 Kg</option>
+                                                            <optgroup label="Shell"></optgroup>
+                                                            <option value="15">15 Kg</option>
+                                                            <optgroup label="Pala"></optgroup>
+                                                            <option value="25">25 Kg</option>
+                                                            <option value="50">50 Kg</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg">
+                                                <div class="form-group">
+                                                    <label class="form-label">Hasil Pembagian</label>
+                                                    <div class="input-group">
+                                                        <input type="number" name="total_sack" id="total-sack-'.$idLoop.'" class="total-sack form-control" placeholder="0" readonly>
+                                                        <div class="input-group-append">
+                                                            <span class="input-group-text">Karung
+                                                            </span>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <br>
-                                    <div class="form-group">
-                                        <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
-                                        <div class="card card-preview bg-transparent text-light">
-                                            <div class="card-inner text-center text-light">
-                                                <h3 class="text-light">
-                                                    <span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
-                                                </h3>
+                                        <br>
+                                        <div class="form-group">
+                                            <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                            <div class="card card-preview bg-transparent text-light">
+                                                <div class="card-inner text-center text-light">
+                                                    <h3 class="text-light">
+                                                        <span class="h4 text-secondary labelDisabled"><b class="residual-quotient">0</b> Kg</span>
+                                                    </h3>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        ';
-                        $blade[] = [
-                            'id' => $idLoop,
-                            'data_labels' => $newLabelUltraviolet,
-                            'total_weights' => $totalWeights,
-                            'elements' => $BladeElement
-                        ];
+                            ';
+                            $blade[] = [
+                                'id' => $idLoop,
+                                'data_labels' => $newLabelUltraviolet,
+                                'total_weights' => $totalWeights,
+                                'elements' => $BladeElement
+                            ];
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Data Kurang Dari 10 Kg!']);
+                        }
                     }
                     return json_encode(['code' => 1, 'message' => 'Data View Berhasil', 'elements' => $blade]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau belum dipilih!']);
+                    return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau kurang dari 10 Kg, ataupun belum dipilih!']);
                 }
             }
         } else {
@@ -3661,7 +3666,7 @@ class UltravioletController extends Controller
             ->where('ultraviolets.id_production', $idp)
             ->where('ultraviolets.id_label', $idl)
             ->where('ultraviolets.status_sorting', 1)
-            ->whereIn('ultraviolets.no_bagian', [$arrayData])
+            ->whereIn('ultraviolets.id', [$arrayData])
             ->whereNotIn('ultraviolets.status',[96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->get();
@@ -3671,7 +3676,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData[$key])
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.hasil_bagi_karung')
@@ -3694,7 +3699,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData[$key])
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet')
@@ -3704,7 +3709,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData[$key])
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
@@ -3714,7 +3719,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
                 ->where('ultraviolets.status_sorting', 1)
-                ->where('ultraviolets.no_bagian', $arrayData[$key])
+                ->where('ultraviolets.id', $arrayData[$key])
                 ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')

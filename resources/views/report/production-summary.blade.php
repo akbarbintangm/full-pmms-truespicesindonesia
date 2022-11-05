@@ -396,55 +396,61 @@
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         PRODUK</th>
                 </tr>
+                @foreach (json_decode($dataSummaryProduct) as $key => $dataSummaryProduct)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryProduct->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryProduct->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryProduct->deviation }}</td>
+                    </tr>
+                @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000" align="center">Nutmeg 80/85</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">-</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalSummaryProduct }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalPercentsSummaryProduct }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         BY PRODUK</th>
                 </tr>
+                @foreach (json_decode($dataSummaryByProduct) as $key => $dataSummaryByProduct)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryByProduct->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryByProduct->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryByProduct->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryByProduct->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryByProduct->deviation }}</td>
+                    </tr>
+                @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000" align="center">Jamur</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">-</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalSummaryByProduct }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalPercentsSummaryByProduct }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
                         PENYUSUTAN</th>
                 </tr>
+                @foreach (json_decode($dataSummaryShrinked) as $key => $dataSummaryShrinked)
+                    <tr>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryShrinked->product }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryShrinked->target }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryShrinked->netto }}</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryShrinked->percent }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataSummaryShrinked->deviation }}</td>
+                    </tr>
+                @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000" align="center">Penyusutan</th>
-                    <td style="border: 1px solid #000000" align="center">-</td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                    <td style="border: 1px solid #000000" align="center"></td>
-                </tr>
-                <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">-</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalSummaryShrinkAll }} KG</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">{{ $subTotalPercentsSummaryShrinkAll }} %</td>
+                    <td style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center"></td>
                 </tr>
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center" colspan="5">
@@ -461,8 +467,8 @@
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">SUB TOTAL</th>
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">-</td>
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
+                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00 %</td>
+                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00 %</td>
                 </tr>
             </tbody>
         </table>
@@ -483,9 +489,9 @@
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#C0DAD9;" align="center">TOTAL PROSES PRODUKSI</th>
                     <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">-</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
-                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00%</td>
+                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">{{ $subTotalProduction }}</td>
+                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">{{ $subTotalPercentsTotalProduction }} %</td>
+                    <td style="border: 1px solid #000000;background-color:#C0DAD9;" align="center">0,00 %</td>
                 </tr>
             </tbody>
         </table>
