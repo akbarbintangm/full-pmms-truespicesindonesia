@@ -7,5 +7,7 @@
         Reprocess
     @elseif($status == 3)
         UV
+    @elseif($status == 9)
+        UV (Print)
     @endif
 </span>
