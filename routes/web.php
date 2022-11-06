@@ -409,6 +409,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/print/labels/y', 'label_y')->name('print-label-y');
         Route::get('/reports/print/labels/y/by-product', 'label_y_byproduct')->name('print-label-y-by-product');
         Route::get('/reports/print/labels/z', 'label_z')->name('print-label-z');
+        Route::get('/reports/print/labels/y-z', 'label_y_z')->name('print-label-y-z');
         /* Incoming */
         Route::get('/reports/incoming/global', 'incoming_global')->name('incoming-global');
         Route::get('/reports/incoming/summary', 'incoming_summary')->name('incoming-summary');

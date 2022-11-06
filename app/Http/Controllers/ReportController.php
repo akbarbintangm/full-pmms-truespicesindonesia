@@ -15,6 +15,7 @@ use App\Exports\WIPReports;
 use App\Exports\LabelX;
 use App\Exports\LabelY;
 use App\Exports\LabelY_by_product;
+use App\Exports\LabelYZ;
 use App\Exports\LabelZ;
 use App\Exports\ProductionReportsSummary;
 
@@ -63,6 +64,16 @@ class ReportController extends Controller
             return $printExcel;
         }
     }
+
+    public function label_y_z(Request $request)
+    {
+        $number = str_replace('-',',',$request['number']);
+        $numbers = explode(',',$number);
+        $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
+        $printExcel = (new LabelYZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Reject Label Y & Z - Tidak di UV | '.$fetchLabel.'.xlsx');
+        if($printExcel) { return $printExcel; }
+    }
+
 
     public function label_z(Request $request)
     {

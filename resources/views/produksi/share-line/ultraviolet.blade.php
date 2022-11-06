@@ -445,6 +445,14 @@
                                                         </div>
                                                     </div>
                                                     <div class="tab-pane" id="tab-history">
+                                                        <div class="row">
+                                                            <div class="col text-right">
+                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                    <em class="icon ni ni-printer"></em>
+                                                                    <span>Print Label (Y)</span>
+                                                                </button>
+                                                            </div>
+                                                        </div>
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-history">
                                                                 <thead>
@@ -503,7 +511,7 @@
                                                     <div class="tab-pane" id="tab-not-passed">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class=" btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
@@ -1204,7 +1212,7 @@
             var table_finish = $('.table-finish').DataTable();
             var table_reject_product = $('.table-reject-product').DataTable();
             var table_finish_ultraviolet = $('.table-ultraviolet-finish').DataTable();
-            var table_not_ultraviolet = $('.table-ultraviolet-finish').DataTable();
+            var table_not_ultraviolet = $('.table-not-ultraviolet').DataTable();
             table_finish.destroy();
             table_reject_product.destroy();
             table_finish_ultraviolet.destroy();
@@ -2115,6 +2123,24 @@
                 $('.reject-check-all').prop('checked', false);
             });
             $(document).on('click', '.button-cancel-print', function(e) {
+                e.preventDefault();
+                e.preventDefault();
+                reloadTableFinish();
+                reloadTableRejectProduct();
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-history').DataTable().ajax.reload(null, false);
+                $('.table-not-passed').DataTable().ajax.reload(null, false);
+                $('.table-transfer').DataTable().ajax.reload(null, false);
+                reloadTableFinishUV();
+                reloadCountUltraviolet();
+                reloadSumFinishSortingCutting();
+                reloadSumFinishUltraviolet();
+                reloadSumRejectUltraviolet();
+                reloadTableNotUV();
+                $('.ultraviolet-finish-check-all').prop('checked', false);
+                $('.reject-check-all').prop('checked', false);
+            });
+            $(document).on('click', '.print-all-finish', function(e) {
                 e.preventDefault();
                 e.preventDefault();
                 reloadTableFinish();
@@ -3173,12 +3199,19 @@
                 $('.checker:checked').each(function(e) {
                     checksackdata.push($(this).data('id'));
                 });
+                //separator = '-';
+                //var new_checksackdata = checksackdata.join(separator);
+                //var url_print_all = "{{ route('print-not-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'data' => ':data']) }}";
+                //url_print_all = url_print_all.replace(':data', new_checksackdata);
+                var url_print_all = "{{ route('print-label-y-z') }}?share_line=:share_line&production=:production&label=:label&number=:number";
                 separator = '-';
                 var new_checksackdata = checksackdata.join(separator);
-                var url_print_all =
-                    "{{ route('print-not-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label, 'data' => ':data']) }}";
-                url_print_all = url_print_all.replace(':data', new_checksackdata);
-                centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                url_print_all = url_print_all.replace(':number', new_checksackdata);
+                url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
+                url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
+                url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
+                //centeredPopup(url_print_all, 'myWindow', '1024', '600', 'yes');
+                location.href = url_print_all;
                 reloadTableFinish();
                 reloadTableRejectProduct();
                 $('.table-reject').DataTable().ajax.reload(null, false);
@@ -3196,7 +3229,7 @@
                 Swal.fire({
                     position: 'top-end',
                     icon: 'success',
-                    title: 'Print Label berhasil, cek Jendela Print',
+                    title: 'Print Label Tidak di UV berhasil, cek Jendela Print',
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true

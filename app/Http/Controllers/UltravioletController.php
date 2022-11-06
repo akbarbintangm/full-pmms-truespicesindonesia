@@ -481,7 +481,6 @@ class UltravioletController extends Controller
                         ->whereNot('cuttings.berat_netto_cutting',0) */
                         ->whereNot('cuttings.susut_cutting',null)
                         ->whereNotIn('cuttings.status',[95,96,97,98,99])
-                        ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
                     $calcFinish = $dataFinishSorting + $dataFinishCutting;
@@ -3450,7 +3449,7 @@ class UltravioletController extends Controller
         }
     }
 
-     public function store_not_ultraviolet(Request $request,$id,$idp,$idl/* ,$sid */)
+    public function store_not_ultraviolet(Request $request,$id,$idp,$idl/* ,$sid */)
     {
         if ($request->ajax()) {
             $requestProduct = $request['produk_bahan_baku'];

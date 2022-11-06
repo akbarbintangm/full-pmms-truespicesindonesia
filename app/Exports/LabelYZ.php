@@ -1,0 +1,81 @@
+<?php
+
+namespace App\Exports;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
+
+use Illuminate\Contracts\View\View;
+use Maatwebsite\Excel\Concerns\FromQuery;
+use Maatwebsite\Excel\Concerns\FromView;
+use Maatwebsite\Excel\Concerns\WithDrawings;
+use Maatwebsite\Excel\Concerns\Exportable;
+use Maatwebsite\Excel\Concerns\WithStyles;
+use Maatwebsite\Excel\Concerns\FromCollection;
+use PhpOffice\PhpSpreadsheet\Worksheet\Drawing;
+use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+
+class LabelYZ implements FromView , WithStyles
+{
+    use Exportable;
+
+    public function share_line(int $id)
+    {
+        $this->id = $id;
+        return $this;
+    }
+
+    public function production(int $idp)
+    {
+        $this->idp = $idp;
+        return $this;
+    }
+
+    public function label(int $idl)
+    {
+        $this->idl = $idl;
+        return $this;
+    }
+
+    public function number($number)
+    {
+        $this->number = $number;
+        return $this;
+    }
+
+    public function styles(Worksheet $sheet)
+    {
+        foreach (range('A', 'D') as $column) {
+            $sheet->getColumnDimension($column)->setAutoSize(true);
+        }
+        $sheet->setTitle('Label Y & Z - Tidak di UV');
+        return $sheet;
+    }
+
+    public function view(): View
+    {
+        $printAllNotUVLabel = DB::table('ultraviolets')
+            ->join('labels', 'labels.id', 'ultraviolets.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('ultraviolets.*','raw_materials.nama_bahan_baku')
+            ->where('ultraviolets.id_share_line', $this->id)
+            ->where('ultraviolets.id_production', $this->idp)
+            ->where('ultraviolets.id_label', $this->idl)
+            ->where('ultraviolets.status_final',1)
+            ->whereIn('ultraviolets.id', $this->number)
+            ->whereIn('ultraviolets.status',[95])
+            ->whereIn('ultraviolets.status_ultraviolet',[95])
+            ->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[0,1,96,97,98,99])
+            ->get();
+        return view('report.label-y-z', ['printAllNotUVLabel' => $printAllNotUVLabel]);
+    }
+}
