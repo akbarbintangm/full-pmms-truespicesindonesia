@@ -67,11 +67,17 @@ class ReportController extends Controller
 
     public function label_y_z(Request $request)
     {
+        $statusRequest = $request['status'];
         $number = str_replace('-',',',$request['number']);
         $numbers = explode(',',$number);
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new LabelYZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->download('Reject Label Y & Z - Tidak di UV | '.$fetchLabel.'.xlsx');
-        if($printExcel) { return $printExcel; }
+        if($statusRequest == 'ultraviolet') {
+            $printExcel = (new LabelYZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Label Y & Z - Tidak di UV | '.$fetchLabel.'.xlsx');
+            if($printExcel) { return $printExcel; }
+        } else if($statusRequest == 'residual') {
+            $printExcel = (new LabelYZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Label Y - Tidak di UV | '.$fetchLabel.'.xlsx');
+            if($printExcel) { return $printExcel; }
+        }
     }
 
 

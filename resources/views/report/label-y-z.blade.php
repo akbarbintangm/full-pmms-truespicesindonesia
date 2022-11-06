@@ -65,14 +65,24 @@
                     <th>By Product</th>
                     <th>Label Detail</th>
                     <th>Code Barcode</th>
+                    <th>Berat Netto (Kg)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
-                @foreach ($printAllNotUVLabel as $printAllNotUVLabel)
+                {{-- @foreach ($printAllNotUVLabel as $printAllNotUVLabel)
                     <tr>
                         <td>{{ $printAllNotUVLabel->produk_bahan_baku }}</td>
                         <td>{{ $printAllNotUVLabel->label_ultraviolet }}</td>
                         <td>{{ $printAllNotUVLabel->label_ultraviolet_barcode }}</td>
+                        <td>{{ $printAllNotUVLabel->ketentuan_karung }}</td>
+                    </tr>
+                @endforeach --}}
+                @foreach (json_decode($dataReturnLabel) as $dataReturnLabel)
+                    <tr>
+                        <td>{{ $dataReturnLabel->produk_bahan_baku }}</td>
+                        <td>{{ $dataReturnLabel->label_ultraviolet }}</td>
+                        <td>{{ $dataReturnLabel->label_ultraviolet_barcode }}</td>
+                        <td>{{ $dataReturnLabel->ketentuan_karung }}</td>
                     </tr>
                 @endforeach
             </tbody>

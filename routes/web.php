@@ -353,6 +353,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/reject', 'get_reject_ultraviolet')->name('reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/shrink', 'get_shrink_ultraviolet')->name('shrink-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/product/total-weight', 'get_total_weight_product')->name('get-total-weight-product');
+
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/get-complete-not-ultraviolet', 'get_complete_not_ultraviolet')->name('complete-not-ultraviolet');
+
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/get-complete-finish', 'get_complete_finish_ultraviolet')->name('complete-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-finish', 'get_all_finish_ultraviolet')->name('all-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/all-transfer-merging', 'get_all_transfer_merging_ultraviolet')->name('all-transfer-merging-ultraviolet');
@@ -369,6 +372,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/view', 'view_print_finish_ultraviolet')->name('view-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
+
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/not-ultraviolet/view', 'view_print_not_ultraviolet')->name('view-print-not-ultraviolet');
+        Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/not-ultraviolet/store', 'store_print_not_ultraviolet')->name('store-print-not-ultraviolet');
+
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/{data}', 'print_finish_ultraviolet')->name('print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/{data}', 'print_reject_ultraviolet')->name('print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject-product/{data}', 'print_reject_product_ultraviolet')->name('print-reject-product-ultraviolet');

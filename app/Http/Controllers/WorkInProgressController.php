@@ -54,6 +54,8 @@ class WorkInProgressController extends Controller
                             ->where('ultraviolets.status_sorting',1)
                             ->where('ultraviolets.status_final',1)
                             ->where('ultraviolets.status',0)
+                            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                             ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -66,6 +68,8 @@ class WorkInProgressController extends Controller
                         ->where('ultraviolets.status_sorting',1)
                         ->where('ultraviolets.status_final',1)
                         ->where('ultraviolets.status',0)
+                        ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                        ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                         ->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")
                         ->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
                         ->get();
@@ -94,6 +98,8 @@ class WorkInProgressController extends Controller
                     ->where('ultraviolets.status_sorting',1)
                     ->where('ultraviolets.status_final',1)
                     ->where('ultraviolets.status',0)
+                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->first();
                 $formatted_tags = [];
                 for ($data = 0; $data < $tags->hasil_bagi_karung; $data++) {
@@ -126,6 +132,8 @@ class WorkInProgressController extends Controller
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.status',0)
+                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")
                 ->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
                 ->first();
@@ -241,22 +249,22 @@ class WorkInProgressController extends Controller
     {
         if ($request->ajax()) {
             $dataWIP = DB::table('work_in_progress')
-                                ->join('ultraviolets','ultraviolets.id','work_in_progress.id_ultraviolet')
-                                ->join('pallet_productions','pallet_productions.id','work_in_progress.id_pallet_production')
-                                ->join('users as users1','users1.id','work_in_progress.created_by')
-                                ->select(
-                                    'work_in_progress.id',
-                                    'work_in_progress.id_ultraviolet',
-                                    'work_in_progress.id_pallet_production',
-                                    'ultraviolets.label_ultraviolet',
-                                    'ultraviolets.produk_bahan_baku',
-                                    'pallet_productions.pallet_code',
-                                    'work_in_progress.total_karung',
-                                    'work_in_progress.max_contains',
-                                    'work_in_progress.status_contains',
-                                    'work_in_progress.status',
-                                    'work_in_progress.created_at',
-                                    'users1.name as created_by');
+                ->join('ultraviolets','ultraviolets.id','work_in_progress.id_ultraviolet')
+                ->join('pallet_productions','pallet_productions.id','work_in_progress.id_pallet_production')
+                ->join('users as users1','users1.id','work_in_progress.created_by')
+                ->select(
+                    'work_in_progress.id',
+                    'work_in_progress.id_ultraviolet',
+                    'work_in_progress.id_pallet_production',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.produk_bahan_baku',
+                    'pallet_productions.pallet_code',
+                    'work_in_progress.total_karung',
+                    'work_in_progress.max_contains',
+                    'work_in_progress.status_contains',
+                    'work_in_progress.status',
+                    'work_in_progress.created_at',
+                    'users1.name as created_by');
             return Datatables::of($dataWIP)
                     ->addIndexColumn()
                     ->addColumn('code_pallet', function($row){

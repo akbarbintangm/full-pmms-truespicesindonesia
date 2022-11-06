@@ -523,6 +523,75 @@ class UltravioletController extends Controller
         }
     }
 
+    public function get_complete_not_ultraviolet(Request $request,$id,$idp,$idl)
+    {
+        if ($request->ajax()) {
+            $dataNotUltraviolet = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->join('productions', 'productions.id', 'ultraviolets.id_production')
+                ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                ->select(
+                    'ultraviolets.id',
+                    'ultraviolets.id_share_line',
+                    'ultraviolets.id_production',
+                    'ultraviolets.id_label',
+                    'ultraviolets.no_bagian',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.total_berat',
+                    'ultraviolets.status',
+                    'ultraviolets.status_wip',
+                    'ultraviolets.created_at'
+                )->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.id_share_line',$id)
+                ->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label',$idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [95])
+                ->whereIn('ultraviolets.status', [95])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [0,1,96,97,98])
+                ->whereNot('ultraviolets.label_ultraviolet', null)
+                ->whereNot('ultraviolets.label_ultraviolet_barcode', null);
+            return Datatables::of($dataNotUltraviolet)
+                ->addIndexColumn()
+                ->addColumn('check', function ($row) {
+                    return '
+                        <div class="custom-control custom-control-sm custom-checkbox">
+                            <input data-id="'.$row->id.'" data-idx="'.$row->no_bagian.'" id="not-ultraviolet-complete-check-'.$row->id.'" name="check[]" type="checkbox"
+                                class="not-ultraviolet-complete-check-'.$row->id.' checker not-ultraviolet-complete-checker custom-control-input form-control">
+                            <label class="custom-control-label" for="not-ultraviolet-complete-check-'.$row->id.'"></label>
+                        </div>
+                    ';
+                })
+                ->addColumn('number', function ($row) {
+                    return $row->id;
+                })
+                ->addColumn('product', function ($row) {
+                    return $row->produk_bahan_baku;
+                })
+                ->addColumn('total_berat', function ($row) {
+                    return $row->total_berat.' Kg';
+                })
+                ->addColumn('status', function ($row) {
+                    if($row->status_wip == '0') {
+                        return '
+                            <span class="badge badge-circle badge-danger text-light">
+                                UV
+                            </span>
+                        ';
+                    } else {
+                        return '
+                            <span class="badge badge-circle badge-success text-dark">
+                                WIP
+                            </span>
+                        ';
+                    }
+                })
+                ->rawColumns(['check','number','product','total_berat','status'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
     public function get_all_finish_ultraviolet(Request $request,$id,$idp,$idl)
     {
         if ($request->ajax()) {
@@ -1640,11 +1709,19 @@ class UltravioletController extends Controller
                         <input type="hidden" id="print-value" class="print-value" data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" data-status-sorting="'.$dataNotUVUltraviolet->status_sorting.'" hidden>
                         <b id="total-weight-'.$dataNotUVUltraviolet->id.'" class="total-weight">'.$dataNotUVUltraviolet->total_berat.'</b> Kg
                     ';
-                    $statusUV = '
-                        <span class="badge badge-circle badge-danger text-light">
-                            UV
-                        </span>
-                    ';
+                    if($dataNotUVUltraviolet->status_wip == '0') {
+                        $statusUV = '
+                            <span class="badge badge-circle badge-danger text-light">
+                                UV
+                            </span>
+                        ';
+                    } else {
+                        $statusUV = '
+                            <span class="badge badge-circle badge-success text-light">
+                                WIP
+                            </span>
+                        ';
+                    }
                     if($dataNotUVUltraviolet->label_ultraviolet != null || $dataNotUVUltraviolet->label_ultraviolet_barcode != null) {
                         $save = '
                             <button data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" id="not-ultraviolet-printed-button-'.$dataNotUVUltraviolet->id.'" class="text-light not-ultraviolet-printed btn btn-md btn-primary mb-3 text-right btn-block">
@@ -3787,6 +3864,188 @@ class UltravioletController extends Controller
         }
     }
 
+    public function view_print_not_ultraviolet(Request $request,$id,$idp,$idl)
+    {
+        if ($request->ajax()) {
+            $viewPrintAllNotUltravioletLabel = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line',$id)
+                ->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label',$idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
+                ->whereIn('ultraviolets.id',$request['data_not_ultraviolet'])
+                ->whereIn('ultraviolets.status',[95])
+                ->whereIn('ultraviolets.status_ultraviolet',[95])
+                ->whereNot('ultraviolets.label_ultraviolet',null)
+                ->whereNot('ultraviolets.label_ultraviolet_barcode',null)
+                ->select('ultraviolets.*')
+                ->get();
+            $checkExistsLabel = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line',$id)
+                ->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label',$idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final',1)
+                ->whereIn('ultraviolets.id',$request['data_not_ultraviolet'])
+                ->whereIn('ultraviolets.status',[95])
+                ->whereIn('ultraviolets.status_ultraviolet',[95])
+                ->whereNot('ultraviolets.label_ultraviolet',null)
+                ->whereNot('ultraviolets.label_ultraviolet_barcode',null)
+                ->pluck('ultraviolets.ketentuan_karung','ultraviolets.hasil_bagi_karung','ultraviolets.sisa_hasil_berat')
+                ->first();
+            if($checkExistsLabel != null) {
+                return json_encode(['code' => 2, 'message' => 'Sudah dibagi karung, lihat jendela print.']);
+            } else {
+                if(($request['data_not_ultraviolet'] != null) || ($request['data_not_ultraviolet'])) {
+                    foreach($viewPrintAllNotUltravioletLabel as $key=>$viewPrintAllNotUltravioletLabel) {
+                        if($viewPrintAllNotUltravioletLabel->berat_netto_ultraviolet >= 10) {
+                            $newLabelUltraviolet = $viewPrintAllNotUltravioletLabel->label_ultraviolet;
+                            $newLabelBarcodeUltraviolet = $viewPrintAllNotUltravioletLabel->label_ultraviolet_barcode;
+                            $totalWeights = $viewPrintAllNotUltravioletLabel->berat_netto_ultraviolet;
+                            $idLoop = $viewPrintAllNotUltravioletLabel->id;
+                            $BladeElement = '
+                                <div class="card card-preview loop-print-not-ultraviolet" data-id="'.$idLoop.'" data-label="'.$newLabelUltraviolet.'">
+                                    <div class="card-inner">
+                                        <div class="text-primary bg-white font-weight-bold mb-3 row">
+                                            <div class="col-lg">
+                                                <h3>
+                                                    <em class="icon ni ni-scan mr-2"></em><b class="data-label-not-ultraviolet">'.$newLabelUltraviolet.'/1</b>
+                                                </h3>
+                                            </div>
+                                            <div class="col-lg">
+                                                <h3>
+                                                    <em class="icon ni ni-scan mr-2"></em><b class="total-weights-not-ultraviolet">'.$totalWeights.'</b> Kg
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg">
+                                                <div class="form-group">
+                                                    <label class="form-label">Ketentuan Karung (Kg)</label>
+                                                    <div class="form-control-wrap">
+                                                        <select class="form-select form-control sack-select-not-ultraviolet" id="sack-select-not-ultraviolet-'.$idLoop.'" data-search="on">
+                                                            <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
+                                                            <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                            <option value="10">10 Kg</option>
+                                                            <optgroup label="Shell"></optgroup>
+                                                            <option value="15">15 Kg</option>
+                                                            <optgroup label="Pala"></optgroup>
+                                                            <option value="25">25 Kg</option>
+                                                            <option value="50">50 Kg</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg">
+                                                <div class="form-group">
+                                                    <label class="form-label">Hasil Pembagian</label>
+                                                    <div class="input-group">
+                                                        <input type="number" name="total_sack" id="total-sack-not-ultraviolet-'.$idLoop.'" class="total-sack-not-ultraviolet form-control" placeholder="0" readonly>
+                                                        <div class="input-group-append">
+                                                            <span class="input-group-text">Karung
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <br>
+                                        <div class="form-group">
+                                            <label class="form-label">Sisa Hasil Pembagian <span><em class="icon ni ni-info" data-toggle="tooltip" title="Sisa Hasil akan"></em></span></label>
+                                            <div class="card card-preview bg-transparent text-light">
+                                                <div class="card-inner text-center text-light">
+                                                    <h3 class="text-light">
+                                                        <span class="h4 text-secondary labelDisabled"><b class="residual-quotient-not-ultraviolet">0</b> Kg</span>
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ';
+                            $blade[] = [
+                                'id' => $idLoop,
+                                'data_labels' => $newLabelUltraviolet,
+                                'total_weights' => $totalWeights,
+                                'elements' => $BladeElement
+                            ];
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Data Kurang Dari 10 Kg!']);
+                        }
+                    }
+                    return json_encode(['code' => 1, 'message' => 'Data View Berhasil', 'elements' => $blade]);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau kurang dari 10 Kg, ataupun belum dipilih!']);
+                }
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function store_print_not_ultraviolet(Request $request,$id,$idp,$idl)
+    {
+        if ($request->ajax()) {
+            $idUV = $request['id'];
+            //$totalWeights = $request['total_weights'];
+            $sackSelect = $request['sack_select'];
+            $totalSack = $request['total_sack'];
+            $residualQuotient = $request['residual_quotient'];
+            //$dataLabel = $request['data_label'];
+            foreach($idUV as $key=>$idUV) {
+                $idUVExplode = explode(',',$idUV);
+                $productLabel = DB::table('ultraviolets')
+                    ->where('ultraviolets.id_share_line',$id)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.id',$idUVExplode)
+                    ->whereIn('ultraviolets.status',[95])
+                    ->whereIn('ultraviolets.status_ultraviolet',[95])
+                    ->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[0,1,96,97,98,99])
+                    ->select('ultraviolets.*')
+                    ->first();
+                $updateLastUV[] = DB::table('ultraviolets')
+                    ->where('ultraviolets.id_share_line',$id)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.id',$idUVExplode)
+                    ->whereIn('ultraviolets.status',[95])
+                    ->whereIn('ultraviolets.status_ultraviolet',[95])
+                    ->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[0,1,96,97,98,99])
+                    ->update(array(
+                        'ketentuan_karung' => $sackSelect[$key],
+                        'hasil_bagi_karung' => $totalSack[$key],
+                        'sisa_hasil_berat' => $residualQuotient[$key],
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ));
+                $historyUpdateUV[] = [
+                    'name_history' => 'Update Not Ultraviolet',
+                    'content_history' => 'Update Bukan Ultraviolet By Product, Product: '.$productLabel->produk_bahan_baku.' - Label: '.$productLabel->label_ultraviolet,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now()
+                ];
+            }
+            if($updateLastUV) {
+                DB::table('histories')->insert($historyUpdateUV);
+                return json_encode(['code' => 1, 'message' => 'Update Data Tidak Di UV Berhasil, Silahkan lihat jendela Print Label UV']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Update Data Tidak Di UV Gagal, mohon ulangi.']);
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function store_print_finish_ultraviolet(Request $request,$id,$idp,$idl)
     {
         if ($request->ajax()) {
@@ -3843,9 +4102,9 @@ class UltravioletController extends Controller
             }
             if($updateLastUV) {
                 DB::table('histories')->insert($historyUpdateUV);
-                return json_encode(['code' => 1, 'message' => 'Update Data Reject UV By Product Berhasil, Silahkan lihat jendela Print Label UV']);
+                return json_encode(['code' => 1, 'message' => 'Update Data Finish Product Berhasil, Silahkan lihat jendela Print Label UV']);
             } else {
-                return json_encode(['code' => 0, 'message' => 'Update Data Reject UV By Product Gagal, mohon ulangi.']);
+                return json_encode(['code' => 0, 'message' => 'Update Data Finish Product Gagal, mohon ulangi.']);
             }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
