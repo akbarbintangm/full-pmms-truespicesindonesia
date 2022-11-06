@@ -482,7 +482,7 @@ class CuttingController extends Controller
                             ->where('cuttings.no_bagian',$row->no_bagian)
                             ->where('cuttings.status_sorting',1)
                             ->pluck('cuttings.susut_cutting')
-                            ->sum();
+                            ->first();
                         if($totalShrinkNetto) {
                             $data = '';
                             $data .= '<b id="reject-netto-sorting-'.$row->id.'">'.$totalShrinkNetto.'</b> <b>Kg</b>';
@@ -501,6 +501,7 @@ class CuttingController extends Controller
                             ->where('sortings.produk_bahan_baku',$row->produk_bahan_baku)
                             //->where('sortings.total_reproses',$row->total_reproses)
                             ->where('sortings.status_sorting',0)
+                            ->whereNot('s')
                             ->pluck('sortings.berat_netto_sorting')
                             ->sum();
                         if($sortingNetto) {

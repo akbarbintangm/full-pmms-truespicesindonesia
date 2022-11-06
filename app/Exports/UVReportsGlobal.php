@@ -173,7 +173,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                 ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
                 //->whereNot('ultraviolets.susut_ultraviolet',null)
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             $calcFinishPercents = number_format(($nettoWeightFinishUltraviolet/$dataSumNetto)*100,2) . '%';
@@ -226,8 +226,8 @@ class UVReportsGlobal implements FromView, WithStyles
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             //->where('ultraviolets.status_sorting',1)
-            ->whereNotIn('ultraviolets.status',[96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
             ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum(); */
         $subTotalProductNetto = DB::table('ultraviolets')
@@ -237,8 +237,8 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereIn('ultraviolets.status_sorting',[1,0])
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-            ->whereNotIn('ultraviolets.status',[96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
             ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum();
         $subTotalProductPercent = number_format($subTotalProductNetto/$calcFinish*100,2);
@@ -248,8 +248,8 @@ class UVReportsGlobal implements FromView, WithStyles
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
             ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
-            ->whereNotIn('ultraviolets.status',[96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
             ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum();
         $subTotalByProductPercent = number_format($subTotalByProductNetto/$calcFinish*100,2);
@@ -262,8 +262,8 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereIn('ultraviolets.status_sorting',[1,0])
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-            ->whereNotIn('ultraviolets.status',[96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
             ->select('ultraviolets.*')
             ->get();
         foreach($getDataUltravioletProduct as $key=>$getDataUltravioletProduct) {
@@ -273,7 +273,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',1)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
                 ->pluck('ultraviolets.susut_ultraviolet')
                 ->sum();
             $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
@@ -282,7 +282,7 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 ->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',0)
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             $finalSumUltraviolet = $sumTotalShrinkUltraviolet - $sumTotalShrinkRejectUltraviolet;
@@ -304,8 +304,8 @@ class UVReportsGlobal implements FromView, WithStyles
             ->whereIn('ultraviolets.status_sorting',[0])
             ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
             //->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-            ->whereNotIn('ultraviolets.status',[96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+            ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
             ->select('ultraviolets.*')
             ->get();
         foreach($getDataUltravioletByProduct as $key=>$getDataUltravioletByProduct) {
@@ -315,8 +315,8 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',1)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                 ->pluck('ultraviolets.susut_ultraviolet')
                 ->sum();
             $sumTotalShrinkRejectUltraviolet = DB::table('ultraviolets')
@@ -325,8 +325,8 @@ class UVReportsGlobal implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 ->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',0)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
+                ->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
             $finalSumUltraviolet = $sumTotalShrinkUltraviolet - $sumTotalShrinkRejectUltraviolet;
