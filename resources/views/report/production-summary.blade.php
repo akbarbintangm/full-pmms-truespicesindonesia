@@ -66,14 +66,14 @@
                     <td>: {{ $supplier->nama_supplier }}</td>
                     <th></th>
                     <th>JUMLAH MANPOWER</th>
-                    <td>: {{ $totalManPower }} Orang</td>
+                    <td>: ...   ORANG</td>
                 </tr>
                 <tr>
                     <th>TANGGAL. PRODUKSI</th>
                     <td>: {{ date('l, d M Y') }}</td>
                     <th></th>
                     <th>JAM KERJA</th>
-                    <td>: {{ $workHours }} JAM</td>
+                    <td>: ...   JAM</td>
                 </tr>
             </thead>
         </table>
@@ -91,8 +91,8 @@
                 <tr>
                     <th style="font-weight: bold" align="center">INPUT</th>
                     <td style="font-weight: bold" align="center">{{ $totalSumCrackingByLabelAndShift }} KG</td>
-                    <td style="font-weight: bold" align="center">WAKTU</td>
-                    <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
+                    <td style="font-weight: bold" align="center"></td>
+                    <td style="background-color: #C0DAD9;" align="center" colspan="2"></td>
                 </tr>
                 <tr>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color:#D9D9D9;" align="center">
@@ -136,8 +136,8 @@
                 <tr>
                     <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
                     <td style="font-weight: bold;" align="center">{{ $dataInputTotalWeightSorting }} KG</td>
-                    <td style="font-weight: bold" align="center">WAKTU</td>
-                    <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
+                    <td style="font-weight: bold" align="center"></td>
+                    <td style="background-color: #C0DAD9;" align="center" colspan="2"></td>
                 </tr>
                 <tr>
                     <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL PRODUK</td>
@@ -206,8 +206,8 @@
                 <tr>
                     <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
                     <td style="font-weight: bold;" align="center">{{ $dataInputTotalWeightCutting }} KG</td>
-                    <td style="font-weight: bold" align="center">WAKTU</td>
-                    <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
+                    <td style="font-weight: bold" align="center"></td>
+                    <td style="background-color: #C0DAD9;" align="center" colspan="2"></td>
                 </tr>
                 <tr>
                     <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL PRODUK</td>
@@ -276,8 +276,8 @@
                 <tr>
                     <td style="border: 1px solid #000000; font-weight: bold;" align="center">INPUT</td>
                     <td style="font-weight: bold;" align="center">{{ $dataInputTotalWeightUltraviolet }} KG</td>
-                    <td style="font-weight: bold" align="center">WAKTU</td>
-                    <td style="background-color: #C0DAD9;" align="center" colspan="2">07:00 - 07:15</td>
+                    <td style="font-weight: bold" align="center"></td>
+                    <td style="background-color: #C0DAD9;" align="center" colspan="2"></td>
                 </tr>
                 <tr>
                     <td align="center" style="border: 1px solid #000000; font-weight: bold; background-color: #D9D9D9;">MATERIAL PRODUK</td>
