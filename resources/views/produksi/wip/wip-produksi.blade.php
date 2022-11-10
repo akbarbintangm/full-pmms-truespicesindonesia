@@ -248,7 +248,11 @@
                                         <tr>
                                             <th>No.</th>
                                             <th>Label (Y)</th>
-                                            <th>Status</th>
+                                            <th>Berat Karung (Kg)</th>
+                                            <th>Berat Sampel (Kg)</th>
+                                            <th>Hasil Sampel (Kg)</th>
+                                            <th>Simpan</th>
+                                            <th>Reset</th>
                                         </tr>
                                     </thead>
                                     <tbody class="table-body"></tbody>
@@ -276,7 +280,7 @@
     </div>
 
     <div class="modal fade" id="modal-detail-pallet">
-        <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-dialog modal-xl" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Detail Pallet - <b class="title-pallet-number">P/00</b></h5>
@@ -302,7 +306,11 @@
                                         <tr>
                                             <th>No.</th>
                                             <th>Label (Y)</th>
-                                            <th>Status</th>
+                                            <th>Berat Karung (Kg)</th>
+                                            <th>Berat Sampel (Kg)</th>
+                                            <th>Hasil Sampel (Kg)</th>
+                                            <th>Simpan</th>
+                                            <th>Reset</th>
                                         </tr>
                                     </thead>
                                     <tbody class="table-body"></tbody>
@@ -507,8 +515,8 @@
                         columns: [{
                                 data: 'number',
                                 name: 'number',
-                                orderable: true,
-                                searchable: true
+                                orderable: false,
+                                searchable: false
                             },
                             {
                                 data: 'label',
@@ -517,10 +525,34 @@
                                 searchable: true
                             },
                             {
-                                data: 'status',
-                                name: 'status',
+                                data: 'berat_karung',
+                                name: 'berat_karung',
                                 orderable: true,
                                 searchable: true
+                            },
+                            {
+                                data: 'berat_sampel',
+                                name: 'berat_sampel',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'hasil_sampel',
+                                name: 'hasil_sampel',
+                                orderable: true,
+                                searchable: true
+                            },
+                            {
+                                data: 'save',
+                                name: 'save',
+                                orderable: false,
+                                searchable: false
+                            },
+                            {
+                                data: 'reset',
+                                name: 'reset',
+                                orderable: false,
+                                searchable: false
                             }
                         ]
                     });

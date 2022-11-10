@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
@@ -174,14 +175,14 @@ class WorkInProgressController extends Controller
                 $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.status',1)->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
                 }
                 return response()->json($formatted_tags);
             }
-            $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.status',1)->where('pallet_productions.pallet_code', 'LIKE', "%$term%")->get();
+            $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.status',1)->where('pallet_productions.pallet_code', 'LIKE', "%$term%")->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
             }
             return response()->json($formatted_tags);
         } else {
@@ -329,8 +330,11 @@ class WorkInProgressController extends Controller
                     'work_in_progress_details.id_pallet_production',
                     'ultraviolets.label_ultraviolet',
                     'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
                     'pallet_productions.pallet_code',
                     'work_in_progress_details.no_bagian',
+                    'work_in_progress_details.sampel',
+                    'work_in_progress_details.hasil_sampel',
                     'work_in_progress_details.status',
                     'work_in_progress_details.created_at',
                     'work_in_progress.status_contains',
@@ -338,18 +342,39 @@ class WorkInProgressController extends Controller
                 )->where('work_in_progress_details.id_work_in_progress',$id)
                 ->where('work_in_progress.id',$id)
                 ->get();
+            $dataSelectedDetailWIP = [];
             foreach($dataDetailWIP as $key=>$dataDetailWIP) {
                 if($dataDetailWIP->status == 1) {
                     $status = '<span class="badge badge-danger">Tidak Lolos UV</span>';
                 } else if($dataDetailWIP->status == 0) {
                     $status = '<span class="badge badge-success">Lolos UV</span>';
                 }
-                $dataSelectedDetailWIP[] = [
-                    'number'=>$dataDetailWIP->no_bagian,
-                    'label'=>$dataDetailWIP->label_ultraviolet.'/'.$dataDetailWIP->no_bagian,
-                    'status'=>$status,
+                $dataReturnDetailWIP['id'] = $dataDetailWIP->id;
+                $dataReturnDetailWIP['number'] = $dataDetailWIP->no_bagian;
+                $dataReturnDetailWIP['label'] = $dataDetailWIP->label_ultraviolet.'/'.$dataDetailWIP->no_bagian;
+                $dataReturnDetailWIP['total_sack'] = $dataDetailWIP->ketentuan_karung;
+                $dataReturnDetailWIP['sample'] = $dataDetailWIP->sampel;
+                $dataReturnDetailWIP['total_sample'] = $dataDetailWIP->hasil_sampel;
+                $dataReturnDetailWIP['status'] = $dataDetailWIP->status;
+                $number = View::make('components.wip.detail.number', $dataReturnDetailWIP);
+                $label = View::make('components.wip.detail.label', $dataReturnDetailWIP);
+                $berat_karung = View::make('components.wip.detail.ketentuan-karung', $dataReturnDetailWIP);
+                $berat_sampel = View::make('components.wip.detail.sampel', $dataReturnDetailWIP);
+                $hasil_sampel = View::make('components.wip.detail.hasil-sampel', $dataReturnDetailWIP);
+                $status = View::make('components.wip.detail.status', $dataReturnDetailWIP);
+                $save = View::make('components.wip.detail.button-save', $dataReturnDetailWIP);
+                $reset = View::make('components.wip.detail.button-reset', $dataReturnDetailWIP);
+                array_push($dataSelectedDetailWIP, [
+                    'number'=>"$number",
+                    'label'=>"$label",
+                    'berat_karung'=>"$berat_karung",
+                    'berat_sampel'=>"$berat_sampel",
+                    'hasil_sampel'=>"$hasil_sampel",
+                    'status'=>"$status",
+                    'save'=>"$save",
+                    'reset'=>"$reset" ,
                     'code'=>1
-                ];
+                ]);
             }
             $dataWIP = DB::table('work_in_progress')
                 ->join('ultraviolets','ultraviolets.id','work_in_progress.id_ultraviolet')
