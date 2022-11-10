@@ -3804,7 +3804,7 @@ class UltravioletController extends Controller
                                                 <div class="form-group">
                                                     <label class="form-label">Ketentuan Karung (Kg)</label>
                                                     <div class="form-control-wrap">
-                                                        <select class="form-select form-control sack-select-not-ultraviolet" id="sack-select-not-ultraviolet-'.$idLoop.'" data-search="on">
+                                                        <select class="form-select form-control sack-select" id="sack-select-'.$idLoop.'" data-search="on">
                                                             <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
                                                             <optgroup label="Bunga Pala / Mace"></optgroup>
                                                             <option value="10.04">10,04 Kg</option>
