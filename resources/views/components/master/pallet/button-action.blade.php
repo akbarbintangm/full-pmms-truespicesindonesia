@@ -9,6 +9,11 @@
                     </a>
                 </li> --}}
                 <li>
+                    <a class="print-data justify" style="cursor:pointer;" data-id="{{ $id }}">
+                        <span><em class="icon ni ni-printer mr-2"></em>Print Label</span>
+                    </a>
+                </li>
+                <li>
                     <a class="delete-data justify" style="cursor:pointer;" data-id="{{ $id }}">
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                     </a>

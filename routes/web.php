@@ -172,6 +172,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/pallet/count', 'get_count_pallets')->name('count-pallet');
         Route::get('/pallet/add', 'create')->name('tambah-pallet');
         Route::get('/pallet/{id}/update', 'update')->name('update-pallet');
+        Route::get('/pallet/{id}/print', 'print')->name('print-pallet');
         Route::get('/pallet/{id}/destroy', 'destroy')->name('hapus-pallet');
     });
     /* Pallet Warehouse */

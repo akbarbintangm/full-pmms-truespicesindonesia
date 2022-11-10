@@ -202,8 +202,6 @@
                                                                                             class="icon ni ni-menu-alt-r"></em></a>
                                                                                     <div class="dropdown-menu dropdown-menu-right">
                                                                                         <ul class="link-list-opt no-bdr">
-
-
                                                                                             <li>
                                                                                                 <a href="#" class="justify">
                                                                                                     <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
@@ -612,6 +610,89 @@
                         //clearconsole();
                     }
                 });
+            });
+            $(document).on('click', '.print-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('print-pallet', ':id') }}';
+                url = url.replace(':id', id);
+                /* $.ajax({
+                    url: url,
+                    method: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPallet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 2) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPallet();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'warning',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('#pallet_content').val('');
+                            $('#pallet_content_update').val('');
+                            $('.button-close-modal').trigger('click');
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountPallet();
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                }); */
+                //location.href = url;
+                centeredPopup(url, 'myWindow', '1024', '600', 'yes');
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountPallet();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Label Pallet Berhasil, periksa Jendela Print.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                //error.play();
+                //clearconsole();
             });
         });
     </script>

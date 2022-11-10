@@ -107,11 +107,13 @@ class PalletProductionController extends Controller
             if($lastID) {
                 $lastIDExploded = explode('/',$lastID);
                 $arrayIDPalletCode = $lastIDExploded[0].'/'.$lastIDExploded[1]+1;
+                $arrayIDPalletCodeBarcode = $lastIDExploded[0].$lastIDExploded[1]+1;
                 $checkData = DB::table('pallet_productions')->where('pallet_code',$arrayIDPalletCode)->first();
                 if (!$checkData) {
                     $addPallet = DB::table('pallet_productions')
                         ->insert([
                             'pallet_code'=>$arrayIDPalletCode,
+                            'pallet_code_barcode'=>$arrayIDPalletCodeBarcode,
                             'pallet_content'=>0,
                             'status'=>1,
                             'created_by'=>Auth::user()->id,
@@ -143,9 +145,11 @@ class PalletProductionController extends Controller
                 $pallet = 'P';
                 $number = 1;
                 $newCodePallet = $pallet.'/'.$number;
+                $newCodePalletBarcode = $pallet.$number;
                 $addPallet = DB::table('pallet_productions')
                     ->insert([
                         'pallet_code'=>$newCodePallet,
+                        'pallet_code_barcode'=>$newCodePalletBarcode,
                         'pallet_content'=>0,
                         'status'=>1,
                         'created_by'=>Auth::user()->id,
@@ -212,6 +216,33 @@ class PalletProductionController extends Controller
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
+    }
+
+    public function print(Request $request, $id)
+    {
+        $pluckLabelPallet = DB::table('pallet_productions')
+            ->where('pallet_productions.id', $id)
+            ->pluck('pallet_productions.pallet_code')
+            ->first();
+        $printPallet = DB::table('pallet_productions')
+            ->where('pallet_productions.id', $id)
+            ->select('pallet_productions.*')
+            ->get();
+        DB::table('histories')
+            ->insert([
+                'name_history'=>'Print Pallet Label',
+                'content_history'=>'Print Pallet Label - '.$pluckLabelPallet,
+                'alert_history'=>'info',
+                'action_history'=>'printer-fill',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ]);
+        return view('master/print-pallet', compact(
+            'printPallet'
+        ));
     }
 
     public function destroy(Request $request, $id)

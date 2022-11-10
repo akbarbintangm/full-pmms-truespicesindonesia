@@ -16,9 +16,8 @@ return new class extends Migration
         Schema::create('pallet_productions', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('pallet_code');
-            $table->integer('pallet_content');
-            $table->string('pallet_code')->nullable();
             $table->string('pallet_code_barcode')->nullable();
+            $table->integer('pallet_content');
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

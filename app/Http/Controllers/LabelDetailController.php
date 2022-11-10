@@ -497,7 +497,7 @@ class LabelDetailController extends Controller
                 'updated_by'=>Auth::user()->id,
                 'updated_at'=>Carbon::now()
             ]);
-        return view('label/print-label', compact(
+        return view('master/print-label', compact(
                 'printDetailLabel'
             ));
     }
