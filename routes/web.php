@@ -405,6 +405,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip/add', 'store')->name('tambah-wip-produksi');
         Route::get('/wip/{id}/update', 'update')->name('tambah-sak-wip-produksi');
         Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
+        Route::get('/wip/{id}/update/{sid}', 'update_detail')->name('edit-detail-wip-produksi');
+        Route::get('/wip/{id}/reset/{sid}', 'reset_detail')->name('reset-detail-wip-produksi');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {

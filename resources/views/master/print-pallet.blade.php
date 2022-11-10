@@ -60,7 +60,7 @@
                 <div class="card-label">
                     <small class="good-name">{{ $printPallet->pallet_code }}</small>
                     <hr>
-                    <small class="lot-number"><b>Lot Number :</b> {{ $printPallet->pallet_code }}</small>
+                    <small class="lot-number"><b>Pallet Number :</b> {{ $printPallet->pallet_code }}</small>
                     <div class="code">{!! DNS1D::getBarcodeSVG($printPallet->pallet_code_barcode, 'C128', 1.7, 80) !!}</div>
                 </div>
             </section>

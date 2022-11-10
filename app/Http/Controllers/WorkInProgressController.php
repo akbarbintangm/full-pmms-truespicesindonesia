@@ -328,6 +328,7 @@ class WorkInProgressController extends Controller
                     'work_in_progress_details.id',
                     'work_in_progress_details.id_ultraviolet',
                     'work_in_progress_details.id_pallet_production',
+                    'work_in_progress_details.id_work_in_progress',
                     'ultraviolets.label_ultraviolet',
                     'ultraviolets.produk_bahan_baku',
                     'ultraviolets.ketentuan_karung',
@@ -344,12 +345,13 @@ class WorkInProgressController extends Controller
                 ->get();
             $dataSelectedDetailWIP = [];
             foreach($dataDetailWIP as $key=>$dataDetailWIP) {
-                if($dataDetailWIP->status == 1) {
+                /* if($dataDetailWIP->status == 1) {
                     $status = '<span class="badge badge-danger">Tidak Lolos UV</span>';
                 } else if($dataDetailWIP->status == 0) {
                     $status = '<span class="badge badge-success">Lolos UV</span>';
-                }
+                } */
                 $dataReturnDetailWIP['id'] = $dataDetailWIP->id;
+                $dataReturnDetailWIP['id_work_in_progress'] = $dataDetailWIP->id_work_in_progress;
                 $dataReturnDetailWIP['number'] = $dataDetailWIP->no_bagian;
                 $dataReturnDetailWIP['label'] = $dataDetailWIP->label_ultraviolet.'/'.$dataDetailWIP->no_bagian;
                 $dataReturnDetailWIP['total_sack'] = $dataDetailWIP->ketentuan_karung;
@@ -842,6 +844,139 @@ class WorkInProgressController extends Controller
                 } else {
                     return json_encode(['code'=>0,'message'=>'Hapus karung pada Label yang dipilih gagal, harap coba lagi.']);
                 }
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function update_detail(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $dataDetailWIP = DB::table('work_in_progress_details')
+                ->join('work_in_progress','work_in_progress.id','work_in_progress_details.id_work_in_progress')
+                ->join('ultraviolets','ultraviolets.id','work_in_progress_details.id_ultraviolet')
+                ->join('pallet_productions','pallet_productions.id','work_in_progress_details.id_pallet_production')
+                ->select(
+                    'work_in_progress_details.id',
+                    'work_in_progress_details.id_ultraviolet',
+                    'work_in_progress_details.id_pallet_production',
+                    'work_in_progress_details.id_work_in_progress',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
+                    'pallet_productions.pallet_code',
+                    'work_in_progress_details.no_bagian',
+                    'work_in_progress_details.sampel',
+                    'work_in_progress_details.hasil_sampel',
+                    'work_in_progress_details.status',
+                    'work_in_progress_details.created_at',
+                    'work_in_progress.status_contains'
+                )->where('work_in_progress_details.id',$id)
+                ->where('work_in_progress_details.no_bagian',$sid)
+                ->first();
+            if($dataDetailWIP) {
+                //$totalSelectedSack = $request['total_sack'];
+                $sampleWeight = $request['sample_weight'];
+                if(/* $totalSelectedSack ||  */$sampleWeight) {
+                    $totalSampleWeight = $dataDetailWIP->ketentuan_karung - $sampleWeight;
+                    $updateDetailWIPForSample = DB::table('work_in_progress_details')
+                        ->where('work_in_progress_details.id',$id)
+                        ->where('work_in_progress_details.no_bagian',$sid)
+                        ->where('work_in_progress_details.id_work_in_progress',$dataDetailWIP->id_work_in_progress)
+                        ->where('work_in_progress_details.id_ultraviolet',$dataDetailWIP->id_ultraviolet)
+                        ->where('work_in_progress_details.id_pallet_production',$dataDetailWIP->id_pallet_production)
+                        ->update(array(
+                            'sampel' => $sampleWeight,
+                            'hasil_sampel' => $totalSampleWeight,
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ));
+                    if($updateDetailWIPForSample) {
+                        $updateDetailPalletHistories = DB::table('histories')
+                            ->insert([
+                            'name_history'=>'Update Detail Pallet Production',
+                            'content_history'=>'Update Detail Pallet Produksi, dengan Code: '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian,
+                            'alert_history'=>'warning',
+                            'action_history'=>'edit',
+                            'status'=>1,
+                            'created_by'=>Auth::user()->id,
+                            'created_at'=>Carbon::now(),
+                            'updated_by'=>Auth::user()->id,
+                            'updated_at'=>Carbon::now()
+                        ]);
+                        return json_encode(['code'=>1,'message'=>'Update Detail karung pada Label berhasil, '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian]);
+                    } else {
+                        return json_encode(['code'=>0,'message'=>'Update Detail karung pada Label yang dipilih gagal, harap coba lagi.']);
+                    }
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Data karung pada Label yang dipilih gagal, harap coba lagi.']);
+                }
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data karung pada Label yang dipilih gagal, harap coba lagi.']);
+            }
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
+    public function reset_detail(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $dataDetailWIP = DB::table('work_in_progress_details')
+                ->join('work_in_progress','work_in_progress.id','work_in_progress_details.id_work_in_progress')
+                ->join('ultraviolets','ultraviolets.id','work_in_progress_details.id_ultraviolet')
+                ->join('pallet_productions','pallet_productions.id','work_in_progress_details.id_pallet_production')
+                ->select(
+                    'work_in_progress_details.id',
+                    'work_in_progress_details.id_ultraviolet',
+                    'work_in_progress_details.id_pallet_production',
+                    'work_in_progress_details.id_work_in_progress',
+                    'ultraviolets.label_ultraviolet',
+                    'ultraviolets.produk_bahan_baku',
+                    'ultraviolets.ketentuan_karung',
+                    'pallet_productions.pallet_code',
+                    'work_in_progress_details.no_bagian',
+                    'work_in_progress_details.sampel',
+                    'work_in_progress_details.hasil_sampel',
+                    'work_in_progress_details.status',
+                    'work_in_progress_details.created_at',
+                    'work_in_progress.status_contains'
+                )->where('work_in_progress_details.id',$id)
+                ->where('work_in_progress_details.no_bagian',$sid)
+                ->first();
+            if($dataDetailWIP) {
+                $updateDetailWIPForSample = DB::table('work_in_progress_details')
+                    ->where('work_in_progress_details.id',$id)
+                    ->where('work_in_progress_details.no_bagian',$sid)
+                    ->where('work_in_progress_details.id_work_in_progress',$dataDetailWIP->id_work_in_progress)
+                    ->where('work_in_progress_details.id_ultraviolet',$dataDetailWIP->id_ultraviolet)
+                    ->where('work_in_progress_details.id_pallet_production',$dataDetailWIP->id_pallet_production)
+                    ->update(array(
+                        'sampel' => '',
+                        'hasil_sampel' => '',
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+                if($updateDetailWIPForSample) {
+                    $updateDetailPalletHistories = DB::table('histories')
+                        ->insert([
+                        'name_history'=>'Reset Detail Pallet Production',
+                        'content_history'=>'Reset Detail Pallet Produksi, dengan Code: '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian,
+                        'alert_history'=>'warning',
+                        'action_history'=>'edit',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                    return json_encode(['code'=>1,'message'=>'Reset Detail karung pada Label berhasil, '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian]);
+                } else {
+                    return json_encode(['code'=>0,'message'=>'Reset Detail karung pada Label yang dipilih gagal, harap coba lagi.']);
+                }
+            } else {
+                return json_encode(['code'=>0,'message'=>'Data karung pada Label yang dipilih gagal, harap coba lagi.']);
             }
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');

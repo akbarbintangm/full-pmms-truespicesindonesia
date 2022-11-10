@@ -867,6 +867,7 @@
             });
             $(document).on('click', '.button-add-sack-wip', function() {
                 var id = $('.edit-data').data('id');
+                reloadTableFinish(id);
                 // var label = $('.edit-data').data('id-label');
                 var label_detail_add = $('.label-sack-select-add').val();
                 var url_add_sack = '{{ route('tambah-sak-wip-produksi', [':id']) }}';
@@ -887,6 +888,7 @@
                         if (data.code == 0) {
                             $('.table-finish').DataTable().ajax.reload(null, false);
                             reloadCountWIP();
+                            reloadTableFinish(id);
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',
@@ -902,6 +904,7 @@
                             $('.table-finish').DataTable().ajax.reload(null, false);
                             reloadCountWIP();
                             resetFormsWIP();
+                            reloadTableFinish(id);
                             reloadDotsNotifications();
                             Swal.fire({
                                 position: 'top-end',
@@ -941,6 +944,132 @@
                     showConfirmButton: false,
                     timer: 3000,
                     toast: true
+                });
+            });
+            $(document).on('change', '.sample-select', function(e) {
+                e.preventDefault();
+                var total_sack = parseFloat($(this).closest('tr').find('.total-sack').html()) || 0;
+                //var total_sample = parseFloat($(this).closest('tr').find('.total-sample').html()) || 0;
+                var sample = $(this).val();
+                var final_total_sample = total_sack - sample;
+                $(this).closest('tr').find('.total-sample').html(final_total_sample);
+            });
+            $(document).on('click', '.detail-wip-printed', function(e) {
+                e.preventDefault();
+                var id_wip = $(this).data('wip');
+                var id_wip_detail = $(this).data('id');
+                var id_number_wip = $(this).data('idx');
+                var sample = $(this).closest('tr').find('.sample-select').val();
+                url_edit_detail_wip = "{{ route('edit-detail-wip-produksi', ['id' => ':id', 'sid' => ':sid']) }}";
+                url_edit_detail_wip = url_edit_detail_wip.replace(':id', id_wip_detail);
+                url_edit_detail_wip = url_edit_detail_wip.replace(':sid', id_number_wip);
+                $.ajax({
+                    url: url_edit_detail_wip,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        sample_weight: sample,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            reloadTableFinish(id_wip);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            //$('.button-close-modal').trigger('click');
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            resetFormsWIP();
+                            reloadTableFinish(id_wip);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.reset-detail-wip-row', function(e) {
+                e.preventDefault();
+                var id_wip = $(this).data('wip');
+                var id_wip_detail = $(this).data('id');
+                var id_number_wip = $(this).data('idx');
+                var sample = $(this).closest('tr').find('.sample-select').val();
+                url_reset_detail_wip = "{{ route('reset-detail-wip-produksi', ['id' => ':id', 'sid' => ':sid']) }}";
+                url_reset_detail_wip = url_reset_detail_wip.replace(':id', id_wip_detail);
+                url_reset_detail_wip = url_reset_detail_wip.replace(':sid', id_number_wip);
+                $.ajax({
+                    url: url_reset_detail_wip,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {},
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            reloadTableFinish(id_wip);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            //$('.button-close-modal').trigger('click');
+                            $('.table-finish').DataTable().ajax.reload(null, false);
+                            reloadCountWIP();
+                            resetFormsWIP();
+                            reloadTableFinish(id_wip);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
                 });
             });
             $('.pallet-select').on('change', function() {
