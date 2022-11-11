@@ -70,7 +70,7 @@ class LabelY_by_product implements FromView , WithStyles
             ->where('ultraviolets.id_label', $this->idl)
             ->where('ultraviolets.status_sorting', 1)
             ->whereIn('ultraviolets.id', [$this->number])
-            ->whereNotIn('ultraviolets.status',[96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->select('ultraviolets.*'/* ,'raw_materials.nama_bahan_baku' */)
             ->first();
@@ -81,7 +81,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet')
                 ->first();
@@ -91,7 +91,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.label_ultraviolet_barcode')
                 ->first();
@@ -101,7 +101,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.id_label', $this->idl)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
@@ -112,7 +112,7 @@ class LabelY_by_product implements FromView , WithStyles
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 ->where('ultraviolets.id', $printAllFinishLabel->id)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->pluck('ultraviolets.ketentuan_karung')
                 ->first();
