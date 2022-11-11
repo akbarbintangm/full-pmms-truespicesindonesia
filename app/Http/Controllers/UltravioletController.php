@@ -3999,7 +3999,7 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.id',$idUVExplode)
                     //->whereIn('ultraviolets.status',[95])
                     ->whereIn('ultraviolets.status_ultraviolet',[95])
-                    ->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
+                    //->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[0,1,96,97,98,99])
                     ->select('ultraviolets.*')
                     ->first();
@@ -4011,7 +4011,7 @@ class UltravioletController extends Controller
                     ->where('ultraviolets.id',$idUVExplode)
                     //->whereIn('ultraviolets.status',[95])
                     ->whereIn('ultraviolets.status_ultraviolet',[95])
-                    ->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
+                    //->whereNotIn('ultraviolets.status',[0,1,96,97,98,99])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[0,1,96,97,98,99])
                     ->update(array(
                         'ketentuan_karung' => $sackSelect[$key],
