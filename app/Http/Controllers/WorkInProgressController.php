@@ -55,7 +55,6 @@ class WorkInProgressController extends Controller
                             ->where('ultraviolets.status_sorting',1)
                             ->where('ultraviolets.status_final',1)
                             ->where('ultraviolets.status',0)
-                            ->whereNotIn('ultraviolets.status',[96,97,98,99])
                             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                             ->get();
                 $formatted_tags = [];
@@ -69,7 +68,6 @@ class WorkInProgressController extends Controller
                         ->where('ultraviolets.status_sorting',1)
                         ->where('ultraviolets.status_final',1)
                         ->where('ultraviolets.status',0)
-                        ->whereNotIn('ultraviolets.status',[96,97,98,99])
                         ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                         ->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")
                         ->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
@@ -99,7 +97,6 @@ class WorkInProgressController extends Controller
                     ->where('ultraviolets.status_sorting',1)
                     ->where('ultraviolets.status_final',1)
                     ->where('ultraviolets.status',0)
-                    ->whereNotIn('ultraviolets.status',[96,97,98,99])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->first();
                 $formatted_tags = [];
@@ -133,7 +130,6 @@ class WorkInProgressController extends Controller
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.status',0)
-                ->whereNotIn('ultraviolets.status',[96,97,98,99])
                 ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                 ->where('ultraviolets.label_ultraviolet_barcode', 'LIKE', "%$term%")
                 ->orWhere('ultraviolets.label_ultraviolet', 'LIKE', "%$term%")
