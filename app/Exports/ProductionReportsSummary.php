@@ -173,6 +173,9 @@ class ProductionReportsSummary implements FromView, WithStyles
                 'percent' => $calcPercents,
                 'deviation' => '0%',
             ]);
+        } else {
+            $sumCrackingByLabelAndShift = 0;
+            $totalSumCrackingByLabelAndShift = 0;
         }
         /* Sorting */
         $dataSortingProduct = [];
@@ -341,6 +344,12 @@ class ProductionReportsSummary implements FromView, WithStyles
         $dataCuttingProduct = array_fill_keys(array_keys($dataCuttingProduct), 0);
         $dataCuttingByProduct = [];
         $dataCuttingByProduct = array_fill_keys(array_keys($dataCuttingByProduct), 0);
+        $subTotalProductNettoCutting = null;
+        $subTotalProductPercentCutting = null;
+        $subTotalByProductNettoCutting = null;
+        $subTotalByProductPercentCutting = null;
+        $finalSumShrinkCutting = null;
+        $calcPercentsShrinkCutting = null;
         $dataInputTotalWeightCutting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             //->where('sortings.status_sorting',1)
@@ -421,431 +430,433 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->sum();
             $subTotalByProductPercentCutting = number_format($subTotalByProductNettoCutting/$dataInputTotalWeightCutting*100,2);
             $finalSumShrinkCutting = ($dataInputTotalWeightCutting - ($subTotalProductNettoCutting + $subTotalByProductNettoCutting));
-            $calcPercentsShrinkCutting = number_format($finalSumShrinkCutting/$dataInputTotalWeightCutting*100,2);
-            $getDataCuttingTracingProduct = DB::table('cuttings')
-                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                //->where('cuttings.id_share_line', $this->share_line)
-                ->where('cuttings.id_production', $this->production)
-                ->where('cuttings.id_label', $this->label)
-                ->whereIn('cuttings.status_sorting',[1])
-                ->whereIn('cuttings.status',[3,4])
-                ->whereNotIn('cuttings.status',[99])
-                ->whereNot('cuttings.finish_tracing',null)
-                ->whereNot('cuttings.reject_tracing',null)
-                ->whereNot('cuttings.total_reproses','>=',1)
-                ->where('share_lines.shift',$this->shift)
-                ->where('share_lines.id_supervisor',$this->supervisor)
-                ->select('cuttings.*')
-                ->groupBy('cuttings.produk_bahan_baku')
-                ->get();
-            foreach($getDataCuttingTracingProduct as $key=>$getDataCuttingTracingProduct) {
-                $sumTotalNettoCutting = DB::table('cuttings')
+            $calcPercentsShrinkCutting = number_format($finalSumShrinkCuttingFirst/$dataInputTotalWeightCutting*100,2);
+            if($finalSumShrinkCutting && $calcPercentsShrinkCutting) {
+                $getDataCuttingTracingProduct = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
                     //->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
-                    ->where('cuttings.produk_bahan_baku', $getDataCuttingTracingProduct->produk_bahan_baku)
-                    ->where('cuttings.status_sorting',1)
+                    ->whereIn('cuttings.status_sorting',[1])
+                    ->whereIn('cuttings.status',[3,4])
+                    ->whereNotIn('cuttings.status',[99])
                     ->whereNot('cuttings.finish_tracing',null)
                     ->whereNot('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[5])
-                    ->whereNotIn('cuttings.status',[99])
+                    ->whereNot('cuttings.total_reproses','>=',1)
                     ->where('share_lines.shift',$this->shift)
                     ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkCutting = DB::table('cuttings')
+                    ->select('cuttings.*')
+                    ->groupBy('cuttings.produk_bahan_baku')
+                    ->get();
+                foreach($getDataCuttingTracingProduct as $key=>$getDataCuttingTracingProduct) {
+                    $sumTotalNettoCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
+                        ->where('cuttings.produk_bahan_baku', $getDataCuttingTracingProduct->produk_bahan_baku)
+                        ->where('cuttings.status_sorting',1)
+                        ->whereNot('cuttings.finish_tracing',null)
+                        ->whereNot('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $dataInputTotalWeightCutting = DB::table('sortings')
+                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                        //->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        //->where('sortings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
+                        ////->where('sortings.no_urut', $getDataCuttingTracingProduct->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->whereNotIn('sortings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
+                    $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
+                    array_push($dataCuttingProduct, [
+                        'number' => $getDataCuttingTracingProduct->no_bagian,
+                        'product' => $getDataCuttingTracingProduct->produk_bahan_baku,
+                        'target' => '-',
+                        'netto' => $sumTotalNettoCutting,
+                        'percent' => $calcPercentsCutting,
+                        'deviation' => '0%',
+                    ]);
+                }
+                $getDataCuttingProduct = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
                     //->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
-                    ->where('cuttings.status_sorting',1)
+                    ->whereIn('cuttings.status_sorting',[1])
+                    ->whereIn('cuttings.status',[1,3])
+                    ->whereNotIn('cuttings.status',[99])
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
+                    ->whereNot('cuttings.total_reproses','>=',1)
                     ->where('share_lines.shift',$this->shift)
                     ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.susut_cutting')
-                    ->sum();
-                $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                    ->select('cuttings.*')
+                    ->groupBy('cuttings.produk_bahan_baku')
+                    ->get();
+                foreach($getDataCuttingProduct as $key=>$getDataCuttingProduct) {
+                    $sumTotalNettoCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
+                        ->where('cuttings.produk_bahan_baku', $getDataCuttingProduct->produk_bahan_baku)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $dataInputTotalWeightCutting = DB::table('sortings')
+                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                        //->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        //->where('sortings.no_bagian', $getDataCuttingProduct->no_bagian)
+                        ////->where('sortings.no_urut', $getDataCuttingProduct->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
+                    $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
+                    array_push($dataCuttingProduct, [
+                        'number' => $getDataCuttingProduct->no_bagian,
+                        'product' => $getDataCuttingProduct->produk_bahan_baku,
+                        'target' => '-',
+                        'netto' => $sumTotalNettoCutting,
+                        'percent' => $calcPercentsCutting,
+                        'deviation' => '0%',
+                    ]);
+                }
+                $getDataCuttingDustProduct = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
                     //->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
-                    ->where('cuttings.status_sorting',0)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkDustCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingTracingProduct->no_urut)
-                    ->whereIn('cuttings.status',[3,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-                $dataInputTotalWeightCutting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataCuttingTracingProduct->no_bagian)
-                    ////->where('sortings.no_urut', $getDataCuttingTracingProduct->no_urut)
-                    ->whereIn('sortings.status', [1])
-                    ->whereNotIn('sortings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
-                $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
-                array_push($dataCuttingProduct, [
-                    'number' => $getDataCuttingTracingProduct->no_bagian,
-                    'product' => $getDataCuttingTracingProduct->produk_bahan_baku,
-                    'target' => '-',
-                    'netto' => $sumTotalNettoCutting,
-                    'percent' => $calcPercentsCutting,
-                    'deviation' => '0%',
-                ]);
-            }
-            $getDataCuttingProduct = DB::table('cuttings')
-                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                //->where('cuttings.id_share_line', $this->share_line)
-                ->where('cuttings.id_production', $this->production)
-                ->where('cuttings.id_label', $this->label)
-                ->whereIn('cuttings.status_sorting',[1])
-                ->whereIn('cuttings.status',[1,3])
-                ->whereNotIn('cuttings.status',[99])
-                ->where('cuttings.finish_tracing',null)
-                ->where('cuttings.reject_tracing',null)
-                ->whereNot('cuttings.total_reproses','>=',1)
-                ->where('share_lines.shift',$this->shift)
-                ->where('share_lines.id_supervisor',$this->supervisor)
-                ->select('cuttings.*')
-                ->groupBy('cuttings.produk_bahan_baku')
-                ->get();
-            foreach($getDataCuttingProduct as $key=>$getDataCuttingProduct) {
-                $sumTotalNettoCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
-                    ->where('cuttings.produk_bahan_baku', $getDataCuttingProduct->produk_bahan_baku)
-                    ->where('cuttings.status_sorting',1)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
-                    ->where('cuttings.status_sorting',1)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.susut_cutting')
-                    ->sum();
-                $sumTotalShrinkRejectCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
-                    ->where('cuttings.status_sorting',0)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkDustCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingProduct->no_urut)
-                    ->whereIn('cuttings.status',[3,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-                $dataInputTotalWeightCutting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataCuttingProduct->no_bagian)
-                    ////->where('sortings.no_urut', $getDataCuttingProduct->no_urut)
-                    ->whereIn('sortings.status', [1])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
-                $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
-                array_push($dataCuttingProduct, [
-                    'number' => $getDataCuttingProduct->no_bagian,
-                    'product' => $getDataCuttingProduct->produk_bahan_baku,
-                    'target' => '-',
-                    'netto' => $sumTotalNettoCutting,
-                    'percent' => $calcPercentsCutting,
-                    'deviation' => '0%',
-                ]);
-            }
-            $getDataCuttingDustProduct = DB::table('cuttings')
-                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                //->where('cuttings.id_share_line', $this->share_line)
-                ->where('cuttings.id_production', $this->production)
-                ->where('cuttings.id_label', $this->label)
-                ->whereIn('cuttings.status_sorting',[0])
-                ->whereIn('cuttings.status',[5])
-                ->whereNotIn('cuttings.status',[99])
-                ->where('cuttings.finish_tracing',null)
-                ->where('cuttings.reject_tracing',null)
-                ->where('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
-                ->whereNot('cuttings.total_reproses','>=',1)
-                ->where('share_lines.shift',$this->shift)
-                ->where('share_lines.id_supervisor',$this->supervisor)
-                ->select('cuttings.*')
-                ->groupBy('cuttings.produk_bahan_baku')
-                ->get();
-            foreach($getDataCuttingDustProduct as $key=>$getDataCuttingDustProduct) {
-                $sumTotalNettoCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
-                    ->where('cuttings.produk_bahan_baku', $getDataCuttingDustProduct->produk_bahan_baku)
-                    ->where('cuttings.status_sorting',0)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
+                    ->whereIn('cuttings.status_sorting',[0])
                     ->whereIn('cuttings.status',[5])
                     ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
-                    ->where('cuttings.status_sorting',1)
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
+                    ->where('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
+                    ->whereNot('cuttings.total_reproses','>=',1)
                     ->where('share_lines.shift',$this->shift)
                     ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.susut_cutting')
-                    ->sum();
-                $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                    ->select('cuttings.*')
+                    ->groupBy('cuttings.produk_bahan_baku')
+                    ->get();
+                foreach($getDataCuttingDustProduct as $key=>$getDataCuttingDustProduct) {
+                    $sumTotalNettoCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
+                        ->where('cuttings.produk_bahan_baku', $getDataCuttingDustProduct->produk_bahan_baku)
+                        ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereIn('cuttings.status',[5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $dataInputTotalWeightCutting = DB::table('sortings')
+                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                        //->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        //->where('sortings.no_bagian', $getDataCuttingDustProduct->no_bagian)
+                        ////->where('sortings.no_urut', $getDataCuttingDustProduct->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->whereNotIn('sortings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
+                    $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
+                    array_push($dataCuttingProduct, [
+                        'number' => $getDataCuttingDustProduct->no_bagian,
+                        'product' => $getDataCuttingDustProduct->produk_bahan_baku,
+                        'target' => '-',
+                        'netto' => $sumTotalNettoCutting,
+                        'percent' => $calcPercentsCutting,
+                        'deviation' => '0%',
+                    ]);
+                }
+                $getDataCuttingByProduct = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
                     //->where('cuttings.id_share_line', $this->share_line)
                     ->where('cuttings.id_production', $this->production)
                     ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
                     ->where('cuttings.status_sorting',0)
+                    ->whereNotIn('cuttings.status',[99])
+                    //->whereIn('cuttings.status',[3,6])
                     ->where('cuttings.finish_tracing',null)
                     ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
+                    ->whereNot('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
+                    ->whereNot('cuttings.total_reproses','>=',1)
                     ->where('share_lines.shift',$this->shift)
                     ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkDustCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingDustProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingDustProduct->no_urut)
-                    ->whereIn('cuttings.status',[3,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-                $dataInputTotalWeightCutting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataCuttingDustProduct->no_bagian)
-                    ////->where('sortings.no_urut', $getDataCuttingDustProduct->no_urut)
-                    ->whereIn('sortings.status', [1])
-                    ->whereNotIn('sortings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
-                $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
-                array_push($dataCuttingProduct, [
-                    'number' => $getDataCuttingDustProduct->no_bagian,
-                    'product' => $getDataCuttingDustProduct->produk_bahan_baku,
-                    'target' => '-',
-                    'netto' => $sumTotalNettoCutting,
-                    'percent' => $calcPercentsCutting,
-                    'deviation' => '0%',
-                ]);
-            }
-            $getDataCuttingByProduct = DB::table('cuttings')
-                ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                //->where('cuttings.id_share_line', $this->share_line)
-                ->where('cuttings.id_production', $this->production)
-                ->where('cuttings.id_label', $this->label)
-                ->where('cuttings.status_sorting',0)
-                ->whereNotIn('cuttings.status',[99])
-                //->whereIn('cuttings.status',[3,6])
-                ->where('cuttings.finish_tracing',null)
-                ->where('cuttings.reject_tracing',null)
-                ->whereNot('cuttings.produk_bahan_baku','LIKE','%Debu Ayakan%')
-                ->whereNot('cuttings.total_reproses','>=',1)
-                ->where('share_lines.shift',$this->shift)
-                ->where('share_lines.id_supervisor',$this->supervisor)
-                ->select('cuttings.*')
-                ->groupBy('cuttings.produk_bahan_baku')
-                ->get();
-            foreach($getDataCuttingByProduct as $key=>$getDataCuttingByProduct) {
-                $sumTotalNettoCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
-                    ->where('cuttings.produk_bahan_baku', $getDataCuttingByProduct->produk_bahan_baku)
-                    ->where('cuttings.status_sorting',0)
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    //->whereNotIn('cuttings.status',[4,5])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
-                    ->where('cuttings.status_sorting',1)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.susut_cutting')
-                    ->sum();
-                $sumTotalShrinkRejectCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
-                    ->where('cuttings.status_sorting',0)
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->whereNotIn('cuttings.status',[4,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $sumTotalShrinkDustCutting = DB::table('cuttings')
-                    ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-                    //->where('cuttings.id_share_line', $this->share_line)
-                    ->where('cuttings.id_production', $this->production)
-                    ->where('cuttings.id_label', $this->label)
-                    //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
-                    //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
-                    ->whereIn('cuttings.status',[3,5])
-                    ->whereNotIn('cuttings.status',[99])
-                    ->where('cuttings.finish_tracing',null)
-                    ->where('cuttings.reject_tracing',null)
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('cuttings.berat_netto_cutting')
-                    ->sum();
-                $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
-                $dataInputTotalWeightCutting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataCuttingByProduct->no_bagian)
-                    ////->where('sortings.no_urut', $getDataCuttingByProduct->no_urut)
-                    ->whereIn('sortings.status', [1])
-                    ->whereNotIn('sortings.status',[99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
-                $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
-                array_push($dataCuttingByProduct, [
-                    'number' => $getDataCuttingByProduct->no_bagian,
-                    'product' => $getDataCuttingByProduct->produk_bahan_baku,
-                    'target' => '-',
-                    'netto' => $sumTotalNettoCutting,
-                    'percent' => $calcPercentsCutting,
-                    'deviation' => '0%',
-                ]);
+                    ->select('cuttings.*')
+                    ->groupBy('cuttings.produk_bahan_baku')
+                    ->get();
+                foreach($getDataCuttingByProduct as $key=>$getDataCuttingByProduct) {
+                    $sumTotalNettoCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
+                        ->where('cuttings.produk_bahan_baku', $getDataCuttingByProduct->produk_bahan_baku)
+                        ->where('cuttings.status_sorting',0)
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        //->whereNotIn('cuttings.status',[4,5])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
+                        ->where('cuttings.status_sorting',1)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.susut_cutting')
+                        ->sum();
+                    $sumTotalShrinkRejectCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
+                        ->where('cuttings.status_sorting',0)
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->whereNotIn('cuttings.status',[4,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $sumTotalShrinkDustCutting = DB::table('cuttings')
+                        ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+                        //->where('cuttings.id_share_line', $this->share_line)
+                        ->where('cuttings.id_production', $this->production)
+                        ->where('cuttings.id_label', $this->label)
+                        //->where('cuttings.no_bagian', $getDataCuttingByProduct->no_bagian)
+                        //->where('cuttings.no_urut', $getDataCuttingByProduct->no_urut)
+                        ->whereIn('cuttings.status',[3,5])
+                        ->whereNotIn('cuttings.status',[99])
+                        ->where('cuttings.finish_tracing',null)
+                        ->where('cuttings.reject_tracing',null)
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('cuttings.berat_netto_cutting')
+                        ->sum();
+                    $finalSumCutting = $sumTotalShrinkCutting - $sumTotalShrinkRejectCutting - $sumTotalShrinkDustCutting;
+                    $dataInputTotalWeightCutting = DB::table('sortings')
+                        ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                        //->where('sortings.id_share_line', $this->share_line)
+                        ->where('sortings.id_production', $this->production)
+                        ->where('sortings.id_label', $this->label)
+                        //->where('sortings.no_bagian', $getDataCuttingByProduct->no_bagian)
+                        ////->where('sortings.no_urut', $getDataCuttingByProduct->no_urut)
+                        ->whereIn('sortings.status', [1])
+                        ->whereNotIn('sortings.status',[99])
+                        ->where('share_lines.shift',$this->shift)
+                        ->where('share_lines.id_supervisor',$this->supervisor)
+                        ->pluck('sortings.berat_netto_sorting')
+                        ->sum();
+                    $calcForPercentCutting = $dataInputTotalWeightCutting - $finalSumCutting;
+                    $calcPercentsCutting = number_format($sumTotalNettoCutting/$dataInputTotalWeightCutting*100,2);
+                    array_push($dataCuttingByProduct, [
+                        'number' => $getDataCuttingByProduct->no_bagian,
+                        'product' => $getDataCuttingByProduct->produk_bahan_baku,
+                        'target' => '-',
+                        'netto' => $sumTotalNettoCutting,
+                        'percent' => $calcPercentsCutting,
+                        'deviation' => '0%',
+                    ]);
+                }
             }
         }
         /* UV */

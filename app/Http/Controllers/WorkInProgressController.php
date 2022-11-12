@@ -175,7 +175,13 @@ class WorkInProgressController extends Controller
                 }
                 return response()->json($formatted_tags);
             }
-            $tags = DB::table('pallet_productions')->select('pallet_productions.*')->where('pallet_productions.status',1)->where('pallet_productions.pallet_code', 'LIKE', "%$term%")->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")->get();
+            $tags = DB::table('pallet_productions')
+                ->select('pallet_productions.*')
+                ->where('pallet_productions.status',1)
+                ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
+                ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
+                ->whereNot('pallet_productions.status',0)
+                ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
                 $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
