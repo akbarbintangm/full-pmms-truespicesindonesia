@@ -874,39 +874,35 @@ class WorkInProgressController extends Controller
             if($dataDetailWIP) {
                 //$totalSelectedSack = $request['total_sack'];
                 $sampleWeight = $request['sample_weight'];
-                if(/* $totalSelectedSack ||  */$sampleWeight) {
-                    $totalSampleWeight = $dataDetailWIP->ketentuan_karung - $sampleWeight;
-                    $updateDetailWIPForSample = DB::table('work_in_progress_details')
-                        ->where('work_in_progress_details.id',$id)
-                        ->where('work_in_progress_details.no_bagian',$sid)
-                        ->where('work_in_progress_details.id_work_in_progress',$dataDetailWIP->id_work_in_progress)
-                        ->where('work_in_progress_details.id_ultraviolet',$dataDetailWIP->id_ultraviolet)
-                        ->where('work_in_progress_details.id_pallet_production',$dataDetailWIP->id_pallet_production)
-                        ->update(array(
-                            'sampel' => $sampleWeight,
-                            'hasil_sampel' => $totalSampleWeight,
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ));
-                    if($updateDetailWIPForSample) {
-                        $updateDetailPalletHistories = DB::table('histories')
-                            ->insert([
-                            'name_history'=>'Update Detail Pallet Production',
-                            'content_history'=>'Update Detail Pallet Produksi, dengan Code: '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian,
-                            'alert_history'=>'warning',
-                            'action_history'=>'edit',
-                            'status'=>1,
-                            'created_by'=>Auth::user()->id,
-                            'created_at'=>Carbon::now(),
-                            'updated_by'=>Auth::user()->id,
-                            'updated_at'=>Carbon::now()
-                        ]);
-                        return json_encode(['code'=>1,'message'=>'Update Detail karung pada Label berhasil, '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian]);
-                    } else {
-                        return json_encode(['code'=>0,'message'=>'Update Detail karung pada Label yang dipilih gagal, harap coba lagi.']);
-                    }
+                $totalSampleWeight = $dataDetailWIP->ketentuan_karung - $sampleWeight;
+                $updateDetailWIPForSample = DB::table('work_in_progress_details')
+                    ->where('work_in_progress_details.id',$id)
+                    ->where('work_in_progress_details.no_bagian',$sid)
+                    ->where('work_in_progress_details.id_work_in_progress',$dataDetailWIP->id_work_in_progress)
+                    ->where('work_in_progress_details.id_ultraviolet',$dataDetailWIP->id_ultraviolet)
+                    ->where('work_in_progress_details.id_pallet_production',$dataDetailWIP->id_pallet_production)
+                    ->update(array(
+                        'sampel' => $sampleWeight,
+                        'hasil_sampel' => $totalSampleWeight,
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ));
+                if($updateDetailWIPForSample) {
+                    $updateDetailPalletHistories = DB::table('histories')
+                        ->insert([
+                        'name_history'=>'Update Detail Pallet Production',
+                        'content_history'=>'Update Detail Pallet Produksi, dengan Code: '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian,
+                        'alert_history'=>'warning',
+                        'action_history'=>'edit',
+                        'status'=>1,
+                        'created_by'=>Auth::user()->id,
+                        'created_at'=>Carbon::now(),
+                        'updated_by'=>Auth::user()->id,
+                        'updated_at'=>Carbon::now()
+                    ]);
+                    return json_encode(['code'=>1,'message'=>'Update Detail karung pada Label berhasil, '.$dataDetailWIP->pallet_code . ' - ' . $dataDetailWIP->label_ultraviolet . '/' . $dataDetailWIP->no_bagian]);
                 } else {
-                    return json_encode(['code'=>0,'message'=>'Data karung pada Label yang dipilih gagal, harap coba lagi.']);
+                    return json_encode(['code'=>0,'message'=>'Update Detail karung pada Label yang dipilih gagal, harap coba lagi.']);
                 }
             } else {
                 return json_encode(['code'=>0,'message'=>'Data karung pada Label yang dipilih gagal, harap coba lagi.']);
