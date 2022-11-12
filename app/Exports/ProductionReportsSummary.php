@@ -151,8 +151,8 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->sum();
         $totalSumCrackingByLabelAndShift = $sumCrackingByLabelAndShift + $sumShrinkCrackingByLabelAndShift;
         if(($sumCrackingByLabelAndShift && $sumShrinkCrackingByLabelAndShift) || ($totalSumCrackingByLabelAndShift)) {
-            $calcPercents = $sumCrackingByLabelAndShift/$totalSumCrackingByLabelAndShift*100;
-            $calcForShrinkPercents = $sumShrinkCrackingByLabelAndShift/$totalSumCrackingByLabelAndShift*100;
+            $calcPercents = number_format($sumCrackingByLabelAndShift/$totalSumCrackingByLabelAndShift*100,2);
+            $calcForShrinkPercents = number_format($sumShrinkCrackingByLabelAndShift/$totalSumCrackingByLabelAndShift*100,2);
             $getCrackingByLabelAndShift = DB::table('crackings')
                 ->join('productions','productions.id','crackings.id_production')
                 ->join('labels','labels.id','crackings.id_label')
@@ -430,7 +430,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->sum();
             $subTotalByProductPercentCutting = number_format($subTotalByProductNettoCutting/$dataInputTotalWeightCutting*100,2);
             $finalSumShrinkCutting = ($dataInputTotalWeightCutting - ($subTotalProductNettoCutting + $subTotalByProductNettoCutting));
-            $calcPercentsShrinkCutting = number_format($finalSumShrinkCuttingFirst/$dataInputTotalWeightCutting*100,2);
+            $calcPercentsShrinkCutting = number_format($finalSumShrinkCutting/$dataInputTotalWeightCutting*100,2);
             if($finalSumShrinkCutting && $calcPercentsShrinkCutting) {
                 $getDataCuttingTracingProduct = DB::table('cuttings')
                     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')

@@ -107,7 +107,7 @@
                     <tr>
                         <th style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->product }}</th>
                         <td style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->netto }}</td>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->percent }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataCrackingProduct->percent }} %</td>
                         <td style="border: 1px solid #000000" align="center" colspan="2" rowspan="2"></td>
                     </tr>
                 @endforeach
