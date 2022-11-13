@@ -4384,8 +4384,19 @@ class UltravioletController extends Controller
                 ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                 ->pluck('ultraviolets.produk_bahan_baku')
                 ->first();
+            $explodedWeightNew = DB::table('ultraviolets')
+                ->where('ultraviolets.id_share_line',$id)
+                ->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label',$idl)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.id',$arrayData)
+                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                ->pluck('ultraviolets.ketentuan_karung')
+                ->first();
             $dataReturnLabel[] = [
                 'produk_bahan_baku' => $explodedProductNew,
+                'ketentuan_karung' => $explodedWeightNew,
                 'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
                 'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1
             ];
