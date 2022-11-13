@@ -11,7 +11,7 @@
         @else
             <input autocomplete="off" data-id="{{ $id }}" data-idx="{{ $no_bagian }}" id="reject-produk-bahan-baku-{{ $no_bagian }}"
                 name="ultraviolet[{{ $no_bagian }}][produk_bahan_baku]" type="text"
-                class="produk-bahan-baku product input-control input-reject form-control form-control-xl form-control-outlined w-200px" placeholder="Jamur UV" value="{{ $produk_bahan_baku }}">
+                class="produk-bahan-baku product input-control input-reject form-control form-control-xl form-control-outlined w-225px" placeholder="Jamur UV" value="{{ $produk_bahan_baku }}">
         @endif
     </div>
 </div>
