@@ -242,7 +242,7 @@
                     </div>
                     <div class="card card-preview mb-2">
                         <div class="card-inner">
-                            <div class="table-responsive-xl">
+                            <div class="table-responsive table-responsive-sm table-responsive-md table-responsive-lg table-responsive-xl">
                                 <table class="display table w-100 table-detail-finish">
                                     <thead>
                                         <tr>
