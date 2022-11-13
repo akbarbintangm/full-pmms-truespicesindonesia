@@ -189,7 +189,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="default-06">Nama User</label>
+                        <label class="form-label" for="default-06">Nama Lengkap</label>
                         <div class="form-control-wrap ">
                             <input autocomplete="off" name="name" id="name_user" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
@@ -248,7 +248,7 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="default-06">Nama User</label>
+                        <label class="form-label" for="default-06">Nama Lengkap</label>
                         <div class="form-control-wrap ">
                             <input autocomplete="off" name="name" id="name_user_update" type="text" class="form-control" required placeholder="Cth: Kadek" style="text-transform: capitalize;">
                         </div>
