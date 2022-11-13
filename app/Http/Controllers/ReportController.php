@@ -115,7 +115,9 @@ class ReportController extends Controller
     {
         $exploded = str_replace('-',',',$request['label']);
         $labels = explode(',',$exploded);
-        $printExcel = (new ProductionReportsSummary)->production($labels[0])->label($labels[1])->shift($request['shift'])->supervisor($request['supervisor'])->download('LAP. PROD | NMSA-1 (LIYUS) '. date('d-m-Y').'.xlsx');
+        $pluckSuperVisor = DB::table('users')->where('id',$request['supervisor'])->pluck('name')->first();
+        $pluckLabel = DB::table('labels')->join('raw_materials','raw_materials.id','labels.id_bahan_baku')->where('labels.id',$labels[1])->select('labels.*','raw_materials.kode_bahan_baku')->pluck('raw_materials.kode_bahan_baku')->first();
+        $printExcel = (new ProductionReportsSummary)->production($labels[0])->label($labels[1])->shift($request['shift'])->supervisor($request['supervisor'])->download('LAP. PROD | '.$pluckLabel.'-'.$request['shift'].' ('.$pluckSuperVisor.') '. date('d-m-Y').'.xlsx');
         if ($printExcel) { return $printExcel; }
     }
 
