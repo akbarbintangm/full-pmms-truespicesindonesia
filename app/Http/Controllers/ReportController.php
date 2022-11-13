@@ -91,7 +91,7 @@ class ReportController extends Controller
             $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Label Z - UV | '.$fetchLabel.'.xlsx');
             if($printExcel) { return $printExcel; }
         } else if($statusRequest == 'sorting') {
-            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Sortir | '.$fetchLabel.'.xlsx');
+            $printExcel = (new LabelZ)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->number($numbers)->status($request['status'])->download('Reject Label Z - Sortir | '.$fetchLabel.'.xlsx');
             if($printExcel) { return $printExcel; }
         }
     }
@@ -144,21 +144,24 @@ class ReportController extends Controller
     public function sorting_day(Request $request)
     {
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new SortingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Sortir | '.$fetchLabel.'.xlsx');
+        $fetchLine = DB::table('share_lines')->where('id', $request['share_line'])->pluck('line')->first();
+        $printExcel = (new SortingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Sortir | '.$fetchLabel.' [ '. $fetchLine.' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 
     public function cutting_day(Request $request)
     {
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new CuttingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Cutting | '.$fetchLabel.'.xlsx');
+        $fetchLine = DB::table('share_lines')->where('id', $request['share_line'])->pluck('line')->first();
+        $printExcel = (new CuttingReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan Cutting | ' . $fetchLabel . ' [ ' . $fetchLine . ' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 
     public function ultraviolet_day(Request $request)
     {
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new UVReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan UV | '.$fetchLabel.'.xlsx');
+        $fetchLine = DB::table('share_lines')->where('id', $request['share_line'])->pluck('line')->first();
+        $printExcel = (new UVReportsGlobal)->share_line($request['share_line'])->production($request['production'])->label($request['label'])->download('Laporan UV | ' . $fetchLabel . ' [ ' . $fetchLine . ' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 

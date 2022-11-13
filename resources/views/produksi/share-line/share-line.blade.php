@@ -490,62 +490,61 @@
                             <div class="card-inner">
                                 <ul class="nav nav-tabs">
                                     <li class="nav-item">
-                                        <a class="nav-link active tab-finish-toggler" data-toggle="tab"
-                                            href="#tab-finish">Finish Goods</a>
+                                        <a class="nav-link active tab-sisa-finish-toggler" data-toggle="tab"
+                                            href="#tab-sisa-finish">Finish Goods</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link tab-reject-toggler" data-toggle="tab"
-                                            href="#tab-reject">Reject</a>
+                                        <a class="nav-link tab-sisa-reject-toggler" data-toggle="tab"
+                                            href="#tab-sisa-reject">Reject</a>
                                     </li>
                                 </ul>
                                 <div class="tab-content">
-                                    <div class="tab-pane active" id="tab-finish">
-                                        <div class="table-responsive-xl">
-                                            <table class="display table w-100">
+                                    <div class="tab-pane active" id="tab-sisa-finish">
+                                        <div class="table-responsive">
+                                            <table class="display table w-100 table-sisa-finish">
                                                 <thead>
                                                     <tr>
-                                                        <th>
-                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                <input autocomplete="off" type="checkbox"
-                                                                    class="custom-control-input  form-control"
-                                                                    id="">
-                                                                <label class="custom-control-label"
-                                                                    for=""></label>
-                                                            </div>
-                                                        </th>
                                                         <th class="text-center">No.</th>
                                                         <th class="text-center">By Product</th>
                                                         <th class="text-center">Label (Y)</th>
                                                         <th class="text-center">Sisa Hasil</th>
-                                                        <th>Keterangan</th>
+                                                        <th class="text-center">Ketentuan Karung</th>
+                                                        <th class="text-center">Hasil</th>
+                                                        <th class="text-center">Printed By</th>
                                                         <th class="text-center">Aksi</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="table-body">
                                                     <tr>
-                                                        <td>
-                                                            <div class="custom-control custom-control-sm custom-checkbox">
-                                                                <input autocomplete="off" type="checkbox"
-                                                                    class="custom-control-input ultraviolet-reject-check-all form-control"
-                                                                    id="ultraviolet-reject-check-all">
-                                                                <label class="custom-control-label"
-                                                                    for="ultraviolet-reject-check-all"></label>
-                                                            </div>
-                                                        </td>
                                                         <td>1</td>
                                                         <td>Nutmeg BWP</td>
                                                         <td>Y.NB.HDR.0114/201022/SHi.1/1</td>
-                                                        <td>10 Kg</td>
-                                                        <td>Printed by, Administrator <br> {{ date('l, d M Y - g:i A') }}</td>
-                                                        <td><button class="btn btn-secondary"><i
-                                                                    class="icon ni ni-printer mr-2"></i> Print</button>
+                                                        <td>19 Kg</td>
+                                                        <td>
+                                                            <select name="" class="form-select form-control" id="">
+                                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
+                                                                <optgroup label="Bunga Pala / Mace"></optgroup>
+                                                                <option value="10.04">10,04 Kg</option>
+                                                                <optgroup label="Shell"></optgroup>
+                                                                <option value="15">15 Kg</option>
+                                                                <optgroup label="Pala"></optgroup>
+                                                                <option value="25.1">25,1 Kg</option>
+                                                                <option value="50.2">50,2 Kg</option>
+                                                            </select>
+                                                        </td>
+                                                        <td>10</td>
+                                                        <td>Administrator <br> {{ date('l, d M Y - g:i A') }}</td>
+                                                        <td><button class="btn btn-primary"><i
+                                                                    class="icon ni ni-printer mr-2"></i><i class="icon ni ni-check"></i></button>
+                                                                    <button class="btn btn-danger"><i
+                                                                    class="icon ni ni-undo mr-2"></i><i class="icon ni ni-check"></i></button>
                                                         </td>
                                                     </tr>
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
-                                    <div class="tab-pane" id="tab-reject">
+                                    <div class="tab-pane" id="tab-sisa-reject">
                                         <ul class="nav nav-tabs">
                                             <li class="nav-item">
                                                 <a class="nav-link active tab-sorting-cutting-toggler" data-toggle="tab"
@@ -557,7 +556,7 @@
                                             </li>
                                         </ul>
                                         <div class="tab-content">
-                                            
+
                                             <div class="tab-pane active" id="tab-sorting-cutting">
                                                 <div class="table-responsive-xl">
                                                     <table class="display table w-100 table-sorting-cutting-reject">
