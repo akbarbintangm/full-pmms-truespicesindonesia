@@ -467,7 +467,8 @@
                                                         <th class="text-center">Ketentuan Karung</th>
                                                         <th class="text-center">Hasil</th>
                                                         <th class="text-center">Printed By</th>
-                                                        <th class="text-center">Aksi</th>
+                                                        <th class="text-center">Save</th>
+                                                        <th class="text-center">Reset</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="table-body">
@@ -490,8 +491,10 @@
                                                         </td>
                                                         <td>10</td>
                                                         <td>Administrator <br> {{ date('l, d M Y - g:i A') }}</td>
-                                                        <td><button class="btn btn-primary"><i class="icon ni ni-printer mr-2"></i><i class="icon ni ni-check"></i></button>
-                                                            <button class="btn btn-danger"><i class="icon ni ni-undo mr-2"></i><i class="icon ni ni-check"></i></button>
+                                                        <td><button class="btn btn-primary"><i class="icon ni ni-check"></i></button>
+                                                        </td>
+                                                        <td>
+                                                            <button class="btn btn-danger"><i class="icon ni ni-undo"></i></button>
                                                         </td>
                                                     </tr>
                                                 </tbody>
