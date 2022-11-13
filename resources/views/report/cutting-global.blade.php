@@ -98,8 +98,8 @@
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->product }}</td>
                         {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->target }}</td> --}}
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->netto }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->percent }} %</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->deviation }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->percent }} </td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingProduct->deviation }} </td>
                     </tr>
                 @endforeach
                 <tr>
@@ -121,8 +121,8 @@
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->product }}</td>
                         {{-- <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->target }}</td> --}}
                         <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->netto }}</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->percent }} %</td>
-                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->deviation }} %</td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->percent }} </td>
+                        <td align="center" style="border: 1px solid #000000;">{{ $dataCuttingByProduct->deviation }} </td>
                     </tr>
                 @endforeach
                 <tr>
