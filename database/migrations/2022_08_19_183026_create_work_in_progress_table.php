@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('work_in_progress', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('id_pallet_production');
-            $table->bigInteger('id_ultraviolet');
+            $table->bigInteger('id_ultraviolet')->nullable();
             $table->integer('total_karung');
             $table->integer('max_contains');
             $table->integer('status_contains');

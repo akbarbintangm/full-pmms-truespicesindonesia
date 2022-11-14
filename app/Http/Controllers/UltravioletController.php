@@ -35,6 +35,8 @@ class UltravioletController extends Controller
             97 in Ultraviolets Transfer Merging
             96 in Ultraviolets Transfer Merging moved to Finish
             95 in Ultraviolets Passed Product Just for Print
+            93 in Ultraviolets Remaining Result on Product For WIP (not in UV, but in Share Line)
+            94 in Ultraviolets Disabled Remaining Result on Product For History (not in UV, but in Share Line)
     */
     public function index(Request $request,$id,$idp,$idl)
     {
@@ -4017,6 +4019,7 @@ class UltravioletController extends Controller
                         'ketentuan_karung' => $sackSelect[$key],
                         'hasil_bagi_karung' => $totalSack[$key],
                         'sisa_hasil_berat' => $residualQuotient[$key],
+                        'sisa_hasil_berat_sh' => $residualQuotient[$key],
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -4080,6 +4083,7 @@ class UltravioletController extends Controller
                                         'ketentuan_karung' => $sackSelect[$key],
                                         'hasil_bagi_karung' => $totalSack[$key],
                                         'sisa_hasil_berat' => $residualQuotient[$key],
+                                        'sisa_hasil_berat_sh' => $residualQuotient[$key],
                                         'label_ultraviolet' => $dataLabel[$key],
                                         'label_ultraviolet_barcode' => $dataLabelBarcode,
                                         'updated_by' => Auth::user()->id,

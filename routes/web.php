@@ -293,6 +293,16 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/add', 'store')->name('tambah-share-line');
         Route::get('/share-line/{id}/update', 'update')->name('update-share-line');
         Route::get('/share-line/{id}/destroy', 'destroy')->name('hapus-share-line');
+        Route::get('/share-line/sh/view/{data}', 'view_sh')->name('view-sh-data');
+        Route::get('/share-line/sh/finish/all/{idp}/{idl}', 'all_finish_sh')->name('sh-finish-ultraviolet');
+        Route::get('/share-line/sh/finish/all/{idp}/{idl}/add', 'add_finish_sh')->name('add-sh-finish-ultraviolet');
+        Route::get('/share-line/sh/finish/all/{idp}/{idl}/reset', 'reset_finish_sh')->name('reset-sh-finish-ultraviolet');
+        Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}', 'all_sorting_cutting_sh')->name('sh-sorting-cutting-ultraviolet');
+        Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}/store', 'store_sorting_cutting_sh')->name('store-sh-sorting-cutting-ultraviolet');
+        Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}/reset', 'reset_sorting_cutting_sh')->name('reset-sh-sorting-cutting-ultraviolet');
+        Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}', 'all_reject_sh')->name('sh-reject-ultraviolet');
+        Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}/store', 'store_reject_sh')->name('store-sh-reject-ultraviolet');
+        Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}/reset', 'reset_reject_sh')->name('reset-sh-reject-ultraviolet');
     });
     /* Sortir */
     Route::controller(SortingController::class)->group(function () {

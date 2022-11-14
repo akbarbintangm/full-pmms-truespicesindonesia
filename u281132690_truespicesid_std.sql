@@ -189,7 +189,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-10-27 15:32:41','2022-10-27 15:32:41'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-10-27 15:32:41','2022-10-27 15:32:41');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2022-11-14 15:43:11','2022-11-14 15:43:11'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2022-11-14 15:43:11','2022-11-14 15:43:11'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2022-11-14 15:43:11','2022-11-14 15:43:11'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2022-11-14 15:43:12','2022-11-14 15:43:12'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2022-11-14 15:43:12','2022-11-14 15:43:12'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2022-11-14 15:43:12','2022-11-14 15:43:12'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2022-11-14 15:43:12','2022-11-14 15:43:12'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2022-11-14 15:43:12','2022-11-14 15:43:12'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2022-11-14 15:43:12','2022-11-14 15:43:12'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2022-11-14 15:43:12','2022-11-14 15:43:12');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -306,7 +306,7 @@ CREATE TABLE `menu_accesses` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -315,7 +315,7 @@ CREATE TABLE `menu_accesses` (
 
 LOCK TABLES `menu_accesses` WRITE;
 /*!40000 ALTER TABLE `menu_accesses` DISABLE KEYS */;
-INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-10-27 15:32:40','2022-10-27 15:32:40'),(2,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-10-27 15:32:40','2022-10-27 15:32:40'),(3,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-10-27 15:32:40','2022-10-27 15:32:40');
+INSERT INTO `menu_accesses` VALUES (1,'Supervisor','SUP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(2,'Supervisor Produksi','SP','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(3,'Super Admin','SA','Kedatangan Bahan Baku,Transfer Produksi,Cracking',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(4,'Finance','FIN','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(5,'Direktur Utama','DU','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(6,'Manager Operasional','MO','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(7,'HRD','HRD','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(8,'Auditor','AUD','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(9,'Kepala Warehouse','KWH','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(10,'Admin Warehouse','AWH','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(11,'Kepala Produksi','KP','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(12,'Admin Produksi','AP','Kedatangan Bahan Baku',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(13,'Karyawan Buruh','KB','Transfer Produksi,Cracking',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(14,'Kepala Quality Control','KQC','Transfer Produksi,Cracking',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10'),(15,'Staff Quality Control','SQC','Transfer Produksi,Cracking',1,1,1,'2022-11-14 15:43:10','2022-11-14 15:43:10');
 /*!40000 ALTER TABLE `menu_accesses` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -378,6 +378,7 @@ DROP TABLE IF EXISTS `pallet_productions`;
 CREATE TABLE `pallet_productions` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `pallet_code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pallet_code_barcode` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `pallet_content` int(11) NOT NULL,
   `status` int(11) NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
@@ -947,7 +948,7 @@ CREATE TABLE `ultraviolets` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `id_production` bigint(20) NOT NULL,
   `id_label` bigint(20) NOT NULL,
-  `id_share_line` bigint(20) NOT NULL,
+  `id_share_line` bigint(20) DEFAULT NULL,
   `no_bagian` bigint(20) NOT NULL,
   `produk_bahan_baku` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `berat_bruto_ultraviolet` double(10,2) NOT NULL,
@@ -960,6 +961,7 @@ CREATE TABLE `ultraviolets` (
   `ketentuan_karung` double(10,2) DEFAULT NULL,
   `hasil_bagi_karung` int(11) DEFAULT NULL,
   `sisa_hasil_berat` double(10,2) DEFAULT NULL,
+  `sisa_hasil_berat_sh` double(10,2) DEFAULT NULL,
   `produk_awal` bigint(20) DEFAULT NULL,
   `produk_akhir` bigint(20) DEFAULT NULL,
   `metode` int(11) DEFAULT NULL,
@@ -1022,7 +1024,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$Qyj44wGeItnr7LBe6.48Q.Bj7KRsGi6t368tt.pwhYrNwBqzH8w86',NULL,NULL,NULL,1,1,NULL,'2022-10-27 15:32:37','2022-10-27 15:32:37'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$p7j4CY9qT5WUGq8LEs.Z0Oh0vsqKPYfUYj2eqnSdbAZiiKTsZqXku',NULL,NULL,NULL,2,2,NULL,'2022-10-27 15:32:38','2022-10-27 15:32:38'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$hP8cXpQVID.VW76okFb54ezbMt9.7Ua1eqhReVYy8fAhREe8EjChS',NULL,NULL,NULL,3,3,NULL,'2022-10-27 15:32:38','2022-10-27 15:32:38'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$ORcGK9PmrMAQnnmMgLjg/e9yFiK8.iavGVK2vw0EfEb6zXqQ1wO0a',NULL,NULL,NULL,4,4,NULL,'2022-10-27 15:32:38','2022-10-27 15:32:38'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$hXiSIGVpr6y6SfgzPoHkuuXOswb2tzXkykyRDvqtMnPNZZe3VlCuu',NULL,NULL,NULL,5,5,NULL,'2022-10-27 15:32:38','2022-10-27 15:32:38');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$PD477vSYwl8uwRwJGy7IkewknzDt9SSgxNGFtTY/9xT02g4UazvMG',NULL,NULL,NULL,1,1,NULL,'2022-11-14 15:43:08','2022-11-14 15:43:08'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$lNoRxRPHU0IBKyEqpA31O.d2p53fL.l3wdvewRTC.yskXtOq2Nlr6',NULL,NULL,NULL,2,2,NULL,'2022-11-14 15:43:08','2022-11-14 15:43:08'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$UkmpCJjQPyN.o/9G1.y9zemwlteNp.CExTMAmMTHA1RXw7yTiNBnq',NULL,NULL,NULL,3,3,NULL,'2022-11-14 15:43:08','2022-11-14 15:43:08'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$W0gZf621ELKCHZhh/vUEcuT3oBQTzbkdMKYWUkDcWh6/kPATBM2VK',NULL,NULL,NULL,4,4,NULL,'2022-11-14 15:43:08','2022-11-14 15:43:08'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$LttEVWx6GYckgsf7jz2PjeHNTtc/UrzV5v.RT1ue9aUbHNI5yKX7K',NULL,NULL,NULL,5,5,NULL,'2022-11-14 15:43:08','2022-11-14 15:43:08');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1063,7 +1065,7 @@ DROP TABLE IF EXISTS `work_in_progress`;
 CREATE TABLE `work_in_progress` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `id_pallet_production` bigint(20) NOT NULL,
-  `id_ultraviolet` bigint(20) NOT NULL,
+  `id_ultraviolet` bigint(20) DEFAULT NULL,
   `total_karung` int(11) NOT NULL,
   `max_contains` int(11) NOT NULL,
   `status_contains` int(11) NOT NULL,
@@ -1096,8 +1098,10 @@ CREATE TABLE `work_in_progress_details` (
   `id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
   `id_work_in_progress` bigint(20) NOT NULL,
   `id_pallet_production` bigint(20) NOT NULL,
-  `id_ultraviolet` bigint(20) NOT NULL,
+  `id_ultraviolet` bigint(20) DEFAULT NULL,
   `no_bagian` int(11) NOT NULL,
+  `sampel` double(10,2) NOT NULL,
+  `hasil_sampel` double(10,2) NOT NULL,
   `status` int(11) NOT NULL,
   `created_by` bigint(20) DEFAULT NULL,
   `updated_by` bigint(20) DEFAULT NULL,
@@ -1125,4 +1129,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2022-10-27 22:32:59
+-- Dump completed on 2022-11-14 22:43:24

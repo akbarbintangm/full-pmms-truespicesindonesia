@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->bigInteger('id_production');
             $table->bigInteger('id_label');
-            $table->bigInteger('id_share_line');
+            $table->bigInteger('id_share_line')->nullable();
             $table->bigInteger('no_bagian');
             $table->string('produk_bahan_baku');
             $table->float('berat_bruto_ultraviolet', 10, 2);
@@ -30,6 +30,7 @@ return new class extends Migration
             $table->float('ketentuan_karung', 10, 2)->nullable();
             $table->integer('hasil_bagi_karung')->nullable();
             $table->float('sisa_hasil_berat', 10, 2)->nullable();
+            $table->float('sisa_hasil_berat_sh', 10, 2)->nullable();
             $table->bigInteger('produk_awal')->nullable();
             $table->bigInteger('produk_akhir')->nullable();
             $table->integer('metode')->nullable();

@@ -983,7 +983,7 @@
             return data;
         }
 
-        function reloadTableFinish($data) {
+        function reloadTableFinish(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -1093,7 +1093,7 @@
             });
         }
 
-        function reloadTableNotUV($data) {
+        function reloadTableNotUV(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -1160,7 +1160,7 @@
             });
         }
 
-        function reloadTableRejectProduct($data) {
+        function reloadTableRejectProduct(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -1275,7 +1275,7 @@
             });
         }
 
-        function reloadTableFinishUV($data) {
+        function reloadTableFinishUV(data) {
             $.ajaxSetup({
                 headers: {
                     'csrftoken': '{{ csrf_token() }}'
@@ -1480,7 +1480,7 @@
                         orderable: true,
                         searchable: true
                     },
-                ], 
+                ],
                 autoWidth: true
             });
             var table_history = $('.table-history').DataTable({
