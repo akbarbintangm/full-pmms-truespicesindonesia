@@ -36,7 +36,7 @@
         }
 
         .lot-number {
-            font-size: 5mm;
+            font-size: 4mm;
             font-weight: 500;
             line-height: 10mm;
 
@@ -66,7 +66,7 @@
                     <small class="good-name">{{ $printAllNotUltravioletLabel->produk_bahan_baku }}</small>
                     <hr>
                     <small class="lot-number"><b>Lot Number :</b> {{ $printAllNotUltravioletLabel->label_ultraviolet }}</small>
-                    <div class="code">{!! DNS1D::getBarcodeSVG($printAllNotUltravioletLabel->label_ultraviolet_barcode, 'C128', 1.7, 80) !!}</div>
+                    <div class="code">{!! DNS1D::getBarcodeSVG($printAllNotUltravioletLabel->label_ultraviolet_barcode, 'C128', 1.4, 70) !!}</div>
                 </div>
             </section>
         @endforeach

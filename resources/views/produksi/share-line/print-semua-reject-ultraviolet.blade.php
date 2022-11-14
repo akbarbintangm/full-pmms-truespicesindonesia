@@ -36,7 +36,7 @@
         }
 
         .lot-number {
-            font-size: 5mm;
+            font-size: 4mm;
             font-weight: 500;
             line-height: 10mm;
 
@@ -51,33 +51,33 @@
 </head>
 
 <body class="stiker" onload="printPromot()">
-        @if (empty($printAllRejectLabel))
-            {{-- Empty State --}}
-        @else
-            @foreach ($printAllRejectLabel as $printAllRejectLabel)
-                {{-- <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
+    @if (empty($printAllRejectLabel))
+        {{-- Empty State --}}
+    @else
+        @foreach ($printAllRejectLabel as $printAllRejectLabel)
+            {{-- <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
                     <h4 class="text-center pt-2">{{ $printAllRejectLabel->produk_bahan_baku }}</h4>
                     <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
                     <p class="h6"><b>Lot Number :</b> {{ $printAllRejectLabel->label_ultraviolet }}</p>
                     <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printAllRejectLabel->label_ultraviolet_barcode, 'C128', 1.5, 70) !!}</div>
                 </div> --}}
-                <section align="center" class="sheet padding-1mm">
-                    <div class="card-label">
-                        <small class="good-name">{{ $printAllRejectLabel->produk_bahan_baku }}</small>
-                        <hr>
-                        <small class="lot-number"><b>Lot Number :</b> {{ $printAllRejectLabel->label_ultraviolet }}</small>
-                        <div class="code">{!! DNS1D::getBarcodeSVG($printAllRejectLabel->label_ultraviolet_barcode, 'C128', 1.7, 80) !!}</div>
-                    </div>
-                </section>
-            @endforeach
-        @endif
+            <section align="center" class="sheet padding-1mm">
+                <div class="card-label">
+                    <small class="good-name">{{ $printAllRejectLabel->produk_bahan_baku }}</small>
+                    <hr>
+                    <small class="lot-number"><b>Lot Number :</b> {{ $printAllRejectLabel->label_ultraviolet }}</small>
+                    <div class="code">{!! DNS1D::getBarcodeSVG($printAllRejectLabel->label_ultraviolet_barcode, 'C128', 1.3, 70) !!}</div>
+                </div>
+            </section>
+        @endforeach
+    @endif
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script>
         function printPromot() {
             window.print();
         }
 
-          const doc = new jsPDF({
+        const doc = new jsPDF({
             orientation: "potrait",
             unit: "mm",
             format: [100, 50]
