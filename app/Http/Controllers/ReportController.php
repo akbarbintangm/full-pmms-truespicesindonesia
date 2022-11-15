@@ -98,9 +98,10 @@ class ReportController extends Controller
 
     public function incoming_global(Request $request)
     {
-        $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
-        $dateEnd = date('Y-m-d 23:59:59', strtotime($request['date_end']));
-        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' . date($dateStart).' - ' . date($dateEnd) . '.xlsx');
+        $dateStart = date('d-m-Y', strtotime($request['date_start']));
+        $dateEnd = date('d-m-Y', strtotime($request['date_end']));
+        $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
+        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' .$fetchLabel .' [ ' . date($dateStart).' - ' . date($dateEnd) . ' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 

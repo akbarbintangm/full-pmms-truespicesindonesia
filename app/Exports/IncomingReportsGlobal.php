@@ -58,12 +58,12 @@ class IncomingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('D7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('E7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('F7')->getFont()->setBold(true)->setSize('12');
-        $sheet->getStyle('G7')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'G') as $column) {
+        // $sheet->getStyle('G7')->getFont()->setBold(true)->setSize('12');
+        foreach (range('A', 'F') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Global - Incoming');
-        $sheet->getStyle('A7:G7')->applyFromArray([
+        $sheet->getStyle('A7:F7')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
