@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Detail Incoming Bahan Baku
+    Incoming - {{ $dataLabel->label }}
 @endsection
 
 @section('body')
