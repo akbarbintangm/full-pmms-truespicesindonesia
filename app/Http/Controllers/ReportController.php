@@ -107,8 +107,9 @@ class ReportController extends Controller
 
     public function incoming_summary(Request $request)
     {
-        $date = date('Y-m-d', strtotime($request['date']));
-        $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('Summary Report - Incoming | '. date($date). '.xlsx');
+        $date = date('d-m-Y', strtotime($request['date']));
+        $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
+        $printExcel = (new IncomingReportsSummary)->label($request['label'])->date($date)->truckNumber($request['truck_number'])->container($request['container'])->download('Summary Report - Incoming | '. $fetchLabel .' [ '. date($date). ' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 

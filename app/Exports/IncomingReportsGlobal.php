@@ -79,6 +79,8 @@ class IncomingReportsGlobal implements FromView, WithStyles
     {
         $pluckDataSack = DB::table('label_details')->where('id_label',$this->idl)->pluck('berat_sak')->first();
         $pluckDateLabel = DB::table('labels')->where('labels.id',$this->idl)->pluck('created_at')->first();
+        $sumBrutoTotal = DB::table('label_details')->select('label_details.berat_bruto')->where('id_label', $this->idl)->pluck('label_details.berat_bruto')->sum();
+        $sumSackTotal = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->sum();
         $sumNettoTotal = DB::table('label_details')->select('label_details.berat_netto')->where('id_label', $this->idl)->pluck('label_details.berat_netto')->sum();
         $dataGlobal = DB::table('label_details')
             ->join('labels','labels.id','label_details.id_label')
@@ -93,6 +95,8 @@ class IncomingReportsGlobal implements FromView, WithStyles
             'dataGlobal' => $dataGlobal,
             'pluckDataSack' => $pluckDataSack,
             'pluckDateLabel' => $pluckDateLabel,
+            'sumBrutoTotal' => $sumBrutoTotal,
+            'sumSackTotal' => $sumSackTotal,
             'sumNettoTotal' => $sumNettoTotal,
         ]);
     }

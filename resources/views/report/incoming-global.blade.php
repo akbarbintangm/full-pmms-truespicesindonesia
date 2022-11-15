@@ -66,7 +66,9 @@
                     </tr>
                 @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000" align="left" colspan="5">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000" align="left" colspan="3">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumBrutoTotal }}</th>
+                    <th style="border: 1px solid #000000" align="center">{{ $sumSackTotal }}</th>
                     <th style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</th>
                 </tr>
             </tbody>
