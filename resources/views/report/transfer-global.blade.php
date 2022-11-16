@@ -42,13 +42,15 @@
                     </th>
                 </tr>
                 <tr>
-                    <th colspan="9" align="center"><h6>Shift {{ $pluckShift }}</h6></th>
+                    <th colspan="9" align="center">
+                        <h6>{{ $pluckShift }}</h6>
+                    </th>
                 </tr>
                 <tr>
                     <td colspan="9"></td>
                 </tr>
                 <tr>
-                    <th align="center">Shift.</th>
+                    <th align="center">No.</th>
                     <th align="center">Tgl. Permintaan</th>
                     <th align="center">Label (X)</th>
                     <th align="center">Nama Bahan Baku</th>
@@ -62,7 +64,7 @@
             <tbody class="text-center">
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
-                        <td style="border: 1px solid #000000" align="center">Shift {{ $dataGlobal->shift }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->no_bagian }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->tanggal_permintaan }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->label_detail }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->nama_bahan_baku }}</td>

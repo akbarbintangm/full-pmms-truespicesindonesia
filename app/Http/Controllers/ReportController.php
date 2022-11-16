@@ -128,8 +128,8 @@ class ReportController extends Controller
         $dateStart = date('d-m-Y', strtotime($request['date_start']));
         $dateEnd = date('d-m-Y', strtotime($request['date_end']));
         $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
-        $fetchShift = DB::table('productions')->where('id', $request['shift'])->pluck('shift')->first();
-        $printExcel = (new TransferReportsGlobal)->label($request['label'])->shift($request['shift'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . $fetchLabel .' - '.  $request['shift'].' [ ' . date($dateStart) . ' - ' . date($dateEnd) . ' ].xlsx');
+        $fetchShift = DB::table('shifts')->where('id', $request['shift'])->pluck('shift')->first();
+        $printExcel = (new TransferReportsGlobal)->label($request['label'])->shift($request['shift'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . $fetchLabel .' - '.  $fetchShift.' [ ' . date($dateStart) . ' - ' . date($dateEnd) . ' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 

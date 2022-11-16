@@ -592,7 +592,7 @@ class ShareLineController extends Controller
                     //->whereNot('ultraviolets.ketentuan_karung',null)
                     //->whereNot('ultraviolets.hasil_bagi_karung',null)
                     //->whereNot('ultraviolets.sisa_hasil_berat',null)
-                    ->pluck('ultraviolets.sisa_hasil_berat')
+                    ->pluck('ultraviolets.sisa_hasil_berat_sh')
                     ->sum();
                 $dataReturnSHFinish['status'] = 'unprinted';
                 $dataReturnSHFinish['id'] = 0;
@@ -869,4 +869,22 @@ class ShareLineController extends Controller
         }
     }
     // Y.NB.HDR.0114/201022/SHi.1/1
+    public function add_finish_sh(Request $request, $idp, $idl) {
+        if ($request->ajax()) {
+            $checkDataSHFinish = DB::table('ultraviolets')
+                ->select('ultraviolets.*')
+                ->where('ultraviolets.status_sorting',1)
+                ->where('ultraviolets.status_final',1)
+                ->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label',$idl)
+                ->whereIn('ultraviolets.status_ultraviolet',[93])
+                ->where('ultraviolets.id',$id)
+                ->first();
+            $sumDataSHFinish = "";
+            $addDataSHFinish ="";
+            $disabledDataSHFinish ="";
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
 }
