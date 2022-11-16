@@ -27,31 +27,25 @@ class TransferReportsGlobal implements FromView, WithStyles
 {
     use Exportable;
 
-    public function label(int $idl)
+    public function label($idl)
     {
         $this->idl = $idl;
         return $this;
     }
 
-    public function shift(string $shift)
+    public function shift($shift)
     {
         $this->shift = $shift;
         return $this;
     }
 
-    public function label_id(int $id_label)
-    {
-        $this->id_label = $id_label;
-        return $this;
-    }
-
-    public function startDate(string $startDate)
+    public function startDate($startDate)
     {
         $this->start_date = $startDate;
         return $this;
     }
 
-    public function endDate(string $endDate)
+    public function endDate($endDate)
     {
         $this->end_date = $endDate;
         return $this;
@@ -89,7 +83,7 @@ class TransferReportsGlobal implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckProductionTransfer = DB::table('productions')->where('productions.id_label', $this->idl)->pluck('productions.id')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label', $this->idl)->pluck('productions.id')->first();
         $pluckShift = DB::table('shifts')->where('shifts.id', $this->shift)->pluck('shifts.shift')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id', $this->idl)->pluck('labels.id_bahan_baku')->first();
         $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
@@ -117,15 +111,15 @@ class TransferReportsGlobal implements FromView, WithStyles
                 'label_details.label_detail_barcode',
                 'raw_materials.nama_bahan_baku',
             )
+            ->where('productions.id', $pluckProductionTransfer)
+            ->where('productions.shift', $this->shift)
+            ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
             ->where('production_details.id_production', $pluckProductionTransfer)
             ->where('production_details.id_label', $this->idl)
-            ->where('productions.id', $pluckProductionTransfer)
             ->where('label_details.id_label', $this->idl)
             ->where('labels.id', $this->idl)
             ->where('labels.id_bahan_baku', $pluckRawMaterialTransfer)
             ->where('raw_materials.id', $pluckRawMaterialTransfer)
-            ->where('productions.shift', $this->shift)
-            ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
             ->get();
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,

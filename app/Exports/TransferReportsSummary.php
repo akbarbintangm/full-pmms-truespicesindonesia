@@ -27,19 +27,19 @@ class TransferReportsSummary implements FromView, WithStyles
 {
     use Exportable;
 
-    public function label(int $idl)
+    public function label($idl)
     {
         $this->idl = $idl;
         return $this;
     }
 
-    public function shift(string $shift)
+    public function shift($shift)
     {
         $this->shift = $shift;
         return $this;
     }
 
-    public function date(string $date)
+    public function date($date)
     {
         $this->date = $date;
         return $this;
@@ -105,7 +105,7 @@ class TransferReportsSummary implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckProductionTransfer = DB::table('productions')->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
         $dataSummary = DB::table('productions')
             ->join('labels','labels.id','productions.id_label')
@@ -117,12 +117,12 @@ class TransferReportsSummary implements FromView, WithStyles
                 'raw_materials.nama_bahan_baku'
             )
             ->where('productions.id',$pluckProductionTransfer)
+            ->where('productions.shift', $this->shift)
+            ->where('productions.tanggal_permintaan', $this->date)
             ->where('label_details.id_label',$this->idl)
             ->where('labels.id',$this->idl)
             ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
             ->where('raw_materials.id',$pluckRawMaterialTransfer)
-            ->where('productions.tanggal_permintaan', $this->date)
-            ->where('productions.shift', $this->shift)
             ->first();
         $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_sak_tf')->count();
         $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_netto_tf')->sum();

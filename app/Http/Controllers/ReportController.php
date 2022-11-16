@@ -125,8 +125,8 @@ class ReportController extends Controller
 
     public function transfer_global(Request $request)
     {
-        $dateStart = date('Y-m-d', strtotime($request['date_start']));
-        $dateEnd = date('Y-m-d', strtotime($request['date_end']));
+        $dateStart = date('Y-m-d 00:00:00', strtotime($request['date_start']));
+        $dateEnd = date('Y-m-d 23:59:59', strtotime($request['date_end']));
         $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
         $fetchShift = DB::table('shifts')->where('id', $request['shift'])->pluck('shift')->first();
         $printExcel = (new TransferReportsGlobal)->label($request['label'])->shift($request['shift'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Trf. Produksi | ' . $fetchLabel .' - '.  $fetchShift.' [ ' . date($dateStart) . ' - ' . date($dateEnd) . ' ].xlsx');
