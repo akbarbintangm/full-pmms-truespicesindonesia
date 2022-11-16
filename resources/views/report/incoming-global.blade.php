@@ -44,13 +44,13 @@
                     <td colspan="6"></td>
                 </tr>
                 <tr>
-                    <th align="center">Tgl. Kedatangan</th>
-                    {{-- <th align="center">No.</th> --}}
-                    <th align="center">Name Product</th>
-                    <th align="center">Label (X)</th>
-                    <th align="center">Bruto (Kg)</th>
-                    <th align="center">Sak (Kg)</th>
-                    <th align="center">Netto (Kg)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Tgl. Kedatangan</th>
+                    {{-- <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">No.</th> --}}
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Name Product</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Label (X)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Bruto (Kg)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Sak (Kg)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Netto (Kg)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -66,10 +66,10 @@
                     </tr>
                 @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000" align="left" colspan="3">GRAND TOTAL</th>
-                    <th style="border: 1px solid #000000" align="center">{{ $sumBrutoTotal }}</th>
-                    <th style="border: 1px solid #000000" align="center">{{ $sumSackTotal }}</th>
-                    <th style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="left" colspan="3">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">{{ $sumBrutoTotal }}</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">{{ $sumSackTotal }}</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">{{ $sumNettoTotal }}</th>
                 </tr>
             </tbody>
         </table>
