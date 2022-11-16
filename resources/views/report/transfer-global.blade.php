@@ -42,7 +42,7 @@
                     </th>
                 </tr>
                 <tr>
-                    <th><h6>Shift {{ $pluckShift }}</h6></th>
+                    <th colspan="9" align="center"><h6>Shift {{ $pluckShift }}</h6></th>
                 </tr>
                 <tr>
                     <td colspan="9"></td>
