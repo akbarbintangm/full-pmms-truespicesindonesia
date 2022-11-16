@@ -32,11 +32,13 @@ class TransferReportsGlobal implements FromView, WithStyles
         $this->idl = $idl;
         return $this;
     }
+
     public function shift(string $shift)
     {
         $this->shift = $shift;
         return $this;
     }
+
     public function label_id(int $id_label)
     {
         $this->id_label = $id_label;
@@ -122,6 +124,7 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->where('labels.id', $this->idl)
             ->where('labels.id_bahan_baku', $pluckRawMaterialTransfer)
             ->where('raw_materials.id', $pluckRawMaterialTransfer)
+            ->where('productions.shift', $this->shift)
             ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
             ->get();
         return view('report.transfer-global', [

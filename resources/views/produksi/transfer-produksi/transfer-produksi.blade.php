@@ -404,6 +404,14 @@
                                 <input type="text" class="date form-control date-picker">
                             </div>
                         </div>
+                        <div class="form-group ">
+                            <label class="form-label" for="email-address">Shift</label>
+                            <div class="form-control-wrap">
+                                <select name="shift" id="shift_summary" class="shift-select form-control form-control-lg" data-search="on">
+                                    <option value="default_option" disabled selected>- Pilih Shift -</option>
+                                </select>
+                            </div>
+                        </div>
                         <div class="row text-right">
                             <div class="col"></div>
                             <div class="col"></div>
@@ -811,9 +819,11 @@
                 e.preventDefault();
                 var label = $('.label-select-summary').val();
                 var date = $('.date').val();
-                var url = '{{ route('transfer-summary') }}?label=:label&date=:date';
+                var shift = $('#shift_summary').val();
+                var url = '{{ route('transfer-summary') }}?label=:label&date=:date&shift=:shift';
                 url = url.replace(':label', label);
                 url = url.replace(':date', date);
+                url = url.replace(':shift', shift);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table').DataTable().ajax.reload(null, false);

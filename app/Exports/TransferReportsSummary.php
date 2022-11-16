@@ -33,6 +33,12 @@ class TransferReportsSummary implements FromView, WithStyles
         return $this;
     }
 
+    public function shift(string $shift)
+    {
+        $this->shift = $shift;
+        return $this;
+    }
+
     public function date(string $date)
     {
         $this->date = $date;
@@ -115,7 +121,8 @@ class TransferReportsSummary implements FromView, WithStyles
             ->where('labels.id',$this->idl)
             ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
             ->where('raw_materials.id',$pluckRawMaterialTransfer)
-            //->where('productions.tanggal_permintaan', $this->date)
+            ->where('productions.tanggal_permintaan', $this->date)
+            ->where('productions.shift', $this->shift)
             ->first();
         $sumSackTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_sak_tf')->count();
         $sumNettoTotal = DB::table('production_details')->select('production_details.berat_netto_tf')->where('production_details.id_label', $this->idl)->where('production_details.id_production',$pluckProductionTransfer)->pluck('production_details.berat_netto_tf')->sum();
