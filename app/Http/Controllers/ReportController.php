@@ -143,7 +143,8 @@ class ReportController extends Controller
     public function cracking_day(Request $request)
     {
         $fetchLabel = DB::table('labels')->where('id',$request['label'])->pluck('label')->first();
-        $printExcel = (new CrackingReportsGlobal)->production($request['production'])->label($request['label'])->download('Laporan Cracking | '.$fetchLabel.'.xlsx');
+        $shift = DB::table('productions')->where('productions.id', $request['production'])->where('productions.id_label', $request['label'])->pluck('productions.shift')->first();
+        $printExcel = (new CrackingReportsGlobal)->production($request['production'])->label($request['label'])->download('Laporan Cracking | '.$fetchLabel . ' - '. $shift .'.xlsx');
         if($printExcel) { return $printExcel; }
     }
 

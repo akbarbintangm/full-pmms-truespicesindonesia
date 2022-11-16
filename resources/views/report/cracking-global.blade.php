@@ -47,18 +47,19 @@
                 </tr>
                 <tr>
                     <th align="center">Jam Masuk</th>
-                    <td align="center">{{ date('H:i', strtotime($firstHour)) }} WIB</td>
+                    <td style="background-color: aqua;" align="center">{{ date('H:i', strtotime($firstHour)) }} WIB</td>
                     <th align="center">Jam Selesai</th>
-                    <td align="center">{{ date('H:i', strtotime($lastHour)) }} WIB</td>
+                    <td style="background-color: aqua;" align="center">{{ date('H:i', strtotime($lastHour)) }} WIB</td>
+                    <th align="center">Shift {{ $shift }}</th>
                 </tr>
                 <tr>
-                    <th align="center">No.</th>
-                    <th align="center">Label (X)</th>
-                    <th align="center">Berat Timbangan (Kg)</th>
-                    <th align="center">Berat Sak (Kg)</th>
-                    <th align="center">Berat Timbangan (Setelah Cracking)</th>
-                    <th align="center">Berat Netto (Setelah Cracking)</th>
-                    <th align="center">Susut (Kg)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">No.</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">Label (X)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">Bruto (Kg)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">Sak (Kg)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">Bruto (Setelah Cracking)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">Netto (Setelah Cracking)</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">Susut (Kg)</th>
                 </tr>
             </thead>
             <tbody class="text-center">
@@ -74,9 +75,9 @@
                     </tr>
                 @endforeach
                  <tr>
-                    <th  style="border: 1px solid #000000" align="left" colspan="5">GRAND TOTAL</th>
-                    <th  style="border: 1px solid #000000" align="center">{{ $sumNettoTotal }}</th>
-                    <th  style="border: 1px solid #000000" align="center">{{ $sumSusutTotal }}</th>
+                    <th  style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="left" colspan="5">GRAND TOTAL</th>
+                    <th  style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">{{ $sumNettoTotal }}</th>
+                    <th  style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">{{ $sumSusutTotal }}</th>
                 </tr>
             </tbody>
         </table>
