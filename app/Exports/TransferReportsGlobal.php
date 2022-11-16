@@ -32,6 +32,11 @@ class TransferReportsGlobal implements FromView, WithStyles
         $this->idl = $idl;
         return $this;
     }
+    public function shift(string $shift)
+    {
+        $this->shift = $shift;
+        return $this;
+    }
     public function label_id(int $id_label)
     {
         $this->id_label = $id_label;
@@ -65,7 +70,7 @@ class TransferReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('G6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('H6')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('I6')->getFont()->setBold(true)->setSize('12');
-        foreach (range('A', 'I') as $column) {
+        foreach (range('B', 'I') as $column) {
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Global - Trf. Produksi');
@@ -82,8 +87,10 @@ class TransferReportsGlobal implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckProductionTransfer = DB::table('productions')->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
-        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.id_label', $this->idl)->pluck('productions.id')->first();
+        $pluckShift = DB::table('productions')->where('productions.id_label', $this->shift)->pluck('productions.shift')->first();
+        // var_dump($pluckShift);
+        $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id', $this->idl)->pluck('labels.id_bahan_baku')->first();
         $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
         $sumBrutoTotal = DB::table('production_details')->select('production_details.berat_bruto_tf')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bruto_tf')->sum();
         $sumSakTotal = DB::table('production_details')->select('production_details.berat_sak_tf')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_sak_tf')->sum();
@@ -95,6 +102,7 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->select(
                 'productions.tanggal_permintaan',
+                'productions.shift',
                 'production_details.id',
                 'production_details.id_label',
                 'production_details.no_bagian',
@@ -112,13 +120,14 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->where('production_details.id_label', $this->idl)
             ->where('productions.id', $pluckProductionTransfer)
             ->where('label_details.id_label', $this->idl)
-            ->where('labels.id',$this->idl)
-            ->where('labels.id_bahan_baku',$pluckRawMaterialTransfer)
-            ->where('raw_materials.id',$pluckRawMaterialTransfer)
+            ->where('labels.id', $this->idl)
+            ->where('labels.id_bahan_baku', $pluckRawMaterialTransfer)
+            ->where('raw_materials.id', $pluckRawMaterialTransfer)
             ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
             ->get();
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
+            'pluckShift' => $pluckShift,
             'sumBrutoTotal' => $sumBrutoTotal,
             'sumSakTotal' => $sumSakTotal,
             'sumBersihTotal' => $sumBersihTotal,
