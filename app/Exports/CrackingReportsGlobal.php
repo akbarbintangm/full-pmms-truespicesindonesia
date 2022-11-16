@@ -48,6 +48,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         $sheet->getStyle('A4')->getFont()->setBold(true)->setSize('14');
         $sheet->getStyle('A6')->getFont()->setBold(true)->setSize('14');
         $sheet->getStyle('C6')->getFont()->setBold(true)->setSize('14');
+        $sheet->getStyle('E6')->getFont()->setBold(true)->setSize('14');
         // Column Table
         $sheet->getStyle('A7')->getFont()->setBold(true)->setSize('12');
         $sheet->getStyle('B7')->getFont()->setBold(true)->setSize('12');
@@ -93,6 +94,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
         $firstHour = DB::table('productions')->where('productions.id', $this->production)->where('productions.id_label', $this->label)->pluck('productions.created_at')->first();
         $lastHour = DB::table('crackings')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->latest('crackings.id')->pluck('crackings.created_at')->first();
         $pluckLabelTransfer = DB::table('labels')->where('id',$this->label)->pluck('label')->first();
+        $shift = DB::table('productions')->where('productions.id', $this->production)->where('productions.id_label', $this->label)->pluck('productions.shift')->first();
         $sumSusutTotal = DB::table('crackings')->select('crackings.susut_cracking')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->pluck('crackings.susut_cracking')->sum();
         $sumNettoTotal = DB::table('crackings')->select('crackings.berat_netto_cracking')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->pluck('crackings.berat_netto_cracking')->sum();
         
@@ -102,6 +104,7 @@ class CrackingReportsGlobal implements FromView, WithStyles
             'dataGlobal' => $dataGlobal,
             'firstHour' => $firstHour,
             'lastHour' => $lastHour,
+            'shift' => $shift,
             'sumSusutTotal' => $sumSusutTotal,
             'sumNettoTotal' => $sumNettoTotal
         ]);
