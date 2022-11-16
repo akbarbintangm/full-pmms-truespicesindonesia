@@ -473,31 +473,6 @@
                                                     </tr>
                                                 </thead>
                                                 <tbody class="table-body">
-                                                    {{-- <tr>
-                                                        <td>1</td>
-                                                        <td>Nutmeg BWP</td>
-                                                        <td>Y.NB.HDR.0114/201022/SHi.1/1</td>
-                                                        <td>19 Kg</td>
-                                                        <td>
-                                                            <select name="" class="form-select form-control" id="">
-                                                                <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
-                                                                <optgroup label="Bunga Pala / Mace"></optgroup>
-                                                                <option value="10.04">10,04 Kg</option>
-                                                                <optgroup label="Shell"></optgroup>
-                                                                <option value="15">15 Kg</option>
-                                                                <optgroup label="Pala"></optgroup>
-                                                                <option value="25.1">25,1 Kg</option>
-                                                                <option value="50.2">50,2 Kg</option>
-                                                            </select>
-                                                        </td>
-                                                        <td>10</td>
-                                                        <td>Administrator <br> {{ date('l, d M Y - g:i A') }}</td>
-                                                        <td><button class="btn btn-primary"><i class="icon ni ni-check"></i></button>
-                                                        </td>
-                                                        <td>
-                                                            <button class="btn btn-danger"><i class="icon ni ni-undo"></i></button>
-                                                        </td>
-                                                    </tr> --}}
                                                 </tbody>
                                             </table>
                                         </div>
@@ -523,21 +498,11 @@
                                                                 <th>Total Sisa Hasil (Kg)</th>
                                                                 <th>Printed By</th>
                                                                 <th>Aksi</th>
+                                                                <th>Reset</th>
                                                                 <th>Copy</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
-                                                            {{-- <tr>
-                                                                <td>1</td>
-                                                                <td>Nutmeg BWP</td>
-                                                                <td>Z.NB.HDR.0114/201022/1</td>
-                                                                <td>10 Kg</td>
-                                                                <td>Administrator <br> {{ date('l, d M Y - g:i A') }}
-                                                                </td>
-                                                                <td><button class="btn btn-secondary"><i class="icon ni ni-printer mr-2"></i>
-                                                                        Print</button>
-                                                                </td>
-                                                            </tr> --}}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -554,21 +519,11 @@
                                                                 <th>Total Sisa Hasil (Kg)</th>
                                                                 <th>Printed By</th>
                                                                 <th>Aksi</th>
+                                                                <th>Reset</th>
                                                                 <th>Copy</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody class="table-body">
-                                                            {{-- <tr>
-                                                                <td>1</td>
-                                                                <td>Nutmeg BWP</td>
-                                                                <td>Z.NB.HDR.0114/201022/1</td>
-                                                                <td>10 Kg</td>
-                                                                <td>Administrator <br> {{ date('l, d M Y') }}
-                                                                </td>
-                                                                <td><button class="btn btn-secondary"><i class="icon ni ni-printer mr-2"></i>
-                                                                        Print</button>
-                                                                </td>
-                                                            </tr> --}}
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -725,11 +680,12 @@
                 success: function(data) {
                     table_sh_finish = $('.table-sh-finish').DataTable({
                         data: data,
-                        columns: [/* {
-                                data: 'number',
-                                orderable: false,
-                                searchable: false
-                            }, */
+                        columns: [
+                            /* {
+                                                            data: 'number',
+                                                            orderable: false,
+                                                            searchable: false
+                                                        }, */
                             {
                                 data: 'product',
                                 orderable: true,
@@ -809,11 +765,12 @@
                 success: function(data) {
                     table_sh_reject_sc = $('.table-sh-sorting-cutting').DataTable({
                         data: data,
-                        columns: [/* {
-                                data: 'number',
-                                orderable: false,
-                                searchable: false
-                            }, */
+                        columns: [
+                            /* {
+                                                            data: 'number',
+                                                            orderable: false,
+                                                            searchable: false
+                                                        }, */
                             {
                                 data: 'product',
                                 orderable: true,
@@ -839,11 +796,11 @@
                                 orderable: false,
                                 searchable: false
                             },
-                            /* {
+                            {
                                 data: 'reset',
                                 orderable: false,
                                 searchable: false
-                            }, */
+                            },
                             {
                                 data: 'copy',
                                 orderable: false,
@@ -883,11 +840,12 @@
                 success: function(data) {
                     table_sh_reject_uv = $('.table-sh-ultraviolet-reject').DataTable({
                         data: data,
-                        columns: [/* {
-                                data: 'number',
-                                orderable: false,
-                                searchable: false
-                            }, */
+                        columns: [
+                            /* {
+                                                            data: 'number',
+                                                            orderable: false,
+                                                            searchable: false
+                                                        }, */
                             {
                                 data: 'product',
                                 orderable: true,
@@ -913,11 +871,11 @@
                                 orderable: false,
                                 searchable: false
                             },
-                            /* {
+                            {
                                 data: 'reset',
                                 orderable: false,
                                 searchable: false
-                            }, */
+                            },
                             {
                                 data: 'copy',
                                 orderable: false,
@@ -1493,6 +1451,7 @@
             });
             $(document).on('click', '.save-sh-reject', function(e) {
                 e.preventDefault();
+                var id = $(this).data('id');
                 var product = $(this).data('product');
                 //var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) || 0;
                 var id_production = $(this).closest('#modal-sh-next').data('id-production');
@@ -1505,6 +1464,7 @@
                     method: 'GET',
                     _token: token,
                     data: {
+                        id: id,
                         product: product,
                         //sack: sack_value,
                     },
@@ -1552,6 +1512,7 @@
             });
             $(document).on('click', '.save-sh-sorting-cutting', function(e) {
                 e.preventDefault();
+                var id = $(this).data('id');
                 var product = $(this).data('product');
                 //var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) || 0;
                 var id_production = $(this).closest('#modal-sh-next').data('id-production');
@@ -1564,6 +1525,7 @@
                     method: 'GET',
                     _token: token,
                     data: {
+                        id: id,
                         product: product,
                         //sack: sack_value,
                     },
@@ -1607,6 +1569,78 @@
                         //error.play();
                         //clearconsole();
                     }
+                });
+            });
+            $(document).on('click', '.delete-sh', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                //var product = $(this).data('product');]
+                var id_production = $(this).closest('#modal-sh-next').data('id-production');
+                var id_label = $(this).closest('#modal-sh-next').data('id-label');
+                var delete_sh = '{{ route('reset-sh-ultraviolet', [':idp', ':idl']) }}';
+                delete_sh = delete_sh.replace(':idp', id_production);
+                delete_sh = delete_sh.replace(':idl', id_label);
+                $.ajax({
+                    url: delete_sh,
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        id: id,
+                        //product: product,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-share-line').DataTable().ajax.reload(null, false);
+                            reloadCountShareLine();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-share-line').DataTable().ajax.reload(null, false);
+                            reloadCountShareLine();
+                            reloadTableFinishUV(id_production, id_label);
+                            reloadTableRejectSCUV(id_production, id_label);
+                            reloadTableRejectUV(id_production, id_label);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.btn-copy', function(e) {
+                e.preventDefault();
+                var label = $(this).closest('tr').find('.clipboard-label').html();
+                navigator.clipboard.writeText(label);
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Label ' + label + ' Sudah Dicopy pada Clipboard',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
                 });
             });
             $(document).on('click', '.btn-summary-print', function(e) {

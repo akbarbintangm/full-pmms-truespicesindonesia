@@ -1,5 +1,5 @@
 @if ($status == 'unprinted')
-    <button class="btn btn-primary save-sh-sorting-cutting" data-product="{{ $produk_bahan_baku }}" disabled="disabled"><i class="icon ni ni-check"></i>
+    <button class="btn btn-primary save-sh-sorting-cutting" data-id="{{ $id }}" data-product="{{ $produk_bahan_baku }}"><i class="icon ni ni-check"></i>
     @else
-        <button class="btn btn-primary print-sh-sorting-cutting" data-id="{{ $id }}"><i class="icon ni ni-print-fill"></i>
+        <button class="btn btn-primary print-sh-sorting-cutting" data-id="{{ $id }}" data-product="{{ $produk_bahan_baku }}"><i class="icon ni ni-printer-fill"></i>
 @endif

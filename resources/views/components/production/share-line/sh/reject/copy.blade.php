@@ -1,5 +1,5 @@
 @if ($status == 'unprinted')
     <button class="btn btn-dark" disabled="disabled"><i class="icon ni ni-clipboard"></i>
     @else
-        <button class="btn btn-dark copy-sh-reject" data-id="{{ $id }}"><i class="icon ni ni-clipboard"></i>
+        <button class="btn btn-dark copy-sh-reject btn-copy" data-id="{{ $id }}"><i class="icon ni ni-clipboard"></i>
 @endif

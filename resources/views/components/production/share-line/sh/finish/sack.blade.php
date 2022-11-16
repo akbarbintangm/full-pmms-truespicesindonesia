@@ -1,14 +1,18 @@
 @if ($status == 'unprinted')
-    <select name="sack-deviation" class="form-select sack-deviation-select form-control" id="">
-        <option value="0" selected disabled>Pilih Berat Sak</option>
-        <optgroup label="Bunga Pala / Mace"></optgroup>
-        <option value="10.04">10,04 Kg</option>
-        <optgroup label="Shell"></optgroup>
-        <option value="15">15 Kg</option>
-        <optgroup label="Pala"></optgroup>
-        <option value="25.1">25,1 Kg</option>
-        <option value="50.2">50,2 Kg</option>
-    </select>
+    @if ($sack_weight != null)
+        <b>{{ $sack_weight }}</b> Kg
+    @else
+        <select name="sack-deviation" class="form-select sack-deviation-select form-control" id="">
+            <option value="0" selected disabled>Pilih Berat Sak</option>
+            <optgroup label="Bunga Pala / Mace"></optgroup>
+            <option value="10.04">10,04 Kg</option>
+            <optgroup label="Shell"></optgroup>
+            <option value="15">15 Kg</option>
+            <optgroup label="Pala"></optgroup>
+            <option value="25.1">25,1 Kg</option>
+            <option value="50.2">50,2 Kg</option>
+        </select>
+    @endif
 @else
     <b>{{ $ketentuan_karung }}</b> Kg
 @endif

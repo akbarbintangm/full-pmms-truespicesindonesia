@@ -3309,6 +3309,8 @@ class UltravioletController extends Controller
                             'status_sorting' => 0,
                             'status_final' => 1,
                             'total_berat' => $ultravioletDataBefore->total_berat,
+                            'sisa_hasil_berat' => $requestNetto,
+                            'sisa_hasil_berat_sh' => $requestNetto,
                             'status' => 0,
                             'status_wip'=> 0,
                             'created_by' => Auth::user()->id,
@@ -3344,6 +3346,8 @@ class UltravioletController extends Controller
                                     'status_sorting' => 0,
                                     'status_final' => 0,
                                     'total_berat' => $requestShrink,
+                                    'sisa_hasil_berat' => $requestShrink,
+                                    'sisa_hasil_berat_sh' => $requestShrink,
                                     'status' => 0,
                                     'status_wip'=> 0,
                                     'created_by' => Auth::user()->id,
@@ -3381,6 +3385,8 @@ class UltravioletController extends Controller
                             'status_sorting' => 0,
                             'status_final' => 1,
                             'total_berat' => $totalWeights,
+                            'sisa_hasil_berat' => $requestNetto,
+                            'sisa_hasil_berat_sh' => $requestNetto,
                             'status' => 0,
                             'status_wip'=> 0,
                             'created_by' => Auth::user()->id,
@@ -3438,6 +3444,8 @@ class UltravioletController extends Controller
                                     'status_sorting' => 0,
                                     'status_final' => 0,
                                     'total_berat' => $requestShrink,
+                                    'sisa_hasil_berat' => $requestShrink,
+                                    'sisa_hasil_berat_sh' => $requestShrink,
                                     'status' => 0,
                                     'status_wip'=> 0,
                                     'created_by' => Auth::user()->id,
@@ -3515,6 +3523,8 @@ class UltravioletController extends Controller
                         'berat_netto_ultraviolet' => $requestActual,
                         'berat_bruto_ultraviolet' => $requestActual,
                         'susut_ultraviolet' => $lostUV,
+                        'sisa_hasil_berat' => $requestActual,
+                        'sisa_hasil_berat_sh' => $requestActual,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -3622,6 +3632,8 @@ class UltravioletController extends Controller
                         'status_sorting' => $pluckDataFromSorting->status_sorting,
                         'status_final' => 1,
                         'total_berat' => $sumNettoFromSorting,
+                        'sisa_hasil_berat' => $sumNettoFromSorting,
+                        'sisa_hasil_berat_sh' => $sumNettoFromSorting,
                         'status' => 0,
                         'status_ultraviolet' => 95,
                         'status_wip'=> 0,
@@ -4300,6 +4312,8 @@ class UltravioletController extends Controller
                             //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
                             ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
                             ->update(array(
+                                'sisa_hasil_berat' => $savePrintRejectLabel->berat_netto_ultraviolet,
+                                'sisa_hasil_berat_sh' => $savePrintRejectLabel->berat_netto_ultraviolet,
                                 'label_ultraviolet' => $newLabelUltraviolet,
                                 'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
                                 'updated_by' => Auth::user()->id,

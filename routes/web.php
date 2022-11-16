@@ -303,6 +303,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}', 'all_reject_sh')->name('sh-reject-ultraviolet');
         Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}/store', 'store_reject_sh')->name('store-sh-reject-ultraviolet');
         Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}/reset', 'reset_reject_sh')->name('reset-sh-reject-ultraviolet');
+
+        Route::get('/share-line/sh/tab/all/{idp}/{idl}/reset', 'reset_sh')->name('reset-sh-ultraviolet');
     });
     /* Sortir */
     Route::controller(SortingController::class)->group(function () {
