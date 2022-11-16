@@ -414,7 +414,7 @@
                                                             <div class="col-lg text-right">
                                                                 <button type="button"
                                                                     class="print-all-reject btn mx-2 btn-danger mb-4"
-                                                                    data-toggle="modal" data-target="#modal-print-z">
+                                                                    data-toggle="modal" data-target="#modal-print-z" data-status="ultraviolet">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
                                                                 </button>
@@ -463,7 +463,7 @@
                                                             <div class="col text-right">
                                                                 <button type="button"
                                                                     class="print-all-reject{{-- -product --}} btn mx-2 btn-danger mb-4"
-                                                                    data-toggle="modal" data-target="#modal-print-z">
+                                                                    data-toggle="modal" data-target="#modal-print-z" data-status="sorting">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Z)</span>
                                                                 </button>
@@ -3468,6 +3468,7 @@
             });
             $(document).on('click', '.print-all-reject', function(e) {
                 e.preventDefault();
+                var status = $(this).data('status');
                 var checksackdata = [];
                 var products = [];
                 $('.checker:checked').each(function(e) {
@@ -3485,7 +3486,7 @@
                 url_print_all = url_print_all.replace(':share_line', '{{ $dataShareLine->id }}');
                 url_print_all = url_print_all.replace(':production', '{{ $dataUltraviolet->id }}');
                 url_print_all = url_print_all.replace(':label', '{{ $dataUltraviolet->id_label }}');
-                url_print_all = url_print_all.replace(':status', 'ultraviolet');
+                url_print_all = url_print_all.replace(':status', status);
                 $.ajax({
                     url: url_print_all_reject,
                     type: 'GET',

@@ -1725,11 +1725,19 @@ class UltravioletController extends Controller
                         ';
                     }
                     if($dataNotUVUltraviolet->label_ultraviolet != null || $dataNotUVUltraviolet->label_ultraviolet_barcode != null) {
-                        $save = '
-                            <button data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" id="not-ultraviolet-printed-button-'.$dataNotUVUltraviolet->id.'" class="text-light not-ultraviolet-printed btn btn-md btn-primary mb-3 text-right btn-block">
-                                <em class="icon ni ni-printer"></em>
-                            </button>
-                        ';
+                        if($dataNotUVUltraviolet->status_wip == '0') {
+                            $save = '
+                                <button data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" id="not-ultraviolet-printed-button-'.$dataNotUVUltraviolet->id.'" class="text-light not-ultraviolet-printed btn btn-md btn-primary mb-3 text-right btn-block">
+                                    <em class="icon ni ni-printer"></em>
+                                </button>
+                            ';
+                        } else {
+                            $save = '
+                                <button class="text-light not-ultraviolet-print btn btn-md btn-primary mb-3 text-right btn-block btn-disabled disabled" disabled>
+                                    <em class="icon ni ni-check"></em>
+                                </button>
+                            ';
+                        }
                     } else {
                         $save = '
                             <button data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" id="not-ultraviolet-print-button-'.$dataNotUVUltraviolet->id.'" class="text-light btn btn-md btn-primary mb-3 text-right btn-block btn-disabled" disabled>
@@ -1737,11 +1745,19 @@ class UltravioletController extends Controller
                             </button>
                         ';
                     }
-                    $reset = '
-                        <button data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" id="reset-row-'.$dataNotUVUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
-                            <em class="icon ni ni-undo"></em>
-                        </button>
-                    ';
+                    if($dataNotUVUltraviolet->status_wip == '0') {
+                        $reset = '
+                            <button data-id="'.$dataNotUVUltraviolet->id.'" data-idx="'.$dataNotUVUltraviolet->no_bagian.'" id="reset-row-'.$dataNotUVUltraviolet->id.'" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
+                                <em class="icon ni ni-undo"></em>
+                            </button>
+                        ';
+                    } else {
+                        $reset = '
+                            <button class="text-light btn btn-md btn-danger mb-3 text-right btn-block btn-disabled disabled" disabled>
+                                <em class="icon ni ni-undo"></em>
+                            </button>
+                        ';
+                    }
                     $arrayDataNotUV[$key] = [
                         'check'=>$check,
                         'number'=>$newKeyUVNotUV,

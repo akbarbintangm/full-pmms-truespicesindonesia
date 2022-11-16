@@ -76,7 +76,7 @@
                 </tr>
                 <tr>
                     <th>Berat Est.</th>
-                    <td>: {{ $dataSummary->berat_estimasi }} Kg</td>
+                    <td>: {{ $estimation }} Kg</td>
                 </tr>
             </thead>
         </table>

@@ -33,9 +33,15 @@ class IncomingReportsSummary implements FromView, WithStyles
         return $this;
     }
 
-    public function date(string $date)
+    public function firstDate($firstDate)
     {
-        $this->date = $date;
+        $this->firstDate = $firstDate;
+        return $this;
+    }
+
+    public function lastDate($lastDate)
+    {
+        $this->lastDate = $lastDate;
         return $this;
     }
 
@@ -48,6 +54,12 @@ class IncomingReportsSummary implements FromView, WithStyles
     public function container(string $container)
     {
         $this->container = $container;
+        return $this;
+    }
+
+    public function estimation($estimation)
+    {
+        $this->estimation = $estimation;
         return $this;
     }
 
@@ -123,13 +135,12 @@ class IncomingReportsSummary implements FromView, WithStyles
                 'suppliers.nama_supplier'
             )
             ->where('labels.id', $this->idl)
-            //->where('labels.created_at', $this->date)
             ->first();
-        $sumSackTotal = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->count();
-        $sumBrutoTotal = DB::table('label_details')->select('label_details.berat_bruto')->where('id_label', $this->idl)->pluck('label_details.berat_bruto')->sum();
-        $pluckDataSack = DB::table('label_details')->select('label_details.berat_sak')->where('id_label', $this->idl)->pluck('label_details.berat_sak')->first();
-        $sumNettoTotal = DB::table('label_details')->select('label_details.berat_netto')->where('id_label', $this->idl)->pluck('label_details.berat_netto')->sum();
-        $deviationTotal = $dataSummary->berat_estimasi - $sumNettoTotal;
+        $sumSackTotal = DB::table('label_details')->select('label_details.berat_sak')->whereBetween('label_details.created_at', [$this->firstDate, $this->lastDate])->where('id_label', $this->idl)->pluck('label_details.berat_sak')->count();
+        $sumBrutoTotal = DB::table('label_details')->select('label_details.berat_bruto')->whereBetween('label_details.created_at', [$this->firstDate, $this->lastDate])->where('id_label', $this->idl)->pluck('label_details.berat_bruto')->sum();
+        $pluckDataSack = DB::table('label_details')->select('label_details.berat_sak')->whereBetween('label_details.created_at', [$this->firstDate, $this->lastDate])->where('id_label', $this->idl)->pluck('label_details.berat_sak')->first();
+        $sumNettoTotal = DB::table('label_details')->select('label_details.berat_netto')->whereBetween('label_details.created_at', [$this->firstDate, $this->lastDate])->where('id_label', $this->idl)->pluck('label_details.berat_netto')->sum();
+        $deviationTotal = $this->estimation - $sumNettoTotal;
         return view('report.incoming-summary', [
             'dataSummary' => $dataSummary,
             'sumSackTotal' => $sumSackTotal,
@@ -138,7 +149,8 @@ class IncomingReportsSummary implements FromView, WithStyles
             'sumNettoTotal' => $sumNettoTotal,
             'deviationTotal' => $deviationTotal,
             'truckNumber' => $this->truck_number,
-            'container' => $this->container
+            'container' => $this->container,
+            'estimation' => $this->estimation,
         ]);
     }
 }

@@ -375,10 +375,27 @@
                                 <select class="label-select label-select-summary form-control" data-search="on"></select>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Tanggal Kedatangan</label>
-                            <div class="form-control-wrap">
-                                <input type="text" class="date form-control date-picker">
+                        <div class="row">
+                            <div class="col-lg">
+                                <div class="form-group">
+                                    <label class="form-label">Tanggal Kedatangan</label>
+                                    <div class="form-control-wrap">
+                                        <input type="text" class="date form-control date-picker">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg">
+                                <div class="form-group">
+                                    <label class="form-label">Berat Estimasi</label>
+                                    <div class="form-control-wrap">
+                                        <div class="input-group mb-3">
+                                            <input type="number" class="estimation-number form-control">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text" id="basic-addon2">Kg</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -909,12 +926,14 @@
                 var date = $('.date').val();
                 var truck_number = $('.truck-number').val();
                 var container = $('.container').val();
+                var estimation = $('.estimation-number').val();
                 var url =
-                    '{{ route('incoming-summary') }}?label=:label&date=:date&truck_number=:truck_number&container=:container';
+                    '{{ route('incoming-summary') }}?label=:label&date=:date&truck_number=:truck_number&container=:container&estimation=:estimation';
                 url = url.replace(':label', label);
                 url = url.replace(':date', date);
                 url = url.replace(':truck_number', truck_number);
                 url = url.replace(':container', container);
+                url = url.replace(':estimation', estimation);
                 location.href = url;
                 $('.button-close-modal').trigger('click');
                 $('.table').DataTable().ajax.reload(null, false);
