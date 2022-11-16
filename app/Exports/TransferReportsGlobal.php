@@ -74,7 +74,7 @@ class TransferReportsGlobal implements FromView, WithStyles
             $sheet->getColumnDimension($column)->setAutoSize(true);
         }
         $sheet->setTitle('Global - Trf. Produksi');
-        $sheet->getStyle('A6:I6')->applyFromArray([
+        $sheet->getStyle('A7:I7')->applyFromArray([
             'borders' => [
                 'allBorders' => [
                     'borderStyle' => \PhpOffice\PhpSpreadsheet\Style\Border::BORDER_THIN,
