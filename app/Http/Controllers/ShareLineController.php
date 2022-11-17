@@ -534,7 +534,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
-                ->whereNotIn('ultraviolets.status_ultraviolet',[94,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                 ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                 ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                 ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
@@ -685,12 +685,12 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_final',1)
                 ->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
-                ->whereNotIn('ultraviolets.status_ultraviolet',[94,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                 // ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                 // ->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                 // ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
                 // ->whereNot('ultraviolets.susut_ultraviolet',null)
-                // ->whereNot('ultraviolets.total_berat',null)
+                //->whereNot('ultraviolets.total_berat',null)
                 //->whereNot('ultraviolets.ketentuan_karung',null)
                 //->whereNot('ultraviolets.hasil_bagi_karung',null)
                 ->whereNot('ultraviolets.sisa_hasil_berat',null)
@@ -703,7 +703,38 @@ class ShareLineController extends Controller
                 $dataReturnSHSortingCutting['id'] = $tableSHSortingCutting->id;
                 $dataReturnSHSortingCutting['produk_bahan_baku'] = $tableSHSortingCutting->produk_bahan_baku;
                 $dataReturnSHSortingCutting['label_ultraviolet'] = $tableSHSortingCutting->label_ultraviolet;
-                $dataReturnSHSortingCutting['total_berat'] = $tableSHSortingCutting->sisa_hasil_berat_sh;
+                $checkDataSHBefore = DB::table('ultraviolets')
+                    ->where('ultraviolets.status',0)
+                    ->where('ultraviolets.status_wip',0)
+                    ->where('ultraviolets.status_sorting',0)
+                    ->where('ultraviolets.status_final',1)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.produk_bahan_baku',$tableSHSortingCutting->produk_bahan_baku)
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
+                    ->whereNot('ultraviolets.sisa_hasil_berat',null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
+                    ->first();
+                if($checkDataSHBefore) {
+                    $getTotalWeightBefore = DB::table('ultraviolets')
+                        ->where('ultraviolets.status',0)
+                        ->where('ultraviolets.status_wip',0)
+                        ->where('ultraviolets.status_sorting',0)
+                        ->where('ultraviolets.status_final',1)
+                        ->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label',$idl)
+                        ->where('ultraviolets.produk_bahan_baku',$tableSHSortingCutting->produk_bahan_baku)
+                        ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
+                        ->whereNot('ultraviolets.sisa_hasil_berat',null)
+                        ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
+                        ->pluck('ultraviolets.sisa_hasil_berat_sh')
+                        ->sum();
+                    $dataReturnSHSortingCutting['total_berat'] = $tableSHSortingCutting->sisa_hasil_berat_sh;
+                    $dataReturnSHSortingCutting['total_berat_akhir'] = $getTotalWeightBefore;
+                } else {
+                    $dataReturnSHSortingCutting['total_berat'] = $tableSHSortingCutting->sisa_hasil_berat_sh;
+                    $dataReturnSHSortingCutting['total_berat_akhir'] = null;
+                }
                 //$dataReturnSHSortingCutting['sisa_hasil_berat'] = $tableSHSortingCutting->sisa_hasil_berat;
                 $dataReturnSHSortingCutting['user'] = $tableSHSortingCutting->name;
                 $number = View::make('components.production.share-line.sh.sorting-cutting.number', $dataReturnSHSortingCutting);
@@ -756,32 +787,46 @@ class ShareLineController extends Controller
                 $dataReturnSHSortingCutting['id'] = 0;
                 $dataReturnSHSortingCutting['produk_bahan_baku'] = $tableSHSortingCuttingFromUV->produk_bahan_baku;
                 $dataReturnSHSortingCutting['label_ultraviolet'] = '';
-                $dataReturnSHSortingCutting['total_weight'] = $totalWeight;
-                //$dataReturnSHSortingCutting['total_final'] = 0;
-                $dataReturnSHSortingCutting['user'] = $tableSHSortingCuttingFromUV->name;
-                $number = View::make('components.production.share-line.sh.sorting-cutting.number', $dataReturnSHSortingCutting);
-                $product = View::make('components.production.share-line.sh.sorting-cutting.product', $dataReturnSHSortingCutting);
-                $label = View::make('components.production.share-line.sh.sorting-cutting.label', $dataReturnSHSortingCutting);
-                $remainingResult = View::make('components.production.share-line.sh.sorting-cutting.remaining-result', $dataReturnSHSortingCutting);
-                //$sack = View::make('components.production.share-line.sh.sorting-cutting.sack', $dataReturnSHSortingCutting);
-                //$result = View::make('components.production.share-line.sh.sorting-cutting.result', $dataReturnSHSortingCutting);
-                $printed = View::make('components.production.share-line.sh.sorting-cutting.printed', $dataReturnSHSortingCutting);
-                $save = View::make('components.production.share-line.sh.sorting-cutting.save', $dataReturnSHSortingCutting);
-                $reset = View::make('components.production.share-line.sh.sorting-cutting.reset', $dataReturnSHSortingCutting);
-                $copy = View::make('components.production.share-line.sh.sorting-cutting.copy', $dataReturnSHSortingCutting);
-                array_push($dataSHSortingCutting, [
-                    'number'=>"$number",
-                    'product'=>"$product",
-                    'label'=>"$label",
-                    'remaining_result'=>"$remainingResult",
-                    //'sack'=>"$sack",
-                    //'result'=>"$result",
-                    'printed'=>"$printed",
-                    'save'=>"$save",
-                    'reset'=>"$reset",
-                    'copy'=>"$copy",
-                    'code'=>1
-                ]);
+                $checkDataSHBefore = DB::table('ultraviolets')
+                    ->select('ultraviolets.*')
+                    ->where('ultraviolets.status',0)
+                    ->where('ultraviolets.status_wip',0)
+                    ->where('ultraviolets.status_sorting',0)
+                    ->where('ultraviolets.status_final',1)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->whereIn('ultraviolets.status_ultraviolet',[93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[94])
+                    ->where('ultraviolets.produk_bahan_baku',$tableSHSortingCuttingFromUV->produk_bahan_baku)
+                    ->first();
+                if(!$checkDataSHBefore) {
+                    $dataReturnSHSortingCutting['total_weight'] = $totalWeight;
+                    //$dataReturnSHSortingCutting['total_final'] = 0;
+                    $dataReturnSHSortingCutting['user'] = $tableSHSortingCuttingFromUV->name;
+                    $number = View::make('components.production.share-line.sh.sorting-cutting.number', $dataReturnSHSortingCutting);
+                    $product = View::make('components.production.share-line.sh.sorting-cutting.product', $dataReturnSHSortingCutting);
+                    $label = View::make('components.production.share-line.sh.sorting-cutting.label', $dataReturnSHSortingCutting);
+                    $remainingResult = View::make('components.production.share-line.sh.sorting-cutting.remaining-result', $dataReturnSHSortingCutting);
+                    //$sack = View::make('components.production.share-line.sh.sorting-cutting.sack', $dataReturnSHSortingCutting);
+                    //$result = View::make('components.production.share-line.sh.sorting-cutting.result', $dataReturnSHSortingCutting);
+                    $printed = View::make('components.production.share-line.sh.sorting-cutting.printed', $dataReturnSHSortingCutting);
+                    $save = View::make('components.production.share-line.sh.sorting-cutting.save', $dataReturnSHSortingCutting);
+                    $reset = View::make('components.production.share-line.sh.sorting-cutting.reset', $dataReturnSHSortingCutting);
+                    $copy = View::make('components.production.share-line.sh.sorting-cutting.copy', $dataReturnSHSortingCutting);
+                    array_push($dataSHSortingCutting, [
+                        'number'=>"$number",
+                        'product'=>"$product",
+                        'label'=>"$label",
+                        'remaining_result'=>"$remainingResult",
+                        //'sack'=>"$sack",
+                        //'result'=>"$result",
+                        'printed'=>"$printed",
+                        'save'=>"$save",
+                        'reset'=>"$reset",
+                        'copy'=>"$copy",
+                        'code'=>1
+                    ]);
+                }
             }
             return json_encode($dataSHSortingCutting);
         } else {
@@ -811,7 +856,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_final',0)
                 ->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
-                ->whereNotIn('ultraviolets.status_ultraviolet',[94,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                 //->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
                 //->whereNot('ultraviolets.berat_keranjang_ultraviolet',0)
                 //->whereNot('ultraviolets.berat_netto_ultraviolet',0)
@@ -825,11 +870,42 @@ class ShareLineController extends Controller
                 ->get();
             $dataSHReject = [];
             foreach($tableSHReject as $key=>$tableSHReject) {
+                $checkDataSHBefore = DB::table('ultraviolets')
+                    ->where('ultraviolets.status',0)
+                    ->where('ultraviolets.status_wip',0)
+                    ->where('ultraviolets.status_sorting',0)
+                    ->where('ultraviolets.status_final',1)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.produk_bahan_baku',$tableSHReject->produk_bahan_baku)
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
+                    ->whereNot('ultraviolets.sisa_hasil_berat',null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
+                    ->first();
+                if($checkDataSHBefore) {
+                    $getTotalWeightBefore = DB::table('ultraviolets')
+                        ->where('ultraviolets.status',0)
+                        ->where('ultraviolets.status_wip',0)
+                        ->where('ultraviolets.status_sorting',0)
+                        ->where('ultraviolets.status_final',0)
+                        ->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label',$idl)
+                        ->where('ultraviolets.produk_bahan_baku',$tableSHReject->produk_bahan_baku)
+                        ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
+                        ->whereNot('ultraviolets.sisa_hasil_berat',null)
+                        ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
+                        ->pluck('ultraviolets.sisa_hasil_berat_sh')
+                        ->sum();
+                    $dataReturnSHReject['total_berat'] = $tableSHReject->sisa_hasil_berat_sh;
+                    $dataReturnSHReject['total_berat_akhir'] = $getTotalWeightBefore;
+                } else {
+                    $dataReturnSHReject['total_berat'] = $tableSHReject->sisa_hasil_berat_sh;
+                    $dataReturnSHReject['total_berat_akhir'] = null;
+                }
                 $dataReturnSHReject['status'] = 'printed';
                 $dataReturnSHReject['id'] = $tableSHReject->id;
                 $dataReturnSHReject['produk_bahan_baku'] = $tableSHReject->produk_bahan_baku;
                 $dataReturnSHReject['label_ultraviolet'] = $tableSHReject->label_ultraviolet;
-                $dataReturnSHReject['total_berat'] = $tableSHReject->sisa_hasil_berat_sh;
                 //$dataReturnSHReject['sisa_hasil_berat'] = $tableSHReject->sisa_hasil_berat;
                 $dataReturnSHReject['user'] = $tableSHReject->name;
                 $number = View::make('components.production.share-line.sh.reject.number', $dataReturnSHReject);
@@ -877,36 +953,50 @@ class ShareLineController extends Controller
                     ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
                     ->pluck('ultraviolets.sisa_hasil_berat_sh')
                     ->sum();
-                $dataReturnSHReject['status'] = 'unprinted';
-                $dataReturnSHReject['id'] = 0;
-                $dataReturnSHReject['produk_bahan_baku'] = $tableSHRejectFromUV->produk_bahan_baku;
-                $dataReturnSHReject['label_ultraviolet'] = '';
-                $dataReturnSHReject['total_weight'] = $totalWeight;
-                //$dataReturnSHReject['total_final'] = 0;
-                $dataReturnSHReject['user'] = $tableSHRejectFromUV->name;
-                $number = View::make('components.production.share-line.sh.reject.number', $dataReturnSHReject);
-                $product = View::make('components.production.share-line.sh.reject.product', $dataReturnSHReject);
-                $label = View::make('components.production.share-line.sh.reject.label', $dataReturnSHReject);
-                $remainingResult = View::make('components.production.share-line.sh.reject.remaining-result', $dataReturnSHReject);
-                //$sack = View::make('components.production.share-line.sh.reject.sack', $dataReturnSHReject);
-                //$result = View::make('components.production.share-line.sh.reject.result', $dataReturnSHReject);
-                $printed = View::make('components.production.share-line.sh.reject.printed', $dataReturnSHReject);
-                $save = View::make('components.production.share-line.sh.reject.save', $dataReturnSHReject);
-                $reset = View::make('components.production.share-line.sh.reject.reset', $dataReturnSHReject);
-                $copy = View::make('components.production.share-line.sh.reject.copy', $dataReturnSHReject);
-                array_push($dataSHReject, [
-                    'number'=>"$number",
-                    'product'=>"$product",
-                    'label'=>"$label",
-                    'remaining_result'=>"$remainingResult",
-                    //'sack'=>"$sack",
-                    //'result'=>"$result",
-                    'printed'=>"$printed",
-                    'save'=>"$save",
-                    'reset'=>"$reset",
-                    'copy'=>"$copy",
-                    'code'=>1
-                ]);
+                $checkDataSHBefore = DB::table('ultraviolets')
+                    ->select('ultraviolets.*')
+                    ->where('ultraviolets.status',0)
+                    ->where('ultraviolets.status_wip',0)
+                    ->where('ultraviolets.status_sorting',0)
+                    ->where('ultraviolets.status_final',0)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->whereIn('ultraviolets.status_ultraviolet',[93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[94])
+                    ->where('ultraviolets.produk_bahan_baku',$tableSHRejectFromUV->produk_bahan_baku)
+                    ->first();
+                if(!$checkDataSHBefore) {
+                    $dataReturnSHReject['status'] = 'unprinted';
+                    $dataReturnSHReject['id'] = 0;
+                    $dataReturnSHReject['produk_bahan_baku'] = $tableSHRejectFromUV->produk_bahan_baku;
+                    $dataReturnSHReject['label_ultraviolet'] = '';
+                    $dataReturnSHReject['total_weight'] = $totalWeight;
+                    //$dataReturnSHReject['total_final'] = 0;
+                    $dataReturnSHReject['user'] = $tableSHRejectFromUV->name;
+                    $number = View::make('components.production.share-line.sh.reject.number', $dataReturnSHReject);
+                    $product = View::make('components.production.share-line.sh.reject.product', $dataReturnSHReject);
+                    $label = View::make('components.production.share-line.sh.reject.label', $dataReturnSHReject);
+                    $remainingResult = View::make('components.production.share-line.sh.reject.remaining-result', $dataReturnSHReject);
+                    //$sack = View::make('components.production.share-line.sh.reject.sack', $dataReturnSHReject);
+                    //$result = View::make('components.production.share-line.sh.reject.result', $dataReturnSHReject);
+                    $printed = View::make('components.production.share-line.sh.reject.printed', $dataReturnSHReject);
+                    $save = View::make('components.production.share-line.sh.reject.save', $dataReturnSHReject);
+                    $reset = View::make('components.production.share-line.sh.reject.reset', $dataReturnSHReject);
+                    $copy = View::make('components.production.share-line.sh.reject.copy', $dataReturnSHReject);
+                    array_push($dataSHReject, [
+                        'number'=>"$number",
+                        'product'=>"$product",
+                        'label'=>"$label",
+                        'remaining_result'=>"$remainingResult",
+                        //'sack'=>"$sack",
+                        //'result'=>"$result",
+                        'printed'=>"$printed",
+                        'save'=>"$save",
+                        'reset'=>"$reset",
+                        'copy'=>"$copy",
+                        'code'=>1
+                    ]);
+                }
             }
             return json_encode($dataSHReject);
         } else {
