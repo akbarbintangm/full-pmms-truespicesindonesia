@@ -1147,8 +1147,8 @@ class ShareLineController extends Controller
                         ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
                         ->whereNot('ultraviolets.susut_ultraviolet',null)
                         ->whereNot('ultraviolets.total_berat',null)
-                        ->whereNot('ultraviolets.ketentuan_karung',null)
-                        ->whereNot('ultraviolets.hasil_bagi_karung',null)
+                        // ->whereNot('ultraviolets.ketentuan_karung',null)
+                        // ->whereNot('ultraviolets.hasil_bagi_karung',null)
                         ->whereNot('ultraviolets.sisa_hasil_berat',null)
                         ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
                         ->update(array(
@@ -1231,8 +1231,8 @@ class ShareLineController extends Controller
                             ->whereNot('ultraviolets.berat_netto_ultraviolet',0)
                             ->whereNot('ultraviolets.susut_ultraviolet',null)
                             ->whereNot('ultraviolets.total_berat',null)
-                            ->whereNot('ultraviolets.ketentuan_karung',null)
-                            ->whereNot('ultraviolets.hasil_bagi_karung',null)
+                            // ->whereNot('ultraviolets.ketentuan_karung',null)
+                            // ->whereNot('ultraviolets.hasil_bagi_karung',null)
                             ->whereNot('ultraviolets.sisa_hasil_berat',null)
                             ->whereNot('ultraviolets.sisa_hasil_berat_sh',null)
                             ->update(array(
