@@ -3161,6 +3161,8 @@ class UltravioletController extends Controller
                             'status_sorting' => $request['status_sorting'],
                             'status_final' => $request['status_final'],
                             'total_berat' => $request['total_berat'],
+                            'sisa_hasil_berat' => $request['berat_netto_ultraviolet'],
+                            'sisa_hasil_berat_sh' => $request['berat_netto_ultraviolet'],
                             'status' => 0,
                             'status_wip'=> 0,
                             'created_by' => Auth::user()->id,
