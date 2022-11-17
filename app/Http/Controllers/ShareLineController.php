@@ -277,6 +277,32 @@ class ShareLineController extends Controller
         }
     }
 
+    public function get_label_po(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('labels')->select('labels.*')->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('labels')->select('labels.*')
+                ->where('labels.label', 'LIKE', "%$term%")
+                ->orWhere('labels.label_barcode', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()->back()->with('danger','Akses tidak diijinkan!');
+        }
+    }
+
     public function get_leader_share_line(Request $request)
     {
         if($request->ajax()) {
@@ -504,9 +530,9 @@ class ShareLineController extends Controller
 
     public function view_sh(Request $request, $data) {
         if ($request->ajax()) {
-            $exploded = str_replace('-',',',$data);
-            $labels = explode(',',$exploded);
-            return json_encode(['code'=>1,'message'=>'View Table Sisa Hasil Finish UV dan Reject UV berhasil.','id_production'=>$labels[0],'id_label'=>$labels[1]]);
+            /* $exploded = str_replace('-',',',$data);
+            $labels = explode(',',$exploded); */
+            return json_encode(['code'=>1,'message'=>'View Table Sisa Hasil Finish UV dan Reject UV berhasil.','id_production'=>/* $labels[0] */0,'id_label'=>$labels[1]]);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
@@ -521,7 +547,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->get();
@@ -532,7 +558,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                 ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -588,7 +614,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',1)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.produk_bahan_baku',$tableSHFinishFromUV->produk_bahan_baku)
                     ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -610,7 +636,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromUV->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting',1)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -673,7 +699,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->get();
@@ -684,7 +710,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                 // ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -709,7 +735,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.produk_bahan_baku',$tableSHSortingCutting->produk_bahan_baku)
                     ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -722,7 +748,7 @@ class ShareLineController extends Controller
                         ->where('ultraviolets.status_wip',0)
                         ->where('ultraviolets.status_sorting',0)
                         ->where('ultraviolets.status_final',1)
-                        ->where('ultraviolets.id_production',$idp)
+                        //->where('ultraviolets.id_production',$idp)
                         ->where('ultraviolets.id_label',$idl)
                         ->where('ultraviolets.produk_bahan_baku',$tableSHSortingCutting->produk_bahan_baku)
                         ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -769,7 +795,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.produk_bahan_baku',$tableSHSortingCuttingFromUV->produk_bahan_baku)
                     ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -794,7 +820,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -844,7 +870,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',0)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->get();
@@ -855,7 +881,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',0)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                 //->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -876,7 +902,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.produk_bahan_baku',$tableSHReject->produk_bahan_baku)
                     ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -889,7 +915,7 @@ class ShareLineController extends Controller
                         ->where('ultraviolets.status_wip',0)
                         ->where('ultraviolets.status_sorting',0)
                         ->where('ultraviolets.status_final',0)
-                        ->where('ultraviolets.id_production',$idp)
+                        //->where('ultraviolets.id_production',$idp)
                         ->where('ultraviolets.id_label',$idl)
                         ->where('ultraviolets.produk_bahan_baku',$tableSHReject->produk_bahan_baku)
                         ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -940,7 +966,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',0)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.produk_bahan_baku',$tableSHRejectFromUV->produk_bahan_baku)
                     ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -960,7 +986,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.status_wip',0)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',0)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1015,7 +1041,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->where('ultraviolets.produk_bahan_baku',$product)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -1062,7 +1088,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->where('ultraviolets.produk_bahan_baku',$product)
@@ -1072,7 +1098,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',1)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->pluck('ultraviolets.no_bagian')
@@ -1114,7 +1140,7 @@ class ShareLineController extends Controller
                         ->where('ultraviolets.produk_bahan_baku', $product)
                         ->where('ultraviolets.status_sorting',1)
                         ->where('ultraviolets.status_final',1)
-                        ->where('ultraviolets.id_production',$idp)
+                        //->where('ultraviolets.id_production',$idp)
                         ->where('ultraviolets.id_label',$idl)
                         ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                         ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -1154,7 +1180,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.produk_bahan_baku', $product)
                     ->where('ultraviolets.status_sorting',1)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1198,7 +1224,7 @@ class ShareLineController extends Controller
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting',1)
                             ->where('ultraviolets.status_final',1)
-                            ->where('ultraviolets.id_production',$idp)
+                            //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label',$idl)
                             ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                             ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -1221,7 +1247,7 @@ class ShareLineController extends Controller
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting',1)
                             ->where('ultraviolets.status_final',1)
-                            ->where('ultraviolets.id_production',$idp)
+                            //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label',$idl)
                             ->whereIn('ultraviolets.status_ultraviolet',[93])
                             ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1264,7 +1290,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',0)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->where('ultraviolets.produk_bahan_baku',$product)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -1310,7 +1336,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',0)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->where('ultraviolets.produk_bahan_baku',$product)
@@ -1320,7 +1346,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',0)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->pluck('ultraviolets.no_bagian')
@@ -1362,7 +1388,7 @@ class ShareLineController extends Controller
                         ->where('ultraviolets.produk_bahan_baku', $product)
                         ->where('ultraviolets.status_sorting',0)
                         ->where('ultraviolets.status_final',0)
-                        ->where('ultraviolets.id_production',$idp)
+                        //->where('ultraviolets.id_production',$idp)
                         ->where('ultraviolets.id_label',$idl)
                         ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                         // ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -1402,7 +1428,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.produk_bahan_baku', $product)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',0)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1446,7 +1472,7 @@ class ShareLineController extends Controller
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting',0)
                             ->where('ultraviolets.status_final',0)
-                            ->where('ultraviolets.id_production',$idp)
+                            //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label',$idl)
                             ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                             // ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -1469,7 +1495,7 @@ class ShareLineController extends Controller
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting',0)
                             ->where('ultraviolets.status_final',0)
-                            ->where('ultraviolets.id_production',$idp)
+                            //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label',$idl)
                             ->whereIn('ultraviolets.status_ultraviolet',[93])
                             ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1512,7 +1538,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->where('ultraviolets.produk_bahan_baku',$product)
                 ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
@@ -1558,7 +1584,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->where('ultraviolets.produk_bahan_baku',$product)
@@ -1568,7 +1594,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_wip',0)
                 ->where('ultraviolets.status_sorting',0)
                 ->where('ultraviolets.status_final',1)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])
                 ->pluck('ultraviolets.no_bagian')
@@ -1610,7 +1636,7 @@ class ShareLineController extends Controller
                         ->where('ultraviolets.produk_bahan_baku', $product)
                         ->where('ultraviolets.status_sorting',0)
                         ->where('ultraviolets.status_final',1)
-                        ->where('ultraviolets.id_production',$idp)
+                        //->where('ultraviolets.id_production',$idp)
                         ->where('ultraviolets.id_label',$idl)
                         ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                         // ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -1650,7 +1676,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.produk_bahan_baku', $product)
                     ->where('ultraviolets.status_sorting',0)
                     ->where('ultraviolets.status_final',1)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1694,7 +1720,7 @@ class ShareLineController extends Controller
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting',0)
                             ->where('ultraviolets.status_final',1)
-                            ->where('ultraviolets.id_production',$idp)
+                            //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label',$idl)
                             ->whereNotIn('ultraviolets.status_ultraviolet',[93,94,96,97,98,99])
                             // ->whereNot('ultraviolets.berat_bruto_ultraviolet',0)
@@ -1717,7 +1743,7 @@ class ShareLineController extends Controller
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting',0)
                             ->where('ultraviolets.status_final',1)
-                            ->where('ultraviolets.id_production',$idp)
+                            //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label',$idl)
                             ->whereIn('ultraviolets.status_ultraviolet',[93])
                             ->whereNotIn('ultraviolets.status_ultraviolet',[94])
@@ -1814,7 +1840,7 @@ class ShareLineController extends Controller
             ->whereIn('ultraviolets.id', [$arrayData])
             ->orWhere('ultraviolets.produk_bahan_baku', $arrayData)
             ->where('ultraviolets.id_label',$idl)
-            ->where('ultraviolets.id_production',$idp)
+            //->where('ultraviolets.id_production',$idp)
             //->where('ultraviolets.status_sorting', 1)
             ->whereIn('ultraviolets.status_ultraviolet',[93])
             ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
@@ -1835,7 +1861,7 @@ class ShareLineController extends Controller
                 $explodedLabelNew = DB::table('ultraviolets')
                     ->where('ultraviolets.id',$arrayData)
                     ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.status_sorting', 1)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
@@ -1845,7 +1871,7 @@ class ShareLineController extends Controller
                 $explodedLabelBarcodeNew = DB::table('ultraviolets')
                     ->where('ultraviolets.id',$arrayData)
                     ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.status_sorting', 1)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
@@ -1855,7 +1881,7 @@ class ShareLineController extends Controller
                 $explodedProductNew = DB::table('ultraviolets')
                     ->where('ultraviolets.id',$arrayData)
                     ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.status_sorting', 1)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
@@ -1865,7 +1891,7 @@ class ShareLineController extends Controller
                 $explodedWeightNew = DB::table('ultraviolets')
                     ->where('ultraviolets.id',$arrayData)
                     ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
-                    ->where('ultraviolets.id_production',$idp)
+                    //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label',$idl)
                     ->where('ultraviolets.status_sorting', 1)
                     ->whereIn('ultraviolets.status_ultraviolet',[93])
@@ -1897,7 +1923,7 @@ class ShareLineController extends Controller
                 ->select('ultraviolets.*','raw_materials.nama_bahan_baku')
                 ->whereIn('ultraviolets.id', [$arrayData])
                 ->orWhere('ultraviolets.produk_bahan_baku', $arrayData)
-                ->where('ultraviolets.id_production',$idp)
+                //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label',$idl)
                 ->where('ultraviolets.status_sorting', 0)
                 ->whereIn('ultraviolets.status_ultraviolet',[93])

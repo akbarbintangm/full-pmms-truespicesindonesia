@@ -286,6 +286,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/lines-update', 'get_lines_update_share_line')->name('lines-update-share-line');
         Route::get('/share-line/count', 'get_count_share_line')->name('count-share-line');
         Route::get('/share-line/label', 'get_label_share_line')->name('label-share-line');
+        Route::get('/share-line/label/po', 'get_label_po')->name('label-po');
         Route::get('/share-line/net-gross', 'get_net_gross_share_line')->name('net-gross-share-line');
         Route::get('/share-line/leader', 'get_leader_share_line')->name('leader-share-line');
         Route::get('/share-line/user', 'get_user_share_line')->name('user-share-line');

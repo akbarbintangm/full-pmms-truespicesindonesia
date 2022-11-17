@@ -413,7 +413,7 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="label-select form-control" data-search="on"></select>
+                                <select class="po-select form-control" data-search="on"></select>
                             </div>
                         </div>
                         <div class="row text-right">
@@ -1002,6 +1002,25 @@
                     cache: true
                 }
             });
+            $('.po-select').select2({
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('label-po') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             var table_share_line = $('.table-share-line').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -1326,7 +1345,7 @@
             });
             $(document).on('click', '.sh-next', function(e) {
                 e.preventDefault();
-                var id = $(this).closest('#modal-sh').find('.label-select').val();
+                var id = $(this).closest('#modal-sh').find('.po-select').val();
                 var url_sh = '{{ route('view-sh-data', [':id']) }}';
                 url_sh = url_sh.replace(':id', id);
                 $.ajax({
