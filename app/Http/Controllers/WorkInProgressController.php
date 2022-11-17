@@ -30,6 +30,17 @@ class WorkInProgressController extends Controller
             'lastName'
         ));
     }
+    public function wip_spreadsheet()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('produksi/wip/wip-spreadsheet', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
 
     public function get_count_wip(Request $request)
     {

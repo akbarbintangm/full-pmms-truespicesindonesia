@@ -125,7 +125,8 @@
                     beforeSend: function() {},
                     success: function(data) {
                         $('.nk-notification').html(data.notifications);
-                        $('#dot-notifications').removeClass('icon-status-success').addClass('icon-status-light');
+                        $('#dot-notifications').removeClass('icon-status-success').addClass(
+                            'icon-status-light');
                         //clearconsole();
                     }
                 });
