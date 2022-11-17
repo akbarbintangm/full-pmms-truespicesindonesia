@@ -1339,7 +1339,7 @@
                 reloadCountShareLine();
             });
             $('.sh-next').attr('disabled', 'disabled');
-            $(document).on('change', '.label-select', function(e) {
+            $(document).on('change', '.po-select', function(e) {
                 e.preventDefault();
                 $('.sh-next').removeAttr('disabled', 'disabled');
             });

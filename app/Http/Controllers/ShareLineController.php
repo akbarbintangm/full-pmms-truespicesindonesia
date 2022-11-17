@@ -532,7 +532,7 @@ class ShareLineController extends Controller
         if ($request->ajax()) {
             /* $exploded = str_replace('-',',',$data);
             $labels = explode(',',$exploded); */
-            return json_encode(['code'=>1,'message'=>'View Table Sisa Hasil Finish UV dan Reject UV berhasil.','id_production'=>/* $labels[0] */0,'id_label'=>$labels[1]]);
+            return json_encode(['code'=>1,'message'=>'View Table Sisa Hasil Finish UV dan Reject UV berhasil.','id_production'=>/* $labels[0] */0,'id_label'=>$data]);
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
