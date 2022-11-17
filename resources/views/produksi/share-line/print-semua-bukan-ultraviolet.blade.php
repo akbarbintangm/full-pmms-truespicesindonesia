@@ -51,22 +51,23 @@
 </head>
 
 <body class="stiker" onload="printPromot()">
-    @if (empty($printAllNotUltravioletLabel))
+    @if (empty(json_decode($dataReturnLabel)))
         {{-- Empty State --}}
     @else
-        @foreach ($printAllNotUltravioletLabel as $printAllNotUltravioletLabel)
-            {{-- <div class="card col-xl mx-1 my-auto px-3 py-1 text-center" style="border-radius: 20px; width: 375px; height: 189px;">
-                    <h4 class="text-center pt-2">{{ $printAllNotUltravioletLabel->produk_bahan_baku }}</h4>
+        @foreach (json_decode($dataReturnLabel) as $dataReturnLabel)
+            {{-- <div class="card col-xl mx-1 my-auto px-3 py-1 text-center"
+                    style="border-radius: 20px; width: 375px; height: 189px;">
+                    <h4 class="text-center pt-2">{{ $dataReturnLabel->produk_bahan_baku }}</h4>
                     <hr style="margin-top: 0.3rem;  margin-bottom: 0.5rem;">
-                    <p class="h6"><b>Lot Number :</b> {{ $printAllNotUltravioletLabel->label_ultraviolet }}</p>
-                    <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($printAllNotUltravioletLabel->label_ultraviolet_barcode, 'C128', 1.5, 70) !!}</div>
+                    <p class="h6"><b>Lot Number :</b> {{ $dataReturnLabel->label_ultraviolet }}</p>
+                    <div class="mt-1 mx-auto">{!! DNS1D::getBarcodeSVG($dataReturnLabel->label_ultraviolet_barcode, 'C128', 1.5, 70) !!}</div>
                 </div> --}}
             <section align="center" class="sheet padding-1mm">
                 <div class="card-label">
-                    <small class="good-name">{{ $printAllNotUltravioletLabel->produk_bahan_baku }}</small>
+                    <small class="good-name">{{ $dataReturnLabel->produk_bahan_baku }}</small><br>
                     <hr>
-                    <small class="lot-number"><b>Lot Number :</b> {{ $printAllNotUltravioletLabel->label_ultraviolet }}</small>
-                    <div class="code">{!! DNS1D::getBarcodeSVG($printAllNotUltravioletLabel->label_ultraviolet_barcode, 'C128', 1.4, 70) !!}</div>
+                    <small class="lot-number"><b>Lot Number :</b> {{ $dataReturnLabel->label_ultraviolet }}</small>
+                    <div class="code">{!! DNS1D::getBarcodeSVG($dataReturnLabel->label_ultraviolet_barcode, 'C128', 1.3, 70) !!}</div>
                 </div>
             </section>
         @endforeach

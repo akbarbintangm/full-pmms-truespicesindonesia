@@ -4536,6 +4536,59 @@ class UltravioletController extends Controller
             ->where('ultraviolets.id_label',$idl)
             ->whereIn('ultraviolets.id', $arrayData)
             ->get();
+        foreach ($printAllNotUltravioletLabel as $key => $printAllNotUltravioletLabel) {
+            if($printAllNotUltravioletLabel->status_sorting == 1) {
+                for ($value = 0; $value < $printAllNotUltravioletLabel->hasil_bagi_karung; $value++) {
+                    $explodedLabelNew = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line',$id)
+                        ->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label',$idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.id',$arrayData)
+                        ->whereIn('ultraviolets.status_ultraviolet',[95])
+                        ->pluck('ultraviolets.label_ultraviolet')
+                        ->first();
+                    $explodedLabelBarcodeNew = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line',$id)
+                        ->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label',$idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.id',$arrayData)
+                        ->whereIn('ultraviolets.status_ultraviolet',[95])
+                        ->pluck('ultraviolets.label_ultraviolet_barcode')
+                        ->first();
+                    $explodedProductNew = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line',$id)
+                        ->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label',$idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.id',$arrayData)
+                        ->whereIn('ultraviolets.status_ultraviolet',[95])
+                        ->pluck('ultraviolets.produk_bahan_baku')
+                        ->first();
+                    $explodedWeightNew = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line',$id)
+                        ->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label',$idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.id',$arrayData)
+                        ->whereIn('ultraviolets.status_ultraviolet',[95])
+                        ->pluck('ultraviolets.ketentuan_karung')
+                        ->first();
+                    $dataReturnLabel[] = [
+                        'produk_bahan_baku' => $explodedProductNew,
+                        'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
+                        'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1
+                    ];
+                }
+            } else {
+                $dataReturnLabel[] = [
+                    'produk_bahan_baku' => $printAllNotUltravioletLabel->produk_bahan_baku,
+                    'label_ultraviolet' => $printAllNotUltravioletLabel->label_ultraviolet,
+                    'label_ultraviolet_barcode' => $printAllNotUltravioletLabel->label_ultraviolet_barcode
+                ];
+            }
+        }
         DB::table('histories')
             ->insert([
                 'name_history'=>'Print Not Ultraviolet',
@@ -4550,7 +4603,7 @@ class UltravioletController extends Controller
             ]);
         return view('produksi/share-line/print-semua-bukan-ultraviolet', compact(
             'printAllNotUltravioletLabel'
-        ));
+        ))->with('dataReturnLabel', json_encode($dataReturnLabel, true));
     }
 
     public function destroy(Request $request,$id,$idp,$idl,$sid,$zid)

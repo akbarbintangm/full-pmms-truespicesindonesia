@@ -100,8 +100,10 @@ class ReportController extends Controller
     {
         $dateStart = date('d-m-Y', strtotime($request['date_start']));
         $dateEnd = date('d-m-Y', strtotime($request['date_end']));
+        $firstDate = date('Y-m-d 00:00:00', strtotime($request['date_start']));
+        $lastDate = date('Y-m-d 23:59:59', strtotime($request['date_end']));
         $fetchLabel = DB::table('labels')->where('id', $request['label'])->pluck('label')->first();
-        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($dateStart)->endDate($dateEnd)->download('Global Report - Incoming | ' .$fetchLabel .' [ ' . date($dateStart).' - ' . date($dateEnd) . ' ].xlsx');
+        $printExcel = (new IncomingReportsGlobal)->label($request['label'])->startDate($firstDate)->endDate($lastDate)->download('Global Report - Incoming | ' .$fetchLabel .' [ ' . date($dateStart).' - ' . date($dateEnd) . ' ].xlsx');
         if($printExcel) { return $printExcel; }
     }
 
