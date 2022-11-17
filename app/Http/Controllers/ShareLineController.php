@@ -552,6 +552,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['id'] = $tableSHFinish->id;
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;
+                $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
                 $dataReturnSHFinish['label_ultraviolet'] = $tableSHFinish->label_ultraviolet;
                 $dataReturnSHFinish['total_berat'] = $tableSHFinish->total_berat;
                 $dataReturnSHFinish['sisa_hasil_berat'] = $tableSHFinish->sisa_hasil_berat;
@@ -1801,5 +1802,119 @@ class ShareLineController extends Controller
         } else {
             return redirect()->back()->with('danger','Akses tidak diijinkan!');
         }
+    }
+
+    public function print_sh(Request $request, $idp, $idl, $id) {
+        $pluckLabel = DB::table('labels')->where('labels.id',$idl)->pluck('labels.label')->first();
+        $arrayData = $id;
+        $printAllSHLabel = DB::table('ultraviolets')
+            ->join('labels', 'labels.id', 'ultraviolets.id_label')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->select('ultraviolets.*','raw_materials.nama_bahan_baku')
+            ->whereIn('ultraviolets.id', [$arrayData])
+            ->orWhere('ultraviolets.produk_bahan_baku', $arrayData)
+            ->where('ultraviolets.id_label',$idl)
+            ->where('ultraviolets.id_production',$idp)
+            //->where('ultraviolets.status_sorting', 1)
+            ->whereIn('ultraviolets.status_ultraviolet',[93])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
+            ->first();
+        if($printAllSHLabel->status_sorting == 1) {
+            $updateHistoryPrint[] = [
+                'name_history'=>'Print Remaining UV Ultraviolet Finish',
+                'content_history'=>'Print Sisa Hasil Ultraviolet Finish - By Product '.$printAllSHLabel->produk_bahan_baku.', Label '.$printAllSHLabel->label_ultraviolet.', '.$printAllSHLabel->hasil_bagi_karung.' Karung.',
+                'alert_history'=>'info',
+                'action_history'=>'printer-fill',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ];
+            for ($value = 0; $value < $printAllSHLabel->hasil_bagi_karung; $value++) {
+                $explodedLabelNew = DB::table('ultraviolets')
+                    ->where('ultraviolets.id',$arrayData)
+                    ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->whereIn('ultraviolets.status_ultraviolet',[93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
+                    ->pluck('ultraviolets.label_ultraviolet')
+                    ->first();
+                $explodedLabelBarcodeNew = DB::table('ultraviolets')
+                    ->where('ultraviolets.id',$arrayData)
+                    ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->whereIn('ultraviolets.status_ultraviolet',[93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
+                    ->pluck('ultraviolets.label_ultraviolet_barcode')
+                    ->first();
+                $explodedProductNew = DB::table('ultraviolets')
+                    ->where('ultraviolets.id',$arrayData)
+                    ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->whereIn('ultraviolets.status_ultraviolet',[93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
+                    ->pluck('ultraviolets.produk_bahan_baku')
+                    ->first();
+                $explodedWeightNew = DB::table('ultraviolets')
+                    ->where('ultraviolets.id',$arrayData)
+                    ->orWhere('ultraviolets.produk_bahan_baku',$arrayData)
+                    ->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label',$idl)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->whereIn('ultraviolets.status_ultraviolet',[93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
+                    ->pluck('ultraviolets.ketentuan_karung')
+                    ->first();
+                $dataReturnLabel[] = [
+                    'produk_bahan_baku' => $explodedProductNew,
+                    'ketentuan_karung' => $explodedWeightNew,
+                    'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
+                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1
+                ];
+            }
+        } else {
+            $updateHistoryPrint[] = [
+                'name_history'=>'Print Remaining UV Reject Ultraviolet',
+                'content_history'=>'Print Sisa Hasil Ultraviolet Reject - By Product '.$printAllSHLabel->produk_bahan_baku.', Label '.$printAllSHLabel->label_ultraviolet.', 1 Karung.',
+                'alert_history'=>'info',
+                'action_history'=>'printer-fill',
+                'status'=>1,
+                'created_by'=>Auth::user()->id,
+                'created_at'=>Carbon::now(),
+                'updated_by'=>Auth::user()->id,
+                'updated_at'=>Carbon::now()
+            ];
+            $printAllSHRejectLabel = DB::table('ultraviolets')
+                ->join('labels', 'labels.id', 'ultraviolets.id_label')
+                ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+                ->select('ultraviolets.*','raw_materials.nama_bahan_baku')
+                ->whereIn('ultraviolets.id', [$arrayData])
+                ->orWhere('ultraviolets.produk_bahan_baku', $arrayData)
+                ->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label',$idl)
+                ->where('ultraviolets.status_sorting', 0)
+                ->whereIn('ultraviolets.status_ultraviolet',[93])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[0,94,95,96,97,98,99])
+                ->get();
+            foreach ($printAllSHRejectLabel as $key => $printAllSHRejectLabel) {
+                $dataReturnLabel[] = [
+                    'produk_bahan_baku' => $printAllSHRejectLabel->produk_bahan_baku,
+                    'ketentuan_karung' => 0,
+                    'label_ultraviolet' => $printAllSHRejectLabel->label_ultraviolet,
+                    'label_ultraviolet_barcode' => $printAllSHRejectLabel->label_ultraviolet_barcode
+                ];
+            }
+        }
+        DB::table('histories')->insert($updateHistoryPrint);
+        return view('produksi/share-line/print-semua-sh-ultraviolet',
+            compact('printAllSHLabel')
+        )->with('dataReturnLabel', json_encode($dataReturnLabel, true));
     }
 }

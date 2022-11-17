@@ -1399,6 +1399,10 @@
                 var url_add_finish_sh = '{{ route('add-sh-finish-ultraviolet', [':idp', ':idl']) }}';
                 url_add_finish_sh = url_add_finish_sh.replace(':idp', id_production);
                 url_add_finish_sh = url_add_finish_sh.replace(':idl', id_label);
+                var print = '{{ route('print-sh-ultraviolet', [':idp', ':idl', ':id']) }}';
+                print = print.replace(':idp', id_production);
+                print = print.replace(':idl', id_label);
+                print = print.replace(':id', product);
                 $.ajax({
                     url: url_add_finish_sh,
                     method: 'GET',
@@ -1425,6 +1429,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
+                            centeredPopup(print, 'myWindow', '1024', '600', 'yes');
                             $('.table-share-line').DataTable().ajax.reload(null, false);
                             reloadCountShareLine();
                             reloadTableFinishUV(id_production, id_label);
@@ -1459,6 +1464,10 @@
                 var url_add_reject_sh = '{{ route('store-sh-reject-ultraviolet', [':idp', ':idl']) }}';
                 url_add_reject_sh = url_add_reject_sh.replace(':idp', id_production);
                 url_add_reject_sh = url_add_reject_sh.replace(':idl', id_label);
+                var print = '{{ route('print-sh-ultraviolet', [':idp', ':idl', ':id']) }}';
+                print = print.replace(':idp', id_production);
+                print = print.replace(':idl', id_label);
+                print = print.replace(':id', product);
                 $.ajax({
                     url: url_add_reject_sh,
                     method: 'GET',
@@ -1486,6 +1495,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
+                            centeredPopup(print, 'myWindow', '1024', '600', 'yes');
                             $('.table-share-line').DataTable().ajax.reload(null, false);
                             reloadCountShareLine();
                             reloadTableFinishUV(id_production, id_label);
@@ -1520,6 +1530,10 @@
                 var url_add_sorting_cutting_sh = '{{ route('store-sh-sorting-cutting-ultraviolet', [':idp', ':idl']) }}';
                 url_add_sorting_cutting_sh = url_add_sorting_cutting_sh.replace(':idp', id_production);
                 url_add_sorting_cutting_sh = url_add_sorting_cutting_sh.replace(':idl', id_label);
+                var print = '{{ route('print-sh-ultraviolet', [':idp', ':idl', ':id']) }}';
+                print = print.replace(':idp', id_production);
+                print = print.replace(':idl', id_label);
+                print = print.replace(':id', product);
                 $.ajax({
                     url: url_add_sorting_cutting_sh,
                     method: 'GET',
@@ -1547,6 +1561,7 @@
                             //error.play();
                             //clearconsole();
                         } else if (data.code == 1) {
+                            centeredPopup(print, 'myWindow', '1024', '600', 'yes');
                             $('.table-share-line').DataTable().ajax.reload(null, false);
                             reloadCountShareLine();
                             reloadTableFinishUV(id_production, id_label);
@@ -1628,6 +1643,30 @@
                         //error.play();
                         //clearconsole();
                     }
+                });
+            });
+            $(document).on('click', '.print-sh', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var id_production = $(this).closest('#modal-sh-next').data('id-production');
+                var id_label = $(this).closest('#modal-sh-next').data('id-label');
+                var print = '{{ route('print-sh-ultraviolet', [':idp', ':idl', ':id']) }}';
+                print = print.replace(':idp', id_production);
+                print = print.replace(':idl', id_label);
+                print = print.replace(':id', id);
+                centeredPopup(print, 'myWindow', '1024', '600', 'yes');
+                $('.table-share-line').DataTable().ajax.reload(null, false);
+                reloadCountShareLine();
+                reloadTableFinishUV(id_production, id_label);
+                reloadTableRejectSCUV(id_production, id_label);
+                reloadTableRejectUV(id_production, id_label);
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Label Sisa Hasil Berhasil, Silahkan Lihat Jendela Print',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
                 });
             });
             $(document).on('click', '.btn-copy', function(e) {
