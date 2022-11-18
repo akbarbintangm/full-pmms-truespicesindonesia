@@ -457,19 +457,19 @@
                                 <div class="tab-content">
                                     <div class="tab-pane active" id="tab-sh-finish">
                                         <div class="table-responsive">
-                                            <table class="display table w-100 table-sh-finish">
+                                            <table class="display table w-100 table-sh-finish table-striped">
                                                 <thead>
                                                     <tr>
                                                         {{-- <th class="text-center">No.</th> --}}
                                                         <th class="text-center">By Product</th>
                                                         <th class="text-center">Label (Y)</th>
+                                                        {{-- <th class="text-center">Copy</th> --}}
                                                         <th class="text-center">Sisa Hasil</th>
                                                         <th class="text-center">Ketentuan Karung</th>
                                                         <th class="text-center">Hasil</th>
                                                         <th class="text-center">Printed By</th>
                                                         <th class="text-center">Save</th>
                                                         <th class="text-center">Reset</th>
-                                                        <th class="text-center">Copy</th>
                                                     </tr>
                                                 </thead>
                                                 <tbody class="table-body">
@@ -696,6 +696,11 @@
                                 orderable: true,
                                 searchable: true
                             },
+                            // {
+                            //     data: 'copy',
+                            //     orderable: false,
+                            //     searchable: false
+                            // },
                             {
                                 data: 'remaining_result',
                                 orderable: true,
@@ -726,14 +731,11 @@
                                 orderable: false,
                                 searchable: false
                             },
-                            {
-                                data: 'copy',
-                                orderable: false,
-                                searchable: false
-                            }
+                            
                         ]
                     });
                 },
+                'rowsGroup': [0,3,4,5,6,7],
                 error: function(data, xhr, status, error) {
                     errorMessageToast();
                     //error.play();
