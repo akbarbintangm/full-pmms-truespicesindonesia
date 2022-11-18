@@ -177,7 +177,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-xxl-12">
+                                <div class="mt-3">
                                     <div class="card card-preview">
                                         <div class="card-inner">
                                             <div class="row">
