@@ -105,7 +105,7 @@ class TransferReportsSummary implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label',$this->idl)->pluck('productions.id')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label',$this->idl)->where('productions.tanggal_permintaan', $this->date)->pluck('productions.id')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id',$this->idl)->pluck('labels.id_bahan_baku')->first();
         $dataSummary = DB::table('productions')
             ->join('labels','labels.id','productions.id_label')

@@ -83,7 +83,7 @@ class TransferReportsGlobal implements FromView, WithStyles
 
     public function view(): View
     {
-        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label', $this->idl)->pluck('productions.id')->first();
+        $pluckProductionTransfer = DB::table('productions')->where('productions.shift',$this->shift)->where('productions.id_label', $this->idl)->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])->pluck('productions.id')->first();
         $pluckShift = DB::table('shifts')->where('shifts.id', $this->shift)->pluck('shifts.shift')->first();
         $pluckRawMaterialTransfer = DB::table('labels')->where('labels.id', $this->idl)->pluck('labels.id_bahan_baku')->first();
         $sumBersihTotal = DB::table('production_details')->select('production_details.berat_bersih')->where('production_details.id_production', $pluckProductionTransfer)->where('production_details.id_label', $this->idl)->pluck('production_details.berat_bersih')->sum();
@@ -114,6 +114,7 @@ class TransferReportsGlobal implements FromView, WithStyles
             ->where('productions.id', $pluckProductionTransfer)
             ->where('productions.shift', $this->shift)
             ->whereBetween('productions.tanggal_permintaan', [$this->start_date, $this->end_date])
+            ->where('productions.id_label', $this->idl)
             ->where('production_details.id_production', $pluckProductionTransfer)
             ->where('production_details.id_label', $this->idl)
             ->where('label_details.id_label', $this->idl)
