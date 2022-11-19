@@ -62,9 +62,12 @@
                 </tr>
             </thead>
             <tbody class="text-center">
+                @php
+                    $no = 1;
+                @endphp
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
-                        <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->no_bagian }}</td>
+                        <td style="border: 1px solid #000000" align="center">{{ $no++ }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->tanggal_permintaan }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->label_detail }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
