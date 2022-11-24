@@ -133,9 +133,9 @@ class TransferReportsSummary implements FromView, WithStyles
         return view('report.transfer-summary', [
             'dataSummary' => $dataSummary,
             'sumSackTotal' => $sumSackTotal,
-            'sumNettoTotal' => $sumNettoTotal,
-            'sumBersihTotal' => $sumBersihTotal,
-            'sumSusutTotal' => $sumSusutTotal,
+            'sumNettoTotal' => number_format($sumNettoTotal,2),
+            'sumBersihTotal' => number_format($sumBersihTotal,2),
+            'sumSusutTotal' => number_format($sumSusutTotal,2),
             'pluckDataLabel' => $pluckDataLabel,
             'pluckDataProductName' => $pluckDataProductName,
             'dateDemand' => $this->date,

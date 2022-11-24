@@ -97,7 +97,6 @@ class CrackingReportsGlobal implements FromView, WithStyles
         $shift = DB::table('productions')->where('productions.id', $this->production)->where('productions.id_label', $this->label)->pluck('productions.shift')->first();
         $sumSusutTotal = DB::table('crackings')->select('crackings.susut_cracking')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->pluck('crackings.susut_cracking')->sum();
         $sumNettoTotal = DB::table('crackings')->select('crackings.berat_netto_cracking')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->pluck('crackings.berat_netto_cracking')->sum();
-        
         $dataGlobal = DB::table('crackings')->select('crackings.*')->where('crackings.id_production', $this->production)->where('crackings.id_label', $this->label)->get();
         return view('report.cracking-global', [
             'pluckLabelTransfer' => $pluckLabelTransfer,
@@ -105,8 +104,8 @@ class CrackingReportsGlobal implements FromView, WithStyles
             'firstHour' => $firstHour,
             'lastHour' => $lastHour,
             'shift' => $shift,
-            'sumSusutTotal' => $sumSusutTotal,
-            'sumNettoTotal' => $sumNettoTotal
+            'sumSusutTotal' => number_format($sumSusutTotal,2),
+            'sumNettoTotal' => number_format($sumNettoTotal,2)
         ]);
     }
 }

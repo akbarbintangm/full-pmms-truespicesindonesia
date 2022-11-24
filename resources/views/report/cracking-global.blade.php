@@ -74,10 +74,10 @@
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->susut_cracking }}</td>
                     </tr>
                 @endforeach
-                 <tr>
-                    <th  style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="left" colspan="5">GRAND TOTAL</th>
-                    <th  style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">{{ $sumNettoTotal }}</th>
-                    <th  style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">{{ $sumSusutTotal }}</th>
+                <tr>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="left" colspan="5">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">{{ $sumNettoTotal }}</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: yellow;" align="center">{{ $sumSusutTotal }}</th>
                 </tr>
             </tbody>
         </table>

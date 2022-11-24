@@ -143,14 +143,14 @@ class IncomingReportsSummary implements FromView, WithStyles
         $deviationTotal = $this->estimation - $sumNettoTotal;
         return view('report.incoming-summary', [
             'dataSummary' => $dataSummary,
-            'sumSackTotal' => $sumSackTotal,
-            'sumBrutoTotal' => $sumBrutoTotal,
+            'sumSackTotal' => number_format($sumSackTotal,2),
+            'sumBrutoTotal' => number_format($sumBrutoTotal,2),
             'pluckDataSack' => $pluckDataSack,
-            'sumNettoTotal' => $sumNettoTotal,
-            'deviationTotal' => $deviationTotal,
+            'sumNettoTotal' => number_format($sumNettoTotal,2),
+            'deviationTotal' => number_format($deviationTotal,2),
             'truckNumber' => $this->truck_number,
             'container' => $this->container,
-            'estimation' => $this->estimation,
+            'estimation' => number_format($this->estimation,2),
         ]);
     }
 }

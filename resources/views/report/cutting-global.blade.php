@@ -79,7 +79,7 @@
                 <tr>
                     <td colspan="7"></td>
                 </tr>
-                
+
             </thead>
             <tbody class="text-center">
                 <tr>
@@ -137,9 +137,9 @@
                     {{-- <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold" ></td> --}}
                     <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $finalSumShrink }}</td>
                     <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold">{{ $calcPercentsShrink }} %</td>
-                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold" ></td>
+                    <td align="center" style="border: 1px solid #000000; background-color: #C0DAD9; font-weight: bold"></td>
                 </tr>
-                
+
             </tbody>
         </table>
     </div>

@@ -95,9 +95,9 @@ class IncomingReportsGlobal implements FromView, WithStyles
             'dataGlobal' => $dataGlobal,
             'pluckDataSack' => $pluckDataSack,
             'pluckDateLabel' => $pluckDateLabel,
-            'sumBrutoTotal' => $sumBrutoTotal,
-            'sumSackTotal' => $sumSackTotal,
-            'sumNettoTotal' => $sumNettoTotal,
+            'sumBrutoTotal' => number_format($sumBrutoTotal,2),
+            'sumSackTotal' => number_format($sumSackTotal,2),
+            'sumNettoTotal' => number_format($sumNettoTotal,2),
         ]);
     }
 }

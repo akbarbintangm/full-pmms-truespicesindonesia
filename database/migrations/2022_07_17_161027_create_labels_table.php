@@ -17,7 +17,7 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('label');
             $table->string('label_barcode');
-            $table->integer('berat_estimasi');
+            $table->float('berat_estimasi', 10,2);
             $table->string('no_po');
             $table->bigInteger('id_bahan_baku');
             $table->bigInteger('id_supplier');

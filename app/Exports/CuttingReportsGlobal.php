@@ -886,12 +886,12 @@ class CuttingReportsGlobal implements FromView, WithStyles
             ->get();
         return view('report.cutting-global',[
             'dataInputTotalWeight' => $dataInputTotalWeight,
-            'finalSumShrink' => $finalSumShrink,
-            'calcPercentsShrink' => $calcPercentsShrink,
-            'subTotalProductNetto' => $subTotalProductNetto,
-            'subTotalProductPercent' => $subTotalProductPercent,
-            'subTotalByProductNetto' => $subTotalByProductNetto,
-            'subTotalByProductPercent' => $subTotalByProductPercent,
+            'finalSumShrink' => number_format($finalSumShrink,2),
+            'calcPercentsShrink' => number_format($calcPercentsShrink,2),
+            'subTotalProductNetto' => number_format($subTotalProductNetto,2),
+            'subTotalProductPercent' => number_format($subTotalProductPercent,2),
+            'subTotalByProductNetto' => number_format($subTotalByProductNetto,2),
+            'subTotalByProductPercent' => number_format($subTotalByProductPercent,2),
             /* 'dataCuttingProduct' => $dataCuttingProduct,
             'dataCuttingDustProduct' => $dataCuttingDustProduct,
             'dataCuttingTracingProduct' => $dataCuttingTracingProduct,

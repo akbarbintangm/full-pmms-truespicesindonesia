@@ -125,10 +125,10 @@ class TransferReportsGlobal implements FromView, WithStyles
         return view('report.transfer-global', [
             'dataGlobal' => $dataGlobal,
             'pluckShift' => $pluckShift,
-            'sumBrutoTotal' => $sumBrutoTotal,
-            'sumSakTotal' => $sumSakTotal,
-            'sumBersihTotal' => $sumBersihTotal,
-            'sumSusutTotal' => $sumSusutTotal,
+            'sumBrutoTotal' => number_format($sumBrutoTotal,2),
+            'sumSakTotal' => number_format($sumSakTotal,2),
+            'sumBersihTotal' => number_format($sumBersihTotal,2),
+            'sumSusutTotal' => number_format($sumSusutTotal,2),
         ]);
     }
 }
