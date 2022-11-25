@@ -505,7 +505,7 @@
                                                                 <button type="button" class="label-all-not-ultraviolet btn mx-2 btn-primary mb-4" data-toggle="modal"
                                                                     data-target="#modal-label-y-z-not-ultraviolet">
                                                                     <em class="icon ni ni-code"></em>
-                                                                    <span>Ganti Label (Y / Z)</span>
+                                                                    <span>Ganti Label (Z)</span>
                                                                 </button>
                                                             </div>
                                                             <div class="col text-center">
@@ -2484,6 +2484,7 @@
                 let all_checked = $('.table tbody .not-ultraviolet-checker:checked');
                 let status_print = (all_checked.length > 0);
                 $('.print-all-not-ultraviolet').prop('disabled', !status_print);
+                $('.label-all-not-ultraviolet').prop('disabled', !status_print);
             });
             $(document).on('click', '.not-ultraviolet-check-all', function() {
                 var checkAll = $('.not-ultraviolet-check-all').prop('checked');

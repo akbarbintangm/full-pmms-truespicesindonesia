@@ -70,7 +70,7 @@
                 </tr>
                 <tr>
                     <th>TANGGAL. PRODUKSI</th>
-                    <td>: {{ date('l, d M Y') }}</td>
+                    <td>: {{ date('l, d M Y', strtotime($getDate)) }}</td>
                     <th></th>
                     <th>JAM KERJA</th>
                     <td>: ...   JAM</td>

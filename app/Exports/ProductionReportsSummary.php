@@ -122,6 +122,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('id',$this->supervisor)
             ->select('users.*')
             ->first();
+        $getDate = DB::table('share_lines')->where('id_production',$this->production)->where('id_label',$this->label)->where('id_supervisor',$this->supervisor)->where('shift',$this->shift)->pluck('created_at')->first();
         $totalManPower = 0;
         $workHours = 0;
         $dataCrackingProduct = [];
@@ -1172,7 +1173,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                     ->where('share_lines.id_supervisor',$this->supervisor)
                     ->pluck('ultraviolets.berat_netto_ultraviolet')
                     ->sum();
-                $calcPercentsUltraviolet = number_format($sumTotalNettoUltraviolet/$sumCrackingByLabelAndShift*100,2);
+                $calcPercentsUltraviolet = number_format($sumTotalNettoUltraviolet/$totalSumCrackingByLabelAndShift*100,2);
                 array_push($dataSummaryProduct, [
                     'number' => $summaryProductFromUltraviolet->no_bagian,
                     'product' => $summaryProductFromUltraviolet->produk_bahan_baku,
@@ -1212,7 +1213,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                     ->where('share_lines.id_supervisor',$this->supervisor)
                     ->pluck('sortings.berat_netto_sorting')
                     ->sum();
-                $calcPercentsSortingShell = number_format($sumTotalNettoSortingShell/$sumCrackingByLabelAndShift*100,2);
+                $calcPercentsSortingShell = number_format($sumTotalNettoSortingShell/$totalSumCrackingByLabelAndShift*100,2);
                 array_push($dataSummaryProduct, [
                     'number' => $summaryProductFromSortingShell->no_bagian,
                     'product' => $summaryProductFromSortingShell->produk_bahan_baku,
@@ -1252,7 +1253,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                     ->where('share_lines.id_supervisor',$this->supervisor)
                     ->pluck('ultraviolets.berat_netto_ultraviolet')
                     ->sum();
-                $calcPercentsUltravioletShell = number_format($sumTotalNettoUltravioletShell/$sumCrackingByLabelAndShift*100,2);
+                $calcPercentsUltravioletShell = number_format($sumTotalNettoUltravioletShell/$totalSumCrackingByLabelAndShift*100,2);
                 array_push($dataSummaryProduct, [
                     'number' => $summaryProductFromUltravioletShell->no_bagian,
                     'product' => $summaryProductFromUltravioletShell->produk_bahan_baku,
@@ -1292,7 +1293,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                     ->where('share_lines.id_supervisor',$this->supervisor)
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
-                $calcPercentsSortingShell = number_format($sumTotalNettoSortingShell/$sumCrackingByLabelAndShift*100,2);
+                $calcPercentsSortingShell = number_format($sumTotalNettoSortingShell/$totalSumCrackingByLabelAndShift*100,2);
                 array_push($dataSummaryProduct, [
                     'number' => $summaryProductFromCuttingDust->no_bagian,
                     'product' => $summaryProductFromCuttingDust->produk_bahan_baku,
@@ -1304,7 +1305,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                 $subTotalSummaryProduct += $sumTotalNettoSortingShell;
             }
         }
-        $subTotalPercentsSummaryProduct = number_format($subTotalSummaryProduct/$sumCrackingByLabelAndShift*100,2);
+        $subTotalPercentsSummaryProduct = number_format($subTotalSummaryProduct/$totalSumCrackingByLabelAndShift*100,2);
         $summaryByProductFromUltravioletReject = DB::table('ultraviolets')
             ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
             //->where('ultraviolets.id_share_line', $this->share_line)
@@ -1318,7 +1319,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum();
-        $calcPercentsFromUltravioletReject = number_format($summaryByProductFromUltravioletReject/$sumCrackingByLabelAndShift*100,2);
+        $calcPercentsFromUltravioletReject = number_format($summaryByProductFromUltravioletReject/$totalSumCrackingByLabelAndShift*100,2);
         array_push($dataSummaryByProduct, [
             'number' => '',
             'product' => 'Jamur',
@@ -1365,7 +1366,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
-            $calcPercentsSorting = number_format($sumTotalNettoSorting/$sumCrackingByLabelAndShift*100,2);
+            $calcPercentsSorting = number_format($sumTotalNettoSorting/$totalSumCrackingByLabelAndShift*100,2);
             array_push($dataSummaryByProduct, [
                 'number' => $summaryByProductFromSorting->no_bagian,
                 'product' => $summaryByProductFromSorting->produk_bahan_baku,
@@ -1415,7 +1416,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
                 ->sum();
-            $calcPercentsUltravioletShell = number_format($sumTotalNettoUltravioletShell/$sumCrackingByLabelAndShift*100,2);
+            $calcPercentsUltravioletShell = number_format($sumTotalNettoUltravioletShell/$totalSumCrackingByLabelAndShift*100,2);
             array_push($dataSummaryByProduct, [
                 'number' => $summaryByProductFromUltravioletShell->no_bagian,
                 'product' => $summaryByProductFromUltravioletShell->produk_bahan_baku,
@@ -1426,9 +1427,9 @@ class ProductionReportsSummary implements FromView, WithStyles
             ]);
         }
         $subTotalSummaryByProduct = $summaryByProductFromUltravioletReject + $sumSummaryByProductFromSorting + $sumSummaryByProductFromUltravioletShell;
-        $subTotalPercentsSummaryByProduct = number_format($subTotalSummaryByProduct/$sumCrackingByLabelAndShift*100,2);
-        $getSummaryShrinkAll = $sumCrackingByLabelAndShift - $subTotalSummaryProduct - $subTotalSummaryByProduct;
-        $subTotalPercentsSummaryShrinkAll = number_format($getSummaryShrinkAll/$sumCrackingByLabelAndShift*100,2);
+        $subTotalPercentsSummaryByProduct = number_format($subTotalSummaryByProduct/$totalSumCrackingByLabelAndShift*100,2);
+        $getSummaryShrinkAll = $sumCrackingByLabelAndShift + $sumShrinkCrackingByLabelAndShift - $subTotalSummaryProduct - $subTotalSummaryByProduct;
+        $subTotalPercentsSummaryShrinkAll = number_format($getSummaryShrinkAll/$totalSumCrackingByLabelAndShift*100,2);
         array_push($dataSummaryShrinked, [
             'number' => 1,
             'product' => 'Penyusutan',
@@ -1441,7 +1442,7 @@ class ProductionReportsSummary implements FromView, WithStyles
         $dataTotalProduction = [];
         $dataTotalProduction = array_fill_keys(array_keys($dataTotalProduction), 0);
         $subTotalProduction = $subTotalSummaryProduct + $subTotalSummaryByProduct + $getSummaryShrinkAll;
-        $subTotalPercentsTotalProduction = number_format($subTotalProduction/$sumCrackingByLabelAndShift*100,2);
+        $subTotalPercentsTotalProduction = number_format($subTotalProduction/$totalSumCrackingByLabelAndShift*100,2);
         array_push($dataTotalProduction, [
             'number' => 1,
             'product' => '',
@@ -1459,6 +1460,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             'supervisor' => $supervisor,
             'totalManPower' => $totalManPower,
             'workHours' => $workHours,
+            'getDate' => $getDate,
             /* Cracking */
             'sumCrackingByLabelAndShift' => number_format($sumCrackingByLabelAndShift,2),
             'sumShrinkCrackingByLabelAndShift' => number_format($sumShrinkCrackingByLabelAndShift,2),

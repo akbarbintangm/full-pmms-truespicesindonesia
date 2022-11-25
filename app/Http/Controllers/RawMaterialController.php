@@ -112,7 +112,7 @@ class RawMaterialController extends Controller
     public function create(Request $request)
     {
         if($request->ajax()) {
-            $newName = Str::squish(Str::title($request['nama_bahan_baku']));
+            $newName = Str::squish(/* Str::title( */$request['nama_bahan_baku']/* ) */);
             $newCode = Str::squish(Str::upper($request['kode_bahan_baku']));
             if(!str_contains($newCode, ' ')) {
                 $oldProduct = $request['produk_bahan_baku'];
@@ -271,7 +271,7 @@ class RawMaterialController extends Controller
     public function update($id, Request $request)
     {
         if($request->ajax()) {
-            $newName = Str::squish(Str::title($request['nama_bahan_baku']));
+            $newName = Str::squish(/* Str::title( */$request['nama_bahan_baku'])/* ) */;
             $newCode = Str::squish(Str::upper($request['kode_bahan_baku']));
             if(!str_contains($newCode, ' ')) {
                 $oldProduct = $request['produk_bahan_baku'];

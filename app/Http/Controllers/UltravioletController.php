@@ -3535,7 +3535,7 @@ class UltravioletController extends Controller
                     ->where('status_sorting', 0)
                     ->update(array(
                         'produk_bahan_baku' => $requestProduct,
-                        'berat_netto_ultraviolet' => $nettoUV,
+                        'berat_netto_ultraviolet' => $requestActual,
                         'berat_bruto_ultraviolet' => $requestActual,
                         'susut_ultraviolet' => $lostUV,
                         'sisa_hasil_berat' => $requestActual,
@@ -4300,7 +4300,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
-                //->where('ultraviolets.status_sorting', 0)
+                ->where('ultraviolets.status_sorting', 0)
                 //->where('ultraviolets.status_final', 1)
                 ->whereIn('ultraviolets.id', $request['data_not_ultraviolet'])
                 //->whereIn('ultraviolets.status',[95])
@@ -4313,7 +4313,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.id_share_line', $id)
                 ->where('ultraviolets.id_production', $idp)
                 ->where('ultraviolets.id_label', $idl)
-                //->where('ultraviolets.status_sorting', 0)
+                ->where('ultraviolets.status_sorting', 0)
                 //->where('ultraviolets.status_final', 1)
                 ->whereIn('ultraviolets.id', $request['data_not_ultraviolet'])
                 //->whereIn('ultraviolets.status',[95])
