@@ -180,6 +180,239 @@ class LabelController extends Controller
         }
     }
 
+    public function get_today_label_print(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataLabel = DB::table('labels')
+            ->join('users as users1', 'users1.id', 'labels.created_by')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->select(
+                'labels.id',
+                'labels.label',
+                'labels.label_barcode',
+                'labels.berat_estimasi',
+                'labels.no_po',
+                'raw_materials.nama_bahan_baku',
+                'raw_materials.kode_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+                'labels.created_at',
+                'users1.name as created_by'
+            )
+                ->where('labels.status', 1)
+                ->where('labels.created_at', '>=', Carbon::now()->today());
+            return Datatables::of($dataLabel)
+                ->addIndexColumn()
+                ->addColumn('label', function ($row) {
+                    $dataLabel['label'] = $row->label;
+                    return view('components.label.label', $dataLabel);
+                })
+                ->addColumn('berat_estimasi', function ($row) {
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    return view('components.label.berat-estimasi', $dataLabel);
+                })
+                ->addColumn('keterangan', function ($row) {
+                    $dataLabel['created_by'] = $row->created_by;
+                    $dataLabel['created_at'] = $row->created_at;
+                    return view('components.label.date', $dataLabel);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataLabel['id'] = $row->id;
+                    $dataLabel['label'] = $row->label;
+                    $dataLabel['label_barcode'] = $row->label_barcode;
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    $dataLabel['no_po'] = $row->no_po;
+                    $dataLabel['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataLabel['nama_supplier'] = $row->nama_supplier;
+                    $dataLabel['kode_supplier'] = $row->kode_supplier;
+                    return view('components.label.button-action', $dataLabel);
+                })
+                ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_weekly_label_print(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataLabel = DB::table('labels')
+            ->join('users as users1', 'users1.id', 'labels.created_by')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->select(
+                'labels.id',
+                'labels.label',
+                'labels.label_barcode',
+                'labels.berat_estimasi',
+                'labels.no_po',
+                'raw_materials.nama_bahan_baku',
+                'raw_materials.kode_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+                'labels.created_at',
+                'users1.name as created_by'
+            )
+                ->where('labels.status', 1)
+                ->whereBetween('labels.created_at', [
+                    Carbon::now()->startOfWeek(),
+                    Carbon::now()->endOfWeek()
+                ]);
+            return Datatables::of($dataLabel)
+                ->addIndexColumn()
+                ->addColumn('label', function ($row) {
+                    $dataLabel['label'] = $row->label;
+                    return view('components.label.label', $dataLabel);
+                })
+                ->addColumn('berat_estimasi', function ($row) {
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    return view('components.label.berat-estimasi', $dataLabel);
+                })
+                ->addColumn('keterangan', function ($row) {
+                    $dataLabel['created_by'] = $row->created_by;
+                    $dataLabel['created_at'] = $row->created_at;
+                    return view('components.label.date', $dataLabel);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataLabel['id'] = $row->id;
+                    $dataLabel['label'] = $row->label;
+                    $dataLabel['label_barcode'] = $row->label_barcode;
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    $dataLabel['no_po'] = $row->no_po;
+                    $dataLabel['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataLabel['nama_supplier'] = $row->nama_supplier;
+                    $dataLabel['kode_supplier'] = $row->kode_supplier;
+                    return view('components.label.button-action', $dataLabel);
+                })
+                ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+    public function get_monthly_label_print(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataLabel = DB::table('labels')
+            ->join('users as users1', 'users1.id', 'labels.created_by')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->select(
+                'labels.id',
+                'labels.label',
+                'labels.label_barcode',
+                'labels.berat_estimasi',
+                'labels.no_po',
+                'raw_materials.nama_bahan_baku',
+                'raw_materials.kode_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+                'labels.created_at',
+                'users1.name as created_by'
+            )
+                ->where('labels.status', 1)
+                ->whereBetween('labels.created_at', [
+                Carbon::now()->startOfMonth(),
+                Carbon::now()->endOfMonth()
+                ]);
+            return Datatables::of($dataLabel)
+                ->addIndexColumn()
+                ->addColumn('label', function ($row) {
+                    $dataLabel['label'] = $row->label;
+                    return view('components.label.label', $dataLabel);
+                })
+                ->addColumn('berat_estimasi', function ($row) {
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    return view('components.label.berat-estimasi', $dataLabel);
+                })
+                ->addColumn('keterangan', function ($row) {
+                    $dataLabel['created_by'] = $row->created_by;
+                    $dataLabel['created_at'] = $row->created_at;
+                    return view('components.label.date', $dataLabel);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataLabel['id'] = $row->id;
+                    $dataLabel['label'] = $row->label;
+                    $dataLabel['label_barcode'] = $row->label_barcode;
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    $dataLabel['no_po'] = $row->no_po;
+                    $dataLabel['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataLabel['nama_supplier'] = $row->nama_supplier;
+                    $dataLabel['kode_supplier'] = $row->kode_supplier;
+                    return view('components.label.button-action', $dataLabel);
+                })
+                ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_yesterday_label_print(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataLabel = DB::table('labels')
+            ->join('users as users1', 'users1.id', 'labels.created_by')
+            ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
+            ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
+            ->select(
+                'labels.id',
+                'labels.label',
+                'labels.label_barcode',
+                'labels.berat_estimasi',
+                'labels.no_po',
+                'raw_materials.nama_bahan_baku',
+                'raw_materials.kode_bahan_baku',
+                'suppliers.nama_supplier',
+                'suppliers.kode_supplier',
+                'labels.created_at',
+                'users1.name as created_by'
+            )
+                ->where('labels.status', 1)
+                ->where('labels.created_at', '=', Carbon::now()->yesterday());
+            return Datatables::of($dataLabel)
+                ->addIndexColumn()
+                ->addColumn('label', function ($row) {
+                    $dataLabel['label'] = $row->label;
+                    return view('components.label.label', $dataLabel);
+                })
+                ->addColumn('berat_estimasi', function ($row) {
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    return view('components.label.berat-estimasi', $dataLabel);
+                })
+                ->addColumn('keterangan', function ($row) {
+                    $dataLabel['created_by'] = $row->created_by;
+                    $dataLabel['created_at'] = $row->created_at;
+                    return view('components.label.date', $dataLabel);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataLabel['id'] = $row->id;
+                    $dataLabel['label'] = $row->label;
+                    $dataLabel['label_barcode'] = $row->label_barcode;
+                    $dataLabel['berat_estimasi'] = $row->berat_estimasi;
+                    $dataLabel['no_po'] = $row->no_po;
+                    $dataLabel['nama_bahan_baku'] = $row->nama_bahan_baku;
+                    $dataLabel['kode_bahan_baku'] = $row->kode_bahan_baku;
+                    $dataLabel['nama_supplier'] = $row->nama_supplier;
+                    $dataLabel['kode_supplier'] = $row->kode_supplier;
+                    return view('components.label.button-action', $dataLabel);
+                })
+                ->rawColumns(['label', 'berat_estimasi', 'keterangan', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function create(Request $request)
     {
         if ($request->ajax()) {

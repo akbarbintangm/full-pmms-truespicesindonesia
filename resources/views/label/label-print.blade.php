@@ -43,29 +43,38 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add"
+                                                            class="btn btn-primary"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat
                                                                 Label</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-toggle="modal" data-target="#print-global"><span>Global</span></a>
+                                                                    <li><a data-toggle="modal"
+                                                                            data-target="#print-global"><span>Global</span></a>
                                                                     </li>
-                                                                    <li><a data-toggle="modal" data-target="#print-summary"><span>Summary</span></a>
+                                                                    <li><a data-toggle="modal"
+                                                                            data-target="#print-summary"><span>Summary</span></a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -92,7 +101,8 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-label">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -103,17 +113,94 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner table-responsive-xl">
-                                                <table class="table w-100">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Label</th>
-                                                            <th>Berat Estimasi (Kg)</th>
-                                                            <th>Keterangan</th>
-                                                            <th>Action</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody></tbody>
-                                                </table>
+                                                <ul class="nav nav-tabs">
+                                                    <li class="nav-item">
+                                                        <a class="nav-link active all" data-toggle="tab"
+                                                            href="#all">All</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link today" data-toggle="tab" href="#today">Today</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link weekly" data-toggle="tab"
+                                                            href="#weekly">Weekly</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link monthly" data-toggle="tab"
+                                                            href="#monthly">Monthly</a>
+                                                    </li>
+                                                </ul>
+                                                <div class="tab-content">
+                                                    <div class="tab-pane table-responsive-lg active" id="all">
+                                                        <table class="table w-100 table-all">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Label</th>
+                                                                    <th>Berat Estimasi (Kg)</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="today">
+                                                        <table class="table w-100 table-today">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Label</th>
+                                                                    <th>Berat Estimasi (Kg)</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="yesterday">
+                                                        <table class="table w-100 table-yesterday">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Label</th>
+                                                                    <th>Berat Estimasi (Kg)</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="weekly">
+                                                        <table class="table w-100 table-weekly">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Label</th>
+                                                                    <th>Berat Estimasi (Kg)</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="monthly">
+                                                        <table class="table w-100 table-monthly">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Label</th>
+                                                                    <th>Berat Estimasi (Kg)</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Action</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -158,21 +245,25 @@
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">No. PO</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="no_po" type="number" class="form-control" required id="inPO" placeholder="Cth: 0001">
+                                <input autocomplete="off" name="no_po" type="number" class="form-control" required
+                                    id="inPO" placeholder="Cth: 0001">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <label class="form-label" for="default-06">Berat Estimasi</label>
                             <div class="form-control-wrap ">
-                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="number" class="form-control" required placeholder="Cth: 10 Kg">
+                                <input autocomplete="off" name="berat_estimasi" id="berat_estimasi" type="number"
+                                    class="form-control" required placeholder="Cth: 10 Kg">
                             </div>
                         </div>
                     </div>
-                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                    <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                title="001 sebagai awal untuk penomoran PO"></em></span></label>
                     <div class="card card-preview">
                         <div class="card-inner text-center">
                             <h4>
-                                <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span class="h4" id="valSup">FRD</span>.<span class="h4"
+                                <span class="h4">X</span>.<span class="h4"id="valBB">CL</span>.<span
+                                    class="h4" id="valSup">FRD</span>.<span class="h4"
                                     id="valPO">0</span>
                             </h4>
                         </div>
@@ -207,7 +298,8 @@
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled" type="text" class="form-control">
+                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled"
+                                                type="text" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -215,7 +307,8 @@
                                     <label class="form-label">Supplier</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="supSelectDisabled" type="text" class="form-control">
+                                            <input autocomplete="off" disabled name="" id="supSelectDisabled"
+                                                type="text" class="form-control">
                                         </div>
                                     </div>
                                 </div>
@@ -224,17 +317,20 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" disabled name="" id="inPODisabled" type="number" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="inPODisabled"
+                                            type="number" class="form-control">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input autocomplete="off" disabled name="" id="estimasiDisabled" type="text" class="form-control">
+                                        <input autocomplete="off" disabled name="" id="estimasiDisabled"
+                                            type="text" class="form-control">
                                     </div>
                                 </div>
                             </div>
-                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                        title="001 sebagai awal untuk penomoran PO"></em></span></label>
                             <div class="card card-preview bg-secondary text-light">
                                 <div class="card-inner text-center text-light">
                                     <h4 class="text-light">
@@ -251,8 +347,10 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label" for="email-address">Bahan Baku</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
-                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate" data-search="on">
+                                        <input autocomplete="off" type="number" name="id" id="id"
+                                            class="form-control" hidden>
+                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate"
+                                            data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Bahan Baku -
                                             </option>
                                         </select>
@@ -261,7 +359,8 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Supplier</label>
                                     <div class="form-control-wrap">
-                                        <select name="supplier" class="form-control" id="supSelectUpdate" data-search="on">
+                                        <select name="supplier" class="form-control" id="supSelectUpdate"
+                                            data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Supplier -
                                             </option>
                                         </select>
@@ -272,21 +371,26 @@
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">No. PO</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" name="no_po" id="inPOUpdate" type="text" class="form-control" required placeholder="Cth: 0001">
+                                        <input autocomplete="off" name="no_po" id="inPOUpdate" type="text"
+                                            class="form-control" required placeholder="Cth: 0001">
                                     </div>
                                 </div>
                                 <div class="col-xl-6">
                                     <label class="form-label" for="default-06">Berat Estimasi</label>
                                     <div class="form-control-wrap ">
-                                        <input autocomplete="off" name="berat_estimasi" id="berat_estimasi_update" type="text" class="form-control" required placeholder="Cth: 10 Kg">
+                                        <input autocomplete="off" name="berat_estimasi" id="berat_estimasi_update"
+                                            type="text" class="form-control" required placeholder="Cth: 10 Kg">
                                     </div>
                                 </div>
                             </div>
-                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip" title="001 sebagai awal untuk penomoran PO"></em></span></label>
+                            <label class="form-label">Label <span><em class="icon ni ni-info" data-toggle="tooltip"
+                                        title="001 sebagai awal untuk penomoran PO"></em></span></label>
                             <div class="card card-preview">
                                 <div class="card-inner text-center">
                                     <h4>
-                                        <span class="h4">X</span>.<span class="h4" id="valBBUpdate">XX</span>.<span class="h4" id="valSupUpdate">XXX</span>.<span class="h4"
+                                        <span class="h4">X</span>.<span class="h4"
+                                            id="valBBUpdate">XX</span>.<span class="h4"
+                                            id="valSupUpdate">XXX</span>.<span class="h4"
                                             id="valPOUpdate">0000</span>
                                     </h4>
                                 </div>
@@ -345,7 +449,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -427,7 +532,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -607,11 +713,147 @@
             $('#inPOUpdate').on('keyup', function() {
                 $('#valPOUpdate').html($('#inPOUpdate').val());
             });
-            var table = $('.table').DataTable({
+            var table_all = $('.table-all').DataTable({
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('all-label-print') }}",
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'label',
+                        name: 'labels.label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_estimasi',
+                        name: 'labels.berat_estimasi',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'labels.created_by',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_today = $('.table-today').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('today-label-print') }}",
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'label',
+                        name: 'labels.label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_estimasi',
+                        name: 'labels.berat_estimasi',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'labels.created_by',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_yesterday = $('.table-yesterday').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('yesterday-label-print') }}",
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'label',
+                        name: 'labels.label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_estimasi',
+                        name: 'labels.berat_estimasi',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'labels.created_by',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_weekly = $('.table-weekly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('weekly-label-print') }}",
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'label',
+                        name: 'labels.label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'berat_estimasi',
+                        name: 'labels.berat_estimasi',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'keterangan',
+                        name: 'labels.created_by',
+                        orderable: true,
+                        searchable: false
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_monthly = $('.table-monthly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: "{{ route('monthly-label-print') }}",
                 headers: {
                     'CSRFToken': token
                 },

@@ -191,6 +191,10 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/label-print', 'index')->name('label-print');
         Route::get('/label-print/get/label', 'get_label')->name('get-label-print');
         Route::get('/label-print/all', 'get_all_label_print')->name('all-label-print');
+        Route::get('/label-print/today', 'get_today_label_print')->name('today-label-print');
+        Route::get('/label-print/yesterday', 'get_yesterday_label_print')->name('yesterday-label-print');
+        Route::get('/label-print/weekly', 'get_weekly_label_print')->name('weekly-label-print');
+        Route::get('/label-print/monthly', 'get_monthly_label_print')->name('monthly-label-print');
         Route::get('/label-print/count', 'get_count_label_print')->name('count-label-print');
         Route::get('/label-print/sack/add', 'add_sack_weight')->name('tambah-sak-label-print');
         Route::get('/label-print/add', 'create')->name('tambah-label-print');
@@ -228,6 +232,10 @@ Route::middleware(['auth'])->group(function () {
         /* Transfer */
         Route::get('/transfer-produksi', 'index')->name('transfer-produksi');
         Route::get('/transfer-produksi/all', 'get_all_trf_production')->name('all-transfer-produksi');
+        Route::get('/transfer-produksi/today', 'get_today_trf_production')->name('today-transfer-produksi');
+        Route::get('/transfer-produksi/yesterday', 'get_yesterday_trf_production')->name('yesterday-transfer-produksi');
+        Route::get('/transfer-produksi/weekly', 'get_weekly_trf_production')->name('weekly-transfer-produksi');
+        Route::get('/transfer-produksi/monthly', 'get_monthly_trf_production')->name('monthly-transfer-produksi');
         Route::get('/transfer-produksi/shift', 'get_shift')->name('shift-transfer-produksi');
         Route::get('/transfer-produksi/count', 'get_count_trf_production')->name('count-transfer-produksi');
         Route::get('/transfer-produksi/add', 'create_trf_production')->name('tambah-transfer-produksi');
@@ -280,7 +288,11 @@ Route::middleware(['auth'])->group(function () {
     /* Share Line */
     Route::controller(ShareLineController::class)->group(function () {
         Route::get('/share-line', 'index')->name('share-line');
-        Route::get('/share-line/all', 'get_share_line')->name('all-share-line');
+        Route::get('/share-line/all', 'get_share_line_all')->name('all-share-line');
+        Route::get('/share-line/today', 'get_share_line_today')->name('today-share-line');
+        Route::get('/share-line/yesterday', 'get_share_line_yesterday')->name('yesterday-share-line');
+        Route::get('/share-line/weekly', 'get_share_line_weekly')->name('weekly-share-line');
+        Route::get('/share-line/monthly', 'get_share_line_monthly')->name('monthly-share-line');
         Route::get('/share-line/shift', 'get_shift_share_line')->name('shift-share-line');
         Route::get('/share-line/lines', 'get_lines_share_line')->name('lines-share-line');
         Route::get('/share-line/lines-update', 'get_lines_update_share_line')->name('lines-update-share-line');
