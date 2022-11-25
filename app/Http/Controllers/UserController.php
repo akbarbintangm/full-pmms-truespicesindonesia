@@ -40,6 +40,17 @@ class UserController extends Controller
             'lastName'
         ));
     }
+    public function docs(Request $request)
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('master/docs', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
 
     public function get_last_id_users(Request $request) {
         if ($request->ajax()) {

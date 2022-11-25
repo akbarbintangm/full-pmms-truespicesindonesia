@@ -84,6 +84,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(UserController::class)->group(function () {
         /* Users Lists */
         Route::get('/user', 'index')->name('user');
+        Route::get('/docs', 'docs')->name('docs');
         Route::get('/user/all', 'get_all_users')->name('all-user');
         Route::get('/user/last-id', 'get_last_id_users')->name('last-id-user');
         Route::get('/user/count', 'get_count_users')->name('count-user');

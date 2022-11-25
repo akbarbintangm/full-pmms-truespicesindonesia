@@ -47,6 +47,11 @@
                                     <span class="nk-menu-icon"><em class="icon ni ni-layout-alt"></em></span>
                                 </a>
                             </li> --}}
+                            <li class="nk-menu-item @yield('docs-menu-item')">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navDocs" title="Documentation">
+                                    <span class="nk-menu-icon"><em class="icon ni ni-layout-alt"></em></span>
+                                </a>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -302,6 +307,16 @@
                     </li>
                 </ul>
             </div> --}}
+            <div class="nk-menu-content @yield('docs-menu-content')" data-content="navDocs">
+                <h5 class="title">Documentation</h5>
+                <ul class="nk-menu @yield('docs-menu')">
+                    <li class="nk-menu-item @yield('docs-menu-item')">
+                        <a href="{{ route('docs') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-layout-alt-fill"></em></span>
+                            <span class="nk-menu-text">Documentations</span></a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>
