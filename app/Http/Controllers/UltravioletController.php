@@ -1351,10 +1351,36 @@ class UltravioletController extends Controller
                     return view('components.production.ultraviolet.reject.product', $dataRejectUltraviolet);
                 })
                 ->addColumn('netto', function ($row) {
+                    $productFromReject = str_replace(['Jamur UV '], '', $row->produk_bahan_baku);
+                    $productFromReject = str_replace(['Jamur UV '], '', $row->produk_bahan_baku);
+                    $getShrinkFinishUltraviolet = DB::table('ultraviolets')
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.status_final', 1)
+                        ->where('ultraviolets.id_share_line', $row->id_share_line)
+                        ->where('ultraviolets.id_production', $row->id_production)
+                        ->where('ultraviolets.id_label', $row->id_label)
+                        ->where('ultraviolets.produk_bahan_baku',$productFromReject)
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [95, 97, 98, 99])
+                        ->pluck('ultraviolets.susut_ultraviolet')
+                        ->first();
+                    $getShrinkRejectProductUltraviolet = DB::table('ultraviolets')
+                        ->where('ultraviolets.status_sorting', 0)
+                        ->where('ultraviolets.status_final', 1)
+                        ->where('ultraviolets.id_share_line', $row->id_share_line)
+                        ->where('ultraviolets.id_production', $row->id_production)
+                        ->where('ultraviolets.id_label', $row->id_label)
+                        ->where('ultraviolets.produk_bahan_baku',$productFromReject)
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [95, 97, 98, 99])
+                        ->pluck('ultraviolets.susut_ultraviolet')
+                        ->first();
+                    if($getShrinkFinishUltraviolet) {
+                        $getShrinkBeforeUltraviolet = $getShrinkFinishUltraviolet;
+                    } else {
+                        $getShrinkBeforeUltraviolet = $getShrinkRejectProductUltraviolet;
+                    }
                     $dataRejectUltraviolet['id'] = $row->id;
                     $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['berat_netto_ultraviolet'] = $row->berat_netto_ultraviolet;
-                    $dataRejectUltraviolet['berat_bruto_ultraviolet'] = $row->berat_bruto_ultraviolet;
+                    $dataRejectUltraviolet['susut_before_ultraviolet'] = $getShrinkBeforeUltraviolet;
                     $dataRejectUltraviolet['susut_ultraviolet'] = $row->susut_ultraviolet;
                     return view('components.production.ultraviolet.reject.netto', $dataRejectUltraviolet);
                 })

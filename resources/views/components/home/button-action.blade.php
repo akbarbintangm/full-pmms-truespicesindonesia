@@ -29,4 +29,4 @@
         </div>
     </div>
 </li> --}}
-<a href="{{ route('detail-transfer-produksi', ['id' => $id_production, 'sid' => $id_label ]) }}" class="btn btn-primary">Detail</a>
+<a href="{{ route('sortir', ['id_share_line' => $id, 'id_production' => $id_production, 'id_label' => $id_label]) }}" class="btn btn-primary">Detail</a>

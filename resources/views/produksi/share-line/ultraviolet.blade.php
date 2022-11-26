@@ -397,7 +397,7 @@
                                                                         </th>
                                                                         {{-- <th>No.</th> --}}
                                                                         <th>By Product</th>
-                                                                        <th>Berat Sebelumnya (Kg)</th>
+                                                                        <th>Status Timbangan (Kg)</th>
                                                                         <th>Berat (Kg)</th>
                                                                         <th>Berat Timbangan (Kg)</th>
                                                                         <th>(%)</th>

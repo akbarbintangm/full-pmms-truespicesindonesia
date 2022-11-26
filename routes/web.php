@@ -308,6 +308,9 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/update', 'update')->name('update-share-line');
         Route::get('/share-line/{id}/destroy', 'destroy')->name('hapus-share-line');
         Route::get('/share-line/sh/view/{data}', 'view_sh')->name('view-sh-data');
+        Route::get('/share-line/sh/finish/all/{idp}/{idl}/history', 'all_history_finish_sh')->name('sh-history-finish-ultraviolet');
+        Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}/history', 'all_history_reject_sh')->name('sh-history-reject-ultraviolet');
+        Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}/history', 'all_history_sorting_cutting_sh')->name('sh-history-sorting-cutting-ultraviolet');
         Route::get('/share-line/sh/finish/all/{idp}/{idl}', 'all_finish_sh')->name('sh-finish-ultraviolet');
         Route::get('/share-line/sh/finish/all/{idp}/{idl}/add', 'add_finish_sh')->name('add-sh-finish-ultraviolet');
         Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}', 'all_sorting_cutting_sh')->name('sh-sorting-cutting-ultraviolet');
@@ -395,7 +398,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/finish/store', 'store_print_finish_ultraviolet')->name('store-print-finish-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/view', 'view_label_reject_ultraviolet')->name('view-label-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/view/store', 'store_label_reject_ultraviolet')->name('store-label-reject-ultraviolet');
-
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/reject/store', 'store_print_reject_ultraviolet')->name('store-print-reject-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/not-ultraviolet/view', 'view_print_not_ultraviolet')->name('view-print-not-ultraviolet');
         Route::get('/share-line/{id}/{idp}/{idl}/ultraviolet/print/not-ultraviolet/label', 'view_label_not_ultraviolet')->name('view-label-not-ultraviolet');

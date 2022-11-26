@@ -1422,11 +1422,129 @@ class ShareLineController extends Controller
         }
     }
 
+    public function all_history_finish_sh(Request $request, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $tableHistorySHFinish = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->select('ultraviolets.*', 'users1.name')
+                ->where('ultraviolets.status', 0)
+                ->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [93,94])
+                ->get();
+            $dataSHFinishHistory = [];
+            foreach ($tableHistorySHFinish as $key => $tableHistorySHFinish) {
+                $dataReturnSHFinishHistory['status'] = 'printed';
+                $dataReturnSHFinishHistory['hasil_bagi_karung'] = $tableHistorySHFinish->hasil_bagi_karung;
+                $dataReturnSHFinishHistory['label_ultraviolet'] = $tableHistorySHFinish->label_ultraviolet;
+                $product = $tableHistorySHFinish->produk_bahan_baku;
+                $label = View::make('components.production.share-line.sh.finish.label', $dataReturnSHFinishHistory);
+                $remainingResult = $tableHistorySHFinish->total_berat . ' Kg';
+                $sack = $tableHistorySHFinish->ketentuan_karung . ' Kg';
+                $result = $tableHistorySHFinish->sisa_hasil_berat . ' Kg';
+                $printed = $tableHistorySHFinish->name . '<br>' . date('l, d M Y - g:i A', strtotime($tableHistorySHFinish->created_at));
+                array_push($dataSHFinishHistory, [
+                    'product' => $product,
+                    'label' => "$label",
+                    'remaining_result' => $remainingResult,
+                    'sack' => $sack,
+                    'result' => $result,
+                    'printed' => $printed,
+                    'code' => 1
+                ]);
+            }
+            return json_encode($dataSHFinishHistory);
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function all_history_reject_sh(Request $request, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $tableHistorySHReject = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->select('ultraviolets.*', 'users1.name')
+                ->where('ultraviolets.status', 0)
+                ->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 0)
+                ->where('ultraviolets.status_final', 0)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [94])
+                ->get();
+            $dataSHRejectHistory = [];
+            foreach ($tableHistorySHReject as $key => $tableHistorySHReject) {
+                $product = $tableHistorySHReject->produk_bahan_baku;
+                $label = $tableHistorySHReject->label_ultraviolet;
+                $remainingResult = $tableHistorySHReject->total_berat;
+                /* $sack = $tableHistorySHReject->ketentuan_karung;
+                $result = $tableHistorySHReject->sisa_hasil_berat; */
+                $printed = $tableHistorySHReject->name . '<br>' . date('l, d M Y - g:i A', strtotime($tableHistorySHReject->created_at));
+                array_push($dataSHRejectHistory, [
+                    'product' => $product,
+                    'label' => $label,
+                    'remaining_result' => $remainingResult,
+                    /* 'sack' => $sack,
+                    'result' => $result, */
+                    'printed' => $printed,
+                    'code' => 1
+                ]);
+            }
+            return json_encode($dataSHRejectHistory);
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function all_history_sorting_cutting_sh(Request $request, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $tableHistorySHSortingCutting = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->select('ultraviolets.*', 'users1.name')
+                ->where('ultraviolets.status', 0)
+                ->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 0)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [94])
+                ->get();
+            $dataSHSortingCuttingHistory = [];
+            foreach ($tableHistorySHSortingCutting as $key => $tableHistorySHSortingCutting) {
+                $product = $tableHistorySHSortingCutting->produk_bahan_baku;
+                $label = $tableHistorySHSortingCutting->label_ultraviolet;
+                $remainingResult = $tableHistorySHSortingCutting->total_berat;
+                /* $sack = $tableHistorySHSortingCutting->ketentuan_karung;
+                $result = $tableHistorySHSortingCutting->sisa_hasil_berat; */
+                $printed = $tableHistorySHSortingCutting->name . '<br>' . date('l, d M Y - g:i A', strtotime($tableHistorySHSortingCutting->created_at));
+                array_push($dataSHSortingCuttingHistory, [
+                    'product' => $product,
+                    'label' => $label,
+                    'remaining_result' => $remainingResult,
+                    /* 'sack' => $sack,
+                    'result' => $result, */
+                    'printed' => $printed,
+                    'code' => 1
+                ]);
+            }
+            return json_encode($dataSHSortingCuttingHistory);
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function add_finish_sh(Request $request, $idp, $idl)
     {
         if ($request->ajax()) {
             $product = $request['product'];
             $sack = $request['sack'];
+            $weight = $request['weight'];
             $getDataUVFinish = DB::table('ultraviolets')
                 ->where('ultraviolets.status', 0)
                 ->where('ultraviolets.status_wip', 0)
@@ -1446,7 +1564,7 @@ class ShareLineController extends Controller
                 ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                 ->select('ultraviolets.*')
                 ->first();
-            $getSumDataSHFinishBefore = DB::table('ultraviolets')
+            $getSumDataSHFinishBeforeFromUV = DB::table('ultraviolets')
                 ->where('ultraviolets.status', 0)
                 ->where('ultraviolets.status_wip', 0)
                 ->where('ultraviolets.status_sorting', 1)
@@ -1465,14 +1583,14 @@ class ShareLineController extends Controller
                 ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                 ->pluck('ultraviolets.sisa_hasil_berat_sh')
                 ->sum();
-            $newDate = Carbon::now()->format('dmy');
+            //$newDate = Carbon::now()->format('dmy');
             $pluckShareLine = 'SH';
             $setCodeIO = 'i';
             $pluckShift = '1';
             $replaceLabel = str_replace(['/'], '.', $getDataUVFinish->label_ultraviolet);
             $explodedLabel = explode('.', $replaceLabel);
-            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
             $checkDataSHFinish = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
@@ -1494,6 +1612,11 @@ class ShareLineController extends Controller
                 ->whereIn('ultraviolets.status_ultraviolet', [93])
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
+            if($getSumDataSHFinishBeforeFromUV == $weight) {
+                $getSumDataSHFinishBefore = $getSumDataSHFinishBeforeFromUV;
+            } else {
+                $getSumDataSHFinishBefore = $weight;
+            }
             if (!$checkDataSHFinish) {
                 $deviationSack = ~~($getSumDataSHFinishBefore / $sack);
                 $finalSumDeviationSack = number_format($getSumDataSHFinishBefore - ($sack * $deviationSack), 2);
@@ -1590,7 +1713,7 @@ class ShareLineController extends Controller
                     ->where('share_lines.id_label', $idl)
                     ->pluck('share_lines.created_at')
                     ->first();
-                $newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
+                //$newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
                 /* $pluckShareLine = 'SH';
                 $setCodeIO = 'i';
                 $pluckShift = DB::table('share_lines')
@@ -1599,10 +1722,10 @@ class ShareLineController extends Controller
                     ->where('share_lines.id_label',$idl)
                     ->pluck('share_lines.shift')
                     ->first(); */
-                $replaceLabel = str_replace(['/'], '.', $getDataSHFinish->label_ultraviolet);
-                $explodedLabel = explode('.', $replaceLabel);
-                $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
-                $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                // $replaceLabel = str_replace(['/'], '.', $getDataSHFinish->label_ultraviolet);
+                // $explodedLabel = explode('.', $replaceLabel);
+                // $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
+                // $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
                 $sumDataSHForNew = $getSumDataSHFinishBefore + $getDataSHFinish->total_berat;
                 $deviationSackForNew = ~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung);
                 $finalSumDeviationSackForNew = number_format($sumDataSHForNew - ($getDataSHFinish->ketentuan_karung * $deviationSackForNew), 2);
@@ -1625,8 +1748,8 @@ class ShareLineController extends Controller
                             'sisa_hasil_berat' => $finalSumDeviationSackForNew,
                             'sisa_hasil_berat_sh' => $finalSumDeviationSackForNew,
                             'status_ultraviolet' => 93,
-                            'label_ultraviolet' => $labelUltravioletSHNew,
-                            'label_ultraviolet_barcode' => $labelUltravioletBarcodeSHNew,
+                            'label_ultraviolet' => $getDataSHFinish->label_ultraviolet,
+                            'label_ultraviolet_barcode' => $getDataSHFinish->label_ultraviolet_barcode,
                             'status' => 0,
                             'status_wip' => 0,
                             'created_by' => Auth::user()->id,
@@ -1702,6 +1825,7 @@ class ShareLineController extends Controller
     {
         if ($request->ajax()) {
             $product = $request['product'];
+            $weight = $request['weight'];
             $getDataUVReject = DB::table('ultraviolets')
                 ->where('ultraviolets.status', 0)
                 ->where('ultraviolets.status_wip', 0)
@@ -1721,7 +1845,7 @@ class ShareLineController extends Controller
                 ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                 ->select('ultraviolets.*')
                 ->first();
-            $getSumDataSHRejectBefore = DB::table('ultraviolets')
+            $getSumDataSHRejectBeforeFromUV = DB::table('ultraviolets')
                 ->where('ultraviolets.status', 0)
                 ->where('ultraviolets.status_wip', 0)
                 ->where('ultraviolets.status_sorting', 0)
@@ -1740,14 +1864,14 @@ class ShareLineController extends Controller
                 ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                 ->pluck('ultraviolets.sisa_hasil_berat_sh')
                 ->sum();
-            $newDate = Carbon::now()->format('dmy');
+            //$newDate = Carbon::now()->format('dmy');
             $pluckShareLine = 'SH';
             $setCodeIO = 'i';
             $pluckShift = '1';
             $replaceLabel = str_replace(['/'], '.', $getDataUVReject->label_ultraviolet);
             $explodedLabel = explode('.', $replaceLabel);
-            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
@@ -1769,6 +1893,11 @@ class ShareLineController extends Controller
                 ->whereIn('ultraviolets.status_ultraviolet', [93])
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
+            if($getSumDataSHRejectBeforeFromUV == $weight) {
+                $getSumDataSHRejectBefore = $getSumDataSHRejectBeforeFromUV;
+            } else {
+                $getSumDataSHRejectBefore = $weight;
+            }
             if (!$checkDataSHReject) {
                 //$deviationSack = ~~($getSumDataSHRejectBefore / $sack);
                 //$finalSumDeviationSack = number_format($getSumDataSHRejectBefore - ($sack * $deviationSack),2);
@@ -1865,7 +1994,7 @@ class ShareLineController extends Controller
                     ->where('share_lines.id_label',$idl)
                     ->pluck('share_lines.created_at')
                     ->first(); */
-                $newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
+                //$newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
                 /* $pluckShareLine = 'SH';
                 $setCodeIO = 'i';
                 $pluckShift = DB::table('share_lines')
@@ -1874,11 +2003,11 @@ class ShareLineController extends Controller
                     ->where('share_lines.id_label',$idl)
                     ->pluck('share_lines.shift')
                     ->first(); */
-                $replaceLabel = str_replace(['/'], '.', $getDataSHReject->label_ultraviolet);
-                $explodedLabel = explode('.', $replaceLabel);
-                $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
-                $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $sumDataSHForNew = $getSumDataSHRejectBefore + $getDataSHReject->sisa_hasil_berat_sh;
+                // $replaceLabel = str_replace(['/'], '.', $getDataSHReject->label_ultraviolet);
+                // $explodedLabel = explode('.', $replaceLabel);
+                // $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
+                // $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                $sumDataSHForNew = $getSumDataSHRejectBefore/*  + $getDataSHReject->sisa_hasil_berat_sh */;
                 //$deviationSackForNew = ~~($sumDataSHForNew / $getDataSHReject->ketentuan_karung);
                 //$finalSumDeviationSackForNew = number_format($sumDataSHForNew - ($getDataSHReject->ketentuan_karung * $deviationSackForNew),2);
                 if ($getDataSHReject) {
@@ -1900,8 +2029,8 @@ class ShareLineController extends Controller
                             'sisa_hasil_berat' => $sumDataSHForNew,
                             'sisa_hasil_berat_sh' => $sumDataSHForNew,
                             'status_ultraviolet' => 93,
-                            'label_ultraviolet' => $labelUltravioletSHNew,
-                            'label_ultraviolet_barcode' => $labelUltravioletBarcodeSHNew,
+                            'label_ultraviolet' => $getDataSHReject->label_ultraviolet,
+                            'label_ultraviolet_barcode' => $getDataSHReject->label_ultraviolet_barcode,
                             'status' => 0,
                             'status_wip' => 0,
                             'created_by' => Auth::user()->id,
@@ -1977,6 +2106,7 @@ class ShareLineController extends Controller
     {
         if ($request->ajax()) {
             $product = $request['product'];
+            $weight = $request['weight'];
             $getDataUVSortingCutting = DB::table('ultraviolets')
                 ->where('ultraviolets.status', 0)
                 ->where('ultraviolets.status_wip', 0)
@@ -1996,7 +2126,7 @@ class ShareLineController extends Controller
                 ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                 ->select('ultraviolets.*')
                 ->first();
-            $getSumDataSHRejectBefore = DB::table('ultraviolets')
+            $getSumDataSHRejectBeforeFromUV = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
                 ->where('ultraviolets.status_wip', 0)
@@ -2016,14 +2146,14 @@ class ShareLineController extends Controller
                 ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
                 ->pluck('ultraviolets.sisa_hasil_berat_sh')
                 ->sum();
-            $newDate = Carbon::now()->format('dmy');
+            //$newDate = Carbon::now()->format('dmy');
             $pluckShareLine = 'SH';
             $setCodeIO = 'i';
             $pluckShift = '1';
             $replaceLabel = str_replace(['/'], '.', $getDataUVSortingCutting->label_ultraviolet);
             $explodedLabel = explode('.', $replaceLabel);
-            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
@@ -2045,6 +2175,11 @@ class ShareLineController extends Controller
                 ->whereIn('ultraviolets.status_ultraviolet', [93])
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
+            if($getSumDataSHRejectBeforeFromUV == $weight) {
+                $getSumDataSHRejectBefore = $getSumDataSHRejectBeforeFromUV;
+            } else {
+                $getSumDataSHRejectBefore = $weight;
+            }
             if (!$checkDataSHReject) {
                 //$deviationSack = ~~($getSumDataSHRejectBefore / $sack);
                 //$finalSumDeviationSack = number_format($getSumDataSHRejectBefore - ($sack * $deviationSack),2);
@@ -2141,7 +2276,7 @@ class ShareLineController extends Controller
                     ->where('share_lines.id_label',$idl)
                     ->pluck('share_lines.created_at')
                     ->first(); */
-                $newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
+                //$newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
                 /* $pluckShareLine = 'SH';
                 $setCodeIO = 'i';
                 $pluckShift = DB::table('share_lines')
@@ -2150,11 +2285,11 @@ class ShareLineController extends Controller
                     ->where('share_lines.id_label',$idl)
                     ->pluck('share_lines.shift')
                     ->first(); */
-                $replaceLabel = str_replace(['/'], '.', $getDataSHReject->label_ultraviolet);
-                $explodedLabel = explode('.', $replaceLabel);
-                $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
-                $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $sumDataSHForNew = $getSumDataSHRejectBefore + $getDataSHReject->sisa_hasil_berat_sh;
+                // $replaceLabel = str_replace(['/'], '.', $getDataSHReject->label_ultraviolet);
+                // $explodedLabel = explode('.', $replaceLabel);
+                // $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
+                // $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                $sumDataSHForNew = $getSumDataSHRejectBefore/*  + $getDataSHReject->sisa_hasil_berat_sh */;
                 //$deviationSackForNew = ~~($sumDataSHForNew / $getDataSHReject->ketentuan_karung);
                 //$finalSumDeviationSackForNew = number_format($sumDataSHForNew - ($getDataSHReject->ketentuan_karung * $deviationSackForNew),2);
                 if ($getDataSHReject) {
@@ -2176,8 +2311,8 @@ class ShareLineController extends Controller
                             'sisa_hasil_berat' => $sumDataSHForNew,
                             'sisa_hasil_berat_sh' => $sumDataSHForNew,
                             'status_ultraviolet' => 93,
-                            'label_ultraviolet' => $labelUltravioletSHNew,
-                            'label_ultraviolet_barcode' => $labelUltravioletSHNew,
+                            'label_ultraviolet' => $getDataSHReject->label_ultraviolet,
+                            'label_ultraviolet_barcode' => $getDataSHReject->label_ultraviolet_barcode,
                             'status' => 0,
                             'status_wip' => 0,
                             'created_by' => Auth::user()->id,

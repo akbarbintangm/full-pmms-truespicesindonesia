@@ -156,6 +156,7 @@ class HomeController extends Controller
                         $dataHome['id'] = $row->id;
                         $dataHome['id_production'] = $row->id_production;
                         $dataHome['id_label'] = $row->id_label;
+                        $dataHome['id_share_line'] = $row->id;
                         return view('components.home.button-action', $dataHome);
                     })
                     ->rawColumns(['label','bahan_baku','supplier','line','leader','shift','supervisor','keterangan','action'])
