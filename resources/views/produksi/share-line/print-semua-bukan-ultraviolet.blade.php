@@ -65,7 +65,11 @@
             <section align="center" class="sheet padding-1mm">
                 <div class="card-label">
                     <small class="good-name">{{ $dataReturnLabel->produk_bahan_baku }}</small><br>
-                    <small class="lot-number">{{ $dataReturnLabel->ketentuan_karung }} Kg</small>
+                    @if (isset($dataReturnLabel->ketentuan_karung))
+                        <small class="lot-number">{{ $dataReturnLabel->ketentuan_karung }} Kg</small>
+                    @else
+                        <small class="lot-number">.</small>
+                    @endif
                     <hr>
                     <small class="lot-number"><b>Lot Number :</b> {{ $dataReturnLabel->label_ultraviolet }}</small>
                     <div class="code">{!! DNS1D::getBarcodeSVG($dataReturnLabel->label_ultraviolet_barcode, 'C128', 1.3, 70) !!}</div>
