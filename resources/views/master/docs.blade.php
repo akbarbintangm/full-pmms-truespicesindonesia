@@ -104,8 +104,8 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner">
-
-                                                <div class="entry">
+                                                <embed src="{{ asset('lib/images/sop.pdf') }}#toolbar=0&navpanes=0&scrollbar=0" style="height: 100vh" type="application/pdf" width="100%" />
+                                                {{-- <div class="entry">
                                                     <h4>Incoming</h4>
                                                     <ul class="list list-sm list-checked">
                                                         <li>Buat label yang sesuai dengan bahan baku, nama supplier dan PO
@@ -213,7 +213,7 @@
                                                         <h5 style="text-decoration: underline">Sayfuddin</h5>
                                                         <p class="fw-light">Kepala Produksi</p>
                                                     </div>
-                                                </div>
+                                                </div> --}}
                                             </div>
                                         </div>
                                     </div>

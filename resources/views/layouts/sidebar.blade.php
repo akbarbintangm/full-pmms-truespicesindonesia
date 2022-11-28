@@ -49,7 +49,7 @@
                             </li> --}}
                             <li class="nk-menu-item @yield('docs-menu-item')">
                                 <a href="#" class="nk-menu-link nk-menu-switch" data-target="navDocs" title="Documentation">
-                                    <span class="nk-menu-icon"><em class="icon ni ni-layout-alt"></em></span>
+                                    <span class="nk-menu-icon"><em class="icon ni ni-file"></em></span>
                                 </a>
                             </li>
                         </ul>
