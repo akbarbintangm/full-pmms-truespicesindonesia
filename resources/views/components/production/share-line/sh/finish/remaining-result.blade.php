@@ -4,7 +4,7 @@
         <div class="form-control-wrap">
             <div class="input-group mb-3">
                 <input autocomplete="off" data-id="{{ $id }}" id="remaining-result-{{ $id }}" name="sh[{{ $id }}][remaining_result]" type="number"
-                    class="remaining-result input-control input-finish-sh form-control form-control-xl form-control-outlined" placeholder="0" value="{{ $total_weight }}">
+                    class="remaining-result input-control input-finish-sh form-control form-control-xl form-control-outlined w-100px" placeholder="0" value="{{ $total_weight }}">
                 {{-- <div class="input-group-append">
                     <span class="input-group-text" id="basic-addon2">Kg</span>
                 </div> --}}

@@ -377,7 +377,7 @@ class LabelController extends Controller
                 'users1.name as created_by'
             )
                 ->where('labels.status', 1)
-                ->where('labels.created_at', '=', Carbon::now()->yesterday());
+                ->where('labels.created_at', '>=', Carbon::now()->yesterday());
             return Datatables::of($dataLabel)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {

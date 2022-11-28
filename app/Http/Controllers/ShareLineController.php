@@ -232,7 +232,7 @@ class ShareLineController extends Controller
                 ->join('users as users_leader', 'users_leader.id', 'share_lines.id_leader')
                 ->join('users as users_line', 'users_line.id', 'share_lines.id_user_line')
                 ->join('users as users_supervisor', 'users_supervisor.id', 'share_lines.id_supervisor')
-                ->where('share_lines.created_at', '=', Carbon::now()->yesterday())
+                ->where('share_lines.created_at', '>=', Carbon::now()->yesterday())
                 ->select(
                     'share_lines.id',
                     'share_lines.id_production',

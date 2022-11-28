@@ -220,7 +220,7 @@ class ProductionController extends Controller
                 ->join('shifts', 'shifts.id', 'productions.shift')
                 ->join('users as users1', 'users1.id', 'productions.created_by')
                 ->join('labels', 'labels.id', 'productions.id_label')
-                ->where('productions.created_at', '=', Carbon::now()->yesterday())
+                ->where('productions.created_at','>=', Carbon::now()->yesterday())
                 ->select(
                     'productions.id',
                     'productions.id_label',
