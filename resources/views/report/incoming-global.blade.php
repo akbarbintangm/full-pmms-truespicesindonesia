@@ -18,34 +18,34 @@
         <table class="table">
             <thead class="table-dark text-center">
                 <tr>
-                    <th colspan="6" align="center">
+                    <th colspan="7" align="center">
                         <h3 style="padding: 10px;">PT. Truespices Indonesia</h3>
                     </th>
                 </tr>
                 <tr>
-                    <td colspan="6" align="center">
+                    <td colspan="7" align="center">
                         <p>Pergudangan Meiko Abadi 7 Blok E18 - E19, Jati II, Jimbaran Wetan, Wonoayu, Sidoarjo Regency,
                             East Java
                             61261</p>
                     </td>
                 </tr>
                 <tr>
-                    <td colspan="6"></td>
+                    <td colspan="7"></td>
                 </tr>
                 <tr>
-                    <th colspan="6" align="center">
+                    <th colspan="7" align="center">
                         <h4>Rekap Incoming Bahan Baku</h4>
                     </th>
                 </tr>
                 <tr>
-                    <th colspan="6" align="center">Berat Sak : {{ $pluckDataSack }} Kg</th>
+                    <th colspan="7" align="center">Berat Sak : {{ $pluckDataSack }} Kg</th>
                 </tr>
                 <tr>
-                    <td colspan="6"></td>
+                    <td colspan="7"></td>
                 </tr>
                 <tr>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">No.</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Tgl. Kedatangan</th>
-                    {{-- <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">No.</th> --}}
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Name Product</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Label (X)</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">Bruto (Kg)</th>
@@ -54,10 +54,13 @@
                 </tr>
             </thead>
             <tbody class="text-center">
+                @php
+                $no = 1;
+                @endphp
                 @foreach ($dataGlobal as $dataGlobal)
                     <tr>
+                        <td style="border: 1px solid #000000" align="center">{{ $no++ }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ date('l, d M Y', strtotime($dataGlobal->created_at)) }}</td>
-                        {{-- <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->no_bagian }}</td> --}}
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->nama_bahan_baku }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->label_detail }}</td>
                         <td style="border: 1px solid #000000" align="center">{{ $dataGlobal->berat_bruto }}</td>
@@ -66,7 +69,7 @@
                     </tr>
                 @endforeach
                 <tr>
-                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="left" colspan="3">GRAND TOTAL</th>
+                    <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="left" colspan="4">GRAND TOTAL</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">{{ $sumBrutoTotal }}</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">{{ $sumSackTotal }}</th>
                     <th style="border: 1px solid #000000; font-weight: bold; background-color: #f9ca24;" align="center">{{ $sumNettoTotal }}</th>
