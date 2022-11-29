@@ -691,26 +691,26 @@ class UltravioletController extends Controller
                         $brutoUV = '
                             <div class="form-group">
                                 <input data-id="' . $newKeyUVFinish . '" data-idx="' . $newKeyUVFinish . '" id="finish-berat-bruto-ultraviolet-' . $newKeyUVFinish . '" name="ultraviolet[' . $newKeyUVFinish . '][berat_bruto_ultraviolet]" type="number"
-                                    class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0">
+                                    class="berat-bruto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined w-100px" placeholder="0">
                             </div>
                         ';
                         $cartUV = '
                             <div class="form-group">
                                 <input data-id="' . $newKeyUVFinish . '" data-idx="' . $newKeyUVFinish . '" id="finish-berat-keranjang-ultraviolet-' . $newKeyUVFinish . '" name="ultraviolet[' . $newKeyUVFinish . '][berat_keranjang_ultraviolet]" type="number"
-                                    class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0">
+                                    class="berat-keranjang-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined w-100px" placeholder="0">
                             </div>
                         ';
                         $nettoUV = '
                             <div class="form-group">
                                 <input data-id="' . $newKeyUVFinish . '" data-idx="' . $newKeyUVFinish . '" id="finish-berat-netto-ultraviolet-' . $newKeyUVFinish . '" name="ultraviolet[' . $newKeyUVFinish . '][berat_netto_ultraviolet]" type="number"
-                                    class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
+                                    class="berat-netto-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined w-100px" placeholder="0" value="0" readonly>
                             </div>
                         ';
                         $percentUV = '0%';
                         $shrinkUV = '
                             <div class="form-group">
                                 <input data-id="' . $newKeyUVFinish . '" data-idx="' . $newKeyUVFinish . '" id="finish-susut-ultraviolet-' . $newKeyUVFinish . '" name="ultraviolet[' . $newKeyUVFinish . '][susut_ultraviolet]" type="number"
-                                    class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="0" readonly>
+                                    class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined w-100px" placeholder="0" value="0" readonly>
                             </div>
                         ';
                         $statusUV = '
