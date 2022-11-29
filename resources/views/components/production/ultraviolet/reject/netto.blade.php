@@ -15,6 +15,14 @@
     <span class="badge badge-circle badge-danger text-light">
         Belum Terisi
     </span>
+@elseif ($susut_before_ultraviolet != $susut_ultraviolet)
+    <span class="badge badge-circle badge-success text-dark">
+        Sudah Terisi
+    </span>
+@elseif ($susut_ultraviolet < 0)
+    <span class="badge badge-circle badge-success text-dark">
+        Sudah Terisi
+    </span>
 @else
     <span class="badge badge-circle badge-success text-dark">
         Sudah Terisi

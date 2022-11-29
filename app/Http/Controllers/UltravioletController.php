@@ -1351,7 +1351,10 @@ class UltravioletController extends Controller
                     return view('components.production.ultraviolet.reject.product', $dataRejectUltraviolet);
                 })
                 ->addColumn('netto', function ($row) {
-                    $productFromReject = str_replace(['Jamur UV '], '', $row->produk_bahan_baku);
+                    $dataRejectUltraviolet['id'] = $row->id;
+                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
+                    $dataRejectUltraviolet['susut_ultraviolet'] = $row->susut_ultraviolet;
+                    $dataRejectUltraviolet['susut_before_ultraviolet'] = 99;
                     $productFromReject = str_replace(['Jamur UV '], '', $row->produk_bahan_baku);
                     $getShrinkFinishUltraviolet = DB::table('ultraviolets')
                         ->where('ultraviolets.status_sorting', 1)
@@ -1374,14 +1377,10 @@ class UltravioletController extends Controller
                         ->pluck('ultraviolets.susut_ultraviolet')
                         ->first();
                     if($getShrinkFinishUltraviolet) {
-                        $getShrinkBeforeUltraviolet = $getShrinkFinishUltraviolet;
-                    } else {
-                        $getShrinkBeforeUltraviolet = $getShrinkRejectProductUltraviolet;
+                        $dataRejectUltraviolet['susut_before_ultraviolet'] = $getShrinkFinishUltraviolet;
+                    } elseif($getShrinkRejectProductUltraviolet) {
+                        $dataRejectUltraviolet['susut_before_ultraviolet'] = $getShrinkRejectProductUltraviolet;
                     }
-                    $dataRejectUltraviolet['id'] = $row->id;
-                    $dataRejectUltraviolet['no_bagian'] = $row->no_bagian;
-                    $dataRejectUltraviolet['susut_before_ultraviolet'] = $getShrinkBeforeUltraviolet;
-                    $dataRejectUltraviolet['susut_ultraviolet'] = $row->susut_ultraviolet;
                     return view('components.production.ultraviolet.reject.netto', $dataRejectUltraviolet);
                 })
                 ->addColumn('bruto', function ($row) {
