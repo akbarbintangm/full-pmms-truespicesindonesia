@@ -1381,66 +1381,86 @@
                     '{{ route('hapus-sortir', ['id' => $dataShareLine->id, 'idp' => $dataSorting->id, 'idl' => $dataSorting->id_label, ':sid', ':zid']) }}';
                 url_delete = url_delete.replace(':sid', sid);
                 url_delete = url_delete.replace(':zid', zid);
-                $.ajax({
-                    url: url_delete,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        no_bagian: sid,
-                        id: zid
-                    },
-                    dataType: 'json',
-                    async: true,
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumCrackingSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            reloadCountSorting();
-                            reloadSumCrackingSorting();
-                            reloadSumFinishSorting();
-                            reloadSumRejectSorting();
-                            reloadSumShrinkSorting();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
+
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_delete,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                no_bagian: sid,
+                                id: zid
+                            },
+                            dataType: 'json',
+                            async: true,
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table-finish').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-reject').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-susut').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountSorting();
+                                    reloadSumCrackingSorting();
+                                    reloadSumFinishSorting();
+                                    reloadSumRejectSorting();
+                                    reloadSumShrinkSorting();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table-finish').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-reject').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-susut').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountSorting();
+                                    reloadSumCrackingSorting();
+                                    reloadSumFinishSorting();
+                                    reloadSumRejectSorting();
+                                    reloadSumShrinkSorting();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();

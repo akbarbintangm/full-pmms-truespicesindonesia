@@ -55,7 +55,8 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}">
+                                            <a
+                                                href="{{ route('sortir', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label]) }}">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em>
                                             </a>
                                             Cutting
@@ -63,19 +64,24 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
+                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a href="#"
+                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print-detail" data-toggle="dropdown"><em
-                                                                    class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="modal" data-target="#print-detail"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -87,31 +93,36 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Error!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Info!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
+                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
                                         <button type="button" class="close" data-dismiss="alert"></button>
                                     </div>
@@ -121,7 +132,8 @@
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div
+                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataCutting->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -129,11 +141,13 @@
                                                             <div class="col-xl-6">
                                                                 <h5 class="card-title">{{ $dataCutting->kode_bahan_baku }} -
                                                                     {{ $dataCutting->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataCutting->kode_supplier }}
+                                                                <p class="card-text"><em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataCutting->kode_supplier }}
                                                                     - {{ $dataCutting->nama_supplier }}
                                                                 </p>
                                                                 <p class="card-text"><em class="icon ni ni-panel mr-2"></em>
-                                                                    <button class="btn btn-sm btn-outline-secondary" type="button">{{ $dataShareLine->line }}</button>
+                                                                    <button class="btn btn-sm btn-outline-secondary"
+                                                                        type="button">{{ $dataShareLine->line }}</button>
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
@@ -143,7 +157,9 @@
                                                                 <h5 class="card-title">
                                                                     <li>
                                                                         <div class="drodown">
-                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
+                                                                            <a href="#"
+                                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                                data-toggle="dropdown"><em
                                                                                     class="icon ni ni-users mr-2"></em>
                                                                                 Lihat Anggota</a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
@@ -152,7 +168,8 @@
                                                                                         <a class="justify">
                                                                                             <span>
                                                                                                 <strong>{{ $dataShareLine->supervisor }}</strong>
-                                                                                                <figcaption class="blockquote-footer">
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
                                                                                                     Supervisor</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -161,7 +178,8 @@
                                                                                         <a class="justify">
                                                                                             <span>
                                                                                                 <strong>{{ $dataShareLine->leader }}</strong>
-                                                                                                <figcaption class="blockquote-footer">
+                                                                                                <figcaption
+                                                                                                    class="blockquote-footer">
                                                                                                     Leader</figcaption>
                                                                                             </span>
                                                                                         </a>
@@ -171,7 +189,8 @@
                                                                                             <a class="justify">
                                                                                                 <span>
                                                                                                     <strong>{{ $usersForLine->name }}</strong>
-                                                                                                    <figcaption class="blockquote-footer">
+                                                                                                    <figcaption
+                                                                                                        class="blockquote-footer">
                                                                                                         Anggota</figcaption>
                                                                                                 </span>
                                                                                             </a>
@@ -183,41 +202,48 @@
                                                                     </li>
                                                                 </h5>
                                                                 <div class="card-title">
-                                                                    <span class="badge badge-outline-secondary">{{ $dataShareLine->shift }}</span>
+                                                                    <span
+                                                                        class="badge badge-outline-secondary">{{ $dataShareLine->shift }}</span>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                         <div class=" my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-sm-4">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-finish">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
                                                                         <div class="title">
-                                                                            <em class="icon ni ni-archive text-success"></em>
+                                                                            <em
+                                                                                class="icon ni ni-archive text-success"></em>
                                                                             Total Berat Finish Goods
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-4">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data  border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">0 </b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-unarchive text-danger"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-unarchive text-danger"></em>Total
                                                                             Berat Reject</div>
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-sm-4">
-                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
+                                                                    <div
+                                                                        class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
                                                                         </div>
-                                                                        <div class="title"><em class="icon ni ni-archived text-primary"></em>Total
+                                                                        <div class="title"><em
+                                                                                class="icon ni ni-archived text-primary"></em>Total
                                                                             Berat Susut</div>
                                                                     </div>
                                                                 </div>
@@ -231,7 +257,8 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataCutting->created_by }}<br><em
+                                                                    <em
+                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataCutting->created_by }}<br><em
                                                                         class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataCutting->created_at)) }}
                                                                 </p>
                                                             </div>
@@ -248,38 +275,47 @@
                                                     <div class="col-lg-5 text-left">
                                                         <ul class="nav nav-tabs">
                                                             <li class="nav-item">
-                                                                <a class="nav-link active tab-finish-toggler" data-toggle="tab" href="#tab-finish">Finish Goods</a>
+                                                                <a class="nav-link active tab-finish-toggler"
+                                                                    data-toggle="tab" href="#tab-finish">Finish Goods</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link tab-reject-toggler" data-toggle="tab" href="#tab-reject">By Product</a>
+                                                                <a class="nav-link tab-reject-toggler" data-toggle="tab"
+                                                                    href="#tab-reject">By Product</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link tab-reject-view-toggler" data-toggle="tab" href="#tab-reject-view">Reject</a>
+                                                                <a class="nav-link tab-reject-view-toggler"
+                                                                    data-toggle="tab" href="#tab-reject-view">Reject</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link tab-susut-toggler" data-toggle="tab" href="#tab-susut">Susut</a>
+                                                                <a class="nav-link tab-susut-toggler" data-toggle="tab"
+                                                                    href="#tab-susut">Susut</a>
                                                             </li>
                                                             <li class="nav-item">
-                                                                <a class="nav-link tab-tracing-toggler" data-toggle="tab" href="#tab-tracing">Tracing</a>
+                                                                <a class="nav-link tab-tracing-toggler" data-toggle="tab"
+                                                                    href="#tab-tracing">Tracing</a>
                                                             </li>
                                                         </ul>
                                                     </div>
                                                     <div class="col-lg-7 text-right">
                                                         <div class="row">
                                                             <div class="col-4">
-                                                                <button type="button" data-target="#modal-add-karung" data-toggle="modal" class="add-sack mt-3 btn btn-primary btn-block">
+                                                                <button type="button" data-target="#modal-add-karung"
+                                                                    data-toggle="modal"
+                                                                    class="add-sack mt-3 btn btn-primary btn-block">
                                                                     <em class="icon ni ni-search"></em>
                                                                     <span>Cari By Product</span>
                                                                 </button>
                                                             </div>
                                                             <div class="col-4">
-                                                                <button type="button" class="reprocess-all mt-3 btn btn-outline-secondary btn-block">
+                                                                <button type="button"
+                                                                    class="reprocess-all mt-3 btn btn-outline-secondary btn-block">
                                                                     <em class="icon ni ni-reload-alt"></em>
                                                                     <span>Cracking Ulang</span>
                                                                 </button>
                                                             </div>
                                                             <div class="col-4">
-                                                                <button type="button" class="save-all-row mt-3 btn btn-secondary btn-block">
+                                                                <button type="button"
+                                                                    class="save-all-row mt-3 btn btn-secondary btn-block">
                                                                     <em class="icon ni ni-light-fill"></em>
                                                                     <span>Next UV</span>
                                                                 </button>
@@ -423,10 +459,12 @@
                                 <div class="col-lg">
                                     <ul class="nav nav-tabs">
                                         <li class="nav-item">
-                                            <a class="nav-link active tab-finish-sorting-toggler" data-toggle="tab" href="#tab-finish-sorting">Finish Goods</a>
+                                            <a class="nav-link active tab-finish-sorting-toggler" data-toggle="tab"
+                                                href="#tab-finish-sorting">Finish Goods</a>
                                         </li>
                                         <li class="nav-item">
-                                            <a class="nav-link tab-reject-sorting-toggler" data-toggle="tab" href="#tab-reject-sorting">Reject</a>
+                                            <a class="nav-link tab-reject-sorting-toggler" data-toggle="tab"
+                                                href="#tab-reject-sorting">Reject</a>
                                         </li>
                                     </ul>
                                 </div>
@@ -439,8 +477,11 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input autocomplete="off" type="checkbox" class="custom-control-input finish-check-all form-control" id="finish-check-all">
-                                                            <label class="custom-control-label" for="finish-check-all"></label>
+                                                            <input autocomplete="off" type="checkbox"
+                                                                class="custom-control-input finish-check-all form-control"
+                                                                id="finish-check-all">
+                                                            <label class="custom-control-label"
+                                                                for="finish-check-all"></label>
                                                         </div>
                                                     </th>
                                                     {{-- <th>No. Sak</th>
@@ -456,8 +497,10 @@
                                         </table>
                                     </div>
                                     <div class="form-group text-right mt-3">
-                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-finish-reset">Batal</button>
-                                        <button type="submit" class="button-finish-save btn btn-lg btn-primary">Simpan</button>
+                                        <button type="button" data-dismiss="modal" data-toggle="modal"
+                                            class="btn btn-lg btn-outline-light button-finish-reset">Batal</button>
+                                        <button type="submit"
+                                            class="button-finish-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
                                 <div class="tab-pane" id="tab-reject-sorting">
@@ -467,8 +510,11 @@
                                                 <tr>
                                                     <th>
                                                         <div class="custom-control custom-control-sm custom-checkbox">
-                                                            <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control" id="reject-check-all">
-                                                            <label class="custom-control-label" for="reject-check-all"></label>
+                                                            <input autocomplete="off" type="checkbox"
+                                                                class="custom-control-input reject-check-all form-control"
+                                                                id="reject-check-all">
+                                                            <label class="custom-control-label"
+                                                                for="reject-check-all"></label>
                                                         </div>
                                                     </th>
                                                     <th>No. Sak</th>
@@ -484,8 +530,10 @@
                                         </table>
                                     </div>
                                     <div class="form-group text-right mt-3">
-                                        <button type="button" data-dismiss="modal" data-toggle="modal" class="btn btn-lg btn-outline-light button-reject-reset">Batal</button>
-                                        <button type="submit" class="button-reject-save btn btn-lg btn-primary">Simpan</button>
+                                        <button type="button" data-dismiss="modal" data-toggle="modal"
+                                            class="btn btn-lg btn-outline-light button-reject-reset">Batal</button>
+                                        <button type="submit"
+                                            class="button-reject-save btn btn-lg btn-primary">Simpan</button>
                                     </div>
                                 </div>
                             </div>
@@ -523,7 +571,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -680,16 +729,17 @@
                 success: function(data) {
                     table_tracing = $('.table-tracing').DataTable({
                         data: data,
-                        columns: [/* {
-                                data: 'number',
-                                orderable: false,
-                                searchable: false
-                            },
-                            {
-                                data: 'label',
-                                orderable: true,
-                                searchable: true
-                            }, */
+                        columns: [
+                            /* {
+                                                            data: 'number',
+                                                            orderable: false,
+                                                            searchable: false
+                                                        },
+                                                        {
+                                                            data: 'label',
+                                                            orderable: true,
+                                                            searchable: true
+                                                        }, */
                             {
                                 data: 'product',
                                 orderable: true,
@@ -832,8 +882,9 @@
                         orderable: false,
                         searchable: false
                     }
-                ]/* ,
-                rowsGroup: [0, 1] */
+                ]
+                /* ,
+                                rowsGroup: [0, 1] */
             });
             var table_reject = $('.table-reject').DataTable({
                 autoWidth: true,
@@ -917,8 +968,9 @@
                         orderable: false,
                         searchable: false
                     }
-                ]/* ,
-                rowsGroup: [0, 1] */
+                ]
+                /* ,
+                                rowsGroup: [0, 1] */
             });
             var table_reject_view = $('.table-reject-view').DataTable({
                 autoWidth: true,
@@ -972,8 +1024,9 @@
                         orderable: true,
                         searchable: true
                     }
-                ]/* ,
-                rowsGroup: [0, 1] */
+                ]
+                /* ,
+                                rowsGroup: [0, 1] */
             });
             var table_susut = $('.table-susut').DataTable({
                 autoWidth: true,
@@ -1467,7 +1520,8 @@
                     idxmax = idxmax < value ? value : idxmax;
                 });
                 var finish_berat_bruto = parseFloat($('#finish-berat-bruto-cutting-' + idx).val()) || 0;
-                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-cutting-' + idx).val()) || 0;
+                var finish_berat_timbangan = parseFloat($('#finish-berat-keranjang-cutting-' + idx)
+                    .val()) || 0;
                 var finish_berat_netto = parseFloat($('#finish-berat-netto-cutting-' + idx).val()) || 0;
                 var finish_total_sorting = parseFloat($('#finish-netto-sorting-' + idx).html()) || 0;
                 total_netto_finish = finish_berat_bruto - finish_berat_timbangan;
@@ -1545,7 +1599,8 @@
                 });
                 $('#tracing-product-cutting-' + idx).on('keyup', function() {
                     $('#tracing-product-cutting-' + idx)[0].onpaste = e => e.preventDefault();
-                    $('#tracing-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#tracing-print-button-' + idx).removeClass('disabled').removeAttr('disabled',
+                        'disabled').html('<em class="icon ni ni-printer-fill"></em>');
                 });
                 var reject_view_netto = parseFloat($('#reject-view-susut-cutting-' + idx).html()) || 0;
                 $('#reject-view-susut-cutting-' + idx).on('click', function() {
@@ -1570,7 +1625,9 @@
                             timeout = setTimeout(checkValidity, 50);
                         }
                     }); */
-                    $('#reject-view-print-button-' + idx).removeClass('disabled').removeAttr('disabled', 'disabled').html('<em class="icon ni ni-printer-fill"></em>');
+                    $('#reject-view-print-button-' + idx).removeClass('disabled').removeAttr(
+                        'disabled', 'disabled').html(
+                        '<em class="icon ni ni-printer-fill"></em>');
                 });
             });
             $(document).on('click', '.printed', function(e) {
@@ -1673,7 +1730,8 @@
                 var sid = $(this).data('idx');
                 var zid = $(this).data('id');
                 var susut_cutting = $(this).closest('tr').find('.susut-cutting').val();
-                var url_save = '{{ route('update-shrink-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label, ':sid', ':zid']) }}';
+                var url_save =
+                    '{{ route('update-shrink-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label, ':sid', ':zid']) }}';
                 url_save = url_save.replace(':sid', sid);
                 url_save = url_save.replace(':zid', zid);
                 $.ajax({
@@ -1848,74 +1906,99 @@
                     '{{ route('hapus-cutting', ['id' => $dataShareLine->id, 'idp' => $dataCutting->id, 'idl' => $dataCutting->id_label, ':sid', ':zid']) }}';
                 url_delete = url_delete.replace(':sid', sid);
                 url_delete = url_delete.replace(':zid', zid);
-                $.ajax({
-                    url: url_delete,
-                    type: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        no_bagian: sid,
-                        id: zid
-                    },
-                    dataType: 'json',
-                    async: true,
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-reject-view').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            //$('.table-tracing').DataTable().ajax.reload(null, false);
-                            reloadTableTracing();
-                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            reloadCountCutting();
-                            reloadSumFinishCutting();
-                            reloadSumRejectCutting();
-                            reloadSumShrinkCutting();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table-finish').DataTable().ajax.reload(null, false);
-                            $('.table-reject').DataTable().ajax.reload(null, false);
-                            $('.table-reject-view').DataTable().ajax.reload(null, false);
-                            $('.table-susut').DataTable().ajax.reload(null, false);
-                            //$('.table-tracing').DataTable().ajax.reload(null, false);
-                            reloadTableTracing();
-                            $('.table-finish-sorting').DataTable().ajax.reload(null, false);
-                            $('.table-reject-sorting').DataTable().ajax.reload(null, false);
-                            reloadCountCutting();
-                            reloadSumFinishCutting();
-                            reloadSumRejectCutting();
-                            reloadSumShrinkCutting();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_delete,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                no_bagian: sid,
+                                id: zid
+                            },
+                            dataType: 'json',
+                            async: true,
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table-finish').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-reject').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-reject-view').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-susut').DataTable().ajax.reload(null,
+                                        false);
+                                    //$('.table-tracing').DataTable().ajax.reload(null, false);
+                                    reloadTableTracing();
+                                    $('.table-finish-sorting').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-reject-sorting').DataTable().ajax.reload(
+                                        null, false);
+                                    reloadCountCutting();
+                                    reloadSumFinishCutting();
+                                    reloadSumRejectCutting();
+                                    reloadSumShrinkCutting();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table-finish').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-reject').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-reject-view').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-susut').DataTable().ajax.reload(null,
+                                        false);
+                                    //$('.table-tracing').DataTable().ajax.reload(null, false);
+                                    reloadTableTracing();
+                                    $('.table-finish-sorting').DataTable().ajax.reload(
+                                        null, false);
+                                    $('.table-reject-sorting').DataTable().ajax.reload(
+                                        null, false);
+                                    reloadCountCutting();
+                                    reloadSumFinishCutting();
+                                    reloadSumRejectCutting();
+                                    reloadSumShrinkCutting();
+                                    reloadDotsNotifications();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
             });
             $(document).on('click', '.btn-global-print', function(e) {
                 e.preventDefault();

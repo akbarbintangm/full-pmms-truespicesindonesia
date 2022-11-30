@@ -959,55 +959,68 @@
                 var id = $(this).closest('tr').find('#loop-delete').val();
                 var url_delete = "{{ route('hapus-detail-label', ['id' => $dataLabel->id, ':sid']) }}";
                 url_delete = url_delete.replace(':sid', id);
-                $.ajax({
-                    url: url_delete,
-                    method: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        no_bagian: id
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            getCountLabel();
-                            getWeightsLabel();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadDotsNotifications();
-                            getCountLabel();
-                            getWeightsLabel();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
+                Swal.fire({
+                    title: 'Delete Row',
+                    text: "You won't be able to delete this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_delete,
+                            method: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                no_bagian: id
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    getCountLabel();
+                                    getWeightsLabel();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadDotsNotifications();
+                                    getCountLabel();
+                                    getWeightsLabel();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
                     }
-                });
+                })
+
                 $('.add-first-row').removeAttr('disabled', 'disabled');
                 $('.save-all-row').removeAttr('disabled', 'disabled').removeAttr('title',
                     'Anda harus mengisi dan print beberapa label terlebih dahulu');
