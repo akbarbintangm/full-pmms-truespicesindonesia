@@ -37,6 +37,7 @@ return new class extends Migration
             $table->integer('status_ultraviolet');
             $table->string('label_ultraviolet')->nullable();
             $table->string('label_ultraviolet_barcode')->nullable();
+            $table->string('label_wip')->nullable();
             $table->integer('status');
             $table->integer('status_wip');
             $table->bigInteger('created_by')->nullable();

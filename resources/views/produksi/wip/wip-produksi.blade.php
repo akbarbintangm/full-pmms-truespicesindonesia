@@ -712,11 +712,11 @@
                 var total_now = $(this).data('total-sack');
                 var capacity = $(this).data('max-contains');
                 var id_label = $(this).data('id-label');
-                var label = $(this).data('label');
+                //var label = $(this).data('label');
                 var status = $(this).data('status-contains');
                 $('.badge-pallet-number').html(pallet);
                 $('.badge-sack-capacity').html(capacity);
-                $('.badge-label').html(label);
+                //$('.badge-label').html(label);
                 $('.badge-status-pallet').html(status);
                 reloadTableFinish(id);
                 getDetailUltravioletForAdd(id_label);

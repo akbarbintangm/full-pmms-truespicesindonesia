@@ -3798,6 +3798,7 @@ class UltravioletController extends Controller
                     $explodedLabel = explode('.', $replaceLabel);
                     $newLabelUltraviolet = $setCodeFinish . '.' . $setProductCode . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                     $newLabelBarcodeUltraviolet = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+                    $newLabelBarcodeWIP = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
                     $updateLastUV = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
                         ->where('ultraviolets.id_production', $idp)
@@ -3806,6 +3807,7 @@ class UltravioletController extends Controller
                         ->update(array(
                             'label_ultraviolet' => $newLabelUltraviolet,
                             'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
+                            'label_wip' => $newLabelBarcodeWIP,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -3920,6 +3922,7 @@ class UltravioletController extends Controller
                     $explodedLabel = explode('.', $replaceLabel);
                     $newLabelUltraviolet = $setCodeFinish . '.' . $setProductCode . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                     $newLabelBarcodeUltraviolet = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+                    $newLabelBarcodeWIP = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
                     $updateLastUV = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
                         ->where('ultraviolets.id_production', $idp)
@@ -3928,6 +3931,7 @@ class UltravioletController extends Controller
                         ->update(array(
                             'label_ultraviolet' => $newLabelUltraviolet,
                             'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
+                            'label_wip' => $newLabelBarcodeWIP,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -4138,8 +4142,8 @@ class UltravioletController extends Controller
                     ->first();
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
-                $newLabelBarcodeUltraviolet = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcode = $newLabelBarcodeUltraviolet;
+                $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                $dataLabelBarcodeWIP = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $updateLastUV[] = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)
@@ -4155,6 +4159,7 @@ class UltravioletController extends Controller
                         'sisa_hasil_berat_sh' => $residualQuotient[$key],
                         'label_ultraviolet' => $dataLabel[$key],
                         'label_ultraviolet_barcode' => $dataLabelBarcode,
+                        'label_wip' => $dataLabelBarcodeWIP,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -4440,8 +4445,8 @@ class UltravioletController extends Controller
                     ->first();
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
-                $newLabelBarcodeUltraviolet = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcode = $newLabelBarcodeUltraviolet;
+                $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                $dataLabelBarcodeWIP = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 if($sackSelect != null || $totalSack != null || $residualQuotient != null) {
                     $updateLastUV[] = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
@@ -4460,6 +4465,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat_sh' => $residualQuotient[$key],
                             'label_ultraviolet' => $dataLabel[$key],
                             'label_ultraviolet_barcode' => $dataLabelBarcode,
+                            'label_wip' => $dataLabelBarcodeWIP,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -4492,6 +4498,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat_sh' => $residualQuotient[$key], */
                             'label_ultraviolet' => $dataLabel[$key],
                             'label_ultraviolet_barcode' => $dataLabelBarcode,
+                            'label_wip' => $dataLabelBarcodeWIP,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -4641,8 +4648,8 @@ class UltravioletController extends Controller
                     ->first();
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
-                $newLabelBarcodeUltraviolet = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcode = $newLabelBarcodeUltraviolet;
+                $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $updateLastUV[] = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)
@@ -4660,6 +4667,7 @@ class UltravioletController extends Controller
                         'sisa_hasil_berat_sh' => $residualQuotient[$key], */
                         'label_ultraviolet' => $dataLabel[$key],
                         'label_ultraviolet_barcode' => $dataLabelBarcode,
+                        'label_wip' => $dataLabelBarcodeWIP,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -4849,6 +4857,7 @@ class UltravioletController extends Controller
                         $explodedLabel = explode('.', $replaceLabel);
                         $newLabelUltraviolet = $setCodeFinish . '.' . $setProductCode . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                         $newLabelBarcodeUltraviolet = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+                        $newLabelBarcodeWIP = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
                         $updateLastUV[] = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
@@ -4862,6 +4871,7 @@ class UltravioletController extends Controller
                                 'sisa_hasil_berat_sh' => $savePrintRejectLabel->berat_netto_ultraviolet,
                                 'label_ultraviolet' => $newLabelUltraviolet,
                                 'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
+                                'label_wip' => $newLabelBarcodeWIP,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                             ));

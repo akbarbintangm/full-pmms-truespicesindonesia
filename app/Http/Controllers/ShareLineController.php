@@ -1591,6 +1591,7 @@ class ShareLineController extends Controller
             $explodedLabel = explode('.', $replaceLabel);
             $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
             $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHFinish = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
@@ -1640,6 +1641,7 @@ class ShareLineController extends Controller
                         'status_ultraviolet' => 93,
                         'label_ultraviolet' => $labelUltravioletSH,
                         'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
+                        'label_wip' => $labelWIPBarcodeSH,
                         'status' => 0,
                         'status_wip' => 0,
                         'created_by' => Auth::user()->id,
@@ -1750,6 +1752,7 @@ class ShareLineController extends Controller
                             'status_ultraviolet' => 93,
                             'label_ultraviolet' => $getDataSHFinish->label_ultraviolet,
                             'label_ultraviolet_barcode' => $getDataSHFinish->label_ultraviolet_barcode,
+                            'label_wip' => $getDataSHFinish->label_wip,
                             'status' => 0,
                             'status_wip' => 0,
                             'created_by' => Auth::user()->id,
@@ -1872,6 +1875,7 @@ class ShareLineController extends Controller
             $explodedLabel = explode('.', $replaceLabel);
             $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
             $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
@@ -1921,6 +1925,7 @@ class ShareLineController extends Controller
                         'status_ultraviolet' => 93,
                         'label_ultraviolet' => $labelUltravioletSH,
                         'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
+                        'label_wip' => $labelWIPBarcodeSH,
                         'status' => 0,
                         'status_wip' => 0,
                         'created_by' => Auth::user()->id,
@@ -2031,6 +2036,7 @@ class ShareLineController extends Controller
                             'status_ultraviolet' => 93,
                             'label_ultraviolet' => $getDataSHReject->label_ultraviolet,
                             'label_ultraviolet_barcode' => $getDataSHReject->label_ultraviolet_barcode,
+                            'label_wip' => $getDataSHReject->label_wip,
                             'status' => 0,
                             'status_wip' => 0,
                             'created_by' => Auth::user()->id,
@@ -2154,6 +2160,7 @@ class ShareLineController extends Controller
             $explodedLabel = explode('.', $replaceLabel);
             $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
             $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 ->where('ultraviolets.status', 0)
@@ -2203,6 +2210,7 @@ class ShareLineController extends Controller
                         'status_ultraviolet' => 93,
                         'label_ultraviolet' => $labelUltravioletSH,
                         'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
+                        'label_wip' => $labelWIPBarcodeSH,
                         'status' => 0,
                         'status_wip' => 0,
                         'created_by' => Auth::user()->id,
@@ -2313,6 +2321,7 @@ class ShareLineController extends Controller
                             'status_ultraviolet' => 93,
                             'label_ultraviolet' => $getDataSHReject->label_ultraviolet,
                             'label_ultraviolet_barcode' => $getDataSHReject->label_ultraviolet_barcode,
+                            'label_wip' => $getDataSHReject->label_wip,
                             'status' => 0,
                             'status_wip' => 0,
                             'created_by' => Auth::user()->id,
