@@ -120,7 +120,7 @@ class LabelY_by_product implements FromView , WithStyles
                 'produk_bahan_baku' => $explodedProductNew,
                 'label_ultraviolet' => $explodedLabelNew.'/'.$value+1,
                 'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$value+1,
-                'ketentuan_karung' => $explodedSackNew
+                'ketentuan_karung' => number_format($explodedSackNew,0)
             ];
         }
         return view('report.label-y', [

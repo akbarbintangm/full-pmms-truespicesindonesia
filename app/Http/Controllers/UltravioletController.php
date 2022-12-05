@@ -4986,7 +4986,7 @@ class UltravioletController extends Controller
                 ->first();
             $dataReturnLabel[] = [
                 'produk_bahan_baku' => $explodedProductNew,
-                'ketentuan_karung' => $explodedWeightNew,
+                'ketentuan_karung' => number_format($explodedWeightNew,0),
                 'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
                 'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1
             ];
@@ -5134,7 +5134,7 @@ class UltravioletController extends Controller
                         ->first();
                     $dataReturnLabel[] = [
                         'produk_bahan_baku' => $explodedProductNew,
-                        'ketentuan_karung' => $explodedWeightNew,
+                        'ketentuan_karung' => number_format($explodedWeightNew,0),
                         'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
                         'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1
                     ];

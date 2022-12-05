@@ -138,7 +138,7 @@ class LabelY implements FromView , WithStyles
                     'produk_bahan_baku' => $explodedProductNew,
                     'label_ultraviolet' => $explodedLabelNew.'/'.$valueKey+1,
                     'label_ultraviolet_barcode' => $explodedLabelBarcodeNew.$valueKey+1,
-                    'ketentuan_karung' => $explodedNettoNew
+                    'ketentuan_karung' => number_format($explodedNettoNew,0)
                 ];
             }
         }
