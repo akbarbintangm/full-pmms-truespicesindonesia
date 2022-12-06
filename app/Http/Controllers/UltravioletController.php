@@ -4649,7 +4649,7 @@ class UltravioletController extends Controller
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                $dataLabelBarcodeWIP = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $updateLastUV[] = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)

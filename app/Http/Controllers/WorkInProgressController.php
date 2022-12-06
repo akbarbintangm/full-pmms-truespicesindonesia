@@ -948,7 +948,7 @@ class WorkInProgressController extends Controller
         if ($request->ajax()) {
             $dataDetailWIP = DB::table('work_in_progress_details')
                 ->join('work_in_progress','work_in_progress.id','work_in_progress_details.id_work_in_progress')
-                ->join('ultraviolets','ultraviolets.label_wip','work_in_progress_details.id_ultraviolet')
+                ->join('ultraviolets','ultraviolets.id','work_in_progress_details.id_ultraviolet')
                 ->join('pallet_productions','pallet_productions.id','work_in_progress_details.id_pallet_production')
                 ->select(
                     'work_in_progress_details.id',
@@ -1014,7 +1014,7 @@ class WorkInProgressController extends Controller
         if ($request->ajax()) {
             $dataDetailWIP = DB::table('work_in_progress_details')
                 ->join('work_in_progress','work_in_progress.id','work_in_progress_details.id_work_in_progress')
-                ->join('ultraviolets','ultraviolets.label_wip','work_in_progress_details.id_ultraviolet')
+                ->join('ultraviolets','ultraviolets.id','work_in_progress_details.id_ultraviolet')
                 ->join('pallet_productions','pallet_productions.id','work_in_progress_details.id_pallet_production')
                 ->select(
                     'work_in_progress_details.id',
