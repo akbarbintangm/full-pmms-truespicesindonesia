@@ -14,7 +14,12 @@ return new class extends Migration
     public function up()
     {
         Schema::create('methal_detectors', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->bigInteger('id_pallet_production');
+            $table->bigInteger('shift');
+            $table->integer('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }

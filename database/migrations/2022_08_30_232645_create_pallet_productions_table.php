@@ -17,8 +17,11 @@ return new class extends Migration
             $table->bigIncrements('id');
             $table->string('pallet_code');
             $table->string('pallet_code_barcode')->nullable();
-            $table->integer('pallet_content');
+            $table->integer('pallet_content')->nullable();
             $table->integer('status');
+            $table->integer('status_wip')->nullable();
+            $table->integer('status_methal_detector')->nullable();
+            $table->integer('status_rapid_test')->nullable();
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
