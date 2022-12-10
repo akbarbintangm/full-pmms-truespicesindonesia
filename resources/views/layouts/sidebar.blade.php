@@ -270,7 +270,7 @@
             <div class="nk-menu-content @yield('wip-menu-content')" data-content="navOther">
                 <h5 class="title">Warehouse</h5>
                 <ul class="nk-menu @yield('wip-menu')">
-                    <li class="nk-menu-item @yield('wip-menu-item')">
+                    <li class="nk-menu-item @yield('wip-master-menu-item')">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>
                             <span class="nk-menu-text">WIP Produksi</span>
@@ -300,7 +300,7 @@
                             <span class="nk-menu-icon"><em class="icon ni ni-user-fill"></em></span>
                             <span class="nk-menu-text">Karyawan</span></a>
                     </li>
-                    
+
                 </ul>
             </div>
             {{-- <div class="nk-menu-content @yield('menu-akses-content')" data-content="navMenu">

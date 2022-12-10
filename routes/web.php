@@ -30,7 +30,8 @@ use App\Http\Controllers\ReprocessController;
 use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\WorkInProgressController;
 use App\Http\Controllers\RapidTestController; /* Coming Soon */
-use App\Http\Controllers\MethalDetectorController; /* Coming Soon */
+use App\Http\Controllers\MethalDetectorController;
+use App\Http\Controllers\MethalDetectorDetailController;
 use App\Http\Controllers\RackingController; /* Coming Soon */
 
 /*
@@ -422,8 +423,6 @@ Route::middleware(['auth'])->group(function () {
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {
         Route::get('/wip', 'index')->name('wip-produksi');
-        Route::get('/metal-detector', 'metal_detector')->name('metal-detector');
-        Route::get('/detail-md', 'detail_metal_detector')->name('detail-md');
         Route::get('/wip-spreadsheet', 'wip_spreadsheet')->name('wip-spreadsheet');
         Route::get('/wip/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
         Route::get('/wip/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
@@ -439,6 +438,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
         Route::get('/wip/{id}/update/{sid}', 'update_detail')->name('edit-detail-wip-produksi');
         Route::get('/wip/{id}/reset/{sid}', 'reset_detail')->name('reset-detail-wip-produksi');
+    });
+    /* Metal Detector */
+    Route::controller(MethalDetectorController::class)->group(function () {
+        Route::get('/metal-detector', 'index')->name('metal-detector');
+    });
+    /* Metal Detector Detail */
+    Route::controller(MethalDetectorDetailController::class)->group(function () {
+        Route::get('/metal-detector/{id}/detail', 'index')->name('detail-metal-detector');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {

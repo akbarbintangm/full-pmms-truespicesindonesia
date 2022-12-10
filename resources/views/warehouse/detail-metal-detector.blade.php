@@ -59,14 +59,6 @@
                                                                         class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
-                                                    {{-- <li>
-                                                        <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="modal" data-target="#print-detail"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
-                                                                </em>Export</a>
-                                                        </div>
-                                                    </li> --}}
                                                 </ul>
                                             </div>
                                         </div>
@@ -97,13 +89,11 @@
                                                                 </h5>
                                                             </div>
                                                         </div>
-
                                                     </div>
                                                 </div>
                                                 <div class="card-footer border-top text-muted">
                                                     <div class="row">
                                                         <div class="col-xl-4">
-
                                                         </div>
                                                         <div class="col-xl-8">
                                                             <p class="card-text text-right my-1">
@@ -136,14 +126,13 @@
                                                                     <input type="text" class="form-control my-3">
                                                                 </div>
                                                                 <div class="col-lg-2 mt-2">
-                                                                    <button class="btn btn-secondary btn-lg"><i
+                                                                    <button class="btn btn-secondary btn-lg btn-block"><i
                                                                             class="ni ni-scan"></i></button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </div>
                                             <div class="table-responsive-xl">
                                                 <table class="table w-100">
@@ -306,76 +295,6 @@
         </div>
         @include('layouts.footer')
     </div>
-
-    <div class="modal fade" id="add-berat-sak">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Berat Sak Baru</h5>
-                    <button href="#" class="button-close-modal close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <div class="form-control-wrap">
-                        <div class="input-group">
-                            <input autocomplete="off" type="text" name="sak_baru" id="sak_baru"
-                                class="form-control" placeholder="0.2">
-                            <div class="input-group-append">
-                                <span class="input-group-text">Kg
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="submit" class="button-save-sak btn btn-lg btn-primary">Simpan</button>
-                    </div>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="modal fade" id="print-detail">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Report Detail Incoming Bahan Baku</h5>
-                    <button href="#" class="button-close-modal close" data-dismiss="modal" aria-label="Close">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="form-group">
-                            <label class="form-label">Cetak Label <strong>YYY</strong> ini?</label>
-                        </div>
-                        <div class="row text-right">
-                            <div class="col"></div>
-                            <div class="col"></div>
-                            <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @section('script')
@@ -385,7 +304,6 @@
         $(document).ready(function() {
             $('.table').DataTable( {
                 rowsGroup: [2, 3]
-
             });
         });
     </script>

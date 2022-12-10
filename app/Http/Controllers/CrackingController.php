@@ -316,12 +316,24 @@ class CrackingController extends Controller
                     'berat_bruto_tf_cracking' => $getDetailTransfer->berat_bruto_tf,
                     'berat_sak_tf_cracking' => $getDetailTransfer->berat_sak_tf,
                     'berat_bruto_cracking' => $getDetailTransfer->berat_bruto_tf,
-                    'berat_netto_cracking' => $getDetailTransfer->berat_netto_tf,
+                    'berat_netto_cracking' => $getDetailTransfer->berat_bersih,
                     'susut_cracking' => $getDetailTransfer->susut,
                     'updated_by' => Auth::user()->id,
                     'updated_at' => Carbon::now()
                 ));
         }
+        DB::table('histories')
+        ->insert([
+            'name_history' => 'Update Cracking Without Save',
+            'content_history' => 'Update Tanpa Cracking - '.$pluck_label.' - '.$tid,
+            'alert_history' => 'danger',
+            'action_history' => 'trash',
+            'status' => 1,
+            'created_by' => Auth::user()->id,
+            'created_at' => Carbon::now(),
+            'updated_by' => Auth::user()->id,
+            'updated_at' => Carbon::now()
+        ]);
         return redirect()->route('share-line')->with('success', 'Simpan Transfer tanpa Cracking berhasil. Mohon isi data Share Line.');
     }
 

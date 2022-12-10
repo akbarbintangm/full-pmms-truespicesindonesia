@@ -11,6 +11,9 @@
 @section('wip-menu-item')
     active current-page
 @endsection
+@section('wip-master-menu-item')
+    active current-page
+@endsection
 @section('wip-menu-content')
     menu-active
 @endsection
