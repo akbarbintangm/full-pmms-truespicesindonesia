@@ -27,7 +27,7 @@
                                 </a>
                             </li>
                             <li class="nk-menu-item @yield('wip-menu-item')">
-                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navOther" title="WIP">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navOther" title="Warehouse">
                                     <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill"></em></span>
                                 </a>
                             </li>
@@ -268,7 +268,7 @@
                 </ul>
             </div>
             <div class="nk-menu-content @yield('wip-menu-content')" data-content="navOther">
-                <h5 class="title">WIP</h5>
+                <h5 class="title">Warehouse</h5>
                 <ul class="nk-menu @yield('wip-menu')">
                     <li class="nk-menu-item @yield('wip-menu-item')">
                         <a href="#" class="nk-menu-link nk-menu-toggle">
@@ -283,6 +283,12 @@
                                 <a href="{{ route('wip-spreadsheet') }}" class="nk-menu-link"><span class="nk-menu-text">Pallet Spreadsheet</span></a>
                             </li>
                         </ul>
+                    </li>
+                    <li class="nk-menu-item @yield('md-menu-item')">
+                        <a href="{{ route('metal-detector') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-policy-fill"></em></span>
+                            <span class="nk-menu-text">Metal Detector</span>
+                        </a>
                     </li>
                 </ul>
             </div>

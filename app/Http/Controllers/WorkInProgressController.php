@@ -30,6 +30,29 @@ class WorkInProgressController extends Controller
             'lastName'
         ));
     }
+
+    public function metal_detector()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('warehouse/metal-detector', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
+    public function detail_metal_detector()
+    {
+        $initialsName = Auth::user()->name;
+        $name_array = explode(' ', trim($initialsName));
+        $firstName = $name_array[0];
+        $lastName = $name_array[count($name_array) - 1];
+        return view('warehouse/detail-metal-detector', compact(
+            'firstName',
+            'lastName'
+        ));
+    }
     public function wip_spreadsheet()
     {
         $initialsName = Auth::user()->name;

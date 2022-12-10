@@ -422,6 +422,8 @@ Route::middleware(['auth'])->group(function () {
     /* WIP */
     Route::controller(WorkInProgressController::class)->group(function () {
         Route::get('/wip', 'index')->name('wip-produksi');
+        Route::get('/metal-detector', 'metal_detector')->name('metal-detector');
+        Route::get('/detail-md', 'detail_metal_detector')->name('detail-md');
         Route::get('/wip-spreadsheet', 'wip_spreadsheet')->name('wip-spreadsheet');
         Route::get('/wip/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
         Route::get('/wip/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
