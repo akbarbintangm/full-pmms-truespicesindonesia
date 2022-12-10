@@ -298,6 +298,7 @@ class CrackingController extends Controller
 
     public function save_all_without_cracking(Request $request, $id, $sid)
     {
+        $pluck_label = DB::table('labels')->where('labels.id', $sid)->pluck('labels.label')->first();
         $getDetailTransfer = DB::table('production_details')
             ->join('productions', 'productions.id', 'production_details.id_production')
             ->join('label_details', 'label_details.no_bagian', 'production_details.no_bagian')
@@ -325,7 +326,7 @@ class CrackingController extends Controller
         DB::table('histories')
         ->insert([
             'name_history' => 'Update Cracking Without Save',
-            'content_history' => 'Update Tanpa Cracking - '.$pluck_label.' - '.$tid,
+            'content_history' => 'Update Tanpa Cracking - '.$pluck_label,
             'alert_history' => 'danger',
             'action_history' => 'trash',
             'status' => 1,
