@@ -137,7 +137,7 @@ class UltravioletController extends Controller
                 ->whereNot('sortings.berat_bruto_sorting', 0)
                 ->whereNot('sortings.berat_keranjang_sorting', 0)
                 ->whereNot('sortings.berat_netto_sorting', 0)
-                ->whereNot('sortings.susut_sorting', null)
+                // ->whereNot('sortings.susut_sorting', null)
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $dataFinishCutting = DB::table('cuttings')
@@ -151,7 +151,7 @@ class UltravioletController extends Controller
                 ->whereNot('cuttings.berat_bruto_cutting', 0)
                 ->whereNot('cuttings.berat_keranjang_cutting', 0)
                 ->whereNot('cuttings.berat_netto_cutting', 0)
-                ->whereNot('cuttings.susut_cutting', null)
+                // ->whereNot('cuttings.susut_cutting', null)
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $calcFinish = $dataFinishSorting + $dataFinishCutting;
@@ -284,7 +284,7 @@ class UltravioletController extends Controller
                 ->whereNot('sortings.berat_bruto_sorting', 0)
                 ->whereNot('sortings.berat_keranjang_sorting', 0)
                 ->whereNot('sortings.berat_netto_sorting', 0)
-                ->whereNot('sortings.susut_sorting', null)
+                // ->whereNot('sortings.susut_sorting', null)
                 ->pluck('sortings.berat_netto_sorting')
                 ->sum();
             $dataFinishCutting = DB::table('cuttings')
@@ -298,7 +298,7 @@ class UltravioletController extends Controller
                 ->whereNot('cuttings.berat_bruto_cutting', 0)
                 ->whereNot('cuttings.berat_keranjang_cutting', 0)
                 ->whereNot('cuttings.berat_netto_cutting', 0)
-                ->whereNot('cuttings.susut_cutting', null)
+                // ->whereNot('cuttings.susut_cutting', null)
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
             $calcFinish = $dataFinishSorting + $dataFinishCutting;
@@ -467,7 +467,7 @@ class UltravioletController extends Controller
                         ->whereNot('sortings.berat_bruto_sorting', 0)
                         ->whereNot('sortings.berat_keranjang_sorting', 0)
                         ->whereNot('sortings.berat_netto_sorting', 0)
-                        ->whereNot('sortings.susut_sorting', null)
+                        // ->whereNot('sortings.susut_sorting', null)
                         ->pluck('sortings.berat_netto_sorting')
                         ->sum();
                     $dataFinishCutting = DB::table('cuttings')
@@ -481,7 +481,7 @@ class UltravioletController extends Controller
                         /* ->whereNot('cuttings.berat_bruto_cutting',0)
                         ->whereNot('cuttings.berat_keranjang_cutting',0)
                         ->whereNot('cuttings.berat_netto_cutting',0) */
-                        ->whereNot('cuttings.susut_cutting', null)
+                        // ->whereNot('cuttings.susut_cutting', null)
                         ->whereNotIn('cuttings.status', [95, 96, 97, 98, 99])
                         ->pluck('cuttings.berat_netto_cutting')
                         ->sum();
@@ -620,7 +620,7 @@ class UltravioletController extends Controller
                 ->whereNot('sortings.berat_bruto_sorting', 0)
                 ->whereNot('sortings.berat_keranjang_sorting', 0)
                 ->whereNot('sortings.berat_netto_sorting', 0)
-                ->whereNot('sortings.susut_sorting', null)
+                // ->whereNot('sortings.susut_sorting', null)
                 ->groupBy('sortings.produk_bahan_baku')
                 ->get();
             $dataFinishCutting = DB::table('share_lines')
@@ -636,11 +636,13 @@ class UltravioletController extends Controller
                 ->whereNot('cuttings.berat_bruto_cutting', 0)
                 ->whereNot('cuttings.berat_keranjang_cutting', 0)
                 ->whereNot('cuttings.berat_netto_cutting', 0)
-                ->whereNot('cuttings.susut_cutting', null)
+                // ->whereNot('cuttings.susut_cutting', null)
                 ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
             $dataFinishArray = [];
             $dataFinishArray = array_fill_keys(array_keys($dataFinishArray), 0);
+            $arrayDataFinish = [];
+            $arrayDataFinish = array_fill_keys(array_keys($arrayDataFinish), 0);
             foreach ($dataFinishCutting as $key => $dataFinishCutting) {
                 array_push($dataFinishArray, [
                     'produk_bahan_baku' => $dataFinishCutting->produk_bahan_baku,
@@ -878,7 +880,7 @@ class UltravioletController extends Controller
                     ->whereNot('sortings.berat_bruto_sorting', 0)
                     ->whereNot('sortings.berat_keranjang_sorting', 0)
                     ->whereNot('sortings.berat_netto_sorting', 0)
-                    ->whereNot('sortings.susut_sorting', null)
+                    // ->whereNot('sortings.susut_sorting', null)
                     ->pluck('sortings.berat_netto_sorting')
                     ->sum();
                 $dataFinishCutting = DB::table('cuttings')
@@ -892,7 +894,7 @@ class UltravioletController extends Controller
                     ->whereNot('cuttings.berat_bruto_cutting', 0)
                     ->whereNot('cuttings.berat_keranjang_cutting', 0)
                     ->whereNot('cuttings.berat_netto_cutting', 0)
-                    ->whereNot('cuttings.susut_cutting', null)
+                    // ->whereNot('cuttings.susut_cutting', null)
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 if ($dataFinishSorting && !$dataFinishCutting) {
@@ -1024,7 +1026,7 @@ class UltravioletController extends Controller
                 /* ->whereNot('sortings.berat_bruto_sorting',0)
                 ->whereNot('sortings.berat_keranjang_sorting',0)
                 ->whereNot('sortings.berat_netto_sorting',0) */
-                ->whereNot('sortings.susut_sorting', null)
+                // ->whereNot('sortings.susut_sorting', null)
                 ->groupBy('sortings.produk_bahan_baku')
                 ->get();
             $dataRejectProductCutting = DB::table('share_lines')
@@ -1036,15 +1038,17 @@ class UltravioletController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->whereIn('cuttings.status', [1, 4, 6])
-                ->whereNot('cuttings.status', 99)
+                ->whereNotIn('cuttings.status', [9, 99])
                 /* ->whereNot('cuttings.berat_bruto_cutting',0)
                 ->whereNot('cuttings.berat_keranjang_cutting',0)
                 ->whereNot('cuttings.berat_netto_cutting',0) */
-                ->whereNot('cuttings.susut_cutting', null)
+                // ->whereNot('cuttings.susut_cutting', null)
                 ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
             $dataRejectProductArray = [];
             $dataRejectProductArray = array_fill_keys(array_keys($dataRejectProductArray), 0);
+            $arrayDataRejectProduct = [];
+            $arrayDataRejectProduct = array_fill_keys(array_keys($arrayDataRejectProduct), 0);
             foreach ($dataRejectProductCutting as $key => $dataRejectProductCutting) {
                 array_push($dataRejectProductArray, [
                     'produk_bahan_baku' => $dataRejectProductCutting->produk_bahan_baku,
@@ -1203,7 +1207,7 @@ class UltravioletController extends Controller
                     /* ->whereNot('sortings.berat_bruto_sorting',0)
                     ->whereNot('sortings.berat_keranjang_sorting',0)
                     ->whereNot('sortings.berat_netto_sorting',0) */
-                    ->whereNot('sortings.susut_sorting', null)
+                    // ->whereNot('sortings.susut_sorting', null)
                     ->pluck('sortings.berat_netto_sorting')
                     ->sum();
                 $dataRejectProductCutting = DB::table('cuttings')
@@ -1217,7 +1221,7 @@ class UltravioletController extends Controller
                     /* ->whereNot('cuttings.berat_bruto_cutting',0)
                     ->whereNot('cuttings.berat_keranjang_cutting',0)
                     ->whereNot('cuttings.berat_netto_cutting',0) */
-                    ->whereNot('cuttings.susut_cutting', null)
+                    // ->whereNot('cuttings.susut_cutting', null)
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 if ($dataRejectProductSorting && !$dataRejectProductCutting) {
@@ -1692,7 +1696,7 @@ class UltravioletController extends Controller
                 ->whereNot('sortings.berat_bruto_sorting', 0)
                 ->whereNot('sortings.berat_keranjang_sorting', 0)
                 ->whereNot('sortings.berat_netto_sorting', 0)
-                ->whereNot('sortings.susut_sorting', null)
+                // ->whereNot('sortings.susut_sorting', null)
                 ->groupBy('sortings.produk_bahan_baku')
                 ->get();
             $dataNotUVCutting = DB::table('share_lines')
@@ -1708,7 +1712,7 @@ class UltravioletController extends Controller
                 ->whereNot('cuttings.berat_bruto_cutting', 0)
                 ->whereNot('cuttings.berat_keranjang_cutting', 0)
                 ->whereNot('cuttings.berat_netto_cutting', 0)
-                ->whereNot('cuttings.susut_cutting', null)
+                // ->whereNot('cuttings.susut_cutting', null)
                 ->groupBy('cuttings.produk_bahan_baku')
                 ->get();
             $dataNotUltravioletArray = [];
@@ -1821,7 +1825,7 @@ class UltravioletController extends Controller
                     ->whereNot('sortings.berat_bruto_sorting', 0)
                     ->whereNot('sortings.berat_keranjang_sorting', 0)
                     ->whereNot('sortings.berat_netto_sorting', 0)
-                    ->whereNot('sortings.susut_sorting', null)
+                    // ->whereNot('sortings.susut_sorting', null)
                     ->pluck('sortings.berat_netto_sorting')
                     ->sum();
                 $dataNotUVCutting = DB::table('cuttings')
@@ -1835,7 +1839,7 @@ class UltravioletController extends Controller
                     ->whereNot('cuttings.berat_bruto_cutting', 0)
                     ->whereNot('cuttings.berat_keranjang_cutting', 0)
                     ->whereNot('cuttings.berat_netto_cutting', 0)
-                    ->whereNot('cuttings.susut_cutting', null)
+                    // ->whereNot('cuttings.susut_cutting', null)
                     ->pluck('cuttings.berat_netto_cutting')
                     ->sum();
                 if ($dataNotUVSorting && !$dataNotUVCutting) {

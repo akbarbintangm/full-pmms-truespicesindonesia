@@ -1700,7 +1700,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->whereIn('ultraviolets.status_ultraviolet', [93])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                    ->select('ultraviolets.no_bagian', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode')
+                    ->select('ultraviolets.no_bagian', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
                     ->first();
                 /* $pluckProductName = abbreviate($product);
                 $setProductCode = Str::upper($pluckProductName);
@@ -1984,7 +1984,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->whereIn('ultraviolets.status_ultraviolet', [93])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode')
+                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
                     ->first();
                 /* $pluckProductName = abbreviate($product);
                 $setProductCode = Str::upper($pluckProductName);
@@ -2269,7 +2269,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->whereIn('ultraviolets.status_ultraviolet', [93])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode')
+                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
                     ->first();
                 /* $pluckProductName = abbreviate($product);
                 $setProductCode = Str::upper($pluckProductName);

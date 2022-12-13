@@ -98,30 +98,12 @@ class ProductionReportsSummary implements FromView, WithStyles
 
     public function view(): View
     {
-        $labels = DB::table('labels')
-            ->where('id',$this->label)
-            ->select('labels.*')
-            ->first();
-        $production = DB::table('productions')
-            ->where('id',$this->production)
-            ->select('productions.*')
-            ->first();
-        $rawMaterials = DB::table('raw_materials')
-            ->where('id',$labels->id_bahan_baku)
-            ->select('raw_materials.*')
-            ->first();
-        $supplier = DB::table('suppliers')
-            ->where('id',$labels->id_supplier)
-            ->select('suppliers.*')
-            ->first();
-        $shift = DB::table('shifts')
-            ->where('id',$this->shift)
-            ->select('shifts.*')
-            ->first();
-        $supervisor = DB::table('users')
-            ->where('id',$this->supervisor)
-            ->select('users.*')
-            ->first();
+        $labels = DB::table('labels')->where('id',$this->label)->select('labels.*')->first();
+        $production = DB::table('productions')->where('id',$this->production)->select('productions.*')->first();
+        $rawMaterials = DB::table('raw_materials')->where('id',$labels->id_bahan_baku)->select('raw_materials.*')->first();
+        $supplier = DB::table('suppliers')->where('id',$labels->id_supplier)->select('suppliers.*')->first();
+        $shift = DB::table('shifts')->where('id',$this->shift)->select('shifts.*')->first();
+        $supervisor = DB::table('users')->where('id',$this->supervisor)->select('users.*')->first();
         $getDate = DB::table('share_lines')->where('id_production',$this->production)->where('id_label',$this->label)->where('id_supervisor',$this->supervisor)->where('shift',$this->shift)->pluck('created_at')->first();
         $totalManPower = 0;
         $workHours = 0;
@@ -194,7 +176,11 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
             ->sum();
-        $subTotalProductPercentSorting = number_format($subTotalProductNettoSorting/$sumCrackingByLabelAndShift*100,2);
+        if($subTotalProductNettoSorting) {
+            $subTotalProductPercentSorting = number_format($subTotalProductNettoSorting/$sumCrackingByLabelAndShift*100,2);
+        } else {
+            $subTotalProductPercentSorting = number_format(0,2);
+        }
         $subTotalByProductNettoSorting = DB::table('sortings')
             ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
             //->where('sortings.id_share_line', $this->share_line)
@@ -206,9 +192,18 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
             ->sum();
-        $subTotalByProductPercentSorting = number_format($subTotalByProductNettoSorting/$sumCrackingByLabelAndShift*100,2);
-        $finalSumShrinkSorting = ($sumCrackingByLabelAndShift - ($subTotalProductNettoSorting + $subTotalByProductNettoSorting));
-        $calcPercentsShrinkSorting = number_format($finalSumShrinkSorting/$sumCrackingByLabelAndShift*100,2);
+        if($subTotalByProductNettoSorting) {
+            $subTotalByProductPercentSorting = number_format($subTotalByProductNettoSorting/$sumCrackingByLabelAndShift*100,2);
+        } else {
+            $subTotalByProductPercentSorting = number_format(0,2);
+        }
+        if($subTotalProductNettoSorting && $subTotalByProductNettoSorting) {
+            $finalSumShrinkSorting = ($sumCrackingByLabelAndShift - ($subTotalProductNettoSorting + $subTotalByProductNettoSorting));
+            $calcPercentsShrinkSorting = number_format($finalSumShrinkSorting/$sumCrackingByLabelAndShift*100,2);
+        } else {
+            $finalSumShrinkSorting = number_format(0,2);
+            $calcPercentsShrinkSorting = number_format(0,2);
+        }
         if($finalSumShrinkSorting && $calcPercentsShrinkSorting) {
             $getDataSortingProduct = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
@@ -412,8 +407,13 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
-            $subTotalProductNettoCutting = $subTotalProductDustNettoCutting+$subTotalProductTracingNettoCutting+$subTotalProductFinishNettoCutting;
-            $subTotalProductPercentCutting = number_format($subTotalProductNettoCutting/$dataInputTotalWeightCutting*100,2);
+            if($subTotalProductDustNettoCutting && $subTotalProductTracingNettoCutting && $subTotalProductFinishNettoCutting) {
+                $subTotalProductNettoCutting = $subTotalProductDustNettoCutting+$subTotalProductTracingNettoCutting+$subTotalProductFinishNettoCutting;
+                $subTotalProductPercentCutting = number_format($subTotalProductNettoCutting/$dataInputTotalWeightCutting*100,2);
+            } else {
+                $subTotalProductNettoCutting = 0;
+                $subTotalProductPercentCutting = number_format(0,2);
+            }
             $subTotalByProductNettoCutting = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
                 //->where('cuttings.id_share_line', $this->share_line)
@@ -429,9 +429,18 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();
-            $subTotalByProductPercentCutting = number_format($subTotalByProductNettoCutting/$dataInputTotalWeightCutting*100,2);
-            $finalSumShrinkCutting = ($dataInputTotalWeightCutting - ($subTotalProductNettoCutting + $subTotalByProductNettoCutting));
-            $calcPercentsShrinkCutting = number_format($finalSumShrinkCutting/$dataInputTotalWeightCutting*100,2);
+            if($subTotalByProductNettoCutting) {
+                $subTotalByProductPercentCutting = number_format($subTotalByProductNettoCutting/$dataInputTotalWeightCutting*100,2);
+            } else {
+                $subTotalByProductPercentCutting = number_format(0,2);
+            }
+            if(($subTotalProductDustNettoCutting && $subTotalProductTracingNettoCutting && $subTotalProductFinishNettoCutting) && $subTotalByProductNettoCutting) {
+                $finalSumShrinkCutting = ($dataInputTotalWeightCutting - ($subTotalProductNettoCutting + $subTotalByProductNettoCutting));
+                $calcPercentsShrinkCutting = number_format($finalSumShrinkCutting/$dataInputTotalWeightCutting*100,2);
+            } else {
+                $finalSumShrinkCutting = number_format(0,2);
+                $calcPercentsShrinkCutting = number_format(0,2);
+            }
             $getDataCuttingTracingProduct = DB::table('cuttings')
                 ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
                 //->where('cuttings.id_share_line', $this->share_line)
@@ -867,41 +876,49 @@ class ProductionReportsSummary implements FromView, WithStyles
         $dataUltravioletProduct = array_fill_keys(array_keys($dataUltravioletProduct), 0);
         $dataUltravioletByProduct = [];
         $dataUltravioletByProduct = array_fill_keys(array_keys($dataUltravioletByProduct), 0);
-        $dataFinishSorting = DB::table('sortings')
-            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-            //->where('sortings.status_sorting',1)
-            //->where('sortings.id_share_line', $this->share_line)
-            ->where('sortings.id_production', $this->production)
-            ->where('sortings.id_label', $this->label)
-            ->whereIn('sortings.status',[/* 0, */3])
-            ->whereNotIn('sortings.status',[95,96,97,98,99])
-            ->whereNot('sortings.berat_bruto_sorting',0)
-            ->whereNot('sortings.berat_keranjang_sorting',0)
-            ->whereNot('sortings.berat_netto_sorting',0)
-            ->whereNot('sortings.susut_sorting',null)
+        // $dataFinishSorting = DB::table('sortings')
+        //     ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+        //     //->where('sortings.status_sorting',1)
+        //     //->where('sortings.id_share_line', $this->share_line)
+        //     ->where('sortings.id_production', $this->production)
+        //     ->where('sortings.id_label', $this->label)
+        //     ->whereIn('sortings.status',[/* 0, */3,9])
+        //     ->whereNotIn('sortings.status',[95,96,97,98,99])
+        //     ->where('share_lines.shift',$this->shift)
+        //     ->where('share_lines.id_supervisor',$this->supervisor)
+        //     ->pluck('sortings.berat_netto_sorting')
+        //     ->sum();
+        // $dataFinishCutting = DB::table('cuttings')
+        //     ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
+        //     //->where('cuttings.status_sorting',1)
+        //     //->where('cuttings.id_share_line', $this->share_line)
+        //     ->where('cuttings.id_production', $this->production)
+        //     ->where('cuttings.id_label', $this->label)
+        //     //->whereIn('cuttings.status',[/* 1, */3])
+        //     ->whereIn('cuttings.status',[4,3])
+        //     ->whereNotIn('cuttings.status',[95,96,97,98,99])
+        //     ->where('share_lines.shift',$this->shift)
+        //     ->where('share_lines.id_supervisor',$this->supervisor)
+        //     ->pluck('cuttings.berat_netto_cutting')
+        //     ->sum();
+        // if($dataFinishSorting && $dataFinishCutting) {
+        //     $calcFinishUltraviolet = $dataFinishSorting + $dataFinishCutting;
+        // } else {
+        //     $calcFinishUltraviolet = 0;
+        // }
+        $getCalcFinishUltraviolet = DB::table('ultraviolets')
+            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+            //->where('ultraviolets.id_share_line', $this->share_line)
+            ->where('ultraviolets.id_production', $this->production)
+            ->where('ultraviolets.id_label', $this->label)
+            ->whereIn('ultraviolets.status_sorting',[1,0])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
-            ->pluck('sortings.berat_netto_sorting')
+            ->pluck('ultraviolets.berat_netto_ultraviolet')
             ->sum();
-        $dataFinishCutting = DB::table('cuttings')
-            ->join('share_lines', 'share_lines.id', 'cuttings.id_share_line')
-            //->where('cuttings.status_sorting',1)
-            //->where('cuttings.id_share_line', $this->share_line)
-            ->where('cuttings.id_production', $this->production)
-            ->where('cuttings.id_label', $this->label)
-            //->whereIn('cuttings.status',[/* 1, */3])
-            ->whereIn('cuttings.status',[4,3])
-            ->whereNotIn('cuttings.status',[95,96,97,98,99])
-            ->whereNot('cuttings.berat_bruto_cutting',0)
-            ->whereNot('cuttings.berat_keranjang_cutting',0)
-            ->whereNot('cuttings.berat_netto_cutting',0)
-            // ->whereNot('cuttings.susut_cutting',null)
-            ->where('share_lines.shift',$this->shift)
-            ->where('share_lines.id_supervisor',$this->supervisor)
-            ->pluck('cuttings.berat_netto_cutting')
-            ->sum();
-        if($dataFinishSorting && $dataFinishCutting) {
-            $calcFinishUltraviolet = $dataFinishSorting + $dataFinishCutting;
+        if($getCalcFinishUltraviolet) {
+            $calcFinishUltraviolet = $getCalcFinishUltraviolet;
         } else {
             $calcFinishUltraviolet = 0;
         }
