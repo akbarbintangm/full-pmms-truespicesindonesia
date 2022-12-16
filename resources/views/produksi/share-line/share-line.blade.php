@@ -1657,7 +1657,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -1670,7 +1670,7 @@
                                 //error.play();
                                 //clearconsole();
                             } else if (data.code == 1) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadDotsNotifications();
                                 //getLabel();
@@ -1743,7 +1743,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -1756,7 +1756,7 @@
                                 //error.play();
                                 //clearconsole();
                             } else if (data.code == 1) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadDotsNotifications();
                                 resetInputForm();
@@ -1805,7 +1805,7 @@
                                 beforeSend: function() {},
                                 success: function(data) {
                                     if (data.code == 0) {
-                                        $('.table-share-line').DataTable().ajax.reload(null,
+                                        $('.table-share-all').DataTable().ajax.reload(null,
                                             false);
                                         reloadCountShareLine();
                                         Swal.fire({
@@ -1819,7 +1819,7 @@
                                         //error.play();
                                         //clearconsole();
                                     } else if (data.code == 2) {
-                                        $('.table-share-line').DataTable().ajax.reload(null,
+                                        $('.table-share-all').DataTable().ajax.reload(null,
                                             false);
                                         reloadCountShareLine();
                                         Swal.fire({
@@ -1833,7 +1833,7 @@
                                         //error.play();
                                         //clearconsole();
                                     } else if (data.code == 1) {
-                                        $('.table-share-line').DataTable().ajax.reload(null,
+                                        $('.table-share-all').DataTable().ajax.reload(null,
                                             false);
                                         reloadCountShareLine();
                                         reloadDotsNotifications();
@@ -1873,7 +1873,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1886,7 +1886,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1899,7 +1899,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1912,7 +1912,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1925,7 +1925,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1938,7 +1938,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1951,7 +1951,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1964,7 +1964,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -1977,7 +1977,7 @@
                     e.preventDefault();
                     // var id_production = $(this).closest('#modal-sh-next').data('id-production');
                     // var id_label = $(this).closest('#modal-sh-next').data('id-label');
-                    // $('.table-share-line').DataTable().ajax.reload(null, false);
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
                     // reloadTableFinishUV(id_production, id_label);
                     // reloadTableRejectSCUV(id_production, id_label);
                     // reloadTableRejectUV(id_production, id_label);
@@ -2008,7 +2008,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -2025,7 +2025,7 @@
                                     'data-id-production', data.id_production);
                                 $('#modal-sh-next').removeAttr('data-id-label').attr(
                                     'data-id-label', data.id_label);
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadTableFinishUV(data.id_production, data.id_label);
                                 reloadTableRejectSCUV(data.id_production, data.id_label);
@@ -2102,7 +2102,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -2116,7 +2116,7 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
@@ -2170,7 +2170,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -2184,7 +2184,7 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
@@ -2239,7 +2239,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -2253,7 +2253,7 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
@@ -2299,7 +2299,7 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -2312,7 +2312,7 @@
                                 //error.play();
                                 //clearconsole();
                             } else if (data.code == 1) {
-                                $('.table-share-line').DataTable().ajax.reload(null, false);
+                                $('.table-share-all').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
@@ -2346,7 +2346,7 @@
                     print = print.replace(':idl', id_label);
                     print = print.replace(':id', id);
                     centeredPopup(print, 'myWindow', '1024', '600', 'yes');
-                    $('.table-share-line').DataTable().ajax.reload(null, false);
+                    $('.table-share-all').DataTable().ajax.reload(null, false);
                     reloadCountShareLine();
                     reloadTableFinishUV(id_production, id_label);
                     reloadTableRejectSCUV(id_production, id_label);
@@ -2386,7 +2386,7 @@
                     // url = url.replace(':label', label);
                     location.href = url;
                     $('.button-close-modal').trigger('click');
-                    $('.table-share-line').DataTable().ajax.reload(null, false);
+                    $('.table-share-all').DataTable().ajax.reload(null, false);
                     reloadCountLabel();
                     reloadDotsNotifications();
                     resetInputForm();

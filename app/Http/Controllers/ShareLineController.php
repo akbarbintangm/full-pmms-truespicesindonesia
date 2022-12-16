@@ -969,6 +969,24 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;
                 $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
+                $getDataSHFinish = DB::table('ultraviolets')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.no_bagian', $tableSHFinish->no_bagian - 1)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->whereIn('ultraviolets.status_ultraviolet', [93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                    ->pluck('ultraviolets.hasil_bagi_karung')
+                    ->first();
+                if ($getDataSHFinish) {
+                    $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish;
+                } else {
+                    $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = 0;
+                }
                 $dataReturnSHFinish['label_ultraviolet'] = $tableSHFinish->label_ultraviolet;
                 $dataReturnSHFinish['total_berat'] = $tableSHFinish->total_berat;
                 $dataReturnSHFinish['sisa_hasil_berat'] = $tableSHFinish->sisa_hasil_berat;
@@ -981,7 +999,24 @@ class ShareLineController extends Controller
                 $result = View::make('components.production.share-line.sh.finish.result', $dataReturnSHFinish);
                 $printed = View::make('components.production.share-line.sh.finish.printed', $dataReturnSHFinish);
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
-                $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
+                $getDataSHFinish = DB::table('ultraviolets')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.id', $tableSHFinish->id)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->whereIn('ultraviolets.status_ultraviolet', [93])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                    ->pluck('ultraviolets.no_bagian')
+                    ->first();
+                if ($getDataSHFinish == 1) {
+                    $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
+                } else {
+                    $reset = '';
+                }
                 $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
                 array_push($dataSHFinish, [
                     'number' => "$number",
@@ -1031,24 +1066,26 @@ class ShareLineController extends Controller
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
                     ->select('ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.ketentuan_karung')
                     ->first();
-                if ($getDataSHFinish) {
-                    $totalWeight = $totalWeightOld + $getDataSHFinish->sisa_hasil_berat_sh;
-                    $sackWeight = $getDataSHFinish->ketentuan_karung;
-                    $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
-                    $totalFinal = number_format($totalWeight - ($getDataSHFinish->ketentuan_karung * $deviationSackForNew), 2);
-                } else {
-                    $totalWeight = $totalWeightOld;
-                    $sackWeight = null;
-                    $totalFinal = 0;
-                }
                 $dataReturnSHFinish['status'] = 'unprinted';
                 $dataReturnSHFinish['id'] = 0;
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinishFromUV->produk_bahan_baku;
                 $dataReturnSHFinish['label_ultraviolet'] = '';
+                $dataReturnSHFinish['user'] = $tableSHFinishFromUV->name;
+                if ($getDataSHFinish) {
+                    $totalWeight = $totalWeightOld/*  + $getDataSHFinish->sisa_hasil_berat_sh */;
+                    $sackWeight = $getDataSHFinish->ketentuan_karung;
+                    $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
+                    $totalFinal = number_format($totalWeight - ($getDataSHFinish->ketentuan_karung * $deviationSackForNew), 2);
+                    $reset = '';
+                } else {
+                    $totalWeight = $totalWeightOld;
+                    $sackWeight = null;
+                    $totalFinal = 0;
+                    $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
+                }
                 $dataReturnSHFinish['total_weight'] = $totalWeight;
                 $dataReturnSHFinish['sack_weight'] = $sackWeight;
                 $dataReturnSHFinish['total_final'] = $totalFinal;
-                $dataReturnSHFinish['user'] = $tableSHFinishFromUV->name;
                 $number = View::make('components.production.share-line.sh.finish.number', $dataReturnSHFinish);
                 $product = View::make('components.production.share-line.sh.finish.product', $dataReturnSHFinish);
                 $label = View::make('components.production.share-line.sh.finish.label', $dataReturnSHFinish);
@@ -1057,7 +1094,6 @@ class ShareLineController extends Controller
                 $result = View::make('components.production.share-line.sh.finish.result', $dataReturnSHFinish);
                 $printed = View::make('components.production.share-line.sh.finish.printed', $dataReturnSHFinish);
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
-                $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
                 $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
                 array_push($dataSHFinish, [
                     'number' => "$number",
@@ -1610,6 +1646,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $product)
                 ->whereIn('ultraviolets.status_ultraviolet', [93])
                 ->pluck('ultraviolets.no_bagian')
                 ->first();
@@ -1728,7 +1765,7 @@ class ShareLineController extends Controller
                 // $explodedLabel = explode('.', $replaceLabel);
                 // $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
                 // $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $sumDataSHForNew = $getSumDataSHFinishBefore + $getDataSHFinish->total_berat;
+                $sumDataSHForNew = $getSumDataSHFinishBefore /* + $getDataSHFinish->total_berat */;
                 $deviationSackForNew = ~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung);
                 $finalSumDeviationSackForNew = number_format($sumDataSHForNew - ($getDataSHFinish->ketentuan_karung * $deviationSackForNew), 2);
                 if ($getDataSHFinish) {
@@ -1736,7 +1773,7 @@ class ShareLineController extends Controller
                         ->insertGetId([
                             'id_production' => $idp,
                             'id_label' => $idl,
-                            'no_bagian' => $getDataSHFinish->no_bagian,
+                            'no_bagian' => $getNumberSH + 1,
                             'produk_bahan_baku' => $product,
                             'berat_bruto_ultraviolet' => 0,
                             'berat_keranjang_ultraviolet' => 0,
@@ -1784,7 +1821,7 @@ class ShareLineController extends Controller
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                             ));
-                        $updateAndDisabledOldDataSHFinish = DB::table('ultraviolets')
+                        /* $updateAndDisabledOldDataSHFinish = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
                             //->where('ultraviolets.status_wip', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
@@ -1800,7 +1837,7 @@ class ShareLineController extends Controller
                                 'status_ultraviolet' => 94,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
-                            ));
+                            )); */
                         $historySHUV = DB::table('histories')
                             ->insert([
                                 'name_history' => 'Add Remaining of UV',
@@ -2417,9 +2454,14 @@ class ShareLineController extends Controller
                             'sisa_hasil_berat_sh' => $getDataUVForUpdate->sisa_hasil_berat
                         ));
                 }
-                $deleteOldDataSH = DB::table('ultraviolets')
+                /* $deleteOldDataSH = DB::table('ultraviolets')
                     ->where('ultraviolets.produk_bahan_baku', $getDataSH->produk_bahan_baku)
                     ->where('ultraviolets.status_ultraviolet', 94)
+                    ->delete(); */
+                $deleteOldDataSH = DB::table('ultraviolets')
+                    ->where('ultraviolets.produk_bahan_baku', $getDataSH->produk_bahan_baku)
+                    ->where('ultraviolets.status_ultraviolet', 93)
+                    ->whereNot('ultraviolets.id', $id)
                     ->delete();
             }
             $deleteDataSH = DB::table('ultraviolets')
@@ -2475,6 +2517,24 @@ class ShareLineController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now()
             ];
+            $getDataSHFinish = DB::table('ultraviolets')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.no_bagian', $printAllSHLabel->no_bagian - 1)
+                ->where('ultraviolets.produk_bahan_baku', $printAllSHLabel->produk_bahan_baku)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [93])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                ->pluck('ultraviolets.hasil_bagi_karung')
+                ->first();
+            if ($getDataSHFinish) {
+                $dataSHFinishBefore = $getDataSHFinish;
+            } else {
+                $dataSHFinishBefore = 1;
+            }
             for ($value = 0; $value < $printAllSHLabel->hasil_bagi_karung; $value++) {
                 $explodedLabelNew = DB::table('ultraviolets')
                     ->where('ultraviolets.id', $arrayData)
@@ -2519,8 +2579,8 @@ class ShareLineController extends Controller
                 $dataReturnLabel[] = [
                     'produk_bahan_baku' => $explodedProductNew,
                     'ketentuan_karung' => $explodedWeightNew,
-                    'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
-                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1
+                    'label_ultraviolet' => $explodedLabelNew . '/' . $value + $printAllSHLabel->hasil_bagi_karung + $dataSHFinishBefore,
+                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + $printAllSHLabel->hasil_bagi_karung + $dataSHFinishBefore
                 ];
             }
         } else {
