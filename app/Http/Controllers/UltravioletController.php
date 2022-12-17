@@ -35,6 +35,7 @@ class UltravioletController extends Controller
             97 in Ultraviolets Transfer Merging
             96 in Ultraviolets Transfer Merging moved to Finish
             95 in Ultraviolets Passed Product Just for Print
+            92 in Ultraviolets Remaining Result on Packed Product For WIP (not in UV, but in Share Line)
             93 in Ultraviolets Remaining Result on Product For WIP (not in UV, but in Share Line)
             94 in Ultraviolets Disabled Remaining Result on Product For History (not in UV, but in Share Line)
     */

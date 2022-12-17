@@ -545,6 +545,9 @@
                                     <li class="nav-item">
                                         <a class="nav-link tab-sh-history-toggler" data-toggle="tab" href="#tab-sh-history">History</a>
                                     </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link tab-sh-packing-toggler" data-toggle="tab" href="#tab-sh-packing">Packing</a>
+                                    </li>
                                 </ul>
                                 <div class="tab-content">
                                     <div class="tab-pane active" id="tab-sh-finish">
@@ -685,6 +688,28 @@
                                                     </table>
                                                 </div>
                                             </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane active" id="tab-sh-packing">
+                                        <div class="table-responsive">
+                                            <table class="display table w-100 table-sh-packing table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        {{-- <th class="text-center">No.</th> --}}
+                                                        <th class="text-center">By Product</th>
+                                                        <th class="text-center">Label (Y)</th>
+                                                        {{-- <th class="text-center">Copy</th> --}}
+                                                        <th class="text-center">Sisa Hasil (Kg)</th>
+                                                        <th class="text-center">Ketentuan Karung</th>
+                                                        <th class="text-center">Hasil</th>
+                                                        <th class="text-center">Printed By</th>
+                                                        <th class="text-center">Save</th>
+                                                        <th class="text-center">Reset</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="table-body">
+                                                </tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
@@ -836,6 +861,81 @@
                     },
                     success: function(data) {
                         table_sh_finish = $('.table-sh-finish').DataTable({
+                            data: data,
+                            columns: [{
+                                    data: 'product',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'label',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'remaining_result',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'sack',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'result',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'printed',
+                                    orderable: true,
+                                    searchable: true
+                                },
+                                {
+                                    data: 'save',
+                                    orderable: false,
+                                    searchable: false
+                                },
+                                {
+                                    data: 'reset',
+                                    orderable: false,
+                                    searchable: false
+                                },
+                            ]
+                        });
+                    },
+                    'rowsGroup': [0, 3, 4, 5, 6, 7],
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            }
+
+            function reloadTablePackingUV(idp, idl) {
+                $.ajaxSetup({
+                    headers: {
+                        'csrftoken': '{{ csrf_token() }}'
+                    }
+                });
+                var token = '{{ Session::token() }}';
+                var url_sh_packing = '{{ route('sh-packing-ultraviolet', [':idp', ':idl']) }}';
+                url_sh_packing = url_sh_packing.replace(':idp', idp);
+                url_sh_packing = url_sh_packing.replace(':idl', idl);
+                $.ajax({
+                    url: url_sh_packing,
+                    method: 'GET',
+                    _token: token,
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {
+                        var table_sh_packing = $('.table-sh-packing').DataTable();
+                        table_sh_packing.destroy();
+                    },
+                    success: function(data) {
+                        table_sh_packing = $('.table-sh-packing').DataTable({
                             data: data,
                             columns: [{
                                     data: 'product',
@@ -1880,6 +1980,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-reject-toggler', function(e) {
@@ -1893,6 +1994,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-history-toggler', function(e) {
@@ -1906,6 +2008,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-sorting-cutting-toggler', function(e) {
@@ -1919,6 +2022,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-ultraviolet-toggler', function(e) {
@@ -1932,6 +2036,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-ultraviolet-toggler', function(e) {
@@ -1945,6 +2050,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-history-finish-toggler', function(e) {
@@ -1958,6 +2064,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-history-reject-toggler', function(e) {
@@ -1971,6 +2078,7 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $(document).on('click', '.tab-sh-history-sorting-cutting-toggler', function(e) {
@@ -1984,6 +2092,21 @@
                     // reloadTableHistoryFinishUV(id_production, id_label);
                     // reloadTableHistoryRejectUV(id_production, id_label);
                     // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
+                    reloadCountShareLine();
+                });
+                $(document).on('click', '.tab-sh-packing-toggler', function(e) {
+                    e.preventDefault();
+                    // var id_production = $(this).closest('#modal-sh-next').data('id-production');
+                    // var id_label = $(this).closest('#modal-sh-next').data('id-label');
+                    // $('.table-share-all').DataTable().ajax.reload(null, false);
+                    // reloadTableFinishUV(id_production, id_label);
+                    // reloadTableRejectSCUV(id_production, id_label);
+                    // reloadTableRejectUV(id_production, id_label);
+                    // reloadTableHistoryFinishUV(id_production, id_label);
+                    // reloadTableHistoryRejectUV(id_production, id_label);
+                    // reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    // reloadTablePackingUV(id_production, id_label);
                     reloadCountShareLine();
                 });
                 $('.sh-next').attr('disabled', 'disabled');
@@ -2033,6 +2156,7 @@
                                 reloadTableHistoryFinishUV(data.id_production, data.id_label);
                                 reloadTableHistoryRejectUV(data.id_production, data.id_label);
                                 reloadTableHistorySortingCuttingUV(data.id_production, data.id_label);
+                                reloadTablePackingUV(data.id_production, data.id_label);
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',

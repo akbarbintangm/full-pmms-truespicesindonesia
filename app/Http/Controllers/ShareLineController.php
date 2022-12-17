@@ -950,7 +950,7 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
                 ->where('ultraviolets.id_label', $idl)
-                ->whereNotIn('ultraviolets.status_ultraviolet', [93, 94, 96, 97, 98, 99])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
                 ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
                 ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
                 ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
@@ -1047,7 +1047,7 @@ class ShareLineController extends Controller
                     //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label', $idl)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromUV->produk_bahan_baku)
-                    ->whereNotIn('ultraviolets.status_ultraviolet', [93, 94, 96, 97, 98, 99])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
                     ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
                     ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
                     ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
@@ -1077,6 +1077,201 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['label_ultraviolet'] = '';
                 $dataReturnSHFinish['user'] = $tableSHFinishFromUV->name;
                 $dataReturnSHFinish['created_at'] = $tableSHFinishFromUV->created_at;
+                if ($getDataSHFinish) {
+                    $totalWeight = $totalWeightOld/*  + $getDataSHFinish->sisa_hasil_berat_sh */;
+                    $sackWeight = $getDataSHFinish->ketentuan_karung;
+                    $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
+                    $totalFinal = number_format($totalWeight - ($getDataSHFinish->ketentuan_karung * $deviationSackForNew), 2);
+                    $reset = '';
+                } else {
+                    $totalWeight = $totalWeightOld;
+                    $sackWeight = null;
+                    $totalFinal = 0;
+                    $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
+                }
+                $dataReturnSHFinish['total_weight'] = $totalWeight;
+                $dataReturnSHFinish['sack_weight'] = $sackWeight;
+                $dataReturnSHFinish['total_final'] = $totalFinal;
+                $number = View::make('components.production.share-line.sh.finish.number', $dataReturnSHFinish);
+                $product = View::make('components.production.share-line.sh.finish.product', $dataReturnSHFinish);
+                $label = View::make('components.production.share-line.sh.finish.label', $dataReturnSHFinish);
+                $remainingResult = View::make('components.production.share-line.sh.finish.remaining-result', $dataReturnSHFinish);
+                $sack = View::make('components.production.share-line.sh.finish.sack', $dataReturnSHFinish);
+                $result = View::make('components.production.share-line.sh.finish.result', $dataReturnSHFinish);
+                $printed = View::make('components.production.share-line.sh.finish.printed', $dataReturnSHFinish);
+                $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
+                $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
+                array_push($dataSHFinish, [
+                    'number' => "$number",
+                    'product' => "$product",
+                    'label' => "$label",
+                    'remaining_result' => "$remainingResult",
+                    'sack' => "$sack",
+                    'result' => "$result",
+                    'printed' => "$printed",
+                    'save' => "$save",
+                    'reset' => "$reset",
+                    'copy' => "$copy",
+                    'code' => 1
+                ]);
+            }
+            return json_encode($dataSHFinish);
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function all_packing_sh(Request $request, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $tableSHFinish = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->select('ultraviolets.*', 'users1.name')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [92])
+                ->get();
+            $tableSHFinishFromSHFinish = DB::table('ultraviolets')
+                ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
+                ->select('ultraviolets.*', 'users1.name')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [93])
+                ->whereNotIn('ultraviolets.status_ultraviolet', [0, 1, 92, 94, 96, 97, 98, 99])
+                ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                ->whereNot('ultraviolets.susut_ultraviolet', null)
+                ->whereNot('ultraviolets.total_berat', null)
+                // ->whereNot('ultraviolets.ketentuan_karung',null)
+                // ->whereNot('ultraviolets.hasil_bagi_karung',null)
+                ->whereNot('ultraviolets.sisa_hasil_berat', null)
+                ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                ->groupBy('ultraviolets.produk_bahan_baku')
+                ->get();
+            $dataSHFinish = [];
+            foreach ($tableSHFinish as $key => $tableSHFinish) {
+                $dataReturnSHFinish['status'] = 'printed';
+                $dataReturnSHFinish['id'] = $tableSHFinish->id;
+                $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
+                $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;
+                $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
+                $getDataSHFinish = DB::table('ultraviolets')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.no_bagian', $tableSHFinish->no_bagian - 1)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->whereIn('ultraviolets.status_ultraviolet', [92])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                    ->pluck('ultraviolets.hasil_bagi_karung')
+                    ->first();
+                if ($getDataSHFinish) {
+                    if($tableSHFinish->no_bagian == 2) {
+                        $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish;
+                    } else if($tableSHFinish->no_bagian > 2) {
+                        $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish + $tableSHFinish->hasil_bagi_karung + 1;
+                    }
+                } else {
+                    $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = 0;
+                }
+                $dataReturnSHFinish['label_ultraviolet'] = $tableSHFinish->label_ultraviolet;
+                $dataReturnSHFinish['total_berat'] = $tableSHFinish->total_berat;
+                $dataReturnSHFinish['sisa_hasil_berat'] = $tableSHFinish->sisa_hasil_berat;
+                $dataReturnSHFinish['user'] = $tableSHFinish->name;
+                $dataReturnSHFinish['created_at'] = $tableSHFinish->created_at;
+                $number = View::make('components.production.share-line.sh.finish.number', $dataReturnSHFinish);
+                $product = View::make('components.production.share-line.sh.finish.product', $dataReturnSHFinish);
+                $label = View::make('components.production.share-line.sh.finish.label', $dataReturnSHFinish);
+                $remainingResult = View::make('components.production.share-line.sh.finish.remaining-result', $dataReturnSHFinish);
+                $sack = View::make('components.production.share-line.sh.finish.sack', $dataReturnSHFinish);
+                $result = View::make('components.production.share-line.sh.finish.result', $dataReturnSHFinish);
+                $printed = View::make('components.production.share-line.sh.finish.printed', $dataReturnSHFinish);
+                $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
+                $getDataSHFinish = DB::table('ultraviolets')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.id', $tableSHFinish->id)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->whereIn('ultraviolets.status_ultraviolet', [92])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                    ->pluck('ultraviolets.no_bagian')
+                    ->first();
+                if ($getDataSHFinish == 1) {
+                    $reset = View::make('components.production.share-line.sh.finish.reset', $dataReturnSHFinish);
+                } else {
+                    $reset = '';
+                }
+                $copy = View::make('components.production.share-line.sh.finish.copy', $dataReturnSHFinish);
+                array_push($dataSHFinish, [
+                    'number' => "$number",
+                    'product' => "$product",
+                    'label' => "$label",
+                    'remaining_result' => "$remainingResult",
+                    'sack' => "$sack",
+                    'result' => "$result",
+                    'printed' => "$printed",
+                    'save' => "$save",
+                    'reset' => "$reset",
+                    'copy' => "$copy",
+                    'code' => 1
+                ]);
+            }
+            foreach ($tableSHFinishFromSHFinish as $key => $tableSHFinishFromSHFinish) {
+                $totalWeightOld = DB::table('ultraviolets')
+                    ->select('ultraviolets.*')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromSHFinish->produk_bahan_baku)
+                    ->whereIn('ultraviolets.status_ultraviolet', [93])
+                    ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                    ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                    ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                    ->whereNot('ultraviolets.susut_ultraviolet', null)
+                    ->whereNot('ultraviolets.total_berat', null)
+                    //->whereNot('ultraviolets.ketentuan_karung',null)
+                    //->whereNot('ultraviolets.hasil_bagi_karung',null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat', null)
+                    ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                    ->pluck('ultraviolets.sisa_hasil_berat_sh')
+                    ->sum();
+                $getDataSHFinish = DB::table('ultraviolets')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromSHFinish->produk_bahan_baku)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->whereIn('ultraviolets.status_ultraviolet', [92])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                    ->select('ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.ketentuan_karung')
+                    ->first();
+                $dataReturnSHFinish['status'] = 'unprinted';
+                $dataReturnSHFinish['id'] = 0;
+                $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinishFromSHFinish->produk_bahan_baku;
+                $dataReturnSHFinish['label_ultraviolet'] = '';
+                $dataReturnSHFinish['user'] = $tableSHFinishFromSHFinish->name;
+                $dataReturnSHFinish['created_at'] = $tableSHFinishFromSHFinish->created_at;
                 if ($getDataSHFinish) {
                     $totalWeight = $totalWeightOld/*  + $getDataSHFinish->sisa_hasil_berat_sh */;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
@@ -1659,8 +1854,8 @@ class ShareLineController extends Controller
                 ->where('ultraviolets.produk_bahan_baku', $product)
                 ->whereIn('ultraviolets.status_ultraviolet', [93])
                 ->latest('ultraviolets.created_at')
-                ->select('ultraviolets.no_bagian')
-                ->get();
+                ->pluck('ultraviolets.no_bagian')
+                ->first();
             if($getSumDataSHFinishBeforeFromUV == $weight) {
                 $getSumDataSHFinishBefore = $getSumDataSHFinishBeforeFromUV;
             } else {
@@ -1841,6 +2036,293 @@ class ShareLineController extends Controller
                             //->where('ultraviolets.id_production',$idp)
                             ->where('ultraviolets.id_label', $idl)
                             ->whereIn('ultraviolets.status_ultraviolet', [93])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                            ->whereNot('ultraviolets.id', $addNewDataSHFinish)
+                            ->update(array(
+                                'sisa_hasil_berat_sh' => null,
+                                'status_ultraviolet' => 94,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            )); */
+                        $historySHUV = DB::table('histories')
+                            ->insert([
+                                'name_history' => 'Add Remaining of UV',
+                                'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ]);
+                        return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                    }
+                }
+            }
+        } else {
+            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function add_packing_sh(Request $request, $idp, $idl)
+    {
+        if ($request->ajax()) {
+            $product = $request['product'];
+            $sack = $request['sack'];
+            $weight = $request['weight'];
+            $getDataUVFinish = DB::table('ultraviolets')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $product)
+                ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                ->whereNot('ultraviolets.susut_ultraviolet', null)
+                //->whereNot('ultraviolets.ketentuan_karung',null)
+                //->whereNot('ultraviolets.hasil_bagi_karung',null)
+                //->whereNot('ultraviolets.sisa_hasil_berat',null)
+                ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                ->select('ultraviolets.*')
+                ->first();
+            $getSumDataSHFinishBeforeFromUV = DB::table('ultraviolets')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $product)
+                ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                ->whereNot('ultraviolets.susut_ultraviolet', null)
+                //->whereNot('ultraviolets.ketentuan_karung',null)
+                //->whereNot('ultraviolets.hasil_bagi_karung',null)
+                //->whereNot('ultraviolets.sisa_hasil_berat',null)
+                ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                ->pluck('ultraviolets.sisa_hasil_berat_sh')
+                ->sum();
+            //$newDate = Carbon::now()->format('dmy');
+            $pluckShareLine = 'SH';
+            $setCodeIO = 'i';
+            $pluckShift = '1';
+            $replaceLabel = str_replace(['/'], '.', $getDataUVFinish->label_ultraviolet);
+            $explodedLabel = explode('.', $replaceLabel);
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+            $checkDataSHFinish = DB::table('ultraviolets')
+                ->select('ultraviolets.*')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->whereIn('ultraviolets.status_ultraviolet', [92])
+                ->where('ultraviolets.produk_bahan_baku', $product)
+                ->first();
+            $getNumberSH = DB::table('ultraviolets')
+                //->where('ultraviolets.status', 0)
+                //->where('ultraviolets.status_wip', 0)
+                ->where('ultraviolets.status_sorting', 1)
+                ->where('ultraviolets.status_final', 1)
+                //->where('ultraviolets.id_production',$idp)
+                ->where('ultraviolets.id_label', $idl)
+                ->where('ultraviolets.produk_bahan_baku', $product)
+                ->whereIn('ultraviolets.status_ultraviolet', [92])
+                ->latest('ultraviolets.created_at')
+                ->pluck('ultraviolets.no_bagian')
+                ->first();
+            if($getSumDataSHFinishBeforeFromUV == $weight) {
+                $getSumDataSHFinishBefore = $getSumDataSHFinishBeforeFromUV;
+            } else {
+                $getSumDataSHFinishBefore = $weight;
+            }
+            if (!$checkDataSHFinish) {
+                $deviationSack = ~~($getSumDataSHFinishBefore / $sack);
+                $finalSumDeviationSack = number_format($getSumDataSHFinishBefore - ($sack * $deviationSack), 2);
+                $addDataSHFinish = DB::table('ultraviolets')
+                    ->insert([
+                        'id_production' => $idp,
+                        'id_label' => $idl,
+                        'no_bagian' => $getNumberSH + 1,
+                        'produk_bahan_baku' => $product,
+                        'berat_bruto_ultraviolet' => 0,
+                        'berat_keranjang_ultraviolet' => 0,
+                        'berat_netto_ultraviolet' => 0,
+                        'susut_ultraviolet' => 0,
+                        'status_sorting' => 1,
+                        'status_final' => 1,
+                        'total_berat' => $getSumDataSHFinishBefore,
+                        'ketentuan_karung' => $sack,
+                        'hasil_bagi_karung' => $deviationSack,
+                        'sisa_hasil_berat' => $finalSumDeviationSack,
+                        'sisa_hasil_berat_sh' => $finalSumDeviationSack,
+                        'status_ultraviolet' => 92,
+                        'label_ultraviolet' => $labelUltravioletSH,
+                        'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
+                        'label_wip' => $labelWIPBarcodeSH,
+                        'status' => 0,
+                        'status_wip' => 0,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                if ($addDataSHFinish) {
+                    $updateRemainingSHForUV = DB::table('ultraviolets')
+                        //->where('ultraviolets.status', 0)
+                        //->where('ultraviolets.status_wip', 0)
+                        ->where('ultraviolets.produk_bahan_baku', $product)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.status_final', 1)
+                        //->where('ultraviolets.id_production',$idp)
+                        ->where('ultraviolets.id_label', $idl)
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                        ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                        ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                        ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                        ->whereNot('ultraviolets.susut_ultraviolet', null)
+                        ->whereNot('ultraviolets.total_berat', null)
+                        // ->whereNot('ultraviolets.ketentuan_karung',null)
+                        // ->whereNot('ultraviolets.hasil_bagi_karung',null)
+                        ->whereNot('ultraviolets.sisa_hasil_berat', null)
+                        ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                        ->update(array(
+                            'sisa_hasil_berat_sh' => null,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                    $historySHUV = DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Add Remaining of UV',
+                            'content_history' => 'Tambah Sisa Hasil ' . $product . ' dari UV.',
+                            'alert_history' => 'success',
+                            'action_history' => 'plus',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    return json_encode(['code' => 1, 'message' => 'Tambah UV Sisa Hasil Berhasil. Produk UV: ' . $product]);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Tambah UV Sisa Hasil Gagal. Produk UV: ' . $product]);
+                }
+            } else {
+                $getDataSHFinish = DB::table('ultraviolets')
+                    //->where('ultraviolets.status', 0)
+                    //->where('ultraviolets.status_wip', 0)
+                    ->where('ultraviolets.produk_bahan_baku', $product)
+                    ->where('ultraviolets.status_sorting', 1)
+                    ->where('ultraviolets.status_final', 1)
+                    //->where('ultraviolets.id_production',$idp)
+                    ->where('ultraviolets.id_label', $idl)
+                    ->whereIn('ultraviolets.status_ultraviolet', [92])
+                    ->whereNotIn('ultraviolets.status_ultraviolet', [94])
+                    ->select('ultraviolets.no_bagian', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
+                    ->first();
+                /* $pluckProductName = abbreviate($product);
+                $setProductCode = Str::upper($pluckProductName);
+                $setCodeFinish = 'Y';
+                $pluckLabel = DB::table('labels')
+                    ->where('labels.id',$idl)
+                    ->pluck('labels.label')
+                    ->first(); */
+                $pluckDate = DB::table('share_lines')
+                    //->where('share_lines.id',$id)
+                    ->where('share_lines.id_production', $idp)
+                    ->where('share_lines.id_label', $idl)
+                    ->pluck('share_lines.created_at')
+                    ->first();
+                //$newDate = Carbon::/* parse($pluckDate) */now()->format('dmy');
+                /* $pluckShareLine = 'SH';
+                $setCodeIO = 'i';
+                $pluckShift = DB::table('share_lines')
+                    //->where('share_lines.id',$id)
+                    ->where('share_lines.id_production',$idp)
+                    ->where('share_lines.id_label',$idl)
+                    ->pluck('share_lines.shift')
+                    ->first(); */
+                // $replaceLabel = str_replace(['/'], '.', $getDataSHFinish->label_ultraviolet);
+                // $explodedLabel = explode('.', $replaceLabel);
+                // $labelUltravioletSHNew = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $explodedLabel[4] . $explodedLabel[5] . '.' . $explodedLabel[6];
+                // $labelUltravioletBarcodeSHNew = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
+                $sumDataSHForNew = $getSumDataSHFinishBefore /* + $getDataSHFinish->total_berat */;
+                $deviationSackForNew = ~~($sumDataSHForNew / $getDataSHFinish->ketentuan_karung);
+                $finalSumDeviationSackForNew = number_format($sumDataSHForNew - ($getDataSHFinish->ketentuan_karung * $deviationSackForNew), 2);
+                if ($getDataSHFinish) {
+                    $addNewDataSHFinish = DB::table('ultraviolets')
+                        ->insertGetId([
+                            'id_production' => $idp,
+                            'id_label' => $idl,
+                            'no_bagian' => $getNumberSH + 1,
+                            'produk_bahan_baku' => $product,
+                            'berat_bruto_ultraviolet' => 0,
+                            'berat_keranjang_ultraviolet' => 0,
+                            'berat_netto_ultraviolet' => 0,
+                            'susut_ultraviolet' => 0,
+                            'status_sorting' => 1,
+                            'status_final' => 1,
+                            'total_berat' => $sumDataSHForNew,
+                            'ketentuan_karung' => $getDataSHFinish->ketentuan_karung,
+                            'hasil_bagi_karung' => $deviationSackForNew,
+                            'sisa_hasil_berat' => $finalSumDeviationSackForNew,
+                            'sisa_hasil_berat_sh' => $finalSumDeviationSackForNew,
+                            'status_ultraviolet' => 92,
+                            'label_ultraviolet' => $getDataSHFinish->label_ultraviolet,
+                            'label_ultraviolet_barcode' => $getDataSHFinish->label_ultraviolet_barcode,
+                            'label_wip' => $getDataSHFinish->label_wip,
+                            'status' => 0,
+                            'status_wip' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    if ($addNewDataSHFinish) {
+                        $updateRemainingSHForUV = DB::table('ultraviolets')
+                            //->where('ultraviolets.status', 0)
+                            //->where('ultraviolets.status_wip', 0)
+                            ->where('ultraviolets.produk_bahan_baku', $product)
+                            ->where('ultraviolets.status_sorting', 1)
+                            ->where('ultraviolets.status_final', 1)
+                            //->where('ultraviolets.id_production',$idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                            ->whereNot('ultraviolets.berat_bruto_ultraviolet', 0)
+                            ->whereNot('ultraviolets.berat_keranjang_ultraviolet', 0)
+                            ->whereNot('ultraviolets.berat_netto_ultraviolet', 0)
+                            ->whereNot('ultraviolets.susut_ultraviolet', null)
+                            ->whereNot('ultraviolets.total_berat', null)
+                            // ->whereNot('ultraviolets.ketentuan_karung',null)
+                            // ->whereNot('ultraviolets.hasil_bagi_karung',null)
+                            ->whereNot('ultraviolets.sisa_hasil_berat', null)
+                            ->whereNot('ultraviolets.sisa_hasil_berat_sh', null)
+                            ->update(array(
+                                'sisa_hasil_berat_sh' => null,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now()
+                            ));
+                        /* $updateAndDisabledOldDataSHFinish = DB::table('ultraviolets')
+                            //->where('ultraviolets.status', 0)
+                            //->where('ultraviolets.status_wip', 0)
+                            ->where('ultraviolets.produk_bahan_baku', $product)
+                            ->where('ultraviolets.status_sorting', 1)
+                            ->where('ultraviolets.status_final', 1)
+                            //->where('ultraviolets.id_production',$idp)
+                            ->where('ultraviolets.id_label', $idl)
+                            ->whereIn('ultraviolets.status_ultraviolet', [92])
                             ->whereNotIn('ultraviolets.status_ultraviolet', [94])
                             ->whereNot('ultraviolets.id', $addNewDataSHFinish)
                             ->update(array(

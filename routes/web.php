@@ -314,6 +314,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}/history', 'all_history_sorting_cutting_sh')->name('sh-history-sorting-cutting-ultraviolet');
         Route::get('/share-line/sh/finish/all/{idp}/{idl}', 'all_finish_sh')->name('sh-finish-ultraviolet');
         Route::get('/share-line/sh/finish/all/{idp}/{idl}/add', 'add_finish_sh')->name('add-sh-finish-ultraviolet');
+        Route::get('/share-line/sh/packing/all/{idp}/{idl}', 'all_packing_sh')->name('sh-packing-ultraviolet');
+        Route::get('/share-line/sh/packing/all/{idp}/{idl}/add', 'add_packing_sh')->name('add-sh-packing-ultraviolet');
         Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}', 'all_sorting_cutting_sh')->name('sh-sorting-cutting-ultraviolet');
         Route::get('/share-line/sh/reject/sorting-cutting/{idp}/{idl}/store', 'store_sorting_cutting_sh')->name('store-sh-sorting-cutting-ultraviolet');
         Route::get('/share-line/sh/reject/ultraviolet/{idp}/{idl}', 'all_reject_sh')->name('sh-reject-ultraviolet');
