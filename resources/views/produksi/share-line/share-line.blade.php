@@ -690,7 +690,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="tab-pane active" id="tab-sh-packing">
+                                    <div class="tab-pane" id="tab-sh-packing">
                                         <div class="table-responsive">
                                             <table class="display table w-100 table-sh-packing table-striped">
                                                 <thead>
@@ -1144,11 +1144,11 @@
                     async: true,
                     dataType: 'json',
                     beforeSend: function() {
-                        var table_sh_finish = $('.table-sh-history-finish').DataTable();
-                        table_sh_finish.destroy();
+                        var table_sh_history_finish = $('.table-sh-history-finish').DataTable();
+                        table_sh_history_finish.destroy();
                     },
                     success: function(data) {
-                        table_sh_finish = $('.table-sh-history-finish').DataTable({
+                        table_sh_history_finish = $('.table-sh-history-finish').DataTable({
                             data: data,
                             columns: [{
                                     data: 'product',
@@ -1209,11 +1209,11 @@
                     async: true,
                     dataType: 'json',
                     beforeSend: function() {
-                        var table_sh_reject = $('.table-sh-history-reject').DataTable();
-                        table_sh_reject.destroy();
+                        var table_sh_history_reject = $('.table-sh-history-reject').DataTable();
+                        table_sh_history_reject.destroy();
                     },
                     success: function(data) {
-                        table_sh_reject = $('.table-sh-history-reject').DataTable({
+                        table_sh_history_reject = $('.table-sh-history-reject').DataTable({
                             data: data,
                             columns: [{
                                     data: 'product',
@@ -1264,11 +1264,11 @@
                     async: true,
                     dataType: 'json',
                     beforeSend: function() {
-                        var table_sh_reject = $('.table-sh-history-sorting-cutting').DataTable();
-                        table_sh_reject.destroy();
+                        var table_sh_history_sorting_cutting = $('.table-sh-history-sorting-cutting').DataTable();
+                        table_sh_history_sorting_cutting.destroy();
                     },
                     success: function(data) {
-                        table_sh_reject = $('.table-sh-history-sorting-cutting').DataTable({
+                        table_sh_history_sorting_cutting = $('.table-sh-history-sorting-cutting').DataTable({
                             data: data,
                             columns: [{
                                     data: 'product',
@@ -1313,6 +1313,8 @@
                 reloadCountShareLine();
                 var table_sh_finish = $('.table-sh-finish').DataTable();
                 table_sh_finish.destroy();
+                var table_sh_packing = $('.table-sh-finish').DataTable();
+                table_sh_packing.destroy();
                 var table_sh_reject_sc = $('.table-sh-sorting-cutting').DataTable();
                 table_sh_reject_sc.destroy();
                 var table_sh_reject_uv = $('.table-sh-ultraviolet-reject').DataTable();
@@ -2153,9 +2155,9 @@
                                 reloadTableFinishUV(data.id_production, data.id_label);
                                 reloadTableRejectSCUV(data.id_production, data.id_label);
                                 reloadTableRejectUV(data.id_production, data.id_label);
-                                reloadTableHistoryFinishUV(data.id_production, data.id_label);
-                                reloadTableHistoryRejectUV(data.id_production, data.id_label);
-                                reloadTableHistorySortingCuttingUV(data.id_production, data.id_label);
+                                // reloadTableHistoryFinishUV(data.id_production, data.id_label);
+                                // reloadTableHistoryRejectUV(data.id_production, data.id_label);
+                                // reloadTableHistorySortingCuttingUV(data.id_production, data.id_label);
                                 reloadTablePackingUV(data.id_production, data.id_label);
                                 Swal.fire({
                                     position: 'top-end',
@@ -2200,6 +2202,7 @@
                 });
                 $(document).on('click', '.save-sh-finish', function(e) {
                     e.preventDefault();
+                    var status = $(this).data('status');
                     var product = $(this).data('product');
                     var sack_value = parseFloat($(this).closest('tr').find('.sack-deviation-select').val()) || 0;
                     var total_weight = $(this).closest('tr').find('.remaining-result').val();
@@ -2217,6 +2220,7 @@
                         method: 'GET',
                         _token: token,
                         data: {
+                            status: status,
                             product: product,
                             sack: sack_value,
                             weight: total_weight,
@@ -2415,6 +2419,7 @@
                 });
                 $(document).on('click', '.delete-sh', function(e) {
                     e.preventDefault();
+                    var status = $(this).data('status');
                     var id = $(this).data('id');
                     //var product = $(this).data('product');]
                     var id_production = $(this).closest('#modal-sh-next').data('id-production');
@@ -2427,6 +2432,7 @@
                         method: 'GET',
                         _token: token,
                         data: {
+                            status: status,
                             id: id,
                             //product: product,
                         },

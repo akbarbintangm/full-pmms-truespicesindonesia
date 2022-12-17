@@ -53,7 +53,8 @@ Route::get('/reset', function () {
     $status3 = Artisan::call('cache:clear');
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
-    return redirect('/dashboard');
+    //return redirect('/dashboard');
+    return redirect()->back()->with('info', 'Data Cache telah dibersihkan.');
 })->name('reset');
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
