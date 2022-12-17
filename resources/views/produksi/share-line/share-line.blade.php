@@ -2245,6 +2245,10 @@
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
                                 reloadTableRejectUV(id_production, id_label);
+                                reloadTableHistoryFinishUV(id_production, id_label);
+                                reloadTableHistoryRejectUV(id_production, id_label);
+                                reloadTableHistorySortingCuttingUV(id_production, id_label);
+                                reloadTablePackingUV(id_production, id_label);
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',
@@ -2313,6 +2317,10 @@
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
                                 reloadTableRejectUV(id_production, id_label);
+                                reloadTableHistoryFinishUV(id_production, id_label);
+                                reloadTableHistoryRejectUV(id_production, id_label);
+                                reloadTableHistorySortingCuttingUV(id_production, id_label);
+                                reloadTablePackingUV(id_production, id_label);
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',
@@ -2382,6 +2390,10 @@
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
                                 reloadTableRejectUV(id_production, id_label);
+                                reloadTableHistoryFinishUV(id_production, id_label);
+                                reloadTableHistoryRejectUV(id_production, id_label);
+                                reloadTableHistorySortingCuttingUV(id_production, id_label);
+                                reloadTablePackingUV(id_production, id_label);
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',
@@ -2441,6 +2453,10 @@
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);
                                 reloadTableRejectUV(id_production, id_label);
+                                reloadTableHistoryFinishUV(id_production, id_label);
+                                reloadTableHistoryRejectUV(id_production, id_label);
+                                reloadTableHistorySortingCuttingUV(id_production, id_label);
+                                reloadTablePackingUV(id_production, id_label);
                                 Swal.fire({
                                     position: 'top-end',
                                     icon: 'success',
@@ -2475,6 +2491,10 @@
                     reloadTableFinishUV(id_production, id_label);
                     reloadTableRejectSCUV(id_production, id_label);
                     reloadTableRejectUV(id_production, id_label);
+                    reloadTableHistoryFinishUV(id_production, id_label);
+                    reloadTableHistoryRejectUV(id_production, id_label);
+                    reloadTableHistorySortingCuttingUV(id_production, id_label);
+                    reloadTablePackingUV(id_production, id_label);
                     Swal.fire({
                         position: 'top-end',
                         icon: 'success',
