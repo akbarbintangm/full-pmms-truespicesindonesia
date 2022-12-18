@@ -6,5 +6,5 @@
         </div>
     </div> --}}
 @else
-    <b class="clipboard-label">{{ $label_ultraviolet }}</b>
+    <b class="clipboard-label">{{ $label_ultraviolet }}/{{ $no_bagian }}</b>
 @endif
