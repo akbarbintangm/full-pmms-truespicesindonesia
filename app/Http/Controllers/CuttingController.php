@@ -127,7 +127,10 @@ class CuttingController extends Controller
                 ->where('cuttings.id_production', $idp)
                 ->where('cuttings.id_label', $idl)
                 ->where('cuttings.status_sorting',1)
-                ->whereNot('cuttings.status',4)
+                // ->whereIn('cuttings.status',[1,3,99])
+                // ->whereNotIn('cuttings.status',[4])
+                ->where('cuttings.finish_tracing',null)
+                ->where('cuttings.reject_tracing',null)
                 ->select('cuttings.berat_netto_cutting')
                 ->pluck('cuttings.berat_netto_cutting')
                 ->sum();

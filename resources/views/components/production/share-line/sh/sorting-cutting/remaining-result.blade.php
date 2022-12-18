@@ -12,18 +12,5 @@
         </div>
     </div>
 @else
-    {{-- @if ($total_berat_akhir != null)
-        <div class="form-group">
-            <div class="form-control-wrap">
-                <div class="input-group mb-3">
-                    <input autocomplete="off" data-id="{{ $id }}" id="remaining-result-{{ $id }}" name="sh[{{ $id }}][remaining_result]" type="number"
-                        class="remaining-result input-control input-reject-sorting-cutting-sh form-control form-control-xl form-control-outlined" placeholder="0"
-                        value="{{ $total_berat + $total_berat_akhir }}">
-                </div>
-            </div>
-        </div>
-    @else
-        <b>{{ $total_berat }}</b> Kg
-    @endif --}}
     <b>{{ $total_berat }}</b> Kg
 @endif

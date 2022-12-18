@@ -171,7 +171,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[1])
-            ->whereNotIn('sortings.status',[95,96,97,98,99])
+            ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
@@ -187,7 +187,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('sortings.id_production', $this->production)
             ->where('sortings.id_label', $this->label)
             ->whereIn('sortings.status_sorting',[0])
-            ->whereNotIn('sortings.status',[95,96,97,98,99])
+            ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('sortings.berat_netto_sorting')
@@ -204,136 +204,134 @@ class ProductionReportsSummary implements FromView, WithStyles
             $finalSumShrinkSorting = number_format(0,2);
             $calcPercentsShrinkSorting = number_format(0,2);
         }
-        if($finalSumShrinkSorting && $calcPercentsShrinkSorting) {
-            $getDataSortingProduct = DB::table('sortings')
+        $getDataSortingProduct = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting',[1])
+            ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->select('sortings.*')
+            ->groupBy('sortings.produk_bahan_baku')
+            ->get();
+        foreach($getDataSortingProduct as $key=>$getDataSortingProduct) {
+            $sumTotalNettoSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                 //->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
-                ->whereIn('sortings.status_sorting',[1])
-                ->whereNotIn('sortings.status',[95,96,97,98,99])
+                //->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
+                //->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.produk_bahan_baku', $getDataSortingProduct->produk_bahan_baku)
+                ->where('sortings.status_sorting',1)
+                ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
-                ->select('sortings.*')
-                ->groupBy('sortings.produk_bahan_baku')
-                ->get();
-            foreach($getDataSortingProduct as $key=>$getDataSortingProduct) {
-                $sumTotalNettoSorting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
-                    //->where('sortings.no_urut', $getDataSortingProduct->no_urut)
-                    ->where('sortings.produk_bahan_baku', $getDataSortingProduct->produk_bahan_baku)
-                    ->where('sortings.status_sorting',1)
-                    ->whereNotIn('sortings.status',[95,96,97,98,99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $sumTotalShrinkSorting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
-                    //->where('sortings.no_urut', $getDataSortingProduct->no_urut)
-                    ->where('sortings.status_sorting',1)
-                    ->whereNotIn('sortings.status',[95,96,97,98,99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.susut_sorting')
-                    ->sum();
-                $sumTotalShrinkRejectSorting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
-                    //->where('sortings.no_urut', $getDataSortingProduct->no_urut)
-                    ->where('sortings.status_sorting',0)
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
-                $calcForPercentSorting = $sumCrackingByLabelAndShift - $finalSumSorting;
-                $calcPercentsSorting = number_format($sumTotalNettoSorting/$sumCrackingByLabelAndShift*100,2);
-                array_push($dataSortingProduct, [
-                    'number' => $getDataSortingProduct->no_bagian,
-                    'product' => $getDataSortingProduct->produk_bahan_baku,
-                    'target' => '-',
-                    'netto' => $sumTotalNettoSorting,
-                    'percent' => $calcPercentsSorting,
-                    'deviation' => '0%',
-                ]);
-            }
-            $getDataSortingByProduct = DB::table('sortings')
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $sumTotalShrinkSorting = DB::table('sortings')
                 ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
                 //->where('sortings.id_share_line', $this->share_line)
                 ->where('sortings.id_production', $this->production)
                 ->where('sortings.id_label', $this->label)
-                ->whereIn('sortings.status_sorting',[0])
-                ->whereNotIn('sortings.status',[95,96,97,98,99])
+                //->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
+                //->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.status_sorting',1)
+                ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
-                ->select('sortings.*')
-                ->groupBy('sortings.produk_bahan_baku')
-                ->get();
-            foreach($getDataSortingByProduct as $key=>$getDataSortingByProduct) {
-                $sumTotalNettoSorting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
-                    //->where('sortings.no_urut', $getDataSortingByProduct->no_urut)
-                    ->where('sortings.produk_bahan_baku', $getDataSortingByProduct->produk_bahan_baku)
-                    ->where('sortings.status_sorting',0)
-                    ->whereNotIn('sortings.status',[95,96,97,98,99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $sumTotalShrinkSorting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
-                    //->where('sortings.no_urut', $getDataSortingByProduct->no_urut)
-                    ->where('sortings.status_sorting',1)
-                    ->whereNotIn('sortings.status',[95,96,97,98,99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.susut_sorting')
-                    ->sum();
-                $sumTotalShrinkRejectSorting = DB::table('sortings')
-                    ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
-                    //->where('sortings.id_share_line', $this->share_line)
-                    ->where('sortings.id_production', $this->production)
-                    ->where('sortings.id_label', $this->label)
-                    //->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
-                    //->where('sortings.no_urut', $getDataSortingByProduct->no_urut)
-                    ->where('sortings.status_sorting',0)
-                    ->whereNotIn('sortings.status',[95,96,97,98,99])
-                    ->where('share_lines.shift',$this->shift)
-                    ->where('share_lines.id_supervisor',$this->supervisor)
-                    ->pluck('sortings.berat_netto_sorting')
-                    ->sum();
-                $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
-                $calcForPercentSorting = $sumCrackingByLabelAndShift - $finalSumSorting;
-                $calcPercentsSorting = number_format($sumTotalNettoSorting/$sumCrackingByLabelAndShift*100,2);
-                array_push($dataSortingByProduct, [
-                    'number' => $getDataSortingByProduct->no_bagian,
-                    'product' => $getDataSortingByProduct->produk_bahan_baku,
-                    'target' => '-',
-                    'netto' => $sumTotalNettoSorting,
-                    'percent' => $calcPercentsSorting,
-                    'deviation' => '0%',
-                ]);
-            }
+                ->pluck('sortings.susut_sorting')
+                ->sum();
+            $sumTotalShrinkRejectSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                //->where('sortings.no_bagian', $getDataSortingProduct->no_bagian)
+                //->where('sortings.no_urut', $getDataSortingProduct->no_urut)
+                ->where('sortings.status_sorting',0)
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
+            $calcForPercentSorting = $sumCrackingByLabelAndShift - $finalSumSorting;
+            $calcPercentsSorting = number_format($sumTotalNettoSorting/$sumCrackingByLabelAndShift*100,2);
+            array_push($dataSortingProduct, [
+                'number' => $getDataSortingProduct->no_bagian,
+                'product' => $getDataSortingProduct->produk_bahan_baku,
+                'target' => '-',
+                'netto' => $sumTotalNettoSorting,
+                'percent' => $calcPercentsSorting,
+                'deviation' => '0%',
+            ]);
+        }
+        $getDataSortingByProduct = DB::table('sortings')
+            ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+            //->where('sortings.id_share_line', $this->share_line)
+            ->where('sortings.id_production', $this->production)
+            ->where('sortings.id_label', $this->label)
+            ->whereIn('sortings.status_sorting',[0])
+            ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
+            ->where('share_lines.shift',$this->shift)
+            ->where('share_lines.id_supervisor',$this->supervisor)
+            ->select('sortings.*')
+            ->groupBy('sortings.produk_bahan_baku')
+            ->get();
+        foreach($getDataSortingByProduct as $key=>$getDataSortingByProduct) {
+            $sumTotalNettoSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                //->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
+                //->where('sortings.no_urut', $getDataSortingByProduct->no_urut)
+                ->where('sortings.produk_bahan_baku', $getDataSortingByProduct->produk_bahan_baku)
+                ->where('sortings.status_sorting',0)
+                ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $sumTotalShrinkSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                //->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
+                //->where('sortings.no_urut', $getDataSortingByProduct->no_urut)
+                ->where('sortings.status_sorting',1)
+                ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.susut_sorting')
+                ->sum();
+            $sumTotalShrinkRejectSorting = DB::table('sortings')
+                ->join('share_lines', 'share_lines.id', 'sortings.id_share_line')
+                //->where('sortings.id_share_line', $this->share_line)
+                ->where('sortings.id_production', $this->production)
+                ->where('sortings.id_label', $this->label)
+                //->where('sortings.no_bagian', $getDataSortingByProduct->no_bagian)
+                //->where('sortings.no_urut', $getDataSortingByProduct->no_urut)
+                ->where('sortings.status_sorting',0)
+                ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
+                ->where('share_lines.shift',$this->shift)
+                ->where('share_lines.id_supervisor',$this->supervisor)
+                ->pluck('sortings.berat_netto_sorting')
+                ->sum();
+            $finalSumSorting = $sumTotalShrinkSorting - $sumTotalShrinkRejectSorting;
+            $calcForPercentSorting = $sumCrackingByLabelAndShift - $finalSumSorting;
+            $calcPercentsSorting = number_format($sumTotalNettoSorting/$sumCrackingByLabelAndShift*100,2);
+            array_push($dataSortingByProduct, [
+                'number' => $getDataSortingByProduct->no_bagian,
+                'product' => $getDataSortingByProduct->produk_bahan_baku,
+                'target' => '-',
+                'netto' => $sumTotalNettoSorting,
+                'percent' => $calcPercentsSorting,
+                'deviation' => '0%',
+            ]);
         }
         /* Cutting */
         $dataCuttingProduct = [];
@@ -883,7 +881,7 @@ class ProductionReportsSummary implements FromView, WithStyles
         //     ->where('sortings.id_production', $this->production)
         //     ->where('sortings.id_label', $this->label)
         //     ->whereIn('sortings.status',[/* 0, */3,9])
-        //     ->whereNotIn('sortings.status',[95,96,97,98,99])
+        //     ->whereNotIn('sortings.status',[92,93,94,95,96,97,98,99])
         //     ->where('share_lines.shift',$this->shift)
         //     ->where('share_lines.id_supervisor',$this->supervisor)
         //     ->pluck('sortings.berat_netto_sorting')
@@ -896,7 +894,7 @@ class ProductionReportsSummary implements FromView, WithStyles
         //     ->where('cuttings.id_label', $this->label)
         //     //->whereIn('cuttings.status',[/* 1, */3])
         //     ->whereIn('cuttings.status',[4,3])
-        //     ->whereNotIn('cuttings.status',[95,96,97,98,99])
+        //     ->whereNotIn('cuttings.status',[92,93,94,95,96,97,98,99])
         //     ->where('share_lines.shift',$this->shift)
         //     ->where('share_lines.id_supervisor',$this->supervisor)
         //     ->pluck('cuttings.berat_netto_cutting')
@@ -912,7 +910,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1,0])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -930,8 +928,8 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->whereIn('ultraviolets.status_sorting',[1,0])
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -948,8 +946,8 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
             ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -972,8 +970,8 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1])
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->select('ultraviolets.*')
@@ -988,8 +986,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 //->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
                 ->where('ultraviolets.produk_bahan_baku', $getDataUltravioletProduct->produk_bahan_baku)
                 ->where('ultraviolets.status_sorting',1)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -1001,8 +999,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 //->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',1)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.susut_ultraviolet')
@@ -1014,8 +1012,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 //->where('ultraviolets.no_bagian', $getDataUltravioletProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',0)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -1040,8 +1038,8 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->whereIn('ultraviolets.status_sorting',[0])
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
             ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->select('ultraviolets.*')
@@ -1058,8 +1056,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->whereIn('ultraviolets.status_sorting',[0])
                 ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
                 ->whereNot('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -1071,8 +1069,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 //->where('ultraviolets.no_bagian', $getDataUltravioletProductInReject->no_bagian)
                 ->where('ultraviolets.status_sorting',1)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.susut_ultraviolet')
@@ -1084,8 +1082,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 //->where('ultraviolets.no_bagian', $getDataUltravioletProductInReject->no_bagian)
                 ->where('ultraviolets.status_sorting',0)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -1110,8 +1108,8 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->whereIn('ultraviolets.status_sorting',[0])
             ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV%')
             //->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur UV Jamur%')
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-            ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+            ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
             ->select('ultraviolets.*')
@@ -1126,8 +1124,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 //->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
                 ->where('ultraviolets.produk_bahan_baku', $getDataUltravioletByProduct->produk_bahan_baku)
                 ->where('ultraviolets.status_sorting',0)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -1139,8 +1137,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 //->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',1)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.susut_ultraviolet')
@@ -1152,8 +1150,8 @@ class ProductionReportsSummary implements FromView, WithStyles
                 ->where('ultraviolets.id_label', $this->label)
                 //->where('ultraviolets.no_bagian', $getDataUltravioletByProduct->no_bagian)
                 ->where('ultraviolets.status_sorting',0)
-                //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
-                ->whereNotIn('ultraviolets.status_ultraviolet',[95,96,97,98,99])
+                //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
+                ->whereNotIn('ultraviolets.status_ultraviolet',[92,93,94,95,96,97,98,99])
                 ->where('share_lines.shift',$this->shift)
                 ->where('share_lines.id_supervisor',$this->supervisor)
                 ->pluck('ultraviolets.berat_netto_ultraviolet')
@@ -1223,7 +1221,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[1])
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
@@ -1240,7 +1238,7 @@ class ProductionReportsSummary implements FromView, WithStyles
                     //->where('ultraviolets.no_bagian', $summaryProductFromUltraviolet->no_bagian)
                     ->where('ultraviolets.produk_bahan_baku', $summaryProductFromUltraviolet->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting',1)
-                    //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+                    //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
                     ->whereNotIn('ultraviolets.status_ultraviolet',[96,97,98,99])
                     ->where('share_lines.shift',$this->shift)
                     ->where('share_lines.id_supervisor',$this->supervisor)
@@ -1385,7 +1383,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('cuttings.id_production', $this->production)
             ->where('cuttings.id_label', $this->label)
             ->whereIn('cuttings.status_sorting',[0])
-            //->whereNotIn('cuttings.status',[95,96,97,98,99])
+            //->whereNotIn('cuttings.status',[92,93,94,95,96,97,98,99])
             ->whereIn('cuttings.status',[6])
             ->where('share_lines.shift',$this->shift)
             ->where('share_lines.id_supervisor',$this->supervisor)
@@ -1397,7 +1395,7 @@ class ProductionReportsSummary implements FromView, WithStyles
             ->where('ultraviolets.id_production', $this->production)
             ->where('ultraviolets.id_label', $this->label)
             ->whereIn('ultraviolets.status_sorting',[0])
-            //->whereNotIn('ultraviolets.status',[95,96,97,98,99])
+            //->whereNotIn('ultraviolets.status',[92,93,94,95,96,97,98,99])
             ->whereNotIn('ultraviolets.status_ultraviolet',[/* 95, */96,97,98,99])
             ->where('ultraviolets.produk_bahan_baku','LIKE','%Jamur%')
             ->where('share_lines.shift',$this->shift)
