@@ -1160,22 +1160,18 @@ class ShareLineController extends Controller
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
                     //->where('ultraviolets.status_wip', 0)
-                    ->where('ultraviolets.no_bagian', $tableSHFinish->no_bagian - 1)
+                    ->where('ultraviolets.no_bagian', '<', $tableSHFinish->no_bagian)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
                     ->where('ultraviolets.id_label', $idl)
-                    ->whereIn('ultraviolets.status_ultraviolet', [92])
+                    ->whereIn('ultraviolets.status_ultraviolet', [93])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
                     ->pluck('ultraviolets.hasil_bagi_karung')
-                    ->first();
+                    ->sum();
                 if ($getDataSHFinish) {
-                    if($tableSHFinish->no_bagian == 2) {
-                        $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish;
-                    } else if($tableSHFinish->no_bagian >= 2) {
-                        $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish + $tableSHFinish->hasil_bagi_karung + 1;
-                    }
+                    $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish;
                 } else {
                     $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = 0;
                 }

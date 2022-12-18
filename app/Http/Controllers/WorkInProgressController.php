@@ -141,7 +141,28 @@ class WorkInProgressController extends Controller
                 foreach ($tags as $key => $tags) {
                     for ($data = 0; $data < $tags->hasil_bagi_karung; $data++) {
                         $newKey = $data+1;
-                        $newDataTag = $tags->label_ultraviolet . '/' . $newKey;
+                        if($tags->status_ultraviolet == 93) {
+                            $getDataSHFinish = DB::table('ultraviolets')
+                                //->where('ultraviolets.status', 0)
+                                //->where('ultraviolets.status_wip', 0)
+                                ->where('ultraviolets.no_bagian', '<', $tags->no_bagian)
+                                ->where('ultraviolets.produk_bahan_baku', $tags->produk_bahan_baku)
+                                ->where('ultraviolets.status_sorting', 1)
+                                ->where('ultraviolets.status_final', 1)
+                                //->where('ultraviolets.id_production',$tags->id_production)
+                                ->where('ultraviolets.id_label', $tags->id_label)
+                                ->whereIn('ultraviolets.status_ultraviolet', [93])
+                                ->pluck('ultraviolets.hasil_bagi_karung')
+                                ->sum();
+                            if ($getDataSHFinish) {
+                                $dataSHFinishBefore = $getDataSHFinish;
+                            } else {
+                                $dataSHFinishBefore = 0;
+                            }
+                            $newDataTag = $tags->label_ultraviolet . '/' . $newKey + $dataSHFinishBefore;
+                        } else {
+                            $newDataTag = $tags->label_ultraviolet . '/' . $newKey;
+                        }
                         $replaceLabel = str_replace(['/'], '.', $tags->label_ultraviolet);
                         $explodedLabel = explode('.', $replaceLabel);
                         if(!isset($explodedLabel[6]) || !$explodedLabel[6] || $explodedLabel[6] == null) {
@@ -190,7 +211,28 @@ class WorkInProgressController extends Controller
             foreach ($tags as $key => $tags) {
                 for ($data = 0; $data < $tags->hasil_bagi_karung; $data++) {
                     $newKey = $data+1;
-                    $newDataTag = $tags->label_ultraviolet . '/' . $newKey;
+                    if($tags->status_ultraviolet == 93) {
+                        $getDataSHFinish = DB::table('ultraviolets')
+                            //->where('ultraviolets.status', 0)
+                            //->where('ultraviolets.status_wip', 0)
+                            ->where('ultraviolets.no_bagian', '<', $tags->no_bagian)
+                            ->where('ultraviolets.produk_bahan_baku', $tags->produk_bahan_baku)
+                            ->where('ultraviolets.status_sorting', 1)
+                            ->where('ultraviolets.status_final', 1)
+                            //->where('ultraviolets.id_production',$tags->id_production)
+                            ->where('ultraviolets.id_label', $tags->id_label)
+                            ->whereIn('ultraviolets.status_ultraviolet', [93])
+                            ->pluck('ultraviolets.hasil_bagi_karung')
+                            ->sum();
+                        if ($getDataSHFinish) {
+                            $dataSHFinishBefore = $getDataSHFinish;
+                        } else {
+                            $dataSHFinishBefore = 0;
+                        }
+                        $newDataTag = $tags->label_ultraviolet . '/' . $newKey + $dataSHFinishBefore;
+                    } else {
+                        $newDataTag = $tags->label_ultraviolet . '/' . $newKey;
+                    }
                     $replaceLabel = str_replace(['/'], '.', $tags->label_ultraviolet);
                     $explodedLabel = explode('.', $replaceLabel);
                     if(!isset($explodedLabel[6]) || !$explodedLabel[6] || $explodedLabel[6] == null) {
@@ -395,7 +437,9 @@ class WorkInProgressController extends Controller
                     'work_in_progress_details.id_ultraviolet',
                     'work_in_progress_details.id_pallet_production',
                     'work_in_progress_details.id_work_in_progress',
+                    'ultraviolets.id_label',
                     'ultraviolets.label_ultraviolet',
+                    'ultraviolets.status_ultraviolet',
                     'ultraviolets.produk_bahan_baku',
                     'ultraviolets.ketentuan_karung',
                     'pallet_productions.pallet_code',
@@ -419,7 +463,11 @@ class WorkInProgressController extends Controller
                 $dataReturnDetailWIP['id'] = $dataDetailWIP->id;
                 $dataReturnDetailWIP['id_work_in_progress'] = $dataDetailWIP->id_work_in_progress;
                 $dataReturnDetailWIP['number'] = $dataDetailWIP->no_bagian;
-                $dataReturnDetailWIP['label'] = $dataDetailWIP->label_ultraviolet.'/'.$dataDetailWIP->no_bagian;
+                if($dataDetailWIP->status_ultraviolet == 93) {
+                    $dataReturnDetailWIP['label'] = $dataDetailWIP->label_ultraviolet.'/'. $key + 1;
+                } else {
+                    $dataReturnDetailWIP['label'] = $dataDetailWIP->label_ultraviolet.'/'.$dataDetailWIP->no_bagian;
+                }
                 $dataReturnDetailWIP['total_sack'] = $dataDetailWIP->ketentuan_karung;
                 $dataReturnDetailWIP['sample'] = $dataDetailWIP->sampel;
                 $dataReturnDetailWIP['total_sample'] = $dataDetailWIP->hasil_sampel;
@@ -611,11 +659,12 @@ class WorkInProgressController extends Controller
                             ]);
                     }
                 }
-                if ($updateUltraviolets) {
+                /* if ($updateUltraviolets) {
                     return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
                 } else {
                     return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
-                }
+                } */
+                return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
             } else {
                 return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
             }
@@ -779,11 +828,12 @@ class WorkInProgressController extends Controller
                             ]);
                     }
                 }
-                if ($updateUltraviolets) {
+                /* if ($updateUltraviolets) {
                     return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
                 } else {
                     return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
-                }
+                } */
+                return json_encode(['code'=>1,'message'=>'Simpan karung pada Label yang dipilih berhasil disimpan.']);
             } else {
                 return json_encode(['code'=>0,'message'=>'Simpan karung pada Label yang dipilih gagal disimpan, mohon ulang.']);
             }
