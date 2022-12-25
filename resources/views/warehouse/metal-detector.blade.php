@@ -280,7 +280,7 @@
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label">Shift</label>
                             <div class="form-control-wrap">
-                                <select name="supplier" class="form-control" id="supSelect" data-search="on">
+                                <select name="supplier" class="form-control shift-select" id="supSelect" data-search="on">
                                     <option value="default_option" disabled selected>- Pilih Shift -</option>
                                 </select>
                             </div>
@@ -348,7 +348,7 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
-                                        <select name="shift" class="form-control" id="supSelectUpdate" data-search="on">
+                                        <select name="shift" class="form-control shift-select" id="supSelectUpdate" data-search="on">
                                             <option value="default_option" disabled selected>- Pilih Shift -
                                             </option>
                                         </select>
@@ -510,6 +510,26 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
+
+        $('.shift-select').select2({
+                    placeholder: 'Pilih Shift',
+                    ajax: {
+                        url: '{{ route('shift-share-line') }}',
+                        method: 'GET',
+                        dataType: 'json',
+                        data: function(params) {
+                            return {
+                                q: $.trim(params.term)
+                            };
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data
+                            };
+                        },
+                        cache: true
+                    }
+                });
         function resetInputForm() {
 
         }
