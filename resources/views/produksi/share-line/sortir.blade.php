@@ -340,39 +340,49 @@
                                                 </div>
                                                 <div class="tab-content mt-2">
                                                     <div class="tab-pane active" id="tab-finish">
-                                                        <p class="form-label text-danger blink">
-                                                            <span class="iconify mr-1"
-                                                                data-icon="clarity:warning-standard-solid"
-                                                                data-width="20"></span>
-                                                            Gunakan dropdown untuk mencari by product
-                                                        </p>
-                                                        <div class="row mb-2 mt-2">
-                                                            <div class="col-6">
-                                                                <select name="product_finish_select[]"
-                                                                    class="product-select product-finish-select form-control"
-                                                                    multiple data-actions-box="true"
-                                                                    data-selected-text-format="count">
-                                                                </select>
-                                                            </div>
-                                                            <div class="col-6">
-                                                                <div class="form-control-wrap">
-                                                                    <div class="input-group">
-                                                                        <input autocomplete="off" type="text"
-                                                                            name="finish_searchbarcode"
-                                                                            id="finish-searchbarcode"
-                                                                            class="finish-searchbarcode form-control form-control-outlined outlined form-control-xl"
-                                                                            placeholder="Klik disini, untuk melakukan scan label"
-                                                                            autocomplete="off">
-                                                                        <div class="input-group-append">
-                                                                            <button
-                                                                                class="button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
-                                                                                type="button" aria-haspopup="true"
-                                                                                aria-expanded="false">Cari</button>
+                                                        <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                            <div class="alert-text">
+                                                                <h6>Attention</h6>
+                                                                <small class="text-secondary"><em
+                                                                        class="icon ni ni-bullet-fill mr-1"></em>Gunakan
+                                                                    <strong>dropdown</strong> untuk mencari by
+                                                                    product.</small> <br>
+                                                                <small class="text-secondary"><em
+                                                                        class="icon ni ni-bullet-fill mr-1"></em>Jika
+                                                                    ada salah data, input ulang semua dari tab
+                                                                    <strong>Finish</strong></small>
+                                                                <div class="row mb-2 mt-2">
+                                                                    <div class="col-6">
+                                                                        <select name="product_finish_select[]"
+                                                                            class="product-select product-finish-select form-control"
+                                                                            multiple data-actions-box="true"
+                                                                            data-selected-text-format="count">
+                                                                        </select>
+                                                                    </div>
+                                                                    <div class="col-6">
+                                                                        <div class="form-control-wrap">
+                                                                            <div class="input-group">
+                                                                                <input autocomplete="off" type="text"
+                                                                                    name="finish_searchbarcode"
+                                                                                    id="finish-searchbarcode"
+                                                                                    class="finish-searchbarcode form-control form-control-outlined outlined form-control-xl"
+                                                                                    placeholder="Klik disini, untuk melakukan scan label"
+                                                                                    autocomplete="off">
+                                                                                <div class="input-group-append">
+                                                                                    <button
+                                                                                        class="button-finish-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
+                                                                                        type="button"
+                                                                                        aria-haspopup="true"
+                                                                                        aria-expanded="false">Cari</button>
+                                                                                </div>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         </div>
+
+
                                                         <div class="table-responsive-xl">
                                                             <table class="display table w-100 table-finish">
                                                                 <thead>
