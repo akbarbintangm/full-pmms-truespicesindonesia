@@ -32,6 +32,7 @@ use App\Http\Controllers\WorkInProgressController;
 use App\Http\Controllers\RapidTestController; /* Coming Soon */
 use App\Http\Controllers\MethalDetectorController;
 use App\Http\Controllers\MethalDetectorDetailController;
+use App\Http\Controllers\PlugSampleController;
 use App\Http\Controllers\RackingController; /* Coming Soon */
 
 /*
@@ -441,6 +442,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
         Route::get('/wip/{id}/update/{sid}', 'update_detail')->name('edit-detail-wip-produksi');
         Route::get('/wip/{id}/reset/{sid}', 'reset_detail')->name('reset-detail-wip-produksi');
+    });
+
+    /* Metal Detector */
+    Route::controller(PlugSampleController::class)->group(function () {
+        Route::get('/plug-sample', 'index')->name('plug-sample');
+        Route::get('/detail-plug-sample', 'detail_sample')->name('detail-plug-sample');
     });
     /* Metal Detector */
     Route::controller(MethalDetectorController::class)->group(function () {

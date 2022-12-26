@@ -284,9 +284,15 @@
                             </li>
                         </ul>
                     </li>
+                    <li class="nk-menu-item @yield('as-menu-item')">
+                        <a href="{{ route('plug-sample') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-policy-fill"></em></span>
+                            <span class="nk-menu-text">Sample QC</span>
+                        </a>
+                    </li>
                     <li class="nk-menu-item @yield('md-menu-item')">
                         <a href="{{ route('metal-detector') }}" class="nk-menu-link">
-                            <span class="nk-menu-icon"><em class="icon ni ni-policy-fill"></em></span>
+                            <span class="nk-menu-icon"><em class="icon ni ni-activity-round-fill"></em></span>
                             <span class="nk-menu-text">Metal Detector</span>
                         </a>
                     </li>
