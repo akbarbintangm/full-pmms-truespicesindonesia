@@ -39,7 +39,7 @@ return new class extends Migration
             $table->string('label_ultraviolet_barcode')->nullable();
             $table->string('label_sample')->nullable();
             $table->integer('status');
-            $table->integer('status_sample');
+            $table->integer('status_sample')->nullable();
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

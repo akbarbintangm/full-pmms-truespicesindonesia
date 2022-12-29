@@ -35,8 +35,8 @@ class UltravioletController extends Controller
             97 in Ultraviolets Transfer Merging
             96 in Ultraviolets Transfer Merging moved to Finish
             95 in Ultraviolets Passed Product Just for Print
-            92 in Ultraviolets Remaining Result on Packed Product For WIP (not in UV, but in Share Line)
-            93 in Ultraviolets Remaining Result on Product For WIP (not in UV, but in Share Line)
+            92 in Ultraviolets Remaining Result on Packed Product For Sample (not in UV, but in Share Line)
+            93 in Ultraviolets Remaining Result on Product For Sample (not in UV, but in Share Line)
             94 in Ultraviolets Disabled Remaining Result on Product For History (not in UV, but in Share Line)
     */
     public function index(Request $request, $id, $idp, $idl)
@@ -542,7 +542,7 @@ class UltravioletController extends Controller
                     'ultraviolets.produk_bahan_baku',
                     'ultraviolets.total_berat',
                     'ultraviolets.status',
-                    'ultraviolets.status_wip',
+                    'ultraviolets.status_sample',
                     'ultraviolets.created_at'
                 )->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id_share_line', $id)
@@ -574,7 +574,7 @@ class UltravioletController extends Controller
                     return $row->total_berat . ' Kg';
                 })
                 ->addColumn('status', function ($row) {
-                    if ($row->status_wip == '0') {
+                    if ($row->status_sample == '0') {
                         return '
                             <span class="badge badge-circle badge-danger text-light">
                                 UV
@@ -583,7 +583,7 @@ class UltravioletController extends Controller
                     } else {
                         return '
                             <span class="badge badge-circle badge-success text-dark">
-                                WIP
+                                Sample
                             </span>
                         ';
                     }
@@ -804,7 +804,7 @@ class UltravioletController extends Controller
                                     class="susut-ultraviolet input-control input-finish form-control form-control-lg form-control-outlined" placeholder="0" value="' . $dataFinishUltraviolet->susut_ultraviolet . '" disabled>
                             </div>
                         ';
-                        if ($dataFinishUltraviolet->status_wip == '0') {
+                        if ($dataFinishUltraviolet->status_sample == '0') {
                             $statusUV = '
                                 <span class="badge badge-circle badge-danger text-light">
                                     UV
@@ -813,7 +813,7 @@ class UltravioletController extends Controller
                         } else {
                             $statusUV = '
                                 <span class="badge badge-circle badge-success text-dark">
-                                    WIP
+                                    Sample
                                 </span>
                             ';
                         }
@@ -830,7 +830,7 @@ class UltravioletController extends Controller
                                 </button>
                             ';
                         }
-                        if ($dataFinishUltraviolet->status_wip == '0') {
+                        if ($dataFinishUltraviolet->status_sample == '0') {
                             $reset = '
                                 <button data-id="' . $dataFinishUltraviolet->id . '" data-idx="' . $dataFinishUltraviolet->no_bagian . '" id="reset-row-' . $dataFinishUltraviolet->id . '" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
                                     <em class="icon ni ni-undo"></em>
@@ -1133,7 +1133,7 @@ class UltravioletController extends Controller
                                 class="susut-ultraviolet input-control input-reject-product form-control form-control-lg form-control-outlined" placeholder="0" value="' . $dataRejectProductUltraviolet->susut_ultraviolet . '" disabled>
                         </div>
                     ';
-                    if ($dataRejectProductUltraviolet->status_wip == '0') {
+                    if ($dataRejectProductUltraviolet->status_sample == '0') {
                         $statusUV = '
                             <span class="badge badge-circle badge-danger text-light">
                                 UV
@@ -1142,7 +1142,7 @@ class UltravioletController extends Controller
                     } else {
                         $statusUV = '
                             <span class="badge badge-circle badge-success text-dark">
-                                WIP
+                                Sample
                             </span>
                         ';
                     }
@@ -1159,7 +1159,7 @@ class UltravioletController extends Controller
                             </button>
                         ';
                     }
-                    if ($dataRejectProductUltraviolet->status_wip == '0') {
+                    if ($dataRejectProductUltraviolet->status_sample == '0') {
                         $reset = '
                             <button data-id="' . $dataRejectProductUltraviolet->id . '" data-idx="' . $dataRejectProductUltraviolet->no_bagian . '" id="reset-row-' . $dataRejectProductUltraviolet->id . '" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
                                 <em class="icon ni ni-undo"></em>
@@ -1479,7 +1479,7 @@ class UltravioletController extends Controller
                     'ultraviolets.berat_netto_ultraviolet',
                     'ultraviolets.susut_ultraviolet',
                     'ultraviolets.status',
-                    'ultraviolets.status_wip',
+                    'ultraviolets.status_sample',
                     'ultraviolets.created_at'
                 )->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.id_share_line', $id)
@@ -1645,7 +1645,7 @@ class UltravioletController extends Controller
                     return $row->susut_ultraviolet . ' Kg';
                 })
                 ->addColumn('status', function ($row) {
-                    if ($row->status_wip == '0') {
+                    if ($row->status_sample == '0') {
                         return '
                             <span class="badge badge-circle badge-danger text-light">
                                 UV
@@ -1654,7 +1654,7 @@ class UltravioletController extends Controller
                     } else {
                         return '
                             <span class="badge badge-circle badge-success text-dark">
-                                WIP
+                                Sample
                             </span>
                         ';
                     }
@@ -1749,7 +1749,7 @@ class UltravioletController extends Controller
                         <input type="hidden" id="print-value" class="print-value" data-id="' . $dataNotUVUltraviolet->id . '" data-idx="' . $dataNotUVUltraviolet->no_bagian . '" data-status-sorting="' . $dataNotUVUltraviolet->status_sorting . '" hidden>
                         <b id="total-weight-' . $dataNotUVUltraviolet->id . '" class="total-weight">' . $dataNotUVUltraviolet->total_berat . '</b> Kg
                     ';
-                    if ($dataNotUVUltraviolet->status_wip == '0') {
+                    if ($dataNotUVUltraviolet->status_sample == '0') {
                         $statusUV = '
                             <span class="badge badge-circle badge-danger text-light">
                                 UV
@@ -1758,12 +1758,12 @@ class UltravioletController extends Controller
                     } else {
                         $statusUV = '
                             <span class="badge badge-circle badge-success text-light">
-                                WIP
+                                Sample
                             </span>
                         ';
                     }
                     if ($dataNotUVUltraviolet->label_ultraviolet != null || $dataNotUVUltraviolet->label_ultraviolet_barcode != null) {
-                        if ($dataNotUVUltraviolet->status_wip == '0') {
+                        if ($dataNotUVUltraviolet->status_sample == '0') {
                             $save = '
                                 <button data-id="' . $dataNotUVUltraviolet->id . '" data-idx="' . $dataNotUVUltraviolet->no_bagian . '" id="not-ultraviolet-printed-button-' . $dataNotUVUltraviolet->id . '" class="text-light not-ultraviolet-printed btn btn-md btn-primary mb-3 text-right btn-block">
                                     <em class="icon ni ni-printer"></em>
@@ -1783,7 +1783,7 @@ class UltravioletController extends Controller
                             </button>
                         ';
                     }
-                    if ($dataNotUVUltraviolet->status_wip == '0') {
+                    if ($dataNotUVUltraviolet->status_sample == '0') {
                         $reset = '
                             <button data-id="' . $dataNotUVUltraviolet->id . '" data-idx="' . $dataNotUVUltraviolet->no_bagian . '" id="reset-row-' . $dataNotUVUltraviolet->id . '" class="text-light reset-selected-row btn btn-md btn-danger mb-3 text-right btn-block">
                                 <em class="icon ni ni-undo"></em>
@@ -1915,7 +1915,7 @@ class UltravioletController extends Controller
                     'ultraviolets.berat_netto_ultraviolet',
                     'ultraviolets.susut_ultraviolet',
                     'ultraviolets.status',
-                    'ultraviolets.status_wip',
+                    'ultraviolets.status_sample',
                     'ultraviolets.status_sorting',
                     'ultraviolets.created_at'
                 )->where('ultraviolets.status_sorting', 1)
@@ -1973,7 +1973,7 @@ class UltravioletController extends Controller
                     </div>';
                 })
                 ->addColumn('status', function ($row) {
-                    if ($row->status_wip == '0') {
+                    if ($row->status_sample == '0') {
                         return '
                             <span class="badge badge-circle badge-danger text-light">
                                 UV
@@ -1982,7 +1982,7 @@ class UltravioletController extends Controller
                     } else {
                         return '
                             <span class="badge badge-circle badge-success text-dark">
-                                WIP
+                                Sample
                             </span>
                         ';
                     }
@@ -2029,7 +2029,7 @@ class UltravioletController extends Controller
                     'ultraviolets.susut_ultraviolet',
                     'ultraviolets.status',
                     'ultraviolets.status_ultraviolet',
-                    'ultraviolets.status_wip',
+                    'ultraviolets.status_sample',
                     'ultraviolets.status_sorting',
                     'ultraviolets.produk_awal',
                     'ultraviolets.produk_akhir',
@@ -2232,7 +2232,7 @@ class UltravioletController extends Controller
                     'total_berat' => 0,
                     'status' => 0,
                     'status_ultraviolet' => 98,
-                    'status_wip' => 0,
+                    'status_sample' => 0,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
                     'updated_by' => Auth::user()->id,
@@ -2300,7 +2300,7 @@ class UltravioletController extends Controller
                         'total_berat' => $requestNetto,
                         'status' => 0,
                         'status_ultraviolet' => 98,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -2476,7 +2476,7 @@ class UltravioletController extends Controller
                         'total_berat' => $getDataTransferMerging->berat_netto_ultraviolet,
                         'status' => 0,
                         'status_ultraviolet' => 96,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -2498,7 +2498,7 @@ class UltravioletController extends Controller
                         'total_berat' => $calcLastProduct,
                         'status' => 0,
                         'status_ultraviolet' => 96,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -3019,7 +3019,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat_sh' => $request['berat_netto_ultraviolet'],
                             'status_ultraviolet' => 0,
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -3052,7 +3052,7 @@ class UltravioletController extends Controller
                                     'status_final' => 0,
                                     'total_berat' => $request['susut_ultraviolet'],
                                     'status' => 0,
-                                    'status_wip' => 0,
+                                    'status_sample' => 0,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
@@ -3102,7 +3102,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat' => $request['berat_netto_ultraviolet'],
                             'sisa_hasil_berat_sh' => $request['berat_netto_ultraviolet'],
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -3163,7 +3163,7 @@ class UltravioletController extends Controller
                                     'status_final' => 0,
                                     'total_berat' => $request['susut_ultraviolet'],
                                     'status' => 0,
-                                    'status_wip' => 0,
+                                    'status_sample' => 0,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
@@ -3202,7 +3202,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat' => $request['berat_netto_ultraviolet'],
                             'sisa_hasil_berat_sh' => $request['berat_netto_ultraviolet'],
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -3261,7 +3261,7 @@ class UltravioletController extends Controller
                                     'status_final' => 0,
                                     'total_berat' => $request['susut_ultraviolet'],
                                     'status' => 0,
-                                    'status_wip' => 0,
+                                    'status_sample' => 0,
                                     'created_by' => Auth::user()->id,
                                     'created_at' => Carbon::now(),
                                     'updated_by' => Auth::user()->id,
@@ -3356,7 +3356,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat' => $requestNetto,
                             'sisa_hasil_berat_sh' => $requestNetto,
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -3393,7 +3393,7 @@ class UltravioletController extends Controller
                                 'sisa_hasil_berat' => $requestShrink,
                                 'sisa_hasil_berat_sh' => $requestShrink,
                                 'status' => 0,
-                                'status_wip' => 0,
+                                'status_sample' => 0,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
@@ -3432,7 +3432,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat' => $requestNetto,
                             'sisa_hasil_berat_sh' => $requestNetto,
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -3491,7 +3491,7 @@ class UltravioletController extends Controller
                                 'sisa_hasil_berat' => $requestShrink,
                                 'sisa_hasil_berat_sh' => $requestShrink,
                                 'status' => 0,
-                                'status_wip' => 0,
+                                'status_sample' => 0,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
@@ -3729,7 +3729,7 @@ class UltravioletController extends Controller
                         'sisa_hasil_berat_sh' => $sumNettoFromSorting,
                         'status' => 0,
                         'status_ultraviolet' => 95,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -3803,7 +3803,7 @@ class UltravioletController extends Controller
                     $explodedLabel = explode('.', $replaceLabel);
                     $newLabelUltraviolet = $setCodeFinish . '.' . $setProductCode . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                     $newLabelBarcodeUltraviolet = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
-                    $newLabelBarcodeWIP = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
+                    $newLabelBarcodeSample = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
                     $updateLastUV = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
                         ->where('ultraviolets.id_production', $idp)
@@ -3812,7 +3812,7 @@ class UltravioletController extends Controller
                         ->update(array(
                             'label_ultraviolet' => $newLabelUltraviolet,
                             'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
-                            'label_wip' => $newLabelBarcodeWIP,
+                            'label_sample' => $newLabelBarcodeSample,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -3853,7 +3853,7 @@ class UltravioletController extends Controller
                         'sisa_hasil_berat_sh' => $sumNettoFromCutting,
                         'status' => 0,
                         'status_ultraviolet' => 95,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -3927,7 +3927,7 @@ class UltravioletController extends Controller
                     $explodedLabel = explode('.', $replaceLabel);
                     $newLabelUltraviolet = $setCodeFinish . '.' . $setProductCode . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                     $newLabelBarcodeUltraviolet = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
-                    $newLabelBarcodeWIP = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
+                    $newLabelBarcodeSample = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
                     $updateLastUV = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
                         ->where('ultraviolets.id_production', $idp)
@@ -3936,7 +3936,7 @@ class UltravioletController extends Controller
                         ->update(array(
                             'label_ultraviolet' => $newLabelUltraviolet,
                             'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
-                            'label_wip' => $newLabelBarcodeWIP,
+                            'label_sample' => $newLabelBarcodeSample,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -4148,7 +4148,7 @@ class UltravioletController extends Controller
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcodeWIP = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $updateLastUV[] = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)
@@ -4164,7 +4164,7 @@ class UltravioletController extends Controller
                         'sisa_hasil_berat_sh' => $residualQuotient[$key],
                         'label_ultraviolet' => $dataLabel[$key],
                         'label_ultraviolet_barcode' => $dataLabelBarcode,
-                        'label_wip' => $dataLabelBarcodeWIP,
+                        'label_sample' => $dataLabelBarcodeSample,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -4451,7 +4451,7 @@ class UltravioletController extends Controller
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcodeWIP = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 if($sackSelect != null || $totalSack != null || $residualQuotient != null) {
                     $updateLastUV[] = DB::table('ultraviolets')
                         ->where('ultraviolets.id_share_line', $id)
@@ -4470,7 +4470,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat_sh' => $residualQuotient[$key],
                             'label_ultraviolet' => $dataLabel[$key],
                             'label_ultraviolet_barcode' => $dataLabelBarcode,
-                            'label_wip' => $dataLabelBarcodeWIP,
+                            'label_sample' => $dataLabelBarcodeSample,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -4503,7 +4503,7 @@ class UltravioletController extends Controller
                             'sisa_hasil_berat_sh' => $residualQuotient[$key], */
                             'label_ultraviolet' => $dataLabel[$key],
                             'label_ultraviolet_barcode' => $dataLabelBarcode,
-                            'label_wip' => $dataLabelBarcodeWIP,
+                            'label_sample' => $dataLabelBarcodeSample,
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now()
                         ));
@@ -4654,7 +4654,7 @@ class UltravioletController extends Controller
                 $replaceLabel = str_replace(['/'], '.', $dataLabel[$key]);
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
-                $dataLabelBarcodeWIP = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 $updateLastUV[] = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)
@@ -4672,7 +4672,7 @@ class UltravioletController extends Controller
                         'sisa_hasil_berat_sh' => $residualQuotient[$key], */
                         'label_ultraviolet' => $dataLabel[$key],
                         'label_ultraviolet_barcode' => $dataLabelBarcode,
-                        'label_wip' => $dataLabelBarcodeWIP,
+                        'label_sample' => $dataLabelBarcodeSample,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
@@ -4747,7 +4747,7 @@ class UltravioletController extends Controller
                             'status_final' => 0,
                             'total_berat' => $totalWeights[$key],
                             'status' => 0,
-                            'status_wip'=> 0,
+                            'status_sample'=> 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -4862,7 +4862,7 @@ class UltravioletController extends Controller
                         $explodedLabel = explode('.', $replaceLabel);
                         $newLabelUltraviolet = $setCodeFinish . '.' . $setProductCode . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                         $newLabelBarcodeUltraviolet = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
-                        $newLabelBarcodeWIP = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
+                        $newLabelBarcodeSample = $setCodeFinish . $setProductCode . $explodedLabel[2] . $explodedLabel[3];
                         $updateLastUV[] = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
@@ -4876,7 +4876,7 @@ class UltravioletController extends Controller
                                 'sisa_hasil_berat_sh' => $savePrintRejectLabel->berat_netto_ultraviolet,
                                 'label_ultraviolet' => $newLabelUltraviolet,
                                 'label_ultraviolet_barcode' => $newLabelBarcodeUltraviolet,
-                                'label_wip' => $newLabelBarcodeWIP,
+                                'label_sample' => $newLabelBarcodeSample,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now()
                             ));
