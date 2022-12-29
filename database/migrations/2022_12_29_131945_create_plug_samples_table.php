@@ -13,8 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('ultraviolet_details', function (Blueprint $table) {
-            $table->id();
+        Schema::create('plug_samples', function (Blueprint $table) {
+            $table->bigIncrements('id');
+            $table->bigInteger('shift');
+            $table->date('date_sample');
+            $table->integer('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }
@@ -26,6 +31,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('ultraviolet_details');
+        Schema::dropIfExists('plug_samples');
     }
 };

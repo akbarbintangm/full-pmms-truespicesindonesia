@@ -19,9 +19,11 @@ return new class extends Migration
             $table->string('pallet_code_barcode')->nullable();
             $table->integer('pallet_content')->nullable();
             $table->integer('status');
-            $table->integer('status_wip')->nullable();
+            $table->integer('status_sample')->nullable();
             $table->integer('status_methal_detector')->nullable();
             $table->integer('status_rapid_test')->nullable();
+            $table->integer('status_racking')->nullable();
+            $table->integer('status_authority_product')->nullable();
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();
             $table->timestamps();

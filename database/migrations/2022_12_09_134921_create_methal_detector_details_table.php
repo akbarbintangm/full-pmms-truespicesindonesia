@@ -15,7 +15,11 @@ return new class extends Migration
     {
         Schema::create('methal_detector_details', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('id_work_in_progress_detail');
+            $table->bigInteger('id_pallet_production')->nullable();
+            $table->bigInteger('id_methal_detector');
+            $table->bigInteger('id_plug_sample');
+            $table->bigInteger('id_plug_sample_detail');
+            $table->bigInteger('id_ultraviolet');
             $table->bigInteger('status_sack');
             $table->bigInteger('status_sample');
             $table->integer('status');

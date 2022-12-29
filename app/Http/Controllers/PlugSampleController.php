@@ -30,17 +30,4 @@ class PlugSampleController extends Controller
             'lastName'
         ));
     }
-
-    public function detail_sample()
-    {
-        $initialsName = Auth::user()->name;
-        $name_array = explode(' ', trim($initialsName));
-        $firstName = $name_array[0];
-        $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/detail-plug-sample', compact(
-            'firstName',
-            'lastName'
-        ));
-    }
-
 }

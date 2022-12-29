@@ -28,12 +28,17 @@ use App\Http\Controllers\SortingController;
 use App\Http\Controllers\CuttingController;
 use App\Http\Controllers\ReprocessController;
 use App\Http\Controllers\UltravioletController;
-use App\Http\Controllers\WorkInProgressController;
-use App\Http\Controllers\RapidTestController; /* Coming Soon */
+use App\Http\Controllers\WorkInProgressController; /* Unused, Backlog */
+use App\Http\Controllers\PlugSampleController;
+use App\Http\Controllers\PlugSampleDetailController;
 use App\Http\Controllers\MethalDetectorController;
 use App\Http\Controllers\MethalDetectorDetailController;
-use App\Http\Controllers\PlugSampleController;
-use App\Http\Controllers\RackingController; /* Coming Soon */
+use App\Http\Controllers\RapidTestController;
+use App\Http\Controllers\RapidTestDetailController;
+use App\Http\Controllers\RackingController;
+use App\Http\Controllers\RackingDetailController;
+use App\Http\Controllers\AuthorityProductController;
+use App\Http\Controllers\AuthorityProductDetailController;
 
 /*
 |--------------------------------------------------------------------------
@@ -425,7 +430,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/reject/sorting-cutting', 'get_all_sorting_cutting_by_product')->name('all-sorting-cutting-by-product');
     });
     /* WIP */
-    Route::controller(WorkInProgressController::class)->group(function () {
+    /* Route::controller(WorkInProgressController::class)->group(function () {
         Route::get('/wip', 'index')->name('wip-produksi');
         Route::get('/wip-spreadsheet', 'wip_spreadsheet')->name('wip-spreadsheet');
         Route::get('/wip/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
@@ -442,12 +447,14 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
         Route::get('/wip/{id}/update/{sid}', 'update_detail')->name('edit-detail-wip-produksi');
         Route::get('/wip/{id}/reset/{sid}', 'reset_detail')->name('reset-detail-wip-produksi');
-    });
-
-    /* Metal Detector */
+    }); */
+    /* Plug Sample */
     Route::controller(PlugSampleController::class)->group(function () {
         Route::get('/plug-sample', 'index')->name('plug-sample');
-        Route::get('/detail-plug-sample', 'detail_sample')->name('detail-plug-sample');
+    });
+    /* Plug Sample Detail */
+    Route::controller(PlugSampleDetailController::class)->group(function () {
+        Route::get('/plug-sample/{id}/detail-plug-sample', 'index')->name('detail-plug-sample');
     });
     /* Metal Detector */
     Route::controller(MethalDetectorController::class)->group(function () {
@@ -456,6 +463,30 @@ Route::middleware(['auth'])->group(function () {
     /* Metal Detector Detail */
     Route::controller(MethalDetectorDetailController::class)->group(function () {
         Route::get('/metal-detector/{id}/detail', 'index')->name('detail-metal-detector');
+    });
+    /* Rapid Test */
+    Route::controller(RapidTestController::class)->group(function () {
+        Route::get('/rapid-test', 'index')->name('rapid-test');
+    });
+    /* Rapid Test Detail */
+    Route::controller(RapidTestDetailController::class)->group(function () {
+        Route::get('/rapid-test/{id}/detail', 'index')->name('detail-rapid-test');
+    });
+    /* Racking */
+    Route::controller(RackingController::class)->group(function () {
+        Route::get('/racking', 'index')->name('racking');
+    });
+    /* Racking Detail */
+    Route::controller(RackingDetailController::class)->group(function () {
+        Route::get('/racking/{id}/detail', 'index')->name('detail-racking');
+    });
+    /* Authority Product */
+    Route::controller(AuthorityProductController::class)->group(function () {
+        Route::get('/okkpd', 'index')->name('okkpd');
+    });
+    /* Authority Product Detail */
+    Route::controller(AuthorityProductDetailController::class)->group(function () {
+        Route::get('/okkpd/{id}/detail', 'index')->name('detail-okkpd');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
@@ -480,6 +511,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
         Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */
-        Route::get('/reports/wip/global', 'wip_report')->name('wip-report');
+        //Route::get('/reports/wip/global', 'wip_report')->name('wip-report');
     });
 });
