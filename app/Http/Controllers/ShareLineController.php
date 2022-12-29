@@ -934,7 +934,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -945,7 +945,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -973,7 +973,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.no_bagian', '<', $tableSHFinish->no_bagian)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
@@ -1004,7 +1004,7 @@ class ShareLineController extends Controller
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.id', $tableSHFinish->id)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
@@ -1039,7 +1039,7 @@ class ShareLineController extends Controller
                 $totalWeightOld = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1059,7 +1059,7 @@ class ShareLineController extends Controller
                     ->sum();
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromUV->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
@@ -1126,7 +1126,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1137,7 +1137,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1159,7 +1159,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.no_bagian', '<', $tableSHFinish->no_bagian)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
@@ -1190,7 +1190,7 @@ class ShareLineController extends Controller
                 $save = View::make('components.production.share-line.sh.finish.save', $dataReturnSHFinish);
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.id', $tableSHFinish->id)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinish->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
@@ -1225,7 +1225,7 @@ class ShareLineController extends Controller
                 $totalWeightOld = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1239,7 +1239,7 @@ class ShareLineController extends Controller
                     ->sum();
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.produk_bahan_baku', $tableSHFinishFromSHFinish->produk_bahan_baku)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
@@ -1306,7 +1306,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1317,7 +1317,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1367,7 +1367,7 @@ class ShareLineController extends Controller
                 $totalWeight = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 0)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1424,7 +1424,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -1435,7 +1435,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -1485,7 +1485,7 @@ class ShareLineController extends Controller
                 $totalWeight = DB::table('ultraviolets')
                     ->select('ultraviolets.*')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 0)
                     ->where('ultraviolets.status_final', 0)
                     //->where('ultraviolets.id_production',$idp)
@@ -1542,7 +1542,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1586,7 +1586,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -1623,7 +1623,7 @@ class ShareLineController extends Controller
                 ->join('users as users1', 'users1.id', 'ultraviolets.created_by')
                 ->select('ultraviolets.*', 'users1.name')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1664,7 +1664,7 @@ class ShareLineController extends Controller
                 $statusUV = 92;
                 $getDataUVFinishFromSH = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1678,7 +1678,7 @@ class ShareLineController extends Controller
                     ->first();
                 $getSumDataSHFinishBeforeFromUV = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1698,16 +1698,16 @@ class ShareLineController extends Controller
                     $explodedLabel = explode('.', $replaceLabel);
                     $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                     $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
-                    $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                    $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                     // $labelUltravioletSH = $getDataUVFinishFromSH->label_ultraviolet;
                     // $labelUltravioletBarcodeSH = $getDataUVFinishFromSH->label_ultraviolet_barcode;
-                    // $labelWIPBarcodeSH = $getDataUVFinishFromSH->label_wip;
+                    // $labelSampleBarcodeSH = $getDataUVFinishFromSH->label_sample;
                 }
             } else if ($status == 'finish') {
                 $statusUV = 93;
                 $getDataUVFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1722,7 +1722,7 @@ class ShareLineController extends Controller
                     ->first();
                 $getSumDataSHFinishBeforeFromUV = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
                     //->where('ultraviolets.id_production',$idp)
@@ -1744,13 +1744,13 @@ class ShareLineController extends Controller
                     $explodedLabel = explode('.', $replaceLabel);
                     $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
                     $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
-                    $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+                    $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 }
             }
             $checkDataSHFinish = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1760,7 +1760,7 @@ class ShareLineController extends Controller
                 ->first();
             $getNumberSH = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 1)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -1798,9 +1798,9 @@ class ShareLineController extends Controller
                         'status_ultraviolet' => $statusUV,
                         'label_ultraviolet' => $labelUltravioletSH,
                         'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
-                        'label_wip' => $labelWIPBarcodeSH,
+                        'label_sample' => $labelSampleBarcodeSH,
                         'status' => 0,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -1810,7 +1810,7 @@ class ShareLineController extends Controller
                     if ($statusUV == 93) {
                         $updateRemainingSHForUV = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
-                            //->where('ultraviolets.status_wip', 0)
+                            //->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting', 1)
                             ->where('ultraviolets.status_final', 1)
@@ -1828,7 +1828,7 @@ class ShareLineController extends Controller
                     } else {
                         $updateRemainingSHForUV = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
-                            //->where('ultraviolets.status_wip', 0)
+                            //->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting', 1)
                             ->where('ultraviolets.status_final', 1)
@@ -1863,7 +1863,7 @@ class ShareLineController extends Controller
             } else {
                 $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.produk_bahan_baku', $product)
                     ->where('ultraviolets.status_sorting', 1)
                     ->where('ultraviolets.status_final', 1)
@@ -1871,7 +1871,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->whereIn('ultraviolets.status_ultraviolet', [$statusUV])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                    ->select('ultraviolets.no_bagian', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
+                    ->select('ultraviolets.no_bagian', 'ultraviolets.ketentuan_karung', 'ultraviolets.total_berat', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_sample')
                     ->first();
                 $pluckDate = DB::table('share_lines')
                     //->where('share_lines.id',$id)
@@ -1907,9 +1907,9 @@ class ShareLineController extends Controller
                             'status_ultraviolet' => $statusUV,
                             'label_ultraviolet' => $getDataSHFinish->label_ultraviolet,
                             'label_ultraviolet_barcode' => $getDataSHFinish->label_ultraviolet_barcode,
-                            'label_wip' => $getDataSHFinish->label_wip,
+                            'label_sample' => $getDataSHFinish->label_sample,
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -1919,7 +1919,7 @@ class ShareLineController extends Controller
                         if ($statusUV == 93) {
                             $updateRemainingSHForUV = DB::table('ultraviolets')
                                 //->where('ultraviolets.status', 0)
-                                //->where('ultraviolets.status_wip', 0)
+                                //->where('ultraviolets.status_sample', 0)
                                 ->where('ultraviolets.produk_bahan_baku', $product)
                                 ->where('ultraviolets.status_sorting', 1)
                                 ->where('ultraviolets.status_final', 1)
@@ -1936,7 +1936,7 @@ class ShareLineController extends Controller
                                 ));
                             /* $updateAndDisabledOldDataSHFinish = DB::table('ultraviolets')
                                 //->where('ultraviolets.status', 0)
-                                //->where('ultraviolets.status_wip', 0)
+                                //->where('ultraviolets.status_sample', 0)
                                 ->where('ultraviolets.produk_bahan_baku', $product)
                                 ->where('ultraviolets.status_sorting', 1)
                                 ->where('ultraviolets.status_final', 1)
@@ -1954,7 +1954,7 @@ class ShareLineController extends Controller
                         } else {
                             $updateRemainingSHForUV = DB::table('ultraviolets')
                                 //->where('ultraviolets.status', 0)
-                                //->where('ultraviolets.status_wip', 0)
+                                //->where('ultraviolets.status_sample', 0)
                                 ->where('ultraviolets.produk_bahan_baku', $product)
                                 ->where('ultraviolets.status_sorting', 1)
                                 ->where('ultraviolets.status_final', 1)
@@ -2000,7 +2000,7 @@ class ShareLineController extends Controller
             $weight = $request['weight'];
             $getDataUVReject = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -2013,7 +2013,7 @@ class ShareLineController extends Controller
                 ->first();
             $getSumDataSHRejectBeforeFromUV = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -2031,11 +2031,11 @@ class ShareLineController extends Controller
             $explodedLabel = explode('.', $replaceLabel);
             $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
             $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
-            $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+            $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -2045,7 +2045,7 @@ class ShareLineController extends Controller
                 ->first();
             $getNumberSH = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 0)
                 //->where('ultraviolets.id_production',$idp)
@@ -2081,9 +2081,9 @@ class ShareLineController extends Controller
                         'status_ultraviolet' => 93,
                         'label_ultraviolet' => $labelUltravioletSH,
                         'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
-                        'label_wip' => $labelWIPBarcodeSH,
+                        'label_sample' => $labelSampleBarcodeSH,
                         'status' => 0,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -2092,7 +2092,7 @@ class ShareLineController extends Controller
                 if ($addDataSHReject) {
                     $updateRemainingSHForUV = DB::table('ultraviolets')
                         //->where('ultraviolets.status', 0)
-                        //->where('ultraviolets.status_wip', 0)
+                        //->where('ultraviolets.status_sample', 0)
                         ->where('ultraviolets.produk_bahan_baku', $product)
                         ->where('ultraviolets.status_sorting', 0)
                         ->where('ultraviolets.status_final', 0)
@@ -2125,7 +2125,7 @@ class ShareLineController extends Controller
             } else {
                 $getDataSHReject = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.produk_bahan_baku', $product)
                     ->where('ultraviolets.status_sorting', 0)
                     ->where('ultraviolets.status_final', 0)
@@ -2133,7 +2133,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->whereIn('ultraviolets.status_ultraviolet', [93])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
+                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_sample')
                     ->first();
                 $sumDataSHForNew = $getSumDataSHRejectBefore;
                 if ($getDataSHReject) {
@@ -2157,9 +2157,9 @@ class ShareLineController extends Controller
                             'status_ultraviolet' => 93,
                             'label_ultraviolet' => $getDataSHReject->label_ultraviolet,
                             'label_ultraviolet_barcode' => $getDataSHReject->label_ultraviolet_barcode,
-                            'label_wip' => $getDataSHReject->label_wip,
+                            'label_sample' => $getDataSHReject->label_sample,
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -2168,7 +2168,7 @@ class ShareLineController extends Controller
                     if ($addNewDataSHReject) {
                         $updateRemainingSHForUV = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
-                            //->where('ultraviolets.status_wip', 0)
+                            //->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.status_final', 0)
@@ -2184,7 +2184,7 @@ class ShareLineController extends Controller
                             ));
                         /* $updateAndDisabledOldDataSHReject = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
-                            //->where('ultraviolets.status_wip', 0)
+                            //->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.status_final', 0)
@@ -2229,7 +2229,7 @@ class ShareLineController extends Controller
             $weight = $request['weight'];
             $getDataUVSortingCutting = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -2243,7 +2243,7 @@ class ShareLineController extends Controller
             $getSumDataSHRejectBeforeFromUV = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -2261,11 +2261,11 @@ class ShareLineController extends Controller
             $explodedLabel = explode('.', $replaceLabel);
             $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' /* . $newDate . '/' */ . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
             $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] /* . $newDate */ . $pluckShareLine . $setCodeIO . $pluckShift;
-            $labelWIPBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
+            $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -2275,7 +2275,7 @@ class ShareLineController extends Controller
                 ->first();
             $getNumberSH = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.status_sorting', 0)
                 ->where('ultraviolets.status_final', 1)
                 //->where('ultraviolets.id_production',$idp)
@@ -2311,9 +2311,9 @@ class ShareLineController extends Controller
                         'status_ultraviolet' => 93,
                         'label_ultraviolet' => $labelUltravioletSH,
                         'label_ultraviolet_barcode' => $labelUltravioletBarcodeSH,
-                        'label_wip' => $labelWIPBarcodeSH,
+                        'label_sample' => $labelSampleBarcodeSH,
                         'status' => 0,
-                        'status_wip' => 0,
+                        'status_sample' => 0,
                         'created_by' => Auth::user()->id,
                         'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
@@ -2322,7 +2322,7 @@ class ShareLineController extends Controller
                 if ($addDataSHReject) {
                     $updateRemainingSHForUV = DB::table('ultraviolets')
                         //->where('ultraviolets.status', 0)
-                        //->where('ultraviolets.status_wip', 0)
+                        //->where('ultraviolets.status_sample', 0)
                         ->where('ultraviolets.produk_bahan_baku', $product)
                         ->where('ultraviolets.status_sorting', 0)
                         ->where('ultraviolets.status_final', 1)
@@ -2355,7 +2355,7 @@ class ShareLineController extends Controller
             } else {
                 $getDataSHReject = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
-                    //->where('ultraviolets.status_wip', 0)
+                    //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.produk_bahan_baku', $product)
                     ->where('ultraviolets.status_sorting', 0)
                     ->where('ultraviolets.status_final', 1)
@@ -2363,7 +2363,7 @@ class ShareLineController extends Controller
                     ->where('ultraviolets.id_label', $idl)
                     ->whereIn('ultraviolets.status_ultraviolet', [93])
                     ->whereNotIn('ultraviolets.status_ultraviolet', [94])
-                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_wip')
+                    ->select('ultraviolets.no_bagian',/* 'ultraviolets.ketentuan_karung', */ 'ultraviolets.sisa_hasil_berat_sh', 'ultraviolets.label_ultraviolet', 'ultraviolets.label_ultraviolet_barcode', 'ultraviolets.label_sample')
                     ->first();
                 $sumDataSHForNew = $getSumDataSHRejectBefore;
                 if ($getDataSHReject) {
@@ -2387,9 +2387,9 @@ class ShareLineController extends Controller
                             'status_ultraviolet' => 93,
                             'label_ultraviolet' => $getDataSHReject->label_ultraviolet,
                             'label_ultraviolet_barcode' => $getDataSHReject->label_ultraviolet_barcode,
-                            'label_wip' => $getDataSHReject->label_wip,
+                            'label_sample' => $getDataSHReject->label_sample,
                             'status' => 0,
-                            'status_wip' => 0,
+                            'status_sample' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
@@ -2398,7 +2398,7 @@ class ShareLineController extends Controller
                     if ($addNewDataSHReject) {
                         $updateRemainingSHForUV = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
-                            //->where('ultraviolets.status_wip', 0)
+                            //->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.status_final', 1)
@@ -2414,7 +2414,7 @@ class ShareLineController extends Controller
                             ));
                         /* $updateAndDisabledOldDataSHReject = DB::table('ultraviolets')
                             //->where('ultraviolets.status', 0)
-                            //->where('ultraviolets.status_wip', 0)
+                            //->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.produk_bahan_baku', $product)
                             ->where('ultraviolets.status_sorting', 0)
                             ->where('ultraviolets.status_final', 1)
@@ -2468,7 +2468,7 @@ class ShareLineController extends Controller
                         ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                         ->where('status_sorting', $getDataSH->status_sorting)
                         ->where('status_final', $getDataSH->status_final)
-                        //->where('status_wip', $getDataSH->status_wip)
+                        //->where('status_sample', $getDataSH->status_sample)
                         //->where('status', $getDataSH->status)
                         ->select('ultraviolets.*')
                         ->get();
@@ -2488,7 +2488,7 @@ class ShareLineController extends Controller
                         ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                         ->where('status_sorting', $getDataSH->status_sorting)
                         ->where('status_final', $getDataSH->status_final)
-                        //->where('status_wip', $getDataSH->status_wip)
+                        //->where('status_sample', $getDataSH->status_sample)
                         //->where('status', $getDataSH->status)
                         ->select('ultraviolets.*')
                         ->get();
@@ -2507,7 +2507,7 @@ class ShareLineController extends Controller
                         ->where('produk_bahan_baku', $getDataSH->produk_bahan_baku)
                         ->where('status_sorting', $getDataSH->status_sorting)
                         ->where('status_final', $getDataSH->status_final)
-                        //->where('status_wip', $getDataSH->status_wip)
+                        //->where('status_sample', $getDataSH->status_sample)
                         //->where('status', $getDataSH->status)
                         ->select('ultraviolets.*')
                         ->get();
@@ -2584,7 +2584,7 @@ class ShareLineController extends Controller
             ];
             $getDataSHFinish = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
-                //->where('ultraviolets.status_wip', 0)
+                //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.no_bagian', '<', $printAllSHLabel->no_bagian)
                 ->where('ultraviolets.produk_bahan_baku', $printAllSHLabel->produk_bahan_baku)
                 ->where('ultraviolets.status_sorting', 1)
