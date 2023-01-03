@@ -430,24 +430,24 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/share-line/{id}/{idp}/{idl}/by-product/view/reject/sorting-cutting', 'get_all_sorting_cutting_by_product')->name('all-sorting-cutting-by-product');
     });
     /* WIP */
-    /* Route::controller(WorkInProgressController::class)->group(function () {
-        Route::get('/wip', 'index')->name('wip-produksi');
+    Route::controller(WorkInProgressController::class)->group(function () {
         Route::get('/wip-spreadsheet', 'wip_spreadsheet')->name('wip-spreadsheet');
-        Route::get('/wip/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
-        Route::get('/wip/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
-        Route::get('/wip/count', 'get_count_wip')->name('count-wip-produksi');
-        Route::get('/wip/finish', 'get_finish_wip')->name('finish-wip-produksi');
-        Route::get('/wip/view/ultraviolet/finish', 'get_ultraviolet_finish')->name('ultraviolet-finish-wip-produksi');
-        Route::get('/wip/view/ultraviolet/finish/detail/{id}', 'get_detail_ultraviolet_finish')->name('detail-ultraviolet-finish-wip-produksi');
-        Route::get('/wip/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
-        Route::get('/wip/view/pallet/contains', 'get_contains_production')->name('contains-production-wip-produksi');
-        Route::get('/wip/view/pallet/print/get', 'get_wip')->name('get-wip-produksi');
-        Route::get('/wip/add', 'store')->name('tambah-wip-produksi');
-        Route::get('/wip/{id}/update', 'update')->name('tambah-sak-wip-produksi');
-        Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
-        Route::get('/wip/{id}/update/{sid}', 'update_detail')->name('edit-detail-wip-produksi');
-        Route::get('/wip/{id}/reset/{sid}', 'reset_detail')->name('reset-detail-wip-produksi');
-    }); */
+        // Route::get('/wip', 'index')->name('wip-produksi');
+        // Route::get('/wip/finish/all', 'get_all_finish_wip')->name('all-finish-wip-produksi');
+        // Route::get('/wip/finish/detail/{id}', 'get_detail_finish_wip')->name('detail-finish-wip-produksi');
+        // Route::get('/wip/count', 'get_count_wip')->name('count-wip-produksi');
+        // Route::get('/wip/finish', 'get_finish_wip')->name('finish-wip-produksi');
+        // Route::get('/wip/view/ultraviolet/finish', 'get_ultraviolet_finish')->name('ultraviolet-finish-wip-produksi');
+        // Route::get('/wip/view/ultraviolet/finish/detail/{id}', 'get_detail_ultraviolet_finish')->name('detail-ultraviolet-finish-wip-produksi');
+        // Route::get('/wip/view/pallet/production', 'get_pallet_production')->name('pallet-production-wip-produksi');
+        // Route::get('/wip/view/pallet/contains', 'get_contains_production')->name('contains-production-wip-produksi');
+        // Route::get('/wip/view/pallet/print/get', 'get_wip')->name('get-wip-produksi');
+        // Route::get('/wip/add', 'store')->name('tambah-wip-produksi');
+        // Route::get('/wip/{id}/update', 'update')->name('tambah-sak-wip-produksi');
+        // Route::get('/wip/{id}/destroy', 'destroy')->name('hapus-wip-produksi');
+        // Route::get('/wip/{id}/update/{sid}', 'update_detail')->name('edit-detail-wip-produksi');
+        // Route::get('/wip/{id}/reset/{sid}', 'reset_detail')->name('reset-detail-wip-produksi');
+    });
     /* Plug Sample */
     Route::controller(PlugSampleController::class)->group(function () {
         Route::get('/plug-sample', 'index')->name('plug-sample');

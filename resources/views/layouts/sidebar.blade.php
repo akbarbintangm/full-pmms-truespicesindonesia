@@ -276,9 +276,9 @@
                             <span class="nk-menu-text">WIP Produksi</span>
                         </a>
                         <ul class="nk-menu-sub">
-                            <li class="nk-menu-item @yield('wip-data-menu-item')">
+                            {{-- <li class="nk-menu-item @yield('wip-data-menu-item')">
                                 <a href="{{ route('wip-produksi') }}" class="nk-menu-link"><span class="nk-menu-text">Work In Progress</span></a>
-                            </li>
+                            </li> --}}
                             <li class="nk-menu-item @yield('wis-data-menu-item')">
                                 <a href="{{ route('wip-spreadsheet') }}" class="nk-menu-link"><span class="nk-menu-text">Pallet Spreadsheet</span></a>
                             </li>
