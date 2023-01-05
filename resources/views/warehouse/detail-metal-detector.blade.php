@@ -39,7 +39,7 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('label-print') }}"><em
+                                            <a href="{{ route('metal-detector') }}"><em
                                                     class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Metal Detector
                                         </h3>
