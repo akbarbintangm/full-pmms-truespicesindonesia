@@ -451,42 +451,116 @@ Route::middleware(['auth'])->group(function () {
     /* Plug Sample */
     Route::controller(PlugSampleController::class)->group(function () {
         Route::get('/plug-sample', 'index')->name('plug-sample');
+        Route::get('/plug-sample/count', 'get_count_plug_sample')->name('count-plug-sample');
+        Route::get('/plug-sample/all', 'get_all_plug_sample')->name('all-plug-sample');
+        Route::get('/plug-sample/today', 'get_today_plug_sample')->name('today-plug-sample');
+        Route::get('/plug-sample/yesterday', 'get_yesterday_plug_sample')->name('yesterday-plug-sample');
+        Route::get('/plug-sample/weekly', 'get_weekly_plug_sample')->name('weekly-plug-sample');
+        Route::get('/plug-sample/monthly', 'get_monthly_plug_sample')->name('monthly-plug-sample');
+        Route::get('/plug-sample/shift', 'get_shift_plug_sample')->name('shift-plug-sample');
+        Route::get('/plug-sample/add', 'add_plug_sample')->name('add-plug-sample');
+        Route::get('/plug-sample/{id}/update', 'update_plug_sample')->name('update-plug-sample');
+        Route::get('/plug-sample/{id}/destroy', 'destroy_plug_sample')->name('destroy-plug-sample');
     });
     /* Plug Sample Detail */
     Route::controller(PlugSampleDetailController::class)->group(function () {
         Route::get('/plug-sample/{id}/detail-plug-sample', 'index')->name('detail-plug-sample');
+        Route::get('/plug-sample/{id}/detail-plug-sample/count', 'get_count_detail_plug_sample')->name('count-detail-plug-sample');
+        Route::get('/plug-sample/{id}/detail-plug-sample/add', 'add_detail_plug_sample')->name('add-detail-plug-sample');
+        Route::get('/plug-sample/{id}/detail-plug-sample/{sid}/update', 'update_detail_plug_sample')->name('update-detail-plug-sample');
+        Route::get('/plug-sample/{id}/detail-plug-sample/{sid}/destroy', 'destroy_detail_plug_sample')->name('destroy-detail-plug-sample');
     });
     /* Metal Detector */
     Route::controller(MethalDetectorController::class)->group(function () {
         Route::get('/metal-detector', 'index')->name('metal-detector');
+        Route::get('/metal-detector/count', 'get_count_metal_detector')->name('count-metal-detector');
+        Route::get('/metal-detector/all', 'get_all_metal_detector')->name('all-metal-detector');
+        Route::get('/metal-detector/today', 'get_today_metal_detector')->name('today-metal-detector');
+        Route::get('/metal-detector/yesterday', 'get_yesterday_metal_detector')->name('yesterday-metal-detector');
+        Route::get('/metal-detector/weekly', 'get_weekly_metal_detector')->name('weekly-metal-detector');
+        Route::get('/metal-detector/monthly', 'get_monthly_metal_detector')->name('monthly-metal-detector');
+        Route::get('/metal-detector/shift', 'get_shift_metal_detector')->name('shift-metal-detector');
+        Route::get('/metal-detector/pallet', 'get_pallet_metal_detector')->name('pallet-metal-detector');
+        Route::get('/metal-detector/add', 'add_metal_detector')->name('add-metal-detector');
+        Route::get('/metal-detector/{id}/update', 'update_metal_detector')->name('update-metal-detector');
+        Route::get('/metal-detector/{id}/destroy', 'destroy_metal_detector')->name('destroy-metal-detector');
     });
     /* Metal Detector Detail */
     Route::controller(MethalDetectorDetailController::class)->group(function () {
         Route::get('/metal-detector/{id}/detail', 'index')->name('detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/count', 'get_count_detail_metal_detector')->name('count-detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/add', 'add_detail_metal_detector')->name('add-detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/{sid}/update', 'update_detail_metal_detector')->name('update-detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/{sid}/destroy', 'destroy_detail_metal_detector')->name('destroy-detail-metal-detector');
     });
     /* Rapid Test */
     Route::controller(RapidTestController::class)->group(function () {
         Route::get('/rapid-test', 'index')->name('rapid-test');
+        Route::get('/rapid-test/count', 'get_count_rapid_test')->name('count-rapid-test');
+        Route::get('/rapid-test/all', 'get_all_rapid_test')->name('all-rapid-test');
+        Route::get('/rapid-test/today', 'get_today_rapid_test')->name('today-rapid-test');
+        Route::get('/rapid-test/yesterday', 'get_yesterday_rapid_test')->name('yesterday-rapid-test');
+        Route::get('/rapid-test/weekly', 'get_weekly_rapid_test')->name('weekly-rapid-test');
+        Route::get('/rapid-test/monthly', 'get_monthly_rapid_test')->name('monthly-rapid-test');
+        Route::get('/rapid-test/shift', 'get_shift_rapid_test')->name('shift-rapid-test');
+        Route::get('/rapid-test/pallet', 'get_pallet_rapid_test')->name('pallet-rapid-test');
+        Route::get('/rapid-test/add', 'add_rapid_test')->name('add-rapid-test');
+        Route::get('/rapid-test/{id}/update', 'update_rapid_test')->name('update-rapid-test');
+        Route::get('/rapid-test/{id}/destroy', 'destroy_rapid_test')->name('destroy-rapid-test');
     });
     /* Rapid Test Detail */
     Route::controller(RapidTestDetailController::class)->group(function () {
         Route::get('/rapid-test/{id}/detail', 'index')->name('detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/count', 'get_count_detail_rapid_test')->name('count-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/add', 'add_detail_rapid_test')->name('add-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/update', 'update_detail_rapid_test')->name('update-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/destroy', 'destroy_detail_rapid_test')->name('destroy-detail-rapid-test');
     });
     /* Racking */
     Route::controller(RackingController::class)->group(function () {
         Route::get('/racking', 'index')->name('racking');
+        Route::get('/racking/count', 'get_count_racking')->name('count-racking');
+        Route::get('/racking/all', 'get_all_racking')->name('all-racking');
+        Route::get('/racking/today', 'get_today_racking')->name('today-racking');
+        Route::get('/racking/yesterday', 'get_yesterday_racking')->name('yesterday-racking');
+        Route::get('/racking/weekly', 'get_weekly_racking')->name('weekly-racking');
+        Route::get('/racking/monthly', 'get_monthly_racking')->name('monthly-racking');
+        Route::get('/racking/pallet', 'get_pallet_racking')->name('pallet-racking');
+        Route::get('/racking/add', 'add_racking')->name('add-racking');
+        Route::get('/racking/{id}/update', 'update_racking')->name('update-racking');
+        Route::get('/racking/{id}/destroy', 'destroy_racking')->name('destroy-racking');
     });
     /* Racking Detail */
     Route::controller(RackingDetailController::class)->group(function () {
         Route::get('/racking/{id}/detail', 'index')->name('detail-racking');
+        Route::get('/racking/{id}/detail-racking/count', 'get_count_detail_racking')->name('count-detail-racking');
+        Route::get('/racking/{id}/detail-racking/add', 'add_detail_racking')->name('add-detail-racking');
+        Route::get('/racking/{id}/detail-racking/{sid}/update', 'update_detail_racking')->name('update-detail-racking');
+        Route::get('/racking/{id}/detail-racking/{sid}/move', 'move_detail_racking')->name('move-detail-racking');
+        Route::get('/racking/{id}/detail-racking/{sid}/destroy', 'destroy_detail_racking')->name('destroy-detail-racking');
     });
     /* Authority Product */
     Route::controller(AuthorityProductController::class)->group(function () {
         Route::get('/okkpd', 'index')->name('okkpd');
+        Route::get('/okkpd/count', 'get_count_okkpd')->name('count-okkpd');
+        Route::get('/okkpd/all', 'get_all_okkpd')->name('all-okkpd');
+        Route::get('/okkpd/today', 'get_today_okkpd')->name('today-okkpd');
+        Route::get('/okkpd/yesterday', 'get_yesterday_okkpd')->name('yesterday-okkpd');
+        Route::get('/okkpd/weekly', 'get_weekly_okkpd')->name('weekly-okkpd');
+        Route::get('/okkpd/monthly', 'get_monthly_okkpd')->name('monthly-okkpd');
+        Route::get('/okkpd/pallet', 'get_pallet_okkpd')->name('pallet-okkpd');
+        Route::get('/okkpd/add', 'add_okkpd')->name('add-okkpd');
+        Route::get('/okkpd/{id}/update', 'update_okkpd')->name('update-okkpd');
+        Route::get('/okkpd/{id}/destroy', 'destroy_okkpd')->name('destroy-okkpd');
     });
     /* Authority Product Detail */
     Route::controller(AuthorityProductDetailController::class)->group(function () {
         Route::get('/okkpd/{id}/detail', 'index')->name('detail-okkpd');
+        Route::get('/okkpd/{id}/detail-okkpd/count', 'get_count_detail_okkpd')->name('count-detail-okkpd');
+        Route::get('/okkpd/{id}/detail-okkpd/add', 'add_detail_okkpd')->name('add-detail-okkpd');
+        Route::get('/okkpd/{id}/detail-okkpd/{sid}/update', 'update_detail_okkpd')->name('update-detail-okkpd');
+        Route::get('/okkpd/{id}/detail-okkpd/{sid}/move', 'move_detail_okkpd')->name('move-detail-okkpd');
+        Route::get('/okkpd/{id}/detail-okkpd/{sid}/destroy', 'destroy_detail_okkpd')->name('destroy-detail-okkpd');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
@@ -511,6 +585,16 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/reports/cutting/global', 'cutting_day')->name('cutting-day');
         Route::get('/reports/ultraviolet/global', 'ultraviolet_day')->name('ultraviolet-day');
         /* WIP */
-        //Route::get('/reports/wip/global', 'wip_report')->name('wip-report');
+        // Route::get('/reports/wip/global', 'wip_report')->name('wip-report');
+        /* Plug Sample */
+        // Route::get('/reports/plug-sample/global', 'plug_sample_report')->name('plug-sample-report');
+        /* Metal Detector */
+        // Route::get('/reports/metal-detector/global', 'metal_detector_report')->name('metal-detector-report');
+        /* Rapid Test */
+        // Route::get('/reports/rapid-test/global', 'rapid_test_report')->name('rapid-test-report');
+        /* Racking */
+        // Route::get('/reports/racking/global', 'racking_report')->name('racking-report');
+        /* Authority Product */
+        // Route::get('/reports/okkpd/global', 'okkpd_report')->name('okkpd-report');
     });
 });
