@@ -276,12 +276,9 @@
                         <div class="card-inner">
                             <div class="form-group row">
                                 <div class="col-xl-6 col-sm-6">
-                                    <label class="form-label" for="email-address">Pallet</label>
+                                    <label class="form-label">Tgl. Sample QC</label>
                                     <div class="form-control-wrap">
-                                        <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled"
-                                                type="text" class="form-control">
-                                        </div>
+                                        <input type="text" class="date-sample date form-control date-picker" readonly>
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">
@@ -301,15 +298,9 @@
                         <div class="card-inner">
                             <div class="form-group row">
                                 <div class="col-xl-6 col-sm-6">
-                                    <label class="form-label" for="email-address">Pallet</label>
+                                    <label class="form-label">Tgl. Sample QC</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" type="number" name="id" id="id"
-                                            class="form-control" hidden>
-                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate"
-                                            data-search="on">
-                                            <option value="default_option" disabled selected>- Pilih Pallet -
-                                            </option>
-                                        </select>
+                                        <input type="text" class="date-sample date form-control date-picker">
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">

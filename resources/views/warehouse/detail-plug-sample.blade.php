@@ -150,7 +150,6 @@
                                                             </th>
                                                             <th>Label</th>
                                                             <th>Status Karung (Kg)</th>
-                                                            <th>Status Sample (Kg)</th>
                                                             <th>Status</th>
                                                             <th>Save</th>
                                                             <th>Reset</th>
@@ -169,28 +168,7 @@
                                                                 </div>
                                                             </td>
                                                             <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-lg-12 mb-1 text-center">
-                                                                        <strong>21 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-lg-12">
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <select name="status_final"
-                                                                                    class="select-status select-status-'.$newKey.' form-control form-control-lg"
-                                                                                    id="select-status-'.$newKey.'">
-                                                                                    <option selected disabled>- Pilih Status
-                                                                                        -</option>
-                                                                                    <option value="1">Lolos</option>
-                                                                                    <option value="0">Tidak Lolos
-                                                                                    </option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
+                                                            
                                                             <td>
                                                                 <div class="row">
                                                                     <div class="col-lg-12 mb-1 text-center">
@@ -231,28 +209,7 @@
                                                                 </div>
                                                             </td>
                                                             <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-lg-12 mb-1 text-center">
-                                                                        <strong>21 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-lg-12">
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <select name="status_final"
-                                                                                    class="select-status select-status-'.$newKey.' form-control form-control-lg"
-                                                                                    id="select-status-'.$newKey.'">
-                                                                                    <option selected disabled>- Pilih Status
-                                                                                        -</option>
-                                                                                    <option value="1">Lolos</option>
-                                                                                    <option value="0">Tidak Lolos
-                                                                                    </option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
+                                                           
                                                             <td>
                                                                 <div class="row">
                                                                     <div class="col-lg-12 mb-1 text-center">
