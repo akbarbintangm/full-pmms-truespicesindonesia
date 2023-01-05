@@ -101,7 +101,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-label">0</div>
+                                                            <div class="amount count-total-sample">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3"
                                                                     id="todayOrders"></canvas>
@@ -148,74 +148,7 @@
                                                                     <th>Aksi</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td>
-                                                                        1
-                                                                    </td>
-                                                                    <td>
-                                                                        <span
-                                                                            class="badge badge-md bg-info text-white border-white round-lg">
-                                                                            Shift 1
-                                                                        </span>
-                                                                    </td>
-                                                                    <td>25 Karung</td>
-                                                                    <td>
-                                                                        Administrator <br>
-                                                                        {{ date('l, d M Y - H:i:s') }} WIB
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a href="#"
-                                                                                    class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                                    data-toggle="dropdown"><em
-                                                                                        class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div
-                                                                                    class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a href="{{ route('detail-plug-sample', ['id' => 1]) }}"
-                                                                                                class="justify"
-                                                                                                style="cursor: pointer;"
-                                                                                                {{-- data-id="{{ $id }}" --}}>
-                                                                                                <span><em
-                                                                                                        class="icon ni ni-eye-fill mr-2"></em>View
-                                                                                                    Detail</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="edit-data justify"
-                                                                                                data-toggle="modal"
-                                                                                                data-target="#modal-edit"
-                                                                                                style="cursor:pointer;"
-                                                                                                {{-- data-id="{{ $id }}"
-                                                                                                data-id-production="{{ $id_production }}"
-                                                                                                data-label="{{ $label }}"
-                                                                                                data-shift="{{ $shift }}"
-                                                                                                data-line="{{ $line }}"
-                                                                                                data-user-line="@foreach ($user_line as $user_line){{ $user_line->name }}, @endforeach"
-                                                                                                data-user-leader="{{ $user_leader }}"
-                                                                                                data-user-supervisor="{{ $user_supervisor }}" --}}>
-                                                                                                <span><em
-                                                                                                        class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="delete-data justify"
-                                                                                                style="cursor: pointer;"
-                                                                                                {{-- data-id="{{ $id }}" --}}>
-                                                                                                <span><em
-                                                                                                        class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
+                                                            <tbody></tbody>
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="today">
@@ -302,14 +235,14 @@
                             <div class="form-group">
                                 <label class="form-label">Tgl. Sample QC</label>
                                 <div class="form-control-wrap">
-                                    <input type="text" class="date form-control date-picker">
+                                    <input type="text" class="date-sample date form-control date-picker">
                                 </div>
                             </div>
                         </div>
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label">Shift</label>
                             <div class="form-control-wrap">
-                                <select name="supplier" class="form-control shift-select" id="supSelect"
+                                <select name="supplier" class="form-control shift-select" id="shift-select"
                                     data-search="on">
                                     <option value="default_option" disabled selected>- Pilih Shift -</option>
                                 </select>
@@ -318,7 +251,7 @@
                     </div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-save-label btn btn-lg btn-primary">Simpan</button>
+                        <button type="submit" class="button-save-sample btn btn-lg btn-primary">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -547,32 +480,328 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-        $('.shift-select').select2({
-            placeholder: 'Pilih Shift',
-            ajax: {
-                url: '{{ route('shift-share-line') }}',
-                method: 'GET',
-                dataType: 'json',
-                data: function(params) {
-                    return {
-                        q: $.trim(params.term)
-                    };
-                },
-                processResults: function(data) {
-                    return {
-                        results: data
-                    };
-                },
-                cache: true
-            }
-        });
-
         function resetInputForm() {
 
         }
 
-        $(document).ready(function() {
+        function reloadCountSample(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-plug-sample') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-sample').html();
+                },
+                success: function(data) {
+                    $('.count-total-sample').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
 
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            reloadCountSample();
+            $('.shift-select').select2({
+                placeholder: 'Pilih Shift',
+                ajax: {
+                    url: '{{ route('shift-plug-sample') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_sample_all = $('.table-all').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_today = $('.table-today').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('today-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_yesterday = $('.table-yesterday').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('yesterday-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_weekly = $('.table-weekly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('weekly-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_monthly = $('.table-monthly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('monthly-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $(document).on('click', '.button-save-sample', function(e) {
+                e.preventDefault();
+                var shift = $('.shift-select').val();
+                var date_sample = $('.date-sample').val();
+                $.ajax({
+                    url: '{{ route('add-plug-sample') }}',
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        shift: shift,
+                        date_sample: date_sample
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            reloadDotsNotifications();
+                            //getLabel();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            })
         });
     </script>
 @endsection

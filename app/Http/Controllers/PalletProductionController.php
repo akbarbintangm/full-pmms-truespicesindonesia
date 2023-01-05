@@ -116,7 +116,7 @@ class PalletProductionController extends Controller
                             'pallet_code_barcode'=>$arrayIDPalletCodeBarcode,
                             'pallet_content'=>0,
                             'status'=>1,
-                            'status_wip'=>1,
+                            'status_sample'=>1,
                             'status_methal_detector'=>1,
                             'status_rapid_test'=>1,
                             'created_by'=>Auth::user()->id,

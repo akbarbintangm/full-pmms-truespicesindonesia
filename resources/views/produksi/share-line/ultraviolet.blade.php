@@ -4673,7 +4673,7 @@
             });
             $(document).on('click', '.save-all-row', function(e) {
                 e.preventDefault();
-                var url_save_all = '{{ route('wip-produksi') }}';
+                var url_save_all = '{{ route('plug-sample') }}';
                 window.location.href = url_save_all;
             });
         });
