@@ -25,7 +25,7 @@ class RapidTestDetailController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/rapid-test-detail', compact(
+        return view('warehouse/detail-rapid-test', compact(
             'firstName',
             'lastName'
         ));

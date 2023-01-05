@@ -296,6 +296,18 @@
                             <span class="nk-menu-text">Metal Detector</span>
                         </a>
                     </li>
+                    <li class="nk-menu-item @yield('rt-menu-item')">
+                        <a href="{{ route('rapid-test') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-activity-round-fill"></em></span>
+                            <span class="nk-menu-text">Rapid Test</span>
+                        </a>
+                    </li>
+                    <li class="nk-menu-item @yield('rk-menu-item')">
+                        <a href="{{ route('racking') }}" class="nk-menu-link">
+                            <span class="nk-menu-icon"><em class="icon ni ni-activity-round-fill"></em></span>
+                            <span class="nk-menu-text">Racking</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
             <div class="nk-menu-content @yield('user-menu-content')" data-content="navUser">

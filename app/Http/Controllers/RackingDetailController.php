@@ -25,7 +25,7 @@ class RackingDetailController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/racking-detail', compact(
+        return view('warehouse/detail-racking', compact(
             'firstName',
             'lastName'
         ));
