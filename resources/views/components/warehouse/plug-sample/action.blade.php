@@ -25,16 +25,14 @@
                         data-id="{{ $id }}"
                         data-shift="{{ $shift }}"
                         data-date-sample="{{ $date_sample }}">
-                        <span><em
-                                class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                     </a>
                 </li>
                 <li>
                     <a class="delete-data justify"
                         style="cursor: pointer;"
                         data-id="{{ $id }}">
-                        <span><em
-                                class="icon ni ni-trash-fill mr-2"></em>Delete</span>
+                        <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                     </a>
                 </li>
             </ul>

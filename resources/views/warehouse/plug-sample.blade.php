@@ -242,8 +242,7 @@
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label">Shift</label>
                             <div class="form-control-wrap">
-                                <select name="supplier" class="form-control shift-select" id="shift-select"
-                                    data-search="on">
+                                <select name="supplier" class="form-control shift-select" id="shift-select" data-search="on">
                                     <option value="default_option" disabled selected>- Pilih Shift -</option>
                                 </select>
                             </div>
@@ -278,15 +277,15 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Tgl. Sample QC</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="date-sample date form-control date-picker" readonly>
+                                        <input type="number" class="old-id-sample d-none" readonly hidden>
+                                        <input type="text" class="old-date-sample form-control" readonly>
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
                                         <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="supSelectDisabled"
-                                                type="text" class="form-control">
+                                            <input type="text" class="old-shift form-control" readonly>
                                         </div>
                                     </div>
                                 </div>
@@ -300,16 +299,14 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Tgl. Sample QC</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="date-sample date form-control date-picker">
+                                        <input type="text" class="edit-date-sample date form-control date-picker">
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
-                                    <div class="form-control-wrap">
-                                        <select name="shift" class="form-control shift-select" id="supSelectUpdate"
-                                            data-search="on">
-                                            <option value="default_option" disabled selected>- Pilih Shift -
-                                            </option>
+                                    <div class="form-control-wrap"></div>
+                                        <select name="shift" class="form-control shift-select edit-shift" data-search="on">
+                                            <option value="default_option" disabled selected>- Pilih Shift -</option>
                                         </select>
                                     </div>
                                 </div>
@@ -319,12 +316,13 @@
                     <div class="dropdown-divider"></div>
                     <div class="form-group text-right mt-3">
                         <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-update-label btn btn-lg btn-primary">Simpan</button>
+                        <button type="submit" class="button-update-sample btn btn-lg btn-primary">Simpan</button>
+                    </div>
+                    <div class="modal-footer bg-light">
+                        <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
                     </div>
                 </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
+
             </div>
         </div>
     </div>
@@ -472,7 +470,13 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
         function resetInputForm() {
-
+            $('.shift').val('');
+            $('.date-sample').val('');
+            $('.old-id-sample').val('');
+            $('.old-shift').val('');
+            $('.old-date-sample').val('');
+            $('.edit-shift').val('');
+            $('.edit-date-sample').val('');
         }
 
         function reloadCountSample(data) {
@@ -771,8 +775,8 @@
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
                             reloadCountSample();
+                            resetInputForm();
                             reloadDotsNotifications();
-                            //getLabel();
                             $('.button-close-modal').trigger('click');
                             Swal.fire({
                                 position: 'top-end',
@@ -792,7 +796,143 @@
                         //clearconsole();
                     }
                 });
-            })
+            });
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var shift = $(this).data('shift');
+                var date_sample = $(this).data('date-sample');
+                resetInputForm();
+                $('.old-id-sample').val(id);
+                $('.old-shift').val(shift);
+                $('.old-date-sample').val(date_sample);
+            });
+            $(document).on('click', '.button-update-sample', function(e) {
+                e.preventDefault();
+                var id = $('.old-id-sample').val();
+                var shift = $('.edit-shift').val();
+                var date_sample = $('.edit-date-sample').val();
+                var url = '{{ route('update-plug-sample', ['id' => ':id']) }}';
+                url = url.replace(':id', id);
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        id: id,
+                        shift: shift,
+                        date_sample: date_sample
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            resetInputForm();
+                            reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('destroy-plug-sample', ['id' => ':id']) }}';
+                url = url.replace(':id', id);
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    _token: token,
+                    data: {id:id},
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            resetInputForm();
+                            reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
         });
     </script>
 @endsection

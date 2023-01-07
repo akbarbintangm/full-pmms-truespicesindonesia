@@ -395,7 +395,38 @@ class PlugSampleController extends Controller
     public function update_plug_sample(Request $request, $id)
     {
         if($request->ajax()) {
-
+            $idSample = $request['id'];
+            $shift = $request['shift'];
+            $dateSample = date('Y-m-d', strtotime($request['date_sample']));
+            if($idSample != null || $shift != null || $dateSample != null) {
+                $updateSample = DB::table('plug_samples')
+                    ->where('id', $id)
+                    ->update([
+                        'shift' => $shift,
+                        'date_sample' => $dateSample,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                if($updateSample) {
+                    DB::table('histories')
+                        ->insert([
+                            'name_history' => 'Update Sample',
+                            'content_history' => 'Update Sample Berhasil - '.$shift.' - '.$dateSample,
+                            'alert_history' => 'warning',
+                            'action_history' => 'edit',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ]);
+                    return json_encode(['code' => 1, 'message' => 'Update Sample Berhasil']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Update Sample gagal.']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input Sample tidak boleh kosong.']);
+            }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
@@ -404,7 +435,44 @@ class PlugSampleController extends Controller
     public function destroy_plug_sample(Request $request, $id)
     {
         if($request->ajax()) {
-
+            $getDataSample = DB::table('plug_samples')
+                ->join('shifts', 'shifts.id', 'plug_samples.shift')
+                ->select(
+                    'plug_samples.id',
+                    'plug_samples.date_sample',
+                    'plug_samples.status',
+                    'shifts.shift',
+                    'plug_samples.created_at')
+                ->where('plug_samples.id', $id)
+                ->first();
+            $getDataDetailSample = DB::table('plug_sample_details')
+                ->join('plug_samples', 'plug_samples.id', 'plug_sample_details.id_plug_sample')
+                ->select('*')
+                ->where('id_plug_sample', $id)
+                ->get();
+            $deleteSample = DB::table('plug_samples')
+                ->where('id', $id)
+                ->delete();
+            $deleteSampleDetail = DB::table('plug_sample_details')
+                ->where('id_plug_sample', $id)
+                ->delete();
+            if($deleteSample || $deleteSampleDetail) {
+                DB::table('histories')
+                    ->insert([
+                        'name_history' => 'Delete Sample',
+                        'content_history' => 'Hapus Sample Berhasil - '.$getDataSample->shift.' - '.$getDataSample->date_sample,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now()
+                    ]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Sample Berhasil']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Hapus Sample gagal.']);
+            }
         } else {
             return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
         }
