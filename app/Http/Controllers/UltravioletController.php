@@ -3977,6 +3977,7 @@ class UltravioletController extends Controller
                 ->where('ultraviolets.status_final', 1)
                 ->whereIn('ultraviolets.no_bagian', $request['data_finish'])
                 //->whereNotIn('ultraviolets.status',[92, 93, 94, 95, 96, 97, 98, 99])
+                // ->where('ultraviolets.berat_netto_ultraviolet', '>=', 10.04)
                 ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
                 ->select('ultraviolets.*')
                 ->get();
@@ -3996,40 +3997,40 @@ class UltravioletController extends Controller
             } else {
                 if (($request['data_finish'] != null) || ($request['data_finish'])) {
                     foreach ($viewPrintAllFinishLabel as $key => $viewPrintAllFinishLabel) {
-                        if ($viewPrintAllFinishLabel->berat_netto_ultraviolet >= 10) {
-                            $pluckProductName = abbreviate($viewPrintAllFinishLabel->produk_bahan_baku);
-                            $setProductCode = Str::upper($pluckProductName);
-                            $setCodeFinish = 'Y';
-                            $pluckLabel = DB::table('labels')
-                                ->where('labels.id', $idl)
-                                ->pluck('labels.label')
-                                ->first();
-                            $pluckDate = DB::table('share_lines')
-                                ->where('share_lines.id', $id)
-                                ->where('share_lines.id_production', $idp)
-                                ->where('share_lines.id_label', $idl)
-                                ->pluck('share_lines.created_at')
-                                ->first();
-                            $newDate = Carbon::parse($pluckDate)->format('dmy');
-                            $pluckShareLine = DB::table('share_lines')
-                                ->where('share_lines.id', $id)
-                                ->where('share_lines.id_production', $idp)
-                                ->where('share_lines.id_label', $idl)
-                                ->pluck('share_lines.line')
-                                ->first();
-                            $setCodeIO = 'i';
-                            $pluckShift = DB::table('share_lines')
-                                ->where('share_lines.id', $id)
-                                ->where('share_lines.id_production', $idp)
-                                ->where('share_lines.id_label', $idl)
-                                ->pluck('share_lines.shift')
-                                ->first();
-                            $replaceLabel = str_replace(['/'], '.', $pluckLabel);
-                            $explodedLabel = explode('.', $replaceLabel);
-                            $newLabelUltraviolet = $setCodeFinish . '.' . '' . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-                            $newLabelBarcodeUltraviolet = $setCodeFinish . '' . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
-                            $totalWeights = $viewPrintAllFinishLabel->berat_netto_ultraviolet;
-                            $idLoop = $viewPrintAllFinishLabel->no_bagian;
+                        $pluckProductName = abbreviate($viewPrintAllFinishLabel->produk_bahan_baku);
+                        $setProductCode = Str::upper($pluckProductName);
+                        $setCodeFinish = 'Y';
+                        $pluckLabel = DB::table('labels')
+                            ->where('labels.id', $idl)
+                            ->pluck('labels.label')
+                            ->first();
+                        $pluckDate = DB::table('share_lines')
+                            ->where('share_lines.id', $id)
+                            ->where('share_lines.id_production', $idp)
+                            ->where('share_lines.id_label', $idl)
+                            ->pluck('share_lines.created_at')
+                            ->first();
+                        $newDate = Carbon::parse($pluckDate)->format('dmy');
+                        $pluckShareLine = DB::table('share_lines')
+                            ->where('share_lines.id', $id)
+                            ->where('share_lines.id_production', $idp)
+                            ->where('share_lines.id_label', $idl)
+                            ->pluck('share_lines.line')
+                            ->first();
+                        $setCodeIO = 'i';
+                        $pluckShift = DB::table('share_lines')
+                            ->where('share_lines.id', $id)
+                            ->where('share_lines.id_production', $idp)
+                            ->where('share_lines.id_label', $idl)
+                            ->pluck('share_lines.shift')
+                            ->first();
+                        $replaceLabel = str_replace(['/'], '.', $pluckLabel);
+                        $explodedLabel = explode('.', $replaceLabel);
+                        $newLabelUltraviolet = $setCodeFinish . '.' . '' . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
+                        $newLabelBarcodeUltraviolet = $setCodeFinish . '' . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+                        $totalWeights = $viewPrintAllFinishLabel->berat_netto_ultraviolet;
+                        $idLoop = $viewPrintAllFinishLabel->no_bagian;
+                        if ($viewPrintAllFinishLabel->berat_netto_ultraviolet >= 10.04) {
                             $BladeElement = '
                                 <div class="card card-preview loop-print-finish" data-id="' . $idLoop . '" data-label="">
                                     <div class="card-inner">
@@ -4111,12 +4112,51 @@ class UltravioletController extends Controller
                                 'elements' => $BladeElement
                             ];
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Data Kurang Dari 10 Kg!']);
+                            $BladeElement = '
+                                <div class="card card-preview loop-print-finish" data-id="' . $idLoop . '" data-label="">
+                                    <div class="card-inner">
+                                        <div class="text-primary bg-white font-weight-bold mb-3 row">
+                                            <div class="col-lg-9">
+                                                <h3>
+                                                    <em class="icon ni ni-scan mr-2"></em>
+                                                    <span class="data-label-finish d-inline-block">'. $setCodeFinish .'.</span><span class="code-label d-inline-block">KDBR</span><span class="last-code-label d-inline-block">.'. $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift . '</span>
+                                                </h3>
+                                            </div>
+                                            <div class="col-lg-3 text-right">
+                                                <h3>
+                                                    <em class="icon ni ni-scan mr-2"></em><b class="total-weights">' . $totalWeights . '</b> Kg
+                                                </h3>
+                                            </div>
+                                        </div>
+                                        <div class="row mb-2">
+                                            <div class="col">
+                                                Produk Bahan Baku UV : <b>'.$viewPrintAllFinishLabel->produk_bahan_baku.'</b>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg">
+                                                <div class="form-group">
+                                                    <label class="form-label">Kode Produk</label>
+                                                    <div class="input-group">
+                                                        <input type="text" name="code-product" id="code-product-' . $idLoop . '" style="text-transform: uppercase" class="code-product form-control">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            ';
+                            $blade[] = [
+                                'id' => $idLoop,
+                                'data_labels' => $newLabelUltraviolet,
+                                'total_weights' => $totalWeights,
+                                'elements' => $BladeElement
+                            ];
                         }
                     }
                     return json_encode(['code' => 1, 'message' => 'Data View Berhasil', 'elements' => $blade]);
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau kurang dari 10 Kg, ataupun belum dipilih!']);
+                    return json_encode(['code' => 0, 'message' => 'Data Tidak Ada! Atau belum dipilih!']);
                 }
             }
         } else {
@@ -4149,7 +4189,38 @@ class UltravioletController extends Controller
                 $explodedLabel = explode('.', $replaceLabel);
                 $dataLabelBarcode = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $explodedLabel[4] . $explodedLabel[5] . $explodedLabel[6];
                 $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
-                $updateLastUV[] = DB::table('ultraviolets')
+                if(/* $sackSelect[$key] == 0 || */ $totalSack[$key] == 0 || $residualQuotient[$key] == 0) {
+                    $getNettoUnder = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line', $id)
+                        ->where('ultraviolets.id_production', $idp)
+                        ->where('ultraviolets.id_label', $idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.no_bagian', $idUVExplode)
+                        //->whereNotIn('ultraviolets.status',[92, 93, 94, 95, 96, 97, 98, 99])
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+                        ->pluck('ultraviolets.berat_netto_ultraviolet')
+                        ->first();
+                    $updateLastUV[] = DB::table('ultraviolets')
+                        ->where('ultraviolets.id_share_line', $id)
+                        ->where('ultraviolets.id_production', $idp)
+                        ->where('ultraviolets.id_label', $idl)
+                        ->where('ultraviolets.status_sorting', 1)
+                        ->where('ultraviolets.no_bagian', $idUVExplode)
+                        //->whereNotIn('ultraviolets.status',[92, 93, 94, 95, 96, 97, 98, 99])
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 95, 96, 97, 98, 99])
+                        ->update(array(
+                            'ketentuan_karung' => $getNettoUnder,
+                            'hasil_bagi_karung' => 1,
+                            'sisa_hasil_berat' => $getNettoUnder,
+                            'sisa_hasil_berat_sh' => $getNettoUnder,
+                            'label_ultraviolet' => $dataLabel[$key],
+                            'label_ultraviolet_barcode' => $dataLabelBarcode,
+                            'label_sample' => $dataLabelBarcodeSample,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now()
+                        ));
+                } else {
+                    $updateLastUV[] = DB::table('ultraviolets')
                     ->where('ultraviolets.id_share_line', $id)
                     ->where('ultraviolets.id_production', $idp)
                     ->where('ultraviolets.id_label', $idl)
@@ -4168,6 +4239,7 @@ class UltravioletController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now()
                     ));
+                }
                 $historyUpdateUV[] = [
                     'name_history' => 'Update UV Finish',
                     'content_history' => 'Update UV Finish By Product, Product: ' . $productLabel . ' - Label: ' . $dataLabel[$key],
