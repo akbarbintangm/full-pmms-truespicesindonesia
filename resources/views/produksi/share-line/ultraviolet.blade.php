@@ -3277,6 +3277,7 @@
                 var sack_select = [];
                 var total_sack = [];
                 var residual_quotient = [];
+                var status_uv = [];
                 $('.loop-print-not-ultraviolet').each(function() {
                     sid.push($(this).data('id'));
                     data_label.push($(this).data('label'));
@@ -3284,6 +3285,7 @@
                     sack_select.push($(this).data('sack-select'));
                     total_sack.push(parseInt($(this).find('.total-sack-not-ultraviolet').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
+                    status_uv.push('finish');
                 });
                 var url_update_all =
                     "{{ route('store-print-not-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
@@ -3308,7 +3310,8 @@
                         total_weights: total_weights,
                         sack_select: sack_select,
                         total_sack: total_sack,
-                        residual_quotient: residual_quotient
+                        residual_quotient: residual_quotient,
+                        status_uv: status_uv
                     },
                     dataType: 'json',
                     async: true,
@@ -3531,6 +3534,7 @@
                 var sack_select = [];
                 var total_sack = [];
                 var residual_quotient = []; */
+                var status_uv = [];
                 $('.loop-print-not-ultraviolet').each(function() {
                     sid.push($(this).data('id'));
                     data_label.push($(this).data('label'));
@@ -3538,6 +3542,7 @@
                     sack_select.push($(this).data('sack-select'));
                     total_sack.push(parseInt($(this).find('.total-sack-not-ultraviolet').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0); */
+                    status_uv.push('reject');
                 });
                 var url_update_all =
                     "{{ route('store-print-not-ultraviolet', ['id' => $dataShareLine->id, 'idp' => $dataUltraviolet->id, 'idl' => $dataUltraviolet->id_label]) }}";
@@ -3562,7 +3567,8 @@
                         /* total_weights: total_weights,
                         sack_select: sack_select,
                         total_sack: total_sack,
-                        residual_quotient: residual_quotient */
+                        residual_quotient: residual_quotient, */
+                        status_uv: status_uv
                     },
                     dataType: 'json',
                     async: true,
