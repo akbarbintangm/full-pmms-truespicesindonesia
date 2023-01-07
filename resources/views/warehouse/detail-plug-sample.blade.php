@@ -149,7 +149,7 @@
                                                                 </div>
                                                             </th>
                                                             <th>Label</th>
-                                                            <th>Status Karung (Kg)</th>
+                                                            <th>Berat Sample Karung (Kg)</th>
                                                             <th>Status</th>
                                                             <th>Save</th>
                                                             <th>Reset</th>
