@@ -20,7 +20,7 @@ return new class extends Migration
             $table->bigInteger('id_methal_detector');
             $table->bigInteger('id_metal_detector_detail');
             $table->bigInteger('id_plug_sample');
-            $table->bigInteger('id_plug_sample_detail');
+            $table->bigInteger('id_plug_sample_detail');            
             $table->bigInteger('id_ultraviolet');
             $table->bigInteger('status_sack');
             $table->bigInteger('status_merge');

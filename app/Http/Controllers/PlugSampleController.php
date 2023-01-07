@@ -168,7 +168,7 @@ class PlugSampleController extends Controller
                     'shifts.shift',
                     'plug_samples.created_at',
                     'users1.name as created_by'
-                )->where('plug_samples.created_at', '>=', Carbon::now()->yesterday());
+                )->where('plug_samples.created_at', '<=', Carbon::now()->today());
             return Datatables::of($dataSample)
                 ->addIndexColumn()
                 ->addColumn('shift', function ($row) {
