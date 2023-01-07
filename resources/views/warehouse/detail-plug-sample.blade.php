@@ -78,14 +78,14 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">NMSA - Nutmeg In Shell A</h5>
+                                                                <h5 class="card-title">{{date('l, d/m/Y', strtotime($dataSample->date_sample))}}</h5>
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>CTA - Cyntia
+                                                                        class="icon ni ni-clock mr-2"></em>{{$dataSample->shift}}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total :
-                                                                    <b class="total-sack">0</b> Karung
+                                                                    <b class="total-sample">{{$countDataDetailSample}}</b> Karung
                                                                 </h5>
                                                             </div>
                                                         </div>
@@ -97,9 +97,9 @@
                                                         </div>
                                                         <div class="col-xl-8">
                                                             <p class="card-text text-right my-1">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>Administrator
+                                                                <em class="icon ni ni-user-alt mr-2"></em>{{$dataSample->created_by}}
                                                                 <br><em
-                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s') }}
+                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }}
                                                                 WIB
                                                             </p>
                                                         </div>
@@ -123,10 +123,10 @@
                                                                 ini.</small>
                                                             <div class="row">
                                                                 <div class="col-lg-10">
-                                                                    <input type="text" class="form-control my-3">
+                                                                    <input type="text" class="input-scan-sample form-control my-3">
                                                                 </div>
                                                                 <div class="col-lg-2 mt-2">
-                                                                    <button class="btn btn-secondary btn-lg btn-block"><i
+                                                                    <button class="button-scan-sample btn btn-secondary btn-lg btn-block"><i
                                                                             class="ni ni-scan"></i></button>
                                                                 </div>
                                                             </div>
@@ -168,7 +168,6 @@
                                                                 </div>
                                                             </td>
                                                             <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            
                                                             <td>
                                                                 <div class="row">
                                                                     <div class="col-lg-12 mb-1 text-center">
@@ -209,7 +208,6 @@
                                                                 </div>
                                                             </td>
                                                             <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                           
                                                             <td>
                                                                 <div class="row">
                                                                     <div class="col-lg-12 mb-1 text-center">

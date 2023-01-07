@@ -26,11 +26,11 @@ class LabelDetailController extends Controller
         $lastName = $name_array[count($name_array)-1];
         $listSackWeight = DB::table('sack_weights')->get();
         $countTotalSackWeight = DB::table('label_details')
-                                ->join('labels', 'labels.id', 'label_details.id_label')
-                                ->select('label_details.berat_sak','labels.id')
-                                ->where('label_details.id_label',$id)
-                                ->where('labels.id',$id)
-                                ->first();
+            ->join('labels', 'labels.id', 'label_details.id_label')
+            ->select('label_details.berat_sak','labels.id')
+            ->where('label_details.id_label',$id)
+            ->where('labels.id',$id)
+            ->first();
         $dataLabel = DB::table('labels')
             ->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')
             ->join('suppliers', 'suppliers.id', 'labels.id_supplier')
