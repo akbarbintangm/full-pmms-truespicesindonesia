@@ -35,7 +35,7 @@
 @endsection
 
 @section('meta-link')
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -43,7 +43,7 @@
     <div class="nk-main">
         <div class="nk-wrap">
             @include('layouts.header')
-            <div class="nk-content ">
+            <div class="nk-content">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
                         <div class="nk-content-body">
@@ -51,24 +51,19 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a style="cursor: pointer;" onclick="history.back()">
+                                            <a onclick="history.back()" style="cursor: pointer;">
                                                 <em class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Transfer Produksi
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     {{-- <li>
@@ -92,49 +87,42 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Error!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Info!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm"
-                                        data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
+                                        <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em
-                                                            class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
+                                                    <div class="card-header border-bottom text-primary font-weight-bold bg-white">
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataDetailProductions->label }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
@@ -142,19 +130,16 @@
                                                                 <h5 class="card-title">
                                                                     {{ $dataDetailProductions->kode_bahan_baku }} -
                                                                     {{ $dataDetailProductions->nama_bahan_baku }}</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->kode_supplier }}
+                                                                <p class="card-text"><em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->kode_supplier }}
                                                                     - {{ $dataDetailProductions->nama_supplier }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 text-right">
                                                                 <h5 class="card-title">Total Karung :
-                                                                    <b
-                                                                        class="total-sack">{{ $countTotalDetailProduction }}</b>
+                                                                    <b class="total-sack">{{ $countTotalDetailProduction }}</b>
                                                                     Bag
                                                                 </h5>
-                                                                <p class="card-text">Permintaan : <span
-                                                                        class="total-demand">{{ $dataDetailProductions->jumlah_permintaan }}</span>
+                                                                <p class="card-text">Permintaan : <span class="total-demand">{{ $dataDetailProductions->jumlah_permintaan }}</span>
                                                                     Karung</p>
                                                             </div>
                                                         </div>
@@ -164,8 +149,7 @@
                                                                     <b class="total-susut">0</b>
                                                                     <small class="currenct currency-usd">Kg</small>
                                                                 </div>
-                                                                <div class="title"><em
-                                                                        class="icon ni ni-archived text-primary"></em>
+                                                                <div class="title"><em class="icon ni ni-archived text-primary"></em>
                                                                     Total Berat Susut
                                                                 </div>
                                                             </div>
@@ -176,18 +160,14 @@
                                                             <div class="col-xl-4">
                                                                 <p class="form-label">
                                                                     <span>
-                                                                        <em class="icon ni ni-info mr-2"
-                                                                            data-toggle="tooltip"
-                                                                            title="Berat Sak (Kg)"></em>
+                                                                        <em class="icon ni ni-info mr-2" data-toggle="tooltip" title="Berat Sak (Kg)"></em>
                                                                     </span>
                                                                     {{ $countTotalSackWeight->berat_sak }} Kg
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em
-                                                                        class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataDetailProductions->created_at)) }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataDetailProductions->created_by }}<br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataDetailProductions->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -200,49 +180,34 @@
                                         <div class="card card-preview">
                                             <div class="card-inner">
                                                 <p class="form-label text-danger blink">
-                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid"
-                                                        data-width="20"></span>
+                                                    <span class="iconify mr-1" data-icon="clarity:warning-standard-solid" data-width="20"></span>
                                                     Klik disini, untuk memulai scan label!
                                                 </p>
                                                 <div class="row form-group">
                                                     <div class="col-6 col-lg-6">
-                                                        <div class=" form-control-wrap">
+                                                        <div class="form-control-wrap">
                                                             <div class="input-group">
-                                                                <input autocomplete="off" type="text"
-                                                                    name="searchbarcode" id="searchbarcode"
-                                                                    class="searchbarcode form-control form-control-xl form-control-outlined outlined"
-                                                                    placeholder="Klik disini, untuk melakukan scan label"
-                                                                    autocomplete="off"
-                                                                    @if ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction ||
-                                                                        $countTotalDetailProduction == $dataDetailProductions->jumlah_permintaan ||
-                                                                        $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction) disabled="disabled" @endif>
+                                                                <input @if ($dataDetailProductions->jumlah_permintaan == $countTotalDetailProduction || $countTotalDetailProduction == $dataDetailProductions->jumlah_permintaan || $dataDetailProductions->jumlah_permintaan <= $countTotalDetailProduction) disabled="disabled" @endif autocomplete="off" autocomplete="off" class="searchbarcode form-control form-control-xl form-control-outlined outlined" id="searchbarcode" name="searchbarcode" placeholder="Klik disini, untuk melakukan scan label" type="text">
                                                                 <div class="input-group-append">
-                                                                    <button
-                                                                        class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4"
-                                                                        type="button" aria-haspopup="true"
-                                                                        aria-expanded="false">Cari</button>
+                                                                    <button aria-expanded="false" aria-haspopup="true" class="button-searchbarcode btn btn-outline-secondary dropdown-toggle px-4" type="button">Cari</button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                     <div class="col-3 col-lg-3">
-                                                        <button type="button"
-                                                            class="button-not-cracking btn btn-dark mb-4 btn-xl">
+                                                        <button class="button-not-cracking btn btn-dark btn-xl mb-4" type="button">
                                                             <em class="icon ni ni-check"></em>
                                                             <span>Tanpa Cracking</span>
                                                         </button>
                                                     </div>
                                                     <div class="col-3 col-lg-3">
                                                         @if (empty($countTotalDetailProduction))
-                                                            <button type="button"
-                                                                class="save-all-row btn btn-xl btn-primary btn-block"
-                                                                disabled="disabled">
+                                                            <button class="save-all-row btn btn-xl btn-primary btn-block" disabled="disabled" type="button">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Next Cracking</span>
                                                             </button>
                                                         @else
-                                                            <button type="button"
-                                                                class="save-all-row btn btn-xl btn-primary btn-block">
+                                                            <button class="save-all-row btn btn-xl btn-primary btn-block" type="button">
                                                                 <em class="icon ni ni-chevron-right-fill-c"></em>
                                                                 <span>Next Cracking</span>
                                                             </button>
@@ -250,7 +215,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="table-responsive-xl">
-                                                    <table class="table w-100">
+                                                    <table class="w-100 table">
                                                         <thead>
                                                             <tr>
                                                                 <th>No. Sak</th>
@@ -286,7 +251,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Tambah Karung</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -295,27 +260,23 @@
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <label class="form-label">No. Karung (Terakhir)</label>
-                                <input autocomplete="off" type="number" class="form-control get-demand" id="get-demand"
-                                    placeholder="0" disabled>
+                                <input autocomplete="off" class="form-control get-demand" disabled id="get-demand" placeholder="0" type="number">
                             </div>
                         </div>
                         <div class="col-xl-6">
                             <div class="form-group">
                                 <div class="form-group"> <label class="form-label">Jumlah Karung</label>
                                     <div class="form-control-wrap number-spinner-wrap">
-                                        <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus"
-                                            data-number="minus"><em class="icon ni ni-minus"></em></button>
-                                        <input autocomplete="off" type="number"
-                                            class="form-control number-spinner add-demand" value="0">
-                                        <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus"
-                                            data-number="plus"><em class="icon ni ni-plus"></em></button>
+                                        <button class="btn btn-icon btn-outline-light number-spinner-btn number-minus" data-number="minus"><em class="icon ni ni-minus"></em></button>
+                                        <input autocomplete="off" class="form-control number-spinner add-demand" type="number" value="0">
+                                        <button class="btn btn-icon btn-outline-light number-spinner-btn number-plus" data-number="plus"><em class="icon ni ni-plus"></em></button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="submit" class="button-add-demand btn btn-lg btn-primary">Simpan</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-add-demand btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -740,12 +701,12 @@
                                 '<em class="icon ni ni-printer-fill"></em>') {
                                 $('.save-all-row').attr('disabled', 'disabled').attr('title',
                                     'Anda harus mengisi dan print beberapa label terlebih dahulu'
-                                    );
+                                );
                             } else {
                                 $('.save-all-row').removeAttr('disabled', 'disabled')
                                     .removeAttr('title',
                                         'Anda harus mengisi dan print beberapa label terlebih dahulu'
-                                        );
+                                    );
                             }
                             $('.table').DataTable().ajax.reload(null, false);
                             reloadSumTotalSusut();

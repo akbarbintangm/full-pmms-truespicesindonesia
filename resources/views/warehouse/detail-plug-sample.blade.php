@@ -23,7 +23,7 @@
 @endsection
 
 @section('meta-link')
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -31,7 +31,7 @@
     <div class="nk-main">
         <div class="nk-wrap">
             @include('layouts.header')
-            <div class="nk-content ">
+            <div class="nk-content">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
                         <div class="nk-content-body">
@@ -39,24 +39,18 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('plug-sample') }}"><em
-                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
+                                            <a href="{{ route('plug-sample') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a>
                                             Detail Sample QC
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -68,7 +62,7 @@
                             <div class="nk-block">
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
+                                        <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
                                                     {{-- <div
@@ -78,14 +72,13 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">{{date('l, d/m/Y', strtotime($dataSample->date_sample))}}</h5>
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-clock mr-2"></em>{{$dataSample->shift}}
+                                                                <h5 class="card-title">{{ date('l, d/m/Y', strtotime($dataSample->date_sample)) }}</h5>
+                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataSample->shift }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total :
-                                                                    <b class="total-sample">{{$countDataDetailSample}}</b> Karung
+                                                                    <b class="count-total-detail-sample">{{ $countDataDetailSample }}</b> Karung
                                                                 </h5>
                                                             </div>
                                                         </div>
@@ -96,10 +89,9 @@
                                                         <div class="col-xl-4">
                                                         </div>
                                                         <div class="col-xl-8">
-                                                            <p class="card-text text-right my-1">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>{{$dataSample->created_by}}
-                                                                <br><em
-                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }}
+                                                            <p class="card-text my-1 text-right">
+                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataSample->created_by }}
+                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }}
                                                                 WIB
                                                             </p>
                                                         </div>
@@ -117,125 +109,50 @@
                                                     <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                         <div class="alert-text">
                                                             <h6>Attention</h6>
-                                                            <small class="text-secondary"><em
-                                                                    class="icon ni ni-bullet-fill mr-1"></em> Scan
+                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
                                                                 <strong>Label Barcode</strong> di field input dibawah
                                                                 ini.</small>
                                                             <div class="row">
                                                                 <div class="col-lg-10">
-                                                                    <input type="text" class="input-scan-sample form-control my-3">
+                                                                    <input class="input-scan-sample form-control my-3" id="input-scan-sample" type="text">
                                                                 </div>
                                                                 <div class="col-lg-2 mt-2">
-                                                                    <button class="button-scan-sample btn btn-secondary btn-lg btn-block"><i
-                                                                            class="ni ni-scan"></i></button>
+                                                                    <button class="button-scan-sample btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="row">
+                                                <div class="col-lg-4 mt-2 mb-2 text-left">
+                                                </div>
+                                                <div class="col-lg-4 mt-2 mb-2 text-right">
+                                                </div>
+                                                <div class="col-lg-4 mt-2 mb-2 text-right">
+                                                    <button class="button-destroy-sample btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Sample</button>
+                                                </div>
+                                            </div>
                                             <div class="table-responsive-xl">
-                                                <table class="table w-100">
+                                                <table class="w-100 table">
                                                     <thead>
                                                         <tr>
                                                             <th>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
+                                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
+                                                                    <label class="custom-control-label" for="check-all"></label>
                                                                 </div>
                                                             </th>
                                                             <th>Label</th>
-                                                            <th>Berat Sample Karung (Kg)</th>
+                                                            <th>Berat Karung (Kg)</th>
+                                                            <th>Sample Karung (Kg)</th>
+                                                            <th>Hasil Sample Karung (Kg)</th>
                                                             <th>Status</th>
                                                             <th>Save</th>
                                                             <th>Reset</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody class="table-body">
-                                                        <tr>
-                                                            <td>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-lg-12 mb-1 text-center">
-                                                                        <strong>0.1 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-lg-12">
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <select name="status_final"
-                                                                                    class="select-status select-status-'.$newKey.' form-control form-control-lg"
-                                                                                    id="select-status-'.$newKey.'">
-                                                                                    <option selected disabled>- Pilih Status
-                                                                                        -</option>
-                                                                                    <option value="1">Lolos</option>
-                                                                                    <option value="0">Tidak Lolos
-                                                                                    </option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-success">Metal Detector</span>
-                                                            </td>
-                                                            <td><button class="btn btn-primary btn-lg"><i class="ni ni-check"></i></button></td>
-                                                            <td><button class="btn btn-danger btn-lg"><i class="ni ni-undo"></i></button></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-lg-12 mb-1 text-center">
-                                                                        <strong>0.1 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-lg-12">
-                                                                        <div class="form-group">
-                                                                            <div class="form-control-wrap">
-                                                                                <select name="status_final"
-                                                                                    class="select-status select-status-'.$newKey.' form-control form-control-lg"
-                                                                                    id="select-status-'.$newKey.'">
-                                                                                    <option selected disabled>- Pilih Status
-                                                                                        -</option>
-                                                                                    <option value="1">Lolos</option>
-                                                                                    <option value="0">Tidak Lolos
-                                                                                    </option>
-                                                                                </select>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-success">Metal Detector</span>
-                                                            </td>
-                                                            <td><button class="btn btn-primary btn-lg"><i class="ni ni-check"></i></button></td>
-                                                            <td><button class="btn btn-danger btn-lg"><i class="ni ni-undo"></i></button></td>
-                                                        </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -255,10 +172,400 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
+        window.onload = function() {
+            document.getElementById("input-scan-sample").focus();
+        }
+
+        function reloadCountSample(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('count-detail-plug-sample', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-detail-sample').html();
+                },
+                success: function(data) {
+                    $('.count-total-detail-sample').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
         $(document).ready(function() {
-            $('.table').DataTable( {
-                rowsGroup: [2, 3]
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var id = '{{ $dataSample->id }}';
+            reloadCountSample(id);
+            var table_sample = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-detail-plug-sample', ['id' => $dataSample->id]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sack_weight',
+                        name: 'sack_weight',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status_sample',
+                        name: 'status_sample',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'sample_result',
+                        name: 'sample_result',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ],
+                rowsGroup: [0]
+            });
+            $('.table tbody').on('click', '.checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.check-all').prop('checked', false);
+                }
+                let all_checked = $('.table tbody .checker:checked');
+                let status_destroy = (all_checked.length > 0);
+                $('.button-destroy-sample').prop('disabled', !status_destroy);
+            });
+            $(document).on('click', '.check-all', function() {
+                var checkAll = $('.check-all').prop('checked');
+                if (checkAll) {
+                    $('.checker').prop('checked', true);
+                    $('.button-destroy-sample').removeAttr('disabled', 'disabled');
+                } else {
+                    $('.checker').prop('checked', false);
+                    $('.button-destroy-sample').attr('disabled', 'disabled');
+                }
+            });
+            $('.button-scan-sample').on('click', function(e) {
+                e.preventDefault;
+                var barcode = $('.input-scan-sample').val();
+                var barcode_length = $('.input-scan-sample').val().length;
+                if (barcode != '' || barcode_length != 0) {
+                    var url_barcode =
+                        '{{ route('add-detail-plug-sample', ['id' => $dataSample->id]) }}';
+                    $.ajax({
+                        url: url_barcode,
+                        type: 'GET',
+                        _token: token,
+                        enctype: 'multipart/form-data',
+                        data: {
+                            barcode: barcode,
+                            id: id,
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if (data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSample(id);
+                                $('.input-scan-sample').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            } else if (data.code == 1) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountSample(id);
+                                $('.input-scan-sample').select().val('').focus();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //success.play();
+                                //clearconsole();
+                            }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
+                            //clearconsole();
+                        }
+                    });
+                }
+            });
+            $('.input-scan-sample').on('input', function() {
+                    $('.input-scan-sample').focus();
+                }).on('click', function() {
+                    $(this).val('').select();
+                    $('.input-scan-sample').focus();
+                }).on('keyup', function() {
+                    $('.input-scan-sample')[0].onpaste = e => e.preventDefault();
+                    let inputStart, inputStop;
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('.input-scan-sample').val().length < 7) {
+                            $('.input-scan-sample').val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('.input-scan-sample').keypress(function(e) {
+                        if (performance.now() - lastInput > 500) {
+                            $('.input-scan-sample').val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 500);
+                        }
+                    });
+                })
+                .on('keypress', function(e) {
+                    e.preventDefault;
+                    setTimeout(() => {
+                        $('.button-scan-sample').click();
+                        $('.input-scan-sample').val('');
+                    }, 250);
+                    if (e.keyCode == "13" || e.key == "13") {
+                        $('.button-scan-sample').click();
+                    }
+                });
+            $(document).on('change', '.select-status-sample', function(e) {
+                e.preventDefault;
+                var sack_weight = parseFloat($(this).closest('tr').find('.sack-weight').html()) || 0;
+                var sample = parseFloat($(this).val()) || 0;
+                calc_sample = sack_weight - sample;
+                $(this).closest('tr').find('.result-detail-sample').html(calc_sample);
+            });
+            $(document).on('click', '.save-detail-sample', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var sack_weight = parseFloat($(this).closest('tr').find('.sack-weight').html()) || 0;
+                var sample = parseFloat($(this).closest('tr').find('.select-status-sample').val()) || 0;
+                var sample_result = parseFloat($(this).closest('tr').find('.result-detail-sample').html()) || 0;
+                var url_sample = '{{ route('update-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
+                url_sample = url_sample.replace(':sid', sid);
+                $.ajax({
+                    url: url_sample,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        sack_weight: sack_weight,
+                        sample: sample,
+                        sample_result: sample_result,
+                        id: id,
+                        sid: sid,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSample(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSample(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.reset-detail-sample', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var url_sample = '{{ route('reset-detail-plug-sample', ['id' => $dataSample->id, 'sid' => ':sid']) }}';
+                url_sample = url_sample.replace(':sid', sid);
+                $.ajax({
+                    url: url_sample,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        sid: sid,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSample(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSample(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.button-destroy-sample', function(e) {
+                e.preventDefault();
+                var sample = [];
+                $('.checker:checked').each(function(e) {
+                    sample.push($(this).data('id'));
+                });
+                var url_destroy_sample = "{{ route('destroy-detail-plug-sample', [':id', ':data']) }}";
+                separator = '-';
+                var new_sample = sample.join(separator);
+                url_destroy_sample = url_destroy_sample.replace(':id', id);
+                url_destroy_sample = url_destroy_sample.replace(':data', new_sample);
+                $.ajax({
+                    url: url_destroy_sample,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        data: new_sample,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSample(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountSample(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
             });
         });
     </script>

@@ -1,37 +1,22 @@
 <li>
     <div class="drodown">
-        <a href="#"
-            class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-            data-toggle="dropdown"><em
-                class="icon ni ni-menu-alt-r"></em></a>
-        <div
-            class="dropdown-menu dropdown-menu-right">
+        <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="icon ni ni-menu-alt-r"></em></a>
+        <div class="dropdown-menu dropdown-menu-right">
             <ul class="link-list-opt no-bdr">
                 <li>
-                    <a href="{{ route('detail-plug-sample', ['id' => $id ]) }}"
-                        class="justify"
-                        style="cursor: pointer;"
-                        data-id="{{ $id }}">
-                        <span><em
-                                class="icon ni ni-eye-fill mr-2"></em>View
+                    <a class="justify" data-id="{{ $id }}" href="{{ route('detail-plug-sample', ['id' => $id]) }}" style="cursor: pointer;">
+                        <span><em class="icon ni ni-eye-fill mr-2"></em>View
                             Detail</span>
                     </a>
                 </li>
                 <li>
-                    <a class="edit-data justify"
-                        data-toggle="modal"
-                        data-target="#modal-edit"
-                        style="cursor:pointer;"
-                        data-id="{{ $id }}"
-                        data-shift="{{ $shift }}"
-                        data-date-sample="{{ $date_sample }}">
+                    <a class="edit-data justify" data-date-sample="{{ $date_sample }}" data-id="{{ $id }}" data-shift="{{ $shift }}" data-target="#modal-edit" data-toggle="modal"
+                        style="cursor:pointer;">
                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                     </a>
                 </li>
                 <li>
-                    <a class="delete-data justify"
-                        style="cursor: pointer;"
-                        data-id="{{ $id }}">
+                    <a class="delete-data justify" data-id="{{ $id }}" style="cursor: pointer;">
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
                     </a>
                 </li>
