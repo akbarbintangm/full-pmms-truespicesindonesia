@@ -1759,7 +1759,11 @@
                         beforeSend: function() {},
                         success: function(data) {
                             if (data.code == 0) {
-                                $('.table-share-all').DataTable().ajax.reload(null, false);
+                                 $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -1772,7 +1776,11 @@
                                 //error.play();
                                 //clearconsole();
                             } else if (data.code == 1) {
-                                $('.table-share-all').DataTable().ajax.reload(null, false);
+                                 $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadDotsNotifications();
                                 //getLabel();
@@ -1846,6 +1854,10 @@
                         success: function(data) {
                             if (data.code == 0) {
                                 $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -1859,6 +1871,10 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadDotsNotifications();
                                 resetInputForm();
@@ -1907,8 +1923,11 @@
                                 beforeSend: function() {},
                                 success: function(data) {
                                     if (data.code == 0) {
-                                        $('.table-share-all').DataTable().ajax.reload(null,
-                                            false);
+                                             $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                         reloadCountShareLine();
                                         Swal.fire({
                                             position: 'top-end',
@@ -1935,8 +1954,11 @@
                                         //error.play();
                                         //clearconsole();
                                     } else if (data.code == 1) {
-                                        $('.table-share-all').DataTable().ajax.reload(null,
-                                            false);
+                                         $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                         reloadCountShareLine();
                                         reloadDotsNotifications();
                                         resetInputForm();
@@ -2442,6 +2464,10 @@
                         success: function(data) {
                             if (data.code == 0) {
                                 $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 Swal.fire({
                                     position: 'top-end',
@@ -2455,6 +2481,10 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 $('.table-share-all').DataTable().ajax.reload(null, false);
+                                $('.table-share-today').DataTable().ajax.reload(null, false);
+                                $('.table-share-yesterday').DataTable().ajax.reload(null, false);
+                                $('.table-share-weekly').DataTable().ajax.reload(null, false);
+                                $('.table-share-monthly').DataTable().ajax.reload(null, false);
                                 reloadCountShareLine();
                                 reloadTableFinishUV(id_production, id_label);
                                 reloadTableRejectSCUV(id_production, id_label);

@@ -57,7 +57,7 @@ class ShareLineController extends Controller
                     'share_lines.status',
                     'share_lines.created_at',
                     'users1.name as created_by'
-                );
+                )->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {
@@ -152,7 +152,7 @@ class ShareLineController extends Controller
                     'share_lines.status',
                     'share_lines.created_at',
                     'users1.name as created_by'
-                );
+                )->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {
@@ -248,7 +248,7 @@ class ShareLineController extends Controller
                     'share_lines.status',
                     'share_lines.created_at',
                     'users1.name as created_by'
-                );
+                )->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {
@@ -346,7 +346,7 @@ class ShareLineController extends Controller
                     'share_lines.status',
                     'share_lines.created_at',
                     'users1.name as created_by'
-                );
+                )->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {
@@ -444,7 +444,7 @@ class ShareLineController extends Controller
                     'share_lines.status',
                     'share_lines.created_at',
                     'users1.name as created_by'
-                );
+                )->orderBy('share_lines.created_at', 'DESC');
             return Datatables::of($dataShareLine)
                 ->addIndexColumn()
                 ->addColumn('label', function ($row) {
