@@ -18,7 +18,7 @@ use App\Exports\LabelY_by_product;
 use App\Exports\LabelYZ;
 use App\Exports\LabelZ;
 use App\Exports\ProductionReportsSummary;
-
+use App\Exports\ProductionReportsSummaryPO;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
@@ -126,6 +126,18 @@ class ReportController extends Controller
         $pluckLabel = DB::table('labels')->join('raw_materials','raw_materials.id','labels.id_bahan_baku')->where('labels.id',$labels[1])->select('labels.*','raw_materials.kode_bahan_baku')->pluck('raw_materials.kode_bahan_baku')->first();
         $printExcel = (new ProductionReportsSummary)->production($labels[0])->label($labels[1])->shift($request['shift'])->supervisor($request['supervisor'])->download('LAP. PROD | '.$pluckLabel.'-'.$request['shift'].' ('.$pluckSuperVisor.') '. date('d-m-Y', strtotime($getDate)).'.xlsx');
         if ($printExcel) { return $printExcel; }
+    }
+
+    public function production_summary_po(Request $request)
+    {
+        $exploded = str_replace('-', ',', $request['label']);
+        $labels = explode(',', $exploded);
+        $getDate = DB::table('share_lines')->where('id_production', $labels[0])->where('id_label', $labels[1])->pluck('created_at')->first();
+        $pluckLabel = DB::table('labels')->join('raw_materials', 'raw_materials.id', 'labels.id_bahan_baku')->where('labels.id', $labels[1])->select('labels.*', 'raw_materials.kode_bahan_baku')->pluck('raw_materials.kode_bahan_baku')->first();
+        $printExcel = (new ProductionReportsSummaryPO)->production($labels[0])->label($labels[1])->download('LAP. PROD | ' . $pluckLabel  . date('d-m-Y', strtotime($getDate)) . '.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
     }
 
     public function transfer_global(Request $request)

@@ -75,9 +75,22 @@
                                                         </button>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-print" class="add-form btn btn-secondary"><em
-                                                                class="icon ni ni-printer"></em><span>Print Summary</span>
-                                                        </button>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                </em>Export</a>
+                                                            <div class="dropdown-menu">
+                                                                <ul class="link-list-opt">
+                                                                    <li><a data-toggle="modal"
+                                                                            data-target="#modal-print"><span>All Summary</span></a>
+                                                                    </li>
+                                                                    <li><a data-toggle="modal"
+                                                                            data-target="#modal-print-po"><span>Summary (PO Number)</span></a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        </div>
+                                                        
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-sh" class="add-form btn btn-outline-secondary"><em
@@ -476,6 +489,39 @@
                             <div class="col">
                                 <div class="form-group text-right mt-3">
                                     <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-print-po">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Harian Produksi - Summary PO</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">No. PO / Label</label>
+                            <div class="form-control-wrap">
+                                <select class="label-select form-control" data-search="on"></select>
+                            </div>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn-summary-print-po btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -2563,6 +2609,29 @@
                     url = url.replace(':label', label);
                     url = url.replace(':shift', shift);
                     url = url.replace(':supervisor', supervisor);
+                    // url = url.replace(':label', label);
+                    location.href = url;
+                    $('.button-close-modal').trigger('click');
+                    $('.table-share-all').DataTable().ajax.reload(null, false);
+                    reloadCountLabel();
+                    reloadDotsNotifications();
+                    resetInputForm();
+                    Swal.fire({
+                        position: 'top-end',
+                        icon: 'success',
+                        title: 'Print Report Berhasil',
+                        showConfirmButton: false,
+                        timer: 3000,
+                        toast: true
+                    });
+                });
+
+                $(document).on('click', '.btn-summary-print-po', function(e) {
+                    e.preventDefault();
+                    var label = $(this).closest('#modal-print-po').find('.label-select').val();
+                    var url =
+                        '{{ route('production-summary-po') }}?label=:label';
+                    url = url.replace(':label', label);
                     // url = url.replace(':label', label);
                     location.href = url;
                     $('.button-close-modal').trigger('click');
