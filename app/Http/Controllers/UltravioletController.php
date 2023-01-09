@@ -4540,7 +4540,7 @@ class UltravioletController extends Controller
     {
         if ($request->ajax()) {
             $idUV = $request['id'];
-            //$totalWeights = $request['total_weights'];
+            $totalWeights = $request['total_weights'];
             $sackSelect = $request['sack_select'];
             $totalSack = $request['total_sack'];
             $residualQuotient = $request['residual_quotient'];
@@ -4644,7 +4644,7 @@ class UltravioletController extends Controller
                             'updated_at' => Carbon::now()
                         ];
                     }
-                } else {
+                } elseif($statusUV = 'reject') {
                     if($sackSelect == null || $totalSack == null || $residualQuotient == null) {
                         $updateLastUV[] = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)

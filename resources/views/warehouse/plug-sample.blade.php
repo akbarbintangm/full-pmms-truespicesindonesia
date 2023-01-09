@@ -326,7 +326,8 @@
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="form-group mt-3 text-right">
-                        <button class="btn btn-lg btn-outline-dark" data-dismiss="modal" type="reset">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-dark" type="reset">Reset</button>
                         <button class="button-update-sample btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
@@ -486,10 +487,11 @@
             $('.supervisor-select').removeAttr('disabled', 'disabled');
             $('.shift-select').removeAttr('disabled', 'disabled');
             $('.date-sample').val('').removeAttr('disabled', 'disabled');
-            $('.old-id-sample').val('').removeAttr('disabled', 'disabled');
-            $('.old-shift').val('').removeAttr('disabled', 'disabled');
-            $('.old-date-sample').val('').removeAttr('disabled', 'disabled');
-            $('.edit-shift').val('').removeAttr('disabled', 'disabled');
+            $('.old-id-sample').val('');
+            $('.old-shift').val('');
+            $('.old-date-sample').val('');
+            $('.edit-shift').val(null).trigger("change");
+            $('.edit-shift').removeAttr('disabled', 'disabled');
             $('.edit-date-sample').val('').removeAttr('disabled', 'disabled');
             $('.button-save-sample').removeAttr('data-action');
         }

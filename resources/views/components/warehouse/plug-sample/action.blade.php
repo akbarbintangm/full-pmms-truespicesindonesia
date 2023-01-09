@@ -22,7 +22,6 @@
                         </a>
                     </li>
                 @endif
-
                 <li>
                     <a class="delete-data justify" data-id="{{ $id }}" style="cursor: pointer;">
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
