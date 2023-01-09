@@ -15,7 +15,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
-use \Kbs1\Abbreviations\HasAbbreviation;
+use Kbs1\Abbreviations\HasAbbreviation;
 
 class PlugSampleController extends Controller
 {
@@ -25,15 +25,12 @@ class PlugSampleController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/plug-sample', compact(
-            'firstName',
-            'lastName'
-        ));
+        return view('warehouse/plug-sample', compact('firstName', 'lastName'));
     }
 
     public function get_count_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $countTotalSample = DB::table('plug_samples')
                 ->select('plug_samples.*')
                 ->count();
@@ -43,24 +40,19 @@ class PlugSampleController extends Controller
                 return json_encode(['code' => 0, 'count' => '0']);
             }
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function get_all_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $dataSample = DB::table('plug_samples')
                 ->join('users as users1', 'users1.id', 'plug_samples.created_by')
                 ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select(
-                    'plug_samples.id',
-                    'plug_samples.date_sample',
-                    'plug_samples.status',
-                    'shifts.shift',
-                    'plug_samples.created_at',
-                    'users1.name as created_by'
-                );
+                ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by');
             return Datatables::of($dataSample)
                 ->addIndexColumn()
                 ->addColumn('shift', function ($row) {
@@ -72,7 +64,7 @@ class PlugSampleController extends Controller
                     $dataSample['id'] = $row->id;
                     $dataSample['total'] = DB::table('plug_sample_details')
                         ->select('plug_sample_details.*')
-                        ->where('plug_sample_details.id_plug_sample',$row->id)
+                        ->where('plug_sample_details.id_plug_sample', $row->id)
                         ->count();
                     return view('components.warehouse.plug-sample.total', $dataSample);
                 })
@@ -84,37 +76,30 @@ class PlugSampleController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $dataSample['id'] = $row->id;
+                    $dataSample['id_production'] = $row->id_production;
+                    $dataSample['id_label'] = $row->id_label;
                     $dataSample['date_sample'] = $row->date_sample;
                     $dataSample['shift'] = $row->shift;
                     return view('components.warehouse.plug-sample.action', $dataSample);
                 })
-                ->rawColumns([
-                    'shift',
-                    'total',
-                    'created',
-                    'action'
-                ])
+                ->rawColumns(['shift', 'total', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function get_today_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $dataSample = DB::table('plug_samples')
                 ->join('users as users1', 'users1.id', 'plug_samples.created_by')
                 ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select(
-                    'plug_samples.id',
-                    'plug_samples.date_sample',
-                    'plug_samples.status',
-                    'shifts.shift',
-                    'plug_samples.created_at',
-                    'users1.name as created_by'
-                )->where('plug_samples.created_at', '>=', Carbon::now()->today());
+                ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
+                ->where('plug_samples.created_at', '>=', Carbon::now()->today());
             return Datatables::of($dataSample)
                 ->addIndexColumn()
                 ->addColumn('shift', function ($row) {
@@ -126,7 +111,7 @@ class PlugSampleController extends Controller
                     $dataSample['id'] = $row->id;
                     $dataSample['total'] = DB::table('plug_sample_details')
                         ->select('plug_sample_details.*')
-                        ->where('plug_sample_details.id_plug_sample',$row->id)
+                        ->where('plug_sample_details.id_plug_sample', $row->id)
                         ->count();
                     return view('components.warehouse.plug-sample.total', $dataSample);
                 })
@@ -138,37 +123,30 @@ class PlugSampleController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $dataSample['id'] = $row->id;
+                    $dataSample['id_production'] = $row->id_production;
+                    $dataSample['id_label'] = $row->id_label;
                     $dataSample['date_sample'] = $row->date_sample;
                     $dataSample['shift'] = $row->shift;
                     return view('components.warehouse.plug-sample.action', $dataSample);
                 })
-                ->rawColumns([
-                    'shift',
-                    'total',
-                    'created',
-                    'action'
-                ])
+                ->rawColumns(['shift', 'total', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function get_yesterday_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $dataSample = DB::table('plug_samples')
                 ->join('users as users1', 'users1.id', 'plug_samples.created_by')
                 ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select(
-                    'plug_samples.id',
-                    'plug_samples.date_sample',
-                    'plug_samples.status',
-                    'shifts.shift',
-                    'plug_samples.created_at',
-                    'users1.name as created_by'
-                )->where('plug_samples.created_at', '>=', Carbon::now()->yesterday());
+                ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
+                ->where('plug_samples.created_at', '>=', Carbon::now()->yesterday());
             return Datatables::of($dataSample)
                 ->addIndexColumn()
                 ->addColumn('shift', function ($row) {
@@ -180,7 +158,7 @@ class PlugSampleController extends Controller
                     $dataSample['id'] = $row->id;
                     $dataSample['total'] = DB::table('plug_sample_details')
                         ->select('plug_sample_details.*')
-                        ->where('plug_sample_details.id_plug_sample',$row->id)
+                        ->where('plug_sample_details.id_plug_sample', $row->id)
                         ->count();
                     return view('components.warehouse.plug-sample.total', $dataSample);
                 })
@@ -192,40 +170,30 @@ class PlugSampleController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $dataSample['id'] = $row->id;
+                    $dataSample['id_production'] = $row->id_production;
+                    $dataSample['id_label'] = $row->id_label;
                     $dataSample['date_sample'] = $row->date_sample;
                     $dataSample['shift'] = $row->shift;
                     return view('components.warehouse.plug-sample.action', $dataSample);
                 })
-                ->rawColumns([
-                    'shift',
-                    'total',
-                    'created',
-                    'action'
-                ])
+                ->rawColumns(['shift', 'total', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function get_weekly_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $dataSample = DB::table('plug_samples')
                 ->join('users as users1', 'users1.id', 'plug_samples.created_by')
                 ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select(
-                    'plug_samples.id',
-                    'plug_samples.date_sample',
-                    'plug_samples.status',
-                    'shifts.shift',
-                    'plug_samples.created_at',
-                    'users1.name as created_by'
-                )->whereBetween('plug_samples.created_at', [
-                    Carbon::now()->startOfWeek(),
-                    Carbon::now()->endOfWeek()
-                ]);
+                ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
+                ->whereBetween('plug_samples.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
             return Datatables::of($dataSample)
                 ->addIndexColumn()
                 ->addColumn('shift', function ($row) {
@@ -237,7 +205,7 @@ class PlugSampleController extends Controller
                     $dataSample['id'] = $row->id;
                     $dataSample['total'] = DB::table('plug_sample_details')
                         ->select('plug_sample_details.*')
-                        ->where('plug_sample_details.id_plug_sample',$row->id)
+                        ->where('plug_sample_details.id_plug_sample', $row->id)
                         ->count();
                     return view('components.warehouse.plug-sample.total', $dataSample);
                 })
@@ -249,40 +217,30 @@ class PlugSampleController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $dataSample['id'] = $row->id;
+                    $dataSample['id_production'] = $row->id_production;
+                    $dataSample['id_label'] = $row->id_label;
                     $dataSample['date_sample'] = $row->date_sample;
                     $dataSample['shift'] = $row->shift;
                     return view('components.warehouse.plug-sample.action', $dataSample);
                 })
-                ->rawColumns([
-                    'shift',
-                    'total',
-                    'created',
-                    'action'
-                ])
+                ->rawColumns(['shift', 'total', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function get_monthly_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $dataSample = DB::table('plug_samples')
                 ->join('users as users1', 'users1.id', 'plug_samples.created_by')
                 ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select(
-                    'plug_samples.id',
-                    'plug_samples.date_sample',
-                    'plug_samples.status',
-                    'shifts.shift',
-                    'plug_samples.created_at',
-                    'users1.name as created_by'
-                )->whereBetween('plug_samples.created_at', [
-                    Carbon::now()->startOfMonth(),
-                    Carbon::now()->endOfMonth()
-                ]);
+                ->select('plug_samples.id', 'plug_samples.id_production', 'plug_samples.id_label', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at', 'users1.name as created_by')
+                ->whereBetween('plug_samples.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
             return Datatables::of($dataSample)
                 ->addIndexColumn()
                 ->addColumn('shift', function ($row) {
@@ -294,7 +252,7 @@ class PlugSampleController extends Controller
                     $dataSample['id'] = $row->id;
                     $dataSample['total'] = DB::table('plug_sample_details')
                         ->select('plug_sample_details.*')
-                        ->where('plug_sample_details.id_plug_sample',$row->id)
+                        ->where('plug_sample_details.id_plug_sample', $row->id)
                         ->count();
                     return view('components.warehouse.plug-sample.total', $dataSample);
                 })
@@ -306,20 +264,19 @@ class PlugSampleController extends Controller
                 })
                 ->addColumn('action', function ($row) {
                     $dataSample['id'] = $row->id;
+                    $dataSample['id_production'] = $row->id_production;
+                    $dataSample['id_label'] = $row->id_label;
                     $dataSample['date_sample'] = $row->date_sample;
                     $dataSample['shift'] = $row->shift;
                     return view('components.warehouse.plug-sample.action', $dataSample);
                 })
-                ->rawColumns([
-                    'shift',
-                    'total',
-                    'created',
-                    'action'
-                ])
+                ->rawColumns(['shift', 'total', 'created', 'action'])
                 ->escapeColumns([])
                 ->make();
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
@@ -328,14 +285,17 @@ class PlugSampleController extends Controller
         if ($request->ajax()) {
             $term = trim($request->q);
             if (empty($term)) {
-                $tags = DB::table('shifts')->select('shifts.*')->get();
+                $tags = DB::table('shifts')
+                    ->select('shifts.*')
+                    ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
                     $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->shift . ' (' . $tag->work_hour_first . ' - ' . $tag->work_hour_last . ' WIB)'];
                 }
                 return response()->json($formatted_tags);
             }
-            $tags = DB::table('shifts')->select('shifts.*')
+            $tags = DB::table('shifts')
+                ->select('shifts.*')
                 ->where('shifts.shift', 'LIKE', "%$term%")
                 ->orWhere('shifts.id', 'LIKE', "%$term%")
                 ->orWhere('shifts.work_hour_first', 'LIKE', "%$term%")
@@ -347,79 +307,237 @@ class PlugSampleController extends Controller
             }
             return response()->json($formatted_tags);
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_label_plug_sample(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('productions')
+                    ->join('shifts', 'shifts.id', 'productions.shift')
+                    ->join('labels', 'labels.id', 'productions.id_label')
+                    ->select('productions.id as id', 'productions.tanggal_permintaan as tanggal_permintaan', 'shifts.shift as shift', 'productions.id_label as ids', 'labels.label as labels', 'productions.updated_at')
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $date = date('d M Y H:i:s', strtotime($tag->updated_at));
+                    $formatted_tags[] = ['id' => $tag->id . '-' . $tag->ids, 'text' => $tag->labels . ' [' . $tag->shift . ' - ' . $date . ' WIB]'];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('productions')
+                ->join('shifts', 'shifts.id', 'productions.shift')
+                ->join('labels', 'labels.id', 'productions.id_label')
+                ->select('productions.id as id', 'productions.tanggal_permintaan as tanggal_permintaan', 'shifts.shift as shift', 'productions.id_label as ids', 'labels.label as labels', 'productions.updated_at')
+                ->where('labels.label', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $date = date('d M Y H:i:s', strtotime($tag->updated_at));
+                $formatted_tags[] = ['id' => $tag->id . '-' . $tag->ids, 'text' => $tag->labels . ' [' . $tag->shift . ' - ' . $date . ' WIB]'];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_supervisor_plug_sample(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('users')
+                    ->select('users.*')
+                    ->where('users.status', 1)
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('users')
+                ->select('users.*')
+                ->where('users.status', 1)
+                ->where('users.name', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->name];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function add_plug_sample(Request $request)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
+            $statusForm = $request['status_form'];
+            $explodedLabel = str_replace('-', ',', $request['label']);
+            $labelProduction = explode(',', $explodedLabel);
+            $supervisorProduction = $request['supervisor'];
             $shift = $request['shift'];
             $dateSample = date('Y-m-d', strtotime($request['date_sample']));
-            if($shift != null || $dateSample != null) {
-                $addSample = DB::table('plug_samples')
-                    ->insertGetId([
-                        'shift' => $shift,
-                        'date_sample' => $dateSample,
-                        'status' => 0,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
-                    ]);
-                if($addSample) {
-                    DB::table('histories')
-                        ->insert([
-                            'name_history' => 'Save Sample',
-                            'content_history' => 'Simpan Sample Berhasil - '.$shift.' - '.$dateSample,
-                            'alert_history' => 'success',
-                            'action_history' => 'plus',
-                            'status' => 1,
+            $dateSampleNow = date('Y-m-d', strtotime(Carbon::now()));
+            if ($statusForm != null) {
+                if ($statusForm == 'share-line') {
+                    $UVInLabelProduction = DB::table('ultraviolets')
+                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                        ->where('ultraviolets.id_production', $labelProduction[0])
+                        ->where('ultraviolets.id_label', $labelProduction[1])
+                        ->where('ultraviolets.status', 0)
+                        ->where('ultraviolets.status_sample', 0)
+                        ->where('ultraviolets.ketentuan_karung', '>=', 10.04)
+                        ->whereIn('ultraviolets.status_sorting', [1])
+                        ->whereNotIn('ultraviolets.status_ultraviolet', [94, 96, 97, 98, 99])
+                        ->where('share_lines.shift', $shift)
+                        ->where('share_lines.id_supervisor', $supervisorProduction)
+                        ->select('ultraviolets.*')
+                        ->get();
+                    if ($UVInLabelProduction) {
+                        $addSample = DB::table('plug_samples')->insertGetId([
+                            'shift' => $shift,
+                            'id_production' => $labelProduction[0],
+                            'id_label' => $labelProduction[1],
+                            'date_sample' => $dateSampleNow,
+                            'status' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
                             'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
+                            'updated_at' => Carbon::now(),
                         ]);
-                    return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                        if ($addSample) {
+                            foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
+                                    $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
+                                        'id_plug_sample' => $addSample,
+                                        'id_ultraviolet' => $UVInLabelProduction->id,
+                                        'label_sample' => $UVInLabelProduction->label_sample,
+                                        'no_bagian' => $sackLists + 1,
+                                        'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
+                                        'sampel' => 0,
+                                        'hasil_sampel' => 0,
+                                        'status' => 0,
+                                        'created_by' => Auth::user()->id,
+                                        'created_at' => Carbon::now(),
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ]);
+                                }
+                                $updateSampleInUV = DB::table('ultraviolets')
+                                    ->where('id', $UVInLabelProduction->id)
+                                    ->where('label_sample', $UVInLabelProduction->label_sample)
+                                    ->where('status', 0)
+                                    ->where('ketentuan_karung', '>=', 10.04)
+                                    ->where('status_sorting', 1)
+                                    ->where('status_final', 1)
+                                    ->update([
+                                        'status' => 1,
+                                        'status_sample' => 1,
+                                        'updated_by' => Auth::user()->id,
+                                        'updated_at' => Carbon::now(),
+                                    ]);
+                            }
+                            DB::table('histories')->insert([
+                                'name_history' => 'Save Sample',
+                                'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                            return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                        }
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Share Line tidak Ditemukan!']);
+                    }
+                } elseif ($statusForm == 'sample') {
+                    if ($shift != null || $dateSample != null) {
+                        $addSample = DB::table('plug_samples')->insertGetId([
+                            'shift' => $shift,
+                            'date_sample' => $dateSample,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        if ($addSample) {
+                            DB::table('histories')->insert([
+                                'name_history' => 'Save Sample',
+                                'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                'alert_history' => 'success',
+                                'action_history' => 'plus',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                            return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                        }
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Input Sample tidak boleh kosong.']);
+                    }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                    return json_encode(['code' => 0, 'message' => 'Input Sample salah perintah!']);
                 }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Input Sample tidak boleh kosong.']);
             }
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function update_plug_sample(Request $request, $id)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $idSample = $request['id'];
             $shift = $request['shift'];
             $dateSample = date('Y-m-d', strtotime($request['date_sample']));
-            if($idSample != null || $shift != null || $dateSample != null) {
+            if ($idSample != null || $shift != null || $dateSample != null) {
                 $updateSample = DB::table('plug_samples')
                     ->where('id', $id)
                     ->update([
                         'shift' => $shift,
                         'date_sample' => $dateSample,
                         'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
+                        'updated_at' => Carbon::now(),
                     ]);
-                if($updateSample) {
-                    DB::table('histories')
-                        ->insert([
-                            'name_history' => 'Update Sample',
-                            'content_history' => 'Update Sample Berhasil - '.$shift.' - '.$dateSample,
-                            'alert_history' => 'warning',
-                            'action_history' => 'edit',
-                            'status' => 1,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now()
-                        ]);
+                if ($updateSample) {
+                    DB::table('histories')->insert([
+                        'name_history' => 'Update Sample',
+                        'content_history' => 'Update Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                     return json_encode(['code' => 1, 'message' => 'Update Sample Berhasil']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Update Sample gagal.']);
@@ -428,21 +546,18 @@ class PlugSampleController extends Controller
                 return json_encode(['code' => 0, 'message' => 'Input Sample tidak boleh kosong.']);
             }
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
 
     public function destroy_plug_sample(Request $request, $id)
     {
-        if($request->ajax()) {
+        if ($request->ajax()) {
             $getDataSample = DB::table('plug_samples')
                 ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select(
-                    'plug_samples.id',
-                    'plug_samples.date_sample',
-                    'plug_samples.status',
-                    'shifts.shift',
-                    'plug_samples.created_at')
+                ->select('plug_samples.id', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at')
                 ->where('plug_samples.id', $id)
                 ->first();
             $getDataDetailSample = DB::table('plug_sample_details')
@@ -450,32 +565,42 @@ class PlugSampleController extends Controller
                 ->select('*')
                 ->where('id_plug_sample', $id)
                 ->get();
+            foreach ($getDataDetailSample as $key => $getDataDetailSample) {
+                $updateUV = DB::table('ultraviolets')
+                    ->where('id', $getDataDetailSample->id_ultraviolet)
+                    ->update([
+                        'status' => 0,
+                        'status_sample' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+            }
             $deleteSample = DB::table('plug_samples')
                 ->where('id', $id)
                 ->delete();
             $deleteSampleDetail = DB::table('plug_sample_details')
                 ->where('id_plug_sample', $id)
                 ->delete();
-            if($deleteSample || $deleteSampleDetail) {
-                DB::table('histories')
-                    ->insert([
-                        'name_history' => 'Delete Sample',
-                        'content_history' => 'Hapus Sample Berhasil - '.$getDataSample->shift.' - '.$getDataSample->date_sample,
-                        'alert_history' => 'danger',
-                        'action_history' => 'trash',
-                        'status' => 1,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now()
-                    ]);
+            if ($deleteSample || $deleteSampleDetail) {
+                DB::table('histories')->insert([
+                    'name_history' => 'Delete Sample',
+                    'content_history' => 'Hapus Sample Berhasil - ' . $getDataSample->shift . ' - ' . $getDataSample->date_sample,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
                 return json_encode(['code' => 1, 'message' => 'Hapus Sample Berhasil']);
             } else {
                 return json_encode(['code' => 0, 'message' => 'Hapus Sample gagal.']);
             }
         } else {
-            return redirect()->back()->with('danger', 'Akses tidak diijinkan!');
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
         }
     }
-
 }

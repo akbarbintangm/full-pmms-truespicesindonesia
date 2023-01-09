@@ -16,6 +16,8 @@ return new class extends Migration
         Schema::create('plug_samples', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('shift');
+            $table->bigInteger('id_production')->nullable();
+            $table->bigInteger('id_label')->nullable();
             $table->date('date_sample');
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();

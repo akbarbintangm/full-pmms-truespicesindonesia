@@ -9,12 +9,20 @@
                             Detail</span>
                     </a>
                 </li>
-                <li>
-                    <a class="edit-data justify" data-date-sample="{{ $date_sample }}" data-id="{{ $id }}" data-shift="{{ $shift }}" data-target="#modal-edit" data-toggle="modal"
-                        style="cursor:pointer;">
-                        <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                    </a>
-                </li>
+                @if ($id_production != null || $id_label != null)
+                    <li>
+                        <a class="edit-data justify disabled" data-date-sample="{{ $date_sample }}" data-id="{{ $id }}" data-shift="{{ $shift }}" style="cursor:pointer;">
+                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                        </a>
+                    </li>
+                @else
+                    <li>
+                        <a class="edit-data justify" data-date-sample="{{ $date_sample }}" data-id="{{ $id }}" data-shift="{{ $shift }}" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
+                            <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
+                        </a>
+                    </li>
+                @endif
+
                 <li>
                     <a class="delete-data justify" data-id="{{ $id }}" style="cursor: pointer;">
                         <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>

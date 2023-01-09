@@ -7,7 +7,7 @@
         <option disabled selected>- Pilih Berat -</option>
         <option value="0.1">0.1 Kg</option>
         <option value="0.2">0.2 Kg</option>
-        <option value="0.04">0.04 Kg</option>
+        <option value="0.04">0.04 Kg</option>;
     </select>
 @endif
 

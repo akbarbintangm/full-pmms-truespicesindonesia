@@ -90,7 +90,6 @@
                                                                 </ul>
                                                             </div>
                                                         </div>
-                                                        
                                                     </li>
                                                     <li class="nk-block-tools-opt">
                                                         <button type="button" data-toggle="modal" data-target="#modal-sh" class="add-form btn btn-outline-secondary"><em

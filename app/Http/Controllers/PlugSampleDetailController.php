@@ -66,7 +66,8 @@ class PlugSampleDetailController extends Controller
     {
         if ($request->ajax()) {
             $dataDetailSample = DB::table('plug_sample_details')
-                ->select('plug_sample_details.id', 'plug_sample_details.id_plug_sample', 'plug_sample_details.id_ultraviolet', 'plug_sample_details.label_sample', 'plug_sample_details.no_bagian', 'plug_sample_details.berat_sampel', 'plug_sample_details.sampel', 'plug_sample_details.hasil_sampel', 'plug_sample_details.status')
+                ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
+                ->select('ultraviolets.label_ultraviolet','plug_sample_details.id', 'plug_sample_details.id_plug_sample', 'plug_sample_details.id_ultraviolet', 'plug_sample_details.label_sample', 'plug_sample_details.no_bagian', 'plug_sample_details.berat_sampel', 'plug_sample_details.sampel', 'plug_sample_details.hasil_sampel', 'plug_sample_details.status')
                 ->where('plug_sample_details.id_plug_sample', $id);
             return Datatables::of($dataDetailSample)
                 ->addIndexColumn()
@@ -78,6 +79,7 @@ class PlugSampleDetailController extends Controller
                 ->addColumn('label', function ($row) {
                     $dataDetailSample['id'] = $row->id;
                     $dataDetailSample['label_sample'] = $row->label_sample;
+                    $dataDetailSample['label_ultraviolet'] = $row->label_ultraviolet;
                     $dataDetailSample['no_bagian'] = $row->no_bagian;
                     return view('components.warehouse.plug-sample.detail.label', $dataDetailSample);
                 })

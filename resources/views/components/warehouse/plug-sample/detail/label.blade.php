@@ -1,1 +1,1 @@
-<strong>{{ $label_sample }}/{{ $no_bagian }}</strong>
+<strong>{{ $label_ultraviolet }}/{{ $no_bagian }}</strong>
