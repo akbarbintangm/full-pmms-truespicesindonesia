@@ -5,9 +5,9 @@
 @else
     <select aria-hidden="true" class="select-status-sample form-control form-control-lg" data-search="on" data-ui="xl">
         <option disabled selected>- Pilih Berat -</option>
-        <option value="0.01">0.1 Kg</option>
-        <option value="0.02">0.2 Kg</option>
-        <option value="0.04">0.4 Kg</option>
+        <option value="0.1">0.1 Kg</option>
+        <option value="0.2">0.2 Kg</option>
+        <option value="0.04">0.04 Kg</option>
     </select>
 @endif
 
