@@ -424,7 +424,8 @@ class PlugSampleController extends Controller
                                     $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
                                         'id_plug_sample' => $addSample,
                                         'id_ultraviolet' => $UVInLabelProduction->id,
-                                        'label_sample' => $UVInLabelProduction->label_sample,
+                                        'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
+                                        'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
                                         'no_bagian' => $sackLists + 1,
                                         'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
                                         'sampel' => 0,
@@ -438,7 +439,8 @@ class PlugSampleController extends Controller
                                 }
                                 $updateSampleInUV = DB::table('ultraviolets')
                                     ->where('id', $UVInLabelProduction->id)
-                                    ->where('label_sample', $UVInLabelProduction->label_sample)
+                                    ->where('label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
+                                    ->where('label_ultraviolet_barcode', $UVInLabelProduction->label_ultraviolet_barcode)
                                     ->where('status', 0)
                                     ->where('ketentuan_karung', '>=', 10.04)
                                     ->where('status_sorting', 1)

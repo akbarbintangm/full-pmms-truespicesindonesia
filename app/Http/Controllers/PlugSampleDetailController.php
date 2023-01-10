@@ -67,13 +67,14 @@ class PlugSampleDetailController extends Controller
         if ($request->ajax()) {
             $dataDetailSample = DB::table('plug_sample_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
-                ->select('ultraviolets.label_ultraviolet','plug_sample_details.id', 'plug_sample_details.id_plug_sample', 'plug_sample_details.id_ultraviolet', 'plug_sample_details.label_sample', 'plug_sample_details.no_bagian', 'plug_sample_details.berat_sampel', 'plug_sample_details.sampel', 'plug_sample_details.hasil_sampel', 'plug_sample_details.status')
+                ->select('ultraviolets.label_ultraviolet', 'plug_sample_details.id', 'plug_sample_details.id_plug_sample', 'plug_sample_details.id_ultraviolet', 'plug_sample_details.label_sample', 'plug_sample_details.no_bagian', 'plug_sample_details.berat_sampel', 'plug_sample_details.sampel', 'plug_sample_details.hasil_sampel', 'plug_sample_details.status')
                 ->where('plug_sample_details.id_plug_sample', $id);
             return Datatables::of($dataDetailSample)
                 ->addIndexColumn()
                 ->addColumn('check', function ($row) {
                     $dataDetailSample['id'] = $row->id;
                     $dataDetailSample['id_ultraviolet'] = $row->id_ultraviolet;
+                    $dataDetailSample['status'] = $row->status;
                     return view('components.warehouse.plug-sample.detail.check', $dataDetailSample);
                 })
                 ->addColumn('label', function ($row) {
@@ -107,12 +108,14 @@ class PlugSampleDetailController extends Controller
                     $dataDetailSample['id'] = $row->id;
                     $dataDetailSample['sampel'] = $row->sampel;
                     $dataDetailSample['hasil_sampel'] = $row->hasil_sampel;
+                    $dataDetailSample['status'] = $row->status;
                     return view('components.warehouse.plug-sample.detail.button-save', $dataDetailSample);
                 })
                 ->addColumn('reset', function ($row) {
                     $dataDetailSample['id'] = $row->id;
                     $dataDetailSample['sampel'] = $row->sampel;
                     $dataDetailSample['hasil_sampel'] = $row->hasil_sampel;
+                    $dataDetailSample['status'] = $row->status;
                     return view('components.warehouse.plug-sample.detail.button-delete', $dataDetailSample);
                 })
                 ->rawColumns(['check', 'label', 'sack_weight', 'status_sample', 'sample_result', 'status', 'save', 'reset'])
@@ -127,7 +130,7 @@ class PlugSampleDetailController extends Controller
 
     public function add_detail_plug_sample(Request $request, $id)
     {
-        if ($request->ajax()) {
+        /* Unused, Backlog */ if ($request->ajax()) {
             $barcodeSample = Str::upper(Str::squish($request['barcode']));
             if ($barcodeSample != null) {
                 $checkBarcodeInUV = DB::table('ultraviolets')
@@ -157,6 +160,7 @@ class PlugSampleDetailController extends Controller
                                 'id_plug_sample' => $id,
                                 'id_ultraviolet' => $checkBarcodeInUV->id,
                                 'label_sample' => $barcodeSample,
+                                'label_sample_barcode' => $barcodeSample,
                                 'no_bagian' => $sackLists + 1,
                                 'berat_sampel' => $checkBarcodeInUV->ketentuan_karung,
                                 'sampel' => 0,
@@ -233,8 +237,9 @@ class PlugSampleDetailController extends Controller
             $idDetailPlugSample = $request['sid'];
             if ($sampleWeight != null || $sampleWeight != 0) {
                 $getDataDetailSample = DB::table('plug_sample_details')
+                    ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
                     ->where('id', $idDetailPlugSample)
-                    ->select('*')
+                    ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
                 $calcSample = number_format($getDataDetailSample->berat_sampel - $sampleWeight, 2);
                 $updateDetailSample = DB::table('plug_sample_details')
@@ -248,7 +253,7 @@ class PlugSampleDetailController extends Controller
                 if ($updateDetailSample) {
                     DB::table('histories')->insert([
                         'name_history' => 'Update Detail Sample',
-                        'content_history' => 'Update Detail Sample Berhasil - ' . $getDataDetailSample->label_sample . '/ ' . $getDataDetailSample->no_bagian,
+                        'content_history' => 'Update Detail Sample Berhasil - ' . $getDataDetailSample->label_ultraviolet . '/ ' . $getDataDetailSample->no_bagian,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -257,7 +262,7 @@ class PlugSampleDetailController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Input Sampel ' . $getDataDetailSample->label_sample . '/' . $getDataDetailSample->no_bagian . ' berhasil!']);
+                    return json_encode(['code' => 1, 'message' => 'Input Sampel ' . $getDataDetailSample->label_ultraviolet . '/' . $getDataDetailSample->no_bagian . ' berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Input Sampel gagal disimpan!']);
                 }
@@ -277,8 +282,9 @@ class PlugSampleDetailController extends Controller
             $idDetailPlugSample = $request['sid'];
             if ($idDetailPlugSample != null || $idDetailPlugSample != 0) {
                 $getDataDetailSample = DB::table('plug_sample_details')
+                    ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
                     ->where('id', $idDetailPlugSample)
-                    ->select('*')
+                    ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
                 $updateDetailSample = DB::table('plug_sample_details')
                     ->where('id', $idDetailPlugSample)
@@ -291,7 +297,7 @@ class PlugSampleDetailController extends Controller
                 if ($updateDetailSample) {
                     DB::table('histories')->insert([
                         'name_history' => 'Reset Detail Sample',
-                        'content_history' => 'Reset Detail Sample Berhasil - ' . $getDataDetailSample->label_sample . '/ ' . $getDataDetailSample->no_bagian,
+                        'content_history' => 'Reset Detail Sample Berhasil - ' . $getDataDetailSample->label_ultraviolet . '/ ' . $getDataDetailSample->no_bagian,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -300,7 +306,7 @@ class PlugSampleDetailController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-                    return json_encode(['code' => 1, 'message' => 'Reset Sampel ' . $getDataDetailSample->label_sample . '/' . $getDataDetailSample->no_bagian . ' berhasil!']);
+                    return json_encode(['code' => 1, 'message' => 'Reset Sampel ' . $getDataDetailSample->label_ultraviolet . '/' . $getDataDetailSample->no_bagian . ' berhasil!']);
                 } else {
                     return json_encode(['code' => 0, 'message' => 'Reset Sampel gagal disimpan!']);
                 }

@@ -60,18 +60,24 @@ Route::get('/reset', function () {
     $status4 = Artisan::call('view:clear');
     $status5 = Artisan::call('optimize:clear');
     //return redirect('/dashboard');
-    return redirect()->back()->with('info', 'Data Cache telah dibersihkan.');
+    return redirect()
+        ->back()
+        ->with('info', 'Data Cache telah dibersihkan.');
 })->name('reset');
 /* Login & Logout */
 Route::controller(LoginController::class)->group(function () {
-    Route::get('/auth-login', 'index')->name('auth-login')->middleware('guest');
+    Route::get('/auth-login', 'index')
+        ->name('auth-login')
+        ->middleware('guest');
     Route::post('/auth-login', 'login')->name('auth');
     Route::get('/auth-logout', 'logout')->name('auth-logout');
     Route::get('/reset-auth-logout', 'password_reset_logout')->name('reset-auth-logout');
 });
 /* Register */
 Route::controller(RegisterController::class)->group(function () {
-    Route::get('/auth-register', 'index')->name('auth-register')->middleware('guest');
+    Route::get('/auth-register', 'index')
+        ->name('auth-register')
+        ->middleware('guest');
     Route::post('/auth-register', 'register')->name('register');
 });
 Route::middleware(['auth'])->group(function () {
@@ -493,8 +499,10 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(MethalDetectorDetailController::class)->group(function () {
         Route::get('/metal-detector/{id}/detail', 'index')->name('detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/count', 'get_count_detail_metal_detector')->name('count-detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/all', 'all_detail_metal_detector')->name('all-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/add', 'add_detail_metal_detector')->name('add-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/{sid}/update', 'update_detail_metal_detector')->name('update-detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/{sid}/reset', 'reset_detail_metal_detector')->name('reset-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/{sid}/destroy', 'destroy_detail_metal_detector')->name('destroy-detail-metal-detector');
     });
     /* Rapid Test */

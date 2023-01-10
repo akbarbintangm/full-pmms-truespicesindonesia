@@ -114,7 +114,7 @@
                                                                 ini.</small>
                                                             <div class="row">
                                                                 <div class="col-lg-10">
-                                                                    <input class="input-scan-sample form-control my-3" id="input-scan-sample" type="text">
+                                                                    <input class="input-scan-sample form-control my-3" type="text">
                                                                 </div>
                                                                 <div class="col-lg-2 mt-2">
                                                                     <button class="button-scan-sample btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
