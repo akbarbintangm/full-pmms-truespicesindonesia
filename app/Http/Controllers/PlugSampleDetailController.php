@@ -238,8 +238,8 @@ class PlugSampleDetailController extends Controller
             if ($sampleWeight != null || $sampleWeight != 0) {
                 $getDataDetailSample = DB::table('plug_sample_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
-                    ->where('id', $idDetailPlugSample)
-                    ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
+                    ->where('plug_sample_details.id', $idDetailPlugSample)
+                    ->select('plug_sample_details.berat_sampel', 'plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
                 $calcSample = number_format($getDataDetailSample->berat_sampel - $sampleWeight, 2);
                 $updateDetailSample = DB::table('plug_sample_details')

@@ -136,6 +136,7 @@ class MethalDetectorDetailController extends Controller
                     ->first();
                 $getDataSampleDetail = DB::table('plug_sample_details')
                     ->where('label_sample_barcode', $barcode)
+                    ->where('status', 0)
                     ->select('*')
                     ->first();
                 if ($getDataSampleDetail) {
