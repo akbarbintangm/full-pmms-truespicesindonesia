@@ -1058,7 +1058,7 @@
                         success: function(data) {
                             if (data.code == 0) {
                                 $('.table-all').DataTable().ajax.reload(null,
-                                false);
+                                    false);
                                 $('.table-today').DataTable().ajax.reload(null,
                                     false);
                                 $('.table-yesterday').DataTable().ajax.reload(null,
@@ -1080,7 +1080,7 @@
                                 //clearconsole();
                             } else if (data.code == 1) {
                                 $('.table-all').DataTable().ajax.reload(null,
-                                false);
+                                    false);
                                 $('.table-today').DataTable().ajax.reload(null,
                                     false);
                                 $('.table-yesterday').DataTable().ajax.reload(null,
@@ -1126,6 +1126,6 @@
         });
 
         });
-        });
+        // });
     </script>
 @endsection

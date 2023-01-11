@@ -45,28 +45,37 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
+                                                href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
+                                                                data-toggle="dropdown" href="#"><em
+                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
+                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button class="btn btn-primary" data-target="#modal-add"
+                                                            data-toggle="modal" type="button"><em
+                                                                class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white"
+                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a>
+                                                                    <li><a data-target="#print-global"
+                                                                            data-toggle="modal"><span>Global</span></a>
                                                                     </li>
-                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a>
+                                                                    <li><a data-target="#print-summary"
+                                                                            data-toggle="modal"><span>Summary</span></a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -93,7 +102,8 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-metal-detector">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3"
+                                                                    id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -106,19 +116,23 @@
                                             <div class="card-inner table-responsive-xl">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active all" data-toggle="tab" href="#all">All</a>
+                                                        <a class="nav-link active all" data-toggle="tab"
+                                                            href="#all">All</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link today" data-toggle="tab" href="#today">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
+                                                        <a class="nav-link yesterday" data-toggle="tab"
+                                                            href="#yesterday">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link weekly" data-toggle="tab" href="#weekly">Weekly</a>
+                                                        <a class="nav-link weekly" data-toggle="tab"
+                                                            href="#weekly">Weekly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
+                                                        <a class="nav-link monthly" data-toggle="tab"
+                                                            href="#monthly">Monthly</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -219,7 +233,8 @@
                         <div class="col-xl-6 col-sm-6">
                             <label class="form-label">Pallet</label>
                             <div class="form-control-wrap">
-                                <select class="form-control pallet-select pallet-metal-detector" data-search="on"></select>
+                                <select class="form-control pallet-select pallet-metal-detector"
+                                    data-search="on"></select>
                             </div>
                         </div>
                         <div class="col-xl-6 col-sm-6">
@@ -230,7 +245,8 @@
                         </div>
                     </div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal"
+                            type="button">Batal</button>
                         <button class="button-reset-metal-detector btn btn-lg btn-dark" type="reset">Reset</button>
                         <button class="button-save-metal-detector btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
@@ -279,13 +295,15 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Pallet</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-control pallet-select edit-pallet-metal-detector" data-search="on"></select>
+                                        <select class="form-control pallet-select edit-pallet-metal-detector"
+                                            data-search="on"></select>
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-control shift-select edit-shift-metal-detector" data-search="on"></select>
+                                        <select class="form-control shift-select edit-shift-metal-detector"
+                                            data-search="on"></select>
                                     </div>
                                 </div>
                             </div>
@@ -293,7 +311,8 @@
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal"
+                            type="button">Batal</button>
                         <button class="button-reset-metal-detector btn btn-lg btn-dark" type="reset">Reset</button>
                         <button class="button-update-metal-detector btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
@@ -344,7 +363,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -426,7 +446,8 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -882,62 +903,93 @@
                 var id = $(this).data('id');
                 var url = '{{ route('destroy-metal-detector', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
-                $.ajax({
-                    url: url,
-                    method: 'GET',
-                    _token: token,
-                    data: {
-                        id: id
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table-all').DataTable().ajax.reload(null, false);
-                            $('.table-today').DataTable().ajax.reload(null, false);
-                            $('.table-yesterday').DataTable().ajax.reload(null, false);
-                            $('.table-weekly').DataTable().ajax.reload(null, false);
-                            $('.table-monthly').DataTable().ajax.reload(null, false);
-                            reloadCountMetalDetector();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('.table-all').DataTable().ajax.reload(null, false);
-                            $('.table-today').DataTable().ajax.reload(null, false);
-                            $('.table-yesterday').DataTable().ajax.reload(null, false);
-                            $('.table-weekly').DataTable().ajax.reload(null, false);
-                            $('.table-monthly').DataTable().ajax.reload(null, false);
-                            reloadCountMetalDetector();
-                            resetInputForm();
-                            reloadDotsNotifications();
-                            $('.button-close-modal').trigger('click');
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
+
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus data ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            data: {
+                                id: id
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table-all').DataTable().ajax.reload(null,
+                                    false);
+                                    $('.table-today').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-weekly').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-monthly').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountMetalDetector();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table-all').DataTable().ajax.reload(null,
+                                    false);
+                                    $('.table-today').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-weekly').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-monthly').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountMetalDetector();
+                                    resetInputForm();
+                                    reloadDotsNotifications();
+                                    $('.button-close-modal').trigger('click');
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountTransferProduction();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
                     }
                 });
+
             });
         });
     </script>
