@@ -514,7 +514,7 @@
                         <div class="form-group">
                             <label class="form-label">No. PO / Label</label>
                             <div class="form-control-wrap">
-                                <select class="label-select form-control" data-search="on"></select>
+                                <select class="po-select form-control" data-search="on"></select>
                             </div>
                         </div>
                         <div class="row text-right">
