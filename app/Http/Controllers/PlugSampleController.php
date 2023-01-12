@@ -349,6 +349,37 @@ class PlugSampleController extends Controller
         }
     }
 
+    public function get_po_plug_sample(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('labels')
+                    ->select('labels.*')
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('labels')
+                ->select('labels.*')
+                ->where('labels.label', 'LIKE', "%$term%")
+                ->orWhere('labels.label_barcode', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->label];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_supervisor_plug_sample(Request $request)
     {
         if ($request->ajax()) {
@@ -385,7 +416,9 @@ class PlugSampleController extends Controller
     {
         if ($request->ajax()) {
             $statusForm = $request['status_form'];
-            $explodedLabel = str_replace('-', ',', $request['label']);
+            $po = $request['po'];
+            $label = $request['label'];
+            $explodedLabel = str_replace('-', ',', $label);
             $labelProduction = explode(',', $explodedLabel);
             $supervisorProduction = $request['supervisor'];
             $shift = $request['shift'];
@@ -393,162 +426,170 @@ class PlugSampleController extends Controller
             $dateSampleNow = date('Y-m-d', strtotime(Carbon::now()));
             if ($statusForm != null) {
                 if ($statusForm == 'share-line') {
-                    $UVInLabelProduction = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        ->where('ultraviolets.id_production', $labelProduction[0])
-                        ->where('ultraviolets.id_label', $labelProduction[1])
-                        ->where('ultraviolets.status', 0)
-                        ->where('ultraviolets.status_sample', 0)
-                        ->where('ultraviolets.ketentuan_karung', '>=', 10.04)
-                        ->whereIn('ultraviolets.status_sorting', [1])
-                        ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93])
-                        ->whereNotIn('ultraviolets.status_ultraviolet', [94, 96, 97, 98, 99])
-                        ->where('share_lines.shift', $shift)
-                        ->where('share_lines.id_supervisor', $supervisorProduction)
-                        ->select('ultraviolets.*')
-                        ->get();
-                    if ($UVInLabelProduction) {
-                        $addSample = DB::table('plug_samples')->insertGetId([
-                            'shift' => $shift,
-                            'id_production' => $labelProduction[0],
-                            'id_label' => $labelProduction[1],
-                            'date_sample' => $dateSampleNow,
-                            'status' => 0,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
-                        if ($addSample) {
-                            foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
-                                for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
-                                    $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
-                                        'id_plug_sample' => $addSample,
-                                        'id_ultraviolet' => $UVInLabelProduction->id,
-                                        'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
-                                        'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
-                                        'no_bagian' => $sackLists + 1,
-                                        'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
-                                        'sampel' => 0,
-                                        'hasil_sampel' => 0,
-                                        'status' => 0,
-                                        'created_by' => Auth::user()->id,
-                                        'created_at' => Carbon::now(),
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                                }
-                                $updateSampleInUV = DB::table('ultraviolets')
-                                    ->where('id', $UVInLabelProduction->id)
-                                    ->where('label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
-                                    ->where('label_ultraviolet_barcode', $UVInLabelProduction->label_ultraviolet_barcode)
-                                    ->where('status', 0)
-                                    ->where('ketentuan_karung', '>=', 10.04)
-                                    ->where('status_sorting', 1)
-                                    ->where('status_final', 1)
-                                    ->update([
-                                        'status' => 1,
-                                        'status_sample' => 1,
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                            }
-                            DB::table('histories')->insert([
-                                'name_history' => 'Save Sample',
-                                'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
+                    if ($label != null || $supervisorProduction != null || $shift != null) {
+                        $UVInLabelProduction = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            ->where('ultraviolets.id_production', $labelProduction[0])
+                            ->where('ultraviolets.id_label', $labelProduction[1])
+                            ->where('ultraviolets.status', 0)
+                            ->where('ultraviolets.status_sample', 0)
+                            ->where('ultraviolets.ketentuan_karung', '>=', 10.04)
+                            ->whereIn('ultraviolets.status_sorting', [1])
+                            //->whereNotIn('ultraviolets.status_ultraviolet', [92, 93])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [92, 93, 94, 96, 97, 98, 99])
+                            ->where('share_lines.shift', $shift)
+                            ->where('share_lines.id_supervisor', $supervisorProduction)
+                            ->select('ultraviolets.*')
+                            ->get();
+                        if ($UVInLabelProduction) {
+                            $addSample = DB::table('plug_samples')->insertGetId([
+                                'shift' => $shift,
+                                'id_production' => $labelProduction[0],
+                                'id_label' => $labelProduction[1],
+                                'date_sample' => $dateSampleNow,
+                                'status' => 0,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                            if ($addSample) {
+                                foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                    for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
+                                        $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
+                                            'id_plug_sample' => $addSample,
+                                            'id_ultraviolet' => $UVInLabelProduction->id,
+                                            'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
+                                            'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
+                                            'no_bagian' => $sackLists + 1,
+                                            'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
+                                            'sampel' => 0,
+                                            'hasil_sampel' => 0,
+                                            'status' => 0,
+                                            'created_by' => Auth::user()->id,
+                                            'created_at' => Carbon::now(),
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    }
+                                    $updateSampleInUV = DB::table('ultraviolets')
+                                        ->where('id', $UVInLabelProduction->id)
+                                        ->where('label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
+                                        ->where('label_ultraviolet_barcode', $UVInLabelProduction->label_ultraviolet_barcode)
+                                        ->where('status', 0)
+                                        ->where('ketentuan_karung', '>=', 10.04)
+                                        ->where('status_sorting', 1)
+                                        ->where('status_final', 1)
+                                        ->update([
+                                            'status' => 1,
+                                            'status_sample' => 1,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                }
+                                DB::table('histories')->insert([
+                                    'name_history' => 'Save Sample',
+                                    'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                                return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                            }
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                            return json_encode(['code' => 0, 'message' => 'Share Line tidak Ditemukan!']);
                         }
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Share Line tidak Ditemukan!']);
+                        return json_encode(['code' => 0, 'message' => 'Input Sample tidak boleh kosong.']);
                     }
-                } if ($statusForm == 'sh') {
-                    $UVInLabelProduction = DB::table('ultraviolets')
-                        ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
-                        //->where('ultraviolets.id_production', $labelProduction[0])
-                        ->where('ultraviolets.id_label', $labelProduction[1])
-                        ->where('ultraviolets.status', 0)
-                        ->where('ultraviolets.status_sample', 0)
-                        ->where('ultraviolets.ketentuan_karung', '>=', 10.04)
-                        ->whereIn('ultraviolets.status_sorting', [1])
-                        ->whereIn('ultraviolets.status_ultraviolet', [92, 93])
-                        ->whereNotIn('ultraviolets.status_ultraviolet', [94, 96, 97, 98, 99])
-                        ->where('share_lines.shift', $shift)
-                        ->where('share_lines.id_supervisor', $supervisorProduction)
-                        ->select('ultraviolets.*')
-                        ->get();
-                    if ($UVInLabelProduction) {
-                        $addSample = DB::table('plug_samples')->insertGetId([
-                            'shift' => $shift,
-                            'id_production' => 0,
-                            'id_label' => $labelProduction[1],
-                            'date_sample' => $dateSampleNow,
-                            'status' => 0,
-                            'created_by' => Auth::user()->id,
-                            'created_at' => Carbon::now(),
-                            'updated_by' => Auth::user()->id,
-                            'updated_at' => Carbon::now(),
-                        ]);
-                        if ($addSample) {
-                            foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
-                                for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
-                                    $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
-                                        'id_plug_sample' => $addSample,
-                                        'id_ultraviolet' => $UVInLabelProduction->id,
-                                        'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
-                                        'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
-                                        'no_bagian' => $sackLists + 1,
-                                        'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
-                                        'sampel' => 0,
-                                        'hasil_sampel' => 0,
-                                        'status' => 0,
-                                        'created_by' => Auth::user()->id,
-                                        'created_at' => Carbon::now(),
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                                }
-                                $updateSampleInUV = DB::table('ultraviolets')
-                                    ->where('id', $UVInLabelProduction->id)
-                                    ->where('label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
-                                    ->where('label_ultraviolet_barcode', $UVInLabelProduction->label_ultraviolet_barcode)
-                                    ->where('status', 0)
-                                    ->where('ketentuan_karung', '>=', 10.04)
-                                    ->where('status_sorting', 1)
-                                    ->where('status_final', 1)
-                                    ->update([
-                                        'status' => 1,
-                                        'status_sample' => 1,
-                                        'updated_by' => Auth::user()->id,
-                                        'updated_at' => Carbon::now(),
-                                    ]);
-                            }
-                            DB::table('histories')->insert([
-                                'name_history' => 'Save Sample',
-                                'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
+                }
+                if ($statusForm == 'sh') {
+                    if ($po != null || $shift != null) {
+                        $UVInLabelProduction = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
+                            ->where('ultraviolets.id_label', $po)
+                            ->where('ultraviolets.id_production', null)
+                            ->where('ultraviolets.id_share_line', null)
+                            ->where('ultraviolets.status', 0)
+                            ->where('ultraviolets.status_sample', 0)
+                            ->where('ultraviolets.ketentuan_karung', '>=', 10.04)
+                            ->whereIn('ultraviolets.status_sorting', [1])
+                            ->whereIn('ultraviolets.status_ultraviolet', [92, 93])
+                            ->whereNotIn('ultraviolets.status_ultraviolet', [94, 96, 97, 98, 99])
+                            ->select('ultraviolets.*')
+                            ->get();
+                        if ($UVInLabelProduction) {
+                            $addSample = DB::table('plug_samples')->insertGetId([
+                                'shift' => $shift,
+                                'id_production' => 0,
+                                'id_label' => $po,
+                                'date_sample' => $dateSampleNow,
+                                'status' => 0,
                                 'created_by' => Auth::user()->id,
                                 'created_at' => Carbon::now(),
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
-                            return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                            if ($addSample) {
+                                foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                    for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
+                                        $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
+                                            'id_plug_sample' => $addSample,
+                                            'id_ultraviolet' => $UVInLabelProduction->id,
+                                            'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
+                                            'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
+                                            'no_bagian' => $sackLists + 1,
+                                            'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
+                                            'sampel' => 0,
+                                            'hasil_sampel' => 0,
+                                            'status' => 0,
+                                            'created_by' => Auth::user()->id,
+                                            'created_at' => Carbon::now(),
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                    }
+                                    $updateSampleInUV = DB::table('ultraviolets')
+                                        ->where('id', $UVInLabelProduction->id)
+                                        ->where('label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
+                                        ->where('label_ultraviolet_barcode', $UVInLabelProduction->label_ultraviolet_barcode)
+                                        ->where('status', 0)
+                                        ->where('ketentuan_karung', '>=', 10.04)
+                                        ->where('status_sorting', 1)
+                                        ->where('status_final', 1)
+                                        ->update([
+                                            'status' => 1,
+                                            'status_sample' => 1,
+                                            'updated_by' => Auth::user()->id,
+                                            'updated_at' => Carbon::now(),
+                                        ]);
+                                }
+                                DB::table('histories')->insert([
+                                    'name_history' => 'Save Sample',
+                                    'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                                return json_encode(['code' => 1, 'message' => 'Simpan Sample Berhasil']);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                            }
                         } else {
-                            return json_encode(['code' => 0, 'message' => 'Simpan Sample gagal.']);
+                            return json_encode(['code' => 0, 'message' => 'Sisa Hasil tidak Ditemukan!']);
                         }
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Sisa Hasil tidak Ditemukan!']);
+                        return json_encode(['code' => 0, 'message' => 'Input Sample tidak boleh kosong.']);
                     }
                 } elseif ($statusForm == 'sample') {
                     if ($shift != null || $dateSample != null) {

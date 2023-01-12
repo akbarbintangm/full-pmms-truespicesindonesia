@@ -223,11 +223,15 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <div class="form-group">
-                                    <label class="form-label">No. PO / Label</label>
-                                    <div class="form-control-wrap">
-                                        <select class="label-select label-sh form-control" data-search="on"></select>
-                                    </div>
+                                <label class="form-label">No. PO / Label</label>
+                                <div class="form-control-wrap">
+                                    <select class="po-select label-sh form-control" data-search="on"></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Shift</label>
+                                <div class="form-control-wrap">
+                                    <select class="form-control shift-select shift-sh" data-search="on"></select>
                                 </div>
                             </div>
                         </div>
@@ -271,11 +275,11 @@
                                         <input class="date-sample date form-control date-picker" type="text">
                                     </div>
                                 </div>
-                                <label class="form-label">Shift</label>
-                                <div class="form-control-wrap">
-                                    <select class="form-control shift-select shift-sample" data-search="on">
-                                        <option disabled selected value="default_option">- Pilih Shift -</option>
-                                    </select>
+                                <div class="form-group">
+                                    <label class="form-label">Shift</label>
+                                    <div class="form-control-wrap">
+                                        <select class="form-control shift-select shift-sample" data-search="on"></select>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -502,9 +506,11 @@
     <script>
         function resetInputForm() {
             $('.label-select').val(null).trigger("change");
+            $('.po-select').val(null).trigger("change");
             $('.supervisor-select').val(null).trigger("change");
             $('.shift-select').val(null).trigger("change");
             $('.label-select').removeAttr('disabled', 'disabled');
+            $('.po-select').removeAttr('disabled', 'disabled');
             $('.supervisor-select').removeAttr('disabled', 'disabled');
             $('.shift-select').removeAttr('disabled', 'disabled');
             $('.date-sample').val('').removeAttr('disabled', 'disabled');
@@ -547,7 +553,6 @@
         }
 
         function dataSampleDisabled(data) {
-            $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             $('.shift-sample').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             $('.date-sample').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             if (($('.shift-share-line').val() != null) && ($('.shift-sample').val() != null)) {
@@ -559,33 +564,16 @@
                 });
                 resetInputForm();
             }
-            /* Swal.fire({
-                position: 'top-end',
-                icon: 'warning',
-                title: 'Anda memilih form dari Share Line',
-                showConfirmButton: false,
-                timer: 5000,
-                toast: true
-            }); */
             return data;
         }
 
         function dataSHDisabled(data) {
-            $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
             $('.label-sh').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
-            /* Swal.fire({
-                position: 'top-end',
-                icon: 'warning',
-                title: 'Anda memilih form Sisa Hasil baru.',
-                showConfirmButton: false,
-                timer: 5000,
-                toast: true
-            }); */
+            $('.shift-sh').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             return data;
         }
 
         function dataShareLineDisabled(data) {
-            $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sample');
             $('.label-share-line').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             $('.supervisor-share-line').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             $('.shift-share-line').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
@@ -598,18 +586,8 @@
                 });
                 resetInputForm();
             }
-            /* Swal.fire({
-                position: 'top-end',
-                icon: 'warning',
-                title: 'Anda memilih form Sample baru.',
-                showConfirmButton: false,
-                timer: 5000,
-                toast: true
-            }); */
             return data;
         }
-
-
 
         $(document).ready(function() {
             $.ajaxSetup({
@@ -642,6 +620,25 @@
                 placeholder: 'Pilih Label',
                 ajax: {
                     url: '{{ route('label-plug-sample') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('.po-select').select2({
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('po-plug-sample') }}',
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {
@@ -888,6 +885,21 @@
                 });
                 dataSampleDisabled();
                 dataShareLineDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
+            });
+            $(document).on('change', '.shift-sh', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Sisa Hasil.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataShareLineDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
             });
             $(document).on('change', '.label-share-line', function(e) {
                 e.preventDefault();
@@ -900,7 +912,8 @@
                     toast: true
                 });
                 dataSampleDisabled();
-                dataSHisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             });
             $(document).on('change', '.shift-share-line', function(e) {
                 e.preventDefault();
@@ -913,7 +926,8 @@
                     toast: true
                 });
                 dataSampleDisabled();
-                dataSHisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             });
             $(document).on('change', '.supervisor-share-line', function(e) {
                 e.preventDefault();
@@ -926,7 +940,8 @@
                     toast: true
                 });
                 dataSampleDisabled();
-                dataSHisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'share-line');
             });
             $(document).on('change', '.shift-sample', function(e) {
                 e.preventDefault();
@@ -939,7 +954,8 @@
                     toast: true
                 });
                 dataShareLineDisabled();
-                dataSHisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sample');
             });
             $(document).on('click', '.date-sample', function(e) {
                 e.preventDefault();
@@ -952,7 +968,8 @@
                     toast: true
                 });
                 dataShareLineDisabled();
-                dataSHisabled();
+                dataSHDisabled();
+                $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sample');
             });
             $(document).on('click', '.button-reset-sample', function(e) {
                 e.preventDefault();
@@ -963,13 +980,17 @@
                 var status_form = $(this).data('action');
                 var date_sample = $('.date-sample').val();
                 var label = $('.label-select').val();
+                var po = $('.po-select').val();
                 var supervisor = $('.supervisor-select').val();
                 var shift_sample = $('.shift-sample').val();
                 var shift_share_line = $('.shift-share-line').val();
+                var shift_sh = $('.shift-sh').val();
                 if (shift_sample != null) {
                     var shift = shift_sample;
                 } else if (shift_share_line != null) {
                     var shift = shift_share_line;
+                } else if (shift_sh != null) {
+                    var shift = shift_sh;
                 }
                 $.ajax({
                     url: '{{ route('add-plug-sample') }}',
@@ -978,6 +999,7 @@
                     data: {
                         status_form: status_form,
                         label: label,
+                        po: po,
                         supervisor: supervisor,
                         shift: shift,
                         date_sample: date_sample
@@ -1199,7 +1221,6 @@
                     }
                 });
             });
-
         });
         // });
     </script>

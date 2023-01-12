@@ -1,6 +1,6 @@
 <div class="row">
     <div class="col-lg-12 mb-1 text-center">
-        <strong>{{ $berat_sampel }} Kg</strong>
+        <strong>{{ $hasil_sampel }} Kg</strong>
     </div>
     <div class="col-lg-12">
         <div class="form-group">

@@ -69,7 +69,7 @@ class MethalDetectorDetailController extends Controller
             $dataDetailMetalDetector = DB::table('methal_detector_details')
                 ->join('ultraviolets', 'ultraviolets.id', 'methal_detector_details.id_ultraviolet')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'methal_detector_details.id_plug_sample_detail')
-                ->select('ultraviolets.label_ultraviolet', 'methal_detector_details.id', 'methal_detector_details.id_plug_sample_detail', 'methal_detector_details.id_methal_detector', 'methal_detector_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.berat_sampel', 'plug_sample_details.sampel', 'methal_detector_details.status_sack', 'methal_detector_details.status_sample', 'methal_detector_details.status')
+                ->select('ultraviolets.label_ultraviolet', 'methal_detector_details.id', 'methal_detector_details.id_plug_sample_detail', 'methal_detector_details.id_methal_detector', 'methal_detector_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'methal_detector_details.status_sack', 'methal_detector_details.status_sample', 'methal_detector_details.status')
                 ->where('methal_detector_details.id_methal_detector', $id);
             return Datatables::of($dataDetailMetalDetector)
                 ->addIndexColumn()
@@ -86,7 +86,7 @@ class MethalDetectorDetailController extends Controller
                 })
                 ->addColumn('status_sack', function ($row) {
                     $dataDetailMetalDetector['id'] = $row->id;
-                    $dataDetailMetalDetector['berat_sampel'] = $row->berat_sampel;
+                    $dataDetailMetalDetector['hasil_sampel'] = $row->hasil_sampel;
                     $dataDetailMetalDetector['status_sack'] = $row->status_sack;
                     return view('components.warehouse.metal-detector.detail.status-sack', $dataDetailMetalDetector);
                 })

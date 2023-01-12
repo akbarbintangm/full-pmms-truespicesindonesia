@@ -5,7 +5,7 @@
     <div class="col-lg-12">
         <div class="form-group">
             <div class="form-control-wrap">
-                @if ($status_sample == null)
+                @if ($status_sample == '')
                     <select class="select-status select-status-sample form-control form-control-lg" data-search="on" data-ui="xl">
                         <option disabled selected>- Pilih Status -</option>
                         <option value="1">Lolos</option>

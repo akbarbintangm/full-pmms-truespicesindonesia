@@ -464,6 +464,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/plug-sample/weekly', 'get_weekly_plug_sample')->name('weekly-plug-sample');
         Route::get('/plug-sample/monthly', 'get_monthly_plug_sample')->name('monthly-plug-sample');
         Route::get('/plug-sample/shift', 'get_shift_plug_sample')->name('shift-plug-sample');
+        Route::get('/plug-sample/po', 'get_po_plug_sample')->name('po-plug-sample');
         Route::get('/plug-sample/label', 'get_label_plug_sample')->name('label-plug-sample');
         Route::get('/plug-sample/supervisor', 'get_supervisor_plug_sample')->name('supervisor-plug-sample');
         Route::get('/plug-sample/add', 'add_plug_sample')->name('add-plug-sample');
