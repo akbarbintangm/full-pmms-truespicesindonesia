@@ -4566,7 +4566,7 @@ class UltravioletController extends Controller
                 $dataLabelBarcodeSample = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 if ($statusUV == 'finish') {
                     if($sackSelect != null || $totalSack != null || $residualQuotient != null) {
-                        $updateLastUV[] = DB::table('ultraviolets')
+                        $updateLastUV = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
                             ->where('ultraviolets.id_label', $idl)
@@ -4611,7 +4611,7 @@ class UltravioletController extends Controller
                             ->whereNotIn('ultraviolets.status_ultraviolet', [0, 1, 96, 97, 98, 99])
                             ->pluck('ultraviolets.berat_netto_ultraviolet')
                             ->first();
-                        $updateLastUV[] = DB::table('ultraviolets')
+                        $updateLastUV = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
                             ->where('ultraviolets.id_label', $idl)
@@ -4644,9 +4644,9 @@ class UltravioletController extends Controller
                             'updated_at' => Carbon::now()
                         ];
                     }
-                } elseif($statusUV = 'reject') {
+                } elseif($statusUV == 'reject') {
                     if($sackSelect == null || $totalSack == null || $residualQuotient == null) {
-                        $updateLastUV[] = DB::table('ultraviolets')
+                        $updateLastUV = DB::table('ultraviolets')
                             ->where('ultraviolets.id_share_line', $id)
                             ->where('ultraviolets.id_production', $idp)
                             ->where('ultraviolets.id_label', $idl)
