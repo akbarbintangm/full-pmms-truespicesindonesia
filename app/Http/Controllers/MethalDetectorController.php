@@ -86,7 +86,7 @@ class MethalDetectorController extends Controller
             if (empty($term)) {
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
-                    //->where('pallet_productions.status', 1)
+                    ->where('pallet_productions.status', 1)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {

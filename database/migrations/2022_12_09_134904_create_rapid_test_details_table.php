@@ -14,7 +14,18 @@ return new class extends Migration
     public function up()
     {
         Schema::create('rapid_test_details', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->bigInteger('id_pallet_production')->nullable();
+            $table->bigInteger('id_rapid_test');
+            $table->bigInteger('id_methal_detector');
+            $table->bigInteger('id_methal_detector_detail');
+            $table->bigInteger('id_plug_sample');
+            $table->bigInteger('id_plug_sample_detail');
+            $table->bigInteger('id_ultraviolet');
+            $table->bigInteger('status_sack')->nullable();
+            $table->integer('status');
+            $table->bigInteger('created_by')->nullable();
+            $table->bigInteger('updated_by')->nullable();
             $table->timestamps();
         });
     }
