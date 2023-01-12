@@ -45,37 +45,28 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
-                                                href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown" href="#"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-primary" data-target="#modal-add"
-                                                            data-toggle="modal" type="button"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-target="#print-global"
-                                                                            data-toggle="modal"><span>Global</span></a>
+                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a>
                                                                     </li>
-                                                                    <li><a data-target="#print-summary"
-                                                                            data-toggle="modal"><span>Summary</span></a>
+                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -102,8 +93,7 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-sample">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -116,23 +106,19 @@
                                             <div class="card-inner table-responsive-xl">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active all" data-toggle="tab"
-                                                            href="#all">All</a>
+                                                        <a class="nav-link active all" data-toggle="tab" href="#all">All</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link today" data-toggle="tab" href="#today">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link yesterday" data-toggle="tab"
-                                                            href="#yesterday">Yesterday</a>
+                                                        <a class="nav-link yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link weekly" data-toggle="tab"
-                                                            href="#weekly">Weekly</a>
+                                                        <a class="nav-link weekly" data-toggle="tab" href="#weekly">Weekly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link monthly" data-toggle="tab"
-                                                            href="#monthly">Monthly</a>
+                                                        <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -231,55 +217,73 @@
                 <div class="modal-body">
                     <div class="row">
                         <div class="col-lg">
+                            <div class="row">
+                                <div class="col-lg">
+                                    <label class="form-label">Ambil Sample dari Sisa Hasil</label>
+                                </div>
+                            </div>
                             <div class="form-group">
                                 <div class="form-group">
                                     <label class="form-label">No. PO / Label</label>
                                     <div class="form-control-wrap">
-                                        <select class="label-select form-control" data-search="on"></select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg">
-                                        <label class="form-label">Shift</label>
-                                        <div class="form-control-wrap">
-                                            <select class="form-control shift-select shift-share-line"
-                                                data-search="on"></select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg">
-                                        <label class="form-label">Supervisor</label>
-                                        <div class="form-control-wrap">
-                                            <select class="supervisor-select form-control" data-search="on"></select>
-                                        </div>
+                                        <select class="label-select label-sh form-control" data-search="on"></select>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="col-lg">
-                            <div class="form-group row">
-                                <div class="col-xl col-sm">
-                                    <div class="form-group">
-                                        <label class="form-label">Tgl. Sample QC</label>
-                                        <div class="form-control-wrap">
-                                            <input class="date-sample date form-control date-picker" type="text">
-                                        </div>
+                            <div class="row">
+                                <div class="col-lg">
+                                    <label class="form-label">Ambil Sample dari Share Line</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <label class="form-label">No. PO / Label</label>
+                                    <div class="form-control-wrap">
+                                        <select class="label-select label-share-line form-control" data-search="on"></select>
                                     </div>
+                                </div>
+                                <div class="form-group">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-control shift-select shift-sample" data-search="on">
-                                            <option disabled selected value="default_option">- Pilih Shift -</option>
-                                        </select>
+                                        <select class="shift-select shift-share-line form-control" data-search="on"></select>
                                     </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Supervisor</label>
+                                    <div class="form-control-wrap">
+                                        <select class="supervisor-select supervisor-share-line form-control" data-search="on"></select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <div class="row">
+                                <div class="col-lg">
+                                    <label class="form-label">Ambil Sample Manual Scan</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="form-group">
+                                    <label class="form-label">Tgl. Sample QC</label>
+                                    <div class="form-control-wrap">
+                                        <input class="date-sample date form-control date-picker" type="text">
+                                    </div>
+                                </div>
+                                <label class="form-label">Shift</label>
+                                <div class="form-control-wrap">
+                                    <select class="form-control shift-select shift-sample" data-search="on">
+                                        <option disabled selected value="default_option">- Pilih Shift -</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-sample btn btn-lg btn-outline-dark" data-dismiss="modal"
-                            type="button">Batal</button>
+                        <button class="button-reset-sample btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
                         <button class="button-reset-sample btn btn-lg btn-dark" type="reset">Reset</button>
-                        <button class="button-save-sample btn btn-lg btn-primary" data-action=""
-                            type="submit">Simpan</button>
+                        <button class="button-save-sample btn btn-lg btn-primary" data-action="" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -343,8 +347,7 @@
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal"
-                            type="button">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
                         <button class="button-reset-metal-detector btn btn-lg btn-dark" type="reset">Reset</button>
                         <button class="button-update-sample btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
@@ -396,8 +399,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -479,8 +481,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -558,21 +559,35 @@
                 });
                 resetInputForm();
             }
-            Swal.fire({
+            /* Swal.fire({
                 position: 'top-end',
                 icon: 'warning',
                 title: 'Anda memilih form dari Share Line',
                 showConfirmButton: false,
                 timer: 5000,
                 toast: true
-            });
+            }); */
+            return data;
+        }
+
+        function dataSHDisabled(data) {
+            $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sh');
+            $('.label-sh').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
+            /* Swal.fire({
+                position: 'top-end',
+                icon: 'warning',
+                title: 'Anda memilih form Sisa Hasil baru.',
+                showConfirmButton: false,
+                timer: 5000,
+                toast: true
+            }); */
             return data;
         }
 
         function dataShareLineDisabled(data) {
             $('.button-save-sample').removeAttr('data-action').attr('data-action', 'sample');
-            $('.label-select').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
-            $('.supervisor-select').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
+            $('.label-share-line').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
+            $('.supervisor-share-line').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             $('.shift-share-line').removeAttr('disabled', 'disabled').attr('disabled', 'disabled');
             if (($('.shift-share-line').val() != null) && ($('.shift-sample').val() != null)) {
                 Swal.fire({
@@ -583,547 +598,607 @@
                 });
                 resetInputForm();
             }
-            Swal.fire({
+            /* Swal.fire({
                 position: 'top-end',
                 icon: 'warning',
                 title: 'Anda memilih form Sample baru.',
                 showConfirmButton: false,
                 timer: 5000,
                 toast: true
-            });
+            }); */
             return data;
         }
 
+
+
         $(document).ready(function() {
-        $.ajaxSetup({
-            headers: {
-                'csrftoken': '{{ csrf_token() }}'
-            }
-        });
-        var token = '{{ Session::token() }}';
-        reloadCountSample();
-        $('.shift-select').select2({
-            placeholder: 'Pilih Shift',
-            ajax: {
-                url: '{{ route('shift-plug-sample') }}',
-                method: 'GET',
-                dataType: 'json',
-                data: function(params) {
-                    return {
-                        q: $.trim(params.term)
-                    };
-                },
-                processResults: function(data) {
-                    return {
-                        results: data
-                    };
-                },
-                cache: true
-            }
-        });
-        $('.label-select').select2({
-            placeholder: 'Pilih Label',
-            ajax: {
-                url: '{{ route('label-plug-sample') }}',
-                method: 'GET',
-                dataType: 'json',
-                data: function(params) {
-                    return {
-                        q: $.trim(params.term)
-                    };
-                },
-                processResults: function(data) {
-                    return {
-                        results: data
-                    };
-                },
-                cache: true
-            }
-        });
-        $('.supervisor-select').select2({
-            placeholder: 'Pilih Supervisor',
-            ajax: {
-                url: '{{ route('supervisor-plug-sample') }}',
-                method: 'GET',
-                dataType: 'json',
-                data: function(params) {
-                    return {
-                        q: $.trim(params.term)
-                    };
-                },
-                processResults: function(data) {
-                    return {
-                        results: data
-                    };
-                },
-                cache: true
-            }
-        });
-        var table_sample_all = $('.table-all').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: '{{ route('all-plug-sample') }}',
-            headers: {
-                'CSRFToken': token
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'shift',
-                    name: 'shift',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'total',
-                    name: 'total',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'created',
-                    name: 'created',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
-            ]
-        });
-        var table_sample_today = $('.table-today').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: '{{ route('today-plug-sample') }}',
-            headers: {
-                'CSRFToken': token
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'shift',
-                    name: 'shift',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'total',
-                    name: 'total',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'created',
-                    name: 'created',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
-            ]
-        });
-        var table_sample_yesterday = $('.table-yesterday').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: '{{ route('yesterday-plug-sample') }}',
-            headers: {
-                'CSRFToken': token
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'shift',
-                    name: 'shift',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'total',
-                    name: 'total',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'created',
-                    name: 'created',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
-            ]
-        });
-        var table_sample_weekly = $('.table-weekly').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: '{{ route('weekly-plug-sample') }}',
-            headers: {
-                'CSRFToken': token
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'shift',
-                    name: 'shift',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'total',
-                    name: 'total',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'created',
-                    name: 'created',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
-            ]
-        });
-        var table_sample_monthly = $('.table-monthly').DataTable({
-            autoWidth: true,
-            processing: true,
-            serverSide: true,
-            ajax: '{{ route('monthly-plug-sample') }}',
-            headers: {
-                'CSRFToken': token
-            },
-            columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'shift',
-                    name: 'shift',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'total',
-                    name: 'total',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'created',
-                    name: 'created',
-                    orderable: true,
-                    searchable: true
-                },
-                {
-                    data: 'action',
-                    name: 'action',
-                    orderable: false,
-                    searchable: false
-                }
-            ]
-        });
-        $(document).on('change', '.label-select', function(e) {
-            e.preventDefault();
-            dataSampleDisabled();
-        });
-        $(document).on('change', '.shift-share-line', function(e) {
-            e.preventDefault();
-            dataSampleDisabled();
-        });
-        $(document).on('change', '.supervisor-select', function(e) {
-            e.preventDefault();
-            dataSampleDisabled();
-        });
-        $(document).on('change', '.shift-sample', function(e) {
-            e.preventDefault();
-            dataShareLineDisabled();
-        });
-        $(document).on('click', '.date-sample', function(e) {
-            e.preventDefault();
-            dataShareLineDisabled();
-        });
-        $(document).on('click', '.button-reset-sample', function(e) {
-            e.preventDefault();
-            resetInputForm();
-        });
-        $(document).on('click', '.button-save-sample', function(e) {
-            e.preventDefault();
-            var status_form = $(this).data('action');
-            var date_sample = $('.date-sample').val();
-            var label = $('.label-select').val();
-            var supervisor = $('.supervisor-select').val();
-            var shift_sample = $('.shift-sample').val();
-            var shift_share_line = $('.shift-share-line').val();
-            if (shift_sample != null) {
-                var shift = shift_sample;
-            } else if (shift_share_line != null) {
-                var shift = shift_share_line;
-            }
-            $.ajax({
-                url: '{{ route('add-plug-sample') }}',
-                method: 'GET',
-                _token: token,
-                data: {
-                    status_form: status_form,
-                    label: label,
-                    supervisor: supervisor,
-                    shift: shift,
-                    date_sample: date_sample
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    if (data.code == 0) {
-                        $('.table-all').DataTable().ajax.reload(null, false);
-                        $('.table-today').DataTable().ajax.reload(null, false);
-                        $('.table-yesterday').DataTable().ajax.reload(null, false);
-                        $('.table-weekly').DataTable().ajax.reload(null, false);
-                        $('.table-monthly').DataTable().ajax.reload(null, false);
-                        reloadCountSample();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
-                        //error.play();
-                        //clearconsole();
-                    } else if (data.code == 1) {
-                        $('.table-all').DataTable().ajax.reload(null, false);
-                        $('.table-today').DataTable().ajax.reload(null, false);
-                        $('.table-yesterday').DataTable().ajax.reload(null, false);
-                        $('.table-weekly').DataTable().ajax.reload(null, false);
-                        $('.table-monthly').DataTable().ajax.reload(null, false);
-                        reloadCountSample();
-                        resetInputForm();
-                        reloadDotsNotifications();
-                        $('.button-close-modal').trigger('click');
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
-                        //success.play();
-                        //clearconsole();
-                    }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
                 }
             });
-        });
-        $(document).on('click', '.edit-data', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var shift = $(this).data('shift');
-            var date_sample = $(this).data('date-sample');
-            resetInputForm();
-            $('.old-id-sample').val(id);
-            $('.old-shift').val(shift);
-            $('.old-date-sample').val(date_sample);
-        });
-        $(document).on('click', '.button-update-sample', function(e) {
-            e.preventDefault();
-            var id = $('.old-id-sample').val();
-            var shift = $('.edit-shift').val();
-            var date_sample = $('.edit-date-sample').val();
-            var url = '{{ route('update-plug-sample', ['id' => ':id']) }}';
-            url = url.replace(':id', id);
-            $.ajax({
-                url: url,
-                method: 'GET',
-                _token: token,
-                data: {
-                    id: id,
-                    shift: shift,
-                    date_sample: date_sample
-                },
-                async: true,
-                dataType: 'json',
-                beforeSend: function() {},
-                success: function(data) {
-                    if (data.code == 0) {
-                        $('.table-all').DataTable().ajax.reload(null, false);
-                        $('.table-today').DataTable().ajax.reload(null, false);
-                        $('.table-yesterday').DataTable().ajax.reload(null, false);
-                        $('.table-weekly').DataTable().ajax.reload(null, false);
-                        $('.table-monthly').DataTable().ajax.reload(null, false);
-                        reloadCountSample();
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'error',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
-                        //error.play();
-                        //clearconsole();
-                    } else if (data.code == 1) {
-                        $('.table-all').DataTable().ajax.reload(null, false);
-                        $('.table-today').DataTable().ajax.reload(null, false);
-                        $('.table-yesterday').DataTable().ajax.reload(null, false);
-                        $('.table-weekly').DataTable().ajax.reload(null, false);
-                        $('.table-monthly').DataTable().ajax.reload(null, false);
-                        reloadCountSample();
-                        resetInputForm();
-                        reloadDotsNotifications();
-                        $('.button-close-modal').trigger('click');
-                        Swal.fire({
-                            position: 'top-end',
-                            icon: 'success',
-                            title: data.message,
-                            showConfirmButton: false,
-                            timer: 5000,
-                            toast: true
-                        });
-                        //success.play();
-                        //clearconsole();
-                    }
-                },
-                error: function(data, xhr, status, error) {
-                    errorMessageToast();
-                    //error.play();
-                    //clearconsole();
+            var token = '{{ Session::token() }}';
+            reloadCountSample();
+            $('.shift-select').select2({
+                placeholder: 'Pilih Shift',
+                ajax: {
+                    url: '{{ route('shift-plug-sample') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
                 }
             });
-        });
-        $(document).on('click', '.delete-data', function(e) {
-            e.preventDefault();
-            var id = $(this).data('id');
-            var url = '{{ route('destroy-plug-sample', ['id' => ':id']) }}';
-            url = url.replace(':id', id);
-            Swal.fire({
-                title: 'Apakah Anda ingin menghapus data ini?',
-                showDenyButton: true,
-                confirmButtonText: 'Hapus',
-                denyButtonText: 'Tidak',
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: url,
-                        method: 'GET',
-                        _token: token,
-                        data: {
-                            id: id
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-all').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-today').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-yesterday').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-weekly').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-monthly').DataTable().ajax.reload(null,
-                                    false);
-                                reloadCountSample();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-all').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-today').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-yesterday').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-weekly').DataTable().ajax.reload(null,
-                                    false);
-                                $('.table-monthly').DataTable().ajax.reload(null,
-                                    false);
-                                reloadCountSample();
-                                resetInputForm();
-                                reloadDotsNotifications();
-                                $('.button-close-modal').trigger('click');
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 5000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
+            $('.label-select').select2({
+                placeholder: 'Pilih Label',
+                ajax: {
+                    url: '{{ route('label-plug-sample') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            $('.supervisor-select').select2({
+                placeholder: 'Pilih Supervisor',
+                ajax: {
+                    url: '{{ route('supervisor-plug-sample') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_sample_all = $('.table-all').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_today = $('.table-today').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('today-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_yesterday = $('.table-yesterday').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('yesterday-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_weekly = $('.table-weekly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('weekly-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_sample_monthly = $('.table-monthly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('monthly-plug-sample') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $(document).on('change', '.label-sh', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Sisa Hasil.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataShareLineDisabled();
+            });
+            $(document).on('change', '.label-share-line', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Share Line.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataSHisabled();
+            });
+            $(document).on('change', '.shift-share-line', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Share Line.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataSHisabled();
+            });
+            $(document).on('change', '.supervisor-share-line', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form dari Share Line.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataSampleDisabled();
+                dataSHisabled();
+            });
+            $(document).on('change', '.shift-sample', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form Sample Baru.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataShareLineDisabled();
+                dataSHisabled();
+            });
+            $(document).on('click', '.date-sample', function(e) {
+                e.preventDefault();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'warning',
+                    title: 'Anda memilih form Sample Baru.',
+                    showConfirmButton: false,
+                    timer: 5000,
+                    toast: true
+                });
+                dataShareLineDisabled();
+                dataSHisabled();
+            });
+            $(document).on('click', '.button-reset-sample', function(e) {
+                e.preventDefault();
+                resetInputForm();
+            });
+            $(document).on('click', '.button-save-sample', function(e) {
+                e.preventDefault();
+                var status_form = $(this).data('action');
+                var date_sample = $('.date-sample').val();
+                var label = $('.label-select').val();
+                var supervisor = $('.supervisor-select').val();
+                var shift_sample = $('.shift-sample').val();
+                var shift_share_line = $('.shift-share-line').val();
+                if (shift_sample != null) {
+                    var shift = shift_sample;
+                } else if (shift_share_line != null) {
+                    var shift = shift_share_line;
+                }
+                $.ajax({
+                    url: '{{ route('add-plug-sample') }}',
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        status_form: status_form,
+                        label: label,
+                        supervisor: supervisor,
+                        shift: shift,
+                        date_sample: date_sample
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
                             //error.play();
                             //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            resetInputForm();
+                            reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
                         }
-                    });
-                } else if (result.isDenied) {
-                    reloadCountTransferProduction();
-                    Swal.fire({
-                        position: 'top-end',
-                        icon: 'error',
-                        title: 'Data tidak dihapus',
-                        showConfirmButton: false,
-                        timer: 5000,
-                        toast: true
-                    });
-                }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
             });
-        });
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var shift = $(this).data('shift');
+                var date_sample = $(this).data('date-sample');
+                resetInputForm();
+                $('.old-id-sample').val(id);
+                $('.old-shift').val(shift);
+                $('.old-date-sample').val(date_sample);
+            });
+            $(document).on('click', '.button-update-sample', function(e) {
+                e.preventDefault();
+                var id = $('.old-id-sample').val();
+                var shift = $('.edit-shift').val();
+                var date_sample = $('.edit-date-sample').val();
+                var url = '{{ route('update-plug-sample', ['id' => ':id']) }}';
+                url = url.replace(':id', id);
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        id: id,
+                        shift: shift,
+                        date_sample: date_sample
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountSample();
+                            resetInputForm();
+                            reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('destroy-plug-sample', ['id' => ':id']) }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus data ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            data: {
+                                id: id
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-today').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-weekly').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-monthly').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountSample();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-today').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-weekly').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-monthly').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountSample();
+                                    resetInputForm();
+                                    reloadDotsNotifications();
+                                    $('.button-close-modal').trigger('click');
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountTransferProduction();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
 
         });
         // });
