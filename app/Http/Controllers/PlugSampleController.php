@@ -428,7 +428,6 @@ class PlugSampleController extends Controller
                 if ($statusForm == 'share-line') {
                     if ($label != null || $supervisorProduction != null || $shift != null) {
                         $UVInLabelProduction = DB::table('ultraviolets')
-                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                             ->where('ultraviolets.id_production', $labelProduction[0])
                             ->where('ultraviolets.id_label', $labelProduction[1])
                             ->where('ultraviolets.status', 0)
@@ -512,16 +511,20 @@ class PlugSampleController extends Controller
                 if ($statusForm == 'sh') {
                     if ($po != null || $shift != null) {
                         $UVInLabelProduction = DB::table('ultraviolets')
-                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                             ->where('ultraviolets.id_label', $po)
-                            ->where('ultraviolets.id_production', null)
-                            ->where('ultraviolets.id_share_line', null)
+                            // ->where('ultraviolets.id_production', null)
+                            // ->where('ultraviolets.id_share_line', null)
                             ->where('ultraviolets.status', 0)
                             ->where('ultraviolets.status_sample', 0)
                             ->where('ultraviolets.ketentuan_karung', '>=', 10.04)
+                            ->where('ultraviolets.berat_bruto_ultraviolet', 0)
+                            ->where('ultraviolets.berat_keranjang_ultraviolet', 0)
+                            ->where('ultraviolets.berat_netto_ultraviolet', 0)
+                            ->where('ultraviolets.susut_ultraviolet', 0)
                             ->whereIn('ultraviolets.status_sorting', [1])
+                            ->whereIn('ultraviolets.status_final', [1])
                             ->whereIn('ultraviolets.status_ultraviolet', [92, 93])
-                            ->whereNotIn('ultraviolets.status_ultraviolet', [94, 96, 97, 98, 99])
+                            //->whereNotIn('ultraviolets.status_ultraviolet', [94, 96, 97, 98, 99])
                             ->select('ultraviolets.*')
                             ->get();
                         if ($UVInLabelProduction) {
@@ -572,7 +575,7 @@ class PlugSampleController extends Controller
                                 }
                                 DB::table('histories')->insert([
                                     'name_history' => 'Save Sample',
-                                    'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSample,
+                                    'content_history' => 'Simpan Sample Berhasil - ' . $shift . ' - ' . $dateSampleNow,
                                     'alert_history' => 'success',
                                     'action_history' => 'plus',
                                     'status' => 1,
