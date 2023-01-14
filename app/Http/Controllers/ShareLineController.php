@@ -967,7 +967,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;
                 $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
-                $getDataSHFinish = DB::table('ultraviolets')
+                /* $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
                     //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.no_bagian', '<', $tableSHFinish->no_bagian)
@@ -984,7 +984,7 @@ class ShareLineController extends Controller
                     $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish;
                 } else {
                     $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = 0;
-                }
+                } */
                 $dataReturnSHFinish['label_ultraviolet'] = $tableSHFinish->label_ultraviolet;
                 $dataReturnSHFinish['total_berat'] = $tableSHFinish->total_berat;
                 $dataReturnSHFinish['sisa_hasil_berat'] = $tableSHFinish->sisa_hasil_berat;
@@ -1072,7 +1072,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['user'] = $tableSHFinishFromUV->name;
                 $dataReturnSHFinish['created_at'] = $tableSHFinishFromUV->created_at;
                 if ($getDataSHFinish) {
-                    $totalWeight = $totalWeightOld /*  + $getDataSHFinish->sisa_hasil_berat_sh */;
+                    $totalWeight = $totalWeightOld + $getDataSHFinish->sisa_hasil_berat_sh;
                     $sackWeight = $getDataSHFinish->ketentuan_karung;
                     $deviationSackForNew = ~~($totalWeight / $getDataSHFinish->ketentuan_karung);
                     $totalFinal = number_format($totalWeight - $getDataSHFinish->ketentuan_karung * $deviationSackForNew, 2);
@@ -1155,7 +1155,7 @@ class ShareLineController extends Controller
                 $dataReturnSHFinish['produk_bahan_baku'] = $tableSHFinish->produk_bahan_baku;
                 $dataReturnSHFinish['ketentuan_karung'] = $tableSHFinish->ketentuan_karung;
                 $dataReturnSHFinish['hasil_bagi_karung'] = $tableSHFinish->hasil_bagi_karung;
-                $getDataSHFinish = DB::table('ultraviolets')
+                /* $getDataSHFinish = DB::table('ultraviolets')
                     //->where('ultraviolets.status', 0)
                     //->where('ultraviolets.status_sample', 0)
                     ->where('ultraviolets.no_bagian', '<', $tableSHFinish->no_bagian)
@@ -1172,7 +1172,7 @@ class ShareLineController extends Controller
                     $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = $getDataSHFinish;
                 } else {
                     $dataReturnSHFinish['hasil_bagi_karung_sebelumnya'] = 0;
-                }
+                } */
                 $dataReturnSHFinish['label_ultraviolet'] = $tableSHFinish->label_ultraviolet;
                 $dataReturnSHFinish['total_berat'] = $tableSHFinish->total_berat;
                 $dataReturnSHFinish['sisa_hasil_berat'] = $tableSHFinish->sisa_hasil_berat;
@@ -2526,10 +2526,10 @@ class ShareLineController extends Controller
                     }
                 }
             }
-            /* $deleteOldDataSH = DB::table('ultraviolets')
+            $deleteOldDataSH = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $getDataSH->produk_bahan_baku)
                 ->where('ultraviolets.status_ultraviolet', 94)
-                ->delete(); */
+                ->delete();
             $deleteOldDataSH = DB::table('ultraviolets')
                 ->where('ultraviolets.produk_bahan_baku', $getDataSH->produk_bahan_baku)
                 ->where('ultraviolets.status_ultraviolet', $statusUV)
@@ -2592,7 +2592,7 @@ class ShareLineController extends Controller
                 'updated_by' => Auth::user()->id,
                 'updated_at' => Carbon::now(),
             ];
-            $getDataSHFinish = DB::table('ultraviolets')
+            /* $getDataSHFinish = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
                 //->where('ultraviolets.status_sample', 0)
                 ->where('ultraviolets.no_bagian', '<', $printAllSHLabel->no_bagian)
@@ -2609,7 +2609,7 @@ class ShareLineController extends Controller
                 $dataSHFinishBefore = $getDataSHFinish;
             } else {
                 $dataSHFinishBefore = 0;
-            }
+            } */
             for ($value = 0; $value < $printAllSHLabel->hasil_bagi_karung; $value++) {
                 $explodedLabelNew = DB::table('ultraviolets')
                     ->where('ultraviolets.id', $arrayData)
@@ -2651,7 +2651,7 @@ class ShareLineController extends Controller
                     ->whereNotIn('ultraviolets.status_ultraviolet', [0, 94, 95, 96, 97, 98, 99])
                     ->pluck('ultraviolets.ketentuan_karung')
                     ->first();
-                if ($dataSHFinishBefore != 0) {
+                /* if ($dataSHFinishBefore != 0) {
                     $dataReturnLabel[] = [
                         'produk_bahan_baku' => $explodedProductNew,
                         'ketentuan_karung' => $explodedWeightNew,
@@ -2665,7 +2665,13 @@ class ShareLineController extends Controller
                         'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
                         'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1,
                     ];
-                }
+                } */
+                $dataReturnLabel[] = [
+                    'produk_bahan_baku' => $explodedProductNew,
+                    'ketentuan_karung' => $explodedWeightNew,
+                    'label_ultraviolet' => $explodedLabelNew . '/' . $value + 1,
+                    'label_ultraviolet_barcode' => $explodedLabelBarcodeNew . $value + 1,
+                ];
             }
         } else {
             $updateHistoryPrint[] = [

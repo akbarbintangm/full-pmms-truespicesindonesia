@@ -1,6 +1,12 @@
 <div class="row">
     <div class="col-lg-12 mb-1 text-center">
-        <strong>{{ $sampel }} Kg</strong>
+        <strong>
+            @if ($sampel == 0)
+                Tanpa Sampel
+            @else
+                {{ $sampel }} Kg
+            @endif
+        </strong>
     </div>
     <div class="col-lg-12">
         <div class="form-group">

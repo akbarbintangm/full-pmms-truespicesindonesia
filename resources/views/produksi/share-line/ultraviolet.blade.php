@@ -41,7 +41,7 @@
 @endsection
 
 @section('meta-link')
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -49,7 +49,7 @@
     <div class="nk-main">
         <div class="nk-wrap">
             @include('layouts.header')
-            <div class="nk-content ">
+            <div class="nk-content">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
                         <div class="nk-content-body">
@@ -65,19 +65,17 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="modal" data-target="#print-detail" data-toggle="dropdown"><em
-                                                                    class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-target="#print-detail" data-toggle="modal" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                         </div>
                                                     </li>
@@ -89,41 +87,41 @@
                             </div>
                             <div class="nk-block">
                                 @error('email')
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Error!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @enderror
                                 @if ($message = Session::get('success'))
-                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-success alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Berhasil!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('warning'))
-                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-warning alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Perhatian!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('info'))
-                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-info alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Info!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 @if ($message = Session::get('danger'))
-                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-fade=”5000″ data-alerts=”alerts” data-dismiss="alert" role="alert">
+                                    <div class="alert alert-dismissible fade show alert-danger alert-block shadow-sm" data-alerts=”alerts” data-dismiss="alert" data-fade=”5000″ role="alert">
                                         <strong>Gagal!</strong> {{ $message }}
-                                        <button type="button" class="close" data-dismiss="alert"></button>
+                                        <button class="close" data-dismiss="alert" type="button"></button>
                                     </div>
                                 @endif
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
+                                        <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div class="card-header border-bottom text-primary bg-white font-weight-bold">
+                                                    <div class="card-header border-bottom text-primary font-weight-bold bg-white">
                                                         <em class="icon ni ni-scan mr-2"></em>{{ $dataUltraviolet->label }}
                                                     </div>
                                                     <div class="card-body">
@@ -146,8 +144,7 @@
                                                                 <h5 class="card-title">
                                                                     <li>
                                                                         <div class="drodown">
-                                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                    class="icon ni ni-users mr-2"></em>
+                                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="icon ni ni-users mr-2"></em>
                                                                                 Lihat Anggota</a>
                                                                             <div class="dropdown-menu dropdown-menu-right">
                                                                                 <ul class="link-list-opt no-bdr">
@@ -190,7 +187,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                        <div class=" my-3">
+                                                        <div class="my-3">
                                                             <div class="row g-4">
                                                                 <div class="col-xl-3">
                                                                     <div class="nk-order-ovwg-data border-lighter rounded-lg">
@@ -217,7 +214,7 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-3">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-reject">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -227,7 +224,7 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class="col-xl-3">
-                                                                    <div class="nk-order-ovwg-data  border-lighter rounded-lg">
+                                                                    <div class="nk-order-ovwg-data border-lighter rounded-lg">
                                                                         <div class="amount text-dark">
                                                                             <b class="total-shrink">0</b>
                                                                             <small class="currenct currency-usd">Kg</small>
@@ -246,8 +243,7 @@
                                                             </div>
                                                             <div class="col-xl-8">
                                                                 <p class="card-text text-right">
-                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em
-                                                                        class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataUltraviolet->created_at)) }}
+                                                                    <em class="icon ni ni-user-alt mr-2"></em>{{ $dataUltraviolet->created_by }}<br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d F Y H:i:s', strtotime($dataUltraviolet->created_at)) }}
                                                                 </p>
                                                             </div>
                                                         </div>
@@ -259,7 +255,7 @@
                                     <div class="col-xxl-12">
                                         <div class="card card-preview">
                                             <div class="card-inner">
-                                                <button type="button" class="save-all-row btn btn-secondary mb-4 text-right float-lg-right">
+                                                <button class="save-all-row btn btn-secondary float-lg-right mb-4 text-right" type="button">
                                                     <em class="icon ni ni-masonry"></em>
                                                     <span>WIP Produksi</span>
                                                 </button>
@@ -290,14 +286,14 @@
                                                     <div class="tab-pane active" id="tab-finish">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button class="print-all-finish btn btn-success mx-2 mb-4" data-target="#modal-print-table-y" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-finish">
+                                                            <table class="display w-100 table-finish table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
@@ -323,20 +319,20 @@
                                                     <div class="tab-pane" id="tab-transfer">
                                                         <div class="row">
                                                             <div class="col text-left">
-                                                                <button type="button" class="add-transfer-merging btn mx-2 btn-primary mb-4">
+                                                                <button class="add-transfer-merging btn btn-primary mx-2 mb-4" type="button">
                                                                     <em class="icon ni ni-plus"></em>
                                                                     <span>Tambah Pemindahan</span>
                                                                 </button>
                                                             </div>
                                                             <div class="col text-right">
-                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button class="print-all-finish btn btn-success mx-2 mb-4" data-target="#modal-print-table-y" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-transfer">
+                                                            <table class="display w-100 table-transfer table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>Produk Awal</th>
@@ -368,15 +364,13 @@
                                                             <div class="col-lg">
                                                                 <div class="row">
                                                                     <div class="col-lg">
-                                                                        <button type="button" class="label-all-reject btn mx-2 btn-danger mb-4 btn-block" data-toggle="modal"
-                                                                            data-target="#modal-label-z" data-status="ultraviolet">
+                                                                        <button class="label-all-reject btn btn-danger btn-block mx-2 mb-4" data-status="ultraviolet" data-target="#modal-label-z" data-toggle="modal" type="button">
                                                                             <em class="icon ni ni-code"></em>
                                                                             <span>Kode Label (Z)</span>
                                                                         </button>
                                                                     </div>
-                                                                    <div class="col-lg ">
-                                                                        <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4 btn-block" data-toggle="modal"
-                                                                            data-target="#modal-print-z" data-status="ultraviolet">
+                                                                    <div class="col-lg">
+                                                                        <button class="print-all-reject btn btn-danger btn-block mx-2 mb-4" data-status="ultraviolet" data-target="#modal-print-z" data-toggle="modal" type="button">
                                                                             <em class="icon ni ni-printer"></em>
                                                                             <span>Print Label (Z)</span>
                                                                         </button>
@@ -385,13 +379,12 @@
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-reject">
+                                                            <table class="display w-100 table-reject table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-check-all form-control"
-                                                                                    id="reject-check-all">
+                                                                                <input autocomplete="off" class="custom-control-input reject-check-all form-control" id="reject-check-all" type="checkbox">
                                                                                 <label class="custom-control-label" for="reject-check-all"></label>
                                                                             </div>
                                                                         </th>
@@ -423,15 +416,13 @@
                                                             <div class="col-lg">
                                                                 <div class="row">
                                                                     <div class="col-lg">
-                                                                        <button type="button" class="label-all-reject btn mx-2 btn-danger mb-4 btn-block" data-toggle="modal"
-                                                                            data-target="#modal-label-z" data-status="sorting">
+                                                                        <button class="label-all-reject btn btn-danger btn-block mx-2 mb-4" data-status="sorting" data-target="#modal-label-z" data-toggle="modal" type="button">
                                                                             <em class="icon ni ni-code"></em>
                                                                             <span>Kode Label (Z)</span>
                                                                         </button>
                                                                     </div>
-                                                                    <div class="col-lg ">
-                                                                        <button type="button" class="print-all-reject btn mx-2 btn-danger mb-4 btn-block" data-toggle="modal"
-                                                                            data-target="#modal-print-z" data-status="sorting">
+                                                                    <div class="col-lg">
+                                                                        <button class="print-all-reject btn btn-danger btn-block mx-2 mb-4" data-status="sorting" data-target="#modal-print-z" data-toggle="modal" type="button">
                                                                             <em class="icon ni ni-printer"></em>
                                                                             <span>Print Label (Z)</span>
                                                                         </button>
@@ -440,13 +431,12 @@
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-reject-product">
+                                                            <table class="display w-100 table-reject-product table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input reject-product-check-all form-control"
-                                                                                    id="reject-product-check-all">
+                                                                                <input autocomplete="off" class="custom-control-input reject-product-check-all form-control" id="reject-product-check-all" type="checkbox">
                                                                                 <label class="custom-control-label" for="reject-product-check-all"></label>
                                                                             </div>
                                                                         </th>
@@ -471,14 +461,14 @@
                                                     <div class="tab-pane" id="tab-history">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button class="print-all-finish btn btn-success mx-2 mb-4" data-target="#modal-print-table-y" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-history">
+                                                            <table class="display w-100 table-history table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
@@ -502,35 +492,31 @@
                                                     <div class="tab-pane" id="tab-not-ultraviolet">
                                                         <div class="row">
                                                             <div class="col text-left">
-                                                                <button type="button" class="label-all-not-ultraviolet btn mx-2 btn-primary mb-4" data-toggle="modal"
-                                                                    data-target="#modal-label-y-z-not-ultraviolet">
+                                                                <button class="label-all-not-ultraviolet btn btn-primary mx-2 mb-4" data-target="#modal-label-y-z-not-ultraviolet" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-code"></em>
                                                                     <span>Ganti Label (Z)</span>
                                                                 </button>
                                                             </div>
                                                             <div class="col text-center">
-                                                                <button type="button" class="print-all-not-ultraviolet btn mx-2 btn-primary mb-4" data-toggle="modal"
-                                                                    data-target="#modal-print-table-y-z">
+                                                                <button class="print-all-not-ultraviolet btn btn-primary mx-2 mb-4" data-target="#modal-print-table-y-z" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y / Z)</span>
                                                                 </button>
                                                             </div>
                                                             <div class="col text-right">
-                                                                <button type="button" class="print-all-y-not-ultraviolet btn mx-2 btn-primary mb-4" data-toggle="modal"
-                                                                    data-target="#modal-print-table-y-not-ultraviolet">
+                                                                <button class="print-all-y-not-ultraviolet btn btn-primary mx-2 mb-4" data-target="#modal-print-table-y-not-ultraviolet" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Pembagian Karung Label Bukan UV (Y)</span>
                                                                 </button>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-not-ultraviolet">
+                                                            <table class="display w-100 table-not-ultraviolet table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>
                                                                             <div class="custom-control custom-control-sm custom-checkbox">
-                                                                                <input autocomplete="off" type="checkbox" class="custom-control-input not-ultraviolet-check-all form-control"
-                                                                                    id="not-ultraviolet-check-all">
+                                                                                <input autocomplete="off" class="custom-control-input not-ultraviolet-check-all form-control" id="not-ultraviolet-check-all" type="checkbox">
                                                                                 <label class="custom-control-label" for="not-ultraviolet-check-all"></label>
                                                                             </div>
                                                                         </th>
@@ -549,14 +535,14 @@
                                                     <div class="tab-pane" id="tab-not-passed">
                                                         <div class="row">
                                                             <div class="col text-right">
-                                                                <button type="button" class="print-all-finish btn mx-2 btn-success mb-4" data-toggle="modal" data-target="#modal-print-table-y">
+                                                                <button class="print-all-finish btn btn-success mx-2 mb-4" data-target="#modal-print-table-y" data-toggle="modal" type="button">
                                                                     <em class="icon ni ni-printer"></em>
                                                                     <span>Print Label (Y)</span>
                                                                 </button>
                                                             </div>
                                                         </div>
                                                         <div class="table-responsive-xl">
-                                                            <table class="display table w-100 table-not-passed">
+                                                            <table class="display w-100 table-not-passed table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
@@ -596,7 +582,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Data Finish Goods</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -604,12 +590,12 @@
                     <div class="card card-preview">
                         <div class="card-inner">
                             <div class="table-responsive-xl">
-                                <table class="table w-100 table-ultraviolet-finish">
+                                <table class="w-100 table-ultraviolet-finish table">
                                     <thead>
                                         <tr>
                                             <th>
                                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input autocomplete="off" type="checkbox" class="custom-control-input ultraviolet-finish-check-all form-control" id="ultraviolet-finish-check-all">
+                                                    <input autocomplete="off" class="custom-control-input ultraviolet-finish-check-all form-control" id="ultraviolet-finish-check-all" type="checkbox">
                                                     <label class="custom-control-label" for="ultraviolet-finish-check-all"></label>
                                                 </div>
                                             </th>
@@ -630,10 +616,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="button-cancel-view btn btn-lg btn-outline-light">Batal</button>
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-y" class="button-add-finish btn btn-lg btn-primary">Next<em
-                                class="icon ni ni-arrow-long-right ml-2"></em></button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-cancel-view btn btn-lg btn-outline-light" data-dismiss="modal" data-toggle="modal" type="button">Batal</button>
+                        <button class="button-add-finish btn btn-lg btn-primary" data-dismiss="modal" data-target="#modal-print-y" data-toggle="modal" type="button">Next<em class="icon ni ni-arrow-long-right ml-2"></em></button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -648,16 +633,15 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Print Label (Y)</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="print-finish"></div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-table-y" class="button-cancel-print btn btn-lg btn-outline-light"><em
-                                class="icon ni ni-arrow-long-left mr-2"></em>Kembali</button>
-                        <button type="submit" class="button-save btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-cancel-print btn btn-lg btn-outline-light" data-dismiss="modal" data-target="#modal-print-table-y" data-toggle="modal" type="button"><em class="icon ni ni-arrow-long-left mr-2"></em>Kembali</button>
+                        <button class="button-save btn btn-lg btn-primary" type="submit"><em class="icon ni ni-printer mr-2"></em>Print</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -672,15 +656,15 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Kode Label (Z)</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="label-reject"></div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" class="button-close-modal btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="code-label-z btn btn-lg btn-primary" data-status=""><em class="icon ni ni-code mr-2"></em>Simpan Kode Label</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-close-modal btn btn-lg btn-outline-light" data-dismiss="modal" type="button">Batal</button>
+                        <button class="code-label-z btn btn-lg btn-primary" data-status="" type="submit"><em class="icon ni ni-code mr-2"></em>Simpan Kode Label</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -695,7 +679,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Data Tidak di UV</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -703,13 +687,12 @@
                     <div class="card card-preview">
                         <div class="card-inner">
                             <div class="table-responsive-xl">
-                                <table class="table w-100 table-not-ultraviolet-complete">
+                                <table class="w-100 table-not-ultraviolet-complete table">
                                     <thead>
                                         <tr>
                                             <th>
                                                 <div class="custom-control custom-control-sm custom-checkbox">
-                                                    <input autocomplete="off" type="checkbox" class="custom-control-input not-ultraviolet-complete-check-all form-control"
-                                                        id="not-ultraviolet-complete-check-all">
+                                                    <input autocomplete="off" class="custom-control-input not-ultraviolet-complete-check-all form-control" id="not-ultraviolet-complete-check-all" type="checkbox">
                                                     <label class="custom-control-label" for="not-ultraviolet-complete-check-all"></label>
                                                 </div>
                                             </th>
@@ -723,10 +706,9 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" class="button-cancel-view btn btn-lg btn-outline-light">Batal</button>
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-y-not-ultraviolet" class="button-add-not-ultraviolet btn btn-lg btn-primary">Next<em
-                                class="icon ni ni-arrow-long-right ml-2"></em></button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-cancel-view btn btn-lg btn-outline-light" data-dismiss="modal" data-toggle="modal" type="button">Batal</button>
+                        <button class="button-add-not-ultraviolet btn btn-lg btn-primary" data-dismiss="modal" data-target="#modal-print-y-not-ultraviolet" data-toggle="modal" type="button">Next<em class="icon ni ni-arrow-long-right ml-2"></em></button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -741,16 +723,15 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Print Label Tidak di UV (Y)</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="print-not-ultraviolet"></div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" data-toggle="modal" data-target="#modal-print-table-y-not-ultraviolet" class="button-cancel-print btn btn-lg btn-outline-light"><em
-                                class="icon ni ni-arrow-long-left mr-2"></em>Kembali</button>
-                        <button type="submit" class="button-save-not-ultraviolet btn btn-lg btn-primary"><em class="icon ni ni-printer mr-2"></em>Print</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-cancel-print btn btn-lg btn-outline-light" data-dismiss="modal" data-target="#modal-print-table-y-not-ultraviolet" data-toggle="modal" type="button"><em class="icon ni ni-arrow-long-left mr-2"></em>Kembali</button>
+                        <button class="button-save-not-ultraviolet btn btn-lg btn-primary" type="submit"><em class="icon ni ni-printer mr-2"></em>Print</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -765,15 +746,15 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Kode Label Tidak di UV (Y / Z)</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="label-reject-not-ultraviolet"></div>
-                    <div class="form-group text-right mt-3">
-                        <button type="button" data-dismiss="modal" class="button-close-modal btn btn-lg btn-outline-light">Batal</button>
-                        <button type="submit" class="code-label-z-not-ultraviolet btn btn-lg btn-primary"><em class="icon ni ni-code mr-2"></em>Simpan Kode Label</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-close-modal btn btn-lg btn-outline-light" data-dismiss="modal" type="button">Batal</button>
+                        <button class="code-label-z-not-ultraviolet btn btn-lg btn-primary" type="submit"><em class="icon ni ni-code mr-2"></em>Simpan Kode Label</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light text-center">
@@ -788,7 +769,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Laporan UV</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -807,8 +788,8 @@
                                 </div>
                             </div> --}}
                             <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                <div class="form-group mt-3 text-right">
+                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -3282,7 +3263,7 @@
                     sid.push($(this).data('id'));
                     data_label.push($(this).data('label'));
                     total_weights.push(parseFloat($(this).data('total-weights')) || 0);
-                    sack_select.push($(this).data('sack-select'));
+                    sack_select.push(parseFloat($(this).data('sack-select')) || 0);
                     total_sack.push(parseInt($(this).find('.total-sack-not-ultraviolet').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
                 });
@@ -3538,7 +3519,7 @@
                     sid.push($(this).data('id'));
                     data_label.push($(this).data('label'));
                     /* total_weights.push(parseFloat($(this).data('total-weights')) || 0);
-                    sack_select.push($(this).data('sack-select'));
+                    sack_select.push(parseFloat($(this).data('sack-select'))|| 0);
                     total_sack.push(parseInt($(this).find('.total-sack-not-ultraviolet').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0); */
                 });
@@ -3648,7 +3629,7 @@
                     sid.push($(this).data('id'));
                     data_label.push($(this).data('label'));
                     total_weights.push(parseFloat($(this).data('total-weights')) || 0);
-                    sack_select.push($(this).data('sack-select'));
+                    sack_select.push(parseFloat($(this).data('sack-select')) || 0);
                     total_sack.push(parseInt($(this).find('.total-sack').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0);
                 });
@@ -4037,7 +4018,7 @@
                     sid.push($(this).data('id'));
                     data_label.push($(this).data('label'));
                     /* total_weights.push(parseFloat($(this).data('total-weights')) || 0);
-                    sack_select.push($(this).data('sack-select'));
+                    sack_select.push(parseFloat($(this).data('sack-select')) || 0);
                     total_sack.push(parseInt($(this).find('.total-sack-reject').val()));
                     residual_quotient.push(parseFloat($(this).data('residual-quotient')) || 0); */
                 });

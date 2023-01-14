@@ -428,6 +428,7 @@ class PlugSampleController extends Controller
                 if ($statusForm == 'share-line') {
                     if ($label != null || $supervisorProduction != null || $shift != null) {
                         $UVInLabelProduction = DB::table('ultraviolets')
+                            ->join('share_lines', 'share_lines.id', 'ultraviolets.id_share_line')
                             ->where('ultraviolets.id_production', $labelProduction[0])
                             ->where('ultraviolets.id_label', $labelProduction[1])
                             ->where('ultraviolets.status', 0)
@@ -462,7 +463,7 @@ class PlugSampleController extends Controller
                                             'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
                                             'no_bagian' => $sackLists + 1,
                                             'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
-                                            'sampel' => 0,
+                                            'sampel' => null,
                                             'hasil_sampel' => 0,
                                             'status' => 0,
                                             'created_by' => Auth::user()->id,

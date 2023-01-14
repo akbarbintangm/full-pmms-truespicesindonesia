@@ -223,6 +223,12 @@
                                 </div>
                             </div>
                             <div class="form-group">
+                                <label class="form-label">Tgl. Sample QC</label>
+                                <div class="form-control-wrap">
+                                    <input class="date-sh date form-control date-picker" type="text" value="{{ date('d/m/Y') }}" readonly>
+                                </div>
+                            </div>
+                            <div class="form-group">
                                 <label class="form-label">No. PO / Label</label>
                                 <div class="form-control-wrap">
                                     <select class="po-select label-sh form-control" data-search="on"></select>

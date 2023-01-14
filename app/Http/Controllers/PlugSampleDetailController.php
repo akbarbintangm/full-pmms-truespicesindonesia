@@ -283,7 +283,7 @@ class PlugSampleDetailController extends Controller
             if ($idDetailPlugSample != null || $idDetailPlugSample != 0) {
                 $getDataDetailSample = DB::table('plug_sample_details')
                     ->join('ultraviolets', 'ultraviolets.id', 'plug_sample_details.id_ultraviolet')
-                    ->where('id', $idDetailPlugSample)
+                    ->where('plug_sample_details.id', $idDetailPlugSample)
                     ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
                 $updateDetailSample = DB::table('plug_sample_details')
