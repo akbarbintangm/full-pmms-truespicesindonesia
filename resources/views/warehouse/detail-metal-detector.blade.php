@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Metal Detector [ P/1 ]
+    Metal Detector [ {{ $dataMetalDetector->pallet_code }} ]
 @endsection
 
 @section('body')
@@ -71,7 +71,7 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">NMSA - Nutmeg In Shell A</h5>
+                                                                <h5 class="card-title">{{ $dataMetalDetector->pallet_code }}</h5>
                                                                 <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataMetalDetector->shift }}
                                                                 </p>
                                                             </div>

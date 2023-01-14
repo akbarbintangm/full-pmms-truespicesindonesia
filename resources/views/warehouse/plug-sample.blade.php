@@ -225,7 +225,7 @@
                             <div class="form-group">
                                 <label class="form-label">Tgl. Sample QC</label>
                                 <div class="form-control-wrap">
-                                    <input class="date-sh date form-control date-picker" type="text" value="{{ date('d/m/Y') }}" readonly>
+                                    <input class="date-sh date form-control date-picker" readonly type="text" value="{{ date('d/m/Y') }}">
                                 </div>
                             </div>
                             <div class="form-group">
@@ -983,7 +983,7 @@
             });
             $(document).on('click', '.button-save-sample', function(e) {
                 e.preventDefault();
-                var status_form = $(this).data('action');
+                // var status_form = $(this).data('action');
                 var date_sample = $('.date-sample').val();
                 var label = $('.label-select').val();
                 var po = $('.po-select').val();
@@ -993,10 +993,13 @@
                 var shift_sh = $('.shift-sh').val();
                 if (shift_sample != null) {
                     var shift = shift_sample;
+                    var status_form = 'sample';
                 } else if (shift_share_line != null) {
                     var shift = shift_share_line;
+                    var status_form = 'share-line';
                 } else if (shift_sh != null) {
                     var shift = shift_sh;
+                    var status_form = 'sh';
                 }
                 $.ajax({
                     url: '{{ route('add-plug-sample') }}',

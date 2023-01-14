@@ -19,6 +19,12 @@ use \Kbs1\Abbreviations\HasAbbreviation;
 
 class RapidTestDetailController extends Controller
 {
+    /*
+        For Status in Rapid Test
+            0 in Rapid Test
+            1 in Warehouse
+    */
+
     public function index()
     {
         $initialsName = Auth::user()->name;

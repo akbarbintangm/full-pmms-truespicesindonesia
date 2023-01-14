@@ -19,6 +19,12 @@ use Kbs1\Abbreviations\HasAbbreviation;
 
 class MethalDetectorDetailController extends Controller
 {
+    /*
+        For Status in Metal Detector
+            0 in Metal Detector
+            1 in Rapid Test
+    */
+
     public function index(Request $request, $id)
     {
         $initialsName = Auth::user()->name;
@@ -32,7 +38,7 @@ class MethalDetectorDetailController extends Controller
         $dataMetalDetector = DB::table('methal_detectors')
             ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
             ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-            ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.shift')
+            ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
             ->select('methal_detectors.id', 'methal_detectors.status', 'shifts.shift', 'pallet_productions.pallet_code', 'methal_detectors.created_at', 'users1.name as created_by')
             ->where('methal_detectors.id', $id)
             ->first();
@@ -134,55 +140,77 @@ class MethalDetectorDetailController extends Controller
                     ->where('id', $id)
                     ->select('*')
                     ->first();
-                $getDataSampleDetail = DB::table('plug_sample_details')
+                $getActiveMetalDectorDataSampleDetail = DB::table('plug_sample_details')
                     ->where('label_sample_barcode', $barcode)
-                    ->where('status', 0)
+                    ->where('status', 1)
                     ->select('*')
                     ->first();
-                if ($getDataSampleDetail) {
-                    $addDetailMetalDetector = DB::table('methal_detector_details')->insertGetId([
-                        'id_pallet_production' => $getDataMetalDetector->id_pallet_production,
-                        'id_methal_detector' => $getDataMetalDetector->id,
-                        'id_plug_sample' => $getDataSampleDetail->id_plug_sample,
-                        'id_plug_sample_detail' => $getDataSampleDetail->id,
-                        'id_ultraviolet' => $getDataSampleDetail->id_ultraviolet,
-                        'status_sack' => null,
-                        'status_sample' => null,
-                        'status' => 0,
-                        'created_by' => Auth::user()->id,
-                        'created_at' => Carbon::now(),
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                    if ($addDetailMetalDetector) {
-                        $updateDetailSample = DB::table('plug_sample_details')
-                            ->where('label_sample_barcode', $barcode)
-                            ->update([
-                                'status' => 1,
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                        if ($updateDetailSample) {
-                            DB::table('histories')->insert([
-                                'name_history' => 'Add Detail Metal Detector',
-                                'content_history' => 'Tambah Detail Metal Detector Berhasil - ' . $getDataSampleDetail->label_sample,
-                                'alert_history' => 'success',
-                                'action_history' => 'plus',
-                                'status' => 1,
-                                'created_by' => Auth::user()->id,
-                                'created_at' => Carbon::now(),
-                                'updated_by' => Auth::user()->id,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                            return json_encode(['code' => 1, 'message' => 'Input Scan Metal Detector ' . $getDataSampleDetail->label_sample . ' berhasil!']);
+                $getActiveWarehouseDataSampleDetail = DB::table('plug_sample_details')
+                    ->where('label_sample_barcode', $barcode)
+                    ->where('status', 3)
+                    ->select('*')
+                    ->first();
+                if ($getActiveMetalDectorDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Metal Detector Sudah ada!']);
+                } elseif ($getActiveWarehouseDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Warehouse!']);
+                } else if (!$getActiveMetalDectorDataSampleDetail || !$getActiveWarehouseDataSampleDetail) {
+                    $getDataSampleDetail = DB::table('plug_sample_details')
+                        ->where('label_sample_barcode', $barcode)
+                        ->where('status', 0)
+                        ->whereNotIn('status', [1, 3])
+                        ->whereNot('berat_sampel', 0)
+                        ->whereNot('sampel', null)
+                        ->whereNot('hasil_sampel', 0)
+                        ->select('*')
+                        ->first();
+                    if ($getDataSampleDetail) {
+                        $addDetailMetalDetector = DB::table('methal_detector_details')->insertGetId([
+                            'id_pallet_production' => $getDataMetalDetector->id_pallet_production,
+                            'id_methal_detector' => $getDataMetalDetector->id,
+                            'id_plug_sample' => $getDataSampleDetail->id_plug_sample,
+                            'id_plug_sample_detail' => $getDataSampleDetail->id,
+                            'id_ultraviolet' => $getDataSampleDetail->id_ultraviolet,
+                            'status_sack' => null,
+                            'status_sample' => null,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        if ($addDetailMetalDetector) {
+                            $updateDetailSample = DB::table('plug_sample_details')
+                                ->where('label_sample_barcode', $barcode)
+                                ->update([
+                                    'status' => 1,
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                            if ($updateDetailSample) {
+                                DB::table('histories')->insert([
+                                    'name_history' => 'Add Detail Metal Detector',
+                                    'content_history' => 'Tambah Detail Metal Detector Berhasil - ' . $getDataSampleDetail->label_sample,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                                return json_encode(['code' => 1, 'message' => 'Input Scan Metal Detector ' . $getDataSampleDetail->label_sample . ' berhasil!']);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Input Scan Metal Detector gagal disimpan!']);
+                            }
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Input Scan Metal Detector gagal disimpan!']);
                         }
                     } else {
-                        return json_encode(['code' => 0, 'message' => 'Input Scan Metal Detector gagal disimpan!']);
+                        return json_encode(['code' => 0, 'message' => 'Sampel tidak mempunyai berat sampel!']);
                     }
                 } else {
-                    return json_encode(['code' => 0, 'message' => 'Input Scan Metal Detector tidak ditemukan di Sampel!']);
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel salah!']);
                 }
             } else {
                 return json_encode(['code' => 0, 'message' => 'Input Scan Metal Detector tidak boleh kosong!']);

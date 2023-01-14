@@ -19,6 +19,15 @@ use Kbs1\Abbreviations\HasAbbreviation;
 
 class PlugSampleDetailController extends Controller
 {
+    /*
+        For Status in Plug Samples
+            0 in Sample
+            1 in Metal Detector
+            2 in Rapid Test
+            3 in Warehouse
+            4 in Product Authority
+    */
+
     public function index(Request $request, $id)
     {
         $initialsName = Auth::user()->name;

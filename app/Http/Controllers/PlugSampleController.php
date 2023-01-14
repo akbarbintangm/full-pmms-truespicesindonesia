@@ -542,15 +542,33 @@ class PlugSampleController extends Controller
                             ]);
                             if ($addSample) {
                                 foreach ($UVInLabelProduction as $key => $UVInLabelProduction) {
+                                    $getDataSHFinish = DB::table('ultraviolets')
+                                        //->where('ultraviolets.status', 0)
+                                        //->where('ultraviolets.status_sample', 0)
+                                        ->where('ultraviolets.no_bagian', '<', $UVInLabelProduction->no_bagian)
+                                        ->where('ultraviolets.produk_bahan_baku', $UVInLabelProduction->produk_bahan_baku)
+                                        ->where('ultraviolets.status_sorting', 1)
+                                        ->where('ultraviolets.status_final', 1)
+                                        //->where('ultraviolets.id_production',$idp)
+                                        ->where('ultraviolets.id_label', $po)
+                                        ->where('ultraviolets.label_ultraviolet', $UVInLabelProduction->label_ultraviolet)
+                                        ->whereIn('ultraviolets.status_ultraviolet', [93])
+                                        ->pluck('ultraviolets.hasil_bagi_karung')
+                                        ->sum();
+                                    if ($getDataSHFinish) {
+                                        $sackNumber = $getDataSHFinish;
+                                    } else {
+                                        $sackNumber = 0;
+                                    }
                                     for ($sackLists = 0; $sackLists < $UVInLabelProduction->hasil_bagi_karung; $sackLists++) {
                                         $quickAddDetailSample = DB::table('plug_sample_details')->insertGetId([
                                             'id_plug_sample' => $addSample,
                                             'id_ultraviolet' => $UVInLabelProduction->id,
-                                            'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + 1,
-                                            'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + 1,
-                                            'no_bagian' => $sackLists + 1,
+                                            'label_sample' => $UVInLabelProduction->label_ultraviolet . '/' . $sackLists + $sackNumber + 1,
+                                            'label_sample_barcode' => $UVInLabelProduction->label_ultraviolet_barcode . $sackLists + $sackNumber + 1,
+                                            'no_bagian' => $sackLists + $sackNumber + 1,
                                             'berat_sampel' => $UVInLabelProduction->ketentuan_karung,
-                                            'sampel' => 0,
+                                            'sampel' => null,
                                             'hasil_sampel' => 0,
                                             'status' => 0,
                                             'created_by' => Auth::user()->id,
