@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\MethalDetectorDetail;
+use App\Models\MetalDetectorDetail;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class MethalDetectorDetailPolicy
+class MetalDetectorDetailPolicy
 {
     use HandlesAuthorization;
 
@@ -25,10 +25,10 @@ class MethalDetectorDetailPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\MethalDetectorDetail  $methalDetectorDetail
+     * @param  \App\Models\MetalDetectorDetail  $methalDetectorDetail
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, MethalDetectorDetail $methalDetectorDetail)
+    public function view(User $user, MetalDetectorDetail $methalDetectorDetail)
     {
         //
     }
@@ -48,10 +48,10 @@ class MethalDetectorDetailPolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\MethalDetectorDetail  $methalDetectorDetail
+     * @param  \App\Models\MetalDetectorDetail  $methalDetectorDetail
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, MethalDetectorDetail $methalDetectorDetail)
+    public function update(User $user, MetalDetectorDetail $methalDetectorDetail)
     {
         //
     }
@@ -60,10 +60,10 @@ class MethalDetectorDetailPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\MethalDetectorDetail  $methalDetectorDetail
+     * @param  \App\Models\MetalDetectorDetail  $methalDetectorDetail
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, MethalDetectorDetail $methalDetectorDetail)
+    public function delete(User $user, MetalDetectorDetail $methalDetectorDetail)
     {
         //
     }
@@ -72,10 +72,10 @@ class MethalDetectorDetailPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\MethalDetectorDetail  $methalDetectorDetail
+     * @param  \App\Models\MetalDetectorDetail  $methalDetectorDetail
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, MethalDetectorDetail $methalDetectorDetail)
+    public function restore(User $user, MetalDetectorDetail $methalDetectorDetail)
     {
         //
     }
@@ -84,10 +84,10 @@ class MethalDetectorDetailPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\MethalDetectorDetail  $methalDetectorDetail
+     * @param  \App\Models\MetalDetectorDetail  $methalDetectorDetail
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, MethalDetectorDetail $methalDetectorDetail)
+    public function forceDelete(User $user, MetalDetectorDetail $methalDetectorDetail)
     {
         //
     }

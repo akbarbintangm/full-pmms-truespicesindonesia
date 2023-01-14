@@ -17,7 +17,7 @@ use DataTables;
 use Response;
 use Kbs1\Abbreviations\HasAbbreviation;
 
-class MethalDetectorDetailController extends Controller
+class MetalDetectorDetailController extends Controller
 {
     /*
         For Status in Metal Detector
@@ -31,21 +31,21 @@ class MethalDetectorDetailController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        $countDataDetailMetalDetector = DB::table('methal_detector_details')
-            ->select('methal_detector_details.*')
-            ->where('methal_detector_details.id_methal_detector', $id)
+        $countDataDetailMetalDetector = DB::table('metal_detector_details')
+            ->select('metal_detector_details.*')
+            ->where('metal_detector_details.id_metal_detector', $id)
             ->count();
-        $dataMetalDetector = DB::table('methal_detectors')
-            ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
-            ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-            ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-            ->select('methal_detectors.id', 'methal_detectors.status', 'shifts.shift', 'pallet_productions.pallet_code', 'methal_detectors.created_at', 'users1.name as created_by')
-            ->where('methal_detectors.id', $id)
+        $dataMetalDetector = DB::table('metal_detectors')
+            ->join('users as users1', 'users1.id', 'metal_detectors.created_by')
+            ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+            ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+            ->select('metal_detectors.id', 'metal_detectors.status', 'shifts.shift', 'pallet_productions.pallet_code', 'metal_detectors.created_at', 'users1.name as created_by')
+            ->where('metal_detectors.id', $id)
             ->first();
-        $dataDetailMetalDetector = DB::table('methal_detector_details')
-            ->join('methal_detectors', 'methal_detectors.id', 'methal_detector_details.id_methal_detector')
+        $dataDetailMetalDetector = DB::table('metal_detector_details')
+            ->join('metal_detectors', 'metal_detectors.id', 'metal_detector_details.id_metal_detector')
             ->select('*')
-            ->where('id_methal_detector', $id)
+            ->where('id_metal_detector', $id)
             ->get();
         return view('warehouse/detail-metal-detector', compact('firstName', 'lastName', 'countDataDetailMetalDetector', 'dataMetalDetector', 'dataDetailMetalDetector'));
     }
@@ -53,9 +53,9 @@ class MethalDetectorDetailController extends Controller
     public function get_count_detail_metal_detector(Request $request, $id)
     {
         if ($request->ajax()) {
-            $countTotalSample = DB::table('methal_detector_details')
-                ->select('methal_detector_details.*')
-                ->where('methal_detector_details.id_methal_detector', $id)
+            $countTotalSample = DB::table('metal_detector_details')
+                ->select('metal_detector_details.*')
+                ->where('metal_detector_details.id_metal_detector', $id)
                 ->count();
             if ($countTotalSample) {
                 return json_encode(['code' => 1, 'count' => $countTotalSample]);
@@ -72,11 +72,11 @@ class MethalDetectorDetailController extends Controller
     public function all_detail_metal_detector(Request $request, $id)
     {
         if ($request->ajax()) {
-            $dataDetailMetalDetector = DB::table('methal_detector_details')
-                ->join('ultraviolets', 'ultraviolets.id', 'methal_detector_details.id_ultraviolet')
-                ->join('plug_sample_details', 'plug_sample_details.id', 'methal_detector_details.id_plug_sample_detail')
-                ->select('ultraviolets.label_ultraviolet', 'methal_detector_details.id', 'methal_detector_details.id_plug_sample_detail', 'methal_detector_details.id_methal_detector', 'methal_detector_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'methal_detector_details.status_sack', 'methal_detector_details.status_sample', 'methal_detector_details.status')
-                ->where('methal_detector_details.id_methal_detector', $id);
+            $dataDetailMetalDetector = DB::table('metal_detector_details')
+                ->join('ultraviolets', 'ultraviolets.id', 'metal_detector_details.id_ultraviolet')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                ->select('ultraviolets.label_ultraviolet', 'metal_detector_details.id', 'metal_detector_details.id_plug_sample_detail', 'metal_detector_details.id_metal_detector', 'metal_detector_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'metal_detector_details.status_sack', 'metal_detector_details.status_sample', 'metal_detector_details.status')
+                ->where('metal_detector_details.id_metal_detector', $id);
             return Datatables::of($dataDetailMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('check', function ($row) {
@@ -136,7 +136,7 @@ class MethalDetectorDetailController extends Controller
         if ($request->ajax()) {
             $barcode = Str::upper(Str::squish($request['barcode']));
             if ($barcode != null || !$barcode || $barcode != '') {
-                $getDataMetalDetector = DB::table('methal_detectors')
+                $getDataMetalDetector = DB::table('metal_detectors')
                     ->where('id', $id)
                     ->select('*')
                     ->first();
@@ -150,24 +150,31 @@ class MethalDetectorDetailController extends Controller
                     ->where('status', 3)
                     ->select('*')
                     ->first();
-                if ($getActiveMetalDectorDataSampleDetail) {
+                $getLabelDataSampleDetail = DB::table('plug_sample_details')
+                    ->where('label_sample_barcode', $barcode)
+                    ->select('*')
+                    ->first();
+                if (!$getLabelDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
+                } elseif ($getActiveMetalDectorDataSampleDetail) {
                     return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Metal Detector Sudah ada!']);
                 } elseif ($getActiveWarehouseDataSampleDetail) {
                     return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Warehouse!']);
-                } else if (!$getActiveMetalDectorDataSampleDetail || !$getActiveWarehouseDataSampleDetail) {
+                } elseif ($getLabelDataSampleDetail || !$getActiveMetalDectorDataSampleDetail || !$getActiveWarehouseDataSampleDetail) {
                     $getDataSampleDetail = DB::table('plug_sample_details')
                         ->where('label_sample_barcode', $barcode)
                         ->where('status', 0)
                         ->whereNotIn('status', [1, 3])
                         ->whereNot('berat_sampel', 0)
+                        ->whereNot('sampel', 0)
                         ->whereNot('sampel', null)
                         ->whereNot('hasil_sampel', 0)
                         ->select('*')
                         ->first();
                     if ($getDataSampleDetail) {
-                        $addDetailMetalDetector = DB::table('methal_detector_details')->insertGetId([
+                        $addDetailMetalDetector = DB::table('metal_detector_details')->insertGetId([
                             'id_pallet_production' => $getDataMetalDetector->id_pallet_production,
-                            'id_methal_detector' => $getDataMetalDetector->id,
+                            'id_metal_detector' => $getDataMetalDetector->id,
                             'id_plug_sample' => $getDataSampleDetail->id_plug_sample,
                             'id_plug_sample_detail' => $getDataSampleDetail->id,
                             'id_ultraviolet' => $getDataSampleDetail->id_ultraviolet,
@@ -229,13 +236,13 @@ class MethalDetectorDetailController extends Controller
             $statusSample = $request['sample'];
             $idDetailMetalDetector = $request['sid'];
             if ($statusSack != '' || $statusSample != '') {
-                $getDataDetailMetalDetector = DB::table('methal_detector_details')
-                    ->join('ultraviolets', 'ultraviolets.id', 'methal_detector_details.id_ultraviolet')
-                    ->join('plug_sample_details', 'plug_sample_details.id', 'methal_detector_details.id_plug_sample_detail')
-                    ->where('methal_detector_details.id', $idDetailMetalDetector)
+                $getDataDetailMetalDetector = DB::table('metal_detector_details')
+                    ->join('ultraviolets', 'ultraviolets.id', 'metal_detector_details.id_ultraviolet')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                    ->where('metal_detector_details.id', $idDetailMetalDetector)
                     ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
-                $updateDetailMetalDetector = DB::table('methal_detector_details')
+                $updateDetailMetalDetector = DB::table('metal_detector_details')
                     ->where('id', $idDetailMetalDetector)
                     ->update([
                         'status_sack' => $statusSack,
@@ -273,13 +280,13 @@ class MethalDetectorDetailController extends Controller
     {
         if ($request->ajax()) {
             $idDetailMetalDetector = $request['sid'];
-            $getDataDetailMetalDetector = DB::table('methal_detector_details')
-                ->join('ultraviolets', 'ultraviolets.id', 'methal_detector_details.id_ultraviolet')
-                ->join('plug_sample_details', 'plug_sample_details.id', 'methal_detector_details.id_plug_sample_detail')
-                ->where('methal_detector_details.id', $idDetailMetalDetector)
+            $getDataDetailMetalDetector = DB::table('metal_detector_details')
+                ->join('ultraviolets', 'ultraviolets.id', 'metal_detector_details.id_ultraviolet')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                ->where('metal_detector_details.id', $idDetailMetalDetector)
                 ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                 ->first();
-            $updateDetailMetalDetector = DB::table('methal_detector_details')
+            $updateDetailMetalDetector = DB::table('metal_detector_details')
                 ->where('id', $idDetailMetalDetector)
                 ->update([
                     'status_sack' => null,
@@ -326,11 +333,11 @@ class MethalDetectorDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                    $getDataDetailMetalDetector = DB::table('methal_detector_details')
-                        ->join('ultraviolets', 'ultraviolets.id', 'methal_detector_details.id_ultraviolet')
-                        ->join('plug_sample_details', 'plug_sample_details.id', 'methal_detector_details.id_plug_sample_detail')
-                        ->where('methal_detector_details.id_methal_detector', $id)
-                        ->where('methal_detector_details.id_plug_sample_detail', $arrayData)
+                    $getDataDetailMetalDetector = DB::table('metal_detector_details')
+                        ->join('ultraviolets', 'ultraviolets.id', 'metal_detector_details.id_ultraviolet')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                        ->where('metal_detector_details.id_metal_detector', $id)
+                        ->where('metal_detector_details.id_plug_sample_detail', $arrayData)
                         ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                         ->first();
                     if ($updateMetalDetectorInSample) {
@@ -345,7 +352,7 @@ class MethalDetectorDetailController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
-                        $deleteDataDetailMetalDetector = DB::table('methal_detector_details')
+                        $deleteDataDetailMetalDetector = DB::table('metal_detector_details')
                             ->where('id_plug_sample_detail', $arrayData)
                             ->delete();
                     }

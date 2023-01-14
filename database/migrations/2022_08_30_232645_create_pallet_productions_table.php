@@ -20,7 +20,7 @@ return new class extends Migration
             $table->integer('pallet_content')->nullable();
             $table->integer('status');
             $table->integer('status_sample')->nullable();
-            $table->integer('status_methal_detector')->nullable();
+            $table->integer('status_metal_detector')->nullable();
             $table->integer('status_rapid_test')->nullable();
             $table->integer('status_racking')->nullable();
             $table->integer('status_authority_product')->nullable();

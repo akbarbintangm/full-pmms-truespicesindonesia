@@ -15,10 +15,10 @@ return new class extends Migration
     {
         Schema::create('rapid_test_details', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->bigInteger('id_pallet_production')->nullable();
+            $table->bigInteger('id_pallet_production');
             $table->bigInteger('id_rapid_test');
-            $table->bigInteger('id_methal_detector');
-            $table->bigInteger('id_methal_detector_detail');
+            $table->bigInteger('id_metal_detector');
+            $table->bigInteger('id_metal_detector_detail');
             $table->bigInteger('id_plug_sample');
             $table->bigInteger('id_plug_sample_detail');
             $table->bigInteger('id_ultraviolet');

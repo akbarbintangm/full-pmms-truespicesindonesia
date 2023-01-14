@@ -19,10 +19,12 @@ return new class extends Migration
             $table->bigInteger('id_authority_product_detail');
             $table->bigInteger('id_racking');
             $table->bigInteger('id_racking_detail');
-            $table->bigInteger('id_methal_detector');
+            $table->bigInteger('id_rapid_test');
+            $table->bigInteger('id_rapid_test_detail');
+            $table->bigInteger('id_metal_detector');
             $table->bigInteger('id_metal_detector_detail');
             $table->bigInteger('id_plug_sample');
-            $table->bigInteger('id_plug_sample_detail');            
+            $table->bigInteger('id_plug_sample_detail');
             $table->bigInteger('id_ultraviolet');
             $table->bigInteger('status_sack');
             $table->integer('status');

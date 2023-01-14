@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class MethalDetectorDetail extends Model
+class MetalDetector extends Model
 {
     use HasFactory;
 }

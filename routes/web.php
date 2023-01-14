@@ -31,8 +31,8 @@ use App\Http\Controllers\UltravioletController;
 use App\Http\Controllers\WorkInProgressController; /* Unused, Backlog */
 use App\Http\Controllers\PlugSampleController;
 use App\Http\Controllers\PlugSampleDetailController;
-use App\Http\Controllers\MethalDetectorController;
-use App\Http\Controllers\MethalDetectorDetailController;
+use App\Http\Controllers\MetalDetectorController;
+use App\Http\Controllers\MetalDetectorDetailController;
 use App\Http\Controllers\RapidTestController;
 use App\Http\Controllers\RapidTestDetailController;
 use App\Http\Controllers\RackingController;
@@ -482,7 +482,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/plug-sample/{id}/detail-plug-sample/destroy/{data}', 'destroy_detail_plug_sample')->name('destroy-detail-plug-sample');
     });
     /* Metal Detector */
-    Route::controller(MethalDetectorController::class)->group(function () {
+    Route::controller(MetalDetectorController::class)->group(function () {
         Route::get('/metal-detector', 'index')->name('metal-detector');
         Route::get('/metal-detector/count', 'get_count_metal_detector')->name('count-metal-detector');
         Route::get('/metal-detector/all', 'get_all_metal_detector')->name('all-metal-detector');
@@ -497,7 +497,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/metal-detector/{id}/destroy', 'destroy_metal_detector')->name('destroy-metal-detector');
     });
     /* Metal Detector Detail */
-    Route::controller(MethalDetectorDetailController::class)->group(function () {
+    Route::controller(MetalDetectorDetailController::class)->group(function () {
         Route::get('/metal-detector/{id}/detail', 'index')->name('detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/count', 'get_count_detail_metal_detector')->name('count-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/all', 'all_detail_metal_detector')->name('all-detail-metal-detector');

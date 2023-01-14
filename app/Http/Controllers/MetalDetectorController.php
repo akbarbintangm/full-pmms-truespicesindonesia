@@ -17,7 +17,7 @@ use DataTables;
 use Response;
 use Kbs1\Abbreviations\HasAbbreviation;
 
-class MethalDetectorController extends Controller
+class MetalDetectorController extends Controller
 {
     public function index()
     {
@@ -31,8 +31,8 @@ class MethalDetectorController extends Controller
     public function get_count_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $countTotalSample = DB::table('methal_detectors')
-                ->select('methal_detectors.*')
+            $countTotalSample = DB::table('metal_detectors')
+                ->select('metal_detectors.*')
                 ->count();
             if ($countTotalSample) {
                 return json_encode(['code' => 1, 'count' => $countTotalSample]);
@@ -114,11 +114,11 @@ class MethalDetectorController extends Controller
     public function get_all_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $dataMetalDetector = DB::table('methal_detectors')
-                ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
-                ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-                ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-                ->select('methal_detectors.id', 'methal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'methal_detectors.created_at', 'users1.name as created_by');
+            $dataMetalDetector = DB::table('metal_detectors')
+                ->join('users as users1', 'users1.id', 'metal_detectors.created_by')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by');
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -133,9 +133,9 @@ class MethalDetectorController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataMetalDetector['id'] = $row->id;
-                    $dataMetalDetector['total'] = DB::table('methal_detector_details')
-                        ->select('methal_detector_details.*')
-                        ->where('methal_detector_details.id_methal_detector', $row->id)
+                    $dataMetalDetector['total'] = DB::table('metal_detector_details')
+                        ->select('metal_detector_details.*')
+                        ->where('metal_detector_details.id_metal_detector', $row->id)
                         ->count();
                     return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                 })
@@ -164,12 +164,12 @@ class MethalDetectorController extends Controller
     public function get_today_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $dataMetalDetector = DB::table('methal_detectors')
-                ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
-                ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-                ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-                ->select('methal_detectors.id', 'methal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'methal_detectors.created_at', 'users1.name as created_by')
-                ->where('methal_detectors.created_at', '>=', Carbon::now()->today());
+            $dataMetalDetector = DB::table('metal_detectors')
+                ->join('users as users1', 'users1.id', 'metal_detectors.created_by')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
+                ->where('metal_detectors.created_at', '>=', Carbon::now()->today());
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -184,9 +184,9 @@ class MethalDetectorController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataMetalDetector['id'] = $row->id;
-                    $dataMetalDetector['total'] = DB::table('methal_detector_details')
-                        ->select('methal_detector_details.*')
-                        ->where('methal_detector_details.id_methal_detector', $row->id)
+                    $dataMetalDetector['total'] = DB::table('metal_detector_details')
+                        ->select('metal_detector_details.*')
+                        ->where('metal_detector_details.id_metal_detector', $row->id)
                         ->count();
                     return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                 })
@@ -215,12 +215,12 @@ class MethalDetectorController extends Controller
     public function get_yesterday_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $dataMetalDetector = DB::table('methal_detectors')
-                ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
-                ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-                ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-                ->select('methal_detectors.id', 'methal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'methal_detectors.created_at', 'users1.name as created_by')
-                ->where('methal_detectors.created_at', '>=', Carbon::now()->yesterday());
+            $dataMetalDetector = DB::table('metal_detectors')
+                ->join('users as users1', 'users1.id', 'metal_detectors.created_by')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
+                ->where('metal_detectors.created_at', '>=', Carbon::now()->yesterday());
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -235,9 +235,9 @@ class MethalDetectorController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataMetalDetector['id'] = $row->id;
-                    $dataMetalDetector['total'] = DB::table('methal_detector_details')
-                        ->select('methal_detector_details.*')
-                        ->where('methal_detector_details.id_methal_detector', $row->id)
+                    $dataMetalDetector['total'] = DB::table('metal_detector_details')
+                        ->select('metal_detector_details.*')
+                        ->where('metal_detector_details.id_metal_detector', $row->id)
                         ->count();
                     return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                 })
@@ -266,12 +266,12 @@ class MethalDetectorController extends Controller
     public function get_weekly_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $dataMetalDetector = DB::table('methal_detectors')
-                ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
-                ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-                ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-                ->select('methal_detectors.id', 'methal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'methal_detectors.created_at', 'users1.name as created_by')
-                ->where('methal_detectors.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+            $dataMetalDetector = DB::table('metal_detectors')
+                ->join('users as users1', 'users1.id', 'metal_detectors.created_by')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
+                ->where('metal_detectors.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -286,9 +286,9 @@ class MethalDetectorController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataMetalDetector['id'] = $row->id;
-                    $dataMetalDetector['total'] = DB::table('methal_detector_details')
-                        ->select('methal_detector_details.*')
-                        ->where('methal_detector_details.id_methal_detector', $row->id)
+                    $dataMetalDetector['total'] = DB::table('metal_detector_details')
+                        ->select('metal_detector_details.*')
+                        ->where('metal_detector_details.id_metal_detector', $row->id)
                         ->count();
                     return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                 })
@@ -317,12 +317,12 @@ class MethalDetectorController extends Controller
     public function get_monthly_metal_detector(Request $request)
     {
         if ($request->ajax()) {
-            $dataMetalDetector = DB::table('methal_detectors')
-                ->join('users as users1', 'users1.id', 'methal_detectors.created_by')
-                ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-                ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-                ->select('methal_detectors.id', 'methal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'methal_detectors.created_at', 'users1.name as created_by')
-                ->where('methal_detectors.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+            $dataMetalDetector = DB::table('metal_detectors')
+                ->join('users as users1', 'users1.id', 'metal_detectors.created_by')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at', 'users1.name as created_by')
+                ->where('metal_detectors.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
             return Datatables::of($dataMetalDetector)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -337,9 +337,9 @@ class MethalDetectorController extends Controller
                 })
                 ->addColumn('total', function ($row) {
                     $dataMetalDetector['id'] = $row->id;
-                    $dataMetalDetector['total'] = DB::table('methal_detector_details')
-                        ->select('methal_detector_details.*')
-                        ->where('methal_detector_details.id_methal_detector', $row->id)
+                    $dataMetalDetector['total'] = DB::table('metal_detector_details')
+                        ->select('metal_detector_details.*')
+                        ->where('metal_detector_details.id_metal_detector', $row->id)
                         ->count();
                     return view('components.warehouse.metal-detector.total', $dataMetalDetector);
                 })
@@ -381,7 +381,7 @@ class MethalDetectorController extends Controller
                 ->select('*')
                 ->first();
             if ($shift != null || $pallet != null) {
-                $addMetalDetector = DB::table('methal_detectors')->insertGetId([
+                $addMetalDetector = DB::table('metal_detectors')->insertGetId([
                     'id_pallet_production' => $pallet,
                     'shift' => $shift,
                     'status' => 0,
@@ -432,7 +432,7 @@ class MethalDetectorController extends Controller
                 ->select('*')
                 ->first();
             if ($shift != null || $pallet != null) {
-                $updateMetalDetector = DB::table('methal_detectors')
+                $updateMetalDetector = DB::table('metal_detectors')
                     ->where('id', $id)
                     ->update([
                         'id_pallet_production' => $pallet,
@@ -469,16 +469,16 @@ class MethalDetectorController extends Controller
     public function destroy_metal_detector(Request $request, $id)
     {
         if ($request->ajax()) {
-            $getDataMetalDetector = DB::table('methal_detectors')
-                ->join('shifts', 'shifts.id', 'methal_detectors.shift')
-                ->join('pallet_productions', 'pallet_productions.id', 'methal_detectors.id_pallet_production')
-                ->select('methal_detectors.id', 'methal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'methal_detectors.created_at')
-                ->where('methal_detectors.id', $id)
+            $getDataMetalDetector = DB::table('metal_detectors')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.id', 'metal_detectors.status', 'pallet_productions.pallet_code', 'shifts.shift', 'metal_detectors.created_at')
+                ->where('metal_detectors.id', $id)
                 ->first();
-            $getDataDetailMetalDetector = DB::table('methal_detector_details')
-                ->join('methal_detectors', 'methal_detectors.id', 'methal_detector_details.id_methal_detector')
+            $getDataDetailMetalDetector = DB::table('metal_detector_details')
+                ->join('metal_detectors', 'metal_detectors.id', 'metal_detector_details.id_metal_detector')
                 ->select('*')
-                ->where('id_methal_detector', $id)
+                ->where('id_metal_detector', $id)
                 ->get();
             foreach ($getDataDetailMetalDetector as $key => $getDataDetailMetalDetector) {
                 $updateUV = DB::table('plug_sample_details')
@@ -490,11 +490,11 @@ class MethalDetectorController extends Controller
                         'updated_at' => Carbon::now(),
                     ]);
             }
-            $deleteMetalDetector = DB::table('methal_detectors')
+            $deleteMetalDetector = DB::table('metal_detectors')
                 ->where('id', $id)
                 ->delete();
-            $deleteMetalDetectorDetail = DB::table('methal_detector_details')
-                ->where('id_methal_detector', $id)
+            $deleteMetalDetectorDetail = DB::table('metal_detector_details')
+                ->where('id_metal_detector', $id)
                 ->delete();
             if ($deleteMetalDetector || $deleteMetalDetectorDetail) {
                 DB::table('histories')->insert([
