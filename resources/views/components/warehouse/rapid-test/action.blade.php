@@ -10,7 +10,7 @@
                     </a>
                 </li>
                 <li>
-                    <a class="edit-data justify" data-id="{{ $id }}" data-pallet="{{ $pallet_code }}" data-shift="{{ $shift }}" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
+                    <a class="edit-data justify" data-date="{{ $date_rapid_test }}" data-id="{{ $id }}" data-pallet="{{ $pallet_code }}" data-shift="{{ $shift }}" data-target="#modal-edit" data-toggle="modal" style="cursor:pointer;">
                         <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
                     </a>
                 </li>

@@ -520,14 +520,23 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/rapid-test/add', 'add_rapid_test')->name('add-rapid-test');
         Route::get('/rapid-test/{id}/update', 'update_rapid_test')->name('update-rapid-test');
         Route::get('/rapid-test/{id}/destroy', 'destroy_rapid_test')->name('destroy-rapid-test');
+        Route::get('/rapid-test/sh', 'get_sh_rapid_test')->name('sh-rapid-test');
+        Route::get('/rapid-test/sh/{sid}/update', 'update_sh_rapid_test')->name('update-sh-rapid-test');
+        Route::get('/rapid-test/sh/{sid}/move', 'move_sh_rapid_test')->name('move-sh-rapid-test');
+        Route::get('/rapid-test/sh/{sid}/reset', 'reset_sh_rapid_test')->name('reset-sh-rapid-test');
+        Route::get('/rapid-test/sh/{sid}/destroy', 'destroy_sh_rapid_test')->name('destroy-sh-rapid-test');
     });
     /* Rapid Test Detail */
     Route::controller(RapidTestDetailController::class)->group(function () {
         Route::get('/rapid-test/{id}/detail', 'index')->name('detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/action-list', 'action_list_detail_rapid_test')->name('action-list-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/count', 'get_count_detail_rapid_test')->name('count-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/all', 'all_detail_rapid_test')->name('all-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/add', 'add_detail_rapid_test')->name('add-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/action', 'action_detail_rapid_test')->name('action-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/reset', 'reset_action_detail_rapid_test')->name('reset-action-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/update', 'update_detail_rapid_test')->name('update-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/move', 'move_detail_rapid_test')->name('move-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/reset', 'reset_detail_rapid_test')->name('reset-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/destroy', 'destroy_detail_rapid_test')->name('destroy-detail-rapid-test');
     });

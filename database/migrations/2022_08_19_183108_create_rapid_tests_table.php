@@ -16,7 +16,9 @@ return new class extends Migration
         Schema::create('rapid_tests', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('id_pallet_production');
-            $table->bigInteger('shift');
+            $table->bigInteger('shift')->nullable();
+            $table->date('date_rapid_test');
+            $table->integer('status_rapid_test')->nullable();
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

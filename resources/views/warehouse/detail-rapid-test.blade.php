@@ -73,7 +73,7 @@
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                                                 <h5 class="card-title">{{ $dataRapidTest->pallet_code }}
                                                                 </h5>
-                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataRapidTest->shift }}
+                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataRapidTest->date_rapid_test }}
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
@@ -110,47 +110,79 @@
                                                             <h6>Attention</h6>
                                                             <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
                                                                 <strong>Label Barcode</strong> di field input dibawah ini.</small>
-                                                            <div class="row">
-                                                                <div class="col-lg-10">
-                                                                    <input class="input-scan-rapid-test form-control my-3" type="text">
+                                                            <div class="row mt-2">
+                                                                <div class="col-lg-6">
+                                                                    <input class="input-scan-rapid-test form-control form-control-lg" type="text">
                                                                 </div>
-                                                                <div class="col-lg-2 mt-2">
+                                                                <div class="col-lg-2">
                                                                     <button class="button-scan-rapid-test btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                                </div>
+                                                                <div class="col-lg-4">
+                                                                    <div class="input-group form-control-select">
+                                                                        @if ($checkStatusDataDetailRapidTest == '')
+                                                                            <select class="form-control form-control-lg status-action-rapid-test" data-search="on" style="cursor: pointer;">
+                                                                                <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
+                                                                                <option value="0">Tidak Lolos [Reprocess]</option>
+                                                                                <option value="1">Lolos</option>
+                                                                            </select>
+                                                                            <div class="input-group-append">
+                                                                                <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-check"></em></button>
+                                                                                <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-redo"></em></button>
+                                                                            </div>
+                                                                        @else
+                                                                            <select class="form-control form-control-lg status-action-rapid-test" data-search="on" disabled style="cursor: pointer;">
+                                                                                @if ($checkStatusDataDetailRapidTest == 0)
+                                                                                    <option disabled="disabled" value="default_option">- Pilih Status -</option>
+                                                                                    <option selected value="0">Tidak Lolos [Reprocess]</option>
+                                                                                    <option value="1">Lolos</option>
+                                                                                @else
+                                                                                    <option disabled="disabled" value="default_option">- Pilih Status -</option>
+                                                                                    <option selected value="1">Lolos</option>
+                                                                                    <option value="0">Tidak Lolos [Reprocess]</option>
+                                                                                @endif
+                                                                            </select>
+                                                                            <div class="input-group-append">
+                                                                                <button aria-expanded="false" class="reset-action-rapid-test btn btn-lg btn-outline-secondary px-4" type="button"><em class="ni ni-redo"></em></button>
+                                                                                <button aria-expanded="false" class="button-action-rapid-test btn btn-lg btn-outline-secondary d-none px-4" type="button"><em class="ni ni-check"></em></button>
+                                                                            </div>
+                                                                        @endif
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-lg-4 mt-2 mb-2 text-left">
-                                                </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-right">
-                                                    <button class="button-destroy-rapid-test btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
-                                                </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-lg-4 mt-2 mb-2 text-left">
                                             </div>
-                                            <div class="table-responsive-xl">
-                                                <table class="w-100 table">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </th>
-                                                            <th>Label</th>
-                                                            <th>Status Karung (Kg)</th>
-                                                            <th>Status</th>
-                                                            <th>Save</th>
-                                                            <th>Reset</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody class="table-body"></tbody>
-                                                </table>
+                                            <div class="col-lg-4 mt-2 mb-2 text-right">
                                             </div>
+                                            <div class="col-lg-4 mt-2 mb-2 text-right">
+                                                <button class="button-destroy-rapid-test btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
+                                            </div>
+                                        </div>
+                                        <div class="table-responsive-xl">
+                                            <table class="w-100 table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>
+                                                            <div class="custom-control custom-control-sm custom-checkbox">
+                                                                <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
+                                                                <label class="custom-control-label" for="check-all"></label>
+                                                            </div>
+                                                        </th>
+                                                        <th>Label</th>
+                                                        <th>Berat Karung (Kg)</th>
+                                                        <th>Status Karung</th>
+                                                        <th>Status</th>
+                                                        <th>Save</th>
+                                                        <th>Reset</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody class="table-body"></tbody>
+                                            </table>
                                         </div>
                                     </div>
                                 </div>
@@ -160,7 +192,8 @@
                 </div>
             </div>
         </div>
-        @include('layouts.footer')
+    </div>
+    @include('layouts.footer')
     </div>
 @endsection
 
@@ -214,6 +247,25 @@
             var token = '{{ Session::token() }}';
             var id = '{{ $dataRapidTest->id }}';
             reloadCountRapidTest(id);
+            $('.action-list-select').select2({
+                placeholder: 'Pilih Status',
+                ajax: {
+                    url: '{{ route('action-list-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             var table_rapid_test = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -239,6 +291,12 @@
                         name: 'status_sack',
                         orderable: false,
                         searchable: false
+                    },
+                    {
+                        data: 'sack_status',
+                        name: 'sack_status',
+                        orderable: true,
+                        searchable: true
                     },
                     {
                         data: 'status',
@@ -372,11 +430,119 @@
                         $('.button-scan-rapid-test').click();
                     }
                 });
+            $(document).on('click', '.button-action-rapid-test', function(e) {
+                e.preventDefault;
+                var action = $('.status-action-rapid-test').val();
+                var url_rapid_test = '{{ route('action-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        action: action,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            //$('.status-action-rapid-test').val(null).trigger('change');
+                            $('.status-action-rapid-test').attr('disabled', 'disabled');
+                            $('.reset-action-rapid-test').removeClass('d-none');
+                            $('.button-action-rapid-test').addClass('d-none');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.reset-action-rapid-test', function(e) {
+                e.preventDefault;
+                var url_rapid_test = '{{ route('reset-action-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {},
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            //$('.status-action-rapid-test').val(null).trigger('change');
+                            $('.status-action-rapid-test').removeAttr('disabled', 'disabled');
+                            $('.reset-action-rapid-test').addClass('d-none');
+                            $('.button-action-rapid-test').removeClass('d-none');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
             $(document).on('click', '.save-detail-rapid-test', function(e) {
                 e.preventDefault;
                 var sid = $(this).data('id');
                 var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val()) || 0;
                 var sample = parseFloat($(this).closest('tr').find('.select-status-sample').val()) || 0;
+                var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val()) || 0;
                 var url_rapid_test = '{{ route('update-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
                 url_rapid_test = url_rapid_test.replace(':sid', sid);
                 $.ajax({
@@ -387,6 +553,60 @@
                     data: {
                         sack: sack,
                         sample: sample,
+                        id: id,
+                        sid: sid,
+                        weight: weight,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.move-detail-rapid-test', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var url_rapid_test = '{{ route('move-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
+                url_rapid_test = url_rapid_test.replace(':sid', sid);
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
                         id: id,
                         sid: sid,
                     },

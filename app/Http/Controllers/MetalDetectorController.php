@@ -372,7 +372,7 @@ class MetalDetectorController extends Controller
             $pallet = $request['pallet'];
             $getShiftCode = DB::table('shifts')
                 ->select('shifts.*')
-                ->where('shifts.id', $pallet)
+                ->where('shifts.id', $shift)
                 ->select('*')
                 ->first();
             $getPalletCode = DB::table('pallet_productions')
@@ -423,7 +423,7 @@ class MetalDetectorController extends Controller
             $pallet = $request['pallet'];
             $getShiftCode = DB::table('shifts')
                 ->select('shifts.*')
-                ->where('shifts.id', $pallet)
+                ->where('shifts.id', $shift)
                 ->select('*')
                 ->first();
             $getPalletCode = DB::table('pallet_productions')

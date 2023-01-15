@@ -72,6 +72,12 @@
                                                             </div>
                                                         </div>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="dropdown-toggle btn btn-outline-light" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                                </em>History Sisa Hasil</a>
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -127,8 +133,10 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
+                                                                    {{-- <th>Shift</th> --}}
                                                                     <th>Total Karung</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -141,8 +149,10 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
+                                                                    {{-- <th>Shift</th> --}}
                                                                     <th>Total Karung</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -155,8 +165,10 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
+                                                                    {{-- <th>Shift</th> --}}
                                                                     <th>Total Karung</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -169,8 +181,10 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
+                                                                    {{-- <th>Shift</th> --}}
                                                                     <th>Total Karung</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -183,8 +197,10 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
+                                                                    {{-- <th>Shift</th> --}}
                                                                     <th>Total Karung</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Status</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -222,10 +238,16 @@
                                 <select class="form-control pallet-select pallet-rapid-test" data-search="on"></select>
                             </div>
                         </div>
-                        <div class="col-xl-6 col-sm-6">
+                        {{-- <div class="col-xl-6 col-sm-6">
                             <label class="form-label">Shift</label>
                             <div class="form-control-wrap">
                                 <select class="form-control shift-select shift-rapid-test" data-search="on"></select>
+                            </div>
+                        </div> --}}
+                        <div class="col-xl-6 col-sm-6">
+                            <label class="form-label">Tanggal Rapid Test</label>
+                            <div class="form-control-wrap">
+                                <input class="date date-rapid-test form-control date-picker" type="text">
                             </div>
                         </div>
                     </div>
@@ -263,10 +285,16 @@
                                         <input class="form-control old-pallet" readonly type="text">
                                     </div>
                                 </div>
-                                <div class="col-xl-6 col-sm-6">
+                                {{-- <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
                                         <input class="form-control old-shift" readonly type="text">
+                                    </div>
+                                </div> --}}
+                                <div class="col-xl-6 col-sm-6">
+                                    <label class="form-label">Tanggal Rapid Test</label>
+                                    <div class="form-control-wrap">
+                                        <input class="date old-date form-control date-picker" readonly type="text">
                                     </div>
                                 </div>
                             </div>
@@ -282,10 +310,16 @@
                                         <select class="form-control pallet-select edit-pallet-rapid-test" data-search="on"></select>
                                     </div>
                                 </div>
-                                <div class="col-xl-6 col-sm-6">
+                                {{-- <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
                                         <select class="form-control shift-select edit-shift-rapid-test" data-search="on"></select>
+                                    </div>
+                                </div> --}}
+                                <div class="col-xl-6 col-sm-6">
+                                    <label class="form-label">Tanggal Rapid Test</label>
+                                    <div class="form-control-wrap">
+                                        <input class="date edit-date-rapid-test form-control date-picker" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -450,13 +484,16 @@
             $('.pallet-select').removeAttr('disabled', 'disabled');
             $('.shift-select').val(null).trigger("change");
             $('.shift-select').removeAttr('disabled', 'disabled');
+            $('.date-rapid-test').val('').removeAttr('disabled', 'disabled');
             $('.old-id-rapid-test').val('');
             $('.old-shift').val('');
-            $('.old-pallet-detector').val('');
+            $('.old-pallet').val('');
+            $('.old-date').val('');
             $('.edit-pallet-rapid-test').val(null).trigger("change");
             $('.edit-pallet-rapid-test').removeAttr('disabled', 'disabled');
             $('.edit-shift-rapid-test').val(null).trigger("change");
             $('.edit-shift-rapid-test').removeAttr('disabled', 'disabled');
+            $('.edit-date-rapid-test').val('').removeAttr('disabled', 'disabled');
             //$('.button-save-rapid-test').removeAttr('data-action');
         }
 
@@ -497,7 +534,7 @@
             });
             var token = '{{ Session::token() }}';
             reloadCountRapidTest();
-            $('.shift-select').select2({
+            /* $('.shift-select').select2({
                 placeholder: 'Pilih Shift',
                 ajax: {
                     url: '{{ route('shift-rapid-test') }}',
@@ -515,7 +552,7 @@
                     },
                     cache: true
                 }
-            });
+            }); */
             $('.pallet-select').select2({
                 placeholder: 'Pilih Pallet',
                 ajax: {
@@ -549,15 +586,27 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'shift',
                         name: 'shift',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
                         orderable: true,
                         searchable: true
                     },
@@ -589,12 +638,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'shift',
                         name: 'shift',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'total',
                         name: 'total',
@@ -629,12 +678,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'shift',
                         name: 'shift',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'total',
                         name: 'total',
@@ -669,12 +718,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'shift',
                         name: 'shift',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'total',
                         name: 'total',
@@ -709,12 +758,12 @@
                         orderable: true,
                         searchable: true
                     },
-                    {
+                    /* {
                         data: 'shift',
                         name: 'shift',
                         orderable: true,
                         searchable: true
-                    },
+                    }, */
                     {
                         data: 'total',
                         name: 'total',
@@ -741,6 +790,7 @@
             });
             $(document).on('click', '.button-save-rapid-test', function(e) {
                 e.preventDefault();
+                var date = $('.date-rapid-test').val();
                 var pallet = $('.pallet-rapid-test').val();
                 var shift = $('.shift-rapid-test').val();
                 $.ajax({
@@ -750,6 +800,7 @@
                     data: {
                         pallet: pallet,
                         shift: shift,
+                        date: date,
                     },
                     async: true,
                     dataType: 'json',
@@ -806,16 +857,19 @@
                 var id = $(this).data('id');
                 var shift = $(this).data('shift');
                 var pallet = $(this).data('pallet');
+                var date = $(this).data('date');
                 resetInputForm();
                 $('.old-id-rapid-test').val(id);
                 $('.old-shift').val(shift);
                 $('.old-pallet').val(pallet);
+                $('.old-date').val(date);
             });
             $(document).on('click', '.button-update-rapid-test', function(e) {
                 e.preventDefault();
                 var id = $('.old-id-rapid-test').val();
                 var shift = $('.edit-shift-rapid-test').val();
                 var pallet = $('.edit-pallet-rapid-test').val();
+                var date = $('.edit-date-rapid-test').val();
                 var url = '{{ route('update-rapid-test', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
                 $.ajax({
@@ -825,7 +879,8 @@
                     data: {
                         id: id,
                         shift: shift,
-                        pallet: pallet
+                        pallet: pallet,
+                        date: date,
                     },
                     async: true,
                     dataType: 'json',
