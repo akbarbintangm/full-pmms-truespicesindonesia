@@ -15,7 +15,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
-use \Kbs1\Abbreviations\HasAbbreviation;
+use Kbs1\Abbreviations\HasAbbreviation;
 
 class RapidTestDetailController extends Controller
 {
@@ -25,15 +25,343 @@ class RapidTestDetailController extends Controller
             1 in Warehouse
     */
 
-    public function index()
+    public function index(Request $request, $id)
     {
         $initialsName = Auth::user()->name;
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/detail-rapid-test', compact(
-            'firstName',
-            'lastName'
-        ));
+        $countDataDetailRapidTest = DB::table('rapid_test_details')
+            ->select('rapid_test_details.*')
+            ->where('rapid_test_details.id_rapid_test', $id)
+            ->count();
+        $dataRapidTest = DB::table('rapid_tests')
+            ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
+            ->join('shifts', 'shifts.id', 'rapid_tests.shift')
+            ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
+            ->select('rapid_tests.id', 'rapid_tests.status', 'shifts.shift', 'pallet_productions.pallet_code', 'rapid_tests.created_at', 'users1.name as created_by')
+            ->where('rapid_tests.id', $id)
+            ->first();
+        $dataDetailRapidTest = DB::table('rapid_test_details')
+            ->join('rapid_tests', 'rapid_tests.id', 'rapid_test_details.id_rapid_test')
+            ->select('*')
+            ->where('id_rapid_test', $id)
+            ->get();
+        return view('warehouse/detail-rapid-test', compact('firstName', 'lastName', 'countDataDetailRapidTest', 'dataRapidTest', 'dataDetailRapidTest'));
+    }
+
+    public function get_count_detail_rapid_test(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $countTotalSample = DB::table('rapid_test_details')
+                ->select('rapid_test_details.*')
+                ->where('rapid_test_details.id_rapid_test', $id)
+                ->count();
+            if ($countTotalSample) {
+                return json_encode(['code' => 1, 'count' => $countTotalSample]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function all_detail_rapid_test(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $dataDetailRapidTest = DB::table('rapid_test_details')
+                ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                ->select('ultraviolets.label_ultraviolet', 'rapid_test_details.id', 'rapid_test_details.id_plug_sample_detail', 'rapid_test_details.id_rapid_test', 'rapid_test_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'rapid_test_details.status_sack', 'rapid_test_details.status')
+                ->where('rapid_test_details.id_rapid_test', $id);
+            return Datatables::of($dataDetailRapidTest)
+                ->addIndexColumn()
+                ->addColumn('check', function ($row) {
+                    $dataDetailRapidTest['id'] = $row->id;
+                    $dataDetailRapidTest['id_plug_sample_detail'] = $row->id_plug_sample_detail;
+                    return view('components.warehouse.rapid-test.detail.check', $dataDetailRapidTest);
+                })
+                ->addColumn('label', function ($row) {
+                    $dataDetailRapidTest['id'] = $row->id;
+                    $dataDetailRapidTest['label_ultraviolet'] = $row->label_ultraviolet;
+                    $dataDetailRapidTest['no_bagian'] = $row->no_bagian;
+                    return view('components.warehouse.rapid-test.detail.label', $dataDetailRapidTest);
+                })
+                ->addColumn('status_sack', function ($row) {
+                    $dataDetailRapidTest['id'] = $row->id;
+                    $dataDetailRapidTest['hasil_sampel'] = $row->hasil_sampel;
+                    $dataDetailRapidTest['status_sack'] = $row->status_sack;
+                    return view('components.warehouse.rapid-test.detail.status-sack', $dataDetailRapidTest);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataDetailRapidTest['id'] = $row->id;
+                    $dataDetailRapidTest['status'] = $row->status;
+                    return view('components.warehouse.rapid-test.detail.status', $dataDetailRapidTest);
+                })
+                ->addColumn('save', function ($row) {
+                    $dataDetailRapidTest['id'] = $row->id;
+                    $dataDetailRapidTest['status_sack'] = $row->status_sack;
+                    $dataDetailRapidTest['status'] = $row->status;
+                    return view('components.warehouse.rapid-test.detail.button-save', $dataDetailRapidTest);
+                })
+                ->addColumn('reset', function ($row) {
+                    $dataDetailRapidTest['id'] = $row->id;
+                    $dataDetailRapidTest['status_sack'] = $row->status_sack;
+                    $dataDetailRapidTest['status'] = $row->status;
+                    return view('components.warehouse.rapid-test.detail.button-delete', $dataDetailRapidTest);
+                })
+                ->rawColumns(['check', 'label', 'status_sack', 'status', 'save', 'reset'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function add_detail_rapid_test(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $barcode = Str::upper(Str::squish($request['barcode']));
+            if ($barcode != null || !$barcode || $barcode != '') {
+                $getDataRapidTest = DB::table('rapid_tests')
+                    ->where('id', $id)
+                    ->select('*')
+                    ->first();
+                $getActiveMetalDetectorDataSampleDetail = DB::table('metal_detector_details')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                    ->where('plug_sample_details.label_sample_barcode', $barcode)
+                    ->where('metal_detector_details.status', 1)
+                    ->select('*')
+                    ->first();
+                $getActiveWarehouseDataSampleDetail = DB::table('metal_detector_details')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                    ->where('plug_sample_details.label_sample_barcode', $barcode)
+                    ->where('plug_sample_details.status', 3)
+                    ->select('*')
+                    ->first();
+                $getLabelDataSampleDetail = DB::table('plug_sample_details')
+                    ->where('label_sample_barcode', $barcode)
+                    ->select('*')
+                    ->first();
+                if (!$getLabelDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
+                } elseif ($getActiveMetalDetectorDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Rapid Test Sudah ada!']);
+                } elseif ($getActiveWarehouseDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Warehouse!']);
+                } elseif ($getLabelDataSampleDetail || !$getActiveMetalDetectorDataSampleDetail || !$getActiveWarehouseDataSampleDetail) {
+                    $getDataSampleDetail = DB::table('metal_detector_details')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                        ->where('plug_sample_details.label_sample_barcode', $barcode)
+                        ->where('metal_detector_details.status', 0)
+                        ->whereNotIn('metal_detector_details.status', [1])
+                        ->whereNotIn('plug_sample_details.status', [3])
+                        ->whereNot('plug_sample_details.berat_sampel', 0)
+                        ->whereNot('plug_sample_details.sampel', 0)
+                        ->whereNot('plug_sample_details.sampel', null)
+                        ->whereNot('plug_sample_details.hasil_sampel', 0)
+                        ->select('plug_sample_details.label_sample', 'metal_detector_details.*')
+                        ->first();
+                    if ($getDataSampleDetail) {
+                        $addDetailRapidTest = DB::table('rapid_test_details')->insertGetId([
+                            'id_pallet_production' => $getDataRapidTest->id_pallet_production,
+                            'id_rapid_test' => $getDataRapidTest->id,
+                            'id_plug_sample' => $getDataSampleDetail->id_plug_sample,
+                            'id_plug_sample_detail' => $getDataSampleDetail->id_plug_sample_detail,
+                            'id_metal_detector' => $getDataSampleDetail->id_metal_detector,
+                            'id_metal_detector_detail' => $getDataSampleDetail->id,
+                            'id_ultraviolet' => $getDataSampleDetail->id_ultraviolet,
+                            'status_sack' => null,
+                            'status' => 0,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        if ($addDetailRapidTest) {
+                            $updateDetailSample = DB::table('metal_detector_details')
+                                ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
+                                ->where('plug_sample_details.label_sample_barcode', $barcode)
+                                ->update([
+                                    'metal_detector_details.status' => 1,
+                                    'metal_detector_details.updated_by' => Auth::user()->id,
+                                    'metal_detector_details.updated_at' => Carbon::now(),
+                                ]);
+                            if ($updateDetailSample) {
+                                DB::table('histories')->insert([
+                                    'name_history' => 'Add Detail Rapid Test',
+                                    'content_history' => 'Tambah Detail Rapid Test Berhasil - ' . $getDataSampleDetail->label_sample,
+                                    'alert_history' => 'success',
+                                    'action_history' => 'plus',
+                                    'status' => 1,
+                                    'created_by' => Auth::user()->id,
+                                    'created_at' => Carbon::now(),
+                                    'updated_by' => Auth::user()->id,
+                                    'updated_at' => Carbon::now(),
+                                ]);
+                                return json_encode(['code' => 1, 'message' => 'Input Scan Rapid Test ' . $getDataSampleDetail->label_sample . ' berhasil!']);
+                            } else {
+                                return json_encode(['code' => 0, 'message' => 'Input Scan Rapid Test gagal disimpan!']);
+                            }
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Input Scan Rapid Test gagal disimpan!']);
+                        }
+                    } else {
+                        return json_encode(['code' => 0, 'message' => 'Sampel tidak mempunyai berat sampel!']);
+                    }
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel salah!']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input Scan Rapid Test tidak boleh kosong!']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function update_detail_rapid_test(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $statusSack = $request['sack'];
+            $statusSample = $request['sample'];
+            $idDetailRapidTest = $request['sid'];
+            if ($statusSack != '' || $statusSample != '') {
+                $getDataDetailRapidTest = DB::table('rapid_test_details')
+                    ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+                    ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                    ->where('rapid_test_details.id', $idDetailRapidTest)
+                    ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
+                    ->first();
+                $updateDetailRapidTest = DB::table('rapid_test_details')
+                    ->where('id', $idDetailRapidTest)
+                    ->update([
+                        'status_sack' => $statusSack,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                if ($updateDetailRapidTest) {
+                    DB::table('histories')->insert([
+                        'name_history' => 'Update Detail Rapid Test',
+                        'content_history' => 'Update Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                    return json_encode(['code' => 1, 'message' => 'Input Status Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Input Status Rapid Test gagal disimpan!']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input Status Rapid Test tidak boleh kosong!']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function reset_detail_rapid_test(Request $request, $id, $sid)
+    {
+        if ($request->ajax()) {
+            $idDetailRapidTest = $request['sid'];
+            $getDataDetailRapidTest = DB::table('rapid_test_details')
+                ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+                ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                ->where('rapid_test_details.id', $idDetailRapidTest)
+                ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
+                ->first();
+            $updateDetailRapidTest = DB::table('rapid_test_details')
+                ->where('id', $idDetailRapidTest)
+                ->update([
+                    'status_sack' => null,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            if ($updateDetailRapidTest) {
+                DB::table('histories')->insert([
+                    'name_history' => 'Reset Detail Rapid Test',
+                    'content_history' => 'Reset Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                    'alert_history' => 'warning',
+                    'action_history' => 'edit',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+                return json_encode(['code' => 1, 'message' => 'Reset Status Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Reset Status Rapid Test gagal disimpan!']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function destroy_detail_rapid_test(Request $request, $id, $data)
+    {
+        if ($request->ajax()) {
+            $newData = str_replace('-', ',', $data);
+            $arrayData = explode(',', $newData);
+            $checkRequestDataSample = $request['data'];
+            if ($checkRequestDataSample != null) {
+                foreach ($arrayData as $key => $arrayData) {
+                    $updateRapidTestInSample = DB::table('metal_detector_details')
+                        ->where('id_plug_sample_detail', $arrayData)
+                        ->where('status', 1)
+                        ->update([
+                            'status' => 0,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                    $getDataDetailRapidTest = DB::table('rapid_test_details')
+                        ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
+                        ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
+                        ->where('rapid_test_details.id_rapid_test', $id)
+                        ->where('rapid_test_details.id_plug_sample_detail', $arrayData)
+                        ->select('plug_sample_details.*')
+                        ->first();
+                    if ($updateRapidTestInSample) {
+                        DB::table('histories')->insert([
+                            'name_history' => 'Delete Detail Rapid Test',
+                            'content_history' => 'Hapus Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_sample,
+                            'alert_history' => 'danger',
+                            'action_history' => 'trash',
+                            'status' => 1,
+                            'created_by' => Auth::user()->id,
+                            'created_at' => Carbon::now(),
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                        $deleteDataDetailRapidTest = DB::table('rapid_test_details')
+                            ->where('id_plug_sample_detail', $arrayData)
+                            ->delete();
+                    }
+                }
+                return json_encode(['code' => 1, 'message' => 'Hapus Rapid Test berhasil!']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Hapus Rapid Test gagal!']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
     }
 }

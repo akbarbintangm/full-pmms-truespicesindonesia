@@ -15,7 +15,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
-use \Kbs1\Abbreviations\HasAbbreviation;
+use Kbs1\Abbreviations\HasAbbreviation;
 
 class RapidTestController extends Controller
 {
@@ -25,10 +25,7 @@ class RapidTestController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/rapid-test', compact(
-            'firstName',
-            'lastName'
-        ));
+        return view('warehouse/rapid-test', compact('firstName', 'lastName'));
     }
 
     public function get_count_rapid_test(Request $request)
@@ -522,4 +519,3 @@ class RapidTestController extends Controller
         }
     }
 }
-

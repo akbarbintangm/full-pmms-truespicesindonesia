@@ -2312,7 +2312,7 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    centeredPopup(print, 'myWindow', '1024', '600', 'yes');
+                                    //centeredPopup(print, 'myWindow', '1024', '600', 'yes');
                                     $('.table-share-all').DataTable().ajax.reload(null, false);
                                     reloadCountShareLine();
                                     reloadTableFinishUV(id_production, id_label);

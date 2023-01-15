@@ -525,8 +525,10 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(RapidTestDetailController::class)->group(function () {
         Route::get('/rapid-test/{id}/detail', 'index')->name('detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/count', 'get_count_detail_rapid_test')->name('count-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/all', 'all_detail_rapid_test')->name('all-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/add', 'add_detail_rapid_test')->name('add-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/update', 'update_detail_rapid_test')->name('update-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/reset', 'reset_detail_rapid_test')->name('reset-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/{sid}/destroy', 'destroy_detail_rapid_test')->name('destroy-detail-rapid-test');
     });
     /* Racking */
@@ -547,8 +549,10 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(RackingDetailController::class)->group(function () {
         Route::get('/racking/{id}/detail', 'index')->name('detail-racking');
         Route::get('/racking/{id}/detail-racking/count', 'get_count_detail_racking')->name('count-detail-racking');
+        Route::get('/racking/{id}/detail-racking/all', 'all_detail_racking')->name('all-detail-racking');
         Route::get('/racking/{id}/detail-racking/add', 'add_detail_racking')->name('add-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/update', 'update_detail_racking')->name('update-detail-racking');
+        Route::get('/racking/{id}/detail-racking/{sid}/reset', 'reset_detail_racking')->name('reset-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/move', 'move_detail_racking')->name('move-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/destroy', 'destroy_detail_racking')->name('destroy-detail-racking');
     });
