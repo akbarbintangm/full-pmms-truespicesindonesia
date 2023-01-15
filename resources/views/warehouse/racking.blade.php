@@ -24,7 +24,7 @@
 @endsection
 
 @section('meta-link')
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -32,11 +32,11 @@
     <div class="nk-main">
         <div class="nk-wrap">
             @include('layouts.header')
-            <div class="nk-content ">
+            <div class="nk-content">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
                         <div class="nk-content-body">
-                            <div class="nk-block-head nk-block-head-sm ">
+                            <div class="nk-block-head nk-block-head-sm">
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">Data Racking</h3>
@@ -45,17 +45,16 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add" class="btn btn-primary"><em class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
@@ -65,9 +64,9 @@
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-toggle="modal" data-target="#print-global"><span>Global</span></a>
+                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a>
                                                                     </li>
-                                                                    <li><a data-toggle="modal" data-target="#print-summary"><span>Summary</span></a>
+                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -82,7 +81,7 @@
                             <div class="nk-block">
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
+                                        <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
@@ -92,7 +91,7 @@
                                                     </div>
                                                     <div class="data">
                                                         <div class="data-group">
-                                                            <div class="amount count-total-label">0</div>
+                                                            <div class="amount count-total-racking">0</div>
                                                             <div class="nk-ecwg6-ck">
                                                                 <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
@@ -124,7 +123,7 @@
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane table-responsive-lg active" id="all">
-                                                        <table class="table w-100 table-all">
+                                                        <table class="w-100 table-all table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
@@ -133,62 +132,14 @@
                                                                     <th>Aksi</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody>
-                                                                <tr>
-                                                                    <td>
-                                                                        <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span>
-                                                                    </td>
-                                                                    <td>25 Karung</td>
-                                                                    <td>
-                                                                        Administrator <br>
-                                                                        {{ date('l, d M Y - H:i:s') }} WIB
-                                                                    </td>
-                                                                    <td>
-                                                                        <li>
-                                                                            <div class="drodown">
-                                                                                <a href="#" class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown"><em
-                                                                                        class="icon ni ni-menu-alt-r"></em></a>
-                                                                                <div class="dropdown-menu dropdown-menu-right">
-                                                                                    <ul class="link-list-opt no-bdr">
-                                                                                        <li>
-                                                                                            <a href="{{ route('detail-racking', ['id' => 1]) }}" class="justify" style="cursor: pointer;"
-                                                                                                {{-- data-id="{{ $id }}" --}}>
-                                                                                                <span><em class="icon ni ni-eye-fill mr-2"></em>View Detail</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="edit-data justify" data-toggle="modal" data-target="#modal-edit" style="cursor:pointer;"
-                                                                                                {{-- data-id="{{ $id }}"
-                                                                                                data-id-production="{{ $id_production }}"
-                                                                                                data-label="{{ $label }}"
-                                                                                                data-shift="{{ $shift }}"
-                                                                                                data-line="{{ $line }}"
-                                                                                                data-user-line="@foreach ($user_line as $user_line){{ $user_line->name }}, @endforeach"
-                                                                                                data-user-leader="{{ $user_leader }}"
-                                                                                                data-user-supervisor="{{ $user_supervisor }}" --}}>
-                                                                                                <span><em class="icon ni ni-pen-alt-fill mr-2"></em>Edit</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                        <li>
-                                                                                            <a class="delete-data justify" style="cursor: pointer;" {{-- data-id="{{ $id }}" --}}>
-                                                                                                <span><em class="icon ni ni-trash-fill mr-2"></em>Delete</span>
-                                                                                            </a>
-                                                                                        </li>
-                                                                                    </ul>
-                                                                                </div>
-                                                                            </div>
-                                                                        </li>
-                                                                    </td>
-                                                                </tr>
-                                                            </tbody>
+                                                            <tbody></tbody>
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="today">
-                                                        <table class="table w-100 table-today">
+                                                        <table class="w-100 table-today table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -198,11 +149,10 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="yesterday">
-                                                        <table class="table w-100 table-yesterday">
+                                                        <table class="w-100 table-yesterday table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -212,11 +162,10 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="weekly">
-                                                        <table class="table w-100 table-weekly">
+                                                        <table class="w-100 table-weekly table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -226,11 +175,10 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="monthly">
-                                                        <table class="table w-100 table-monthly">
+                                                        <table class="w-100 table-monthly table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
-                                                                    <th>Shift</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
@@ -257,25 +205,23 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Buat Form</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
                 <div class="modal-body">
                     <div class="form-group row">
-                        <div class="col-xl-12 col-sm-12">
-                            <label class="form-label" for="email-address">Pallet</label>
+                        <div class="col-lg">
+                            <label class="form-label">Pallet</label>
                             <div class="form-control-wrap">
-                                <select name="bahan_baku" class="form-control" id="bbSelect" data-search="on">
-                                    <option value="default_option" disabled selected>- Pilih Pallet -</option>
-                                </select>
+                                <select class="form-control pallet-select pallet-racking" data-search="on"></select>
                             </div>
                         </div>
-                        
                     </div>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-save-label btn btn-lg btn-primary">Simpan</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-reset-racking btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-racking btn btn-lg btn-dark" type="reset">Reset</button>
+                        <button class="button-save-racking btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -290,7 +236,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Edit Form</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -299,15 +245,13 @@
                         <div class="card-header border-bottom">Data Lama</div>
                         <div class="card-inner">
                             <div class="form-group row">
-                                <div class="col-xl-12 col-sm-12">
-                                    <label class="form-label" for="email-address">Pallet</label>
+                                <div class="col-xl-6 col-sm-6">
+                                    <label class="form-label">Pallet</label>
                                     <div class="form-control-wrap">
-                                        <div class="form-control-wrap">
-                                            <input autocomplete="off" disabled name="" id="bbSelectDisabled" type="text" class="form-control">
-                                        </div>
+                                        <input class="old-id-racking d-none" hidden readonly type="number">
+                                        <input class="form-control old-pallet" readonly type="text">
                                     </div>
                                 </div>
-                                
                             </div>
                         </div>
                     </div>
@@ -315,24 +259,20 @@
                         <div class="card-header border-bottom">Data Baru</div>
                         <div class="card-inner">
                             <div class="form-group row">
-                                <div class="col-xl-12 col-sm-12">
-                                    <label class="form-label" for="email-address">Pallet</label>
+                                <div class="col-lg">
+                                    <label class="form-label">Pallet</label>
                                     <div class="form-control-wrap">
-                                        <input autocomplete="off" type="number" name="id" id="id" class="form-control" hidden>
-                                        <select name="bahan_baku" class="form-control" id="bbSelectUpdate" data-search="on">
-                                            <option value="default_option" disabled selected>- Pilih Pallet -
-                                            </option>
-                                        </select>
+                                        <select class="form-control pallet-select edit-pallet-racking" data-search="on"></select>
                                     </div>
                                 </div>
-                                
                             </div>
                         </div>
                     </div>
                     <div class="dropdown-divider"></div>
-                    <div class="form-group text-right mt-3">
-                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
-                        <button type="submit" class="button-update-label btn btn-lg btn-primary">Simpan</button>
+                    <div class="form-group mt-3 text-right">
+                        <button class="button-reset-racking btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
+                        <button class="button-reset-racking btn btn-lg btn-dark" type="reset">Reset</button>
+                        <button class="button-update-racking btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
                 </div>
                 <div class="modal-footer bg-light">
@@ -347,7 +287,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Report Incoming Bahan Baku - Global</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -364,9 +304,9 @@
                             <label class="form-label">Tanggal Kedatangan</label>
                             <div class="input-group form-control-wrap">
                                 <div class="input-daterange date-picker-range input-group">
-                                    <input autocomplete="off" type="text" class="date-start form-control">
+                                    <input autocomplete="off" class="date-start form-control" type="text">
                                     <div class="input-group-addon">TO</div>
-                                    <input autocomplete="off" type="text" class="date-end form-control">
+                                    <input autocomplete="off" class="date-end form-control" type="text">
                                 </div>
                             </div>
                         </div>
@@ -374,14 +314,14 @@
                             <div class="col"></div>
                             <div class="col"></div>
                             {{-- <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
-                                </div>
-                            </div> --}}
+                            <div class="form-group text-right mt-3">
+                                <button type="submit" class="btn btn-lg btn-danger"><em
+                                        class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                            </div>
+                        </div> --}}
                             <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-global-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                <div class="form-group mt-3 text-right">
+                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -399,7 +339,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Report Incoming Bahan Baku - Summary</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -416,7 +356,7 @@
                                 <div class="form-group">
                                     <label class="form-label">Tanggal Kedatangan</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="date form-control date-picker">
+                                        <input class="date form-control date-picker" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -425,7 +365,7 @@
                                     <label class="form-label">Berat Estimasi</label>
                                     <div class="form-control-wrap">
                                         <div class="input-group mb-3">
-                                            <input type="number" class="estimation-number form-control">
+                                            <input class="estimation-number form-control" type="number">
                                             <div class="input-group-append">
                                                 <span class="input-group-text" id="basic-addon2">Kg</span>
                                             </div>
@@ -439,7 +379,7 @@
                                 <div class="form-group">
                                     <label class="form-label">No. Plat Truk</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="truck-number form-control">
+                                        <input class="truck-number form-control" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -447,7 +387,7 @@
                                 <div class="form-group">
                                     <label class="form-label">No. Container</label>
                                     <div class="form-control-wrap">
-                                        <input type="text" class="container form-control">
+                                        <input class="form-control container" type="text">
                                     </div>
                                 </div>
                             </div>
@@ -456,14 +396,14 @@
                             <div class="col"></div>
                             <div class="col"></div>
                             {{-- <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
-                                </div>
-                            </div> --}}
+                            <div class="form-group text-right mt-3">
+                                <button type="submit" class="btn btn-lg btn-danger"><em
+                                        class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                            </div>
+                        </div> --}}
                             <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-summary-print btn btn-lg btn-success"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                <div class="form-group mt-3 text-right">
+                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -482,32 +422,469 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-
-        $('.shift-select').select2({
-                    placeholder: 'Pilih Shift',
-                    ajax: {
-                        url: '{{ route('shift-share-line') }}',
-                        method: 'GET',
-                        dataType: 'json',
-                        data: function(params) {
-                            return {
-                                q: $.trim(params.term)
-                            };
-                        },
-                        processResults: function(data) {
-                            return {
-                                results: data
-                            };
-                        },
-                        cache: true
-                    }
-                });
         function resetInputForm() {
+            $('.pallet-select').val(null).trigger("change");
+            $('.pallet-select').removeAttr('disabled', 'disabled');
+            $('.old-id-racking').val('');
+            $('.old-pallet-detector').val('');
+            $('.edit-pallet-racking').val(null).trigger("change");
+            $('.edit-pallet-racking').removeAttr('disabled', 'disabled');
+            //$('.button-save-racking').removeAttr('data-action');
+        }
 
+        function reloadCountRacking(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $.ajax({
+                url: '{{ route('count-racking') }}',
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-racking').html();
+                },
+                success: function(data) {
+                    $('.count-total-racking').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
         }
 
         $(document).ready(function() {
-
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            reloadCountRacking();
+            $('.pallet-select').select2({
+                placeholder: 'Pilih Pallet',
+                ajax: {
+                    url: '{{ route('pallet-racking') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_racking_all = $('.table-all').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_racking_today = $('.table-today').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('today-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_racking_yesterday = $('.table-yesterday').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('yesterday-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_racking_weekly = $('.table-weekly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('weekly-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_racking_monthly = $('.table-monthly').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('monthly-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $(document).on('click', '.button-reset-racking', function(e) {
+                e.preventDefault();
+                resetInputForm();
+            });
+            $(document).on('click', '.button-save-racking', function(e) {
+                e.preventDefault();
+                var pallet = $('.pallet-racking').val();
+                $.ajax({
+                    url: '{{ route('add-racking') }}',
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        pallet: pallet,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountRacking();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountRacking();
+                            resetInputForm();
+                            reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.edit-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var pallet = $(this).data('pallet');
+                resetInputForm();
+                $('.old-id-racking').val(id);
+                $('.old-pallet').val(pallet);
+            });
+            $(document).on('click', '.button-update-racking', function(e) {
+                e.preventDefault();
+                var id = $('.old-id-racking').val();
+                var pallet = $('.edit-pallet-racking').val();
+                var url = '{{ route('update-racking', ['id' => ':id']) }}';
+                url = url.replace(':id', id);
+                $.ajax({
+                    url: url,
+                    method: 'GET',
+                    _token: token,
+                    data: {
+                        id: id,
+                        pallet: pallet
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountRacking();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-all').DataTable().ajax.reload(null, false);
+                            $('.table-today').DataTable().ajax.reload(null, false);
+                            $('.table-yesterday').DataTable().ajax.reload(null, false);
+                            $('.table-weekly').DataTable().ajax.reload(null, false);
+                            $('.table-monthly').DataTable().ajax.reload(null, false);
+                            reloadCountRacking();
+                            resetInputForm();
+                            reloadDotsNotifications();
+                            $('.button-close-modal').trigger('click');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 5000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //error.play();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.delete-data', function(e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+                var url = '{{ route('destroy-racking', ['id' => ':id']) }}';
+                url = url.replace(':id', id);
+                Swal.fire({
+                    title: 'Apakah Anda ingin menghapus data ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Hapus',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url,
+                            method: 'GET',
+                            _token: token,
+                            data: {
+                                id: id
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-today').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-weekly').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-monthly').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountRacking();
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table-all').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-today').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-weekly').DataTable().ajax.reload(null,
+                                        false);
+                                    $('.table-monthly').DataTable().ajax.reload(null,
+                                        false);
+                                    reloadCountRacking();
+                                    resetInputForm();
+                                    reloadDotsNotifications();
+                                    $('.button-close-modal').trigger('click');
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 5000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //error.play();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountTransferProduction();
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak dihapus',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
         });
     </script>
 @endsection

@@ -903,7 +903,6 @@
                 var id = $(this).data('id');
                 var url = '{{ route('destroy-metal-detector', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
-
                 Swal.fire({
                     title: 'Apakah Anda ingin menghapus data ini?',
                     showDenyButton: true,
@@ -989,7 +988,6 @@
                         });
                     }
                 });
-
             });
         });
     </script>

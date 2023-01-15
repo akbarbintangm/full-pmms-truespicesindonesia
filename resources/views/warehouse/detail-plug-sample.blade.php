@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Detail Sample
+    Detail Sample [ {{ date('l, d/m/Y', strtotime($dataSample->date_sample)) }} / {{ $dataSample->shift }} ]
 @endsection
 
 @section('body')
@@ -65,16 +65,11 @@
                                         <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    {{-- <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>P/1
-                                                    </div> --}}
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
                                                                 <h5 class="card-title">{{ date('l, d/m/Y', strtotime($dataSample->date_sample)) }}</h5>
-                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataSample->shift }}
-                                                                </p>
+                                                                <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataSample->shift }}</p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total :
@@ -91,8 +86,7 @@
                                                         <div class="col-xl-8">
                                                             <p class="card-text my-1 text-right">
                                                                 <em class="icon ni ni-user-alt mr-2"></em>{{ $dataSample->created_by }}
-                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }}
-                                                                WIB
+                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataSample->created_at)) }} WIB
                                                             </p>
                                                         </div>
                                                     </div>
@@ -109,9 +103,7 @@
                                                     <div class="alert alert-pro alert-danger mb-3" role="alert">
                                                         <div class="alert-text">
                                                             <h6>Attention</h6>
-                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
-                                                                <strong>Label Barcode</strong> di field input dibawah
-                                                                ini.</small>
+                                                            <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
                                                             <div class="row">
                                                                 <div class="col-lg-10">
                                                                     <input class="input-scan-sample form-control my-3" type="text">

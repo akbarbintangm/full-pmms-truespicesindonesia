@@ -15,7 +15,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use DataTables;
 use Response;
-use \Kbs1\Abbreviations\HasAbbreviation;
+use Kbs1\Abbreviations\HasAbbreviation;
 
 class RackingController extends Controller
 {
@@ -25,9 +25,414 @@ class RackingController extends Controller
         $name_array = explode(' ', trim($initialsName));
         $firstName = $name_array[0];
         $lastName = $name_array[count($name_array) - 1];
-        return view('warehouse/racking', compact(
-            'firstName',
-            'lastName'
-        ));
+        return view('warehouse/racking', compact('firstName', 'lastName'));
+    }
+
+    public function get_count_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $countTotalSample = DB::table('rackings')
+                ->select('rackings.*')
+                ->count();
+            if ($countTotalSample) {
+                return json_encode(['code' => 1, 'count' => $countTotalSample]);
+            } else {
+                return json_encode(['code' => 0, 'count' => '0']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_pallet_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('pallet_productions')
+                    ->select('pallet_productions.*')
+                    ->where('pallet_productions.status', 1)
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('pallet_productions')
+                ->select('pallet_productions.*')
+                ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
+                ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_all_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRacking = DB::table('rackings')
+                ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by');
+            return Datatables::of($dataRacking)
+                ->addIndexColumn()
+                ->addColumn('pallet', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.pallet', $dataRacking);
+                })
+                ->addColumn('total', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['total'] = DB::table('racking_details')
+                        ->select('racking_details.*')
+                        ->where('racking_details.id_racking', $row->id)
+                        ->count();
+                    return view('components.warehouse.racking.total', $dataRacking);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['created_at'] = $row->created_at;
+                    $dataRacking['created_by'] = $row->created_by;
+                    return view('components.warehouse.racking.created', $dataRacking);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.action', $dataRacking);
+                })
+                ->rawColumns(['pallet', 'total', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_today_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRacking = DB::table('rackings')
+                ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->where('rackings.created_at', '>=', Carbon::now()->today());
+            return Datatables::of($dataRacking)
+                ->addIndexColumn()
+                ->addColumn('pallet', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.pallet', $dataRacking);
+                })
+                ->addColumn('total', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['total'] = DB::table('racking_details')
+                        ->select('racking_details.*')
+                        ->where('racking_details.id_racking', $row->id)
+                        ->count();
+                    return view('components.warehouse.racking.total', $dataRacking);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['created_at'] = $row->created_at;
+                    $dataRacking['created_by'] = $row->created_by;
+                    return view('components.warehouse.racking.created', $dataRacking);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.action', $dataRacking);
+                })
+                ->rawColumns(['pallet', 'total', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_yesterday_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRacking = DB::table('rackings')
+                ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->where('rackings.created_at', '>=', Carbon::now()->yesterday());
+            return Datatables::of($dataRacking)
+                ->addIndexColumn()
+                ->addColumn('pallet', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.pallet', $dataRacking);
+                })
+                ->addColumn('total', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['total'] = DB::table('racking_details')
+                        ->select('racking_details.*')
+                        ->where('racking_details.id_racking', $row->id)
+                        ->count();
+                    return view('components.warehouse.racking.total', $dataRacking);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['created_at'] = $row->created_at;
+                    $dataRacking['created_by'] = $row->created_by;
+                    return view('components.warehouse.racking.created', $dataRacking);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.action', $dataRacking);
+                })
+                ->rawColumns(['pallet', 'total', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_weekly_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRacking = DB::table('rackings')
+                ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->where('rackings.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+            return Datatables::of($dataRacking)
+                ->addIndexColumn()
+                ->addColumn('pallet', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.pallet', $dataRacking);
+                })
+                ->addColumn('total', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['total'] = DB::table('racking_details')
+                        ->select('racking_details.*')
+                        ->where('racking_details.id_racking', $row->id)
+                        ->count();
+                    return view('components.warehouse.racking.total', $dataRacking);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['created_at'] = $row->created_at;
+                    $dataRacking['created_by'] = $row->created_by;
+                    return view('components.warehouse.racking.created', $dataRacking);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.action', $dataRacking);
+                })
+                ->rawColumns(['pallet', 'total', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_monthly_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRacking = DB::table('rackings')
+                ->join('users as users1', 'users1.id', 'rackings.created_by')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by')
+                ->where('rackings.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+            return Datatables::of($dataRacking)
+                ->addIndexColumn()
+                ->addColumn('pallet', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.pallet', $dataRacking);
+                })
+                ->addColumn('total', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['total'] = DB::table('racking_details')
+                        ->select('racking_details.*')
+                        ->where('racking_details.id_racking', $row->id)
+                        ->count();
+                    return view('components.warehouse.racking.total', $dataRacking);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['created_at'] = $row->created_at;
+                    $dataRacking['created_by'] = $row->created_by;
+                    return view('components.warehouse.racking.created', $dataRacking);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.racking.action', $dataRacking);
+                })
+                ->rawColumns(['pallet', 'total', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function add_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $pallet = $request['pallet'];
+            $getPalletCode = DB::table('pallet_productions')
+                ->select('pallet_productions.*')
+                ->where('pallet_productions.id', $pallet)
+                ->select('*')
+                ->first();
+            if ($pallet != null) {
+                $addRacking = DB::table('rackings')->insertGetId([
+                    'id_pallet_production' => $pallet,
+                    'status' => 0,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+                if ($addRacking) {
+                    DB::table('histories')->insert([
+                        'name_history' => 'Save Racking',
+                        'content_history' => 'Simpan Racking Berhasil - ' . $getPalletCode->pallet_code,
+                        'alert_history' => 'success',
+                        'action_history' => 'plus',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                    return json_encode(['code' => 1, 'message' => 'Simpan Racking Berhasil']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Simpan Racking gagal.']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input Racking tidak boleh kosong.']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function update_racking(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $pallet = $request['pallet'];
+            $getPalletCode = DB::table('pallet_productions')
+                ->select('pallet_productions.*')
+                ->where('pallet_productions.id', $pallet)
+                ->select('*')
+                ->first();
+            if ($shift != null) {
+                $updateRacking = DB::table('rackings')
+                    ->where('id', $id)
+                    ->update([
+                        'id_pallet_production' => $pallet,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                if ($updateRacking) {
+                    DB::table('histories')->insert([
+                        'name_history' => 'Update Racking',
+                        'content_history' => 'Update Racking Berhasil - ' . $getPalletCode->pallet_code,
+                        'alert_history' => 'warning',
+                        'action_history' => 'edit',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                    return json_encode(['code' => 1, 'message' => 'Update Racking Berhasil']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Update Racking gagal.']);
+                }
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Input Racking tidak boleh kosong.']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function destroy_racking(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $getDataRacking = DB::table('rackings')
+                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at')
+                ->where('rackings.id', $id)
+                ->first();
+            $getDataDetailRacking = DB::table('racking_details')
+                ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                ->select('*')
+                ->where('id_racking', $id)
+                ->get();
+            foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
+                $updateUV = DB::table('rapid_test_details')
+                    ->where('id_rapid_test', $getDataDetailRacking->id_rapid_test)
+                    ->where('id', $getDataDetailRacking->id_rapid_test_detail)
+                    ->update([
+                        'status' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+            }
+            $deleteRacking = DB::table('rackings')
+                ->where('id', $id)
+                ->delete();
+            $deleteRackingDetail = DB::table('racking_details')
+                ->where('id_racking', $id)
+                ->delete();
+            if ($deleteRacking || $deleteRackingDetail) {
+                DB::table('histories')->insert([
+                    'name_history' => 'Delete Racking',
+                    'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+                return json_encode(['code' => 1, 'message' => 'Hapus Racking Berhasil']);
+            } else {
+                return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal.']);
+            }
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
     }
 }

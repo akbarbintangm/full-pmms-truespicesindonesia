@@ -247,7 +247,7 @@ CREATE TABLE `histories` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -256,7 +256,7 @@ CREATE TABLE `histories` (
 
 LOCK TABLES `histories` WRITE;
 /*!40000 ALTER TABLE `histories` DISABLE KEYS */;
-INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2023-01-14 17:36:49','2023-01-14 17:36:49');
+INSERT INTO `histories` VALUES (1,'Register','Pendaftaran Akun berhasil','success','user-add',1,1,1,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(2,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,1,1,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(3,'Register','Pendaftaran Akun berhasil','success','user-add',1,2,2,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(4,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,2,2,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(5,'Register','Pendaftaran Akun berhasil','success','user-add',1,3,3,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(6,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,3,3,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(7,'Register','Pendaftaran Akun berhasil','success','user-add',1,4,4,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(8,'Unconfirm User','Akun Anda belum diverifikasi','danger','user-remove',1,4,4,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(9,'Register','Pendaftaran Akun berhasil','success','user-add',1,5,5,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(10,'Confirm User','Akun Anda Terkonfirmasi','success','user-add',1,5,5,'2023-01-14 17:36:49','2023-01-14 17:36:49'),(11,'Login','Login berhasil','success','user-check',1,5,5,'2023-01-15 02:32:33','2023-01-15 02:32:33'),(12,'Add Shift','Tambah Shift 1, dengan Jam Kerja: 07:00 - 12:00','success','plus',1,5,5,'2023-01-15 02:59:27','2023-01-15 02:59:27'),(13,'Add Shift','Tambah Shift 2, dengan Jam Kerja: 12:00 - 17:00','success','plus',1,5,5,'2023-01-15 02:59:39','2023-01-15 02:59:39'),(14,'Add Shift','Tambah Shift 3, dengan Jam Kerja: 18:00 - 23:00','success','plus',1,5,5,'2023-01-15 02:59:52','2023-01-15 02:59:52'),(15,'Add Pallet Production','Tambah Pallet pada P/1','success','plus',1,5,5,'2023-01-15 02:59:57','2023-01-15 02:59:57'),(16,'Add Pallet Production','Tambah Pallet pada P/2','success','plus',1,5,5,'2023-01-15 03:00:00','2023-01-15 03:00:00'),(17,'Add Pallet Production','Tambah Pallet pada P/3','success','plus',1,5,5,'2023-01-15 03:00:01','2023-01-15 03:00:01'),(18,'Add Pallet Production','Tambah Pallet pada P/4','success','plus',1,5,5,'2023-01-15 03:00:05','2023-01-15 03:00:05'),(19,'Add Pallet Production','Tambah Pallet pada P/5','success','plus',1,5,5,'2023-01-15 03:00:07','2023-01-15 03:00:07'),(20,'Add Lines','Tambah Line A','success','plus',1,5,5,'2023-01-15 03:00:17','2023-01-15 03:00:17'),(21,'Add Lines','Tambah Line B','success','plus',1,5,5,'2023-01-15 03:00:20','2023-01-15 03:00:20'),(22,'Add Lines','Tambah Line C','success','plus',1,5,5,'2023-01-15 03:00:23','2023-01-15 03:00:23'),(23,'Add Lines','Tambah Line D','success','plus',1,5,5,'2023-01-15 03:00:28','2023-01-15 03:00:28'),(24,'Add Supplier','Tambah Supplier: HDR - Hendra','success','plus',1,5,5,'2023-01-15 03:00:41','2023-01-15 03:00:41'),(25,'Add Sack Weight','Tambah Berat Sak - 0.2 Kg','success','plus',1,5,5,'2023-01-15 03:00:55','2023-01-15 03:00:55'),(26,'Add Sack Weight','Tambah Berat Sak - 0.5 Kg','success','plus',1,5,5,'2023-01-15 03:01:00','2023-01-15 03:01:00'),(27,'Add Sack Weight','Tambah Berat Sak - 1 Kg','success','plus',1,5,5,'2023-01-15 03:01:02','2023-01-15 03:01:02'),(28,'Save Rapid Test','Simpan Rapid Test Berhasil - Shift 1 - P/1','success','plus',1,5,5,'2023-01-15 03:01:12','2023-01-15 03:01:12'),(29,'Update Rapid Test','Update Rapid Test Berhasil - Shift 2 - P/2','warning','edit',1,5,5,'2023-01-15 03:08:56','2023-01-15 03:08:56'),(30,'Delete Rapid Test','Hapus Rapid Test Berhasil - Shift 2 - P/2','danger','trash',1,5,5,'2023-01-15 03:09:00','2023-01-15 03:09:00'),(31,'Save Racking','Simpan Racking Berhasil - P/2','success','plus',1,5,5,'2023-01-15 03:25:13','2023-01-15 03:25:13');
 /*!40000 ALTER TABLE `histories` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -343,7 +343,7 @@ CREATE TABLE `lines` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -352,6 +352,7 @@ CREATE TABLE `lines` (
 
 LOCK TABLES `lines` WRITE;
 /*!40000 ALTER TABLE `lines` DISABLE KEYS */;
+INSERT INTO `lines` VALUES (1,'A',1,5,5,'2023-01-15 03:00:17','2023-01-15 03:00:17'),(2,'B',1,5,5,'2023-01-15 03:00:20','2023-01-15 03:00:20'),(3,'C',1,5,5,'2023-01-15 03:00:23','2023-01-15 03:00:23'),(4,'D',1,5,5,'2023-01-15 03:00:28','2023-01-15 03:00:28');
 /*!40000 ALTER TABLE `lines` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -497,7 +498,7 @@ CREATE TABLE `pallet_productions` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -506,6 +507,7 @@ CREATE TABLE `pallet_productions` (
 
 LOCK TABLES `pallet_productions` WRITE;
 /*!40000 ALTER TABLE `pallet_productions` DISABLE KEYS */;
+INSERT INTO `pallet_productions` VALUES (1,'P/1','P1',0,1,NULL,1,1,NULL,NULL,5,5,'2023-01-15 02:59:57','2023-01-15 02:59:57'),(2,'P/2','P2',0,1,1,1,1,NULL,NULL,5,5,'2023-01-15 03:00:00','2023-01-15 03:00:00'),(3,'P/3','P3',0,1,1,1,1,NULL,NULL,5,5,'2023-01-15 03:00:01','2023-01-15 03:00:01'),(4,'P/4','P4',0,1,1,1,1,NULL,NULL,5,5,'2023-01-15 03:00:05','2023-01-15 03:00:05'),(5,'P/5','P5',0,1,1,1,1,NULL,NULL,5,5,'2023-01-15 03:00:07','2023-01-15 03:00:07');
 /*!40000 ALTER TABLE `pallet_productions` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -773,9 +775,9 @@ CREATE TABLE `racking_details` (
   `id_plug_sample` bigint NOT NULL,
   `id_plug_sample_detail` bigint NOT NULL,
   `id_ultraviolet` bigint NOT NULL,
-  `status_sack` bigint NOT NULL,
-  `status_merge` bigint NOT NULL,
-  `id_merger_to_pallet` bigint NOT NULL,
+  `status_sack` bigint DEFAULT NULL,
+  `status_merge` bigint DEFAULT NULL,
+  `id_merger_to_pallet` bigint DEFAULT NULL,
   `status` int NOT NULL,
   `created_by` bigint DEFAULT NULL,
   `updated_by` bigint DEFAULT NULL,
@@ -810,7 +812,7 @@ CREATE TABLE `rackings` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -819,6 +821,7 @@ CREATE TABLE `rackings` (
 
 LOCK TABLES `rackings` WRITE;
 /*!40000 ALTER TABLE `rackings` DISABLE KEYS */;
+INSERT INTO `rackings` VALUES (1,1,0,5,5,'2023-01-15 03:22:44','2023-01-15 03:22:44'),(2,2,0,5,5,'2023-01-15 03:25:13','2023-01-15 03:25:13');
 /*!40000 ALTER TABLE `rackings` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -874,7 +877,7 @@ CREATE TABLE `rapid_tests` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1001,7 +1004,7 @@ CREATE TABLE `sack_weights` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1010,6 +1013,7 @@ CREATE TABLE `sack_weights` (
 
 LOCK TABLES `sack_weights` WRITE;
 /*!40000 ALTER TABLE `sack_weights` DISABLE KEYS */;
+INSERT INTO `sack_weights` VALUES (1,0.20,1,5,5,'2023-01-15 03:00:55','2023-01-15 03:00:55'),(2,0.50,1,5,5,'2023-01-15 03:01:00','2023-01-15 03:01:00'),(3,1.00,1,5,5,'2023-01-15 03:01:02','2023-01-15 03:01:02');
 /*!40000 ALTER TABLE `sack_weights` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1065,7 +1069,7 @@ CREATE TABLE `shifts` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1074,6 +1078,7 @@ CREATE TABLE `shifts` (
 
 LOCK TABLES `shifts` WRITE;
 /*!40000 ALTER TABLE `shifts` DISABLE KEYS */;
+INSERT INTO `shifts` VALUES (1,'Shift 1','07:00:00','12:00:00',1,5,5,'2023-01-15 02:59:27','2023-01-15 02:59:27'),(2,'Shift 2','12:00:00','17:00:00',1,5,5,'2023-01-15 02:59:39','2023-01-15 02:59:39'),(3,'Shift 3','18:00:00','23:00:00',1,5,5,'2023-01-15 02:59:52','2023-01-15 02:59:52');
 /*!40000 ALTER TABLE `shifts` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1134,7 +1139,7 @@ CREATE TABLE `suppliers` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -1143,6 +1148,7 @@ CREATE TABLE `suppliers` (
 
 LOCK TABLES `suppliers` WRITE;
 /*!40000 ALTER TABLE `suppliers` DISABLE KEYS */;
+INSERT INTO `suppliers` VALUES (1,'Hendra','HDR',1,1,5,5,'2023-01-15 03:00:41','2023-01-15 03:00:41');
 /*!40000 ALTER TABLE `suppliers` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1261,7 +1267,7 @@ CREATE TABLE `users` (
 
 LOCK TABLES `users` WRITE;
 /*!40000 ALTER TABLE `users` DISABLE KEYS */;
-INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$qYBsPtOSc2auJTeFJN3zUu62TVpP0L0un6JPEBqvad4SQNvaIkih.',NULL,NULL,NULL,1,1,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$MmZc1JqrgBrJAW2KTEbU7eGHnp0fnYH86UR/M0bpssvaI/iKFBHym',NULL,NULL,NULL,2,2,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$lYRoETPLFJJL5yGIxNrqIOZgSge5rcQgBZp4ql55vtto7dUTlitCS',NULL,NULL,NULL,3,3,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$8vER8mX1sUtHEanMq12cBObNUldmQEkEtVM2jZKgd.0bAScHB3iQC',NULL,NULL,NULL,4,4,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$mTvraGGQBuP1Zjffk/fTB.9wsB3aOj6wmZNqzCfa7grg.7RoJjW2e',NULL,NULL,NULL,5,5,NULL,'2023-01-14 17:36:48','2023-01-14 17:36:48');
+INSERT INTO `users` VALUES (1,'Administrator',NULL,NULL,NULL,1,'SA','administrator@gmail.com',NULL,'$2y$10$qYBsPtOSc2auJTeFJN3zUu62TVpP0L0un6JPEBqvad4SQNvaIkih.',NULL,NULL,NULL,1,1,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(2,'Developer',NULL,NULL,NULL,1,'SA','developer@gmail.com',NULL,'$2y$10$MmZc1JqrgBrJAW2KTEbU7eGHnp0fnYH86UR/M0bpssvaI/iKFBHym',NULL,NULL,NULL,2,2,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(3,'Programmer',NULL,NULL,NULL,1,'SA','programmer@gmail.com',NULL,'$2y$10$lYRoETPLFJJL5yGIxNrqIOZgSge5rcQgBZp4ql55vtto7dUTlitCS',NULL,NULL,NULL,3,3,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(4,'User',NULL,NULL,NULL,0,'FIN','user@gmail.com',NULL,'$2y$10$8vER8mX1sUtHEanMq12cBObNUldmQEkEtVM2jZKgd.0bAScHB3iQC',NULL,NULL,NULL,4,4,NULL,'2023-01-14 17:36:47','2023-01-14 17:36:47'),(5,'Akbar Bintang Mahendra',NULL,NULL,NULL,1,'SA','akbarbintangmahendra@gmail.com',NULL,'$2y$10$mTvraGGQBuP1Zjffk/fTB.9wsB3aOj6wmZNqzCfa7grg.7RoJjW2e',NULL,NULL,NULL,5,5,'YMXaSIpJAHU661ZjBR4QJrxVsZaI4925YlvsJUF5mF4Tjs42cToMZdP5ilQJ','2023-01-14 17:36:48','2023-01-14 17:36:48');
 /*!40000 ALTER TABLE `users` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -1368,4 +1374,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-01-15  0:36:57
+-- Dump completed on 2023-01-15 10:27:21
