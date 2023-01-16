@@ -21,8 +21,13 @@ class RapidTestDetailController extends Controller
 {
     /*
         For Status in Rapid Test
+
             0 in Rapid Test
             1 in Warehouse / Racking
+
+            0 in Not Passed
+            1 in Passed
+            10 in Rapid (pass/not pass)
             99 ready for in Remaining Result
             98 in Remaining Result
     */
@@ -102,7 +107,7 @@ class RapidTestDetailController extends Controller
                 ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                 ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                 ->where('rapid_test_details.id_rapid_test', $id)
-                // ->whereNot('rapid_test_details.status_sack', 98)
+                ->whereIn('rapid_test_details.status_sack', [10, 0, 1, 99])
                 ->select('ultraviolets.label_ultraviolet', 'rapid_test_details.id', 'rapid_test_details.sack_weight', 'rapid_test_details.id_plug_sample_detail', 'rapid_test_details.id_rapid_test', 'rapid_test_details.id_ultraviolet', 'plug_sample_details.no_bagian', 'plug_sample_details.hasil_sampel', 'plug_sample_details.sampel', 'rapid_test_details.status_sack', 'rapid_test_details.status');
             return Datatables::of($dataDetailRapidTest)
                 ->addIndexColumn()
@@ -173,6 +178,7 @@ class RapidTestDetailController extends Controller
                 $updateStatusRapidTest = DB::table('rapid_tests')
                     ->where('id', $id)
                     ->where('status_rapid_test', null)
+                    ->orWhere('status_rapid_test', 10)
                     ->update([
                         'status_rapid_test' => $action,
                         'updated_by' => Auth::user()->id,
@@ -182,6 +188,7 @@ class RapidTestDetailController extends Controller
                     $updateBulkStatusRapidTest = DB::table('rapid_test_details')
                         ->where('rapid_test_details.id_rapid_test', $id)
                         ->where('status_sack', null)
+                        ->orWhere('status_sack', 10)
                         ->update([
                             'status_sack' => $action,
                             'updated_by' => Auth::user()->id,
@@ -227,16 +234,16 @@ class RapidTestDetailController extends Controller
                 $updateStatusRapidTest = DB::table('rapid_tests')
                     ->where('id', $id)
                     ->update([
-                        'status_rapid_test' => null,
+                        'status_rapid_test' => 10,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
                 $updateBulkStatusRapidTest = DB::table('rapid_test_details')
                     ->where('rapid_test_details.id_rapid_test', $id)
-                    ->whereIn('status_sack', [0, 1])
+                    ->whereIn('status_sack', [0, 1, 99, 10])
                     ->update([
                         'sack_weight' => null,
-                        'status_sack' => null,
+                        'status_sack' => 10,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
@@ -317,7 +324,7 @@ class RapidTestDetailController extends Controller
                             'id_metal_detector_detail' => $getDataSampleDetail->id,
                             'id_ultraviolet' => $getDataSampleDetail->id_ultraviolet,
                             'sack_weight' => null,
-                            'status_sack' => null,
+                            'status_sack' => 10,
                             'status' => 0,
                             'created_by' => Auth::user()->id,
                             'created_at' => Carbon::now(),
@@ -380,16 +387,27 @@ class RapidTestDetailController extends Controller
                     ->join('ultraviolets', 'ultraviolets.id', 'rapid_test_details.id_ultraviolet')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'rapid_test_details.id_plug_sample_detail')
                     ->where('rapid_test_details.id', $idDetailRapidTest)
-                    ->select('plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
+                    ->select('plug_sample_details.hasil_sampel', 'plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
-                $updateDetailRapidTest = DB::table('rapid_test_details')
-                    ->where('id', $idDetailRapidTest)
-                    ->update([
-                        'sack_weight' => $weightSack,
-                        'status_sack' => 99,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
+                if ($weightSack == $getDataDetailRapidTest->hasil_sampel) {
+                    $updateDetailRapidTest = DB::table('rapid_test_details')
+                        ->where('id', $idDetailRapidTest)
+                        ->update([
+                            'sack_weight' => $weightSack,
+                            'status_sack' => 1,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                } else {
+                    $updateDetailRapidTest = DB::table('rapid_test_details')
+                        ->where('id', $idDetailRapidTest)
+                        ->update([
+                            'sack_weight' => $weightSack,
+                            'status_sack' => 99,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                }
                 if ($updateDetailRapidTest) {
                     DB::table('histories')->insert([
                         'name_history' => 'Update Detail Rapid Test',

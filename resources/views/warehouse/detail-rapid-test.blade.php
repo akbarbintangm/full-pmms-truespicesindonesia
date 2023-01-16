@@ -119,7 +119,7 @@
                                                                 </div>
                                                                 <div class="col-lg-4">
                                                                     <div class="input-group form-control-select">
-                                                                        @if ($checkStatusDataDetailRapidTest == '')
+                                                                        @if ($checkStatusDataDetailRapidTest == '' || $checkStatusDataDetailRapidTest == 10)
                                                                             <select class="form-control form-control-lg status-action-rapid-test" data-search="on" style="cursor: pointer;">
                                                                                 <option disabled="disabled" selected="selected" value="default_option">- Pilih Status -</option>
                                                                                 <option value="0">Tidak Lolos [Reprocess]</option>
