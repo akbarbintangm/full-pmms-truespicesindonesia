@@ -4069,6 +4069,8 @@ class UltravioletController extends Controller
                                                             <option value="- Pilih Berat Karung - " selected disabled>- Pilih Berat Karung - </option>
                                                             <optgroup label="Bunga Pala / Mace"></optgroup>
                                                             <option value="10.04">10,04 Kg</option>
+                                                            <optgroup label="Nutmeg Fruit"></optgroup>
+                                                            <option value="10.05">10,05 Kg</option>
                                                             <optgroup label="Shell"></optgroup>
                                                             <option value="15">15 Kg</option>
                                                             <optgroup label="Pala"></optgroup>
