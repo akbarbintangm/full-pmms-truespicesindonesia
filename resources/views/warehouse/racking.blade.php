@@ -756,8 +756,8 @@
                             searchable: true
                         },
                         {
-                            data: 'total',
-                            name: 'total',
+                            data: 'date-movement',
+                            name: 'date-movement',
                             orderable: true,
                             searchable: true
                         },
