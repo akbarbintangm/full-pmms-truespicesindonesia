@@ -434,12 +434,24 @@
                     <div class="modal-body">
                         <div class="form-group row">
                             <div class="col-lg">
+                                <label class="form-label">Rack</label>
+                                <div class="form-control-wrap">
+                                    <select class="form-control pallet-select pallet-racking" data-search="on"></select>
+                                </div>
+                            </div>
+                            <div class="col-lg">
                                 <label class="form-label">Pallet</label>
                                 <div class="form-control-wrap">
                                     <select class="form-control pallet-select pallet-racking" data-search="on"></select>
                                 </div>
                             </div>
                         </div>
+                       <div class="form-group">
+                                        <label class="form-label">Tgl. Penempatan</label>
+                                        <div class="form-control-wrap">
+                                            <input class="edit-date-metal-detector date form-control date-picker" type="text">
+                                        </div>
+                                    </div>
                         <div class="form-group mt-3 text-right">
                             <button class="button-reset-racking btn btn-lg btn-outline-dark" data-dismiss="modal"
                                 type="button">Batal</button>
@@ -724,9 +736,22 @@
                     headers: {
                         'CSRFToken': token
                     },
-                    columns: [{
+                    columns: [
+                        {
+                            data: 'rack',
+                            name: 'rack',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'pallet',
                             name: 'pallet',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'total',
+                            name: 'total',
                             orderable: true,
                             searchable: true
                         },
