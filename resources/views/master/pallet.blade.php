@@ -248,7 +248,7 @@
                                     <span class="input-group-text"><em class="icon ni ni-hash"></em>
                                     </span>
                                 </div>
-                                <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01" readonly>
+                                <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01">
                             </div>
                         </div>
                     </div>
@@ -355,12 +355,6 @@
                         orderable: true,
                         searchable: true
                     },
-                    /* {
-                        data: 'pallet_content',
-                        name: 'pallet_productions.pallet_content',
-                        orderable: true,
-                        searchable: true
-                    }, */
                     {
                         data: 'keterangan',
                         name: 'created_by',
@@ -379,86 +373,6 @@
                 e.preventDefault();
                 lastIDPallet();
             });
-            /* $(document).on('click', '.edit-data-pallet', function(e) {
-                e.preventDefault();
-                var id = $(this).data('id');
-                var pallet_code = $(this).data('pallet_code');
-                var pallet_content = $(this).data('pallet_content');
-                $('#id').val(id);
-                $('#pallet_code_update').val(pallet_code);
-                $('#pallet_content_update').val(pallet_content);
-            });
-            $(document).on('click', '.button-update-pallet', function(e) {
-                e.preventDefault();
-                var pallet_content = $('#pallet_content_update').val();
-                var id = $('#id').val();
-                var url = '{{ route('update-pallet', ':id') }}';
-                url = url.replace(':id', id);
-                $.ajax({
-                    url: url,
-                    method: 'GET',
-                    enctype: 'multipart/form-data',
-                    _token: token,
-                    data: {
-                        id: id,
-                        pallet_content: pallet_content,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPallet();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPallet();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('#pallet_content').val('');
-                            $('#pallet_content_update').val('');
-                            $('.button-close-modal').trigger('click');
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPallet();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
-                    }
-                });
-            }); */
             $(document).on('click', '.delete-data', function(e) {
                 e.preventDefault();
                 var id = $(this).data('id');
@@ -546,14 +460,14 @@
             });
             $(document).on('click', '.button-add-pallet', function(e) {
                 e.preventDefault();
-                //var pallet_content = $('#pallet_content').val();
+                var pallet_code = $('#pallet_code').val();
                 $.ajax({
                     url: '{{ route('tambah-pallet') }}',
                     method: 'GET',
                     _token: token,
                     enctype: 'multipart/form-data',
                     data: {
-                        //pallet_content: pallet_content,
+                        pallet_code: pallet_code,
                     },
                     async: true,
                     dataType: 'json',
@@ -616,70 +530,6 @@
                 var id = $(this).data('id');
                 var url = '{{ route('print-pallet', ':id') }}';
                 url = url.replace(':id', id);
-                /* $.ajax({
-                    url: url,
-                    method: 'GET',
-                    _token: token,
-                    enctype: 'multipart/form-data',
-                    data: {
-                        id: id,
-                    },
-                    async: true,
-                    dataType: 'json',
-                    beforeSend: function() {},
-                    success: function(data) {
-                        if (data.code == 0) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPallet();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 2) {
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPallet();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'warning',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                            //error.play();
-                            //clearconsole();
-                        } else if (data.code == 1) {
-                            $('#pallet_content').val('');
-                            $('#pallet_content_update').val('');
-                            $('.button-close-modal').trigger('click');
-                            $('.table').DataTable().ajax.reload(null, false);
-                            reloadCountPallet();
-                            reloadDotsNotifications();
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'success',
-                                title: data.message,
-                                showConfirmButton: false,
-                                timer: 3000,
-                                toast: true
-                            });
-                            //success.play();
-                            //clearconsole();
-                        }
-                    },
-                    error: function(data, xhr, status, error) {
-                        errorMessageToast();
-                        //error.play();
-                        //clearconsole();
-                    }
-                }); */
-                //location.href = url;
                 centeredPopup(url, 'myWindow', '1024', '600', 'yes');
                 $('.table').DataTable().ajax.reload(null, false);
                 reloadCountPallet();

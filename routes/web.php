@@ -491,6 +491,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/metal-detector/weekly', 'get_weekly_metal_detector')->name('weekly-metal-detector');
         Route::get('/metal-detector/monthly', 'get_monthly_metal_detector')->name('monthly-metal-detector');
         Route::get('/metal-detector/shift', 'get_shift_metal_detector')->name('shift-metal-detector');
+        Route::get('/metal-detector/supervisor', 'get_supervisor_metal_detector')->name('supervisor-metal-detector');
         Route::get('/metal-detector/pallet', 'get_pallet_metal_detector')->name('pallet-metal-detector');
         Route::get('/metal-detector/add', 'add_metal_detector')->name('add-metal-detector');
         Route::get('/metal-detector/{id}/update', 'update_metal_detector')->name('update-metal-detector');

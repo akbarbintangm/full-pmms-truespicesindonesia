@@ -45,37 +45,28 @@
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"
-                                                href="#"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown" href="#"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                     <li class="nk-block-tools-opt">
-                                                        <button class="btn btn-primary" data-target="#modal-add"
-                                                            data-toggle="modal" type="button"><em
-                                                                class="icon ni ni-plus-c"></em><span>Buat
+                                                        <button class="btn btn-primary" data-target="#modal-add" data-toggle="modal" type="button"><em class="icon ni ni-plus-c"></em><span>Buat
                                                                 Form</span>
                                                         </button>
                                                     </li>
                                                     <li>
                                                         <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white"
-                                                                data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
+                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
                                                                 </em>Export</a>
                                                             <div class="dropdown-menu">
                                                                 <ul class="link-list-opt">
-                                                                    <li><a data-target="#print-global"
-                                                                            data-toggle="modal"><span>Global</span></a>
+                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a>
                                                                     </li>
-                                                                    <li><a data-target="#print-summary"
-                                                                            data-toggle="modal"><span>Summary</span></a>
+                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a>
                                                                     </li>
                                                                 </ul>
                                                             </div>
@@ -102,8 +93,7 @@
                                                         <div class="data-group">
                                                             <div class="amount count-total-metal-detector">0</div>
                                                             <div class="nk-ecwg6-ck">
-                                                                <canvas class="ecommerce-line-chart-s3"
-                                                                    id="todayOrders"></canvas>
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -116,23 +106,19 @@
                                             <div class="card-inner table-responsive-xl">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active all" data-toggle="tab"
-                                                            href="#all">All</a>
+                                                        <a class="nav-link active all" data-toggle="tab" href="#all">All</a>
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link today" data-toggle="tab" href="#today">Today</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link yesterday" data-toggle="tab"
-                                                            href="#yesterday">Yesterday</a>
+                                                        <a class="nav-link yesterday" data-toggle="tab" href="#yesterday">Yesterday</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link weekly" data-toggle="tab"
-                                                            href="#weekly">Weekly</a>
+                                                        <a class="nav-link weekly" data-toggle="tab" href="#weekly">Weekly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link monthly" data-toggle="tab"
-                                                            href="#monthly">Monthly</a>
+                                                        <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -142,7 +128,9 @@
                                                                 <tr>
                                                                     <th>Pallet</th>
                                                                     <th>Shift</th>
+                                                                    <th>Tanggal</th>
                                                                     <th>Total Karung</th>
+                                                                    <th>Supervisor</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -156,7 +144,9 @@
                                                                 <tr>
                                                                     <th>Pallet</th>
                                                                     <th>Shift</th>
+                                                                    <th>Tanggal</th>
                                                                     <th>Total Karung</th>
+                                                                    <th>Supervisor</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -170,7 +160,9 @@
                                                                 <tr>
                                                                     <th>Pallet</th>
                                                                     <th>Shift</th>
+                                                                    <th>Tanggal</th>
                                                                     <th>Total Karung</th>
+                                                                    <th>Supervisor</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -184,7 +176,9 @@
                                                                 <tr>
                                                                     <th>Pallet</th>
                                                                     <th>Shift</th>
+                                                                    <th>Tanggal</th>
                                                                     <th>Total Karung</th>
+                                                                    <th>Supervisor</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -198,7 +192,9 @@
                                                                 <tr>
                                                                     <th>Pallet</th>
                                                                     <th>Shift</th>
+                                                                    <th>Tanggal</th>
                                                                     <th>Total Karung</th>
+                                                                    <th>Supervisor</th>
                                                                     <th>Keterangan</th>
                                                                     <th>Aksi</th>
                                                                 </tr>
@@ -230,23 +226,39 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-group row">
-                        <div class="col-xl-6 col-sm-6">
+                        <div class="col-lg">
                             <label class="form-label">Pallet</label>
                             <div class="form-control-wrap">
-                                <select class="form-control pallet-select pallet-metal-detector"
-                                    data-search="on"></select>
+                                <select class="form-control pallet-select pallet-metal-detector" data-search="on"></select>
                             </div>
                         </div>
-                        <div class="col-xl-6 col-sm-6">
+                        <div class="col-lg">
                             <label class="form-label">Shift</label>
                             <div class="form-control-wrap">
                                 <select class="form-control shift-select shift-metal-detector" data-search="on"></select>
                             </div>
                         </div>
                     </div>
+                    <div class="form-group row">
+                        <div class="col-lg">
+                            <div class="form-group">
+                                <label class="form-label">Tgl. Metal Detector</label>
+                                <div class="form-control-wrap">
+                                    <input class="date-metal-detector date form-control date-picker" type="text">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg">
+                            <div class="form-group">
+                                <label class="form-label">Supervisor</label>
+                                <div class="form-control-wrap">
+                                    <select class="supervisor-select supervisor-metal-detector form-control" data-search="on"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal"
-                            type="button">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
                         <button class="button-reset-metal-detector btn btn-lg btn-dark" type="reset">Reset</button>
                         <button class="button-save-metal-detector btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
@@ -286,6 +298,20 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="form-group row">
+                                <div class="col-xl-6 col-sm-6">
+                                    <label class="form-label">Tgl. Metal Detector</label>
+                                    <div class="form-control-wrap">
+                                        <input class="form-control old-date" readonly type="text">
+                                    </div>
+                                </div>
+                                <div class="col-xl-6 col-sm-6">
+                                    <label class="form-label">Supervisor</label>
+                                    <div class="form-control-wrap">
+                                        <input class="form-control old-supervisor" readonly type="text">
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="card card-bordered">
@@ -295,15 +321,31 @@
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Pallet</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-control pallet-select edit-pallet-metal-detector"
-                                            data-search="on"></select>
+                                        <select class="form-control pallet-select edit-pallet-metal-detector" data-search="on"></select>
                                     </div>
                                 </div>
                                 <div class="col-xl-6 col-sm-6">
                                     <label class="form-label">Shift</label>
                                     <div class="form-control-wrap">
-                                        <select class="form-control shift-select edit-shift-metal-detector"
-                                            data-search="on"></select>
+                                        <select class="form-control shift-select edit-shift-metal-detector" data-search="on"></select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label">Tgl. Metal Detector</label>
+                                        <div class="form-control-wrap">
+                                            <input class="edit-date-metal-detector date form-control date-picker" type="text">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg">
+                                    <div class="form-group">
+                                        <label class="form-label">Supervisor</label>
+                                        <div class="form-control-wrap">
+                                            <select class="edit-supervisor-select supervisor-select supervisor-metal-detector form-control" data-search="on"></select>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -311,8 +353,7 @@
                     </div>
                     <div class="dropdown-divider"></div>
                     <div class="form-group mt-3 text-right">
-                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal"
-                            type="button">Batal</button>
+                        <button class="button-reset-metal-detector btn btn-lg btn-outline-dark" data-dismiss="modal" type="button">Batal</button>
                         <button class="button-reset-metal-detector btn btn-lg btn-dark" type="reset">Reset</button>
                         <button class="button-update-metal-detector btn btn-lg btn-primary" type="submit">Simpan</button>
                     </div>
@@ -363,8 +404,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -446,8 +486,7 @@
                             </div> --}}
                             <div class="col">
                                 <div class="form-group mt-3 text-right">
-                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -473,11 +512,16 @@
             $('.shift-select').removeAttr('disabled', 'disabled');
             $('.old-id-metal-detector').val('');
             $('.old-shift').val('');
-            $('.old-pallet-detector').val('');
+            $('.old-pallet').val('');
+            $('.old-date').val('');
+            $('.old-supervisor').val('');
+            $('.edit-date-metal-detector').val('').removeAttr('disabled', 'disabled');
             $('.edit-pallet-metal-detector').val(null).trigger("change");
             $('.edit-pallet-metal-detector').removeAttr('disabled', 'disabled');
             $('.edit-shift-metal-detector').val(null).trigger("change");
             $('.edit-shift-metal-detector').removeAttr('disabled', 'disabled');
+            $('.edit-supervisor-metal-detector').val(null).trigger("change");
+            $('.edit-supervisor-metal-detector').removeAttr('disabled', 'disabled');
             //$('.button-save-metal-detector').removeAttr('data-action');
         }
 
@@ -518,6 +562,25 @@
             });
             var token = '{{ Session::token() }}';
             reloadCountMetalDetector();
+            $('.supervisor-select').select2({
+                placeholder: 'Pilih Supervisor',
+                ajax: {
+                    url: '{{ route('supervisor-metal-detector') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
             $('.shift-select').select2({
                 placeholder: 'Pilih Shift',
                 ajax: {
@@ -577,8 +640,20 @@
                         searchable: true
                     },
                     {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'supervisor',
+                        name: 'supervisor',
                         orderable: true,
                         searchable: true
                     },
@@ -617,8 +692,20 @@
                         searchable: true
                     },
                     {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'supervisor',
+                        name: 'supervisor',
                         orderable: true,
                         searchable: true
                     },
@@ -657,8 +744,20 @@
                         searchable: true
                     },
                     {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'supervisor',
+                        name: 'supervisor',
                         orderable: true,
                         searchable: true
                     },
@@ -697,8 +796,20 @@
                         searchable: true
                     },
                     {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'supervisor',
+                        name: 'supervisor',
                         orderable: true,
                         searchable: true
                     },
@@ -737,8 +848,20 @@
                         searchable: true
                     },
                     {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'supervisor',
+                        name: 'supervisor',
                         orderable: true,
                         searchable: true
                     },
@@ -764,6 +887,8 @@
                 e.preventDefault();
                 var pallet = $('.pallet-metal-detector').val();
                 var shift = $('.shift-metal-detector').val();
+                var supervisor = $('.supervisor-metal-detector').val();
+                var date = $('.date-metal-detector').val();
                 $.ajax({
                     url: '{{ route('add-metal-detector') }}',
                     method: 'GET',
@@ -771,6 +896,8 @@
                     data: {
                         pallet: pallet,
                         shift: shift,
+                        date: date,
+                        supervisor: supervisor,
                     },
                     async: true,
                     dataType: 'json',
@@ -827,16 +954,22 @@
                 var id = $(this).data('id');
                 var shift = $(this).data('shift');
                 var pallet = $(this).data('pallet');
+                var date = $(this).data('date');
+                var supervisor = $(this).data('supervisor');
                 resetInputForm();
                 $('.old-id-metal-detector').val(id);
                 $('.old-shift').val(shift);
                 $('.old-pallet').val(pallet);
+                $('.old-date').val(date);
+                $('.old-supervisor').val(supervisor);
             });
             $(document).on('click', '.button-update-metal-detector', function(e) {
                 e.preventDefault();
                 var id = $('.old-id-metal-detector').val();
                 var shift = $('.edit-shift-metal-detector').val();
                 var pallet = $('.edit-pallet-metal-detector').val();
+                var supervisor = $('.edit-supervisor-metal-detector').val();
+                var date = $('.edit-date-metal-detector').val();
                 var url = '{{ route('update-metal-detector', ['id' => ':id']) }}';
                 url = url.replace(':id', id);
                 $.ajax({
@@ -846,7 +979,9 @@
                     data: {
                         id: id,
                         shift: shift,
-                        pallet: pallet
+                        pallet: pallet,
+                        date: date,
+                        supervisor: supervisor,
                     },
                     async: true,
                     dataType: 'json',
@@ -923,7 +1058,7 @@
                             success: function(data) {
                                 if (data.code == 0) {
                                     $('.table-all').DataTable().ajax.reload(null,
-                                    false);
+                                        false);
                                     $('.table-today').DataTable().ajax.reload(null,
                                         false);
                                     $('.table-yesterday').DataTable().ajax.reload(null,
@@ -945,7 +1080,7 @@
                                     //clearconsole();
                                 } else if (data.code == 1) {
                                     $('.table-all').DataTable().ajax.reload(null,
-                                    false);
+                                        false);
                                     $('.table-today').DataTable().ajax.reload(null,
                                         false);
                                     $('.table-yesterday').DataTable().ajax.reload(null,

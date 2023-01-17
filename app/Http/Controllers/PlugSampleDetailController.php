@@ -298,7 +298,7 @@ class PlugSampleDetailController extends Controller
                 $updateDetailSample = DB::table('plug_sample_details')
                     ->where('id', $idDetailPlugSample)
                     ->update([
-                        'sampel' => 0,
+                        'sampel' => null,
                         'hasil_sampel' => 0,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
