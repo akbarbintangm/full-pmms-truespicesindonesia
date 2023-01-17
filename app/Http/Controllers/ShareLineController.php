@@ -1752,8 +1752,8 @@ class ShareLineController extends Controller
                     $pluckShift = '1';
                     $replaceLabel = str_replace(['/'], '.', $getDataUVFinish->label_ultraviolet);
                     $explodedLabel = explode('.', $replaceLabel);
-                    $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-                    $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+                    $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine ;
+                    $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
                     $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
                 }
             }
@@ -2039,8 +2039,8 @@ class ShareLineController extends Controller
             $newDate = date('dmy', strtotime(Carbon::now()));
             $replaceLabel = str_replace(['/'], '.', $getDataUVReject->label_ultraviolet);
             $explodedLabel = explode('.', $replaceLabel);
-            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine ;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine ;
             $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
@@ -2235,6 +2235,7 @@ class ShareLineController extends Controller
         if ($request->ajax()) {
             $product = $request['product'];
             $weight = $request['weight'];
+            $newDate = date('dmy', strtotime(Carbon::now()));
             $getDataUVSortingCutting = DB::table('ultraviolets')
                 //->where('ultraviolets.status', 0)
                 //->where('ultraviolets.status_sample', 0)
@@ -2267,8 +2268,8 @@ class ShareLineController extends Controller
             $pluckShift = '1';
             $replaceLabel = str_replace(['/'], '.', $getDataUVSortingCutting->label_ultraviolet);
             $explodedLabel = explode('.', $replaceLabel);
-            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine . $setCodeIO . '.' . $pluckShift;
-            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine . $setCodeIO . $pluckShift;
+            $labelUltravioletSH = $explodedLabel[0] . '.' . $explodedLabel[1] . '.' . $explodedLabel[2] . '.' . $explodedLabel[3] . '/' . $newDate . '/' . $pluckShareLine;
+            $labelUltravioletBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3] . $newDate . $pluckShareLine;
             $labelSampleBarcodeSH = $explodedLabel[0] . $explodedLabel[1] . $explodedLabel[2] . $explodedLabel[3];
             $checkDataSHReject = DB::table('ultraviolets')
                 ->select('ultraviolets.*')
