@@ -319,8 +319,10 @@
                                                             <table class="w-100 table-all table">
                                                                 <thead>
                                                                     <tr>
+                                                                        <th>Kode Rak</th>
                                                                         <th>Pallet</th>
                                                                         <th>Total Karung</th>
+                                                                        <th>Tgl. Pemindahan</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
