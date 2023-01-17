@@ -387,47 +387,55 @@ class RackingController extends Controller
     public function destroy_racking(Request $request, $id)
     {
         if ($request->ajax()) {
-            $getDataRacking = DB::table('rackings')
-                ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at')
-                ->where('rackings.id', $id)
-                ->first();
-            $getDataDetailRacking = DB::table('racking_details')
-                ->join('rackings', 'rackings.id', 'racking_details.id_racking')
-                ->select('*')
+            $checkDataAuthrorityProduct = DB::table('authority_products')
                 ->where('id_racking', $id)
-                ->get();
-            foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
-                $updateUV = DB::table('rapid_test_details')
-                    ->where('id_rapid_test', $getDataDetailRacking->id_rapid_test)
-                    ->where('id', $getDataDetailRacking->id_rapid_test_detail)
-                    ->update([
-                        'status' => 0,
+                ->select('*')
+                ->first();
+            if (!$checkDataAuthrorityProduct) {
+                $getDataRacking = DB::table('rackings')
+                    ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
+                    ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at')
+                    ->where('rackings.id', $id)
+                    ->first();
+                $getDataDetailRacking = DB::table('racking_details')
+                    ->join('rackings', 'rackings.id', 'racking_details.id_racking')
+                    ->select('*')
+                    ->where('id_racking', $id)
+                    ->get();
+                foreach ($getDataDetailRacking as $key => $getDataDetailRacking) {
+                    $updateUV = DB::table('rapid_test_details')
+                        ->where('id_rapid_test', $getDataDetailRacking->id_rapid_test)
+                        ->where('id', $getDataDetailRacking->id_rapid_test_detail)
+                        ->update([
+                            'status' => 0,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                }
+                $deleteRacking = DB::table('rackings')
+                    ->where('id', $id)
+                    ->delete();
+                $deleteRackingDetail = DB::table('racking_details')
+                    ->where('id_racking', $id)
+                    ->delete();
+                if ($deleteRacking || $deleteRackingDetail) {
+                    DB::table('histories')->insert([
+                        'name_history' => 'Delete Racking',
+                        'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-            }
-            $deleteRacking = DB::table('rackings')
-                ->where('id', $id)
-                ->delete();
-            $deleteRackingDetail = DB::table('racking_details')
-                ->where('id_racking', $id)
-                ->delete();
-            if ($deleteRacking || $deleteRackingDetail) {
-                DB::table('histories')->insert([
-                    'name_history' => 'Delete Racking',
-                    'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code,
-                    'alert_history' => 'danger',
-                    'action_history' => 'trash',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now(),
-                ]);
-                return json_encode(['code' => 1, 'message' => 'Hapus Racking Berhasil']);
-            } else {
-                return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal.']);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Racking Berhasil']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Hapus Racking gagal.']);
+                }
+            } elseif ($checkDataAuthrorityProduct) {
+                return json_encode(['code' => 0, 'message' => 'Data Racking Ada di OKKPD!']);
             }
         } else {
             return redirect()

@@ -510,6 +510,9 @@
             $('.pallet-select').removeAttr('disabled', 'disabled');
             $('.shift-select').val(null).trigger("change");
             $('.shift-select').removeAttr('disabled', 'disabled');
+            $('.supervisor-select').val(null).trigger("change");
+            $('.supervisor-select').removeAttr('disabled', 'disabled');
+            $('.date-metal-detector').val('').removeAttr('disabled', 'disabled');
             $('.old-id-metal-detector').val('');
             $('.old-shift').val('');
             $('.old-pallet').val('');

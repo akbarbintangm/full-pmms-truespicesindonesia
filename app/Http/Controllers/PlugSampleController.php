@@ -700,47 +700,73 @@ class PlugSampleController extends Controller
     public function destroy_plug_sample(Request $request, $id)
     {
         if ($request->ajax()) {
-            $getDataSample = DB::table('plug_samples')
-                ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                ->select('plug_samples.id', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at')
-                ->where('plug_samples.id', $id)
-                ->first();
-            $getDataDetailSample = DB::table('plug_sample_details')
-                ->join('plug_samples', 'plug_samples.id', 'plug_sample_details.id_plug_sample')
-                ->select('*')
+            $checkDataMetalDetector = DB::table('metal_detector_details')
                 ->where('id_plug_sample', $id)
-                ->get();
-            foreach ($getDataDetailSample as $key => $getDataDetailSample) {
-                $updateUV = DB::table('ultraviolets')
-                    ->where('id', $getDataDetailSample->id_ultraviolet)
-                    ->update([
-                        'status' => 0,
-                        'status_sample' => 0,
+                ->select('*')
+                ->first();
+            $checkDataRapidTest = DB::table('rapid_test_details')
+                ->where('id_plug_sample', $id)
+                ->select('*')
+                ->first();
+            $checkDataRacking = DB::table('rackings')
+                ->where('id_plug_sample', $id)
+                ->select('*')
+                ->first();
+            $checkDataAuthrorityProduct = DB::table('authority_products')
+                ->where('id_plug_sample', $id)
+                ->select('*')
+                ->first();
+            if (!$checkDataMetalDetector || !$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
+                $getDataSample = DB::table('plug_samples')
+                    ->join('shifts', 'shifts.id', 'plug_samples.shift')
+                    ->select('plug_samples.id', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at')
+                    ->where('plug_samples.id', $id)
+                    ->first();
+                $getDataDetailSample = DB::table('plug_sample_details')
+                    ->join('plug_samples', 'plug_samples.id', 'plug_sample_details.id_plug_sample')
+                    ->select('*')
+                    ->where('id_plug_sample', $id)
+                    ->get();
+                foreach ($getDataDetailSample as $key => $getDataDetailSample) {
+                    $updateUV = DB::table('ultraviolets')
+                        ->where('id', $getDataDetailSample->id_ultraviolet)
+                        ->update([
+                            'status' => 0,
+                            'status_sample' => 0,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
+                }
+                $deleteSample = DB::table('plug_samples')
+                    ->where('id', $id)
+                    ->delete();
+                $deleteSampleDetail = DB::table('plug_sample_details')
+                    ->where('id_plug_sample', $id)
+                    ->delete();
+                if ($deleteSample || $deleteSampleDetail) {
+                    DB::table('histories')->insert([
+                        'name_history' => 'Delete Sample',
+                        'content_history' => 'Hapus Sample Berhasil - ' . $getDataSample->shift . ' - ' . $getDataSample->date_sample,
+                        'alert_history' => 'danger',
+                        'action_history' => 'trash',
+                        'status' => 1,
+                        'created_by' => Auth::user()->id,
+                        'created_at' => Carbon::now(),
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
-            }
-            $deleteSample = DB::table('plug_samples')
-                ->where('id', $id)
-                ->delete();
-            $deleteSampleDetail = DB::table('plug_sample_details')
-                ->where('id_plug_sample', $id)
-                ->delete();
-            if ($deleteSample || $deleteSampleDetail) {
-                DB::table('histories')->insert([
-                    'name_history' => 'Delete Sample',
-                    'content_history' => 'Hapus Sample Berhasil - ' . $getDataSample->shift . ' - ' . $getDataSample->date_sample,
-                    'alert_history' => 'danger',
-                    'action_history' => 'trash',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now(),
-                ]);
-                return json_encode(['code' => 1, 'message' => 'Hapus Sample Berhasil']);
-            } else {
-                return json_encode(['code' => 0, 'message' => 'Hapus Sample gagal.']);
+                    return json_encode(['code' => 1, 'message' => 'Hapus Sample Berhasil']);
+                } else {
+                    return json_encode(['code' => 0, 'message' => 'Hapus Sample gagal.']);
+                }
+            } elseif ($checkDataMetalDetector) {
+                return json_encode(['code' => 0, 'message' => 'Data Sample Ada di Metal Detector!']);
+            } elseif ($checkDataRapidTest) {
+                return json_encode(['code' => 0, 'message' => 'Data Sample Ada di Rapid Test!']);
+            } elseif ($checkDataRacking) {
+                return json_encode(['code' => 0, 'message' => 'Data Sample Ada di Racking!']);
+            } elseif ($checkDataAuthrorityProduct) {
+                return json_encode(['code' => 0, 'message' => 'Data Sample Ada di OKKPD!']);
             }
         } else {
             return redirect()
