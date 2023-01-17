@@ -53,6 +53,12 @@
                                                             <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
+                                                    <li>
+                                                        <div class="drodown">
+                                                            <a class="btn btn-secondary text-white" data-target="#print-perpallet" data-toggle="modal"><em class="icon ni ni-printer mr-2">
+                                                                </em>Export</a>
+                                                        </div>
+                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -71,7 +77,6 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">{{ $dataMetalDetector->pallet_code }}</h5>
                                                                 <p class="card-text"><em class="icon ni ni-clock mr-2"></em>{{ $dataMetalDetector->shift }}
                                                                 </p>
                                                             </div>
@@ -163,6 +168,45 @@
             </div>
         </div>
         @include('layouts.footer')
+    </div>
+
+    <div class="modal fade" id="print-perpallet">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Laporan Metal Detector</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form class="form-validate is-alter">
+                        <div class="form-group">
+                            <label class="form-label">Cetak Laporan Pallet <span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>{{ $dataMetalDetector->pallet_code }}</span>
+                                ini?</label>
+                        </div>
+                        <div class="row text-right">
+                            <div class="col"></div>
+                            <div class="col"></div>
+                            {{-- <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn btn-lg btn-danger"><em class="icon ni ni-file-pdf mr-2"></em>PDF</button>
+                                </div>
+                            </div> --}}
+                            <div class="col">
+                                <div class="form-group text-right mt-3">
+                                    <button type="submit" class="btn-print-md btn btn-lg btn-success"><em
+                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
     </div>
 @endsection
 
@@ -547,6 +591,33 @@
                         errorMessageToast();
                         //clearconsole();
                     }
+                });
+            });
+
+            $(document).on('click', '.btn-print-md', function(e) {
+                e.preventDefault();
+               
+                var url =
+                    '{{ route('metal-detector-report') }}';
+                
+                location.href = url;
+                $('.button-close-modal').trigger('click');
+                $('.table-finish').DataTable().ajax.reload(null, false);
+                $('.table-reject').DataTable().ajax.reload(null, false);
+                $('.table-susut').DataTable().ajax.reload(null, false);
+                reloadCountSorting();
+                reloadSumCrackingSorting();
+                reloadSumFinishSorting();
+                reloadSumRejectSorting();
+                reloadSumShrinkSorting();
+                reloadDotsNotifications();
+                Swal.fire({
+                    position: 'top-end',
+                    icon: 'success',
+                    title: 'Print Report Berhasil',
+                    showConfirmButton: false,
+                    timer: 3000,
+                    toast: true
                 });
             });
         });

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Pallet
+    Storage
 @endsection
 
 @section('body')
@@ -37,7 +37,7 @@
                             <div class="nk-block-head nk-block-head-sm">
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
-                                        <h3 class="nk-block-title page-title">Data Pallet</h3>
+                                        <h3 class="nk-block-title page-title">Data Storage</h3>
                                         <div class="nk-block-des text-soft">
                                         </div>
                                     </div>
@@ -134,12 +134,12 @@
                                             <div class="card-inner">
                                                 <ul class="nav nav-tabs">
                                                     <li class="nav-item">
-                                                        <a class="nav-link active tab-pallet-toggler" data-toggle="tab" href="#tab-pallet">Produksi</a>
+                                                        <a class="nav-link active tab-pallet-toggler" data-toggle="tab" href="#tab-pallet">Pallet</a>
                                                     </li>
-                                                    {{-- <li class="nav-item">
+                                                    <li class="nav-item">
                                                         <a class="nav-link tab-warehouse-toggler" data-toggle="tab"
-                                                            href="#tab-reject">Warehouse</a>
-                                                    </li> --}}
+                                                            href="#tab-rak">Rack</a>
+                                                    </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane active" id="tab-pallet">
@@ -164,8 +164,8 @@
                                                             </table>
                                                         </div>
                                                     </div>
-                                                    {{-- <div class="tab-pane" id="tab-warehouse">
-                                                        <button type="button" data-toggle="modal" data-target="#modal-add-warehouse" class="btn btn-primary float-lg-right mb-3"><em
+                                                    <div class="tab-pane" id="tab-rak">
+                                                        <button type="button" data-toggle="modal" data-target="#modal-add-rack" class="btn btn-primary float-lg-right mb-3"><em
                                                                 class="icon ni ni-plus-c"></em><span>Tambah Rak</span>
                                                         </button>
                                                         <div class="table-responsive-xl">
@@ -216,7 +216,7 @@
                                                                 </tbody>
                                                             </table>
                                                         </div>
-                                                    </div> --}}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -249,6 +249,38 @@
                                     </span>
                                 </div>
                                 <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="P/01">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group text-right mt-3">
+                        <button type="reset" data-dismiss="modal" class="btn btn-lg btn-outline-dark">Batal</button>
+                        <button type="submit" class="button-add-pallet btn btn-lg btn-primary">Simpan</button>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modal-add-rack">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Rack</h5>
+                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                        <em class="icon ni ni-cross"></em>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-control-wrap row">
+                        <div class="col-lg">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><em class="icon ni ni-hash"></em>
+                                    </span>
+                                </div>
+                                <input autocomplete="off" type="text" name="pallet_code" id="pallet_code" class="form-control" placeholder="I-A1">
                             </div>
                         </div>
                     </div>

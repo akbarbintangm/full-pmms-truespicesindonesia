@@ -58,20 +58,7 @@
                                                                 Form</span>
                                                         </button>
                                                     </li>
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-secondary text-white" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
-                                                                </em>Export</a>
-                                                            <div class="dropdown-menu">
-                                                                <ul class="link-list-opt">
-                                                                    <li><a data-target="#print-global" data-toggle="modal"><span>Global</span></a>
-                                                                    </li>
-                                                                    <li><a data-target="#print-summary" data-toggle="modal"><span>Summary</span></a>
-                                                                    </li>
-                                                                </ul>
-                                                            </div>
-                                                        </div>
-                                                    </li>
+                                                    
                                                 </ul>
                                             </div>
                                         </div>
@@ -365,139 +352,9 @@
         </div>
     </div>
 
-    <div class="modal fade" id="print-global">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Report Incoming Bahan Baku - Global</h5>
-                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="form-group">
-                            <label class="form-label">No. PO / Label</label>
-                            <div class="form-control-wrap">
-                                <select class="label-select label-select-global form-control" data-search="on">
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Tanggal Kedatangan</label>
-                            <div class="input-group form-control-wrap">
-                                <div class="input-daterange date-picker-range input-group">
-                                    <input autocomplete="off" class="date-start form-control" type="text">
-                                    <div class="input-group-addon">TO</div>
-                                    <input autocomplete="off" class="date-end form-control" type="text">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row text-right">
-                            <div class="col"></div>
-                            <div class="col"></div>
-                            {{-- <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
-                                </div>
-                            </div> --}}
-                            <div class="col">
-                                <div class="form-group mt-3 text-right">
-                                    <button class="btn-global-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 
-    <div class="modal fade" id="print-summary">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Report Incoming Bahan Baku - Summary</h5>
-                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
-                        <em class="icon ni ni-cross"></em>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form class="form-validate is-alter">
-                        <div class="form-group">
-                            <label class="form-label">No. PO / Label</label>
-                            <div class="form-control-wrap">
-                                <select class="label-select label-select-summary form-control" data-search="on"></select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg">
-                                <div class="form-group">
-                                    <label class="form-label">Tanggal Kedatangan</label>
-                                    <div class="form-control-wrap">
-                                        <input class="date form-control date-picker" type="text">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg">
-                                <div class="form-group">
-                                    <label class="form-label">Berat Estimasi</label>
-                                    <div class="form-control-wrap">
-                                        <div class="input-group mb-3">
-                                            <input class="estimation-number form-control" type="number">
-                                            <div class="input-group-append">
-                                                <span class="input-group-text" id="basic-addon2">Kg</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg">
-                                <div class="form-group">
-                                    <label class="form-label">No. Plat Truk</label>
-                                    <div class="form-control-wrap">
-                                        <input class="truck-number form-control" type="text">
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg">
-                                <div class="form-group">
-                                    <label class="form-label">No. Container</label>
-                                    <div class="form-control-wrap">
-                                        <input class="form-control container" type="text">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row text-right">
-                            <div class="col"></div>
-                            <div class="col"></div>
-                            {{-- <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn btn-lg btn-danger"><em
-                                            class="icon ni ni-file-pdf mr-2"></em>PDF</button>
-                                </div>
-                            </div> --}}
-                            <div class="col">
-                                <div class="form-group mt-3 text-right">
-                                    <button class="btn-summary-print btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div class="modal-footer bg-light">
-                    <p class="text-left">&copy; 2019 TruSpices Indonesia. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+    
 @endsection
 
 @section('script')

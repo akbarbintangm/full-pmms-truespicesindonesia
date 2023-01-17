@@ -17,6 +17,7 @@ use App\Exports\LabelY;
 use App\Exports\LabelY_by_product;
 use App\Exports\LabelYZ;
 use App\Exports\LabelZ;
+use App\Exports\MetalDetectorReports;
 use App\Exports\ProductionReportsSummary;
 use App\Exports\ProductionReportsSummaryPO;
 use Illuminate\Http\Request;
@@ -199,5 +200,17 @@ class ReportController extends Controller
         $date = date('Y-m-d', strtotime($request['date']));
         $printExcel = (new WIPReports)->wip($request['wip'])->date($date)->download('Laporan Pallet - '.$replaceCodePallet.'.xlsx');
         if($printExcel) { return $printExcel; }
+    }
+
+    public function metal_detector_report(Request $request)
+    {
+        // $fetchIDPallet = DB::table('work_in_progress')->where('id', $request['wip'])->pluck('id_pallet_production')->first();
+        // $fetchCodePallet = DB::table('pallet_productions')->where('id', $fetchIDPallet)->pluck('pallet_code')->first();
+        // $replaceCodePallet = str_replace('/', '-', $fetchCodePallet);
+        // $date = date('Y-m-d', strtotime($request['date']));
+        $printExcel = (new MetalDetectorReports)->download('Laporan Metal Detector.xlsx');
+        if ($printExcel) {
+            return $printExcel;
+        }
     }
 }

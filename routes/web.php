@@ -617,7 +617,7 @@ Route::middleware(['auth'])->group(function () {
         /* Plug Sample */
         // Route::get('/reports/plug-sample/global', 'plug_sample_report')->name('plug-sample-report');
         /* Metal Detector */
-        // Route::get('/reports/metal-detector/global', 'metal_detector_report')->name('metal-detector-report');
+        Route::get('/reports/metal-detector/global', 'metal_detector_report')->name('metal-detector-report');
         /* Rapid Test */
         // Route::get('/reports/rapid-test/global', 'rapid_test_report')->name('rapid-test-report');
         /* Racking */
