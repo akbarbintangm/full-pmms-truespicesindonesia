@@ -58,7 +58,7 @@
                                                                 Form</span>
                                                         </button>
                                                     </li>
-                                                    
+
                                                 </ul>
                                             </div>
                                         </div>
@@ -106,6 +106,9 @@
                                                     </li>
                                                     <li class="nav-item">
                                                         <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
+                                                    </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link history" data-toggle="tab" href="#history">History</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">
@@ -175,6 +178,22 @@
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="monthly">
                                                         <table class="w-100 table-monthly table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Pallet</th>
+                                                                    <th>Shift</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Total Karung</th>
+                                                                    <th>Supervisor</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Aksi</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="history">
+                                                        <table class="w-100 table-history table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
@@ -351,10 +370,6 @@
             </div>
         </div>
     </div>
-
-    
-
-    
 @endsection
 
 @section('script')
@@ -478,6 +493,58 @@
                     },
                     cache: true
                 }
+            });
+            var table_metal_detector_history = $('.table-history').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('history-metal-detector') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'supervisor',
+                        name: 'supervisor',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
             });
             var table_metal_detector_all = $('.table-all').DataTable({
                 autoWidth: true,
@@ -769,6 +836,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountMetalDetector();
                             Swal.fire({
                                 position: 'top-end',
@@ -786,6 +854,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountMetalDetector();
                             resetInputForm();
                             reloadDotsNotifications();
@@ -853,6 +922,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountMetalDetector();
                             Swal.fire({
                                 position: 'top-end',
@@ -870,6 +940,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountMetalDetector();
                             resetInputForm();
                             reloadDotsNotifications();
@@ -917,16 +988,12 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountMetalDetector();
                                     Swal.fire({
                                         position: 'top-end',
@@ -939,16 +1006,12 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountMetalDetector();
                                     resetInputForm();
                                     reloadDotsNotifications();
@@ -972,7 +1035,7 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        reloadCountTransferProduction();
+                        reloadCountMetalDetector();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',

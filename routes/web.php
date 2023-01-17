@@ -485,6 +485,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(MetalDetectorController::class)->group(function () {
         Route::get('/metal-detector', 'index')->name('metal-detector');
         Route::get('/metal-detector/count', 'get_count_metal_detector')->name('count-metal-detector');
+        Route::get('/metal-detector/history', 'get_history_metal_detector')->name('history-metal-detector');
         Route::get('/metal-detector/all', 'get_all_metal_detector')->name('all-metal-detector');
         Route::get('/metal-detector/today', 'get_today_metal_detector')->name('today-metal-detector');
         Route::get('/metal-detector/yesterday', 'get_yesterday_metal_detector')->name('yesterday-metal-detector');
@@ -501,6 +502,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(MetalDetectorDetailController::class)->group(function () {
         Route::get('/metal-detector/{id}/detail', 'index')->name('detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/count', 'get_count_detail_metal_detector')->name('count-detail-metal-detector');
+        Route::get('/metal-detector/{id}/detail-metal-detector/finish', 'finish_detail_metal_detector')->name('finish-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/all', 'all_detail_metal_detector')->name('all-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/add', 'add_detail_metal_detector')->name('add-detail-metal-detector');
         Route::get('/metal-detector/{id}/detail-metal-detector/{sid}/update', 'update_detail_metal_detector')->name('update-detail-metal-detector');
@@ -511,6 +513,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(RapidTestController::class)->group(function () {
         Route::get('/rapid-test', 'index')->name('rapid-test');
         Route::get('/rapid-test/count', 'get_count_rapid_test')->name('count-rapid-test');
+        Route::get('/rapid-test/history', 'get_history_rapid_test')->name('history-rapid-test');
         Route::get('/rapid-test/all', 'get_all_rapid_test')->name('all-rapid-test');
         Route::get('/rapid-test/today', 'get_today_rapid_test')->name('today-rapid-test');
         Route::get('/rapid-test/yesterday', 'get_yesterday_rapid_test')->name('yesterday-rapid-test');
@@ -532,6 +535,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/rapid-test/{id}/detail', 'index')->name('detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/action-list', 'action_list_detail_rapid_test')->name('action-list-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/count', 'get_count_detail_rapid_test')->name('count-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/finish', 'finish_detail_rapid_test')->name('finish-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/all', 'all_detail_rapid_test')->name('all-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/add', 'add_detail_rapid_test')->name('add-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/action', 'action_detail_rapid_test')->name('action-detail-rapid-test');
@@ -560,6 +564,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/{id}/detail', 'index')->name('detail-racking');
         Route::get('/racking/{id}/detail-racking/count', 'get_count_detail_racking')->name('count-detail-racking');
         Route::get('/racking/{id}/detail-racking/all', 'all_detail_racking')->name('all-detail-racking');
+        Route::get('/racking/{id}/detail-racking/finish', 'get_finish_detail_racking')->name('finish-detail-racking');
         Route::get('/racking/{id}/detail-racking/add', 'add_detail_racking')->name('add-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/update', 'update_detail_racking')->name('update-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/reset', 'reset_detail_racking')->name('reset-detail-racking');
@@ -584,6 +589,7 @@ Route::middleware(['auth'])->group(function () {
     Route::controller(AuthorityProductDetailController::class)->group(function () {
         Route::get('/okkpd/{id}/detail', 'index')->name('detail-okkpd');
         Route::get('/okkpd/{id}/detail-okkpd/count', 'get_count_detail_okkpd')->name('count-detail-okkpd');
+        Route::get('/okkpd/{id}/detail-okkpd/finish', 'finish_detail_okkpd')->name('finish-detail-okkpd');
         Route::get('/okkpd/{id}/detail-okkpd/add', 'add_detail_okkpd')->name('add-detail-okkpd');
         Route::get('/okkpd/{id}/detail-okkpd/{sid}/update', 'update_detail_okkpd')->name('update-detail-okkpd');
         Route::get('/okkpd/{id}/detail-okkpd/{sid}/move', 'move_detail_okkpd')->name('move-detail-okkpd');

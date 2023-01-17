@@ -1126,7 +1126,7 @@
                                 }
                             });
                         } else if (result.isDenied) {
-                            reloadCountTransferProduction();
+                            reloadCountRacking();
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',

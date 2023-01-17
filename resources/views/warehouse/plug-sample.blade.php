@@ -1163,16 +1163,11 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
                                     reloadCountSample();
                                     Swal.fire({
                                         position: 'top-end',
@@ -1185,16 +1180,11 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
                                     reloadCountSample();
                                     resetInputForm();
                                     reloadDotsNotifications();
@@ -1218,7 +1208,7 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        reloadCountTransferProduction();
+                        reloadCountSample();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
@@ -1231,6 +1221,5 @@
                 });
             });
         });
-        // });
     </script>
 @endsection

@@ -700,26 +700,14 @@ class PlugSampleController extends Controller
     public function destroy_plug_sample(Request $request, $id)
     {
         if ($request->ajax()) {
-            $checkDataMetalDetector = DB::table('metal_detector_details')
-                ->where('id_plug_sample', $id)
-                ->select('*')
-                ->first();
-            $checkDataRapidTest = DB::table('rapid_test_details')
-                ->where('id_plug_sample', $id)
-                ->select('*')
-                ->first();
-            $checkDataRacking = DB::table('rackings')
-                ->where('id_plug_sample', $id)
-                ->select('*')
-                ->first();
-            $checkDataAuthrorityProduct = DB::table('authority_products')
-                ->where('id_plug_sample', $id)
-                ->select('*')
-                ->first();
+            $checkDataMetalDetector = DB::table('metal_detector_details')->where('id_plug_sample', $id)->select('*')->first();
+            $checkDataRapidTest = DB::table('rapid_test_details')->where('id_plug_sample', $id)->select('*')->first();
+            $checkDataRacking = DB::table('racking_details')->where('id_plug_sample', $id)->select('*')->first();
+            $checkDataAuthrorityProduct = DB::table('authority_product_details')->where('id_plug_sample', $id)->select('*')->first();
             if (!$checkDataMetalDetector || !$checkDataRapidTest || !$checkDataRacking || !$checkDataAuthrorityProduct) {
                 $getDataSample = DB::table('plug_samples')
                     ->join('shifts', 'shifts.id', 'plug_samples.shift')
-                    ->select('plug_samples.id', 'plug_samples.date_sample', 'plug_samples.status', 'shifts.shift', 'plug_samples.created_at')
+                    ->select('plug_samples.*', 'shifts.shift')
                     ->where('plug_samples.id', $id)
                     ->first();
                 $getDataDetailSample = DB::table('plug_sample_details')

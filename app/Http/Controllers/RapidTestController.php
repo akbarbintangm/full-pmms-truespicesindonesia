@@ -112,6 +112,68 @@ class RapidTestController extends Controller
         }
     }
 
+    public function get_history_rapid_test(Request $request)
+    {
+        if ($request->ajax()) {
+            $dataRapidTest = DB::table('rapid_tests')
+                ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
+                //->join('shifts', 'shifts.id', 'rapid_tests.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
+                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
+                ->where('rapid_tests.status',1);
+            return Datatables::of($dataRapidTest)
+                ->addIndexColumn()
+                ->addColumn('pallet', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['pallet_code'] = $row->pallet_code;
+                    return view('components.warehouse.rapid-test.pallet', $dataRapidTest);
+                })
+                /* ->addColumn('shift', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['shift'] = $row->shift;
+                    return view('components.warehouse.rapid-test.shift', $dataRapidTest);
+                }) */
+                ->addColumn('total', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['total'] = DB::table('rapid_test_details')
+                        ->select('rapid_test_details.*')
+                        ->where('rapid_test_details.id_rapid_test', $row->id)
+                        ->count();
+                    return view('components.warehouse.rapid-test.total', $dataRapidTest);
+                })
+                ->addColumn('date', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['date'] = $row->date_rapid_test;
+                    return view('components.warehouse.rapid-test.date', $dataRapidTest);
+                })
+                ->addColumn('status', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['status_rapid_test'] = $row->status_rapid_test;
+                    return view('components.warehouse.rapid-test.status-rapid-test', $dataRapidTest);
+                })
+                ->addColumn('created', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['created_at'] = $row->created_at;
+                    $dataRapidTest['created_by'] = $row->created_by;
+                    return view('components.warehouse.rapid-test.created', $dataRapidTest);
+                })
+                ->addColumn('action', function ($row) {
+                    $dataRapidTest['id'] = $row->id;
+                    $dataRapidTest['pallet_code'] = $row->pallet_code;
+                    $dataRapidTest['shift'] = /* $row->shift */ 0;
+                    $dataRapidTest['date_rapid_test'] = $row->date_rapid_test;
+                    return view('components.warehouse.rapid-test.action', $dataRapidTest);
+                })
+                ->rawColumns(['pallet', /* 'shift', */ 'total', 'date', 'status', 'created', 'action'])
+                ->escapeColumns([])
+                ->make();
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
     public function get_all_rapid_test(Request $request)
     {
         if ($request->ajax()) {
@@ -119,7 +181,8 @@ class RapidTestController extends Controller
                 ->join('users as users1', 'users1.id', 'rapid_tests.created_by')
                 //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
-                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by');
+                ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
+                ->where('rapid_tests.status',0);
             return Datatables::of($dataRapidTest)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -181,7 +244,8 @@ class RapidTestController extends Controller
                 //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
                 ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
-                ->where('rapid_tests.created_at', '>=', Carbon::now()->today());
+                ->where('rapid_tests.created_at', '>=', Carbon::now()->today())
+                ->where('rapid_tests.status',0);
             return Datatables::of($dataRapidTest)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -243,7 +307,8 @@ class RapidTestController extends Controller
                 //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
                 ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
-                ->where('rapid_tests.created_at', '>=', Carbon::now()->yesterday());
+                ->where('rapid_tests.created_at', '>=', Carbon::now()->yesterday())
+                ->where('rapid_tests.status',0);
             return Datatables::of($dataRapidTest)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -305,7 +370,8 @@ class RapidTestController extends Controller
                 //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
                 ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
-                ->where('rapid_tests.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()]);
+                ->where('rapid_tests.created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])
+                ->where('rapid_tests.status',0);
             return Datatables::of($dataRapidTest)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -367,7 +433,8 @@ class RapidTestController extends Controller
                 //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                 ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
                 ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at', 'users1.name as created_by')
-                ->where('rapid_tests.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()]);
+                ->where('rapid_tests.created_at', [Carbon::now()->startOfMonth(), Carbon::now()->endOfMonth()])
+                ->where('rapid_tests.status',0);
             return Datatables::of($dataRapidTest)
                 ->addIndexColumn()
                 ->addColumn('pallet', function ($row) {
@@ -555,13 +622,13 @@ class RapidTestController extends Controller
     public function destroy_rapid_test(Request $request, $id)
     {
         if ($request->ajax()) {
-            $checkDataRacking = DB::table('rackings')->where('id_rapid_test', $id)->select('*')->first();
-            $checkDataAuthrorityProduct = DB::table('authority_products')->where('id_rapid_test', $id)->select('*')->first();
+            $checkDataRacking = DB::table('racking_details')->where('id_rapid_test', $id)->select('*')->first();
+            $checkDataAuthrorityProduct = DB::table('authority_product_details')->where('id_rapid_test', $id)->select('*')->first();
             if (!$checkDataRacking || !$checkDataAuthrorityProduct) {
                 $getDataRapidTest = DB::table('rapid_tests')
                     //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                     ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
-                    ->select('rapid_tests.id', 'rapid_tests.id_pallet_production', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at')
+                    ->select('rapid_tests.*', 'pallet_productions.pallet_code', /* 'shifts.shift', */)
                     ->where('rapid_tests.id', $id)
                     ->first();
                 $updatePalletFromRapidTest = DB::table('pallet_productions')
