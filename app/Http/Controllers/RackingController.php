@@ -53,7 +53,7 @@ class RackingController extends Controller
             if (empty($term)) {
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
-                    ->where('pallet_productions.status_racking',1)
+                    ->where('pallet_productions.status_racking', 1)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -63,7 +63,7 @@ class RackingController extends Controller
             }
             $tags = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
-                ->where('pallet_productions.status_racking',1)
+                ->where('pallet_productions.status_racking', 1)
                 ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
                 ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
                 ->get();
@@ -318,12 +318,12 @@ class RackingController extends Controller
                 ]);
                 if ($addRacking) {
                     $updatePallet = DB::table('pallet_productions')
-                    ->where('id', $pallet)
-                    ->update([
-                        'status_racking' => 0,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
+                        ->where('id', $pallet)
+                        ->update([
+                            'status_racking' => 0,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Save Racking',
                         'content_history' => 'Simpan Racking Berhasil - ' . $getPalletCode->pallet_code,
@@ -413,14 +413,14 @@ class RackingController extends Controller
     public function destroy_racking(Request $request, $id)
     {
         if ($request->ajax()) {
-            $checkDataAuthrorityProduct = DB::table('authority_products')
+            $checkDataAuthrorityProduct = DB::table('authority_product_details')
                 ->where('id_racking', $id)
                 ->select('*')
                 ->first();
             if (!$checkDataAuthrorityProduct) {
                 $getDataRacking = DB::table('rackings')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                    ->select('rackings.id', 'rackings.status', 'racking.id_pallet_production', 'pallet_productions.pallet_code', 'rackings.created_at')
+                    ->select('rackings.*', 'pallet_productions.pallet_code')
                     ->where('rackings.id', $id)
                     ->first();
                 $updatePalletFromRacking = DB::table('pallet_productions')

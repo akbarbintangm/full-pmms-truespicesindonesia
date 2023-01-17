@@ -367,4 +367,48 @@ class MetalDetectorDetailController extends Controller
                 ->with('danger', 'Akses tidak diijinkan!');
         }
     }
+
+    public function finish_detail_metal_detector(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $getDataMetalDetector = DB::table('metal_detectors')
+                ->join('shifts', 'shifts.id', 'metal_detectors.shift')
+                ->join('pallet_productions', 'pallet_productions.id', 'metal_detectors.id_pallet_production')
+                ->select('metal_detectors.*', 'pallet_productions.pallet_code', 'shifts.shift')
+                ->where('metal_detectors.id', $id)
+                ->first();
+            $updateDataMetalDetector = DB::table('metal_detectors')
+                ->where('id', $id)
+                ->update([
+                    'status' => 1,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            $updatePalletProductionCode = DB::table('pallet_productions')
+                ->where('id', $getDataMetalDetector->id_pallet_production)
+                ->update([
+                    'status_metal_detector' => 1,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            if ($updatePalletProductionCode) {
+                DB::table('histories')->insert([
+                    'name_history' => 'Finish Metal Detector',
+                    'content_history' => 'Finish Metal Detector Berhasil - ' . $getDataMetalDetector->shift . ' - ' . $getDataMetalDetector->pallet_code,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            }
+            return json_encode(['code' => 1, 'message' => 'Finish Metal Detector berhasil!']);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
 }

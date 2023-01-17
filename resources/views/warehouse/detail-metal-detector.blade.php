@@ -114,8 +114,7 @@
                                                         <div class="alert-text">
                                                             <h6>Attention</h6>
                                                             <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
-                                                                <strong>Label Barcode</strong> di field input dibawah
-                                                                ini.</small>
+                                                                <strong>Label Barcode</strong> di field input dibawah ini.</small>
                                                             <div class="row">
                                                                 <div class="col-lg-10">
                                                                     <input class="input-scan-metal-detector form-control my-3" type="text">
@@ -132,6 +131,7 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
+                                                    <button class="button-finish-metal-detector btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
                                                     <button class="button-destroy-metal-detector btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
@@ -175,7 +175,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">Laporan Metal Detector</h5>
-                    <button class="close button-close-modal" data-dismiss="modal" aria-label="Close">
+                    <button aria-label="Close" class="close button-close-modal" data-dismiss="modal">
                         <em class="icon ni ni-cross"></em>
                     </button>
                 </div>
@@ -194,9 +194,8 @@
                                 </div>
                             </div> --}}
                             <div class="col">
-                                <div class="form-group text-right mt-3">
-                                    <button type="submit" class="btn-print-md btn btn-lg btn-success"><em
-                                            class="icon ni ni-file-xls mr-2"></em>Excel</button>
+                                <div class="form-group mt-3 text-right">
+                                    <button class="btn-print-md btn btn-lg btn-success" type="submit"><em class="icon ni ni-file-xls mr-2"></em>Excel</button>
                                 </div>
                             </div>
                         </div>
@@ -593,23 +592,83 @@
                     }
                 });
             });
-
+            $(document).on('click', '.button-finish-metal-detector', function(e) {
+                e.preventDefault();
+                var url_finish_metal_detector = '{{ route('finish-detail-metal-detector', ['id' => $dataMetalDetector->id]) }}';
+                var url_back_metal_detector ='{{ route('metal-detector') }}';
+                Swal.fire({
+                    title: 'Apakah Anda ingin mengakhiri Metal Detector ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Akhiri',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_finish_metal_detector,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMetalDetector(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountMetalDetector(id);
+                                    reloadDotsNotifications();
+                                    location.href = url_back_metal_detector;
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountMetalDetector(id);
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak diakhiri',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
+                    }
+                });
+            });
             $(document).on('click', '.btn-print-md', function(e) {
                 e.preventDefault();
-               
-                var url =
-                    '{{ route('metal-detector-report') }}';
-                
+                var url = '{{ route('metal-detector-report') }}';
                 location.href = url;
-                $('.button-close-modal').trigger('click');
-                $('.table-finish').DataTable().ajax.reload(null, false);
-                $('.table-reject').DataTable().ajax.reload(null, false);
-                $('.table-susut').DataTable().ajax.reload(null, false);
-                reloadCountSorting();
-                reloadSumCrackingSorting();
-                reloadSumFinishSorting();
-                reloadSumRejectSorting();
-                reloadSumShrinkSorting();
+                $('.table').DataTable().ajax.reload(null, false);
+                reloadCountMetalDetector(id);
                 reloadDotsNotifications();
                 Swal.fire({
                     position: 'top-end',

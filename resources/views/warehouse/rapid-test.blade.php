@@ -126,6 +126,9 @@
                                                     <li class="nav-item">
                                                         <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
+                                                    <li class="nav-item">
+                                                        <a class="nav-link history" data-toggle="tab" href="#history">history</a>
+                                                    </li>
                                                 </ul>
                                                 <div class="tab-content">
                                                     <div class="tab-pane table-responsive-lg active" id="all">
@@ -194,6 +197,22 @@
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="monthly">
                                                         <table class="w-100 table-monthly table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Pallet</th>
+                                                                    {{-- <th>Shift</th> --}}
+                                                                    <th>Total Karung</th>
+                                                                    <th>Tanggal</th>
+                                                                    <th>Status</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Aksi</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="history">
+                                                        <table class="w-100 table-history table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Pallet</th>
@@ -572,6 +591,58 @@
                     cache: true
                 }
             });
+            var table_rapid_test_history = $('.table-history').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('history-rapid-test') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    /* {
+                        data: 'shift',
+                        name: 'shift',
+                        orderable: true,
+                        searchable: true
+                    }, */
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
             var table_rapid_test_all = $('.table-all').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -812,6 +883,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRapidTest();
                             Swal.fire({
                                 position: 'top-end',
@@ -829,6 +901,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRapidTest();
                             resetInputForm();
                             reloadDotsNotifications();
@@ -892,6 +965,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRapidTest();
                             Swal.fire({
                                 position: 'top-end',
@@ -909,6 +983,7 @@
                             $('.table-yesterday').DataTable().ajax.reload(null, false);
                             $('.table-weekly').DataTable().ajax.reload(null, false);
                             $('.table-monthly').DataTable().ajax.reload(null, false);
+                            $('.table-history').DataTable().ajax.reload(null, false);
                             reloadCountRapidTest();
                             resetInputForm();
                             reloadDotsNotifications();
@@ -956,16 +1031,12 @@
                             beforeSend: function() {},
                             success: function(data) {
                                 if (data.code == 0) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountRapidTest();
                                     Swal.fire({
                                         position: 'top-end',
@@ -978,16 +1049,12 @@
                                     //error.play();
                                     //clearconsole();
                                 } else if (data.code == 1) {
-                                    $('.table-all').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-today').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-yesterday').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-weekly').DataTable().ajax.reload(null,
-                                        false);
-                                    $('.table-monthly').DataTable().ajax.reload(null,
-                                        false);
+                                    $('.table-all').DataTable().ajax.reload(null, false);
+                                    $('.table-today').DataTable().ajax.reload(null, false);
+                                    $('.table-yesterday').DataTable().ajax.reload(null, false);
+                                    $('.table-weekly').DataTable().ajax.reload(null, false);
+                                    $('.table-monthly').DataTable().ajax.reload(null, false);
+                                    $('.table-history').DataTable().ajax.reload(null, false);
                                     reloadCountRapidTest();
                                     resetInputForm();
                                     reloadDotsNotifications();
@@ -1011,7 +1078,7 @@
                             }
                         });
                     } else if (result.isDenied) {
-                        reloadCountTransferProduction();
+                        reloadCountRapidTest();
                         Swal.fire({
                             position: 'top-end',
                             icon: 'error',
