@@ -86,7 +86,7 @@ class RapidTestController extends Controller
             if (empty($term)) {
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
-                    ->where('pallet_productions.status', 1)
+                    ->where('pallet_productions.status_rapid_test',1)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -96,6 +96,7 @@ class RapidTestController extends Controller
             }
             $tags = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
+                ->where('pallet_productions.status_rapid_test',1)
                 ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
                 ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
                 ->get();
@@ -449,6 +450,13 @@ class RapidTestController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($addRapidTest) {
+                    $updatePallet = DB::table('pallet_productions')
+                    ->where('id', $pallet)
+                    ->update([
+                        'status_rapid_test' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Save Rapid Test',
                         'content_history' => 'Simpan Rapid Test Berhasil - ' . /* $getShiftCode->shift */ $dateRapidTest . ' - ' . $getPalletCode->pallet_code,
@@ -491,6 +499,24 @@ class RapidTestController extends Controller
                 ->select('*')
                 ->first();
             if (/* $shift != null || */ $pallet != null || $dateRapidTest != null) {
+                $getDataRapidTest = DB::table('rapid_tests')
+                    ->where('id', $id)
+                    ->select('*')
+                    ->first();
+                $updatePalletFromRapidTest = DB::table('pallet_productions')
+                    ->where('id', $getDataRapidTest->id_pallet_production)
+                    ->update([
+                        'status_rapid_test' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                $updatePallet = DB::table('pallet_productions')
+                    ->where('id', $pallet)
+                    ->update([
+                        'status_rapid_test' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                 $updateRapidTest = DB::table('rapid_tests')
                     ->where('id', $id)
                     ->update([
@@ -535,9 +561,16 @@ class RapidTestController extends Controller
                 $getDataRapidTest = DB::table('rapid_tests')
                     //->join('shifts', 'shifts.id', 'rapid_tests.shift')
                     ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
-                    ->select('rapid_tests.id', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at')
+                    ->select('rapid_tests.id', 'rapid_tests.id_pallet_production', 'rapid_tests.date_rapid_test', 'rapid_tests.status_rapid_test', 'rapid_tests.status', 'pallet_productions.pallet_code', /* 'shifts.shift', */ 'rapid_tests.created_at')
                     ->where('rapid_tests.id', $id)
                     ->first();
+                $updatePalletFromRapidTest = DB::table('pallet_productions')
+                    ->where('id', $getDataRapidTest->id_pallet_production)
+                    ->update([
+                        'status_rapid_test' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                 $getDataDetailRapidTest = DB::table('rapid_test_details')
                     ->join('rapid_tests', 'rapid_tests.id', 'rapid_test_details.id_rapid_test')
                     ->select('*')

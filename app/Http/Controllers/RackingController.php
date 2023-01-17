@@ -53,7 +53,7 @@ class RackingController extends Controller
             if (empty($term)) {
                 $tags = DB::table('pallet_productions')
                     ->select('pallet_productions.*')
-                    ->where('pallet_productions.status', 1)
+                    ->where('pallet_productions.status_racking',1)
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
@@ -63,6 +63,7 @@ class RackingController extends Controller
             }
             $tags = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
+                ->where('pallet_productions.status_racking',1)
                 ->where('pallet_productions.pallet_code', 'LIKE', "%$term%")
                 ->orWhere('pallet_productions.pallet_code_barcode', 'LIKE', "%$term%")
                 ->get();
@@ -316,6 +317,13 @@ class RackingController extends Controller
                     'updated_at' => Carbon::now(),
                 ]);
                 if ($addRacking) {
+                    $updatePallet = DB::table('pallet_productions')
+                    ->where('id', $pallet)
+                    ->update([
+                        'status_racking' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Save Racking',
                         'content_history' => 'Simpan Racking Berhasil - ' . $getPalletCode->pallet_code,
@@ -350,7 +358,25 @@ class RackingController extends Controller
                 ->where('pallet_productions.id', $pallet)
                 ->select('*')
                 ->first();
-            if ($shift != null) {
+            if ($pallet != null) {
+                $getDataRacking = DB::table('rackings')
+                    ->where('id', $id)
+                    ->select('*')
+                    ->first();
+                $updatePalletFromRacking = DB::table('pallet_productions')
+                    ->where('id', $getDataRacking->id_pallet_production)
+                    ->update([
+                        'status_racking' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                $updatePallet = DB::table('pallet_productions')
+                    ->where('id', $pallet)
+                    ->update([
+                        'status_racking' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                 $updateRacking = DB::table('rackings')
                     ->where('id', $id)
                     ->update([
@@ -394,9 +420,16 @@ class RackingController extends Controller
             if (!$checkDataAuthrorityProduct) {
                 $getDataRacking = DB::table('rackings')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                    ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at')
+                    ->select('rackings.id', 'rackings.status', 'racking.id_pallet_production', 'pallet_productions.pallet_code', 'rackings.created_at')
                     ->where('rackings.id', $id)
                     ->first();
+                $updatePalletFromRacking = DB::table('pallet_productions')
+                    ->where('id', $getDataRacking->id_pallet_production)
+                    ->update([
+                        'status_racking' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                 $getDataDetailRacking = DB::table('racking_details')
                     ->join('rackings', 'rackings.id', 'racking_details.id_racking')
                     ->select('*')
