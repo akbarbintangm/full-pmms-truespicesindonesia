@@ -78,9 +78,9 @@
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                                                                <h5 class="card-title">NMSA - Nutmeg In Shell A</h5>
+
                                                                 <p class="card-text"><em
-                                                                        class="icon ni ni-user-alt mr-2"></em>CTA - Cyntia
+                                                                        class="icon ni ni-calendar mr-2"></em>Shift 1
                                                                 </p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
@@ -112,7 +112,7 @@
                                 <div class="mt-3">
                                     <div class="card card-preview">
                                         <div class="card-inner">
-                                            
+
                                             <div class="table-responsive-xl">
                                                 <table class="table w-100">
                                                     <thead>
@@ -128,10 +128,13 @@
                                                                 </div>
                                                             </th>
                                                             <th>Label</th>
-                                                            <th>Status Karung (Kg)</th>
-                                                            <th>Status Sample (Kg)</th>
+                                                            <th>Berat (Kg)</th>
+                                                            <th>Status Rapid Test (Kg)</th>
                                                             <th>Status</th>
-                                                            <th>Status Pemindahan</th>
+                                                            <th>Riwayat Pemindahan</th>
+                                                            <th>Pindahan Ke</th>
+                                                            <th>Save</th>
+                                                            <th>Reset</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody class="table-body">
@@ -146,74 +149,30 @@
                                                                         for="check-all"></label>
                                                                 </div>
                                                             </td>
-                                                            <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-xl-6 mb-1 text-center">
-                                                                        <strong>21 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-xl-6">
-                                                                        <span class="badge badge-success">Lolos</span>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-xl-6 mb-1 text-center">
-                                                                        <strong>21 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-xl-6">
-                                                                        <span class="badge badge-danger">Tidak Lolos</span>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
+                                                            <td class="wrap">Y.NMSA.ELM.9999/140223/Ai.1/1</td>
+                                                            <td>21 Kg</td>
+                                                            <td><span class="badge badge-success">Lolos</span></td>
                                                             <td>
                                                                 <span class="badge badge-success">Racking</span>
                                                             </td>
                                                             <td>
-                                                                <span class="badge badge-dim bg-transparent badge-success p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span> <em class="icon ni ni-arrow-right"></em>  <span class="badge badge-dim bg-transparent badge-danger p-1"><em class="icon ni ni-layer mr-1"></em>P/2</span>
+                                                                <span
+                                                                    class="badge badge-dim bg-transparent badge-success p-1"><em
+                                                                        class="icon ni ni-layer mr-1"></em>P/1</span> <em
+                                                                    class="icon ni ni-arrow-right"></em> <span
+                                                                    class="badge badge-dim bg-transparent badge-danger p-1"><em
+                                                                        class="icon ni ni-layer mr-1"></em>P/2</span>
                                                             </td>
-                                                            
-                                                        </tr>
-                                                        <tr>
                                                             <td>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
+                                                                <div class="form-control-wrap">
+                                                                    <select class="form-control pallet-select"
+                                                                        data-search="on">
+                                                                    </select>
                                                                 </div>
                                                             </td>
-                                                            <td class="wrap">Y.NMSA/BLABALABAL/LUPAURUTANKODENYA</td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-xl-6 mb-1 text-center">
-                                                                        <strong>21 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-xl-6">
-                                                                        <span class="badge badge-success">Lolos</span>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <div class="row">
-                                                                    <div class="col-xl-6 mb-1 text-center">
-                                                                        <strong>21 Kg</strong>
-                                                                    </div>
-                                                                    <div class="col-xl-6">
-                                                                        <span class="badge badge-danger">Tidak Lolos</span>
-                                                                    </div>
-                                                                </div>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-success">Racking</span>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-dim bg-transparent badge-success p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span> <em class="icon ni ni-arrow-right"></em>  <span class="badge badge-dim bg-transparent badge-danger p-1"><em class="icon ni ni-layer mr-1"></em>P/2</span>
-                                                            </td>
-                                                            
+                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
+                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
+
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -236,8 +195,33 @@
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
     <script>
         $(document).ready(function() {
-            $('.table').DataTable( {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            $('.table').DataTable({
                 rowsGroup: [2, 3]
+            });
+            $('.pallet-select').select2({
+                placeholder: 'Pilih Pallet',
+                ajax: {
+                    url: '{{ route('pallet-racking') }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
             });
         });
     </script>

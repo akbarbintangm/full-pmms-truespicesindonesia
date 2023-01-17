@@ -327,7 +327,11 @@
                                                                         <th>Aksi</th>
                                                                     </tr>
                                                                 </thead>
-                                                                <tbody></tbody>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        
+                                                                    </tr>
+                                                                </tbody>
                                                             </table>
                                                         </div>
                                                         <div class="tab-pane table-responsive-lg" id="today">
