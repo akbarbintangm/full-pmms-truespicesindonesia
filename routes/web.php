@@ -198,6 +198,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/pallet-warehouse/count', 'get_count_pallet_warehouse')->name('count-pallet-warehouse');
         Route::get('/pallet-warehouse/add', 'create')->name('tambah-pallet-warehouse');
         Route::get('/pallet-warehouse/{id}/update', 'update')->name('update-pallet-warehouse');
+        Route::get('/pallet-warehouse/{id}/print', 'print')->name('print-pallet-warehouse');
         Route::get('/pallet-warehouse/{id}/destroy', 'destroy')->name('hapus-pallet-warehouse');
     });
     /* Label Print */

@@ -241,41 +241,6 @@ class PalletProductionController extends Controller
     public function update(Request $request, $id)
     {
         if ($request->ajax()) {
-            $pluckDataCode = DB::table('pallet_productions')
-                ->where('id', $id)
-                ->pluck('pallet_code')
-                ->first();
-            $checkData = DB::table('pallet_productions')
-                ->whereNot('id', $id)
-                ->where('pallet_code', $pluckDataCode)
-                ->first();
-            if (!$checkData) {
-                $updatePallet = DB::table('pallet_productions')
-                    ->where('pallet_productions.id', $id)
-                    ->update([
-                        'pallet_content' => $contentPallet,
-                        'updated_by' => Auth::user()->id,
-                        'updated_at' => Carbon::now(),
-                    ]);
-                DB::table('histories')->insert([
-                    'name_history' => 'Update Pallet Production',
-                    'content_history' => 'Update Pallet pada ' . $pluckDataCode,
-                    'alert_history' => 'warning',
-                    'action_history' => 'edit',
-                    'status' => 1,
-                    'created_by' => Auth::user()->id,
-                    'created_at' => Carbon::now(),
-                    'updated_by' => Auth::user()->id,
-                    'updated_at' => Carbon::now(),
-                ]);
-                if ($updatePallet) {
-                    return json_encode(['code' => 1, 'message' => 'Update Pallet di ' . $newCodePallet . ' berhasil']);
-                } else {
-                    return json_encode(['code' => 0, 'message' => 'Pallet ' . $newCodePallet . ' gagal diupdate, mohon isikan dengan sekali lagi.']);
-                }
-            } else {
-                return json_encode(['code' => 2, 'message' => 'Data Pallet ' . $pluckDataCode . ' sudah ada di Database']);
-            }
         } else {
             return redirect()
                 ->back()
@@ -318,10 +283,11 @@ class PalletProductionController extends Controller
                 ->where('id', $id)
                 ->pluck('id')
                 ->first();
-            $checkDataWIP = DB::table('work_in_progress')
-                ->where('id_pallet_production', $pluckDataID)
-                ->first();
-            if (!$checkDataWIP) {
+            // $checkDataMetalDetector = DB::table('metal_detectors')->where('id_pallet_warehouse', $id)->select('*')->first();
+            // $checkDataRapidTest = DB::table('rapid_tests')->where('id_pallet_warehouse', $id)->select('*')->first();
+            $checkDataRacking = DB::table('rackings')->where('id_pallet_warehouse', $id)->select('*')->first();
+            // $checkDataAuthrorityProduct = DB::table('authority_products')->where('id_pallet_warehouse', $id)->select('*')->first();
+            if (/* !$checkDataMetalDetector || !$checkDataRapidTest || */ !$checkDataRacking /* || !$checkDataAuthrorityProduct */) {
                 $deletePallet = DB::table('pallet_productions')
                     ->where('id', $id)
                     ->delete();
