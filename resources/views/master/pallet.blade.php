@@ -173,10 +173,7 @@
                                                                 <thead>
                                                                     <tr>
                                                                         <th>No.</th>
-                                                                        <th>Rak</th>
-                                                                        <th>Total Pallet</th>
-                                                                        <th>Total Karung</th>
-                                                                        <th>Status</th>
+                                                                        <th>Kode Rak</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
@@ -184,12 +181,8 @@
                                                                 <tbody class="table-body">
                                                                     <tr>
                                                                         <td>1</td>
-                                                                        <td><button class="btn btn-sm btn-outline-secondary">A</button>
-                                                                        </td>
-                                                                        <td>6 Pallet</td>
-                                                                        <td>6 Karung</td>
-                                                                        <td><button class="btn btn-sm btn-danger">Full</button>
-                                                                        </td>
+                                                                        {{-- ini kode raknya --}}
+                                                                        <td><span class="badge badge-outline-secondary">I-A1</span></td>
                                                                         <td>
                                                                             <strong>Elfath</strong><br>
                                                                             <em class="icon ni ni-calender-date mr-2"></em>{{ date('l, d M Y - H:i:s') }}
