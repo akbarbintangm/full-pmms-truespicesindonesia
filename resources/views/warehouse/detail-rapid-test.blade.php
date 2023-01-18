@@ -174,7 +174,7 @@
                                             </ul>
                                             <div class="tab-content">
                                                 <div class="tab-pane table-responsive-xl active" id="main">
-                                                    <table class="w-100 table-main">
+                                                    <table class="w-100 table-main table">
                                                         <thead>
                                                             <tr>
                                                                 <th>
@@ -184,7 +184,7 @@
                                                                     </div>
                                                                 </th>
                                                                 <th>Label</th>
-                                                                <th>Berat Karung (Kg)</th>
+                                                                <th>Aksi Status Karung</th>
                                                                 <th>Status Karung</th>
                                                                 <th>Status</th>
                                                                 <th>Save</th>
@@ -195,7 +195,7 @@
                                                     </table>
                                                 </div>
                                                 <div class="tab-pane table-responsive-xl" id="reprocess">
-                                                    <table class="w-100 table-reprocess">
+                                                    <table class="w-100 table-reprocess table">
                                                         <thead>
                                                             <tr>
                                                                 {{-- <th>
@@ -208,30 +208,15 @@
                                                                 <th>Berat Awal (Kg)</th>
                                                                 <th>Berat dari Produksi (Kg)</th>
                                                                 <th>Berat dari Reproses UV (Kg)</th>
-                                                                <th>Status</th>
+                                                                <th>Aksi Status Karung</th>
+                                                                <th>Status Karung</th>
                                                                 <th>Reproses</th>
+                                                                <th>Status</th>
                                                                 <th>Save</th>
                                                                 <th>Reset</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody class="table-body">
-                                                            <tr>
-                                                                <td>Y.NMAB.ELM.9999/140123/Ai.1/1</td>
-                                                                <td>21 Kg</td>
-                                                                <td>19 Kg</td>
-                                                                <td>21 Kg</td>
-                                                                <td>
-                                                                    <select name="" class="form-control" id="">
-                                                                        <option value="" disabled selected>- Pilih Status -</option>
-                                                                        <option value="lolos">Lolos</option>
-                                                                        <option value="lolos">Tidak Lolos</option>
-                                                                    </select>
-                                                                </td>
-                                                                <td><span class="badge badge-outline-secondary">R0</span></td>
-                                                                <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
-                                                                <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
-                                                            </tr>
-                                                        </tbody>
+                                                        <tbody class="table-body"></tbody>
                                                     </table>
                                                 </div>
                                             </div>
@@ -376,27 +361,45 @@
                     headers: {
                         'CSRFToken': token
                     },
-                    columns: [/* {
-                            data: 'check',
-                            name: 'check',
-                            orderable: false,
-                            searchable: false
-                        }, */
-                        {
+                    columns: [{
                             data: 'label',
                             name: 'label',
                             orderable: true,
                             searchable: true
                         },
                         {
-                            data: 'status_sack',
-                            name: 'status_sack',
+                            data: 'sack_weight',
+                            name: 'sack_weight',
                             orderable: false,
                             searchable: false
                         },
                         {
+                            data: 'sack_weight_to_production',
+                            name: 'sack_weight_to_production',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'sack_weight_after_reprocess',
+                            name: 'sack_weight_after_reprocess',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'status_sack',
+                            name: 'status_sack',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'sack_status',
                             name: 'sack_status',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'reprocess',
+                            name: 'reprocess',
                             orderable: true,
                             searchable: true
                         },
@@ -663,8 +666,10 @@
                     e.preventDefault;
                     var sid = $(this).data('id');
                     var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val()) || 0;
-                    var sample = parseFloat($(this).closest('tr').find('.select-status-sample').val()) || 0;
                     var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val()) || 0;
+                    var weight_to_production = parseFloat($(this).closest('tr').find('.input-weight-to-production-rapid-test').val()) || 0;
+                    var weight_after_reprocess = parseFloat($(this).closest('tr').find('.input-weight-after-reprocess-rapid-test').val()) || 0;
+                    var action = $(this).data('action');
                     var url_rapid_test = '{{ route('update-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
                     url_rapid_test = url_rapid_test.replace(':sid', sid);
                     $.ajax({
@@ -673,11 +678,13 @@
                         _token: token,
                         enctype: 'multipart/form-data',
                         data: {
-                            sack: sack,
-                            sample: sample,
                             id: id,
                             sid: sid,
+                            action: action,
+                            sack: sack,
                             weight: weight,
+                            weight_to_production: weight_after_reprocess,
+                            weight_after_reprocess: weight_after_reprocess,
                         },
                         async: true,
                         dataType: 'json',
@@ -723,6 +730,7 @@
                 $(document).on('click', '.move-detail-rapid-test', function(e) {
                     e.preventDefault;
                     var sid = $(this).data('id');
+                    var action = $(this).data('action');
                     var url_rapid_test = '{{ route('move-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
                     url_rapid_test = url_rapid_test.replace(':sid', sid);
                     $.ajax({
@@ -733,6 +741,7 @@
                         data: {
                             id: id,
                             sid: sid,
+                            action: action,
                         },
                         async: true,
                         dataType: 'json',
@@ -778,6 +787,7 @@
                 $(document).on('click', '.reset-detail-rapid-test', function(e) {
                     e.preventDefault;
                     var sid = $(this).data('id');
+                    var action = $(this).data('action');
                     var url_rapid_test = '{{ route('reset-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
                     url_rapid_test = url_rapid_test.replace(':sid', sid);
                     $.ajax({
@@ -788,6 +798,7 @@
                         data: {
                             id: id,
                             sid: sid,
+                            action: action,
                         },
                         async: true,
                         dataType: 'json',

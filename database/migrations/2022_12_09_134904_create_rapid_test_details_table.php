@@ -21,7 +21,10 @@ return new class extends Migration {
             $table->bigInteger('id_plug_sample');
             $table->bigInteger('id_plug_sample_detail');
             $table->bigInteger('id_ultraviolet');
+            $table->integer('reprocess');
             $table->float('sack_weight', 10, 2)->nullable();
+            $table->float('sack_weight_to_production', 10, 2)->nullable();
+            $table->float('sack_weight_after_reprocess', 10, 2)->nullable();
             $table->integer('status_sack')->nullable();
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();

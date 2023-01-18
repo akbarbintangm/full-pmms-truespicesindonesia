@@ -14,7 +14,7 @@ use App\Http\Controllers\SackWeightController;
 use App\Http\Controllers\ShiftController;
 use App\Http\Controllers\LineController;
 use App\Http\Controllers\PalletProductionController;
-use App\Http\Controllers\PalletWarehouseController; /* Coming Soon */
+use App\Http\Controllers\PalletWarehouseController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\MenuAccessController;
 use App\Http\Controllers\LabelController;
