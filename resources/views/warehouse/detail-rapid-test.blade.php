@@ -205,14 +205,33 @@
                                                                     </div>
                                                                 </th> --}}
                                                                 <th>Label</th>
-                                                                <th>Berat Karung (Kg)</th>
-                                                                <th>Status Karung</th>
+                                                                <th>Berat Awal (Kg)</th>
+                                                                <th>Berat dari Produksi (Kg)</th>
+                                                                <th>Berat dari Reproses UV (Kg)</th>
                                                                 <th>Status</th>
+                                                                <th>Reproses</th>
                                                                 <th>Save</th>
                                                                 <th>Reset</th>
                                                             </tr>
                                                         </thead>
-                                                        <tbody class="table-body"></tbody>
+                                                        <tbody class="table-body">
+                                                            <tr>
+                                                                <td>Y.NMAB.ELM.9999/140123/Ai.1/1</td>
+                                                                <td>21 Kg</td>
+                                                                <td>19 Kg</td>
+                                                                <td>21 Kg</td>
+                                                                <td>
+                                                                    <select name="" class="form-control" id="">
+                                                                        <option value="" disabled selected>- Pilih Status -</option>
+                                                                        <option value="lolos">Lolos</option>
+                                                                        <option value="lolos">Tidak Lolos</option>
+                                                                    </select>
+                                                                </td>
+                                                                <td><span class="badge badge-outline-secondary">R0</span></td>
+                                                                <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
+                                                                <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
+                                                            </tr>
+                                                        </tbody>
                                                     </table>
                                                 </div>
                                             </div>
