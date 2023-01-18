@@ -13,12 +13,8 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('authority_products', function (Blueprint $table) {
-            $table->bigIncrements('id');
-            $table->bigInteger('id_pallet_production');
-            $table->integer('status');
-            $table->bigInteger('created_by')->nullable();
-            $table->bigInteger('updated_by')->nullable();
+        Schema::create('shipment_details', function (Blueprint $table) {
+            $table->id();
             $table->timestamps();
         });
     }
@@ -30,6 +26,6 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('authority_products');
+        Schema::dropIfExists('shipment_details');
     }
 };

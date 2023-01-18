@@ -37,8 +37,8 @@ use App\Http\Controllers\RapidTestController;
 use App\Http\Controllers\RapidTestDetailController;
 use App\Http\Controllers\RackingController;
 use App\Http\Controllers\RackingDetailController;
-use App\Http\Controllers\AuthorityProductController;
-use App\Http\Controllers\AuthorityProductDetailController;
+use App\Http\Controllers\ShipmentController;
+use App\Http\Controllers\ShipmentDetailController;
 
 /*
 |--------------------------------------------------------------------------
@@ -574,7 +574,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/{id}/detail-racking/{sid}/destroy', 'destroy_detail_racking')->name('destroy-detail-racking');
     });
     /* Authority Product */
-    Route::controller(AuthorityProductController::class)->group(function () {
+    Route::controller(ShipmentController::class)->group(function () {
         Route::get('/okkpd', 'index')->name('okkpd');
         Route::get('/okkpd/count', 'get_count_okkpd')->name('count-okkpd');
         Route::get('/okkpd/all', 'get_all_okkpd')->name('all-okkpd');
@@ -588,7 +588,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/okkpd/{id}/destroy', 'destroy_okkpd')->name('destroy-okkpd');
     });
     /* Authority Product Detail */
-    Route::controller(AuthorityProductDetailController::class)->group(function () {
+    Route::controller(ShipmentDetailController::class)->group(function () {
         Route::get('/okkpd/{id}/detail', 'index')->name('detail-okkpd');
         Route::get('/okkpd/{id}/detail-okkpd/count', 'get_count_detail_okkpd')->name('count-detail-okkpd');
         Route::get('/okkpd/{id}/detail-okkpd/finish', 'finish_detail_okkpd')->name('finish-detail-okkpd');

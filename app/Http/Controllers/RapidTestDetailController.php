@@ -336,7 +336,6 @@ class RapidTestDetailController extends Controller
                     ->update([
                         'status_rapid_test' => 10,
                         'reprocess' => 0,
-                        'sack_weight' => null,
                         'sack_weight_to_production' => null,
                         'sack_weight_after_reprocess' => null,
                         'updated_by' => Auth::user()->id,
@@ -407,7 +406,7 @@ class RapidTestDetailController extends Controller
                         ->whereNot('plug_sample_details.sampel', 0)
                         ->whereNot('plug_sample_details.sampel', null)
                         ->whereNot('plug_sample_details.hasil_sampel', 0)
-                        ->select('plug_sample_details.label_sample', 'metal_detector_details.*')
+                        ->select('plug_sample_details.hasil_sampel', 'plug_sample_details.label_sample', 'metal_detector_details.*')
                         ->first();
                     if ($getDataSampleDetail) {
                         $addDetailRapidTest = DB::table('rapid_test_details')->insertGetId([
@@ -418,7 +417,7 @@ class RapidTestDetailController extends Controller
                             'id_metal_detector' => $getDataSampleDetail->id_metal_detector,
                             'id_metal_detector_detail' => $getDataSampleDetail->id,
                             'id_ultraviolet' => $getDataSampleDetail->id_ultraviolet,
-                            'sack_weight' => null,
+                            'sack_weight' => $getDataSampleDetail->hasil_sampel,
                             'sack_weight_to_production' => null,
                             'sack_weight_after_reprocess' => null,
                             'status_sack' => 10,
@@ -489,22 +488,18 @@ class RapidTestDetailController extends Controller
                     ->select('rapid_test_details.reprocess', 'plug_sample_details.hasil_sampel', 'plug_sample_details.no_bagian', 'ultraviolets.label_ultraviolet')
                     ->first();
                 if ($action == 'reprocess') {
-                    if ($statusSack != '' || $weightSack != '' || $weightSackToProduction != '' || $weightSackAfterReprocess != '') {
+                    if ($weightSackToProduction != 'NaN' && $weightSackAfterReprocess == 'NaN' && $statusSack == 'NaN') {
                         $updateDetailRapidTest = DB::table('rapid_test_details')
                             ->where('id', $idDetailRapidTest)
                             ->update([
-                                'reprocess' => $getDataDetailRapidTest->reprocess + 1,
-                                'sack_weight' => $weightSack,
                                 'sack_weight_to_production' => $weightSackToProduction,
-                                'sack_weight_after_reprocess' => $weightSackAfterReprocess,
-                                'status_sack' => $statusSack,
                                 'updated_by' => Auth::user()->id,
                                 'updated_at' => Carbon::now(),
                             ]);
                         if ($updateDetailRapidTest) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Update Detail Reprocess Rapid Test',
-                                'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                                'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -517,16 +512,65 @@ class RapidTestDetailController extends Controller
                         } else {
                             return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
                         }
-                    } else {
-                        return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                     }
+                    if ($weightSackToProduction == 'NaN' && $weightSackAfterReprocess != 'NaN' && $statusSack == 'NaN') {
+                        $updateDetailRapidTest = DB::table('rapid_test_details')
+                            ->where('id', $idDetailRapidTest)
+                            ->update([
+                                'sack_weight_after_reprocess' => $weightSackAfterReprocess,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                        if ($updateDetailRapidTest) {
+                            DB::table('histories')->insert([
+                                'name_history' => 'Update Detail Reprocess Rapid Test',
+                                'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
+                                'alert_history' => 'warning',
+                                'action_history' => 'edit',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                            return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
+                        }
+                    }
+                    if ($weightSackToProduction == 'NaN' && $weightSackAfterReprocess == 'NaN' && $statusSack != 'NaN') {
+                        $updateDetailRapidTest = DB::table('rapid_test_details')
+                            ->where('id', $idDetailRapidTest)
+                            ->update([
+                                'reprocess' => $getDataDetailRapidTest->reprocess + 1,
+                                'status_sack' => $statusSack,
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                        if ($updateDetailRapidTest) {
+                            DB::table('histories')->insert([
+                                'name_history' => 'Update Detail Reprocess Rapid Test',
+                                'content_history' => 'Update Detail Reprocess Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' - Reprocess ke - ',
+                                'alert_history' => 'warning',
+                                'action_history' => 'edit',
+                                'status' => 1,
+                                'created_by' => Auth::user()->id,
+                                'created_at' => Carbon::now(),
+                                'updated_by' => Auth::user()->id,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                            return json_encode(['code' => 1, 'message' => 'Input Reprocess Rapid Test ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian . ' berhasil!']);
+                        } else {
+                            return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test gagal disimpan!']);
+                        }
+                    }
+                    return json_encode(['code' => 0, 'message' => 'Input Reprocess Rapid Test tidak boleh kosong!']);
                 } elseif ($action == 'passed') {
                     if ($statusSack != '') {
                         $updateDetailRapidTest = DB::table('rapid_test_details')
                             ->where('id', $idDetailRapidTest)
                             ->update([
                                 'reprocess' => 0,
-                                'sack_weight' => null,
                                 'sack_weight_to_production' => null,
                                 'sack_weight_after_reprocess' => null,
                                 'status_sack' => $statusSack,
@@ -536,7 +580,7 @@ class RapidTestDetailController extends Controller
                         if ($updateDetailRapidTest) {
                             DB::table('histories')->insert([
                                 'name_history' => 'Update Detail Rapid Test',
-                                'content_history' => 'Update Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/ ' . $getDataDetailRapidTest->no_bagian,
+                                'content_history' => 'Update Detail Rapid Test Berhasil - ' . $getDataDetailRapidTest->label_ultraviolet . '/' . $getDataDetailRapidTest->no_bagian,
                                 'alert_history' => 'warning',
                                 'action_history' => 'edit',
                                 'status' => 1,
@@ -627,7 +671,6 @@ class RapidTestDetailController extends Controller
                         ->update([
                             'reprocess' => 0,
                             'status_sack' => 10,
-                            'sack_weight' => null,
                             'sack_weight_to_production' => null,
                             'sack_weight_after_reprocess' => null,
                             'updated_by' => Auth::user()->id,
@@ -655,7 +698,6 @@ class RapidTestDetailController extends Controller
                         ->update([
                             'reprocess' => 0,
                             'status_sack' => 0,
-                            'sack_weight' => null,
                             'sack_weight_to_production' => null,
                             'sack_weight_after_reprocess' => null,
                             'updated_by' => Auth::user()->id,

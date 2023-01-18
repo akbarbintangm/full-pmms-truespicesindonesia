@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\AuthorityProduct;
+use App\Models\Shipment;
 use App\Models\User;
 use Illuminate\Auth\Access\HandlesAuthorization;
 
-class AuthorityProductPolicy
+class ShipmentPolicy
 {
     use HandlesAuthorization;
 
@@ -25,10 +25,10 @@ class AuthorityProductPolicy
      * Determine whether the user can view the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\AuthorityProduct  $authorityProduct
+     * @param  \App\Models\Shipment  $shipment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function view(User $user, AuthorityProduct $authorityProduct)
+    public function view(User $user, Shipment $shipment)
     {
         //
     }
@@ -48,10 +48,10 @@ class AuthorityProductPolicy
      * Determine whether the user can update the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\AuthorityProduct  $authorityProduct
+     * @param  \App\Models\Shipment  $shipment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function update(User $user, AuthorityProduct $authorityProduct)
+    public function update(User $user, Shipment $shipment)
     {
         //
     }
@@ -60,10 +60,10 @@ class AuthorityProductPolicy
      * Determine whether the user can delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\AuthorityProduct  $authorityProduct
+     * @param  \App\Models\Shipment  $shipment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function delete(User $user, AuthorityProduct $authorityProduct)
+    public function delete(User $user, Shipment $shipment)
     {
         //
     }
@@ -72,10 +72,10 @@ class AuthorityProductPolicy
      * Determine whether the user can restore the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\AuthorityProduct  $authorityProduct
+     * @param  \App\Models\Shipment  $shipment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function restore(User $user, AuthorityProduct $authorityProduct)
+    public function restore(User $user, Shipment $shipment)
     {
         //
     }
@@ -84,10 +84,10 @@ class AuthorityProductPolicy
      * Determine whether the user can permanently delete the model.
      *
      * @param  \App\Models\User  $user
-     * @param  \App\Models\AuthorityProduct  $authorityProduct
+     * @param  \App\Models\Shipment  $shipment
      * @return \Illuminate\Auth\Access\Response|bool
      */
-    public function forceDelete(User $user, AuthorityProduct $authorityProduct)
+    public function forceDelete(User $user, Shipment $shipment)
     {
         //
     }

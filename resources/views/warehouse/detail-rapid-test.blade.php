@@ -665,10 +665,10 @@
                 $(document).on('click', '.save-detail-rapid-test', function(e) {
                     e.preventDefault;
                     var sid = $(this).data('id');
-                    var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val()) || 0;
-                    var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val()) || 0;
-                    var weight_to_production = parseFloat($(this).closest('tr').find('.input-weight-to-production-rapid-test').val()) || 0;
-                    var weight_after_reprocess = parseFloat($(this).closest('tr').find('.input-weight-after-reprocess-rapid-test').val()) || 0;
+                    var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val());
+                    var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val());
+                    var weight_to_production = parseFloat($(this).closest('tr').find('.input-weight-to-production-rapid-test').val());
+                    var weight_after_reprocess = parseFloat($(this).closest('tr').find('.input-weight-after-reprocess-rapid-test').val());
                     var action = $(this).data('action');
                     var url_rapid_test = '{{ route('update-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
                     url_rapid_test = url_rapid_test.replace(':sid', sid);
@@ -683,7 +683,7 @@
                             action: action,
                             sack: sack,
                             weight: weight,
-                            weight_to_production: weight_after_reprocess,
+                            weight_to_production: weight_to_production,
                             weight_after_reprocess: weight_after_reprocess,
                         },
                         async: true,
