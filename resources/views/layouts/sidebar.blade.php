@@ -136,7 +136,7 @@
                     <li class="nk-menu-item has-sub @yield('pallet-data-menu-item')">
                         <a href="{{ route('pallet') }}" class="nk-menu-link ">
                             <span class="nk-menu-icon"><em class="icon ni ni-layer-fill"></em></span>
-                            <span class="nk-menu-text">Pallet</span>
+                            <span class="nk-menu-text">Storage</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('shift-data-menu-item')">

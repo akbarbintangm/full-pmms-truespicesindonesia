@@ -108,13 +108,34 @@
                                     </div>
                                 @endif
                                 <div class="row g-gs">
-                                    <div class="col-xxl-12 col-sm-12">
+                                    <div class="col-xxl-6 col-sm-6">
                                         <div class="card ">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
                                                             <h6 class="title">Total Pallet</h6>
+                                                        </div>
+                                                    </div>
+                                                    <div class="data">
+                                                        <div class="data-group">
+                                                            <div class="amount count-total-pallet">0</div>
+                                                            <div class="nk-ecwg6-ck">
+                                                                <canvas class="ecommerce-line-chart-s3" id="todayOrders"></canvas>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-6 col-sm-6">
+                                        <div class="card ">
+                                            <div class="nk-ecwg nk-ecwg6">
+                                                <div class="card-inner">
+                                                    <div class="card-title-group">
+                                                        <div class="card-title">
+                                                            <h6 class="title">Total Rack</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
