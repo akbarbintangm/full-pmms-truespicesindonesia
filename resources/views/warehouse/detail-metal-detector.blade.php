@@ -130,7 +130,7 @@
                                             <div class="row">
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                 </div>
-                                                <div class="col-lg-4 mt-2 mb-2 text-right">
+                                                <div class="col-lg-4 mt-2 mb-2 text-center">
                                                     <button class="button-finish-metal-detector btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">

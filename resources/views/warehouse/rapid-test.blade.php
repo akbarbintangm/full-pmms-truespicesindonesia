@@ -127,7 +127,7 @@
                                                         <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
                                                     <li class="nav-item">
-                                                        <a class="nav-link history" data-toggle="tab" href="#history">history</a>
+                                                        <a class="nav-link history" data-toggle="tab" href="#history">History</a>
                                                     </li>
                                                 </ul>
                                                 <div class="tab-content">

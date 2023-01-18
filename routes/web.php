@@ -537,6 +537,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/rapid-test/{id}/detail-rapid-test/count', 'get_count_detail_rapid_test')->name('count-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/finish', 'finish_detail_rapid_test')->name('finish-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/all', 'all_detail_rapid_test')->name('all-detail-rapid-test');
+        Route::get('/rapid-test/{id}/detail-rapid-test/reprocesses', 'reprocesses_detail_rapid_test')->name('reprocesses-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/add', 'add_detail_rapid_test')->name('add-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/action', 'action_detail_rapid_test')->name('action-detail-rapid-test');
         Route::get('/rapid-test/{id}/detail-rapid-test/reset', 'reset_action_detail_rapid_test')->name('reset-action-detail-rapid-test');
