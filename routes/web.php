@@ -192,10 +192,10 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Pallet Warehouse */
     Route::controller(PalletWarehouseController::class)->group(function () {
-        Route::get('/pallet-warehouse', 'index')->name('pallet-warehouse');
-        Route::get('/pallet-warehouse/all', 'get_all_pallet_warehouses')->name('all-pallet-warehouse');
-        Route::get('/pallet-warehouse/last-id', 'get_last_id_pallet_warehouses')->name('last-id-pallet-warehouse');
-        Route::get('/pallet-warehouse/count', 'get_count_pallet_warehouses')->name('count-pallet-warehouse');
+        // Route::get('/pallet-warehouse', 'index')->name('pallet-warehouse');
+        Route::get('/pallet-warehouse/all', 'get_all_pallet_warehouse')->name('all-pallet-warehouse');
+        // Route::get('/pallet-warehouse/last-id', 'get_last_id_pallet_warehouse')->name('last-id-pallet-warehouse');
+        Route::get('/pallet-warehouse/count', 'get_count_pallet_warehouse')->name('count-pallet-warehouse');
         Route::get('/pallet-warehouse/add', 'create')->name('tambah-pallet-warehouse');
         Route::get('/pallet-warehouse/{id}/update', 'update')->name('update-pallet-warehouse');
         Route::get('/pallet-warehouse/{id}/destroy', 'destroy')->name('hapus-pallet-warehouse');

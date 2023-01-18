@@ -323,19 +323,22 @@ class RapidTestDetailController extends Controller
                 ->where('rapid_test_details.id_rapid_test', $id)
                 ->get();
             foreach ($dataDetailRapidTest as $key => $dataDetailRapidTest) {
-                $updateStatusRapidTest = DB::table('rapid_tests')
+                /* $updateStatusRapidTest = DB::table('rapid_tests')
                     ->where('id', $id)
                     ->update([
                         'status_rapid_test' => 10,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
-                    ]);
+                    ]); */
                 $updateBulkStatusRapidTest = DB::table('rapid_test_details')
                     ->where('rapid_test_details.id_rapid_test', $id)
-                    ->whereIn('status_sack', [0, 1, 99, 10])
+                    ->whereIn('status_sack', [1, 99, 10])
                     ->update([
+                        'status_rapid_test' => 10,
+                        'reprocess' => 0,
                         'sack_weight' => null,
-                        'status_sack' => 10,
+                        'sack_weight_to_production' => null,
+                        'sack_weight_after_reprocess' => null,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);

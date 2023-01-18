@@ -15,11 +15,12 @@ return new class extends Migration {
         Schema::create('racking_details', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->bigInteger('id_pallet_production')->nullable();
+            $table->bigInteger('id_pallet_warehouse')->nullable();
             $table->bigInteger('id_racking');
-            $table->bigInteger('id_rapid_test');
-            $table->bigInteger('id_rapid_test_detail');
-            $table->bigInteger('id_metal_detector');
-            $table->bigInteger('id_metal_detector_detail');
+            $table->bigInteger('id_rapid_test')->nullable();
+            $table->bigInteger('id_rapid_test_detail')->nullable();
+            $table->bigInteger('id_metal_detector')->nullable();
+            $table->bigInteger('id_metal_detector_detail')->nullable();
             $table->bigInteger('id_plug_sample');
             $table->bigInteger('id_plug_sample_detail');
             $table->bigInteger('id_ultraviolet');

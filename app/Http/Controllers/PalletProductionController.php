@@ -55,7 +55,7 @@ class PalletProductionController extends Controller
     public function get_count_pallets(Request $request)
     {
         if ($request->ajax()) {
-            $countTotalPallet = DB::table('pallet_productions') /* ->where('status',1) */
+            $countTotalPallet = DB::table('pallet_productions')
                 ->count();
             if ($countTotalPallet) {
                 return json_encode(['code' => 1, 'count' => $countTotalPallet]);
