@@ -382,6 +382,7 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th>Label</th>
+                                                                    <th>Rak</th>
                                                                     <th>Pallet</th>
                                                                     <th>Total Karung</th>
                                                                     <th>Keterangan</th>
@@ -391,6 +392,7 @@
                                                             <tbody>
                                                                 <tr>
                                                                     <td>Y.NMAB.ELM.9999</td>
+                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-view-group-wd mr-1"></em>I-A1</span></td>
                                                                     <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
                                                                     <td>14 Karung</td>
                                                                     <td>Elfath <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
@@ -398,9 +400,10 @@
                                                                 </tr>
                                                                 <tr>
                                                                     <td>Y.NMAB.ELM.9999</td>
-                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/2</span></td>
-                                                                    <td>10 Karung</td>
-                                                                    <td>Enrico <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
+                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-view-group-wd mr-1"></em>I-A1</span></td>
+                                                                    <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
+                                                                    <td>14 Karung</td>
+                                                                    <td>Elfath <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
                                                                     <td><a class="btn btn-primary" href="">Detail</a></td>
                                                                 </tr>
                                                             </tbody>
@@ -1063,6 +1066,7 @@
                     }
                 ]
             });
+            var table_racking_search = $('.table-search').DataTable();
             $(document).on('click', '.button-reset-racking', function(e) {
                 e.preventDefault();
                 resetInputForm();

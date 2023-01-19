@@ -282,14 +282,14 @@
                     {
                         data: 'status_sack',
                         name: 'status_sack',
-                        orderable: false,
-                        searchable: false
+                        orderable: true,
+                        searchable: true
                     },
                     {
                         data: 'status_sample',
                         name: 'status_sample',
-                        orderable: false,
-                        searchable: false
+                        orderable: true,
+                        searchable: true
                     },
                     {
                         data: 'status',
