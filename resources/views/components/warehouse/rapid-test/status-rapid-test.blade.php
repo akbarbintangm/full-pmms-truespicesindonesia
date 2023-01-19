@@ -7,5 +7,5 @@
 @endif --}}
 
 <span class="badge badge-success">{{ $passed_rapid_test }} Lolos</span><br>
-<span class="badge badge-secondary">{{ $draft_rapid_test }} Draft</span><br>
+<span class="badge badge-secondary">{{ $draft_rapid_test }} Belum diproses</span><br>
 <span class="badge badge-danger">{{ $not_passed_rapid_test }} Tidak Lolos</span><br>

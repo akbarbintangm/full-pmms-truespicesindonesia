@@ -907,7 +907,7 @@
                     var url_finish_rapid_test = '{{ route('finish-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
                     var url_back_rapid_test = '{{ route('rapid-test') }}';
                     Swal.fire({
-                        title: 'Apakah Anda ingin mengakhiri Metal Detector ini?',
+                        title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
                         showDenyButton: true,
                         confirmButtonText: 'Akhiri',
                         denyButtonText: 'Tidak',
@@ -928,7 +928,7 @@
                                     if (data.code == 0) {
                                         $('.table-main').DataTable().ajax.reload(null, false);
                                         $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                        reloadCountMetalDetector(id);
+                                        reloadCountRapidTest(id);
                                         Swal.fire({
                                             position: 'top-end',
                                             icon: 'error',
@@ -942,9 +942,9 @@
                                     } else if (data.code == 1) {
                                         $('.table-main').DataTable().ajax.reload(null, false);
                                         $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                        reloadCountMetalDetector(id);
+                                        reloadCountRapidTest(id);
                                         reloadDotsNotifications();
-                                        location.href = url_back_metal_detector;
+                                        location.href = url_back_rapid_test;
                                         Swal.fire({
                                             position: 'top-end',
                                             icon: 'success',
@@ -963,7 +963,7 @@
                                 }
                             });
                         } else if (result.isDenied) {
-                            reloadCountMetalDetector(id);
+                            reloadCountRapidTest(id);
                             Swal.fire({
                                 position: 'top-end',
                                 icon: 'error',

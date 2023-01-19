@@ -782,4 +782,47 @@ class RapidTestDetailController extends Controller
                 ->with('danger', 'Akses tidak diijinkan!');
         }
     }
+
+    public function finish_detail_rapid_test(Request $request, $id)
+    {
+        if ($request->ajax()) {
+            $getDataRapidTest = DB::table('rapid_tests')
+                ->join('pallet_productions', 'pallet_productions.id', 'rapid_tests.id_pallet_production')
+                ->select('rapid_tests.*', 'pallet_productions.pallet_code')
+                ->where('rapid_tests.id', $id)
+                ->first();
+            $updateDataRapidTest = DB::table('rapid_tests')
+                ->where('id', $id)
+                ->update([
+                    'status' => 1,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            $updatePalletProductionCode = DB::table('pallet_productions')
+                ->where('id', $getDataRapidTest->id_pallet_production)
+                ->update([
+                    'status_rapid_test' => 1,
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            if ($updatePalletProductionCode) {
+                DB::table('histories')->insert([
+                    'name_history' => 'Finish Rapid Test',
+                    'content_history' => 'Finish Rapid Test Berhasil - ' . $getDataRapidTest->pallet_code,
+                    'alert_history' => 'danger',
+                    'action_history' => 'trash',
+                    'status' => 1,
+                    'created_by' => Auth::user()->id,
+                    'created_at' => Carbon::now(),
+                    'updated_by' => Auth::user()->id,
+                    'updated_at' => Carbon::now(),
+                ]);
+            }
+            return json_encode(['code' => 1, 'message' => 'Finish Rapid Test berhasil!']);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
 }
