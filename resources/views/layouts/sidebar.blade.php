@@ -33,7 +33,7 @@
                             </li>
                             <li class="nk-menu-hr"></li>
                             <li class="nk-menu-item @yield('master-data-menu-item')">
-                                <a href="#" class="nk-menu-link nk-menu-switch " data-target="navPages" title="Master Data">
+                                <a href="#" class="nk-menu-link nk-menu-switch" data-target="navPages" title="Master Data">
                                     <span class="nk-menu-icon"><em class="icon ni ni-cmd"></em></span>
                                 </a>
                             </li>
@@ -122,31 +122,31 @@
                 <h5 class="title">Master Data</h5>
                 <ul class="nk-menu @yield('master-data-menu')">
                     <li class="nk-menu-item has-sub @yield('bahan-baku-data-menu-item')">
-                        <a href="{{ route('bahan-baku') }}" class="nk-menu-link ">
+                        <a href="{{ route('bahan-baku') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-tile-thumb-fill"></em></span>
                             <span class="nk-menu-text">Bahan Baku</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('berat-sak-data-menu-item')">
-                        <a href="{{ route('berat-sak') }}" class="nk-menu-link ">
+                        <a href="{{ route('berat-sak') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-note-add-fill-c"></em></span>
                             <span class="nk-menu-text">Berat Sak</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('pallet-data-menu-item')">
-                        <a href="{{ route('pallet') }}" class="nk-menu-link ">
+                        <a href="{{ route('pallet') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-layer-fill"></em></span>
                             <span class="nk-menu-text">Storage</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('shift-data-menu-item')">
-                        <a href="{{ route('shift') }}" class="nk-menu-link ">
+                        <a href="{{ route('shift') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-clock"></em></span>
                             <span class="nk-menu-text">Shift</span>
                         </a>
                     </li>
                     <li class="nk-menu-item has-sub @yield('line-data-menu-item')">
-                        <a href="{{ route('line') }}" class="nk-menu-link ">
+                        <a href="{{ route('line') }}" class="nk-menu-link">
                             <span class="nk-menu-icon"><em class="icon ni ni-panel"></em></span>
                             <span class="nk-menu-text">Line</span>
                         </a>
@@ -184,10 +184,9 @@
                             </li> --}}
                             <li class="nk-menu-item @yield('cracking-data-menu-item')">
                                 @if (Route::currentRouteName() == 'detail-transfer-produksi' ||
-                                    /* Route::currentRouteName() == 'pre-cracking' || */
-                                    Route::currentRouteName() == 'mesin-cracking')
-                                    <a href="{{ route('mesin-cracking', [request()->route()->parameters['id'], request()->route()->parameters['sid']]) }}" class="nk-menu-link"><span
-                                            class="nk-menu-text">Cracking</span></a>
+                                        /* Route::currentRouteName() == 'pre-cracking' || */
+                                        Route::currentRouteName() == 'mesin-cracking')
+                                    <a href="{{ route('mesin-cracking', [request()->route()->parameters['id'], request()->route()->parameters['sid']]) }}" class="nk-menu-link"><span class="nk-menu-text">Cracking</span></a>
                                 @else
                                     <a class="nk-menu-link"><span class="nk-menu-text">Cracking</span></a>
                                 @endif
@@ -204,61 +203,36 @@
                                 <a href="{{ route('share-line') }}" class="nk-menu-link"><span class="nk-menu-text">Share Line</span></a>
                             </li>
                             <li class="nk-menu-item @yield('sortir-menu-item')">
-                                @if (Route::currentRouteName() == 'sortir' ||
-                                    Route::currentRouteName() == 'cutting' ||
-                                    Route::currentRouteName() == 'reproses' ||
-                                    Route::currentRouteName() == 'ultraviolet' ||
-                                    Route::currentRouteName() == 'by-product')
-                                    <a href="{{ route('sortir', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}"
-                                        class="nk-menu-link"><span class="nk-menu-text">Sortir</span></a>
+                                @if (Route::currentRouteName() == 'sortir' || Route::currentRouteName() == 'cutting' || Route::currentRouteName() == 'reproses' || Route::currentRouteName() == 'ultraviolet' || Route::currentRouteName() == 'by-product')
+                                    <a href="{{ route('sortir', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}" class="nk-menu-link"><span class="nk-menu-text">Sortir</span></a>
                                 @else
                                     <a class="nk-menu-link"><span class="nk-menu-text">Sortir</span></a>
                                 @endif
                             </li>
                             <li class="nk-menu-item @yield('cutting-menu-item')">
-                                @if (Route::currentRouteName() == 'sortir' ||
-                                    Route::currentRouteName() == 'cutting' ||
-                                    Route::currentRouteName() == 'reproses' ||
-                                    Route::currentRouteName() == 'ultraviolet' ||
-                                    Route::currentRouteName() == 'by-product')
-                                    <a href="{{ route('cutting', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}"
-                                        class="nk-menu-link"><span class="nk-menu-text">Cutting</span></a>
+                                @if (Route::currentRouteName() == 'sortir' || Route::currentRouteName() == 'cutting' || Route::currentRouteName() == 'reproses' || Route::currentRouteName() == 'ultraviolet' || Route::currentRouteName() == 'by-product')
+                                    <a href="{{ route('cutting', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}" class="nk-menu-link"><span class="nk-menu-text">Cutting</span></a>
                                 @else
                                     <a class="nk-menu-link"><span class="nk-menu-text">Cutting</span></a>
                                 @endif
                             </li>
                             <li class="nk-menu-item @yield('reproses-menu-item')">
-                                @if (Route::currentRouteName() == 'sortir' ||
-                                    Route::currentRouteName() == 'cutting' ||
-                                    Route::currentRouteName() == 'reproses' ||
-                                    Route::currentRouteName() == 'ultraviolet' ||
-                                    Route::currentRouteName() == 'by-product')
-                                    <a href="{{ route('reproses', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}"
-                                        class="nk-menu-link"><span class="nk-menu-text">Cracking Ulang</span></a>
+                                @if (Route::currentRouteName() == 'sortir' || Route::currentRouteName() == 'cutting' || Route::currentRouteName() == 'reproses' || Route::currentRouteName() == 'ultraviolet' || Route::currentRouteName() == 'by-product')
+                                    <a href="{{ route('reproses', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}" class="nk-menu-link"><span class="nk-menu-text">Cracking Ulang</span></a>
                                 @else
                                     <a class="nk-menu-link"><span class="nk-menu-text">Cracking Ulang</span></a>
                                 @endif
                             </li>
                             <li class="nk-menu-item @yield('ultraviolet-menu-item')">
-                                @if (Route::currentRouteName() == 'sortir' ||
-                                    Route::currentRouteName() == 'cutting' ||
-                                    Route::currentRouteName() == 'reproses' ||
-                                    Route::currentRouteName() == 'ultraviolet' ||
-                                    Route::currentRouteName() == 'by-product')
-                                    <a href="{{ route('ultraviolet', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}"
-                                        class="nk-menu-link"><span class="nk-menu-text">Ultraviolet</span></a>
+                                @if (Route::currentRouteName() == 'sortir' || Route::currentRouteName() == 'cutting' || Route::currentRouteName() == 'reproses' || Route::currentRouteName() == 'ultraviolet' || Route::currentRouteName() == 'by-product')
+                                    <a href="{{ route('ultraviolet', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}" class="nk-menu-link"><span class="nk-menu-text">Ultraviolet</span></a>
                                 @else
                                     <a class="nk-menu-link"><span class="nk-menu-text">Ultraviolet</span></a>
                                 @endif
                             </li>
                             <li class="nk-menu-item @yield('by-product-menu-item')">
-                                @if (Route::currentRouteName() == 'sortir' ||
-                                    Route::currentRouteName() == 'cutting' ||
-                                    Route::currentRouteName() == 'reproses' ||
-                                    Route::currentRouteName() == 'ultraviolet' ||
-                                    Route::currentRouteName() == 'by-product')
-                                    <a href="{{ route('by-product', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}"
-                                        class="nk-menu-link"><span class="nk-menu-text">By Product</span></a>
+                                @if (Route::currentRouteName() == 'sortir' || Route::currentRouteName() == 'cutting' || Route::currentRouteName() == 'reproses' || Route::currentRouteName() == 'ultraviolet' || Route::currentRouteName() == 'by-product')
+                                    <a href="{{ route('by-product', [request()->route()->parameters['id'], request()->route()->parameters['idp'], request()->route()->parameters['idl']]) }}" class="nk-menu-link"><span class="nk-menu-text">By Product</span></a>
                                 @else
                                     <a class="nk-menu-link"><span class="nk-menu-text">By Product</span></a>
                                 @endif
@@ -310,7 +284,7 @@
                     </li>
                     <li class="nk-menu-item @yield('sp-menu-item')">
                         <a href="{{ route('shipment') }}" class="nk-menu-link">
-                            <span class="nk-menu-icon"><em class="icon ni ni-row-view"></em></span>
+                            <span class="nk-menu-icon"><em class="icon ni ni-truck"></em></span>
                             <span class="nk-menu-text">Shipment</span>
                         </a>
                     </li>
