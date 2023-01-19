@@ -117,7 +117,7 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-center">
-                                                    {{-- <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button> --}}
+                                                    <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
                                                     <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
@@ -143,33 +143,7 @@
                                                             <th>Reset</th>
                                                         </tr>
                                                     </thead>
-                                                    <tbody class="table-body">
-                                                        <tr>
-                                                            <td>
-                                                                <div class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
-                                                                    <label class="custom-control-label" for="check-all"></label>
-                                                                </div>
-                                                            </td>
-                                                            <td class="wrap">Y.NMSA.ELM.9999/140223/Ai.1/1</td>
-                                                            <td>21 Kg</td>
-                                                            <td><span class="badge badge-success">Lolos</span></td>
-                                                            <td>
-                                                                <span class="badge badge-success">Racking</span>
-                                                            </td>
-                                                            <td>
-                                                                <span class="badge badge-dim badge-success bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span> <em class="icon ni ni-arrow-right"></em> <span class="badge badge-dim badge-danger bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/2</span>
-                                                            </td>
-                                                            <td>
-                                                                <div class="form-control-wrap">
-                                                                    <select class="form-control pallet-select" data-search="on">
-                                                                    </select>
-                                                                </div>
-                                                            </td>
-                                                            <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
-                                                            <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
-                                                        </tr>
-                                                    </tbody>
+                                                    <tbody class="table-body"></tbody>
                                                 </table>
                                             </div>
                                         </div>
@@ -231,25 +205,7 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            $('.pallet-select').select2({
-                placeholder: 'Pilih Pallet Baru',
-                ajax: {
-                    url: '{{ route('new-pallet-racking', ['id' => $dataRacking->id]) }}',
-                    method: 'GET',
-                    dataType: 'json',
-                    data: function(params) {
-                        return {
-                            q: $.trim(params.term)
-                        };
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data
-                        };
-                    },
-                    cache: true
-                }
-            });
+            var id = '{{ $dataRacking->id }}';
             var table_racking = $('.table').DataTable({
                 autoWidth: true,
                 processing: true,
@@ -590,6 +546,77 @@
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
                         //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.button-finish-racking', function(e) {
+                e.preventDefault();
+                var url_finish_racking = '{{ route('finish-detail-racking', ['id' => $dataRacking->id]) }}';
+                var url_back_racking = '{{ route('racking') }}';
+                Swal.fire({
+                    title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Akhiri',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: url_finish_racking,
+                            type: 'GET',
+                            _token: token,
+                            enctype: 'multipart/form-data',
+                            data: {
+                                id: id
+                            },
+                            async: true,
+                            dataType: 'json',
+                            beforeSend: function() {},
+                            success: function(data) {
+                                if (data.code == 0) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRacking(id);
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'error',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //error.play();
+                                    //clearconsole();
+                                } else if (data.code == 1) {
+                                    $('.table').DataTable().ajax.reload(null, false);
+                                    reloadCountRacking(id);
+                                    reloadDotsNotifications();
+                                    location.href = url_back_rapid_test;
+                                    Swal.fire({
+                                        position: 'top-end',
+                                        icon: 'success',
+                                        title: data.message,
+                                        showConfirmButton: false,
+                                        timer: 3000,
+                                        toast: true
+                                    });
+                                    //success.play();
+                                    //clearconsole();
+                                }
+                            },
+                            error: function(data, xhr, status, error) {
+                                errorMessageToast();
+                                //clearconsole();
+                            }
+                        });
+                    } else if (result.isDenied) {
+                        reloadCountRapidTest(id);
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak diakhiri',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
                     }
                 });
             });

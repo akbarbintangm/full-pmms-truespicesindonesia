@@ -33,6 +33,7 @@ class PlugSampleController extends Controller
         if ($request->ajax()) {
             $countTotalSample = DB::table('plug_samples')
                 ->select('plug_samples.*')
+                ->where('plug_samples.status',0)
                 ->count();
             if ($countTotalSample) {
                 return json_encode(['code' => 1, 'count' => $countTotalSample]);

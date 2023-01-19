@@ -145,11 +145,6 @@ class MetalDetectorDetailController extends Controller
                     ->where('status', 1)
                     ->select('*')
                     ->first();
-                $getActiveWarehouseDataSampleDetail = DB::table('plug_sample_details')
-                    ->where('label_sample_barcode', $barcode)
-                    ->where('status', 3)
-                    ->select('*')
-                    ->first();
                 $getLabelDataSampleDetail = DB::table('plug_sample_details')
                     ->where('label_sample_barcode', $barcode)
                     ->select('*')
@@ -158,17 +153,15 @@ class MetalDetectorDetailController extends Controller
                     return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
                 } elseif ($getActiveMetalDectorDataSampleDetail) {
                     return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Metal Detector Sudah ada!']);
-                } elseif ($getActiveWarehouseDataSampleDetail) {
-                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Warehouse!']);
-                } elseif ($getLabelDataSampleDetail || !$getActiveMetalDectorDataSampleDetail || !$getActiveWarehouseDataSampleDetail) {
+                } elseif ($getLabelDataSampleDetail || !$getActiveMetalDectorDataSampleDetail) {
                     $getDataSampleDetail = DB::table('plug_sample_details')
                         ->where('label_sample_barcode', $barcode)
                         ->where('status', 0)
                         ->whereNotIn('status', [1, 3])
-                        ->whereNot('berat_sampel', 0)
-                        ->whereNot('sampel', 0)
-                        ->whereNot('sampel', null)
-                        ->whereNot('hasil_sampel', 0)
+                        // ->whereNot('berat_sampel', 0)
+                        // ->whereNot('sampel', 0)
+                        // ->whereNot('sampel', null)
+                        // ->whereNot('hasil_sampel', 0)
                         ->select('*')
                         ->first();
                     if ($getDataSampleDetail) {

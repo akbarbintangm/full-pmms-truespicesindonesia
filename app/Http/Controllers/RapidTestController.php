@@ -33,6 +33,7 @@ class RapidTestController extends Controller
         if ($request->ajax()) {
             $countTotalRapidTest = DB::table('rapid_tests')
                 ->select('rapid_tests.*')
+                ->where('rapid_tests.status',0)
                 ->count();
             if ($countTotalRapidTest) {
                 return json_encode(['code' => 1, 'count' => $countTotalRapidTest]);

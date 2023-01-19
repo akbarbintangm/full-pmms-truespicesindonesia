@@ -378,10 +378,10 @@ class RapidTestDetailController extends Controller
                     ->where('metal_detector_details.status', 1)
                     ->select('*')
                     ->first();
-                $getActiveWarehouseDataSampleDetail = DB::table('metal_detector_details')
+                $getActiveRackingDataSampleDetail = DB::table('metal_detector_details')
                     ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
                     ->where('plug_sample_details.label_sample_barcode', $barcode)
-                    ->where('plug_sample_details.status', 3)
+                    ->where('plug_sample_details.status', 2)
                     ->select('*')
                     ->first();
                 $getLabelDataSampleDetail = DB::table('plug_sample_details')
@@ -392,12 +392,11 @@ class RapidTestDetailController extends Controller
                     return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Sampel tidak ditemukan!']);
                 } elseif ($getActiveMetalDetectorDataSampleDetail) {
                     return json_encode(['code' => 0, 'message' => 'Input Scan Sampel pada Rapid Test Sudah ada!']);
-                } elseif ($getActiveWarehouseDataSampleDetail) {
-                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Warehouse!']);
-                } elseif ($getLabelDataSampleDetail || !$getActiveMetalDetectorDataSampleDetail || !$getActiveWarehouseDataSampleDetail) {
+                } elseif ($getActiveRackingDataSampleDetail) {
+                    return json_encode(['code' => 0, 'message' => 'Input Scan Sampel ada di Racking!']);
+                } elseif ($getLabelDataSampleDetail || !$getActiveMetalDetectorDataSampleDetail || !$getActiveRackingDataSampleDetail) {
                     $getDataSampleDetail = DB::table('metal_detector_details')
                         ->join('plug_sample_details', 'plug_sample_details.id', 'metal_detector_details.id_plug_sample_detail')
-                        ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('plug_sample_details.label_sample_barcode', $barcode)
                         ->where('metal_detector_details.status', 0)
                         ->whereNotIn('metal_detector_details.status', [1])

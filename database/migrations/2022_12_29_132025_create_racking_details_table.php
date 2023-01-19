@@ -26,7 +26,7 @@ return new class extends Migration {
             $table->bigInteger('id_ultraviolet');
             $table->bigInteger('status_sack')->nullable();
             $table->bigInteger('status_merge')->nullable();
-            $table->bigInteger('id_merger_to_pallet')->nullable();
+            $table->bigInteger('id_merger_from_pallet')->nullable();
             $table->integer('status');
             $table->bigInteger('created_by')->nullable();
             $table->bigInteger('updated_by')->nullable();

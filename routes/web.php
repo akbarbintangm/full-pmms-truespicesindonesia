@@ -554,6 +554,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/sack', 'get_sack_racking')->name('count-sack-racking');
         Route::get('/racking/weight', 'get_weight_racking')->name('count-weight-racking');
         Route::get('/racking/all', 'get_all_racking')->name('all-racking');
+        Route::get('/racking/history', 'get_history_racking')->name('history-racking');
         Route::get('/racking/today', 'get_today_racking')->name('today-racking');
         Route::get('/racking/yesterday', 'get_yesterday_racking')->name('yesterday-racking');
         Route::get('/racking/weekly', 'get_weekly_racking')->name('weekly-racking');
@@ -574,7 +575,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/{id}/detail-racking/add', 'add_detail_racking')->name('add-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/update', 'update_detail_racking')->name('update-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/reset', 'reset_detail_racking')->name('reset-detail-racking');
-        Route::get('/racking/{id}/detail-racking/{sid}/move', 'move_detail_racking')->name('move-detail-racking');
         Route::get('/racking/{id}/detail-racking/{sid}/destroy', 'destroy_detail_racking')->name('destroy-detail-racking');
     });
     /* Authority Product */

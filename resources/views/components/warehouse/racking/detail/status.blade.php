@@ -1,3 +1,3 @@
 <span class="status-detail-sample badge badge-circle {{ $status == 0 ? 'badge-danger' : 'badge-success text-dark' }}">
-    {{ $status == 0 ? 'Rapid Test' : 'Racking' }}
+    {{ $status == 0 ? 'Racking' : 'Shipment' }}
 </span>

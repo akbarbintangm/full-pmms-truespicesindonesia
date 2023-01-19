@@ -282,6 +282,9 @@
                                                         <a class="nav-link monthly" data-toggle="tab" href="#monthly">Monthly</a>
                                                     </li>
                                                     <li class="nav-item">
+                                                        <a class="nav-link history" data-toggle="tab" href="#history">History</a>
+                                                    </li>
+                                                    <li class="nav-item">
                                                         <a class="nav-link search" data-toggle="tab" href="#search"><em class="ni ni-search mr-2"></em> Pencarian Label</a>
                                                     </li>
                                                 </ul>
@@ -348,6 +351,21 @@
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="monthly">
                                                         <table class="w-100 table-monthly table">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th>Kode Rak</th>
+                                                                    <th>Pallet</th>
+                                                                    <th>Total Karung</th>
+                                                                    <th>Tgl. Pemindahan</th>
+                                                                    <th>Keterangan</th>
+                                                                    <th>Aksi</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody></tbody>
+                                                        </table>
+                                                    </div>
+                                                    <div class="tab-pane table-responsive-lg" id="history">
+                                                        <table class="w-100 table-history table">
                                                             <thead>
                                                                 <tr>
                                                                     <th>Kode Rak</th>
@@ -835,6 +853,52 @@
                     },
                     cache: true
                 }
+            });
+            var table_racking_history = $('.table-history').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('history-racking') }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'rack',
+                        name: 'rack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'pallet',
+                        name: 'pallet',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'total',
+                        name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'created',
+                        name: 'created',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'action',
+                        name: 'action',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
             });
             var table_racking_all = $('.table-all').DataTable({
                 autoWidth: true,
