@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title-page')
-    Racking [ P/1 ]
+    Racking [ {{ $dataRacking->pallet_code }} - {{ $dataRacking->rack_code }} ]
 @endsection
 
 @section('body')
@@ -23,7 +23,7 @@
 @endsection
 
 @section('meta-link')
-    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap4.min.css" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -31,7 +31,7 @@
     <div class="nk-main">
         <div class="nk-wrap">
             @include('layouts.header')
-            <div class="nk-content ">
+            <div class="nk-content">
                 <div class="container-fluid">
                     <div class="nk-content-inner">
                         <div class="nk-content-body">
@@ -39,24 +39,17 @@
                                 <div class="nk-block-between">
                                     <div class="nk-block-head-content">
                                         <h3 class="nk-block-title page-title">
-                                            <a href="{{ route('racking') }}"><em
-                                                    class="icon ni ni-chevron-left-c mr-3"></em></a>
-                                            Detail Racking
+                                            <a href="{{ route('racking') }}"><em class="icon ni ni-chevron-left-c mr-3"></em></a> Detail Racking
                                         </h3>
                                     </div>
                                     <div class="nk-block-head-content">
                                         <div class="toggle-wrap nk-block-tools-toggle">
-                                            <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1"
-                                                data-target="pageMenu"><em class="icon ni ni-more-v"></em></a>
+                                            <a class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu" href="#"><em class="icon ni ni-more-v"></em></a>
                                             <div class="toggle-expand-content" data-content="pageMenu">
                                                 <ul class="nk-block-tools g-3">
                                                     <li>
                                                         <div class="drodown">
-                                                            <a href="#"
-                                                                class="dropdown-toggle btn btn-white btn-dim btn-outline-light"
-                                                                data-toggle="dropdown"><em
-                                                                    class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span
-                                                                        class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
+                                                            <a class="dropdown-toggle btn btn-white btn-dim btn-outline-light" data-toggle="dropdown" href="#"><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span><span class="d-none d-md-inline">{{ date('l, d F Y') }}</span></a>
                                                         </div>
                                                     </li>
                                                 </ul>
@@ -68,24 +61,20 @@
                             <div class="nk-block">
                                 <div class="row g-gs">
                                     <div class="col-xxl-12 col-sm-12">
-                                        <div class="card ">
+                                        <div class="card">
                                             <div class="nk-ecwg nk-ecwg6">
                                                 <div class="card card-bordered">
-                                                    <div
-                                                        class="card-header border-bottom text-primary bg-white font-weight-bold">
-                                                        <em class="icon ni ni-scan mr-2"></em>P/1
+                                                    <div class="card-header border-bottom text-primary font-weight-bold bg-white">
+                                                        <em class="icon ni ni-scan mr-2"></em>{{ $dataRacking->pallet_code }}
                                                     </div>
                                                     <div class="card-body">
                                                         <div class="row">
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-
-                                                                <p class="card-text"><em
-                                                                        class="icon ni ni-calendar mr-2"></em>Shift 1
-                                                                </p>
+                                                                <p class="card-text"><em class="icon ni ni-calendar mr-2"></em> {{ $dataRacking->rack_code }}</p>
                                                             </div>
                                                             <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12 text-right">
                                                                 <h5 class="card-title">Total :
-                                                                    <b class="total-sack">0</b> Karung
+                                                                    <b class="total-sack">{{ $countDataDetailRacking }}</b> Karung
                                                                 </h5>
                                                             </div>
                                                         </div>
@@ -96,11 +85,9 @@
                                                         <div class="col-xl-4">
                                                         </div>
                                                         <div class="col-xl-8">
-                                                            <p class="card-text text-right my-1">
-                                                                <em class="icon ni ni-user-alt mr-2"></em>Administrator
-                                                                <br><em
-                                                                    class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s') }}
-                                                                WIB
+                                                            <p class="card-text my-1 text-right">
+                                                                <em class="icon ni ni-user-alt mr-2"></em>{{ $dataRacking->created_by }}
+                                                                <br><em class="icon ni ni-calendar mr-2"></em>{{ date('l, d M Y H:i:s', strtotime($dataRacking->created_at)) }} WIB
                                                             </p>
                                                         </div>
                                                     </div>
@@ -112,33 +99,38 @@
                                 <div class="mt-3">
                                     <div class="card card-preview">
                                         <div class="card-inner">
-                                                                <div class="alert alert-pro alert-danger mb-3" role="alert">
-                                                                    <div class="alert-text">
-                                                                        <h6>Attention</h6>
-                                                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
-                                                                            <strong>Label Barcode</strong> di field input dibawah ini.</small>
-                                                                        <div class="row">
-                                                                            <div class="col-lg-10">
-                                                                                <input class="input-scan-metal-detector form-control my-3" type="text">
-                                                                            </div>
-                                                                            <div class="col-lg-2 mt-2">
-                                                                                <button class="button-scan-metal-detector btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
+                                            <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                <div class="alert-text">
+                                                    <h6>Attention</h6>
+                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
+                                                    <div class="row">
+                                                        <div class="col-lg-10">
+                                                            <input class="input-scan-racking form-control my-3" type="text">
+                                                        </div>
+                                                        <div class="col-lg-2 mt-2">
+                                                            <button class="button-scan-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-lg-4 mt-2 mb-2 text-left">
+                                                </div>
+                                                <div class="col-lg-4 mt-2 mb-2 text-center">
+                                                    {{-- <button class="button-finish-racking btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button> --}}
+                                                </div>
+                                                <div class="col-lg-4 mt-2 mb-2 text-right">
+                                                    <button class="button-destroy-racking btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
+                                                </div>
+                                            </div>
                                             <div class="table-responsive-xl">
-                                                <table class="table w-100">
+                                                <table class="w-100 table">
                                                     <thead>
                                                         <tr>
                                                             <th>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
+                                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
+                                                                    <label class="custom-control-label" for="check-all"></label>
                                                                 </div>
                                                             </th>
                                                             <th>Label</th>
@@ -154,13 +146,9 @@
                                                     <tbody class="table-body">
                                                         <tr>
                                                             <td>
-                                                                <div
-                                                                    class="custom-control custom-control-sm custom-checkbox">
-                                                                    <input autocomplete="off" type="checkbox"
-                                                                        class="custom-control-input check-all form-control"
-                                                                        id="check-all">
-                                                                    <label class="custom-control-label"
-                                                                        for="check-all"></label>
+                                                                <div class="custom-control custom-control-sm custom-checkbox">
+                                                                    <input autocomplete="off" class="custom-control-input check-all form-control" id="check-all" type="checkbox">
+                                                                    <label class="custom-control-label" for="check-all"></label>
                                                                 </div>
                                                             </td>
                                                             <td class="wrap">Y.NMSA.ELM.9999/140223/Ai.1/1</td>
@@ -170,23 +158,16 @@
                                                                 <span class="badge badge-success">Racking</span>
                                                             </td>
                                                             <td>
-                                                                <span
-                                                                    class="badge badge-dim bg-transparent badge-success p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/1</span> <em
-                                                                    class="icon ni ni-arrow-right"></em> <span
-                                                                    class="badge badge-dim bg-transparent badge-danger p-1"><em
-                                                                        class="icon ni ni-layer mr-1"></em>P/2</span>
+                                                                <span class="badge badge-dim badge-success bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span> <em class="icon ni ni-arrow-right"></em> <span class="badge badge-dim badge-danger bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/2</span>
                                                             </td>
                                                             <td>
                                                                 <div class="form-control-wrap">
-                                                                    <select class="form-control pallet-select"
-                                                                        data-search="on">
+                                                                    <select class="form-control pallet-select" data-search="on">
                                                                     </select>
                                                                 </div>
                                                             </td>
                                                             <td><button class="btn btn-primary"><em class="ni ni-check"></em></button></td>
                                                             <td><button class="btn btn-danger"><em class="ni ni-undo"></em></button></td>
-
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -207,7 +188,42 @@
 @section('script')
     <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
+        window.onload = function() {
+            $(".input-scan-racking").focus();
+        }
+
+        function reloadCountRacking(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('count-detail-racking', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-detail-racking').html();
+                },
+                success: function(data) {
+                    $('.count-total-detail-racking').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
         $(document).ready(function() {
             $.ajaxSetup({
                 headers: {
@@ -215,13 +231,10 @@
                 }
             });
             var token = '{{ Session::token() }}';
-            $('.table').DataTable({
-                rowsGroup: [2, 3]
-            });
             $('.pallet-select').select2({
-                placeholder: 'Pilih Pallet',
+                placeholder: 'Pilih Pallet Baru',
                 ajax: {
-                    url: '{{ route('pallet-racking') }}',
+                    url: '{{ route('new-pallet-racking', ['id' => $dataRacking->id]) }}',
                     method: 'GET',
                     dataType: 'json',
                     data: function(params) {
@@ -236,6 +249,349 @@
                     },
                     cache: true
                 }
+            });
+            var table_racking = $('.table').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-detail-racking', ['id' => $dataRacking->id]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'weight',
+                        name: 'weight',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status_sack',
+                        name: 'status_sack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'history_movement',
+                        name: 'history_movement',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'movement',
+                        name: 'movement',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $('.table tbody').on('click', '.checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.check-all').prop('checked', false);
+                }
+                let all_checked = $('.table tbody .checker:checked');
+                let status_destroy = (all_checked.length > 0);
+                $('.button-destroy-racking').prop('disabled', !status_destroy);
+            });
+            $(document).on('click', '.check-all', function() {
+                var checkAll = $('.check-all').prop('checked');
+                if (checkAll) {
+                    $('.checker').prop('checked', true);
+                    $('.button-destroy-racking').removeAttr('disabled', 'disabled');
+                } else {
+                    $('.checker').prop('checked', false);
+                    $('.button-destroy-racking').attr('disabled', 'disabled');
+                }
+            });
+            $('.button-scan-racking').on('click', function(e) {
+                e.preventDefault;
+                var barcode = $('.input-scan-racking').val();
+                var barcode_length = $('.input-scan-racking').val().length;
+                if (barcode != '' || barcode_length != 0) {
+                    var url_barcode =
+                        '{{ route('add-detail-racking', ['id' => $dataRacking->id]) }}';
+                    $.ajax({
+                        url: url_barcode,
+                        type: 'GET',
+                        _token: token,
+                        enctype: 'multipart/form-data',
+                        data: {
+                            barcode: barcode,
+                            id: id,
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if (data.code == 0) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountRacking(id);
+                                $('.input-scan-racking').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            } else if (data.code == 1) {
+                                $('.table').DataTable().ajax.reload(null, false);
+                                reloadCountRacking(id);
+                                $('.input-scan-racking').select().val('').focus();
+                                reloadDotsNotifications();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //success.play();
+                                //clearconsole();
+                            }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
+                            //clearconsole();
+                        }
+                    });
+                }
+            });
+            $('.input-scan-racking').on('input', function() {
+                $('.input-scan-racking').focus();
+            }).on('click', function() {
+                $(this).val('').select();
+                $('.input-scan-racking').focus();
+            }).on('keyup', function() {
+                $('.input-scan-racking')[0].onpaste = e => e.preventDefault();
+                let inputStart, inputStop;
+                var lastInput;
+                let checkValidity = () => {
+                    if ($('.input-scan-racking').val().length < 7) {
+                        $('.input-scan-racking').val('');
+                    } else {}
+                    timeout = false;
+                }
+                let
+                    timeout = false;
+                $('.input-scan-racking').keypress(function(e) {
+                    if (performance.now() - lastInput > 500) {
+                        $('.input-scan-racking').val('');
+                    }
+                    lastInput = performance.now();
+                    if (!timeout) {
+                        timeout = setTimeout(checkValidity, 500);
+                    }
+                });
+            }).on('keypress', function(e) {
+                e.preventDefault;
+                setTimeout(() => {
+                    $('.button-scan-racking').click();
+                    $('.input-scan-racking').val('');
+                }, 250);
+                if (e.keyCode == "13" || e.key == "13") {
+                    $('.button-scan-racking').click();
+                }
+            });
+            $(document).on('click', '.save-detail-racking', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var pallet = parseFloat($(this).closest('tr').find('.pallet-select').val());
+                var url_racking = '{{ route('update-detail-racking', ['id' => $dataRacking->id, 'sid' => ':sid']) }}';
+                url_racking = url_racking.replace(':sid', sid);
+                $.ajax({
+                    url: url_racking,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        sid: sid,
+                        pallet: pallet,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRacking(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRacking(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.reset-detail-racking', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var url_racking = '{{ route('reset-detail-racking', ['id' => $dataRacking->id, 'sid' => ':sid']) }}';
+                url_racking = url_racking.replace(':sid', sid);
+                $.ajax({
+                    url: url_racking,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        sid: sid,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRacking(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRacking(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.button-destroy-racking', function(e) {
+                e.preventDefault();
+                var sample = [];
+                $('.checker:checked').each(function(e) {
+                    sample.push($(this).data('id'));
+                });
+                var url_destroy_racking = "{{ route('destroy-detail-racking', [':id', ':data']) }}";
+                separator = '-';
+                var new_racking = sample.join(separator);
+                url_destroy_racking = url_destroy_racking.replace(':id', id);
+                url_destroy_racking = url_destroy_racking.replace(':data', new_racking);
+                $.ajax({
+                    url: url_destroy_racking,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        data: new_racking,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRacking(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table').DataTable().ajax.reload(null, false);
+                            reloadCountRacking(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
             });
         });
     </script>

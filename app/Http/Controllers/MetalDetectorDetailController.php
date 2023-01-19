@@ -53,12 +53,12 @@ class MetalDetectorDetailController extends Controller
     public function get_count_detail_metal_detector(Request $request, $id)
     {
         if ($request->ajax()) {
-            $countTotalSample = DB::table('metal_detector_details')
+            $countTotalMetalDetector = DB::table('metal_detector_details')
                 ->select('metal_detector_details.*')
                 ->where('metal_detector_details.id_metal_detector', $id)
                 ->count();
-            if ($countTotalSample) {
-                return json_encode(['code' => 1, 'count' => $countTotalSample]);
+            if ($countTotalMetalDetector) {
+                return json_encode(['code' => 1, 'count' => $countTotalMetalDetector]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }

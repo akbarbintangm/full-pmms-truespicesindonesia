@@ -652,10 +652,10 @@
                         searchable: true
                     },
                     /* {
-                        data: 'shift',
-                        name: 'shift',
-                        orderable: true,
-                        searchable: true
+                    data: 'shift',
+                    name: 'shift',
+                    orderable: true,
+                    searchable: true
                     }, */
                     {
                         data: 'total',
@@ -704,14 +704,26 @@
                         searchable: true
                     },
                     /* {
-                        data: 'shift',
-                        name: 'shift',
-                        orderable: true,
-                        searchable: true
+                    data: 'shift',
+                    name: 'shift',
+                    orderable: true,
+                    searchable: true
                     }, */
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
                         orderable: true,
                         searchable: true
                     },
@@ -744,14 +756,26 @@
                         searchable: true
                     },
                     /* {
-                        data: 'shift',
-                        name: 'shift',
-                        orderable: true,
-                        searchable: true
+                    data: 'shift',
+                    name: 'shift',
+                    orderable: true,
+                    searchable: true
                     }, */
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
                         orderable: true,
                         searchable: true
                     },
@@ -784,14 +808,26 @@
                         searchable: true
                     },
                     /* {
-                        data: 'shift',
-                        name: 'shift',
-                        orderable: true,
-                        searchable: true
+                    data: 'shift',
+                    name: 'shift',
+                    orderable: true,
+                    searchable: true
                     }, */
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
                         orderable: true,
                         searchable: true
                     },
@@ -824,14 +860,26 @@
                         searchable: true
                     },
                     /* {
-                        data: 'shift',
-                        name: 'shift',
-                        orderable: true,
-                        searchable: true
+                    data: 'shift',
+                    name: 'shift',
+                    orderable: true,
+                    searchable: true
                     }, */
                     {
                         data: 'total',
                         name: 'total',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'date',
+                        name: 'date',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
                         orderable: true,
                         searchable: true
                     },

@@ -84,12 +84,12 @@ class RapidTestDetailController extends Controller
     public function get_count_detail_rapid_test(Request $request, $id)
     {
         if ($request->ajax()) {
-            $countTotalSample = DB::table('rapid_test_details')
+            $countTotalRapidTest = DB::table('rapid_test_details')
                 ->select('rapid_test_details.*')
                 ->where('rapid_test_details.id_rapid_test', $id)
                 ->count();
-            if ($countTotalSample) {
-                return json_encode(['code' => 1, 'count' => $countTotalSample]);
+            if ($countTotalRapidTest) {
+                return json_encode(['code' => 1, 'count' => $countTotalRapidTest]);
             } else {
                 return json_encode(['code' => 0, 'count' => '0']);
             }

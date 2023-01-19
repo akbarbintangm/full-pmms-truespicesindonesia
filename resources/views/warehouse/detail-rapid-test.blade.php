@@ -157,8 +157,7 @@
                                                 <div class="col-lg-4 mt-2 mb-2 text-left">
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-center">
-                                                    <button class="button-finish-rapid-test btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i>
-                                                        Selesaikan</button>
+                                                    <button class="button-finish-rapid-test btn btn-primary btn-lg btn-block"><i class="ni ni-check"></i> Selesaikan</button>
                                                 </div>
                                                 <div class="col-lg-4 mt-2 mb-2 text-right">
                                                     <button class="button-destroy-rapid-test btn btn-danger btn-lg btn-block" disabled><i class="ni ni-trash"></i> Hapus Karung</button>
@@ -228,248 +227,699 @@
                     </div>
                 </div>
             </div>
-            @include('layouts.footer')
         </div>
-    @endsection
+        @include('layouts.footer')
+    </div>
+@endsection
 
-    @section('script')
-        <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-        <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
-        <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
-        <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-        <script>
-            window.onload = function() {
-                document.getElementById("input-scan-rapid-test").focus();
-            }
+@section('script')
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap4.min.js"></script>
+    <script src="{{ asset('lib/js/rowsgroup.datatable.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        window.onload = function() {
+            $(".input-scan-rapid-test").focus();
+        }
 
-            function reloadCountRapidTest(data) {
-                $.ajaxSetup({
-                    headers: {
-                        'csrftoken': '{{ csrf_token() }}'
+        function reloadCountRapidTest(data) {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var url = '{{ route('count-detail-rapid-test', ['id' => ':data']) }}';
+            url = url.replace(':data', data);
+            $.ajax({
+                url: url,
+                method: 'GET',
+                _token: token,
+                data: {},
+                async: true,
+                dataType: 'json',
+                beforeSend: function() {
+                    $('.count-total-detail-rapid-test').html();
+                },
+                success: function(data) {
+                    $('.count-total-detail-rapid-test').html(data.count);
+                },
+                error: function(data, xhr, status, error) {
+                    errorMessageToast();
+                    //error.play();
+                    //clearconsole();
+                }
+            });
+            return data;
+        }
+
+        $(document).ready(function() {
+            $.ajaxSetup({
+                headers: {
+                    'csrftoken': '{{ csrf_token() }}'
+                }
+            });
+            var token = '{{ Session::token() }}';
+            var id = '{{ $dataRapidTest->id }}';
+            reloadCountRapidTest(id);
+            $('.action-list-select').select2({
+                placeholder: 'Pilih Status',
+                ajax: {
+                    url: '{{ route('action-list-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
+                    method: 'GET',
+                    dataType: 'json',
+                    data: function(params) {
+                        return {
+                            q: $.trim(params.term)
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+            var table_rapid_test = $('.table-main').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('all-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'check',
+                        name: 'check',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status_sack',
+                        name: 'status_sack',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'sack_status',
+                        name: 'sack_status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            var table_reprocess_rapid_test = $('.table-reprocess').DataTable({
+                autoWidth: true,
+                processing: true,
+                serverSide: true,
+                ajax: '{{ route('reprocesses-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
+                headers: {
+                    'CSRFToken': token
+                },
+                columns: [{
+                        data: 'label',
+                        name: 'label',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sack_weight',
+                        name: 'sack_weight',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'sack_weight_to_production',
+                        name: 'sack_weight_to_production',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'sack_weight_after_reprocess',
+                        name: 'sack_weight_after_reprocess',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'status_sack',
+                        name: 'status_sack',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'sack_status',
+                        name: 'sack_status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'reprocess',
+                        name: 'reprocess',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'status',
+                        name: 'status',
+                        orderable: true,
+                        searchable: true
+                    },
+                    {
+                        data: 'save',
+                        name: 'save',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'reset',
+                        name: 'reset',
+                        orderable: false,
+                        searchable: false
+                    }
+                ]
+            });
+            $(document).on('click', '.tab-main', function(e) {
+                e.preventDefault();
+                $('.table-main').DataTable().ajax.reload(null, false);
+                $('.table-reprocess').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest(id);
+                $('.check-all').prop('checked', false);
+            });
+            $(document).on('click', '.tab-reprocess', function(e) {
+                e.preventDefault();
+                $('.table-main').DataTable().ajax.reload(null, false);
+                $('.table-reprocess').DataTable().ajax.reload(null, false);
+                reloadCountRapidTest(id);
+                $('.check-all').prop('checked', false);
+            });
+            $('.table tbody').on('click', '.checker', function() {
+                if ($(this).prop('checked') != true) {
+                    $('.check-all').prop('checked', false);
+                }
+                let all_checked = $('.table tbody .checker:checked');
+                let status_destroy = (all_checked.length > 0);
+                $('.button-destroy-rapid-test').prop('disabled', !status_destroy);
+            });
+            $(document).on('click', '.check-all', function() {
+                var checkAll = $('.check-all').prop('checked');
+                if (checkAll) {
+                    $('.checker').prop('checked', true);
+                    $('.button-destroy-rapid-test').removeAttr('disabled', 'disabled');
+                } else {
+                    $('.checker').prop('checked', false);
+                    $('.button-destroy-rapid-test').attr('disabled', 'disabled');
+                }
+            });
+            $('.button-scan-rapid-test').on('click', function(e) {
+                e.preventDefault;
+                var barcode = $('.input-scan-rapid-test').val();
+                var barcode_length = $('.input-scan-rapid-test').val().length;
+                if (barcode != '' || barcode_length != 0) {
+                    var url_barcode =
+                        '{{ route('add-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
+                    $.ajax({
+                        url: url_barcode,
+                        type: 'GET',
+                        _token: token,
+                        enctype: 'multipart/form-data',
+                        data: {
+                            barcode: barcode,
+                            id: id,
+                        },
+                        async: true,
+                        dataType: 'json',
+                        beforeSend: function() {},
+                        success: function(data) {
+                            if (data.code == 0) {
+                                $('.table-main').DataTable().ajax.reload(null, false);
+                                $('.table-reprocess').DataTable().ajax.reload(null, false);
+                                reloadCountRapidTest(id);
+                                $('.input-scan-rapid-test').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'error',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //error.play();
+                                //clearconsole();
+                            } else if (data.code == 1) {
+                                $('.table-main').DataTable().ajax.reload(null, false);
+                                $('.table-reprocess').DataTable().ajax.reload(null, false);
+                                reloadCountRapidTest(id);
+                                reloadDotsNotifications();
+                                $('.input-scan-rapid-test').select().val('').focus();
+                                Swal.fire({
+                                    position: 'top-end',
+                                    icon: 'success',
+                                    title: data.message,
+                                    showConfirmButton: false,
+                                    timer: 3000,
+                                    toast: true
+                                });
+                                //success.play();
+                                //clearconsole();
+                            }
+                        },
+                        error: function(data, xhr, status, error) {
+                            errorMessageToast();
+                            //clearconsole();
+                        }
+                    });
+                }
+            });
+            $('.input-scan-rapid-test').on('input', function() {
+                    $('.input-scan-rapid-test').focus();
+                }).on('click', function() {
+                    $(this).val('').select();
+                    $('.input-scan-rapid-test').focus();
+                }).on('keyup', function() {
+                    $('.input-scan-rapid-test')[0].onpaste = e => e.preventDefault();
+                    let inputStart, inputStop;
+                    var lastInput;
+                    let checkValidity = () => {
+                        if ($('.input-scan-rapid-test').val().length < 7) {
+                            $('.input-scan-rapid-test').val('');
+                        } else {}
+                        timeout = false;
+                    }
+                    let timeout = false;
+                    $('.input-scan-rapid-test').keypress(function(e) {
+                        if (performance.now() - lastInput > 500) {
+                            $('.input-scan-rapid-test').val('');
+                        }
+                        lastInput = performance.now();
+                        if (!timeout) {
+                            timeout = setTimeout(checkValidity, 500);
+                        }
+                    });
+                })
+                .on('keypress', function(e) {
+                    e.preventDefault;
+                    setTimeout(() => {
+                        $('.button-scan-rapid-test').click();
+                        $('.input-scan-rapid-test').val('');
+                    }, 250);
+                    if (e.keyCode == "13" || e.key == "13") {
+                        $('.button-scan-rapid-test').click();
                     }
                 });
-                var token = '{{ Session::token() }}';
-                var url = '{{ route('count-detail-rapid-test', ['id' => ':data']) }}';
-                url = url.replace(':data', data);
+            $(document).on('click', '.button-action-rapid-test', function(e) {
+                e.preventDefault;
+                var action = $('.status-action-rapid-test').val();
+                var url_rapid_test = '{{ route('action-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
                 $.ajax({
-                    url: url,
-                    method: 'GET',
+                    url: url_rapid_test,
+                    type: 'GET',
                     _token: token,
-                    data: {},
+                    enctype: 'multipart/form-data',
+                    data: {
+                        action: action,
+                    },
                     async: true,
                     dataType: 'json',
-                    beforeSend: function() {
-                        $('.count-total-detail-rapid-test').html();
-                    },
+                    beforeSend: function() {},
                     success: function(data) {
-                        $('.count-total-detail-rapid-test').html(data.count);
+                        if (data.code == 0) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            //$('.status-action-rapid-test').val(null).trigger('change');
+                            $('.status-action-rapid-test').attr('disabled', 'disabled');
+                            $('.reset-action-rapid-test').removeClass('d-none');
+                            $('.button-action-rapid-test').addClass('d-none');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
                     },
                     error: function(data, xhr, status, error) {
                         errorMessageToast();
-                        //error.play();
                         //clearconsole();
                     }
                 });
-                return data;
-            }
-
-            $(document).ready(function() {
-                $.ajaxSetup({
-                    headers: {
-                        'csrftoken': '{{ csrf_token() }}'
-                    }
-                });
-                var token = '{{ Session::token() }}';
-                var id = '{{ $dataRapidTest->id }}';
-                reloadCountRapidTest(id);
-                $('.action-list-select').select2({
-                    placeholder: 'Pilih Status',
-                    ajax: {
-                        url: '{{ route('action-list-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
-                        method: 'GET',
-                        dataType: 'json',
-                        data: function(params) {
-                            return {
-                                q: $.trim(params.term)
-                            };
-                        },
-                        processResults: function(data) {
-                            return {
-                                results: data
-                            };
-                        },
-                        cache: true
-                    }
-                });
-                var table_rapid_test = $('.table-main').DataTable({
-                    autoWidth: true,
-                    processing: true,
-                    serverSide: true,
-                    ajax: '{{ route('all-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
-                    headers: {
-                        'CSRFToken': token
-                    },
-                    columns: [{
-                            data: 'check',
-                            name: 'check',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'label',
-                            name: 'label',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'status_sack',
-                            name: 'status_sack',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'sack_status',
-                            name: 'sack_status',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'status',
-                            name: 'status',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'save',
-                            name: 'save',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'reset',
-                            name: 'reset',
-                            orderable: false,
-                            searchable: false
+            });
+            $(document).on('click', '.reset-action-rapid-test', function(e) {
+                e.preventDefault;
+                var url_rapid_test = '{{ route('reset-action-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {},
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            //$('.status-action-rapid-test').val(null).trigger('change');
+                            $('.status-action-rapid-test').removeAttr('disabled', 'disabled');
+                            $('.reset-action-rapid-test').addClass('d-none');
+                            $('.button-action-rapid-test').removeClass('d-none');
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
                         }
-                    ]
-                });
-                var table_reprocess_rapid_test = $('.table-reprocess').DataTable({
-                    autoWidth: true,
-                    processing: true,
-                    serverSide: true,
-                    ajax: '{{ route('reprocesses-detail-rapid-test', ['id' => $dataRapidTest->id]) }}',
-                    headers: {
-                        'CSRFToken': token
                     },
-                    columns: [{
-                            data: 'label',
-                            name: 'label',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'sack_weight',
-                            name: 'sack_weight',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'sack_weight_to_production',
-                            name: 'sack_weight_to_production',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'sack_weight_after_reprocess',
-                            name: 'sack_weight_after_reprocess',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'status_sack',
-                            name: 'status_sack',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'sack_status',
-                            name: 'sack_status',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'reprocess',
-                            name: 'reprocess',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'status',
-                            name: 'status',
-                            orderable: true,
-                            searchable: true
-                        },
-                        {
-                            data: 'save',
-                            name: 'save',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'reset',
-                            name: 'reset',
-                            orderable: false,
-                            searchable: false
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.save-detail-rapid-test', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val());
+                var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val());
+                var weight_to_production = parseFloat($(this).closest('tr').find('.input-weight-to-production-rapid-test').val());
+                var weight_after_reprocess = parseFloat($(this).closest('tr').find('.input-weight-after-reprocess-rapid-test').val());
+                var action = $(this).data('action');
+                var url_rapid_test = '{{ route('update-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
+                url_rapid_test = url_rapid_test.replace(':sid', sid);
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        sid: sid,
+                        action: action,
+                        sack: sack,
+                        weight: weight,
+                        weight_to_production: weight_to_production,
+                        weight_after_reprocess: weight_after_reprocess,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
                         }
-                    ]
-                });
-                $(document).on('click', '.tab-main', function(e) {
-                    e.preventDefault();
-                    $('.table-main').DataTable().ajax.reload(null, false);
-                    $('.table-reprocess').DataTable().ajax.reload(null, false);
-                    reloadCountRapidTest(id);
-                    $('.check-all').prop('checked', false);
-                });
-                $(document).on('click', '.tab-reprocess', function(e) {
-                    e.preventDefault();
-                    $('.table-main').DataTable().ajax.reload(null, false);
-                    $('.table-reprocess').DataTable().ajax.reload(null, false);
-                    reloadCountRapidTest(id);
-                    $('.check-all').prop('checked', false);
-                });
-                $('.table tbody').on('click', '.checker', function() {
-                    if ($(this).prop('checked') != true) {
-                        $('.check-all').prop('checked', false);
-                    }
-                    let all_checked = $('.table tbody .checker:checked');
-                    let status_destroy = (all_checked.length > 0);
-                    $('.button-destroy-rapid-test').prop('disabled', !status_destroy);
-                });
-                $(document).on('click', '.check-all', function() {
-                    var checkAll = $('.check-all').prop('checked');
-                    if (checkAll) {
-                        $('.checker').prop('checked', true);
-                        $('.button-destroy-rapid-test').removeAttr('disabled', 'disabled');
-                    } else {
-                        $('.checker').prop('checked', false);
-                        $('.button-destroy-rapid-test').attr('disabled', 'disabled');
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
                     }
                 });
-                $('.button-scan-rapid-test').on('click', function(e) {
-                    e.preventDefault;
-                    var barcode = $('.input-scan-rapid-test').val();
-                    var barcode_length = $('.input-scan-rapid-test').val().length;
-                    if (barcode != '' || barcode_length != 0) {
-                        var url_barcode =
-                            '{{ route('add-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
+            });
+            $(document).on('click', '.move-detail-rapid-test', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var action = $(this).data('action');
+                var url_rapid_test = '{{ route('move-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
+                url_rapid_test = url_rapid_test.replace(':sid', sid);
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        sid: sid,
+                        action: action,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.reset-detail-rapid-test', function(e) {
+                e.preventDefault;
+                var sid = $(this).data('id');
+                var action = $(this).data('action');
+                var url_rapid_test = '{{ route('reset-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
+                url_rapid_test = url_rapid_test.replace(':sid', sid);
+                $.ajax({
+                    url: url_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        sid: sid,
+                        action: action,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.button-destroy-rapid-test', function(e) {
+                e.preventDefault();
+                var sample = [];
+                $('.checker:checked').each(function(e) {
+                    sample.push($(this).data('id'));
+                });
+                var url_destroy_rapid_test = "{{ route('destroy-detail-rapid-test', [':id', ':data']) }}";
+                separator = '-';
+                var new_rapid_test = sample.join(separator);
+                url_destroy_rapid_test = url_destroy_rapid_test.replace(':id', id);
+                url_destroy_rapid_test = url_destroy_rapid_test.replace(':data', new_rapid_test);
+                $.ajax({
+                    url: url_destroy_rapid_test,
+                    type: 'GET',
+                    _token: token,
+                    enctype: 'multipart/form-data',
+                    data: {
+                        id: id,
+                        data: new_rapid_test,
+                    },
+                    async: true,
+                    dataType: 'json',
+                    beforeSend: function() {},
+                    success: function(data) {
+                        if (data.code == 0) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'error',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //error.play();
+                            //clearconsole();
+                        } else if (data.code == 1) {
+                            $('.table-main').DataTable().ajax.reload(null, false);
+                            $('.table-reprocess').DataTable().ajax.reload(null, false);
+                            reloadCountRapidTest(id);
+                            reloadDotsNotifications();
+                            Swal.fire({
+                                position: 'top-end',
+                                icon: 'success',
+                                title: data.message,
+                                showConfirmButton: false,
+                                timer: 3000,
+                                toast: true
+                            });
+                            //success.play();
+                            //clearconsole();
+                        }
+                    },
+                    error: function(data, xhr, status, error) {
+                        errorMessageToast();
+                        //clearconsole();
+                    }
+                });
+            });
+            $(document).on('click', '.button-finish-rapid-test', function(e) {
+                e.preventDefault();
+                var url_finish_rapid_test = '{{ route('finish-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
+                var url_back_rapid_test = '{{ route('rapid-test') }}';
+                Swal.fire({
+                    title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
+                    showDenyButton: true,
+                    confirmButtonText: 'Akhiri',
+                    denyButtonText: 'Tidak',
+                }).then((result) => {
+                    if (result.isConfirmed) {
                         $.ajax({
-                            url: url_barcode,
+                            url: url_finish_rapid_test,
                             type: 'GET',
                             _token: token,
                             enctype: 'multipart/form-data',
                             data: {
-                                barcode: barcode,
-                                id: id,
+                                id: id
                             },
                             async: true,
                             dataType: 'json',
@@ -479,7 +929,6 @@
                                     $('.table-main').DataTable().ajax.reload(null, false);
                                     $('.table-reprocess').DataTable().ajax.reload(null, false);
                                     reloadCountRapidTest(id);
-                                    $('.input-scan-rapid-test').select().val('').focus();
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'error',
@@ -494,8 +943,8 @@
                                     $('.table-main').DataTable().ajax.reload(null, false);
                                     $('.table-reprocess').DataTable().ajax.reload(null, false);
                                     reloadCountRapidTest(id);
-                                    $('.input-scan-rapid-test').select().val('').focus();
                                     reloadDotsNotifications();
+                                    location.href = url_back_rapid_test;
                                     Swal.fire({
                                         position: 'top-end',
                                         icon: 'success',
@@ -513,468 +962,19 @@
                                 //clearconsole();
                             }
                         });
+                    } else if (result.isDenied) {
+                        reloadCountRapidTest(id);
+                        Swal.fire({
+                            position: 'top-end',
+                            icon: 'error',
+                            title: 'Data tidak diakhiri',
+                            showConfirmButton: false,
+                            timer: 5000,
+                            toast: true
+                        });
                     }
                 });
-                $('.input-scan-rapid-test').on('input', function() {
-                        $('.input-scan-rapid-test').focus();
-                    }).on('click', function() {
-                        $(this).val('').select();
-                        $('.input-scan-rapid-test').focus();
-                    }).on('keyup', function() {
-                        $('.input-scan-rapid-test')[0].onpaste = e => e.preventDefault();
-                        let inputStart, inputStop;
-                        var lastInput;
-                        let checkValidity = () => {
-                            if ($('.input-scan-rapid-test').val().length < 7) {
-                                $('.input-scan-rapid-test').val('');
-                            } else {}
-                            timeout = false;
-                        }
-                        let timeout = false;
-                        $('.input-scan-rapid-test').keypress(function(e) {
-                            if (performance.now() - lastInput > 500) {
-                                $('.input-scan-rapid-test').val('');
-                            }
-                            lastInput = performance.now();
-                            if (!timeout) {
-                                timeout = setTimeout(checkValidity, 500);
-                            }
-                        });
-                    })
-                    .on('keypress', function(e) {
-                        e.preventDefault;
-                        setTimeout(() => {
-                            $('.button-scan-rapid-test').click();
-                            $('.input-scan-rapid-test').val('');
-                        }, 250);
-                        if (e.keyCode == "13" || e.key == "13") {
-                            $('.button-scan-rapid-test').click();
-                        }
-                    });
-                $(document).on('click', '.button-action-rapid-test', function(e) {
-                    e.preventDefault;
-                    var action = $('.status-action-rapid-test').val();
-                    var url_rapid_test = '{{ route('action-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
-                    $.ajax({
-                        url: url_rapid_test,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            action: action,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                reloadDotsNotifications();
-                                //$('.status-action-rapid-test').val(null).trigger('change');
-                                $('.status-action-rapid-test').attr('disabled', 'disabled');
-                                $('.reset-action-rapid-test').removeClass('d-none');
-                                $('.button-action-rapid-test').addClass('d-none');
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                });
-                $(document).on('click', '.reset-action-rapid-test', function(e) {
-                    e.preventDefault;
-                    var url_rapid_test = '{{ route('reset-action-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
-                    $.ajax({
-                        url: url_rapid_test,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {},
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                reloadDotsNotifications();
-                                //$('.status-action-rapid-test').val(null).trigger('change');
-                                $('.status-action-rapid-test').removeAttr('disabled', 'disabled');
-                                $('.reset-action-rapid-test').addClass('d-none');
-                                $('.button-action-rapid-test').removeClass('d-none');
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                });
-                $(document).on('click', '.save-detail-rapid-test', function(e) {
-                    e.preventDefault;
-                    var sid = $(this).data('id');
-                    var sack = parseFloat($(this).closest('tr').find('.select-status-sack').val());
-                    var weight = parseFloat($(this).closest('tr').find('.input-weight-rapid-test').val());
-                    var weight_to_production = parseFloat($(this).closest('tr').find('.input-weight-to-production-rapid-test').val());
-                    var weight_after_reprocess = parseFloat($(this).closest('tr').find('.input-weight-after-reprocess-rapid-test').val());
-                    var action = $(this).data('action');
-                    var url_rapid_test = '{{ route('update-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
-                    url_rapid_test = url_rapid_test.replace(':sid', sid);
-                    $.ajax({
-                        url: url_rapid_test,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                            sid: sid,
-                            action: action,
-                            sack: sack,
-                            weight: weight,
-                            weight_to_production: weight_to_production,
-                            weight_after_reprocess: weight_after_reprocess,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                });
-                $(document).on('click', '.move-detail-rapid-test', function(e) {
-                    e.preventDefault;
-                    var sid = $(this).data('id');
-                    var action = $(this).data('action');
-                    var url_rapid_test = '{{ route('move-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
-                    url_rapid_test = url_rapid_test.replace(':sid', sid);
-                    $.ajax({
-                        url: url_rapid_test,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                            sid: sid,
-                            action: action,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                });
-                $(document).on('click', '.reset-detail-rapid-test', function(e) {
-                    e.preventDefault;
-                    var sid = $(this).data('id');
-                    var action = $(this).data('action');
-                    var url_rapid_test = '{{ route('reset-detail-rapid-test', ['id' => $dataRapidTest->id, 'sid' => ':sid']) }}';
-                    url_rapid_test = url_rapid_test.replace(':sid', sid);
-                    $.ajax({
-                        url: url_rapid_test,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                            sid: sid,
-                            action: action,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                });
-                $(document).on('click', '.button-destroy-rapid-test', function(e) {
-                    e.preventDefault();
-                    var sample = [];
-                    $('.checker:checked').each(function(e) {
-                        sample.push($(this).data('id'));
-                    });
-                    var url_destroy_rapid_test = "{{ route('destroy-detail-rapid-test', [':id', ':data']) }}";
-                    separator = '-';
-                    var new_rapid_test = sample.join(separator);
-                    url_destroy_rapid_test = url_destroy_rapid_test.replace(':id', id);
-                    url_destroy_rapid_test = url_destroy_rapid_test.replace(':data', new_rapid_test);
-                    $.ajax({
-                        url: url_destroy_rapid_test,
-                        type: 'GET',
-                        _token: token,
-                        enctype: 'multipart/form-data',
-                        data: {
-                            id: id,
-                            data: new_rapid_test,
-                        },
-                        async: true,
-                        dataType: 'json',
-                        beforeSend: function() {},
-                        success: function(data) {
-                            if (data.code == 0) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'error',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //error.play();
-                                //clearconsole();
-                            } else if (data.code == 1) {
-                                $('.table-main').DataTable().ajax.reload(null, false);
-                                $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                reloadCountRapidTest(id);
-                                reloadDotsNotifications();
-                                Swal.fire({
-                                    position: 'top-end',
-                                    icon: 'success',
-                                    title: data.message,
-                                    showConfirmButton: false,
-                                    timer: 3000,
-                                    toast: true
-                                });
-                                //success.play();
-                                //clearconsole();
-                            }
-                        },
-                        error: function(data, xhr, status, error) {
-                            errorMessageToast();
-                            //clearconsole();
-                        }
-                    });
-                });
-                $(document).on('click', '.button-finish-rapid-test', function(e) {
-                    e.preventDefault();
-                    var url_finish_rapid_test = '{{ route('finish-detail-rapid-test', ['id' => $dataRapidTest->id]) }}';
-                    var url_back_rapid_test = '{{ route('rapid-test') }}';
-                    Swal.fire({
-                        title: 'Apakah Anda ingin mengakhiri Rapid Test ini?',
-                        showDenyButton: true,
-                        confirmButtonText: 'Akhiri',
-                        denyButtonText: 'Tidak',
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            $.ajax({
-                                url: url_finish_rapid_test,
-                                type: 'GET',
-                                _token: token,
-                                enctype: 'multipart/form-data',
-                                data: {
-                                    id: id
-                                },
-                                async: true,
-                                dataType: 'json',
-                                beforeSend: function() {},
-                                success: function(data) {
-                                    if (data.code == 0) {
-                                        $('.table-main').DataTable().ajax.reload(null, false);
-                                        $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                        reloadCountRapidTest(id);
-                                        Swal.fire({
-                                            position: 'top-end',
-                                            icon: 'error',
-                                            title: data.message,
-                                            showConfirmButton: false,
-                                            timer: 3000,
-                                            toast: true
-                                        });
-                                        //error.play();
-                                        //clearconsole();
-                                    } else if (data.code == 1) {
-                                        $('.table-main').DataTable().ajax.reload(null, false);
-                                        $('.table-reprocess').DataTable().ajax.reload(null, false);
-                                        reloadCountRapidTest(id);
-                                        reloadDotsNotifications();
-                                        location.href = url_back_rapid_test;
-                                        Swal.fire({
-                                            position: 'top-end',
-                                            icon: 'success',
-                                            title: data.message,
-                                            showConfirmButton: false,
-                                            timer: 3000,
-                                            toast: true
-                                        });
-                                        //success.play();
-                                        //clearconsole();
-                                    }
-                                },
-                                error: function(data, xhr, status, error) {
-                                    errorMessageToast();
-                                    //clearconsole();
-                                }
-                            });
-                        } else if (result.isDenied) {
-                            reloadCountRapidTest(id);
-                            Swal.fire({
-                                position: 'top-end',
-                                icon: 'error',
-                                title: 'Data tidak diakhiri',
-                                showConfirmButton: false,
-                                timer: 5000,
-                                toast: true
-                            });
-                        }
-                    });
-                });
             });
-        </script>
-    @endsection
+        });
+    </script>
+@endsection

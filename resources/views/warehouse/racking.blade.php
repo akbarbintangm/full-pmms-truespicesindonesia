@@ -362,6 +362,22 @@
                                                         </table>
                                                     </div>
                                                     <div class="tab-pane table-responsive-lg" id="search">
+                                                        <div class="col">
+                                                            <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                                <div class="alert-text">
+                                                                    <h6>Attention</h6>
+                                                                    <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan <strong>Label Barcode</strong> di field input dibawah ini.</small>
+                                                                    <div class="row">
+                                                                        <div class="col-lg-10">
+                                                                            <input class="input-scan-search-racking form-control my-3" type="text">
+                                                                        </div>
+                                                                        <div class="col-lg-2 mt-2">
+                                                                            <button class="button-scan-search-racking btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                         <table class="w-100 table-search table">
                                                             <thead>
                                                                 <tr>
@@ -867,7 +883,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('all-racking') }}',
+                ajax: '{{ route('today-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
@@ -913,7 +929,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('all-racking') }}',
+                ajax: '{{ route('yesterday-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
@@ -959,7 +975,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('all-racking') }}',
+                ajax: '{{ route('weekly-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },
@@ -1005,7 +1021,7 @@
                 autoWidth: true,
                 processing: true,
                 serverSide: true,
-                ajax: '{{ route('all-racking') }}',
+                ajax: '{{ route('monthly-racking') }}',
                 headers: {
                     'CSRFToken': token
                 },

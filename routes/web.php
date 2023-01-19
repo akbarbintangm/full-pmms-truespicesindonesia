@@ -567,6 +567,7 @@ Route::middleware(['auth'])->group(function () {
     /* Racking Detail */
     Route::controller(RackingDetailController::class)->group(function () {
         Route::get('/racking/{id}/detail', 'index')->name('detail-racking');
+        Route::get('/racking/{id}/detail-racking/pallet', 'get_new_pallet_racking')->name('new-pallet-racking');
         Route::get('/racking/{id}/detail-racking/count', 'get_count_detail_racking')->name('count-detail-racking');
         Route::get('/racking/{id}/detail-racking/all', 'all_detail_racking')->name('all-detail-racking');
         Route::get('/racking/{id}/detail-racking/finish', 'get_finish_detail_racking')->name('finish-detail-racking');
@@ -578,27 +579,27 @@ Route::middleware(['auth'])->group(function () {
     });
     /* Authority Product */
     Route::controller(ShipmentController::class)->group(function () {
-        Route::get('/okkpd', 'index')->name('okkpd');
-        Route::get('/okkpd/count', 'get_count_okkpd')->name('count-okkpd');
-        Route::get('/okkpd/all', 'get_all_okkpd')->name('all-okkpd');
-        Route::get('/okkpd/today', 'get_today_okkpd')->name('today-okkpd');
-        Route::get('/okkpd/yesterday', 'get_yesterday_okkpd')->name('yesterday-okkpd');
-        Route::get('/okkpd/weekly', 'get_weekly_okkpd')->name('weekly-okkpd');
-        Route::get('/okkpd/monthly', 'get_monthly_okkpd')->name('monthly-okkpd');
-        Route::get('/okkpd/pallet', 'get_pallet_okkpd')->name('pallet-okkpd');
-        Route::get('/okkpd/add', 'add_okkpd')->name('add-okkpd');
-        Route::get('/okkpd/{id}/update', 'update_okkpd')->name('update-okkpd');
-        Route::get('/okkpd/{id}/destroy', 'destroy_okkpd')->name('destroy-okkpd');
+        Route::get('/shipment', 'index')->name('shipment');
+        Route::get('/shipment/count', 'get_count_shipment')->name('count-shipment');
+        Route::get('/shipment/all', 'get_all_shipment')->name('all-shipment');
+        Route::get('/shipment/today', 'get_today_shipment')->name('today-shipment');
+        Route::get('/shipment/yesterday', 'get_yesterday_shipment')->name('yesterday-shipment');
+        Route::get('/shipment/weekly', 'get_weekly_shipment')->name('weekly-shipment');
+        Route::get('/shipment/monthly', 'get_monthly_shipment')->name('monthly-shipment');
+        Route::get('/shipment/pallet', 'get_pallet_shipment')->name('pallet-shipment');
+        Route::get('/shipment/add', 'add_shipment')->name('add-shipment');
+        Route::get('/shipment/{id}/update', 'update_shipment')->name('update-shipment');
+        Route::get('/shipment/{id}/destroy', 'destroy_shipment')->name('destroy-shipment');
     });
     /* Authority Product Detail */
     Route::controller(ShipmentDetailController::class)->group(function () {
-        Route::get('/okkpd/{id}/detail', 'index')->name('detail-okkpd');
-        Route::get('/okkpd/{id}/detail-okkpd/count', 'get_count_detail_okkpd')->name('count-detail-okkpd');
-        Route::get('/okkpd/{id}/detail-okkpd/finish', 'finish_detail_okkpd')->name('finish-detail-okkpd');
-        Route::get('/okkpd/{id}/detail-okkpd/add', 'add_detail_okkpd')->name('add-detail-okkpd');
-        Route::get('/okkpd/{id}/detail-okkpd/{sid}/update', 'update_detail_okkpd')->name('update-detail-okkpd');
-        Route::get('/okkpd/{id}/detail-okkpd/{sid}/move', 'move_detail_okkpd')->name('move-detail-okkpd');
-        Route::get('/okkpd/{id}/detail-okkpd/{sid}/destroy', 'destroy_detail_okkpd')->name('destroy-detail-okkpd');
+        Route::get('/shipment/{id}/detail', 'index')->name('detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/count', 'get_count_detail_shipment')->name('count-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/finish', 'finish_detail_shipment')->name('finish-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/add', 'add_detail_shipment')->name('add-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/{sid}/update', 'update_detail_shipment')->name('update-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/{sid}/move', 'move_detail_shipment')->name('move-detail-shipment');
+        Route::get('/shipment/{id}/detail-shipment/{sid}/destroy', 'destroy_detail_shipment')->name('destroy-detail-shipment');
     });
     /* Reports */
     Route::controller(ReportController::class)->group(function () {
