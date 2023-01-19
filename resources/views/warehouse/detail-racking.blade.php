@@ -112,7 +112,21 @@
                                 <div class="mt-3">
                                     <div class="card card-preview">
                                         <div class="card-inner">
-
+                                                                <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                                    <div class="alert-text">
+                                                                        <h6>Attention</h6>
+                                                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
+                                                                            <strong>Label Barcode</strong> di field input dibawah ini.</small>
+                                                                        <div class="row">
+                                                                            <div class="col-lg-10">
+                                                                                <input class="input-scan-metal-detector form-control my-3" type="text">
+                                                                            </div>
+                                                                            <div class="col-lg-2 mt-2">
+                                                                                <button class="button-scan-metal-detector btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                             <div class="table-responsive-xl">
                                                 <table class="table w-100">
                                                     <thead>

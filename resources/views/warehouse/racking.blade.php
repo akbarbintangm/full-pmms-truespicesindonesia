@@ -329,7 +329,6 @@
                                                                 </thead>
                                                                 <tbody>
                                                                     <tr>
-                                                                        
                                                                     </tr>
                                                                 </tbody>
                                                             </table>
@@ -338,8 +337,10 @@
                                                             <table class="w-100 table-today table">
                                                                 <thead>
                                                                     <tr>
+                                                                        <th>Kode Rak</th>
                                                                         <th>Pallet</th>
                                                                         <th>Total Karung</th>
+                                                                        <th>Tgl. Pemindahan</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
@@ -351,8 +352,10 @@
                                                             <table class="w-100 table-yesterday table">
                                                                 <thead>
                                                                     <tr>
+                                                                       <th>Kode Rak</th>
                                                                         <th>Pallet</th>
                                                                         <th>Total Karung</th>
+                                                                        <th>Tgl. Pemindahan</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
@@ -364,8 +367,10 @@
                                                             <table class="w-100 table-weekly table">
                                                                 <thead>
                                                                     <tr>
+                                                                        <th>Kode Rak</th>
                                                                         <th>Pallet</th>
                                                                         <th>Total Karung</th>
+                                                                        <th>Tgl. Pemindahan</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
@@ -377,8 +382,10 @@
                                                             <table class="w-100 table-monthly table">
                                                                 <thead>
                                                                     <tr>
+                                                                        <th>Kode Rak</th>
                                                                         <th>Pallet</th>
                                                                         <th>Total Karung</th>
+                                                                        <th>Tgl. Pemindahan</th>
                                                                         <th>Keterangan</th>
                                                                         <th>Aksi</th>
                                                                     </tr>
@@ -387,10 +394,28 @@
                                                             </table>
                                                         </div>
                                                         <div class="tab-pane table-responsive-lg" id="search">
+                                                            <div class="col">
+                                                                <div class="alert alert-pro alert-danger mb-3" role="alert">
+                                                                    <div class="alert-text">
+                                                                        <h6>Attention</h6>
+                                                                        <small class="text-secondary"><em class="icon ni ni-bullet-fill mr-1"></em> Scan
+                                                                            <strong>Label Barcode</strong> di field input dibawah ini.</small>
+                                                                        <div class="row">
+                                                                            <div class="col-lg-10">
+                                                                                <input class="input-scan-metal-detector form-control my-3" type="text">
+                                                                            </div>
+                                                                            <div class="col-lg-2 mt-2">
+                                                                                <button class="button-scan-metal-detector btn btn-secondary btn-lg btn-block"><i class="ni ni-scan"></i></button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
                                                             <table class="w-100 table-search table">
                                                                 <thead>
                                                                     <tr>
                                                                         <th>Label</th>
+                                                                        <th>Kode Rak</th>
                                                                         <th>Pallet</th>
                                                                         <th>Total Karung</th>
                                                                         <th>Keterangan</th>
@@ -400,16 +425,18 @@
                                                                 <tbody>
                                                                     <tr>
                                                                         <td>Y.NMAB.ELM.9999</td>
+                                                                        <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-view-group-fill mr-1"></em>I-A1</span></td>
                                                                         <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/1</span></td>
                                                                         <td>14 Karung</td>
                                                                         <td>Elfath <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
                                                                         <td><a href="" class="btn btn-primary">Detail</a></td>
                                                                     </tr>
                                                                     <tr>
-                                                                        <td>Y.NMAB.ELM.9999</td>
+                                                                        <td>Y.NMAB.ELM.9991</td>
+                                                                        <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-view-group-fill mr-1"></em>I-A1</span></td>
                                                                         <td><span class="badge badge-dim bg-transparent p-1"><em class="icon ni ni-layer mr-1"></em>P/2</span></td>
                                                                         <td>10 Karung</td>
-                                                                        <td>Enrico <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
+                                                                        <td>Elfath <br><em class="d-none d-sm-inline icon ni ni-calender-date"></em><span class="d-none d-md-inline">{{ date('l. d M Y - H:i:s') }} WIB</span></td>
                                                                         <td><a href="" class="btn btn-primary">Detail</a></td>
                                                                     </tr>
                                                                 </tbody>
@@ -789,7 +816,14 @@
                     headers: {
                         'CSRFToken': token
                     },
-                    columns: [{
+                    columns: [
+                        {
+                            data: 'rack',
+                            name: 'rack',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'pallet',
                             name: 'pallet',
                             orderable: true,
@@ -798,6 +832,12 @@
                         {
                             data: 'total',
                             name: 'total',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'date-movement',
+                            name: 'date-movement',
                             orderable: true,
                             searchable: true
                         },
@@ -823,7 +863,14 @@
                     headers: {
                         'CSRFToken': token
                     },
-                    columns: [{
+                    columns: [
+                        {
+                            data: 'rack',
+                            name: 'rack',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'pallet',
                             name: 'pallet',
                             orderable: true,
@@ -832,6 +879,12 @@
                         {
                             data: 'total',
                             name: 'total',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'date-movement',
+                            name: 'date-movement',
                             orderable: true,
                             searchable: true
                         },
@@ -857,7 +910,14 @@
                     headers: {
                         'CSRFToken': token
                     },
-                    columns: [{
+                    columns: [
+                        {
+                            data: 'rack',
+                            name: 'rack',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'pallet',
                             name: 'pallet',
                             orderable: true,
@@ -866,6 +926,12 @@
                         {
                             data: 'total',
                             name: 'total',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'date-movement',
+                            name: 'date-movement',
                             orderable: true,
                             searchable: true
                         },
@@ -891,7 +957,14 @@
                     headers: {
                         'CSRFToken': token
                     },
-                    columns: [{
+                    columns: [
+                        {
+                            data: 'rack',
+                            name: 'rack',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
                             data: 'pallet',
                             name: 'pallet',
                             orderable: true,
@@ -900,6 +973,12 @@
                         {
                             data: 'total',
                             name: 'total',
+                            orderable: true,
+                            searchable: true
+                        },
+                        {
+                            data: 'date-movement',
+                            name: 'date-movement',
                             orderable: true,
                             searchable: true
                         },

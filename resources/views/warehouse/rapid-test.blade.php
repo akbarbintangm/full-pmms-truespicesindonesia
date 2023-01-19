@@ -72,12 +72,6 @@
                                                             </div>
                                                         </div>
                                                     </li>
-                                                    <li>
-                                                        <div class="drodown">
-                                                            <a class="dropdown-toggle btn btn-outline-light" data-toggle="dropdown"><em class="icon ni ni-printer mr-2">
-                                                                </em>History Sisa Hasil</a>
-                                                        </div>
-                                                    </li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -92,7 +86,7 @@
                                                 <div class="card-inner">
                                                     <div class="card-title-group">
                                                         <div class="card-title">
-                                                            <h6 class="title">Total Pallet Rapid Test</h6>
+                                                            <h6 class="title">Total Shipment</h6>
                                                         </div>
                                                     </div>
                                                     <div class="data">
