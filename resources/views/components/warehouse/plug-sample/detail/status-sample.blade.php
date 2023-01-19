@@ -12,6 +12,7 @@
         <option value="0.1">0.1 Kg</option>
         <option value="0.2">0.2 Kg</option>
         <option value="0.04">0.04 Kg</option>
+        <option value="0.05">0.05 Kg</option>
         <option disabled></option>
         <option value="0">Tanpa Sample</option>
     </select>
