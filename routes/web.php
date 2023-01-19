@@ -557,6 +557,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/racking/weekly', 'get_weekly_racking')->name('weekly-racking');
         Route::get('/racking/monthly', 'get_monthly_racking')->name('monthly-racking');
         Route::get('/racking/pallet', 'get_pallet_racking')->name('pallet-racking');
+        Route::get('/racking/pallet-warehouse', 'get_pallet_warehouse_racking')->name('pallet-warehouse-racking');
         Route::get('/racking/add', 'add_racking')->name('add-racking');
         Route::get('/racking/{id}/update', 'update_racking')->name('update-racking');
         Route::get('/racking/{id}/destroy', 'destroy_racking')->name('destroy-racking');

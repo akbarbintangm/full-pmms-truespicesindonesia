@@ -57,7 +57,7 @@ class RackingController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
                 return response()->json($formatted_tags);
             }
@@ -69,7 +69,40 @@ class RackingController extends Controller
                 ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
+            }
+            return response()->json($formatted_tags);
+        } else {
+            return redirect()
+                ->back()
+                ->with('danger', 'Akses tidak diijinkan!');
+        }
+    }
+
+    public function get_pallet_warehouse_racking(Request $request)
+    {
+        if ($request->ajax()) {
+            $term = trim($request->q);
+            if (empty($term)) {
+                $tags = DB::table('pallet_warehouses')
+                    ->select('pallet_warehouses.*')
+                    ->where('pallet_warehouses.status_racking', 1)
+                    ->get();
+                $formatted_tags = [];
+                foreach ($tags as $tag) {
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
+                }
+                return response()->json($formatted_tags);
+            }
+            $tags = DB::table('pallet_warehouses')
+                ->select('pallet_warehouses.*')
+                ->where('pallet_warehouses.status_racking', 1)
+                ->where('pallet_warehouses.pallet_code', 'LIKE', "%$term%")
+                ->orWhere('pallet_warehouses.pallet_code_barcode', 'LIKE', "%$term%")
+                ->get();
+            $formatted_tags = [];
+            foreach ($tags as $tag) {
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
             }
             return response()->json($formatted_tags);
         } else {
@@ -85,9 +118,15 @@ class RackingController extends Controller
             $dataRacking = DB::table('rackings')
                 ->join('users as users1', 'users1.id', 'rackings.created_by')
                 ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                ->select('rackings.id', 'rackings.status', 'pallet_productions.pallet_code', 'rackings.created_at', 'users1.name as created_by');
+                ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_production')
+                ->select('rackings.id', 'rackings.status', 'pallet_warehouses.pallet_code as rack_code', 'pallet_productions.pallet_code as pallet_code', 'rackings.created_at', 'users1.name as created_by');
             return Datatables::of($dataRacking)
                 ->addIndexColumn()
+                ->addColumn('rack', function ($row) {
+                    $dataRacking['id'] = $row->id;
+                    $dataRacking['rack_code'] = $row->rack_code;
+                    return view('components.warehouse.racking.rack', $dataRacking);
+                })
                 ->addColumn('pallet', function ($row) {
                     $dataRacking['id'] = $row->id;
                     $dataRacking['pallet_code'] = $row->pallet_code;
@@ -302,14 +341,21 @@ class RackingController extends Controller
     {
         if ($request->ajax()) {
             $pallet = $request['pallet'];
+            $rack = $request['rack'];
             $getPalletCode = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
                 ->where('pallet_productions.id', $pallet)
                 ->select('*')
                 ->first();
+            $getRackCode = DB::table('pallet_warehouses')
+                ->select('pallet_warehouses.*')
+                ->where('pallet_warehouses.id', $rack)
+                ->select('*')
+                ->first();
             if ($pallet != null) {
                 $addRacking = DB::table('rackings')->insertGetId([
                     'id_pallet_production' => $pallet,
+                    'id_pallet_warehouse' => $rack,
                     'status' => 0,
                     'created_by' => Auth::user()->id,
                     'created_at' => Carbon::now(),
@@ -324,9 +370,16 @@ class RackingController extends Controller
                             'updated_by' => Auth::user()->id,
                             'updated_at' => Carbon::now(),
                         ]);
+                    $updateRack = DB::table('pallet_warehouse')
+                        ->where('id', $pallet)
+                        ->update([
+                            'status_racking' => 0,
+                            'updated_by' => Auth::user()->id,
+                            'updated_at' => Carbon::now(),
+                        ]);
                     DB::table('histories')->insert([
                         'name_history' => 'Save Racking',
-                        'content_history' => 'Simpan Racking Berhasil - ' . $getPalletCode->pallet_code,
+                        'content_history' => 'Simpan Racking Berhasil - ' . $getPalletCode->pallet_code . ' - ' . $getRackCode->pallet_code,
                         'alert_history' => 'success',
                         'action_history' => 'plus',
                         'status' => 1,
@@ -353,9 +406,15 @@ class RackingController extends Controller
     {
         if ($request->ajax()) {
             $pallet = $request['pallet'];
+            $rack = $request['rack'];
             $getPalletCode = DB::table('pallet_productions')
                 ->select('pallet_productions.*')
                 ->where('pallet_productions.id', $pallet)
+                ->select('*')
+                ->first();
+            $getRackCode = DB::table('pallet_warehouses')
+                ->select('pallet_warehouses.*')
+                ->where('pallet_warehouses.id', $rack)
                 ->select('*')
                 ->first();
             if ($pallet != null) {
@@ -377,17 +436,32 @@ class RackingController extends Controller
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
+                $updateRackFromRacking = DB::table('pallet_warehouses')
+                    ->where('id', $getDataRacking->id_pallet_warehouses)
+                    ->update([
+                        'status_racking' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                $updateRack = DB::table('pallet_warehouses')
+                    ->where('id', $pallet)
+                    ->update([
+                        'status_racking' => 0,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
                 $updateRacking = DB::table('rackings')
                     ->where('id', $id)
                     ->update([
                         'id_pallet_production' => $pallet,
+                        'id_pallet_warehouse' => $rack,
                         'updated_by' => Auth::user()->id,
                         'updated_at' => Carbon::now(),
                     ]);
                 if ($updateRacking) {
                     DB::table('histories')->insert([
                         'name_history' => 'Update Racking',
-                        'content_history' => 'Update Racking Berhasil - ' . $getPalletCode->pallet_code,
+                        'content_history' => 'Update Racking Berhasil - ' . $getPalletCode->pallet_code . ' - ' . $getRackCode->pallet_code,
                         'alert_history' => 'warning',
                         'action_history' => 'edit',
                         'status' => 1,
@@ -420,11 +494,19 @@ class RackingController extends Controller
             if (!$checkDataAuthrorityProduct) {
                 $getDataRacking = DB::table('rackings')
                     ->join('pallet_productions', 'pallet_productions.id', 'rackings.id_pallet_production')
-                    ->select('rackings.*', 'pallet_productions.pallet_code')
+                    ->join('pallet_warehouses', 'pallet_warehouses.id', 'rackings.id_pallet_warehouse')
+                    ->select('rackings.*', 'pallet_productions.pallet_code as pallet_code', 'pallet_warehouses.pallet_code as rack_code')
                     ->where('rackings.id', $id)
                     ->first();
                 $updatePalletFromRacking = DB::table('pallet_productions')
                     ->where('id', $getDataRacking->id_pallet_production)
+                    ->update([
+                        'status_racking' => 1,
+                        'updated_by' => Auth::user()->id,
+                        'updated_at' => Carbon::now(),
+                    ]);
+                $updateRackFromRacking = DB::table('pallet_warehouses')
+                    ->where('id', $getDataRacking->id_pallet_warehouse)
                     ->update([
                         'status_racking' => 1,
                         'updated_by' => Auth::user()->id,
@@ -454,7 +536,7 @@ class RackingController extends Controller
                 if ($deleteRacking || $deleteRackingDetail) {
                     DB::table('histories')->insert([
                         'name_history' => 'Delete Racking',
-                        'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code,
+                        'content_history' => 'Hapus Racking Berhasil  - ' . $getDataRacking->pallet_code . ' - ' . $getDataRacking->rack_code,
                         'alert_history' => 'danger',
                         'action_history' => 'trash',
                         'status' => 1,

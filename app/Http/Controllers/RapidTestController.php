@@ -90,7 +90,7 @@ class RapidTestController extends Controller
                     ->get();
                 $formatted_tags = [];
                 foreach ($tags as $tag) {
-                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
+                    $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
                 }
                 return response()->json($formatted_tags);
             }
@@ -102,7 +102,7 @@ class RapidTestController extends Controller
                 ->get();
             $formatted_tags = [];
             foreach ($tags as $tag) {
-                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code_barcode];
+                $formatted_tags[] = ['id' => $tag->id, 'text' => $tag->pallet_code];
             }
             return response()->json($formatted_tags);
         } else {
